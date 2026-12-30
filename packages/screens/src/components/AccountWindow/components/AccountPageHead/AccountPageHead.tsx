@@ -1,7 +1,7 @@
-import { ArrowLeft as ArrowLeftIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { t } from '@ValenceI18n/t';
-import type { AccountPageHeadProps } from './AccountPageHead.types';
+import { ArrowLeft as ArrowLeftIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { t } from "@ValenceI18n/t";
+import type { AccountPageHeadProps } from "./AccountPageHead.types";
 
 /**
  * The head of an account page, as the phone heads its own: the page's name large, with a quieter
@@ -17,7 +17,7 @@ const AccountPageHead = ({ title, detail, onBack }: AccountPageHeadProps) => (
       <Button
         variant="ghost"
         size="sm"
-        label={t('common.back')}
+        label={t("common.back")}
         onClick={onBack}
         className="-ms-2 mb-2 self-start"
         icon={ArrowLeftIcon}
@@ -30,6 +30,6 @@ const AccountPageHead = ({ title, detail, onBack }: AccountPageHeadProps) => (
   </header>
 );
 
-AccountPageHead.displayName = 'AccountPageHead';
+AccountPageHead.displayName = "AccountPageHead";
 
 export { AccountPageHead };

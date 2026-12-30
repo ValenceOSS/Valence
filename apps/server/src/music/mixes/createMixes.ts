@@ -1,9 +1,9 @@
-import { buildMixes } from './buildMixes';
-import { buildBlends } from './buildBlends';
-import type { CatalogueSong, MusicService } from '@ValenceServer/music/MusicService';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { Mix } from './Mix';
-import type { MusicPlays, PlayCount } from './MusicPlays';
+import { buildMixes } from "./buildMixes";
+import { buildBlends } from "./buildBlends";
+import type { CatalogueSong, MusicService } from "@ValenceServer/music/MusicService";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { Mix } from "./Mix";
+import type { MusicPlays, PlayCount } from "./MusicPlays";
 
 const DAY_MS = 86_400_000;
 
@@ -18,7 +18,7 @@ type Mixes = {
 };
 
 type MixesOptions = {
-  music: Pick<MusicService, 'listCatalogue' | 'listLiked'>;
+  music: Pick<MusicService, "listCatalogue" | "listLiked">;
   plays: MusicPlays;
   suggest?: (material: {
     songs: readonly CatalogueSong[];
@@ -95,7 +95,7 @@ const createMixes = ({
   };
 
   const own = (viewer: Viewer): Promise<Mix[]> => {
-    if (viewer.kind !== 'account' || viewer.profileId === null) {
+    if (viewer.kind !== "account" || viewer.profileId === null) {
       return Promise.resolve([]);
     }
 
@@ -156,7 +156,7 @@ const createMixes = ({
   const list = async (viewer: Viewer): Promise<Mix[]> => {
     const mixes = await own(viewer);
     const beyond =
-      viewer.kind === 'account' && viewer.profileId !== null
+      viewer.kind === "account" && viewer.profileId !== null
         ? reachedBeyond.get(viewer.profileId)
         : undefined;
 

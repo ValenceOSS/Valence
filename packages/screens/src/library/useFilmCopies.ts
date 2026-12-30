@@ -1,7 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const MOST_ASKED = 20;
 
@@ -23,13 +23,13 @@ const useFilmCopies = (film: MediaSummary | null): FilmCopy[] => {
   const originOf = useOriginOf();
   const libraries = useQuery(libraryQueries.all());
   const filmLibraries = (libraries.data ?? [])
-    .filter((library) => library.kind === 'movies')
+    .filter((library) => library.kind === "movies")
     .map((library) => library.id);
   const isFilm = film !== null && film.seriesId === null && (film.seriesTitle ?? null) === null;
   const found = useQuery({
     ...libraryQueries.across(filmLibraries, {
-      search: film?.title ?? '',
-      kind: 'films',
+      search: film?.title ?? "",
+      kind: "films",
       limit: MOST_ASKED,
     }),
     enabled: isFilm && filmLibraries.length > 0,

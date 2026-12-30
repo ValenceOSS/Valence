@@ -1,9 +1,9 @@
-import { and, eq } from 'drizzle-orm';
-import { mediaItem, seasonSource, series } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { folderOfSeriesKey } from './folderOfSeriesKey';
-import { isSeasonHeld } from './isSeasonHeld';
-import type { SeasonSourceRow } from './SeasonSourceRow.types';
+import { and, eq } from "drizzle-orm";
+import { mediaItem, seasonSource, series } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { folderOfSeriesKey } from "./folderOfSeriesKey";
+import { isSeasonHeld } from "./isSeasonHeld";
+import type { SeasonSourceRow } from "./SeasonSourceRow.types";
 
 /**
  * Reads where each season of a file's programme is read from when somebody said it is another

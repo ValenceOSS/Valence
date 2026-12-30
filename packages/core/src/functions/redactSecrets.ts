@@ -1,23 +1,23 @@
-const HIDDEN = '[redacted]';
+const HIDDEN = "[redacted]";
 
 const SECRET_NAMES =
-  'api_key|apikey|access_token|refresh_token|id_token|token|secret|password|passwd|authorization|signature|client_secret|private_key|session_token';
+  "api_key|apikey|access_token|refresh_token|id_token|token|secret|password|passwd|authorization|signature|client_secret|private_key|session_token";
 
-const LOOSE_SECRET_NAMES = 'auth|sig|session';
+const LOOSE_SECRET_NAMES = "auth|sig|session";
 
 const QUERY_SECRET = new RegExp(
   `([?&](?:${SECRET_NAMES}|${LOOSE_SECRET_NAMES})=)([^&\\s"']*)`,
-  'gi',
+  "gi",
 );
 
 const ASSIGNED_SECRET = new RegExp(
   `\\b([A-Za-z0-9_]*(?:${SECRET_NAMES}))("?\\s*[:=]\\s*"?)(?!\\[redacted\\]|Bearer\\b|Basic\\b|Token\\b)([^\\s,;&}"']+)`,
-  'gi',
+  "gi",
 );
 
 const LOOSELY_ASSIGNED_SECRET = new RegExp(
   `\\b([A-Za-z0-9_]*(?:${LOOSE_SECRET_NAMES}))("=")?(=)(?!\\[redacted\\])([^\\s,;&}"']+)`,
-  'gi',
+  "gi",
 );
 
 const CREDENTIAL_SCHEME = /\b(Bearer|Basic|Token)\s+([A-Za-z0-9\-._~+/=]{8,})/gi;

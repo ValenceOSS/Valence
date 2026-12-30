@@ -1,6 +1,6 @@
-import { chooseSource } from '@ValenceCore/functions/chooseSource';
-import type { ChooseSourceOptions, ChosenSource } from '@ValenceCore/functions/chooseSource';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
+import { chooseSource } from "@ValenceCore/functions/chooseSource";
+import type { ChooseSourceOptions, ChosenSource } from "@ValenceCore/functions/chooseSource";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 
 /**
  * The SDR picture offered beside an HDR one being copied, for a player that cannot show HDR at the
@@ -26,25 +26,25 @@ const sdrRungFor = (
   profile: DeviceProfile,
   asked: Pick<
     ChooseSourceOptions,
-    | 'preferredAudioLanguage'
-    | 'askedAudioLanguage'
-    | 'chosenAudioStream'
-    | 'chosenSubtitleStreamIndex'
-    | 'subtitleBurnIn'
+    | "preferredAudioLanguage"
+    | "askedAudioLanguage"
+    | "chosenAudioStream"
+    | "chosenSubtitleStreamIndex"
+    | "subtitleBurnIn"
   >,
 ): ChosenSource | null => {
-  if (chosen.plan.video.kind !== 'passthrough' || chosen.source.item.videoRange === 'SDR') {
+  if (chosen.plan.video.kind !== "passthrough" || chosen.source.item.videoRange === "SDR") {
     return null;
   }
 
   const sdr = chooseSource({
     ...asked,
     sources: [chosen.source],
-    profile: { ...profile, supportedVideoRanges: ['SDR'] },
-    requestedQuality: 'original',
+    profile: { ...profile, supportedVideoRanges: ["SDR"] },
+    requestedQuality: "original",
   });
 
-  return sdr !== null && sdr.plan.video.kind === 'transcode' && sdr.plan.video.range === 'SDR'
+  return sdr !== null && sdr.plan.video.kind === "transcode" && sdr.plan.video.range === "SDR"
     ? sdr
     : null;
 };

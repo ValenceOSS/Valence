@@ -1,14 +1,14 @@
-import { ChevronLeft, ChevronRight, Info, SearchMinus, SearchPlus, X } from '@keyline-icons/react';
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { MoodBackground } from '@ValenceLabs/core/components/MoodBackground/MoodBackground';
-import type { PhotoViewerProps, Zoom } from './PhotoViewer.types';
-import { clampPan } from './clampPan';
-import { fitInside } from './fitInside';
-import { photoViewerThumbStyles } from './photoViewerThumbStyles';
-import { zoomTowards } from './zoomTowards';
-import './photo-viewer.css';
+import { ChevronLeft, ChevronRight, Info, SearchMinus, SearchPlus, X } from "@keyline-icons/react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { MoodBackground } from "@ValenceLabs/core/components/MoodBackground/MoodBackground";
+import type { PhotoViewerProps, Zoom } from "./PhotoViewer.types";
+import { clampPan } from "./clampPan";
+import { fitInside } from "./fitInside";
+import { photoViewerThumbStyles } from "./photoViewerThumbStyles";
+import { zoomTowards } from "./zoomTowards";
+import "./photo-viewer.css";
 
 const AT_REST: Zoom = { scale: 1, x: 0, y: 0 };
 const MOST = 4;
@@ -31,13 +31,13 @@ const PhotoViewer = ({
   onClose,
   details,
   actions,
-  label = 'Photo',
+  label = "Photo",
 }: PhotoViewerProps) => {
   const [kept, setKept] = useState(index ?? 0);
   const [zoom, setZoom] = useState(AT_REST);
   const [swipe, setSwipe] = useState(0);
   const [moving, setMoving] = useState(false);
-  const [direction, setDirection] = useState<'on' | 'back'>('on');
+  const [direction, setDirection] = useState<"on" | "back">("on");
   const [info, setInfo] = useState(false);
   const [room, setRoom] = useState({ width: 0, height: 0 });
   const stage = useRef<HTMLDivElement>(null);
@@ -66,7 +66,7 @@ const PhotoViewer = ({
 
   if (index !== null && index !== kept) setKept(index);
   const shown = photos[index ?? kept];
-  const rtl = typeof document !== 'undefined' && document.documentElement.dir === 'rtl';
+  const rtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
 
   const fitted = (next: Zoom) => {
     const [box, pic] = [stage.current, picture.current];
@@ -88,7 +88,7 @@ const PhotoViewer = ({
   const go = (step: number) => {
     const next = (index ?? kept) + step;
     if (next < 0 || next >= photos.length) return;
-    setDirection(step > 0 ? 'on' : 'back');
+    setDirection(step > 0 ? "on" : "back");
     setZoom(AT_REST);
     onIndexChange(next);
   };
@@ -102,8 +102,8 @@ const PhotoViewer = ({
       if (near !== undefined) new Image().src = near.large ?? near.src;
     }
     strip.current
-      ?.querySelector('[data-current]')
-      ?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      ?.querySelector("[data-current]")
+      ?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
   }, [index, photos]);
 
   useEffect(() => {
@@ -130,8 +130,8 @@ const PhotoViewer = ({
         return fitted({ ...now, x: now.x - event.deltaX, y: now.y - event.deltaY });
       });
     };
-    box.addEventListener('wheel', wheel, { passive: false });
-    return () => box.removeEventListener('wheel', wheel);
+    box.addEventListener("wheel", wheel, { passive: false });
+    return () => box.removeEventListener("wheel", wheel);
   });
 
   const press = (event: PointerEvent<HTMLDivElement>) => {
@@ -176,10 +176,10 @@ const PhotoViewer = ({
       const keys: Record<string, () => void> = {
         ArrowLeft: () => go(rtl ? 1 : -1),
         ArrowRight: () => go(rtl ? -1 : 1),
-        '+': () => zoomBy(zoom.scale * 1.5),
-        '=': () => zoomBy(zoom.scale * 1.5),
-        '-': () => zoomBy(zoom.scale / 1.5),
-        '0': () => setZoom(AT_REST),
+        "+": () => zoomBy(zoom.scale * 1.5),
+        "=": () => zoomBy(zoom.scale * 1.5),
+        "-": () => zoomBy(zoom.scale / 1.5),
+        "0": () => setZoom(AT_REST),
         i: () => setInfo((open) => !open),
       };
       const act = keys[event.key];
@@ -187,8 +187,8 @@ const PhotoViewer = ({
       event.preventDefault();
       act();
     };
-    addEventListener('keydown', pressed, true);
-    return () => removeEventListener('keydown', pressed, true);
+    addEventListener("keydown", pressed, true);
+    return () => removeEventListener("keydown", pressed, true);
   });
 
   const at = index ?? kept;
@@ -229,7 +229,7 @@ const PhotoViewer = ({
                 <Button
                   variant="glass"
                   icon={zoom.scale > 1 ? SearchMinus : SearchPlus}
-                  label={zoom.scale > 1 ? 'Zoom out' : 'Zoom in'}
+                  label={zoom.scale > 1 ? "Zoom out" : "Zoom in"}
                   onClick={() => (zoom.scale > 1 ? setZoom(AT_REST) : zoomBy(DOUBLE_PRESS))}
                 />
                 {details === undefined ? null : (
@@ -280,7 +280,7 @@ const PhotoViewer = ({
                     backgroundImage:
                       shown.placeholder === undefined ? undefined : `url(${shown.placeholder})`,
                     transform: `translate(${zoom.x + swipe}px, ${zoom.y}px) scale(${zoom.scale})`,
-                    transition: moving ? 'none' : 'transform 0.25s var(--ease-out)',
+                    transition: moving ? "none" : "transform 0.25s var(--ease-out)",
                   }}
                 />
               </div>
@@ -317,10 +317,10 @@ const PhotoViewer = ({
                   tooltip={false}
                   aria-label={photo.alt}
                   aria-current={n === at || undefined}
-                  data-current={n === at ? '' : undefined}
+                  data-current={n === at ? "" : undefined}
                   className={photoViewerThumbStyles()}
                   onClick={() => {
-                    setDirection(n > at ? 'on' : 'back');
+                    setDirection(n > at ? "on" : "back");
                     setZoom(AT_REST);
                     onIndexChange(n);
                   }}
@@ -346,6 +346,6 @@ const PhotoViewer = ({
     </Dialog>
   );
 };
-PhotoViewer.displayName = 'PhotoViewer';
+PhotoViewer.displayName = "PhotoViewer";
 
 export { PhotoViewer };

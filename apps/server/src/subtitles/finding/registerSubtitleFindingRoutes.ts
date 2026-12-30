@@ -1,20 +1,20 @@
-import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
-import { refuseForTrouble } from '@ValenceServer/sources/refuseForTrouble';
-import type { RecordAudit } from '@ValenceServer/audit/RecordAudit';
+import { SETTINGS_FOLD_WITHIN_MS } from "@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import { refuseForTrouble } from "@ValenceServer/sources/refuseForTrouble";
+import type { RecordAudit } from "@ValenceServer/audit/RecordAudit";
 import {
   fetchSubtitleRoute,
   findSubtitlesRoute,
   readSubtitleFindingRoute,
   readSubtitleSetupRoute,
   saveSubtitleSetupRoute,
-} from '@ValenceServer/routes/SubtitleFindingRoute';
-import { refuse } from '@ValenceI18n/refuse';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
-import type { SubtitleFinder } from './SubtitleFinder';
+} from "@ValenceServer/routes/SubtitleFindingRoute";
+import { refuse } from "@ValenceI18n/refuse";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
+import type { SubtitleFinder } from "./SubtitleFinder";
 
-const MAY_NOT = refuse('common.thatIsForAdministrators');
+const MAY_NOT = refuse("common.thatIsForAdministrators");
 
 type SubtitleFindingRouteOptions = {
   recordAudit?: RecordAudit;
@@ -39,23 +39,23 @@ const registerSubtitleFindingRoutes = (
 ): void => {
   const mayFind = async (headers: Headers): Promise<boolean> =>
     isFromALinkedServer(headers) ||
-    (await requires(headers, 'media.subtitles')) ||
-    requires(headers, 'media.override');
+    (await requires(headers, "media.subtitles")) ||
+    requires(headers, "media.override");
 
   app.openapi(readSubtitleFindingRoute, async (context) => {
     if (!(await mayFind(context.req.raw.headers))) {
       return context.json(MAY_NOT, 403);
     }
 
-    const finding = await finder.finding(context.req.valid('param').id);
+    const finding = await finder.finding(context.req.valid("param").id);
 
     return finding === null
-      ? context.json(refuse('error.common.noSuchItem'), 404)
+      ? context.json(refuse("error.common.noSuchItem"), 404)
       : context.json(finding, 200);
   });
 
   app.openapi(readSubtitleSetupRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
       return context.json(MAY_NOT, 403);
     }
 
@@ -63,17 +63,17 @@ const registerSubtitleFindingRoutes = (
   });
 
   app.openapi(saveSubtitleSetupRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
       return context.json(MAY_NOT, 403);
     }
 
-    const saved = await finder.change(context.req.valid('json'));
+    const saved = await finder.change(context.req.valid("json"));
 
     await recordAudit?.(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'subtitles' },
+      { settings: "subtitles" },
       {
         foldWithinMs: SETTINGS_FOLD_WITHIN_MS,
       },
@@ -88,11 +88,11 @@ const registerSubtitleFindingRoutes = (
     }
 
     const { value: found, trouble } = await troubleWatch.during(() =>
-      finder.search(context.req.valid('param').id, context.req.valid('query').language),
+      finder.search(context.req.valid("param").id, context.req.valid("query").language),
     );
 
     if (found === null) {
-      return context.json(refuse('error.common.noSuchItem'), 404);
+      return context.json(refuse("error.common.noSuchItem"), 404);
     }
 
     return found.subtitles.length === 0 && trouble !== null
@@ -105,26 +105,26 @@ const registerSubtitleFindingRoutes = (
       return context.json(MAY_NOT, 403);
     }
 
-    const fetched = await finder.fetch(context.req.valid('param').id, context.req.valid('json'));
+    const fetched = await finder.fetch(context.req.valid("param").id, context.req.valid("json"));
 
     switch (fetched.kind) {
-      case 'fetched':
+      case "fetched":
         return context.json({ name: fetched.name }, 200);
-      case 'absent':
-        return context.json(refuse('error.common.noSuchItem'), 404);
-      case 'notSetUp':
-        return context.json(refuse('error.subtitles.noKeyIsSavedForThatSite'), 400);
-      case 'otherEpisode':
-        return context.json(refuse('error.subtitles.thatDownloadIsForAnotherEpisode'), 502);
-      case 'unavailable':
-        return context.json(refuse('error.subtitles.theSiteWouldNotGiveIt'), 502);
-      case 'readOnly':
-      case 'denied':
-        return context.json(refuse('error.subtitles.valenceMayNotWriteBesideIt'), 403);
-      case 'notAllowed':
-        return context.json(refuse('error.linking.yourServerMayNotFindSubtitlesHere'), 403);
-      case 'failed':
-        return context.json(refuse('error.subtitles.theSubtitleCouldNotBeKept'), 502);
+      case "absent":
+        return context.json(refuse("error.common.noSuchItem"), 404);
+      case "notSetUp":
+        return context.json(refuse("error.subtitles.noKeyIsSavedForThatSite"), 400);
+      case "otherEpisode":
+        return context.json(refuse("error.subtitles.thatDownloadIsForAnotherEpisode"), 502);
+      case "unavailable":
+        return context.json(refuse("error.subtitles.theSiteWouldNotGiveIt"), 502);
+      case "readOnly":
+      case "denied":
+        return context.json(refuse("error.subtitles.valenceMayNotWriteBesideIt"), 403);
+      case "notAllowed":
+        return context.json(refuse("error.linking.yourServerMayNotFindSubtitlesHere"), 403);
+      case "failed":
+        return context.json(refuse("error.subtitles.theSubtitleCouldNotBeKept"), 502);
     }
   });
 };

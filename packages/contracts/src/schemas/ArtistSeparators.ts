@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const ARTIST_SEPARATORS = ['listed', 'ampersands', 'ampersandsAndCommas'] as const;
+const ARTIST_SEPARATORS = ["listed", "ampersands", "ampersandsAndCommas"] as const;
 
 const ArtistSeparatorsSchema = z.enum(ARTIST_SEPARATORS);
 

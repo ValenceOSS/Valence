@@ -1,5 +1,5 @@
-import { userEvent } from '@testing-library/react-native';
-import type { RenderResult } from '@testing-library/react-native';
+import { userEvent } from "@testing-library/react-native";
+import type { RenderResult } from "@testing-library/react-native";
 
 /**
  * Presses a PIN's digits one after another on the pad of digits drawn, as the remote would.
@@ -9,7 +9,7 @@ import type { RenderResult } from '@testing-library/react-native';
  */
 const pressThePin = async (drawn: RenderResult, digits: string): Promise<void> => {
   for (const digit of digits) {
-    await userEvent.press(drawn.getByRole('button', { name: digit }));
+    await userEvent.press(drawn.getByRole("button", { name: digit }));
   }
 };
 

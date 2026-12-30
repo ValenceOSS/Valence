@@ -1,13 +1,13 @@
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { Info as InfoIcon, TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react/fill';
-import type { ConcernTone } from '@ValenceScreens/components/AdminArea/collectConcerns';
-import type { ConcernMarkProps } from './ConcernMark.types';
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Info as InfoIcon, TriangleAlert as TriangleAlertIcon } from "@keyline-icons/react/fill";
+import type { ConcernTone } from "@ValenceScreens/components/AdminArea/collectConcerns";
+import type { ConcernMarkProps } from "./ConcernMark.types";
 
 const TONE_CLASSES: Record<ConcernTone, string> = {
-  broken: 'text-error',
-  attention: 'text-busy',
-  setup: 'text-muted',
+  broken: "text-error",
+  attention: "text-busy",
+  setup: "text-muted",
 };
 
 /**
@@ -18,11 +18,11 @@ const TONE_CLASSES: Record<ConcernTone, string> = {
  * @param className - Extra classes for the caller's own layout.
  */
 const ConcernMark = ({ tone, className }: ConcernMarkProps) => (
-  <span className={cn('shrink-0', TONE_CLASSES[tone], className)}>
-    <Icon of={tone === 'setup' ? InfoIcon : TriangleAlertIcon} size={16} />
+  <span className={cn("shrink-0", TONE_CLASSES[tone], className)}>
+    <Icon of={tone === "setup" ? InfoIcon : TriangleAlertIcon} size={16} />
   </span>
 );
 
-ConcernMark.displayName = 'ConcernMark';
+ConcernMark.displayName = "ConcernMark";
 
 export { ConcernMark };

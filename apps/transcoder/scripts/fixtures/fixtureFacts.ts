@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const SideDataSchema = z.object({
   side_data_type: z.string().optional(),
@@ -40,8 +40,8 @@ type FixtureFacts = {
   videoCodec: string;
   hasMasteringDisplay: boolean;
   bitDepth: number;
-  range: 'SDR' | 'HDR10' | 'HLG';
-  scan: 'progressive' | 'interlaced';
+  range: "SDR" | "HDR10" | "HLG";
+  scan: "progressive" | "interlaced";
   audioCodec: string;
   audioChannels: number;
   audioSampleRate: number;
@@ -55,9 +55,9 @@ type FixtureFacts = {
   startSeconds: number;
 };
 
-const TRANSFER_RANGES: Record<string, FixtureFacts['range']> = {
-  smpte2084: 'HDR10',
-  'arib-std-b67': 'HLG',
+const TRANSFER_RANGES: Record<string, FixtureFacts["range"]> = {
+  smpte2084: "HDR10",
+  "arib-std-b67": "HLG",
 };
 
 /**
@@ -77,43 +77,43 @@ const TRANSFER_RANGES: Record<string, FixtureFacts['range']> = {
 const fixtureFacts = (json: string): FixtureFacts => {
   const probe = ProbeSchema.parse(JSON.parse(json));
 
-  const video = probe.streams.find((stream) => stream.codec_type === 'video');
-  const audioStreams = probe.streams.filter((stream) => stream.codec_type === 'audio');
+  const video = probe.streams.find((stream) => stream.codec_type === "video");
+  const audioStreams = probe.streams.filter((stream) => stream.codec_type === "audio");
   const audio = audioStreams[0];
 
-  const [numerator = '0', denominator = '1'] = (video?.r_frame_rate ?? '0/1').split('/');
+  const [numerator = "0", denominator = "1"] = (video?.r_frame_rate ?? "0/1").split("/");
   const rotationSide = (video?.side_data_list ?? []).find(
     (entry) => entry.rotation !== undefined,
   )?.rotation;
   const tags = video?.tags ?? {};
-  const rotationKey = Object.keys(tags).find((key) => key.toLowerCase() === 'rotate');
-  const rotationTag = Number(rotationKey === undefined ? '0' : (tags[rotationKey] ?? '0'));
+  const rotationKey = Object.keys(tags).find((key) => key.toLowerCase() === "rotate");
+  const rotationTag = Number(rotationKey === undefined ? "0" : (tags[rotationKey] ?? "0"));
 
-  const pixelFormat = video?.pix_fmt ?? '';
-  const fieldOrder = video?.field_order ?? 'progressive';
+  const pixelFormat = video?.pix_fmt ?? "";
+  const fieldOrder = video?.field_order ?? "progressive";
 
   const sideData = [
     ...(video?.side_data_list ?? []),
     ...probe.frames.flatMap((frame) => frame.side_data_list ?? []),
-  ].map((entry) => entry.side_data_type ?? '');
+  ].map((entry) => entry.side_data_type ?? "");
 
   return {
-    videoCodec: video?.codec_name ?? '',
-    hasMasteringDisplay: sideData.includes('Mastering display metadata'),
-    bitDepth: pixelFormat.includes('10') ? 10 : 8,
-    range: TRANSFER_RANGES[video?.color_transfer ?? ''] ?? 'SDR',
-    scan: fieldOrder === 'progressive' || fieldOrder === '' ? 'progressive' : 'interlaced',
-    audioCodec: audio?.codec_name ?? '',
+    videoCodec: video?.codec_name ?? "",
+    hasMasteringDisplay: sideData.includes("Mastering display metadata"),
+    bitDepth: pixelFormat.includes("10") ? 10 : 8,
+    range: TRANSFER_RANGES[video?.color_transfer ?? ""] ?? "SDR",
+    scan: fieldOrder === "progressive" || fieldOrder === "" ? "progressive" : "interlaced",
+    audioCodec: audio?.codec_name ?? "",
     audioChannels: audio?.channels ?? 0,
-    audioSampleRate: Number(audio?.sample_rate ?? '0'),
+    audioSampleRate: Number(audio?.sample_rate ?? "0"),
     audioTrackCount: audioStreams.length,
     width: video?.width ?? 0,
     height: video?.height ?? 0,
     frameRate: Math.round(Number(numerator) / Math.max(1, Number(denominator))),
     level: video?.level ?? 0,
-    pixelAspect: (video?.sample_aspect_ratio ?? '1:1').replace(':', '/'),
+    pixelAspect: (video?.sample_aspect_ratio ?? "1:1").replace(":", "/"),
     rotationDegrees: Math.abs(rotationSide ?? rotationTag),
-    startSeconds: Math.round(Number(probe.format.start_time ?? '0')),
+    startSeconds: Math.round(Number(probe.format.start_time ?? "0")),
   };
 };
 

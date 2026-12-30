@@ -1,16 +1,16 @@
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { LETTER_FONTS } from '@ValenceContracts/schemas/LetterFont';
-import { profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
-import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoice';
-import { facePaint } from '@ValenceClient/profiles/facePaint';
-import { PROFILE_GRADIENTS } from '@ValenceClient/profiles/PROFILE_GRADIENTS';
-import { LETTER_FONT_LOOKS } from '@ValenceScreens/library/LETTER_FONT_LOOKS';
-import { FaceLetter } from '@ValenceScreens/components/FaceLetter/FaceLetter';
-import type { LetterStudioProps } from './LetterStudio.types';
-import { t } from '@ValenceI18n/t';
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { LETTER_FONTS } from "@ValenceContracts/schemas/LetterFont";
+import { profileInitial } from "@ValenceContracts/schemas/ViewerProfile";
+import { ColourChoice } from "@ValenceScreens/components/ColourChoice/ColourChoice";
+import { facePaint } from "@ValenceClient/profiles/facePaint";
+import { PROFILE_GRADIENTS } from "@ValenceClient/profiles/PROFILE_GRADIENTS";
+import { LETTER_FONT_LOOKS } from "@ValenceScreens/library/LETTER_FONT_LOOKS";
+import { FaceLetter } from "@ValenceScreens/components/FaceLetter/FaceLetter";
+import type { LetterStudioProps } from "./LetterStudio.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The plainest face: the first letter of the name. On the picture step, the fonts it can be set in,
@@ -41,11 +41,11 @@ const LetterStudio = ({
     ({ from, to }) => from === colour && to === colourTo,
   );
 
-  return step === 'picture' ? (
-    <Section title={t('common.font')}>
+  return step === "picture" ? (
+    <Section title={t("common.font")}>
       <RadioGroup
         look="cards"
-        label={t('common.font')}
+        label={t("common.font")}
         hideLabel
         value={font}
         onValueChange={(next) => {
@@ -68,8 +68,8 @@ const LetterStudio = ({
                 <span
                   style={{ ...paint.style, fontFamily: look.family, fontWeight: look.weight }}
                   className={cn(
-                    'flex items-center justify-center text-2xl',
-                    paint.ink === 'dark' ? 'text-void' : 'text-mist',
+                    "flex items-center justify-center text-2xl",
+                    paint.ink === "dark" ? "text-void" : "text-mist",
                   )}
                 >
                   <FaceLetter
@@ -86,19 +86,19 @@ const LetterStudio = ({
     </Section>
   ) : (
     <>
-      <Section title={t('common.colour')}>
+      <Section title={t("common.colour")}>
         <ColourChoice
-          label={t('common.colour')}
-          value={colourTo === null ? colour : ''}
+          label={t("common.colour")}
+          value={colourTo === null ? colour : ""}
           onChange={onColour}
         />
       </Section>
 
-      <Section title={t('screens.faceEditor.letterStudio.gradient')}>
+      <Section title={t("screens.faceEditor.letterStudio.gradient")}>
         <div className="flex flex-wrap items-center gap-2.5">
           <RadioGroup
             look="swatches"
-            label={t('screens.faceEditor.letterStudio.gradient')}
+            label={t("screens.faceEditor.letterStudio.gradient")}
             hideLabel
             value={
               colourTo === null
@@ -125,8 +125,8 @@ const LetterStudio = ({
           </RadioGroup>
 
           <ColourChoice
-            label={t('screens.faceEditor.letterStudio.whereTheGradientEnds')}
-            value={colourTo === null || isReadyGradient ? '' : colourTo}
+            label={t("screens.faceEditor.letterStudio.whereTheGradientEnds")}
+            value={colourTo === null || isReadyGradient ? "" : colourTo}
             isCompact
             onChange={(to) => {
               onGradient(colour, to);
@@ -138,6 +138,6 @@ const LetterStudio = ({
   );
 };
 
-LetterStudio.displayName = 'LetterStudio';
+LetterStudio.displayName = "LetterStudio";
 
 export { LetterStudio };

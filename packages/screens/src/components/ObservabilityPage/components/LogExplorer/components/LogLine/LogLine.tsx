@@ -1,22 +1,22 @@
-import { MoreVertical as MoreVerticalIcon } from '@keyline-icons/react/fill';
-import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { LogLevelBadge } from '@ValenceScreens/components/LogLevelBadge/LogLevelBadge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { describeLogTime } from '@ValenceClient/admin/describeLogTime';
-import { logFilterId } from '@ValenceClient/admin/logViewSelection';
-import { describeLogLevel } from '@ValenceScreens/admin/describeLogLevel';
-import type { LogLineProps } from './LogLine.types';
-import { t } from '@ValenceI18n/t';
+import { MoreVertical as MoreVerticalIcon } from "@keyline-icons/react/fill";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { LogLevelBadge } from "@ValenceScreens/components/LogLevelBadge/LogLevelBadge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { describeLogTime } from "@ValenceClient/admin/describeLogTime";
+import { logFilterId } from "@ValenceClient/admin/logViewSelection";
+import { describeLogLevel } from "@ValenceScreens/admin/describeLogLevel";
+import type { LogLineProps } from "./LogLine.types";
+import { t } from "@ValenceI18n/t";
 
 const CONTEXT_FIELDS = [
-  ['jobId', 'job', t('common.job')],
-  ['jobKind', 'kind', t('screens.logExplorer.logLine.kindOfJob')],
-  ['libraryId', 'library', t('common.library')],
-  ['mediaId', 'media', t('common.media')],
-  ['sessionId', 'session', t('common.session')],
-  ['requestId', 'request', t('common.request')],
+  ["jobId", "job", t("common.job")],
+  ["jobKind", "kind", t("screens.logExplorer.logLine.kindOfJob")],
+  ["libraryId", "library", t("common.library")],
+  ["mediaId", "media", t("common.media")],
+  ["sessionId", "session", t("common.session")],
+  ["requestId", "request", t("common.request")],
 ] as const;
 
 const SHORT = 8;
@@ -64,14 +64,14 @@ const LogLine = ({
   return (
     <li
       className={cn(
-        'rounded-lg transition-colors duration-150 hover:bg-wash',
+        "rounded-lg transition-colors duration-150 hover:bg-wash",
         isExpanded
-          ? 'bg-wash'
-          : record.level === 'error'
-            ? 'bg-error/[0.06]'
-            : record.level === 'warn'
-              ? 'bg-warning/[0.06]'
-              : '',
+          ? "bg-wash"
+          : record.level === "error"
+            ? "bg-error/[0.06]"
+            : record.level === "warn"
+              ? "bg-warning/[0.06]"
+              : "",
       )}
     >
       <div className="flex items-start">
@@ -87,7 +87,7 @@ const LogLine = ({
             <time className="w-28 shrink-0 tabular-nums text-text">
               {describeLogTime(record.atMs)}
               <span className="text-muted">
-                .{(record.atMs % 1000).toString().padStart(3, '0')}
+                .{(record.atMs % 1000).toString().padStart(3, "0")}
               </span>
             </time>
           ) : null}
@@ -100,8 +100,8 @@ const LogLine = ({
 
           <span
             className={cn(
-              'min-w-0 flex-1 text-text',
-              isWrapped || isExpanded ? 'whitespace-pre-wrap break-words' : 'truncate',
+              "min-w-0 flex-1 text-text",
+              isWrapped || isExpanded ? "whitespace-pre-wrap break-words" : "truncate",
             )}
           >
             {record.message}
@@ -115,7 +115,7 @@ const LogLine = ({
         </Button>
 
         <GroupedMenu
-          label={t('screens.logExplorer.logLine.actionsForThisLine')}
+          label={t("screens.logExplorer.logLine.actionsForThisLine")}
           size="sm"
           align="end"
           icon={MoreVerticalIcon}
@@ -123,37 +123,37 @@ const LogLine = ({
             {
               items: [
                 {
-                  id: 'open',
-                  label: t('screens.logExplorer.logLine.showLogDetails'),
+                  id: "open",
+                  label: t("screens.logExplorer.logLine.showLogDetails"),
                   onChoose: onOpen,
                 },
                 {
-                  id: 'copy',
-                  label: t('screens.logExplorer.logLine.copyLogLine'),
+                  id: "copy",
+                  label: t("screens.logExplorer.logLine.copyLogLine"),
                   onChoose: onCopy,
                 },
               ],
             },
             {
-              name: t('screens.logExplorer.logLine.narrowTheLogTo'),
+              name: t("screens.logExplorer.logLine.narrowTheLogTo"),
               items: [
                 {
-                  id: 'level',
-                  label: t('screens.logExplorer.logLine.onlyLevelLines', { level: record.level }),
+                  id: "level",
+                  label: t("screens.logExplorer.logLine.onlyLevelLines", { level: record.level }),
                   onChoose: () => {
-                    onFilter(logFilterId('level', record.level));
+                    onFilter(logFilterId("level", record.level));
                   },
                 },
                 {
-                  id: 'source',
-                  label: t('screens.logExplorer.logLine.onlySource', { source: record.source }),
+                  id: "source",
+                  label: t("screens.logExplorer.logLine.onlySource", { source: record.source }),
                   onChoose: () => {
-                    onFilter(logFilterId('source', record.source));
+                    onFilter(logFilterId("source", record.source));
                   },
                 },
                 ...context.map(({ key, name, value }) => ({
                   id: key,
-                  label: `${name} ${key === 'kind' ? describeKind(value) : value.length <= SHORT ? value : `${value.slice(0, SHORT)}…`}`,
+                  label: `${name} ${key === "kind" ? describeKind(value) : value.length <= SHORT ? value : `${value.slice(0, SHORT)}…`}`,
                   onChoose: () => {
                     onFilter(logFilterId(key, value));
                   },
@@ -166,8 +166,8 @@ const LogLine = ({
                   {
                     items: [
                       {
-                        id: 'trace',
-                        label: t('screens.logExplorer.logLine.traceThisJob'),
+                        id: "trace",
+                        label: t("screens.logExplorer.logLine.traceThisJob"),
                         onChoose: () => {
                           onTrace(jobId);
                         },
@@ -188,13 +188,13 @@ const LogLine = ({
           )}
 
           {context.length === 0 ? null : (
-            <ul aria-label={t('common.source')} className="flex flex-wrap gap-1.5">
+            <ul aria-label={t("common.source")} className="flex flex-wrap gap-1.5">
               {context.map(({ key, name, value }) => (
                 <li key={key}>
                   <Button
                     variant="secondary"
                     size="xs"
-                    aria-label={t('screens.logExplorer.logLine.narrowTheLogToNameValue', {
+                    aria-label={t("screens.logExplorer.logLine.narrowTheLogToNameValue", {
                       name,
                       value,
                     })}
@@ -202,9 +202,9 @@ const LogLine = ({
                       onFilter(logFilterId(key, value));
                     }}
                   >
-                    <span className="text-muted">{name}</span>{' '}
-                    <span className={key === 'kind' ? '' : 'font-mono'}>
-                      {key === 'kind' ? describeKind(value) : value}
+                    <span className="text-muted">{name}</span>{" "}
+                    <span className={key === "kind" ? "" : "font-mono"}>
+                      {key === "kind" ? describeKind(value) : value}
                     </span>
                   </Button>
                 </li>
@@ -217,6 +217,6 @@ const LogLine = ({
   );
 };
 
-LogLine.displayName = 'LogLine';
+LogLine.displayName = "LogLine";
 
 export { LogLine };

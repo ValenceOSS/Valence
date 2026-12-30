@@ -1,6 +1,6 @@
-import { ChevronLeft as ChevronLeftIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import type { ArtworkBackButtonProps } from './ArtworkBackButton.types';
+import { ChevronLeft as ChevronLeftIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import type { ArtworkBackButtonProps } from "./ArtworkBackButton.types";
 
 /**
  * Goes back from a dialog to the one it was opened from, as a glass button over the picture where
@@ -13,6 +13,6 @@ const ArtworkBackButton = ({ label, onBack }: ArtworkBackButtonProps) => (
   <Button variant="glass" size="lg" icon={ChevronLeftIcon} label={label} onClick={onBack} />
 );
 
-ArtworkBackButton.displayName = 'ArtworkBackButton';
+ArtworkBackButton.displayName = "ArtworkBackButton";
 
 export { ArtworkBackButton };

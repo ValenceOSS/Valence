@@ -1,4 +1,4 @@
-import type { RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
+import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * A series' episodes numbered by what somebody chooses among: its seasons, or for anime its cours,
@@ -7,9 +7,9 @@ import type { RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
  * @param catalogue - The episodes, and the cours of anime.
  * @returns The episodes, each under the season or cour it is chosen by.
  */
-const episodesByChoice = <Episode extends RequestCatalogue['episodes'][number]>(catalogue: {
+const episodesByChoice = <Episode extends RequestCatalogue["episodes"][number]>(catalogue: {
   episodes: readonly Episode[];
-  anime?: RequestCatalogue['anime'];
+  anime?: RequestCatalogue["anime"];
 }): Episode[] => {
   const anime = catalogue.anime ?? null;
 

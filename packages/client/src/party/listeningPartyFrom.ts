@@ -1,6 +1,6 @@
-import { partyAllows, powersOf } from '@ValenceContracts/schemas/WatchParty';
-import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
-import type { ListeningParty } from './listeningParty';
+import { partyAllows, powersOf } from "@ValenceContracts/schemas/WatchParty";
+import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
+import type { ListeningParty } from "./listeningParty";
 
 /**
  * The listening party this window is in, read out of whichever party it is in, with what it may do
@@ -12,23 +12,23 @@ import type { ListeningParty } from './listeningParty';
  * @returns The listening party, or nothing.
  */
 const listeningPartyFrom = (
-  watchParty: Pick<WatchPartyState, 'party' | 'meConnectionId' | 'send'>,
+  watchParty: Pick<WatchPartyState, "party" | "meConnectionId" | "send">,
 ): ListeningParty | null => {
   const { party, meConnectionId, send } = watchParty;
 
-  if (party?.kind !== 'listen') {
+  if (party?.kind !== "listen") {
     return null;
   }
 
   const role =
-    party.members.find((member) => member.connectionId === meConnectionId)?.role ?? 'guest';
+    party.members.find((member) => member.connectionId === meConnectionId)?.role ?? "guest";
 
   return {
     party,
-    hostName: party.members.find((member) => member.role === 'host')?.name ?? null,
-    mayChoose: powersOf(role).includes('changeWhatIsPlaying'),
-    mayPlayPause: partyAllows(party, role, { kind: 'play', atSeconds: 0 }),
-    maySeek: partyAllows(party, role, { kind: 'seek', atSeconds: 0 }),
+    hostName: party.members.find((member) => member.role === "host")?.name ?? null,
+    mayChoose: powersOf(role).includes("changeWhatIsPlaying"),
+    mayPlayPause: partyAllows(party, role, { kind: "play", atSeconds: 0 }),
+    maySeek: partyAllows(party, role, { kind: "seek", atSeconds: 0 }),
     send,
   };
 };

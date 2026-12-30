@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { keepFoundSubtitle } from '@ValenceClient/library/keepFoundSubtitle';
-import { findSubtitles } from '@ValenceClient/library/findSubtitles';
-import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
-import { notify } from '@ValenceUI/notify';
-import { t } from '@ValenceI18n/t';
-import { languageName } from '@ValenceClient/playback/languageName';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { keepFoundSubtitle } from "@ValenceClient/library/keepFoundSubtitle";
+import { findSubtitles } from "@ValenceClient/library/findSubtitles";
+import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
+import { notify } from "@ValenceUI/notify";
+import { t } from "@ValenceI18n/t";
+import { languageName } from "@ValenceClient/playback/languageName";
 
 /**
  * The subtitle languages a title could have fetched for it from the sites the server has keys for,
@@ -28,7 +28,7 @@ const useSubtitleFetching = (
 ) => {
   const setup = useQuery({ ...adminQueries.subtitleSetup(), retry: false, enabled: isAllowed });
   const [fetching, setFetching] = useState<string | null>(null);
-  const held = new Set(tracks.map((track) => languageName(track.language ?? '').toLowerCase()));
+  const held = new Set(tracks.map((track) => languageName(track.language ?? "").toLowerCase()));
   const offered = !isAllowed
     ? []
     : (setup.data?.languages ?? [])
@@ -44,7 +44,7 @@ const useSubtitleFetching = (
 
       if (best === undefined) {
         notify.failed(
-          t('screens.playback.useSubtitleFetching.noneFound', { language: languageName(code) }),
+          t("screens.playback.useSubtitleFetching.noneFound", { language: languageName(code) }),
         );
 
         return;
@@ -56,7 +56,7 @@ const useSubtitleFetching = (
         tracks,
       );
 
-      if (kept.kind === 'refused') {
+      if (kept.kind === "refused") {
         notify.failed(kept.problem);
 
         return;
@@ -67,7 +67,7 @@ const useSubtitleFetching = (
       }
     } catch {
       notify.failed(
-        t('screens.playback.useSubtitleFetching.couldNotFetch', { language: languageName(code) }),
+        t("screens.playback.useSubtitleFetching.couldNotFetch", { language: languageName(code) }),
       );
     } finally {
       setFetching(null);

@@ -1,7 +1,7 @@
-import { createHash } from 'node:crypto';
-import { z } from 'zod';
-import type { Pool } from 'mysql2/promise';
-import type { LockSession } from '@ValenceServer/jobs/createDatabaseWorkLock';
+import { createHash } from "node:crypto";
+import { z } from "zod";
+import type { Pool } from "mysql2/promise";
+import type { LockSession } from "@ValenceServer/jobs/createDatabaseWorkLock";
 
 const ANSWER = z.tuple([
   z.tuple([z.object({ locked: z.coerce.number().nullable() })]),
@@ -14,7 +14,7 @@ const ANSWER = z.tuple([
  * @param key - What is being locked.
  * @returns The lock's name.
  */
-const lockName = (key: string): string => `valence:${createHash('sha1').update(key).digest('hex')}`;
+const lockName = (key: string): string => `valence:${createHash("sha1").update(key).digest("hex")}`;
 
 /**
  * Checks a connection out of the pool to hold library locks on, as MySQL named locks, which belong
@@ -28,10 +28,10 @@ const openLockSession = async (pool: Pool): Promise<LockSession> => {
 
   return {
     take: async (key) =>
-      ANSWER.parse(await connection.query('select get_lock(?, 0) as locked', [lockName(key)]))[0][0]
+      ANSWER.parse(await connection.query("select get_lock(?, 0) as locked", [lockName(key)]))[0][0]
         .locked === 1,
     release: async (key) => {
-      await connection.query('select release_lock(?) as released', [lockName(key)]);
+      await connection.query("select release_lock(?) as released", [lockName(key)]);
     },
     on: (event, listener) => {
       connection.on(event, listener);

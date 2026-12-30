@@ -1,4 +1,4 @@
-import { EVENT_PERMISSIONS } from '@ValenceSDK/manifest/EVENT_PERMISSIONS';
+import { EVENT_PERMISSIONS } from "@ValenceSDK/manifest/EVENT_PERMISSIONS";
 
 /**
  * Whether an event is about somebody watching, listening, or opening or leaving Valence.
@@ -8,7 +8,7 @@ import { EVENT_PERMISSIONS } from '@ValenceSDK/manifest/EVENT_PERMISSIONS';
  */
 const isAboutViewing = (topic: string): boolean =>
   Object.entries(EVENT_PERMISSIONS).some(
-    ([each, permission]) => each === topic && permission === 'viewing',
+    ([each, permission]) => each === topic && permission === "viewing",
   );
 
 export { isAboutViewing };

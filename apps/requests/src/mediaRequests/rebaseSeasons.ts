@@ -1,9 +1,9 @@
-import { highestSeasonOf } from '@ValenceRequests/mediaRequests/highestSeasonOf';
-import { isSeasonWanted } from '@ValenceRequests/mediaRequests/isSeasonWanted';
-import type { CatalogueEpisode } from '@ValenceContracts/schemas/MediaRequest';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import { highestSeasonOf } from "@ValenceRequests/mediaRequests/highestSeasonOf";
+import { isSeasonWanted } from "@ValenceRequests/mediaRequests/isSeasonWanted";
+import type { CatalogueEpisode } from "@ValenceContracts/schemas/MediaRequest";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
-type SeasonChoice = Pick<MediaRequestRecord, 'seasons' | 'followsNewSeasons' | 'followsAfter'>;
+type SeasonChoice = Pick<MediaRequestRecord, "seasons" | "followsNewSeasons" | "followsAfter">;
 
 /**
  * What a series request wants, said against the seasons the catalogue lists now: every season it
@@ -18,7 +18,7 @@ type SeasonChoice = Pick<MediaRequestRecord, 'seasons' | 'followsNewSeasons' | '
  */
 const rebaseSeasons = (
   request: SeasonChoice,
-  episodes: readonly Pick<CatalogueEpisode, 'season'>[],
+  episodes: readonly Pick<CatalogueEpisode, "season">[],
 ): SeasonChoice => {
   const listed = [...new Set(episodes.map((episode) => episode.season))];
 

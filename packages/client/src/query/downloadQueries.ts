@@ -1,8 +1,8 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchDownloads, fetchHoldings } from '@ValenceClient/downloads/fetchDownloads';
-import { refreshWhilePreparing } from '@ValenceClient/downloads/refreshWhilePreparing';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchDownloads, fetchHoldings } from "@ValenceClient/downloads/fetchDownloads";
+import { refreshWhilePreparing } from "@ValenceClient/downloads/refreshWhilePreparing";
 
-const DOWNLOADS = ['downloads'] as const;
+const DOWNLOADS = ["downloads"] as const;
 
 /**
  * Everything this viewer has asked to have prepared.
@@ -15,7 +15,7 @@ const DOWNLOADS = ['downloads'] as const;
  */
 const all = () =>
   queryOptions({
-    queryKey: [...DOWNLOADS, 'all'],
+    queryKey: [...DOWNLOADS, "all"],
     queryFn: () => fetchDownloads(),
     refetchInterval: (query) => refreshWhilePreparing(query.state.data),
   });
@@ -27,7 +27,7 @@ const all = () =>
  */
 const holdings = () =>
   queryOptions({
-    queryKey: [...DOWNLOADS, 'holdings'],
+    queryKey: [...DOWNLOADS, "holdings"],
     queryFn: () => fetchHoldings(),
   });
 

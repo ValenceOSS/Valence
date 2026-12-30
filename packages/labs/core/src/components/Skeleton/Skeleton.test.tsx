@@ -1,15 +1,15 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { Skeleton } from './Skeleton';
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { Skeleton } from "./Skeleton";
 
-describe('Skeleton', () => {
-  it('says what is loading when it has a label', () => {
+describe("Skeleton", () => {
+  it("says what is loading when it has a label", () => {
     render(<Skeleton label="Loading films" />);
-    expect(screen.getByRole('status', { name: 'Loading films' })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Loading films" })).toBeInTheDocument();
   });
 
-  it('is hidden from readers without one', () => {
+  it("is hidden from readers without one", () => {
     const { container } = render(<Skeleton shape="text" lines={3} />);
-    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+    expect(container.firstElementChild).toHaveAttribute("aria-hidden", "true");
   });
 });

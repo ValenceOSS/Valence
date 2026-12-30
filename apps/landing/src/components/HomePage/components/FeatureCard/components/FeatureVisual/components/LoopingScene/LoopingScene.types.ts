@@ -1,6 +1,6 @@
-import type { ComponentType } from 'react';
+import type { ComponentType } from "react";
 
-type SceneAnchor = 'left' | 'right' | 'centre';
+type SceneAnchor = "left" | "right" | "centre";
 
 type LoopingSceneProps = {
   scene: ComponentType;

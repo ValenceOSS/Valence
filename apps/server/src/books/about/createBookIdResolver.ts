@@ -1,6 +1,6 @@
-import { titleWordsOf } from '@ValenceServer/books/matching/titleWordsOf';
-import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
-import { AUDIBLE_BOOK_ID_PREFIX } from '@ValenceContracts/constants/AUDIBLE_BOOK_ID_PREFIX';
+import { titleWordsOf } from "@ValenceServer/books/matching/titleWordsOf";
+import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
+import { AUDIBLE_BOOK_ID_PREFIX } from "@ValenceContracts/constants/AUDIBLE_BOOK_ID_PREFIX";
 
 type NamedBook = { title: string; author: string | null };
 
@@ -10,7 +10,7 @@ type BookIdSources = {
   searchOpenLibrary: (query: string) => Promise<OpenLibraryBook[]>;
 };
 
-const HARDCOVER = 'hardcover:';
+const HARDCOVER = "hardcover:";
 
 /**
  * Turns the name a row of books gave a book it took from Audible or Hardcover — `asin:…` or
@@ -42,7 +42,7 @@ const createBookIdResolver =
 
     const wanted = titleWordsOf(named.title);
     const found = await sources.searchOpenLibrary(
-      [named.title, named.author ?? ''].join(' ').trim(),
+      [named.title, named.author ?? ""].join(" ").trim(),
     );
 
     return found.find((book) => titleWordsOf(book.title) === wanted)?.openLibraryId ?? null;

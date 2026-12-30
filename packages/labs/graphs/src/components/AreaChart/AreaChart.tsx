@@ -1,15 +1,15 @@
-import { AxisBottom, AxisLeft } from '@visx/axis';
-import { GridRows } from '@visx/grid';
-import { Group } from '@visx/group';
-import { ParentSize } from '@visx/responsive';
-import { scaleLinear, scalePoint } from '@visx/scale';
-import { AreaClosed, LinePath } from '@visx/shape';
-import { useId, useRef, useState, type PointerEvent } from 'react';
-import { TooltipAt } from '@ValenceLabs/core/components/TooltipAt/TooltipAt';
-import type { ChartProps } from '@ValenceLabs/graphs/components/Chart/Chart.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { chartStyles } from '@ValenceLabs/graphs/components/Chart/chartStyles';
-import { chartAxisStyles } from '@ValenceLabs/graphs/components/Chart/chartAxisStyles';
+import { AxisBottom, AxisLeft } from "@visx/axis";
+import { GridRows } from "@visx/grid";
+import { Group } from "@visx/group";
+import { ParentSize } from "@visx/responsive";
+import { scaleLinear, scalePoint } from "@visx/scale";
+import { AreaClosed, LinePath } from "@visx/shape";
+import { useId, useRef, useState, type PointerEvent } from "react";
+import { TooltipAt } from "@ValenceLabs/core/components/TooltipAt/TooltipAt";
+import type { ChartProps } from "@ValenceLabs/graphs/components/Chart/Chart.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { chartStyles } from "@ValenceLabs/graphs/components/Chart/chartStyles";
+import { chartAxisStyles } from "@ValenceLabs/graphs/components/Chart/chartAxisStyles";
 
 const EDGE = { top: 12, right: 8, bottom: 28, left: 44 };
 
@@ -18,7 +18,7 @@ const AreaChart = ({
   label,
   data,
   format = (v) => v.toLocaleString(),
-  tone = 'accent',
+  tone = "accent",
   height = 220,
   max,
   ticks = 4,
@@ -44,7 +44,7 @@ const AreaChart = ({
             range: [tall, 0],
             nice: true,
           });
-          const at = (i: number) => across(data[i]?.label ?? '') ?? 0;
+          const at = (i: number) => across(data[i]?.label ?? "") ?? 0;
           const point = on === null ? undefined : data[on];
           const move = (event: PointerEvent<SVGRectElement>) => {
             const x = event.clientX - event.currentTarget.getBoundingClientRect().left;
@@ -106,8 +106,8 @@ const AreaChart = ({
                     hideAxisLine
                     hideTicks
                     tickFormat={(v) => format(Number(v))}
-                    axisClassName={chartAxisStyles({ size: 'chart' })}
-                    tickLabelProps={{ textAnchor: 'end', dx: -6, dy: 4 }}
+                    axisClassName={chartAxisStyles({ size: "chart" })}
+                    tickLabelProps={{ textAnchor: "end", dx: -6, dy: 4 }}
                   />
                   <AxisBottom
                     scale={across}
@@ -115,8 +115,8 @@ const AreaChart = ({
                     hideAxisLine
                     hideTicks
                     numTicks={Math.min(data.length, Math.floor(inner / 64))}
-                    axisClassName={chartAxisStyles({ size: 'chart' })}
-                    tickLabelProps={{ textAnchor: 'middle', dy: 6 }}
+                    axisClassName={chartAxisStyles({ size: "chart" })}
+                    tickLabelProps={{ textAnchor: "middle", dy: 6 }}
                   />
                   <rect
                     width={inner}
@@ -133,7 +133,7 @@ const AreaChart = ({
                     ? null
                     : { within: box, x: EDGE.left + at(on), y: EDGE.top + up(point.value) }
                 }
-                label={point === undefined ? '' : format(point.value)}
+                label={point === undefined ? "" : format(point.value)}
                 detail={point?.label}
               />
             </>
@@ -143,6 +143,6 @@ const AreaChart = ({
     </figure>
   );
 };
-AreaChart.displayName = 'AreaChart';
+AreaChart.displayName = "AreaChart";
 
 export { AreaChart };

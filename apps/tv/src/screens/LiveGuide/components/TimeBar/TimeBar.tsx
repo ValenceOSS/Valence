@@ -1,8 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { liveClockTime } from '@ValenceClient/live/liveClockTime';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { TimeBarProps } from './TimeBar.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { TimeBarProps } from "./TimeBar.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const HALF_HOUR_MS = 30 * 60 * 1000;
 
@@ -37,12 +37,12 @@ const TimeBar = ({ from, until, width, nowAt }: TimeBarProps) => {
   );
 };
 
-TimeBar.displayName = 'TimeBar';
+TimeBar.displayName = "TimeBar";
 
 const styles = StyleSheet.create({
   bar: { height: 40 },
   now: {
-    position: 'absolute',
+    position: "absolute",
     bottom: -NOW_SIZE / 2,
     width: NOW_SIZE,
     height: NOW_SIZE,
@@ -51,11 +51,11 @@ const styles = StyleSheet.create({
   },
   time: {
     fontFamily: FONT_FAMILIES.sans,
-    position: 'absolute',
+    position: "absolute",
     paddingLeft: tokens.space.sm,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });
 

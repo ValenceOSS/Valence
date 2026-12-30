@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 import {
   DEVICE_WORDS_LONGEST,
   DeviceIdentitySchema,
   DeviceIdentityWireSchema,
-} from '@ValenceContracts/schemas/DeviceIdentity';
+} from "@ValenceContracts/schemas/DeviceIdentity";
 
 const SignedInDeviceSchema = z.object({
   id: z.string(),

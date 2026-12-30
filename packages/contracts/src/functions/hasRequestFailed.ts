@@ -1,5 +1,5 @@
-import { isGoneFromTheLibrary } from '@ValenceContracts/functions/isGoneFromTheLibrary';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { isGoneFromTheLibrary } from "@ValenceContracts/functions/isGoneFromTheLibrary";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Whether a request failed and wants looking at: not one whose only failures are titles, episodes
@@ -12,10 +12,10 @@ const hasRequestFailed = ({
   state,
   problem,
   items,
-}: Pick<MediaRequest, 'state' | 'problem' | 'items'>): boolean =>
-  state === 'failed' &&
+}: Pick<MediaRequest, "state" | "problem" | "items">): boolean =>
+  state === "failed" &&
   ((problem !== null && !isGoneFromTheLibrary({ state, problem })) ||
     !items.some(isGoneFromTheLibrary) ||
-    items.some((item) => item.state === 'failed' && !isGoneFromTheLibrary(item)));
+    items.some((item) => item.state === "failed" && !isGoneFromTheLibrary(item)));
 
 export { hasRequestFailed };

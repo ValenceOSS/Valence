@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { frameWindow } from './frameWindow';
+import { describe, expect, it } from "vitest";
+import { frameWindow } from "./frameWindow";
 
-describe('frameWindow', () => {
-  it('shows the middle of a picture left alone, as large as the shape allows', () => {
+describe("frameWindow", () => {
+  it("shows the middle of a picture left alone, as large as the shape allows", () => {
     expect(frameWindow(2000, 1000, 1, null)).toEqual({
       left: 500,
       top: 0,
@@ -17,12 +17,12 @@ describe('frameWindow', () => {
     });
   });
 
-  it('slides a wide picture all the way across without drawing it nearer', () => {
+  it("slides a wide picture all the way across without drawing it nearer", () => {
     expect(frameWindow(2000, 1000, 1, { zoom: 1, x: -1, y: 0 }).left).toBe(0);
     expect(frameWindow(2000, 1000, 1, { zoom: 1, x: 1, y: 0 }).left).toBe(1000);
   });
 
-  it('draws nearer by the zoom, and slides within what is left', () => {
+  it("draws nearer by the zoom, and slides within what is left", () => {
     expect(frameWindow(1000, 1000, 1, { zoom: 2, x: 1, y: -1 })).toEqual({
       left: 500,
       top: 0,
@@ -31,7 +31,7 @@ describe('frameWindow', () => {
     });
   });
 
-  it('cuts the shape asked for', () => {
+  it("cuts the shape asked for", () => {
     expect(frameWindow(1600, 900, 2 / 3, null)).toEqual({
       left: 500,
       top: 0,
@@ -46,7 +46,7 @@ describe('frameWindow', () => {
     });
   });
 
-  it('frames a square picture just as it was framed before the shape was considered', () => {
+  it("frames a square picture just as it was framed before the shape was considered", () => {
     const zoom = 2.5;
     const shorter = 800;
     const slide = ((zoom - 1) / (2 * zoom)) * shorter;

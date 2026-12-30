@@ -1,42 +1,42 @@
-import { ON_GREY } from '@ValenceLanding/tokens/ON_GREY';
-import { cn } from '@ValenceUI/cn';
-import { useRef } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { ListTodo, ShieldLock, Signature } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { groupVariants, revealItemVariants } from '@ValenceUI/animations/reveal';
-import { useReached } from '@ValenceUI/useReached';
-import { LandingPageHero } from '@ValenceLanding/components/LandingPageHero/LandingPageHero';
-import { PageBody } from '@ValenceLanding/components/PageBody/PageBody';
-import { PluginCard } from '@ValenceLanding/components/PluginsPage/components/PluginCard/PluginCard';
-import { PromiseCard } from '@ValenceLanding/components/PluginsPage/components/PromiseCard/PromiseCard';
-import { DOCS_URL } from '@ValenceLanding/content/DOCS_URL';
-import { readCatalogue } from '@ValenceLanding/content/plugins/readCatalogue';
-import type { PluginsPageProps } from './PluginsPage.types';
-import rawCatalogue from 'virtual:plugin-catalogue';
+import { ON_GREY } from "@ValenceLanding/tokens/ON_GREY";
+import { cn } from "@ValenceUI/cn";
+import { useRef } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { ListTodo, ShieldLock, Signature } from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { groupVariants, revealItemVariants } from "@ValenceUI/animations/reveal";
+import { useReached } from "@ValenceUI/useReached";
+import { LandingPageHero } from "@ValenceLanding/components/LandingPageHero/LandingPageHero";
+import { PageBody } from "@ValenceLanding/components/PageBody/PageBody";
+import { PluginCard } from "@ValenceLanding/components/PluginsPage/components/PluginCard/PluginCard";
+import { PromiseCard } from "@ValenceLanding/components/PluginsPage/components/PromiseCard/PromiseCard";
+import { DOCS_URL } from "@ValenceLanding/content/DOCS_URL";
+import { readCatalogue } from "@ValenceLanding/content/plugins/readCatalogue";
+import type { PluginsPageProps } from "./PluginsPage.types";
+import rawCatalogue from "virtual:plugin-catalogue";
 
 const OFFICIAL = readCatalogue(rawCatalogue);
 
 const PROMISES = [
   {
-    title: 'Runs on your server',
-    text: 'Sandboxed on the server. Never in your browser, phone or TV.',
+    title: "Runs on your server",
+    text: "Sandboxed on the server. Never in your browser, phone or TV.",
     glyph: ShieldLock,
   },
   {
-    title: 'Asks first',
-    text: 'You see everything it wants to reach before it is installed.',
+    title: "Asks first",
+    text: "You see everything it wants to reach before it is installed.",
     glyph: ListTodo,
   },
   {
-    title: 'Signed',
-    text: 'Official plugins are signed and checked. Anything else is flagged.',
+    title: "Signed",
+    text: "Official plugins are signed and checked. Anything else is flagged.",
     glyph: Signature,
   },
 ] as const;
 
 const SECTION_TITLE =
-  'text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl';
+  "text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl";
 
 /**
  * The official plugins, as the signed catalogue lists them: an opening card with a short word on
@@ -49,7 +49,7 @@ const SECTION_TITLE =
 const PluginsPage = ({ plugins = OFFICIAL }: PluginsPageProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const promisesRef = useRef<HTMLUListElement>(null);
-  const arePromisesReached = useReached(promisesRef, { margin: '-60px' });
+  const arePromisesReached = useReached(promisesRef, { margin: "-60px" });
 
   return (
     <>
@@ -84,7 +84,7 @@ const PluginsPage = ({ plugins = OFFICIAL }: PluginsPageProps) => {
 
       <section
         aria-labelledby="plugin-promises"
-        className={cn('flex flex-col gap-8 bg-[var(--home-features)] p-6 sm:p-8', ON_GREY)}
+        className={cn("flex flex-col gap-8 bg-[var(--home-features)] p-6 sm:p-8", ON_GREY)}
       >
         <div className="flex flex-col gap-2">
           <h2 id="plugin-promises" className={SECTION_TITLE}>
@@ -98,7 +98,7 @@ const PluginsPage = ({ plugins = OFFICIAL }: PluginsPageProps) => {
         <motion.ul
           ref={promisesRef}
           initial="hidden"
-          animate={arePromisesReached ? 'shown' : 'hidden'}
+          animate={arePromisesReached ? "shown" : "hidden"}
           variants={groupVariants}
           className="grid gap-8 sm:grid-cols-3 sm:gap-6"
         >
@@ -123,7 +123,7 @@ const PluginsPage = ({ plugins = OFFICIAL }: PluginsPageProps) => {
             </h2>
             <p className="text-[0.9375rem] text-text-muted">
               {plugins.length === 0
-                ? 'Signed and checked by the Valence team.'
+                ? "Signed and checked by the Valence team."
                 : `${plugins.length.toString()} signed and checked by the Valence team. Install any of them from Admin › Plugins.`}
             </p>
           </div>
@@ -146,6 +146,6 @@ const PluginsPage = ({ plugins = OFFICIAL }: PluginsPageProps) => {
   );
 };
 
-PluginsPage.displayName = 'PluginsPage';
+PluginsPage.displayName = "PluginsPage";
 
 export { PluginsPage };

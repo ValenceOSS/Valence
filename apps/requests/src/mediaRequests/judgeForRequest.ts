@@ -1,32 +1,32 @@
-import { narrationOfRelease } from '@ValenceRequests/mediaRequests/narrationOfRelease';
-import { isIncompleteAlbum } from '@ValenceRequests/mediaRequests/isIncompleteAlbum';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
-import { readBookFormat } from '@ValenceCore/releases/readBookFormat';
-import { matchBook } from '@ValenceRequests/mediaRequests/matchBook';
-import { isSeriesPack } from '@ValenceRequests/mediaRequests/isSeriesPack';
-import { isVolumePack } from '@ValenceRequests/mediaRequests/isVolumePack';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { albumsInRelease } from '@ValenceRequests/mediaRequests/albumsInRelease';
-import { songInRelease } from '@ValenceRequests/mediaRequests/songInRelease';
-import { isNearTitle } from '@ValenceRequests/mediaRequests/isNearTitle';
-import { matchRelease } from '@ValenceRequests/mediaRequests/matchRelease';
-import { matchAnimeRelease } from '@ValenceRequests/mediaRequests/matchAnimeRelease';
-import { judgeAnime } from '@ValenceRequests/profiles/judgeAnime';
-import { judgeRelease } from '@ValenceRequests/profiles/judgeRelease';
-import { rankReleases } from '@ValenceRequests/profiles/rankReleases';
-import { isMissingFrom } from '@ValenceRequests/mediaRequests/isMissingFrom';
-import { hashOfRelease } from '@ValenceCore/releases/hashOfRelease';
-import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
-import type { Release, ReleaseProtocol } from '@ValenceContracts/schemas/Indexer';
-import type { ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';
-import type { Judgement, QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
-import type { BlockedReleaseRecord } from '@ValenceRequests/mediaRequests/BlockedReleaseRecord';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
-import type { Reading } from '@ValenceRequests/mediaRequests/matchAnimeRelease';
-import type { AnimeNumbering } from '@ValenceContracts/schemas/Anime';
-import { placeOfMusicQuality } from '@ValenceRequests/profiles/placeOfMusicQuality';
+import { narrationOfRelease } from "@ValenceRequests/mediaRequests/narrationOfRelease";
+import { isIncompleteAlbum } from "@ValenceRequests/mediaRequests/isIncompleteAlbum";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { isBookRequest } from "@ValenceContracts/functions/isBookRequest";
+import { readBookFormat } from "@ValenceCore/releases/readBookFormat";
+import { matchBook } from "@ValenceRequests/mediaRequests/matchBook";
+import { isSeriesPack } from "@ValenceRequests/mediaRequests/isSeriesPack";
+import { isVolumePack } from "@ValenceRequests/mediaRequests/isVolumePack";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { albumsInRelease } from "@ValenceRequests/mediaRequests/albumsInRelease";
+import { songInRelease } from "@ValenceRequests/mediaRequests/songInRelease";
+import { isNearTitle } from "@ValenceRequests/mediaRequests/isNearTitle";
+import { matchRelease } from "@ValenceRequests/mediaRequests/matchRelease";
+import { matchAnimeRelease } from "@ValenceRequests/mediaRequests/matchAnimeRelease";
+import { judgeAnime } from "@ValenceRequests/profiles/judgeAnime";
+import { judgeRelease } from "@ValenceRequests/profiles/judgeRelease";
+import { rankReleases } from "@ValenceRequests/profiles/rankReleases";
+import { isMissingFrom } from "@ValenceRequests/mediaRequests/isMissingFrom";
+import { hashOfRelease } from "@ValenceCore/releases/hashOfRelease";
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
+import type { Release, ReleaseProtocol } from "@ValenceContracts/schemas/Indexer";
+import type { ParsedRelease } from "@ValenceContracts/schemas/ParsedRelease";
+import type { Judgement, QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
+import type { BlockedReleaseRecord } from "@ValenceRequests/mediaRequests/BlockedReleaseRecord";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
+import type { Reading } from "@ValenceRequests/mediaRequests/matchAnimeRelease";
+import type { AnimeNumbering } from "@ValenceContracts/schemas/Anime";
+import { placeOfMusicQuality } from "@ValenceRequests/profiles/placeOfMusicQuality";
 
 const WORTH_ITS_BYTES = 2 / 3;
 
@@ -42,8 +42,8 @@ const WORTH_ITS_BYTES = 2 / 3;
  * @returns How many seasons and episodes it holds, and how many of its seasons were not asked for.
  */
 const packOf = (
-  parsed: Pick<ParsedRelease, 'seasons' | 'isCompleteSeries'>,
-  covered: readonly Pick<RequestItemRecord, 'season'>[],
+  parsed: Pick<ParsedRelease, "seasons" | "isCompleteSeries">,
+  covered: readonly Pick<RequestItemRecord, "season">[],
   lastSeason: number | null,
 ): { seasons: number; episodes: number; unasked: number } => {
   const asked = new Set(covered.flatMap((item) => (item.season === null ? [] : [item.season])));
@@ -67,26 +67,26 @@ const packOf = (
 type JudgeForRequestOptions = {
   request: Pick<
     MediaRequestRecord,
-    | 'kind'
-    | 'title'
-    | 'artistName'
-    | 'aliases'
-    | 'year'
-    | 'runtimeMinutes'
-    | 'libraryLanguage'
-    | 'followsAfter'
-    | 'narrations'
-    | 'anime'
-    | 'numberingByGroup'
-    | 'animeAudio'
-    | 'preferredGroup'
+    | "kind"
+    | "title"
+    | "artistName"
+    | "aliases"
+    | "year"
+    | "runtimeMinutes"
+    | "libraryLanguage"
+    | "followsAfter"
+    | "narrations"
+    | "anime"
+    | "numberingByGroup"
+    | "animeAudio"
+    | "preferredGroup"
   > &
-    Partial<Pick<MediaRequestRecord, 'song'>>;
+    Partial<Pick<MediaRequestRecord, "song">>;
   items: readonly RequestItemRecord[];
   releases: readonly Release[];
   profile: QualityProfile;
-  blocked: readonly (Pick<BlockedReleaseRecord, 'title' | 'reason'> &
-    Partial<Pick<BlockedReleaseRecord, 'infoHash'>>)[];
+  blocked: readonly (Pick<BlockedReleaseRecord, "title" | "reason"> &
+    Partial<Pick<BlockedReleaseRecord, "infoHash">>)[];
   priorities: ReadonlyMap<string, number>;
   isFetching: (item: RequestItemRecord) => boolean;
   isTitleChecked?: boolean;
@@ -182,7 +182,7 @@ const judgeForRequest = ({
   );
   const holding = new Map<string, RequestItemRecord[]>();
   const unsettled = new Map<string, { readings: Reading[]; guess: AnimeNumbering }>();
-  const isAnime = request.kind === 'series' && (request.anime ?? null) !== null;
+  const isAnime = request.kind === "series" && (request.anime ?? null) !== null;
   const animeOf = (parsed: ParsedRelease) =>
     judgeAnime(parsed, request.animeAudio ?? profile.animeAudio, request.preferredGroup ?? null);
   const blockedBecause = new Map(blocked.map((block) => [block.title, block.reason]));
@@ -198,7 +198,7 @@ const judgeForRequest = ({
     preferredLanguage: profile.preferredLanguage ?? request.libraryLanguage,
   };
   const isNoBetterThanFiled = (
-    judgement: Pick<Judgement, 'quality' | 'score'>,
+    judgement: Pick<Judgement, "quality" | "score">,
     item: RequestItemRecord,
   ): boolean => {
     if (item.filedTitle === null) {
@@ -214,9 +214,9 @@ const judgeForRequest = ({
     const filedRelease: Release = {
       id: item.id,
       title: item.filedTitle,
-      indexerId: item.indexerId ?? '',
-      indexerName: '',
-      protocol: 'usenet',
+      indexerId: item.indexerId ?? "",
+      indexerName: "",
+      protocol: "usenet",
       sizeBytes: null,
       seeders: null,
       leechers: null,
@@ -252,7 +252,7 @@ const judgeForRequest = ({
         : request;
     const format = isBookRequest(request.kind) ? readBookFormat(release) : null;
     const narrated =
-      format === 'audiobook' ? narrationOfRelease(release.title, request.narrations ?? []) : null;
+      format === "audiobook" ? narrationOfRelease(release.title, request.narrations ?? []) : null;
     const madeAt = release.publishedAt?.slice(0, 10) ?? null;
     const animeMatch = isAnime
       ? matchAnimeRelease(
@@ -266,7 +266,7 @@ const judgeForRequest = ({
         )
       : null;
 
-    if (animeMatch?.kind === 'ambiguous') {
+    if (animeMatch?.kind === "ambiguous") {
       const asIs = judgeRelease(release, parsed, judgedBy, request.runtimeMinutes ?? undefined, 1);
 
       unsettled.set(release.id, { readings: animeMatch.readings, guess: animeMatch.guess });
@@ -278,7 +278,7 @@ const judgeForRequest = ({
           judgement: {
             ...asIs,
             rejections: [
-              toMessage('requests.mediaRequests.judgeForRequest.whichEpisodeIsThis'),
+              toMessage("requests.mediaRequests.judgeForRequest.whichEpisodeIsThis"),
               ...asIs.rejections,
             ],
             isRejected: true,
@@ -289,7 +289,7 @@ const judgeForRequest = ({
 
     const covered = (
       animeMatch !== null
-        ? animeMatch.kind === 'matched'
+        ? animeMatch.kind === "matched"
           ? animeMatch.items
           : []
         : isBookRequest(request.kind)
@@ -299,7 +299,7 @@ const judgeForRequest = ({
             isVolumePack(request, release.title)
             ? [...items]
             : []
-          : request.kind === 'song'
+          : request.kind === "song"
             ? songInRelease(request, items, release.title, isTitleChecked)
             : isMusicRequest(request.kind)
               ? albumsInRelease(request, items, parsed.title, isTitleChecked)
@@ -310,10 +310,10 @@ const judgeForRequest = ({
                   madeAt,
                 )
     )
-      .filter((item) => format === null || (item.format ?? 'ebook') === format)
+      .filter((item) => format === null || (item.format ?? "ebook") === format)
       .filter(
         (item, _at, all) =>
-          format !== 'audiobook' ||
+          format !== "audiobook" ||
           (narrated === null
             ? all.indexOf(item) === 0
             : (item.narration ?? null) === null || item.narration === narrated),
@@ -333,7 +333,7 @@ const judgeForRequest = ({
         isBookRequest(request.kind),
       );
       const rejections = [
-        toMessage('requests.mediaRequests.judgeForRequest.itsNameDoesNotSayItIs'),
+        toMessage("requests.mediaRequests.judgeForRequest.itsNameDoesNotSayItIs"),
         ...unnamed.rejections,
       ];
 
@@ -385,46 +385,46 @@ const judgeForRequest = ({
       ...judgement.rejections,
       ...(reason === undefined
         ? []
-        : [toMessage('requests.mediaRequests.judgeForRequest.itFailedBeforeReason', { reason })]),
+        : [toMessage("requests.mediaRequests.judgeForRequest.itFailedBeforeReason", { reason })]),
       ...(fetched.length > 0 || (wanted.length > 0 && reason !== undefined)
         ? []
         : wanted.length > 0
           ? [
               toMessage(
-                request.kind === 'series'
-                  ? 'requests.mediaRequests.itsFilesHoldNoEpisodeWanted'
-                  : 'requests.mediaRequests.itsFilesHoldNothingWanted',
+                request.kind === "series"
+                  ? "requests.mediaRequests.itsFilesHoldNoEpisodeWanted"
+                  : "requests.mediaRequests.itsFilesHoldNothingWanted",
               ),
             ]
-          : [toMessage('requests.mediaRequests.judgeForRequest.everythingItHoldsIsHereOr')]),
+          : [toMessage("requests.mediaRequests.judgeForRequest.everythingItHoldsIsHereOr")]),
       ...(downloadingTitles.has(release.title.toLowerCase()) ||
       (hash !== null && downloadingHashes.has(hash))
-        ? [toMessage('requests.mediaRequests.judgeForRequest.itIsAlreadyDownloading')]
+        ? [toMessage("requests.mediaRequests.judgeForRequest.itIsAlreadyDownloading")]
         : []),
       ...(takes === undefined || takes.has(release.protocol)
         ? []
         : [
             toMessage(
-              release.protocol === 'torrent'
-                ? 'requests.downloads.noTorrentClient'
-                : 'requests.downloads.noUsenetClient',
+              release.protocol === "torrent"
+                ? "requests.downloads.noTorrentClient"
+                : "requests.downloads.noUsenetClient",
             ),
           ]),
       ...(isMostlyUnwanted
         ? [
             pack.unasked > 0
-              ? toMessage('requests.mediaRequests.judgeForRequest.onlySomeSeasonsWanted', {
+              ? toMessage("requests.mediaRequests.judgeForRequest.onlySomeSeasonsWanted", {
                   wanted: seasonsWanted.toString(),
                   held: pack.seasons.toString(),
                 })
-              : toMessage('requests.mediaRequests.judgeForRequest.onlySomeEpisodesWanted', {
+              : toMessage("requests.mediaRequests.judgeForRequest.onlySomeEpisodesWanted", {
                   wanted: fetched.length.toString(),
                   held: covered.length.toString(),
                 }),
           ]
         : []),
       ...(fetched.some((item) => isNoBetterThanFiled(judgement, item))
-        ? [toMessage('requests.mediaRequests.judgeForRequest.itIsNoBetterThanWhat')]
+        ? [toMessage("requests.mediaRequests.judgeForRequest.itIsNoBetterThanWhat")]
         : []),
     ];
 

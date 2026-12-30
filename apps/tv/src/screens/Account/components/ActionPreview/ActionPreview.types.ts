@@ -1,4 +1,4 @@
-import type { KeylineIcon } from '@ValenceTv/components/Icon/Icon.types';
+import type { KeylineIcon } from "@ValenceTv/components/Icon/Icon.types";
 
 type ActionPreviewProps = {
   icon: KeylineIcon;

@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import type { PluginMediaProps } from './PluginMedia.types';
+import { useQuery } from "@tanstack/react-query";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import type { PluginMediaProps } from "./PluginMedia.types";
 
 /**
  * A title from this library that a plugin pointed at, drawn as a labs Card with its poster, name
@@ -40,14 +40,14 @@ const PluginMedia = ({ mediaId }: PluginMediaProps) => {
       }}
     >
       <img
-        src={artworkUrl(media.id, 'poster', { size: 'small' })}
+        src={artworkUrl(media.id, "poster", { size: "small" })}
         alt=""
         loading="lazy"
         className="aspect-[2/3] w-full rounded-[calc(28px*var(--round))] bg-wash object-cover"
       />
       <span className="flex flex-col px-1">
         <span className="truncate text-sm font-medium text-text">{title}</span>
-        {typeof media.year === 'number' ? (
+        {typeof media.year === "number" ? (
           <span className="text-xs text-muted">{media.year}</span>
         ) : null}
       </span>
@@ -55,6 +55,6 @@ const PluginMedia = ({ mediaId }: PluginMediaProps) => {
   );
 };
 
-PluginMedia.displayName = 'PluginMedia';
+PluginMedia.displayName = "PluginMedia";
 
 export { PluginMedia };

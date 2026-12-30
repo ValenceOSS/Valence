@@ -1,8 +1,8 @@
-import { and, notInArray } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { mediaItem } from '#dialect/Schema';
-import { hasAnyGenre } from '@ValenceServer/smart/hasAnyGenre';
-import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
+import { and, notInArray } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { mediaItem } from "#dialect/Schema";
+import { hasAnyGenre } from "@ValenceServer/smart/hasAnyGenre";
+import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
 
 /**
  * Keeps to the titles a profile wants on its home page: none from a library it left off, and none

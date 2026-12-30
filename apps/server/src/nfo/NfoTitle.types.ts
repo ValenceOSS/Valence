@@ -1,5 +1,5 @@
 type NfoTitle = {
-  kind: 'movie' | 'tvshow' | 'episodedetails';
+  kind: "movie" | "tvshow" | "episodedetails";
   title: string;
   originalTitle: string | null;
   sortTitle: string | null;

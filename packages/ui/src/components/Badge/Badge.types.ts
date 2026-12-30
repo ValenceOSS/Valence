@@ -1,21 +1,21 @@
-import type { ReactNode } from 'react';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { ReactNode } from "react";
+import type { IconGlyph } from "@ValenceUI/Icon.types";
 
 type BadgeTone =
-  | 'quiet'
-  | 'ended'
-  | 'accent'
-  | 'success'
-  | 'highlight'
-  | 'solid'
-  | 'bright'
-  | 'busy'
-  | 'waiting'
-  | 'warning'
-  | 'danger'
-  | 'outline';
+  | "quiet"
+  | "ended"
+  | "accent"
+  | "success"
+  | "highlight"
+  | "solid"
+  | "bright"
+  | "busy"
+  | "waiting"
+  | "warning"
+  | "danger"
+  | "outline";
 
-type BadgeSize = 'sm' | 'md' | 'count' | 'tally';
+type BadgeSize = "sm" | "md" | "count" | "tally";
 
 type BadgeProps = {
   children: ReactNode;

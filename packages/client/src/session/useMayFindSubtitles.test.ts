@@ -1,13 +1,13 @@
-import { waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderHookInACache } from '@ValenceClient/testing/renderHookInACache';
-import { useWhatIMayDo } from './useWhatIMayDo';
-import { useMayFindSubtitles } from './useMayFindSubtitles';
-import type { MyPermissions } from '@ValenceContracts/schemas/Permission';
+import { waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
+import { useWhatIMayDo } from "./useWhatIMayDo";
+import { useMayFindSubtitles } from "./useMayFindSubtitles";
+import type { MyPermissions } from "@ValenceContracts/schemas/Permission";
 
 const fetchMyPermissions = vi.fn<() => Promise<MyPermissions>>();
 
-vi.mock('@ValenceClient/session/fetchMyPermissions', () => ({
+vi.mock("@ValenceClient/session/fetchMyPermissions", () => ({
   fetchMyPermissions: () => fetchMyPermissions(),
 }));
 
@@ -16,12 +16,12 @@ beforeEach(() => {
 });
 
 const ALLOWED: MyPermissions[] = [
-  { permissions: ['media.subtitles'], isAdministrator: false },
-  { permissions: ['media.override'], isAdministrator: false },
+  { permissions: ["media.subtitles"], isAdministrator: false },
+  { permissions: ["media.override"], isAdministrator: false },
 ];
 
-describe('useMayFindSubtitles', () => {
-  it.each(ALLOWED)('offers it to %j', async (held) => {
+describe("useMayFindSubtitles", () => {
+  it.each(ALLOWED)("offers it to %j", async (held) => {
     fetchMyPermissions.mockResolvedValue(held);
 
     const { result } = renderHookInACache(() => useMayFindSubtitles());
@@ -31,9 +31,9 @@ describe('useMayFindSubtitles', () => {
     });
   });
 
-  it('offers it to nobody else', async () => {
+  it("offers it to nobody else", async () => {
     fetchMyPermissions.mockResolvedValue({
-      permissions: ['download.media'],
+      permissions: ["download.media"],
       isAdministrator: false,
     });
 

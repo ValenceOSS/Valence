@@ -1,16 +1,16 @@
-import { PLACEHOLDER } from '@ValenceClient/session/askTheServer';
-import { signedHeaders } from '@ValenceTv/platform/theSessionToken';
-import { theServersOrigin } from '@ValenceTv/platform/theServersOrigin';
-import { describeThisTv } from '@ValenceTv/platform/describeThisTv';
-import { theTvsOwnName } from '@ValenceTv/platform/theTvsOwnName';
-import { appUserAgent } from '@ValenceCore/functions/appUserAgent';
-import { CLIENT_KIND_HEADER } from '@ValenceContracts/constants/CLIENT_KIND_HEADER';
-import { DEVICE_HEADER } from '@ValenceContracts/constants/DEVICE_HEADER';
-import { writeDeviceHints } from '@ValenceContracts/functions/writeDeviceHints';
-import { theDeviceHints } from '@ValenceClient/platform/theDeviceHints';
-import { answeredByJellyfin } from '@ValenceClient/jellyfin/answeredByJellyfin';
+import { PLACEHOLDER } from "@ValenceClient/session/askTheServer";
+import { signedHeaders } from "@ValenceTv/platform/theSessionToken";
+import { theServersOrigin } from "@ValenceTv/platform/theServersOrigin";
+import { describeThisTv } from "@ValenceTv/platform/describeThisTv";
+import { theTvsOwnName } from "@ValenceTv/platform/theTvsOwnName";
+import { appUserAgent } from "@ValenceCore/functions/appUserAgent";
+import { CLIENT_KIND_HEADER } from "@ValenceContracts/constants/CLIENT_KIND_HEADER";
+import { DEVICE_HEADER } from "@ValenceContracts/constants/DEVICE_HEADER";
+import { writeDeviceHints } from "@ValenceContracts/functions/writeDeviceHints";
+import { theDeviceHints } from "@ValenceClient/platform/theDeviceHints";
+import { answeredByJellyfin } from "@ValenceClient/jellyfin/answeredByJellyfin";
 
-const OURS = '/api/';
+const OURS = "/api/";
 
 /**
  * Turns an address the application asked for into one on the server this television watches.
@@ -69,12 +69,12 @@ const withTheSession = (given: HeadersInit | undefined): Headers => {
 
   const origin = theServersOrigin();
 
-  if (origin !== null && !headers.has('origin')) {
-    headers.set('origin', origin);
+  if (origin !== null && !headers.has("origin")) {
+    headers.set("origin", origin);
   }
 
-  headers.set('user-agent', appUserAgent(describeThisTv(theTvsOwnName())));
-  headers.set(CLIENT_KIND_HEADER, 'tv');
+  headers.set("user-agent", appUserAgent(describeThisTv(theTvsOwnName())));
+  headers.set(CLIENT_KIND_HEADER, "tv");
   headers.set(DEVICE_HEADER, writeDeviceHints(theDeviceHints()));
 
   return headers;

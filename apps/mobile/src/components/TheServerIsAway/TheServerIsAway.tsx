@@ -1,22 +1,22 @@
-import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheServer } from '@ValenceMobile/hooks/useTheServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { t } from '@ValenceI18n/t';
+import { StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheServer } from "@ValenceMobile/hooks/useTheServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   note: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 16,
     borderWidth: StyleSheet.hairlineWidth,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 10,
     paddingLeft: 16,
     paddingRight: 4,
   },
-  place: { alignItems: 'center', left: 16, position: 'absolute', right: 16 },
+  place: { alignItems: "center", left: 16, position: "absolute", right: 16 },
   words: { flexShrink: 1, gap: 2, paddingVertical: 10 },
 });
 
@@ -44,22 +44,22 @@ const TheServerIsAway = () => {
         <View style={styles.words}>
           <Words size="small">
             {address === null
-              ? t('common.cantReachYourServer')
-              : t('common.cantReachAddress', { address })}
+              ? t("common.cantReachYourServer")
+              : t("common.cantReachAddress", { address })}
           </Words>
           <Words size="small" tone="muted">
-            {t('phone.theServerIsAway.tryingAgainEveryFewSeconds')}
+            {t("phone.theServerIsAway.tryingAgainEveryFewSeconds")}
           </Words>
         </View>
 
         <Button tone="quiet" onPress={tryNow}>
-          {t('phone.theServerIsAway.tryNow')}
+          {t("phone.theServerIsAway.tryNow")}
         </Button>
       </View>
     </View>
   );
 };
 
-TheServerIsAway.displayName = 'TheServerIsAway';
+TheServerIsAway.displayName = "TheServerIsAway";
 
 export { TheServerIsAway };

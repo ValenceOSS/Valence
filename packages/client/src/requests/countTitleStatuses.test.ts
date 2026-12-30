@@ -1,15 +1,15 @@
-import { describe, expect, it } from 'vitest';
-import { aCatalogueEntry } from '@ValenceClient/testing/aCatalogueEntry';
-import { countTitleStatuses } from './countTitleStatuses';
+import { describe, expect, it } from "vitest";
+import { aCatalogueEntry } from "@ValenceClient/testing/aCatalogueEntry";
+import { countTitleStatuses } from "./countTitleStatuses";
 
-describe('countTitleStatuses', () => {
-  it('counts each status, none where there are none', () => {
+describe("countTitleStatuses", () => {
+  it("counts each status, none where there are none", () => {
     expect(
       countTitleStatuses([
-        aCatalogueEntry({ status: 'failed' }),
-        aCatalogueEntry({ status: 'failed' }),
-        aCatalogueEntry({ status: 'library' }),
-        aCatalogueEntry({ status: 'gone' }),
+        aCatalogueEntry({ status: "failed" }),
+        aCatalogueEntry({ status: "failed" }),
+        aCatalogueEntry({ status: "library" }),
+        aCatalogueEntry({ status: "gone" }),
       ]),
     ).toEqual({
       library: 1,

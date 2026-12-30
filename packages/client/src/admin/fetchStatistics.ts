@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { StatisticsSchema } from '@ValenceContracts/schemas/Statistics';
-import type { Statistics, StatisticsRange } from '@ValenceContracts/schemas/Statistics';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { StatisticsSchema } from "@ValenceContracts/schemas/Statistics";
+import type { Statistics, StatisticsRange } from "@ValenceContracts/schemas/Statistics";
 
 /**
  * Reads what was watched on the server over a range, how it was delivered and what arrived, with

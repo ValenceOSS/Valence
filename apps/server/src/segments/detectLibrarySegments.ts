@@ -1,10 +1,10 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { resolveSegments } from './SegmentProvider';
-import type { SegmentCandidate, SegmentProvider } from './SegmentProvider';
-import type { SegmentService } from './SegmentService';
-import type { HeldSegment } from './HeldSegment';
-import type { SegmentOrigin } from '@ValenceContracts/schemas/SegmentMarker';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { resolveSegments } from "./SegmentProvider";
+import type { SegmentCandidate, SegmentProvider } from "./SegmentProvider";
+import type { SegmentService } from "./SegmentService";
+import type { HeldSegment } from "./HeldSegment";
+import type { SegmentOrigin } from "@ValenceContracts/schemas/SegmentMarker";
 
 type Phase = {
   asking: SegmentProvider[];
@@ -125,7 +125,7 @@ const detectLibrarySegments = async ({
     {
       asking: chapterProviders,
       mark: markChaptersRead,
-      rereads: 'chapter',
+      rereads: "chapter",
       groups:
         chapterProviders.length === 0
           ? []

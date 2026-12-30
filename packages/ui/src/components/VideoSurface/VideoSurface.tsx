@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import { cn } from '@ValenceUI/cn';
-import type { VideoSurfaceProps } from './VideoSurface.types';
+import { useEffect, useRef } from "react";
+import { cn } from "@ValenceUI/cn";
+import type { VideoSurfaceProps } from "./VideoSurface.types";
 
 const HAS_FUTURE_DATA = 3;
 
@@ -60,13 +60,13 @@ const VideoSurface = ({
 
     const show = () => {
       for (const track of Array.from(element.textTracks)) {
-        track.mode = 'disabled';
+        track.mode = "disabled";
       }
 
       const own = trackRef.current?.track;
 
       if (own !== undefined && trackId !== null) {
-        own.mode = isDrawnElsewhere && !isWithTheSystemRef.current ? 'hidden' : 'showing';
+        own.mode = isDrawnElsewhere && !isWithTheSystemRef.current ? "hidden" : "showing";
       }
     };
 
@@ -82,14 +82,14 @@ const VideoSurface = ({
 
     show();
 
-    element.textTracks.addEventListener('addtrack', show);
-    element.addEventListener('webkitbeginfullscreen', handOver);
-    element.addEventListener('webkitendfullscreen', takeBack);
+    element.textTracks.addEventListener("addtrack", show);
+    element.addEventListener("webkitbeginfullscreen", handOver);
+    element.addEventListener("webkitendfullscreen", takeBack);
 
     return () => {
-      element.textTracks.removeEventListener('addtrack', show);
-      element.removeEventListener('webkitbeginfullscreen', handOver);
-      element.removeEventListener('webkitendfullscreen', takeBack);
+      element.textTracks.removeEventListener("addtrack", show);
+      element.removeEventListener("webkitbeginfullscreen", handOver);
+      element.removeEventListener("webkitendfullscreen", takeBack);
     };
   }, [videoRef, trackId, isDrawnElsewhere]);
 
@@ -101,7 +101,7 @@ const VideoSurface = ({
       {...(src === undefined ? {} : { src })}
       loop={loops}
       {...(poster === undefined ? {} : { poster })}
-      className={cn('w-full bg-shade', className)}
+      className={cn("w-full bg-shade", className)}
       onTimeUpdate={(event) => {
         const element = event.currentTarget;
 
@@ -162,6 +162,6 @@ const VideoSurface = ({
   );
 };
 
-VideoSurface.displayName = 'VideoSurface';
+VideoSurface.displayName = "VideoSurface";
 
 export { VideoSurface };

@@ -1,4 +1,4 @@
-import type { PictureFrame } from './PictureFrame';
+import type { PictureFrame } from "./PictureFrame";
 
 const UNFRAMED: PictureFrame = { zoom: 1, x: 0, y: 0 };
 

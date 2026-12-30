@@ -1,5 +1,5 @@
-import { parseAdvancedSubStation } from '@ValenceCore/functions/parseAdvancedSubStation';
-import type { AssCue } from '@ValenceCore/functions/parseAdvancedSubStation';
+import { parseAdvancedSubStation } from "@ValenceCore/functions/parseAdvancedSubStation";
+import type { AssCue } from "@ValenceCore/functions/parseAdvancedSubStation";
 
 /**
  * The styled lines of an Advanced SubStation script, or nothing where there was no script or it

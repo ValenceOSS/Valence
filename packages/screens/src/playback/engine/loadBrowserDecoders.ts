@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const DECODERS_URL = '/decoders/valence-browser-decoders.wasm';
+const DECODERS_URL = "/decoders/valence-browser-decoders.wasm";
 
 const ResultSchema = z.number();
 
@@ -32,7 +32,7 @@ const loaded: { decoders: Promise<BrowserDecoders | null> | null } = { decoders:
 const functionNamed = (exports: WebAssembly.Exports, name: string): CallableFunction => {
   const found = exports[name];
 
-  if (typeof found !== 'function') {
+  if (typeof found !== "function") {
     throw new Error(`The decoders have no ${name}.`);
   }
 
@@ -99,22 +99,22 @@ const loadBrowserDecoders = (): Promise<BrowserDecoders | null> => {
       return null;
     }
 
-    const bufferNew = exported(exports, 'buffer_new');
-    const bufferFree = exportedAction(exports, 'buffer_free');
-    const truehdNew = exported(exports, 'truehd_new');
-    const truehdFree = exportedAction(exports, 'truehd_free');
-    const truehdPush = exported(exports, 'truehd_push');
-    const truehdSamples = exported(exports, 'truehd_samples');
-    const truehdSampleCount = exported(exports, 'truehd_sample_count');
-    const truehdTake = exportedAction(exports, 'truehd_take');
-    const truehdChannels = exported(exports, 'truehd_channels');
-    const truehdSampleRate = exported(exports, 'truehd_sample_rate');
-    const mpeg2New = exported(exports, 'mpeg2_new');
-    const mpeg2Free = exportedAction(exports, 'mpeg2_free');
-    const mpeg2Decode = exported(exports, 'mpeg2_decode');
-    const mpeg2Frames = exported(exports, 'mpeg2_frames');
-    const mpeg2Width = exported(exports, 'mpeg2_width');
-    const mpeg2Height = exported(exports, 'mpeg2_height');
+    const bufferNew = exported(exports, "buffer_new");
+    const bufferFree = exportedAction(exports, "buffer_free");
+    const truehdNew = exported(exports, "truehd_new");
+    const truehdFree = exportedAction(exports, "truehd_free");
+    const truehdPush = exported(exports, "truehd_push");
+    const truehdSamples = exported(exports, "truehd_samples");
+    const truehdSampleCount = exported(exports, "truehd_sample_count");
+    const truehdTake = exportedAction(exports, "truehd_take");
+    const truehdChannels = exported(exports, "truehd_channels");
+    const truehdSampleRate = exported(exports, "truehd_sample_rate");
+    const mpeg2New = exported(exports, "mpeg2_new");
+    const mpeg2Free = exportedAction(exports, "mpeg2_free");
+    const mpeg2Decode = exported(exports, "mpeg2_decode");
+    const mpeg2Frames = exported(exports, "mpeg2_frames");
+    const mpeg2Width = exported(exports, "mpeg2_width");
+    const mpeg2Height = exported(exports, "mpeg2_height");
 
     return {
       createMpeg2: (): Mpeg2Decoder => {

@@ -1,9 +1,9 @@
-import { asc } from 'drizzle-orm';
-import { describe, expect, it } from 'vitest';
-import { library, mediaItem } from '#dialect/Schema';
-import { aHousehold } from '@ValenceServer/testing/aHousehold';
-import { aMediaItemRow } from '@ValenceServer/testing/aMediaItemRow';
-import { shuffledBy } from './shuffledBy';
+import { asc } from "drizzle-orm";
+import { describe, expect, it } from "vitest";
+import { library, mediaItem } from "#dialect/Schema";
+import { aHousehold } from "@ValenceServer/testing/aHousehold";
+import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
+import { shuffledBy } from "./shuffledBy";
 
 const STARTING_POSTGRES_MS = 60_000;
 
@@ -17,10 +17,10 @@ const STARTING_POSTGRES_MS = 60_000;
 const aDozen = async () => {
   const { db } = await aHousehold();
 
-  await db.insert(library).values({ id: 'more', name: 'More', kind: 'movies', path: '/more' });
+  await db.insert(library).values({ id: "more", name: "More", kind: "movies", path: "/more" });
   await db
     .insert(mediaItem)
-    .values(Array.from({ length: 12 }, (_none, at) => aMediaItemRow(`film-${String(at)}`, 'more')));
+    .values(Array.from({ length: 12 }, (_none, at) => aMediaItemRow(`film-${String(at)}`, "more")));
 
   return async (listId: string, day: string) =>
     (
@@ -31,13 +31,13 @@ const aDozen = async () => {
     ).map((row) => row.id);
 };
 
-describe('shuffledBy', { timeout: STARTING_POSTGRES_MS }, () => {
-  it('shuffles the same way all day, another way the next day and for another list', async () => {
+describe("shuffledBy", { timeout: STARTING_POSTGRES_MS }, () => {
+  it("shuffles the same way all day, another way the next day and for another list", async () => {
     const order = await aDozen();
-    const morning = await order('list', '2026-10-27T08:00:00.000Z');
+    const morning = await order("list", "2026-10-27T08:00:00.000Z");
 
-    await expect(order('list', '2026-10-27T22:00:00.000Z')).resolves.toEqual(morning);
-    await expect(order('list', '2026-10-28T08:00:00.000Z')).resolves.not.toEqual(morning);
-    await expect(order('other', '2026-10-27T08:00:00.000Z')).resolves.not.toEqual(morning);
+    await expect(order("list", "2026-10-27T22:00:00.000Z")).resolves.toEqual(morning);
+    await expect(order("list", "2026-10-28T08:00:00.000Z")).resolves.not.toEqual(morning);
+    await expect(order("other", "2026-10-27T08:00:00.000Z")).resolves.not.toEqual(morning);
   });
 });

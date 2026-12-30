@@ -1,5 +1,5 @@
-import { readRemoteText } from './readRemoteText';
-import type { z } from 'zod';
+import { readRemoteText } from "./readRemoteText";
+import type { z } from "zod";
 
 /**
  * Reads one of an Xtream provider's JSON answers: fetched no larger than it may be, then checked

@@ -1,5 +1,5 @@
-import { readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 type InstallMark = {
   leave: (version: string) => void;
@@ -18,7 +18,7 @@ type InstallMark = {
  * @returns The way to leave the mark before quitting, and the way to take it on the way up.
  */
 const theInstallMark = (folder: string): InstallMark => {
-  const file = join(folder, 'installing');
+  const file = join(folder, "installing");
 
   return {
     leave: (version) => {
@@ -26,11 +26,11 @@ const theInstallMark = (folder: string): InstallMark => {
     },
     take: () => {
       try {
-        const version = readFileSync(file, 'utf8').trim();
+        const version = readFileSync(file, "utf8").trim();
 
         rmSync(file, { force: true });
 
-        return version === '' ? null : version;
+        return version === "" ? null : version;
       } catch {
         return null;
       }

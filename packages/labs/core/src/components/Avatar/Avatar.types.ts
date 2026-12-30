@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl";
 
-type AvatarStatus = 'online' | 'away' | 'busy' | 'offline';
+type AvatarStatus = "online" | "away" | "busy" | "offline";
 
 type AvatarProps = {
   name: string;
@@ -11,7 +11,7 @@ type AvatarProps = {
   initials?: string | undefined;
   colour?: string | undefined;
   size?: AvatarSize | undefined;
-  shape?: 'round' | 'squircle' | undefined;
+  shape?: "round" | "squircle" | undefined;
   tooltip?: boolean | undefined;
   status?: AvatarStatus | undefined;
   statusLabel?: string | undefined;
@@ -32,7 +32,7 @@ type AvatarCountProps = {
   count: number;
   label: string;
   size?: AvatarSize | undefined;
-  shape?: 'round' | 'squircle' | undefined;
+  shape?: "round" | "squircle" | undefined;
 };
 
 export type { AvatarCountProps, AvatarGroupProps, AvatarProps, AvatarSize, AvatarStatus };

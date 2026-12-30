@@ -6,8 +6,8 @@ import {
   ChevronUp,
   Plus,
   X,
-} from '@keyline-icons/react-native';
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
+} from "@keyline-icons/react-native";
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
 
 const GRID = 24;
 

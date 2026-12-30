@@ -1,8 +1,8 @@
-import { RequestCatalogueSchema } from '@ValenceContracts/schemas/MediaRequest';
-import { describeOpenLibraryBook } from '@ValenceServer/requests/openLibrary/describeOpenLibraryBook';
-import { readNarrations } from '@ValenceServer/requests/audible/readNarrations';
-import type { RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { RequestCatalogueSchema } from "@ValenceContracts/schemas/MediaRequest";
+import { describeOpenLibraryBook } from "@ValenceServer/requests/openLibrary/describeOpenLibraryBook";
+import { readNarrations } from "@ValenceServer/requests/audible/readNarrations";
+import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 /**
  * What Open Library says of a book, in the shape a request keeps of what was asked for: its title,

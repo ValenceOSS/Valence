@@ -1,8 +1,8 @@
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
-import type { ChapterEdits } from './KeptEditsSchema';
-import type { FoundChapters } from './KeptFoundSchema';
-import { lastsAsLong } from './lastsAsLong';
-import { stillFits } from './stillFits';
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
+import type { ChapterEdits } from "./KeptEditsSchema";
+import type { FoundChapters } from "./KeptFoundSchema";
+import { lastsAsLong } from "./lastsAsLong";
+import { stillFits } from "./stillFits";
 
 type VideoChapterSources = {
   lastsSeconds: number;
@@ -31,11 +31,11 @@ const chooseVideoChapters = (
   const split =
     found !== null && lastsAsLong(lastsSeconds, found.lastsSeconds) ? found.chapters : [];
 
-  if (edits.use === 'found' && split.length > 0) {
+  if (edits.use === "found" && split.length > 0) {
     return split;
   }
 
-  return own.length > 0 || edits.use === 'files' || !splitsAtScenes ? [...own] : split;
+  return own.length > 0 || edits.use === "files" || !splitsAtScenes ? [...own] : split;
 };
 
 export { chooseVideoChapters };

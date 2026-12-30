@@ -1,7 +1,7 @@
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 type FaceProps = {
-  profile: Pick<ViewerProfile, 'id' | 'name' | 'colour' | 'avatar' | 'updatedAt'> & {
+  profile: Pick<ViewerProfile, "id" | "name" | "colour" | "avatar" | "updatedAt"> & {
     pictureUrl?: string | undefined;
     isKids?: boolean | undefined;
     hasPin?: boolean | undefined;

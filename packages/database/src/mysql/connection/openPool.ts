@@ -1,8 +1,8 @@
-import { createPool } from 'mysql2/promise';
-import { DEFAULT_CONNECTION } from '@ValenceDatabase/DEFAULT_CONNECTION';
-import { tlsOptions } from '@ValenceDatabase/tlsOptions';
-import type { DatabaseConnection } from '@ValenceDatabase/DatabaseConnection';
-import { readMysqlAddress } from './readMysqlAddress';
+import { createPool } from "mysql2/promise";
+import { DEFAULT_CONNECTION } from "@ValenceDatabase/DEFAULT_CONNECTION";
+import { tlsOptions } from "@ValenceDatabase/tlsOptions";
+import type { DatabaseConnection } from "@ValenceDatabase/DatabaseConnection";
+import { readMysqlAddress } from "./readMysqlAddress";
 
 const SESSION =
   "SET time_zone = '+00:00', sql_mode = 'STRICT_ALL_TABLES,NO_ZERO_DATE,NO_ZERO_IN_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,ONLY_FULL_GROUP_BY'";
@@ -23,16 +23,16 @@ const openPool = (databaseUrl: string, connection: DatabaseConnection = DEFAULT_
     ...readMysqlAddress(databaseUrl),
     ...(ssl === undefined ? {} : { ssl }),
     connectionLimit: connection.poolMax,
-    timezone: 'Z',
+    timezone: "Z",
     supportBigNumbers: true,
     bigNumberStrings: false,
     jsonStrings: true,
-    charset: 'utf8mb4',
-    flags: ['FOUND_ROWS'],
+    charset: "utf8mb4",
+    flags: ["FOUND_ROWS"],
     multipleStatements: false,
   });
 
-  pool.pool.on('connection', (opened) => {
+  pool.pool.on("connection", (opened) => {
     opened.query(SESSION, (problem) => {
       if (problem !== null) {
         opened.destroy();

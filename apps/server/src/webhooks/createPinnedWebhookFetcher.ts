@@ -1,9 +1,9 @@
-import { createPinnedFetch } from '@ValenceServer/web/createPinnedFetch';
-import { isWebhookAddressAllowed } from './isWebhookAddressAllowed';
-import { refusalOfWebhookAddress } from './refusalOfWebhookAddress';
-import type { WebhookFetcher } from './deliverWebhook';
-import type { Resolve } from '@ValenceServer/live/isPublicWebAddress';
-import { t } from '@ValenceI18n/t';
+import { createPinnedFetch } from "@ValenceServer/web/createPinnedFetch";
+import { isWebhookAddressAllowed } from "./isWebhookAddressAllowed";
+import { refusalOfWebhookAddress } from "./refusalOfWebhookAddress";
+import type { WebhookFetcher } from "./deliverWebhook";
+import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Builds the fetcher a delivery goes out through, which resolves the name once, checks the answer
@@ -24,7 +24,7 @@ const createPinnedWebhookFetcher = (
       new Error(
         t(
           refusalOfWebhookAddress(addresses, reachesLocalNetwork) ??
-            'error.common.valenceWillNotSendDeliveriesTo',
+            "error.common.valenceWillNotSendDeliveriesTo",
         ),
       ),
     resolve,

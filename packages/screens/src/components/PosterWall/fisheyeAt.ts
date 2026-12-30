@@ -1,4 +1,4 @@
-import type { WallLens } from './PosterWall.types';
+import type { WallLens } from "./PosterWall.types";
 
 /**
  * How a poster is drawn for how far it is from the middle of the screen, the way a watch draws its

@@ -1,12 +1,12 @@
-import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { TextField } from '@ValenceUI/TextField';
-import { cn } from '@ValenceUI/cn';
-import { menuGroupsOf } from '@ValenceUI/menuGroupsOf';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
-import type { ScopedFieldProps } from './ScopedField.types';
+import { ChevronDown as ChevronDownIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { OptionMenu } from "@ValenceUI/OptionMenu";
+import { TextField } from "@ValenceUI/TextField";
+import { cn } from "@ValenceUI/cn";
+import { menuGroupsOf } from "@ValenceUI/menuGroupsOf";
+import { JOINED_LOOKS } from "@ValenceUI/tokens/joinedLooks";
+import type { ScopedFieldProps } from "./ScopedField.types";
 
 /**
  * A field for typing in, with what it is typed into chosen at its end: a search that can look for
@@ -35,16 +35,16 @@ const ScopedField = ({
   onValueChange,
   choices = [],
   submit,
-  size = 'md',
+  size = "md",
   placeholder,
-  type = 'search',
+  type = "search",
   autoComplete,
   description,
   isLabelHidden = false,
   hasFocusOnMount = false,
   className,
 }: ScopedFieldProps) => (
-  <div className={cn('flex min-w-0 items-end', className)}>
+  <div className={cn("flex min-w-0 items-end", className)}>
     <TextField
       label={label}
       type={type}
@@ -53,12 +53,12 @@ const ScopedField = ({
       isLabelHidden={isLabelHidden}
       hasFocusOnMount={hasFocusOnMount}
       size={size}
-      {...(choices.length === 0 && submit === undefined ? {} : { joins: 'next' as const })}
+      {...(choices.length === 0 && submit === undefined ? {} : { joins: "next" as const })}
       {...(placeholder === undefined ? {} : { placeholder })}
       {...(autoComplete === undefined ? {} : { autoComplete })}
       {...(description === undefined
         ? {}
-        : { description, descriptionPlacement: 'above' as const })}
+        : { description, descriptionPlacement: "above" as const })}
       className="min-w-0 flex-1"
     />
 
@@ -72,14 +72,14 @@ const ScopedField = ({
         trigger={
           <>
             <span className="whitespace-nowrap">
-              {choice.options.find((one) => one.id === choice.value)?.label ?? ''}
+              {choice.options.find((one) => one.id === choice.value)?.label ?? ""}
             </span>
             <Icon of={ChevronDownIcon} size={14} tone="muted" className="shrink-0" />
           </>
         }
         className={cn(
-          size === 'lg' ? 'h-9 text-sm' : '',
-          index === choices.length - 1 && submit === undefined ? '' : 'rounded-e-none border-e-0',
+          size === "lg" ? "h-9 text-sm" : "",
+          index === choices.length - 1 && submit === undefined ? "" : "rounded-e-none border-e-0",
         )}
       />
     ))}
@@ -93,8 +93,8 @@ const ScopedField = ({
         isLoading={submit.isBusy === true}
         className={cn(
           JOINED_LOOKS.field,
-          'inline-flex shrink-0 items-center disabled:cursor-not-allowed disabled:opacity-50',
-          size === 'lg' ? 'h-9 text-sm' : '',
+          "inline-flex shrink-0 items-center disabled:cursor-not-allowed disabled:opacity-50",
+          size === "lg" ? "h-9 text-sm" : "",
         )}
       >
         <Icon of={submit.icon} size={16} />
@@ -104,6 +104,6 @@ const ScopedField = ({
   </div>
 );
 
-ScopedField.displayName = 'ScopedField';
+ScopedField.displayName = "ScopedField";
 
 export { ScopedField };

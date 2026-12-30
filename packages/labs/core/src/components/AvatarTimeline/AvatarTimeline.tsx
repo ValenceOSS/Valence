@@ -1,12 +1,12 @@
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { AvatarCount } from '@ValenceLabs/core/components/AvatarCount/AvatarCount';
-import { AvatarGroup } from '@ValenceLabs/core/components/AvatarGroup/AvatarGroup';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useElementWidth } from '@ValenceLabs/core/functions/useElementWidth';
-import { FACE_SIZES } from './FACE_SIZES';
-import { gatherFaces } from './gatherFaces';
-import type { AvatarTimelineProps, TimelinePerson } from './AvatarTimeline.types';
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { AvatarCount } from "@ValenceLabs/core/components/AvatarCount/AvatarCount";
+import { AvatarGroup } from "@ValenceLabs/core/components/AvatarGroup/AvatarGroup";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useElementWidth } from "@ValenceLabs/core/functions/useElementWidth";
+import { FACE_SIZES } from "./FACE_SIZES";
+import { gatherFaces } from "./gatherFaces";
+import type { AvatarTimelineProps, TimelinePerson } from "./AvatarTimeline.types";
 
 const UNMEASURED_WIDTH_PX = 480;
 
@@ -17,7 +17,7 @@ const UNMEASURED_WIDTH_PX = 480;
  * @returns The list.
  */
 const listed = (names: readonly string[]): string =>
-  new Intl.ListFormat('en', { type: 'conjunction' }).format(names);
+  new Intl.ListFormat("en", { type: "conjunction" }).format(names);
 
 /**
  * Names everybody a count stands for, in English.
@@ -73,7 +73,7 @@ const AvatarTimeline = ({
     <div
       role="group"
       aria-label={label}
-      className={cn('v-avatar-timeline flex flex-col gap-2 pt-12', className)}
+      className={cn("v-avatar-timeline flex flex-col gap-2 pt-12", className)}
     >
       <div ref={bar} className="relative w-full">
         <Progress
@@ -124,6 +124,6 @@ const AvatarTimeline = ({
     </div>
   );
 };
-AvatarTimeline.displayName = 'AvatarTimeline';
+AvatarTimeline.displayName = "AvatarTimeline";
 
 export { AvatarTimeline };

@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import type { FreshRelease } from '@ValenceServer/requests/listenBrainz/FreshRelease';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import type { FreshRelease } from "@ValenceServer/requests/listenBrainz/FreshRelease";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const AROUND_DAYS = 90;
 

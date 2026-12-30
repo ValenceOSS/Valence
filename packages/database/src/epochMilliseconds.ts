@@ -1,1 +1,1 @@
-export { epochMilliseconds } from '#dialect/epochMilliseconds';
+export { epochMilliseconds } from "#dialect/epochMilliseconds";

@@ -1,4 +1,4 @@
-import type { PodcastEpisode } from '@ValenceContracts/schemas/Podcast';
+import type { PodcastEpisode } from "@ValenceContracts/schemas/Podcast";
 
 type AEpisodeRowProps = {
   episode: PodcastEpisode;

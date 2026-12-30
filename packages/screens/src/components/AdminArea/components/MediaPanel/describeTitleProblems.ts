@@ -1,10 +1,10 @@
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { toListMessage } from '@ValenceI18n/toListMessage';
-import type { MediaTitle } from './MediaTitle.types';
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
+import type { MediaTitle } from "./MediaTitle.types";
 
-type TitleProblem = 'unmatched' | 'noPoster' | 'twice' | 'unreadable';
+type TitleProblem = "unmatched" | "noPoster" | "twice" | "unreadable";
 
 type ProblemSource = {
   duplicate: { items: readonly { id: string; path: string; group: string | null }[] };
@@ -18,7 +18,7 @@ type TitleProblems = {
 
 const NAMED = 3;
 
-const COPIES: ReadonlySet<MediaTitle['kind']> = new Set(['film', 'version', 'episode']);
+const COPIES: ReadonlySet<MediaTitle["kind"]> = new Set(["film", "version", "episode"]);
 
 const fileOf = (path: string): string => path.split(/[\\/]/u).at(-1) ?? path;
 
@@ -38,7 +38,7 @@ const nameAll = (files: readonly string[]): string => {
   const [first, ...others] = files.slice(0, NAMED);
 
   if (first === undefined) {
-    return '';
+    return "";
   }
 
   if (files.length <= NAMED) {
@@ -49,11 +49,11 @@ const nameAll = (files: readonly string[]): string => {
   const listed = shown
     .slice(0, -1)
     .reduceRight(
-      (rest, file) => translateMessage(toMessage('common.list.series', { first: file, rest })),
+      (rest, file) => translateMessage(toMessage("common.list.series", { first: file, rest })),
       shown.at(-1) ?? first,
     );
 
-  return t('common.list.andMore', { listed, count: files.length - NAMED });
+  return t("common.list.andMore", { listed, count: files.length - NAMED });
 };
 
 /**
@@ -77,12 +77,12 @@ const describeTitleProblems = (
   const groups = [...new Set(twice.map((item) => item.group ?? item.id))];
 
   const problems: TitleProblem[] = [
-    ...(title.isMatched ? [] : ['unmatched' as const]),
-    ...(title.isMatched && title.posterFrom === null && title.kind === 'film'
-      ? ['noPoster' as const]
+    ...(title.isMatched ? [] : ["unmatched" as const]),
+    ...(title.isMatched && title.posterFrom === null && title.kind === "film"
+      ? ["noPoster" as const]
       : []),
-    ...(twice.length > 0 ? ['twice' as const] : []),
-    ...(unreadable.length > 0 ? ['unreadable' as const] : []),
+    ...(twice.length > 0 ? ["twice" as const] : []),
+    ...(unreadable.length > 0 ? ["unreadable" as const] : []),
   ];
 
   const isOneOfThem = COPIES.has(title.kind);
@@ -92,17 +92,17 @@ const describeTitleProblems = (
     const others = all.filter((item) => !ids.has(item.id));
     const isNamingOthers = isOneOfThem && others.length > 0;
     const files = nameAll((isNamingOthers ? others : all).map((item) => fileOf(item.path)));
-    const [, season, episode] = group.split(':');
+    const [, season, episode] = group.split(":");
 
-    if (group.startsWith('film:') || season === undefined || episode === undefined) {
+    if (group.startsWith("film:") || season === undefined || episode === undefined) {
       return isNamingOthers
-        ? t('screens.adminArea.mediaPanel.matchedToTheSameFilmAs', { files })
-        : t('screens.adminArea.mediaPanel.matchedToTheSameFilm', { files });
+        ? t("screens.adminArea.mediaPanel.matchedToTheSameFilmAs", { files })
+        : t("screens.adminArea.mediaPanel.matchedToTheSameFilm", { files });
     }
 
     return isNamingOthers
-      ? t('screens.adminArea.mediaPanel.alsoNumbered', { season, episode, files })
-      : t('screens.adminArea.mediaPanel.numberedMoreThanOnce', { season, episode, files });
+      ? t("screens.adminArea.mediaPanel.alsoNumbered", { season, episode, files })
+      : t("screens.adminArea.mediaPanel.numberedMoreThanOnce", { season, episode, files });
   });
 
   return {
@@ -112,7 +112,7 @@ const describeTitleProblems = (
       ...(unreadable.length === 0
         ? []
         : [
-            t('screens.adminArea.mediaPanel.couldNotReadFiles', {
+            t("screens.adminArea.mediaPanel.couldNotReadFiles", {
               files: nameAll(unreadable.map((item) => fileOf(item.path))),
             }),
           ]),

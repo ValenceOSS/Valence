@@ -1,7 +1,7 @@
-import type { DownloadClient } from '@ValenceContracts/schemas/DownloadClient';
-import type { RecordStore } from '@ValenceRequests/stores/RecordStore';
+import type { DownloadClient } from "@ValenceContracts/schemas/DownloadClient";
+import type { RecordStore } from "@ValenceRequests/stores/RecordStore";
 
-type DownloadClientRecord = Omit<DownloadClient, 'hasPassword' | 'hasApiKey'> & {
+type DownloadClientRecord = Omit<DownloadClient, "hasPassword" | "hasApiKey"> & {
   password: string;
   apiKey: string;
 };

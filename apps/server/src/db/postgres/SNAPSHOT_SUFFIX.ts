@@ -1,3 +1,3 @@
-const SNAPSHOT_SUFFIX = '.dump';
+const SNAPSHOT_SUFFIX = ".dump";
 
 export { SNAPSHOT_SUFFIX };

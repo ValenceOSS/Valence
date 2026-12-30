@@ -1,25 +1,25 @@
-import { z } from 'zod';
-import { TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react/fill';
-import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { resetAccountPassword } from '@ValenceClient/admin/fetchAccounts';
-import { Callout } from '@ValenceUI/Callout';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Form } from '@ValenceUI/Form';
-import { TextField } from '@ValenceUI/TextField';
-import { notify } from '@ValenceUI/notify';
-import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
-import { t } from '@ValenceI18n/t';
-import type { AccountPasswordDialogProps } from './AccountPasswordDialog.types';
+import { z } from "zod";
+import { TriangleAlert as TriangleAlertIcon } from "@keyline-icons/react/fill";
+import { useZodForm } from "@ValenceClient/forms/useZodForm";
+import { resetAccountPassword } from "@ValenceClient/admin/fetchAccounts";
+import { Callout } from "@ValenceUI/Callout";
+import { Dialog } from "@ValenceUI/Dialog";
+import { DialogContent } from "@ValenceUI/DialogContent";
+import { DialogFooter } from "@ValenceUI/DialogFooter";
+import { DialogTitle } from "@ValenceUI/DialogTitle";
+import { Form } from "@ValenceUI/Form";
+import { TextField } from "@ValenceUI/TextField";
+import { notify } from "@ValenceUI/notify";
+import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
+import { t } from "@ValenceI18n/t";
+import type { AccountPasswordDialogProps } from "./AccountPasswordDialog.types";
 
 const PASSWORD = z.object({
   password: z
     .string()
     .min(
       MINIMUM_PASSWORD_LENGTH,
-      t('common.atLeastCountCharacters', { count: MINIMUM_PASSWORD_LENGTH }),
+      t("common.atLeastCountCharacters", { count: MINIMUM_PASSWORD_LENGTH }),
     ),
 });
 
@@ -32,51 +32,51 @@ const PASSWORD = z.object({
  * @param onClose - Told to close.
  */
 const AccountPasswordDialog = ({ accountId, isOpen, onClose }: AccountPasswordDialogProps) => {
-  const form = useZodForm(PASSWORD, { password: '' }, async ({ password }, helpers) => {
+  const form = useZodForm(PASSWORD, { password: "" }, async ({ password }, helpers) => {
     const refused = await resetAccountPassword(accountId, password);
 
     if (refused !== null) {
       return refused.message;
     }
 
-    notify.worked(t('screens.adminArea.accountsPanel.passwordReset'));
-    helpers.reset({ password: '' });
+    notify.worked(t("screens.adminArea.accountsPanel.passwordReset"));
+    helpers.reset({ password: "" });
     onClose();
 
     return null;
   });
 
   const close = () => {
-    form.reset({ password: '' });
+    form.reset({ password: "" });
     onClose();
   };
 
   return (
     <Dialog
-      label={t('screens.adminArea.accountsPanel.resetThisAccountsPassword')}
+      label={t("screens.adminArea.accountsPanel.resetThisAccountsPassword")}
       isOpen={isOpen}
       onClose={close}
     >
       <DialogTitle
-        title={t('screens.adminArea.accountsPanel.resetThisAccountsPassword')}
+        title={t("screens.adminArea.accountsPanel.resetThisAccountsPassword")}
         size="compact"
       />
 
       <Form
-        label={t('screens.adminArea.accountsPanel.resetThisAccountsPassword')}
+        label={t("screens.adminArea.accountsPanel.resetThisAccountsPassword")}
         onSubmit={form.submit}
         isDialog
       >
         <DialogContent>
           <div className="flex flex-col gap-4">
             <p className="text-sm leading-relaxed text-text-muted">
-              {t('screens.adminArea.accountsPanel.everySessionItHoldsWillBe2')}
+              {t("screens.adminArea.accountsPanel.everySessionItHoldsWillBe2")}
             </p>
 
             <TextField
-              label={t('screens.adminArea.accountsPanel.newPassword')}
+              label={t("screens.adminArea.accountsPanel.newPassword")}
               type="password"
-              {...form.text('password')}
+              {...form.text("password")}
               autoComplete="new-password"
               hasFocusOnMount
             />
@@ -90,7 +90,7 @@ const AccountPasswordDialog = ({ accountId, isOpen, onClose }: AccountPasswordDi
         <DialogFooter
           dismiss={{ onChoose: close }}
           confirm={{
-            label: t('screens.adminArea.accountsPanel.resetPassword'),
+            label: t("screens.adminArea.accountsPanel.resetPassword"),
             isSubmit: true,
             isDestructive: true,
             isLoading: form.isSubmitting,
@@ -101,6 +101,6 @@ const AccountPasswordDialog = ({ accountId, isOpen, onClose }: AccountPasswordDi
   );
 };
 
-AccountPasswordDialog.displayName = 'AccountPasswordDialog';
+AccountPasswordDialog.displayName = "AccountPasswordDialog";
 
 export { AccountPasswordDialog };

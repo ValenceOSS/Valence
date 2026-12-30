@@ -1,19 +1,19 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { AudioQualitySchema } from '@ValenceContracts/schemas/Music';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { AudioQualitySchema } from "@ValenceContracts/schemas/Music";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 
-const STORAGE_KEY = 'valence.music';
+const STORAGE_KEY = "valence.music";
 
-const LEVELLINGS = ['off', 'track', 'album'] as const;
+const LEVELLINGS = ["off", "track", "album"] as const;
 
 const MOST_CROSSFADE_SECONDS = 12;
 
 const MusicPreferencesSchema = z.object({
-  quality: AudioQualitySchema.default('lossless'),
+  quality: AudioQualitySchema.default("lossless"),
   volume: z.number().min(0).max(1).default(0.8),
   isMuted: z.boolean().default(false),
-  levelling: z.enum(LEVELLINGS).default('off'),
+  levelling: z.enum(LEVELLINGS).default("off"),
   crossfadeSeconds: z.number().int().min(0).max(MOST_CROSSFADE_SECONDS).default(0),
 });
 
@@ -22,10 +22,10 @@ type MusicPreferences = z.infer<typeof MusicPreferencesSchema>;
 type MusicLevelling = (typeof LEVELLINGS)[number];
 
 const DEFAULT_MUSIC_PREFERENCES: MusicPreferences = {
-  quality: 'lossless',
+  quality: "lossless",
   volume: 0.8,
   isMuted: false,
-  levelling: 'off',
+  levelling: "off",
   crossfadeSeconds: 0,
 };
 

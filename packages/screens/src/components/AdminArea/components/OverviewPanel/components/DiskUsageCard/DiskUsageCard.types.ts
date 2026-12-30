@@ -1,17 +1,17 @@
-import type { DiskShare } from './diskShares';
-import type { AdminOverview, Monitor } from '@ValenceClient/admin/fetchAdmin';
-import type { Library } from '@ValenceContracts/schemas/Library';
+import type { DiskShare } from "./diskShares";
+import type { AdminOverview, Monitor } from "@ValenceClient/admin/fetchAdmin";
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 type DiskUsageCardProps = {
-  disks: Monitor['resources']['disks'];
+  disks: Monitor["resources"]["disks"];
   libraries: readonly Library[];
-  cache: Monitor['cache'];
+  cache: Monitor["cache"];
   artefactRoot: string | null;
-  artwork: AdminOverview['artwork'] | null;
-  bookPages: AdminOverview['bookPages'] | null;
+  artwork: AdminOverview["artwork"] | null;
+  bookPages: AdminOverview["bookPages"] | null;
   onOpenLibrary?: (libraryId: string) => void;
 };
 
-type UsedShare = DiskShare & { is: Exclude<DiskShare['is'], 'free'> };
+type UsedShare = DiskShare & { is: Exclude<DiskShare["is"], "free"> };
 
 export type { DiskUsageCardProps, UsedShare };

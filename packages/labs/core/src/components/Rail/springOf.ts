@@ -19,7 +19,7 @@ const springOf = ({ stiffness, damping, mass }: Spring): { easing: string; durat
   points[points.length - 1] = 1;
   const kept = points.filter((_, i) => i % 2 === 0 || i === points.length - 1);
   return {
-    easing: `linear(${kept.map((p) => Math.round(p * 1000) / 1000).join(', ')})`,
+    easing: `linear(${kept.map((p) => Math.round(p * 1000) / 1000).join(", ")})`,
     duration: Math.round(time * 1000),
   };
 };

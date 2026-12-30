@@ -1,20 +1,20 @@
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { HowFar } from '@ValenceMobile/components/HowFar/HowFar';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ADownloadCardProps } from './ADownloadCard.types';
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { HowFar } from "@ValenceMobile/components/HowFar/HowFar";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ADownloadCardProps } from "./ADownloadCard.types";
 
 const POSTER_WIDE = 64;
 
 const STILL_WIDE = 112;
 
 const styles = StyleSheet.create({
-  actions: { alignItems: 'center', flexDirection: 'row' },
-  row: { flexDirection: 'row', gap: 14, padding: 12 },
+  actions: { alignItems: "center", flexDirection: "row" },
+  row: { flexDirection: "row", gap: 14, padding: 12 },
   poster: { borderRadius: 10, height: POSTER_WIDE * 1.5, width: POSTER_WIDE },
   still: { borderRadius: 8, height: STILL_WIDE * (9 / 16), width: STILL_WIDE },
-  words: { flex: 1, gap: 4, justifyContent: 'center' },
+  words: { flex: 1, gap: 4, justifyContent: "center" },
 });
 
 /**
@@ -71,10 +71,10 @@ const ADownloadCard = ({
         </Words>
         {facts.length === 0 ? null : (
           <Words size="small" tone="muted" lines={1}>
-            {facts.join(' · ')}
+            {facts.join(" · ")}
           </Words>
         )}
-        <Words size="small" tone={isFailed ? 'danger' : 'muted'} lines={2}>
+        <Words size="small" tone={isFailed ? "danger" : "muted"} lines={2}>
           {says}
         </Words>
         {fraction === null ? null : <HowFar fraction={fraction} label={progressLabel} />}
@@ -85,6 +85,6 @@ const ADownloadCard = ({
   );
 };
 
-ADownloadCard.displayName = 'ADownloadCard';
+ADownloadCard.displayName = "ADownloadCard";
 
 export { ADownloadCard };

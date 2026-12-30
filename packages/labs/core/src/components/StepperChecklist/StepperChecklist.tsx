@@ -1,9 +1,9 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useId, useRef, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { CheckboxMark } from '@ValenceLabs/core/components/CheckboxMark/CheckboxMark';
-import type { StepperChecklistProps } from '@ValenceLabs/core/components/Stepper/Stepper.types';
-import './stepper-checklist.css';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useId, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { CheckboxMark } from "@ValenceLabs/core/components/CheckboxMark/CheckboxMark";
+import type { StepperChecklistProps } from "@ValenceLabs/core/components/Stepper/Stepper.types";
+import "./stepper-checklist.css";
 
 /** A getting-started checklist: a ring and count of how many steps are done over the steps themselves, and beside them a preview of the step pointed at or focused, saying what it does before it's pressed. */
 const StepperChecklist = ({
@@ -32,7 +32,7 @@ const StepperChecklist = ({
   };
   return (
     <div
-      className={cn('relative flex items-start gap-3 font-sans text-text', className)}
+      className={cn("relative flex items-start gap-3 font-sans text-text", className)}
       onPointerLeave={() => setNear(null)}
     >
       <section
@@ -44,7 +44,7 @@ const StepperChecklist = ({
           <span
             className="size-4 flex-none rounded-[50%] [corner-shape:round] bg-[conic-gradient(var(--color-accent)_calc(var(--share)*1turn),color-mix(in_oklab,var(--color-text)_16%,transparent)_0)] [mask:radial-gradient(farthest-side,transparent_calc(100%_-_3px),var(--color-black)_calc(100%_-_2.5px))] [transition:--share_0.4s_var(--ease-out)] motion-reduce:[transition:opacity_0.15s_ease]"
             ref={(el) =>
-              el?.style.setProperty('--share', String(finished / Math.max(steps.length, 1)))
+              el?.style.setProperty("--share", String(finished / Math.max(steps.length, 1)))
             }
             aria-hidden="true"
           />
@@ -79,7 +79,7 @@ const StepperChecklist = ({
                   <span className="[.v-checklist-row[data-done]_&]:text-muted [.v-checklist-row[data-done]_&]:line-through [.v-checklist-row[data-done]_&]:decoration-[color:color-mix(in_oklab,currentColor_50%,transparent)]">
                     {step.label}
                   </span>
-                  <span className="sr-only">{isDone ? ', done' : ''}</span>
+                  <span className="sr-only">{isDone ? ", done" : ""}</span>
                 </Button>
                 <span id={`${id}-${step.value}`} className="sr-only">
                   {step.detail}
@@ -95,7 +95,7 @@ const StepperChecklist = ({
         aria-hidden="true"
         ref={(el) => {
           preview.current = el;
-          el?.style.setProperty('--at', `${top}px`);
+          el?.style.setProperty("--at", `${top}px`);
         }}
       >
         {shown === undefined ? null : (
@@ -124,6 +124,6 @@ const StepperChecklist = ({
     </div>
   );
 };
-StepperChecklist.displayName = 'StepperChecklist';
+StepperChecklist.displayName = "StepperChecklist";
 
 export { StepperChecklist };

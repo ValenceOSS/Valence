@@ -1,18 +1,18 @@
-import { getTableName, is } from 'drizzle-orm';
-import type { InferSelectModel } from 'drizzle-orm';
+import { getTableName, is } from "drizzle-orm";
+import type { InferSelectModel } from "drizzle-orm";
 import {
   MySqlColumnWithAutoIncrement,
   MySqlTable,
   getTableConfig as getMySqlTableConfig,
-} from 'drizzle-orm/mysql-core';
-import { PgTable, getTableConfig as getPgTableConfig } from 'drizzle-orm/pg-core';
-import { describe, expect, expectTypeOf, it } from 'vitest';
-import * as mysql from '@ValenceRequests/db/mysql/Schema';
-import * as postgres from '@ValenceRequests/db/postgres/Schema';
+} from "drizzle-orm/mysql-core";
+import { PgTable, getTableConfig as getPgTableConfig } from "drizzle-orm/pg-core";
+import { describe, expect, expectTypeOf, it } from "vitest";
+import * as mysql from "@ValenceRequests/db/mysql/Schema";
+import * as postgres from "@ValenceRequests/db/postgres/Schema";
 
-const MYSQL_PREFIX = 'requests_';
+const MYSQL_PREFIX = "requests_";
 
-const MYSQL_DATA_TYPE_OF_JSON = 'custom';
+const MYSQL_DATA_TYPE_OF_JSON = "custom";
 
 type Shape = {
   name: string;
@@ -84,15 +84,15 @@ const shapeOfMysql = (table: MySqlTable): Shape => {
   const config = getMySqlTableConfig(table);
 
   return {
-    name: config.name.replace(MYSQL_PREFIX, ''),
+    name: config.name.replace(MYSQL_PREFIX, ""),
     columns: config.columns.map((column) => {
       const numberedByDatabase = is(column, MySqlColumnWithAutoIncrement) && column.autoIncrement;
 
       return {
         name: column.name,
         dataType:
-          column.dataType === MYSQL_DATA_TYPE_OF_JSON && column.getSQLType() === 'json'
-            ? 'json'
+          column.dataType === MYSQL_DATA_TYPE_OF_JSON && column.getSQLType() === "json"
+            ? "json"
             : column.dataType,
         notNull: column.notNull,
         hasDefault: column.hasDefault && !numberedByDatabase,
@@ -106,7 +106,7 @@ const shapeOfMysql = (table: MySqlTable): Shape => {
 
       return {
         columns: reference.columns.map((column) => column.name),
-        foreignTable: getTableName(reference.foreignTable).replace(MYSQL_PREFIX, ''),
+        foreignTable: getTableName(reference.foreignTable).replace(MYSQL_PREFIX, ""),
         foreignColumns: reference.foreignColumns.map((column) => column.name),
         onDelete: key.onDelete,
       };
@@ -129,25 +129,25 @@ const MYSQL_TABLES = new Map(
   ),
 );
 
-describe('the two schema modules', () => {
-  it('export the same names', () => {
+describe("the two schema modules", () => {
+  it("export the same names", () => {
     expect(Object.keys(mysql).toSorted()).toEqual(Object.keys(postgres).toSorted());
   });
 
-  it('describe the same tables', () => {
+  it("describe the same tables", () => {
     expect([...MYSQL_TABLES.keys()].toSorted()).toEqual(
       POSTGRES_TABLES.map(({ name }) => name).toSorted(),
     );
   });
 
-  it('keep every MySQL table under the prefix that stands in for the Postgres schema', () => {
+  it("keep every MySQL table under the prefix that stands in for the Postgres schema", () => {
     expect(
       [...MYSQL_TABLES.values()].filter((table) => !getTableName(table).startsWith(MYSQL_PREFIX)),
     ).toEqual([]);
   });
 
   it.each(POSTGRES_TABLES)(
-    'agree on $name: columns, nullability, defaults, keys and indexes',
+    "agree on $name: columns, nullability, defaults, keys and indexes",
     ({ name, table }) => {
       const twin = MYSQL_TABLES.get(name);
 
@@ -159,7 +159,7 @@ describe('the two schema modules', () => {
     },
   );
 
-  it('read every table as the same rows', () => {
+  it("read every table as the same rows", () => {
     expectTypeOf<InferSelectModel<typeof mysql.setting>>().toEqualTypeOf<
       InferSelectModel<typeof postgres.setting>
     >();

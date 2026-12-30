@@ -1,4 +1,4 @@
-const RELOADED_AT = 'valence-reloaded-for-new-code';
+const RELOADED_AT = "valence-reloaded-for-new-code";
 
 const AGAIN_AFTER_MS = 10_000;
 
@@ -27,7 +27,7 @@ const reloadOnceForNewCode = (
   }
 
   try {
-    const last = Number(target.sessionStorage.getItem(RELOADED_AT) ?? '0');
+    const last = Number(target.sessionStorage.getItem(RELOADED_AT) ?? "0");
 
     if (now() - last < AGAIN_AFTER_MS) {
       return false;

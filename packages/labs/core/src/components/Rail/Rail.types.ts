@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type RailProps = {
   title: string;
@@ -9,9 +9,9 @@ type RailProps = {
   action?: ReactNode | undefined;
   href?: string | undefined;
   onOpen?: (() => void) | undefined;
-  cards?: 'wide' | 'poster' | 'square' | 'person' | 'banner' | undefined;
-  turns?: 'arrows' | 'dots' | undefined;
-  look?: 'title' | 'section' | undefined;
+  cards?: "wide" | "poster" | "square" | "person" | "banner" | undefined;
+  turns?: "arrows" | "dots" | undefined;
+  look?: "title" | "section" | undefined;
   titleHidden?: boolean | undefined;
   turnLabels?: { group: string; back: string; forward: string } | undefined;
   className?: string | undefined;

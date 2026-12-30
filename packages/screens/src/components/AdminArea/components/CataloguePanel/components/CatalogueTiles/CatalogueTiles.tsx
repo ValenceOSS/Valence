@@ -1,13 +1,13 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
-import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
-import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
-import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
-import { TITLE_STATUSES } from '@ValenceContracts/schemas/AdminCatalogue';
-import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES';
-import type { TitleStatus } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { CatalogueTilesProps } from './CatalogueTiles.types';
-import { t } from '@ValenceI18n/t';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { TITLE_STATUS_NAMES } from "@ValenceClient/requests/TITLE_STATUS_NAMES";
+import { TITLE_STATUSES } from "@ValenceContracts/schemas/AdminCatalogue";
+import { TITLE_STATUS_TONES } from "@ValenceScreens/requests/TITLE_STATUS_TONES";
+import type { TitleStatus } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { CatalogueTilesProps } from "./CatalogueTiles.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The Catalogue's statuses as a row of choices to filter by, each with its mark, its name and how
@@ -21,11 +21,11 @@ import { t } from '@ValenceI18n/t';
  */
 const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps) => {
   const pills: {
-    id: TitleStatus | 'all';
+    id: TitleStatus | "all";
     label: string;
     count: number;
   }[] = [
-    { id: 'all', label: t('common.everything'), count: total },
+    { id: "all", label: t("common.everything"), count: total },
     ...TITLE_STATUSES.filter((status) => counts[status] > 0 || status === value).map((status) => ({
       id: status,
       label: TITLE_STATUS_NAMES[status],
@@ -44,11 +44,11 @@ const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps)
         }
       }}
     >
-      <TabList label={t('common.status')} look="underline" size="sm" className="w-max">
+      <TabList label={t("common.status")} look="underline" size="sm" className="w-max">
         {pills.map((pill) => (
           <Tab key={pill.id} value={pill.id}>
             <span className="flex items-center gap-2">
-              {pill.id === 'all' ? null : (
+              {pill.id === "all" ? null : (
                 <Badge
                   size="xs"
                   tone={TITLE_STATUS_TONES[pill.id].badge}
@@ -66,6 +66,6 @@ const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps)
   );
 };
 
-CatalogueTiles.displayName = 'CatalogueTiles';
+CatalogueTiles.displayName = "CatalogueTiles";
 
 export { CatalogueTiles };

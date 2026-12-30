@@ -208,10 +208,10 @@ The request events above add a `request` object to `data`: its `id`, `kind` (`fi
 Every delivery, except from a Custom webhook with **Sign each message** off, carries an `x-valence-signature` header of the form `sha256=` followed by a hex HMAC SHA-256 of the exact request body, computed with the webhook's secret. The user agent is `Valence`. To verify, compute the HMAC over the raw bytes you received and compare it to the header in constant time.
 
 ```ts
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac, timingSafeEqual } from "node:crypto";
 
 const isFromValence = (secret: string, rawBody: string, header: string): boolean => {
-  const expected = `sha256=${createHmac('sha256', secret).update(rawBody).digest('hex')}`;
+  const expected = `sha256=${createHmac("sha256", secret).update(rawBody).digest("hex")}`;
 
   return (
     expected.length === header.length && timingSafeEqual(Buffer.from(expected), Buffer.from(header))

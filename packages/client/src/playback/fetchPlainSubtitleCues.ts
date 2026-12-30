@@ -1,7 +1,7 @@
-import { asSubtitleLines } from '@ValenceClient/playback/asSubtitleLines';
-import { subtitleTrackUrl } from '@ValenceClient/playback/fetchSubtitles';
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
-import type { SubtitleCue } from '@ValenceClient/playback/fetchSubtitleCues';
+import { asSubtitleLines } from "@ValenceClient/playback/asSubtitleLines";
+import { subtitleTrackUrl } from "@ValenceClient/playback/fetchSubtitles";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
+import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
 
 const NOT_FOUND = 404;
 

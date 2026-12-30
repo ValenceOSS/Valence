@@ -1,13 +1,13 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AFilterChipsProps } from './AFilterChips.types';
+import { ScrollView, StyleSheet, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { AFilterChipsProps } from "./AFilterChips.types";
 
 const styles = StyleSheet.create({
-  chip: { borderRadius: 18, height: 36, justifyContent: 'center', paddingHorizontal: 16 },
+  chip: { borderRadius: 18, height: 36, justifyContent: "center", paddingHorizontal: 16 },
   row: { gap: 8, paddingHorizontal: SCREEN_EDGE },
 });
 
@@ -62,6 +62,6 @@ const AFilterChips = ({ label, chips, value, onSelect }: AFilterChipsProps) => {
   );
 };
 
-AFilterChips.displayName = 'AFilterChips';
+AFilterChips.displayName = "AFilterChips";
 
 export { AFilterChips };

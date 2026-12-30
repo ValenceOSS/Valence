@@ -21,7 +21,7 @@ const splitSettingLabel = (label: string): { title: string; detail: string | nul
 
   return {
     title: label.slice(0, found.index).trim(),
-    detail: detail === '' ? null : `${detail.charAt(0).toUpperCase()}${detail.slice(1)}`,
+    detail: detail === "" ? null : `${detail.charAt(0).toUpperCase()}${detail.slice(1)}`,
   };
 };
 

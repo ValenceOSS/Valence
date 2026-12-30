@@ -1,13 +1,13 @@
-import * as RadixPopover from '@radix-ui/react-popover';
-import { FIELD_DISABLED } from '@ValenceUI/tokens/FIELD_DISABLED';
-import { buttonStyles } from '@ValenceUI/Button/buttonStyles';
-import { cn } from '@ValenceUI/cn';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
-import { FIELD_TRIGGER } from '@ValenceUI/tokens/fieldTrigger';
-import { POPUP_MOTION } from '@ValenceUI/animations/motion';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { usePortalContainer } from '@ValenceUI/usePortalContainer';
-import type { PopoverPanelProps } from './PopoverPanel.types';
+import * as RadixPopover from "@radix-ui/react-popover";
+import { FIELD_DISABLED } from "@ValenceUI/tokens/FIELD_DISABLED";
+import { buttonStyles } from "@ValenceUI/Button/buttonStyles";
+import { cn } from "@ValenceUI/cn";
+import { JOINED_LOOKS } from "@ValenceUI/tokens/joinedLooks";
+import { FIELD_TRIGGER } from "@ValenceUI/tokens/fieldTrigger";
+import { POPUP_MOTION } from "@ValenceUI/animations/motion";
+import { Tooltip } from "@ValenceUI/Tooltip";
+import { usePortalContainer } from "@ValenceUI/usePortalContainer";
+import type { PopoverPanelProps } from "./PopoverPanel.types";
 
 /**
  * A panel hung off the control that opened it, positioned to stay on screen wherever that
@@ -50,14 +50,14 @@ const PopoverPanel = ({
   heading,
   isOpen,
   onOpenChange,
-  side = 'top',
+  side = "top",
   tooltipSide = side,
-  align = 'end',
+  align = "end",
   isDisabled = false,
   isBare = false,
   isPill = false,
-  triggerLook = 'icon',
-  tone = 'default',
+  triggerLook = "icon",
+  tone = "default",
   isOverDialogs = false,
   hasSurface = true,
   offset = 12,
@@ -76,29 +76,29 @@ const PopoverPanel = ({
           disabled={isDisabled}
           data-slot="popover-trigger"
           className={
-            triggerLook === 'button'
-              ? buttonStyles({ variant: 'glossy', size: 'sm' })
-              : triggerLook === 'segment'
-                ? cn('inline-flex shrink-0 items-center outline-none', JOINED_LOOKS.segment)
-                : triggerLook === 'field'
+            triggerLook === "button"
+              ? buttonStyles({ variant: "glossy", size: "sm" })
+              : triggerLook === "segment"
+                ? cn("inline-flex shrink-0 items-center outline-none", JOINED_LOOKS.segment)
+                : triggerLook === "field"
                   ? cn(
-                      'inline-flex items-center outline-none focus-visible:focus-ring',
+                      "inline-flex items-center outline-none focus-visible:focus-ring",
                       FIELD_TRIGGER.base,
                       FIELD_DISABLED,
                       FIELD_TRIGGER.md,
                     )
-                  : triggerLook === 'inline'
-                    ? 'inline-flex min-w-0 items-center rounded-full text-current outline-none focus-visible:focus-ring'
+                  : triggerLook === "inline"
+                    ? "inline-flex min-w-0 items-center rounded-full text-current outline-none focus-visible:focus-ring"
                     : cn(
-                        'inline-flex shrink-0 items-center justify-center',
-                        isPill ? 'rounded-full' : 'rounded-md',
-                        triggerLook === 'smallIcon' ? 'size-6' : 'size-10',
-                        'text-current outline-none',
-                        'transition-colors duration-[var(--duration-instant)] ease-[var(--ease-out)]',
-                        'motion-reduce:transition-none',
-                        'focus-visible:focus-ring',
-                        'disabled:cursor-not-allowed disabled:opacity-50',
-                        isBare ? '' : 'hover:bg-hover data-[state=open]:bg-active',
+                        "inline-flex shrink-0 items-center justify-center",
+                        isPill ? "rounded-full" : "rounded-md",
+                        triggerLook === "smallIcon" ? "size-6" : "size-10",
+                        "text-current outline-none",
+                        "transition-colors duration-[var(--duration-instant)] ease-[var(--ease-out)]",
+                        "motion-reduce:transition-none",
+                        "focus-visible:focus-ring",
+                        "disabled:cursor-not-allowed disabled:opacity-50",
+                        isBare ? "" : "hover:bg-hover data-[state=open]:bg-active",
                       )
           }
         >
@@ -124,15 +124,15 @@ const PopoverPanel = ({
               event.currentTarget.focus();
             }
           }}
-          {...(isOverDialogs ? { 'data-over-dialogs': '' } : {})}
+          {...(isOverDialogs ? { "data-over-dialogs": "" } : {})}
           className={cn(
-            'z-50 flex max-h-[70vh] flex-col overflow-hidden text-text',
+            "z-50 flex max-h-[70vh] flex-col overflow-hidden text-text",
             !hasSurface
-              ? 'rounded-2xl bg-[var(--frame-back)] shadow-[var(--shadow-overlay)]'
-              : tone === 'overlay'
-                ? 'valence-glass valence-glass--film rounded-lg p-3'
-                : 'valence-float rounded-lg p-3',
-            'outline-none',
+              ? "rounded-2xl bg-[var(--frame-back)] shadow-[var(--shadow-overlay)]"
+              : tone === "overlay"
+                ? "valence-glass valence-glass--film rounded-lg p-3"
+                : "valence-float rounded-lg p-3",
+            "outline-none",
             POPUP_MOTION,
             className,
           )}
@@ -143,9 +143,9 @@ const PopoverPanel = ({
 
           <div
             className={cn(
-              'valence-rail min-h-0 flex-1 overflow-y-auto',
-              hasSurface && '-mx-3 -mb-3 px-3 pb-3',
-              hasSurface && heading === undefined && '-mt-3 pt-3',
+              "valence-rail min-h-0 flex-1 overflow-y-auto",
+              hasSurface && "-mx-3 -mb-3 px-3 pb-3",
+              hasSurface && heading === undefined && "-mt-3 pt-3",
             )}
           >
             {children}
@@ -156,6 +156,6 @@ const PopoverPanel = ({
   );
 };
 
-PopoverPanel.displayName = 'PopoverPanel';
+PopoverPanel.displayName = "PopoverPanel";
 
 export { PopoverPanel };

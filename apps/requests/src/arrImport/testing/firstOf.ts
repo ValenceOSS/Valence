@@ -8,7 +8,7 @@ const firstOf = <Value>(list: readonly Value[]): Value => {
   const [first] = list;
 
   if (first === undefined) {
-    throw new RangeError('empty');
+    throw new RangeError("empty");
   }
 
   return first;

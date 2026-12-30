@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react';
-import { requireOptionalNativeModule } from 'expo';
-import { z } from 'zod';
-import { VALENCE_SERVICE_TYPE } from '@ValenceContracts/constants/VALENCE_SERVICE_TYPE';
-import { whicheverAnswers } from '@ValenceMobile/platform/whicheverAnswers';
-import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
-import { addressOfAHost } from '@ValenceCore/functions/addressOfAHost';
-import { NEARBY_HEARD } from '@ValenceMobile/hooks/NEARBY_HEARD';
+import { useEffect, useState } from "react";
+import { requireOptionalNativeModule } from "expo";
+import { z } from "zod";
+import { VALENCE_SERVICE_TYPE } from "@ValenceContracts/constants/VALENCE_SERVICE_TYPE";
+import { whicheverAnswers } from "@ValenceMobile/platform/whicheverAnswers";
+import type { NearbyValence } from "@ValenceContracts/schemas/NearbyValence";
+import { addressOfAHost } from "@ValenceCore/functions/addressOfAHost";
+import { NEARBY_HEARD } from "@ValenceMobile/hooks/NEARBY_HEARD";
 
 type Nearby = {
   start: (type: string) => void;
   stop: () => void;
-  addListener: (event: 'onChange', listener: (change: object) => void) => { remove: () => void };
+  addListener: (event: "onChange", listener: (change: object) => void) => { remove: () => void };
 };
 
 const NearbyChangeSchema = z.object({
@@ -34,7 +34,7 @@ const useNearbyValences = (): NearbyValence[] => {
   const [nearby, setNearby] = useState<NearbyValence[]>(() => [...NEARBY_HEARD.values()]);
 
   useEffect(() => {
-    const browser = requireOptionalNativeModule<Nearby>('ValenceNearby');
+    const browser = requireOptionalNativeModule<Nearby>("ValenceNearby");
 
     if (browser === null) {
       return undefined;
@@ -44,7 +44,7 @@ const useNearbyValences = (): NearbyValence[] => {
     let heardLast = 0;
     let isGone = false;
 
-    const listening = browser.addListener('onChange', (change) => {
+    const listening = browser.addListener("onChange", (change) => {
       const read = NearbyChangeSchema.safeParse(change);
 
       if (!read.success) {

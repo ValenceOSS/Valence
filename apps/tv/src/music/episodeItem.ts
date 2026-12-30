@@ -1,6 +1,6 @@
-import { describeEpisode } from '@ValenceClient/podcasts/describeEpisode';
-import type { PodcastEpisode } from '@ValenceContracts/schemas/Podcast';
-import type { MusicItem } from '@ValenceTv/music/MusicItem';
+import { describeEpisode } from "@ValenceClient/podcasts/describeEpisode";
+import type { PodcastEpisode } from "@ValenceContracts/schemas/Podcast";
+import type { MusicItem } from "@ValenceTv/music/MusicItem";
 
 /**
  * A podcast episode as a tile on a shelf of what somebody listens to: its artwork, and its show and
@@ -14,7 +14,7 @@ const episodeItem = (
   episode: PodcastEpisode,
   onPlay: (episode: PodcastEpisode) => void,
 ): MusicItem => ({
-  kind: 'episode',
+  kind: "episode",
   id: episode.key,
   title: episode.title,
   detail: describeEpisode(episode, true),

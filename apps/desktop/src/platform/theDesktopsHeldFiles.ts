@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { HeldFileSchema } from '@ValenceContracts/schemas/HeldFile';
-import { KEPT_TRICKPLAY_INDEX } from '@ValenceClient/downloads/KEPT_TRICKPLAY_INDEX';
-import { keptTrickplayFrom } from '@ValenceClient/downloads/keptTrickplayFrom';
-import type { HeldFiles } from '@ValenceClient/platform/Platform.types';
+import { z } from "zod";
+import { HeldFileSchema } from "@ValenceContracts/schemas/HeldFile";
+import { KEPT_TRICKPLAY_INDEX } from "@ValenceClient/downloads/KEPT_TRICKPLAY_INDEX";
+import { keptTrickplayFrom } from "@ValenceClient/downloads/keptTrickplayFrom";
+import type { HeldFiles } from "@ValenceClient/platform/Platform.types";
 
 const HeldFilesSchema = z.array(HeldFileSchema).catch([]);
 

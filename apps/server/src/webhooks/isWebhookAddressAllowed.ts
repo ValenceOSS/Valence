@@ -1,12 +1,12 @@
-import { BlockList, isIP } from 'node:net';
-import { isPublicAddress } from '@ValenceCore/network/isPublicAddress';
+import { BlockList, isIP } from "node:net";
+import { isPublicAddress } from "@ValenceCore/network/isPublicAddress";
 
 const ALWAYS_REFUSED = new BlockList();
 
-ALWAYS_REFUSED.addSubnet('169.254.0.0', 16, 'ipv4');
-ALWAYS_REFUSED.addSubnet('fe80::', 10, 'ipv6');
-ALWAYS_REFUSED.addSubnet('fd00:ec2::', 64, 'ipv6');
-ALWAYS_REFUSED.addAddress('100.100.100.200', 'ipv4');
+ALWAYS_REFUSED.addSubnet("169.254.0.0", 16, "ipv4");
+ALWAYS_REFUSED.addSubnet("fe80::", 10, "ipv6");
+ALWAYS_REFUSED.addSubnet("fd00:ec2::", 64, "ipv6");
+ALWAYS_REFUSED.addAddress("100.100.100.200", "ipv4");
 
 const MAPPED_IPV4 = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i;
 
@@ -32,7 +32,7 @@ const isWebhookAddressAllowed = (address: string, reachesLocalNetwork: boolean):
     return false;
   }
 
-  if (ALWAYS_REFUSED.check(address, family === 4 ? 'ipv4' : 'ipv6')) {
+  if (ALWAYS_REFUSED.check(address, family === 4 ? "ipv4" : "ipv6")) {
     return false;
   }
 

@@ -1,4 +1,4 @@
-import type { Release } from '@ValenceContracts/schemas/Indexer';
+import type { Release } from "@ValenceContracts/schemas/Indexer";
 
 /**
  * A torrent of the name given, found by one indexer and seeded, with anything a test cares about
@@ -11,9 +11,9 @@ import type { Release } from '@ValenceContracts/schemas/Indexer';
 const aRelease = (title: string, overrides: Partial<Release> = {}): Release => ({
   id: title,
   title,
-  indexerId: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
-  indexerName: 'Jackett',
-  protocol: 'torrent',
+  indexerId: "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  indexerName: "Jackett",
+  protocol: "torrent",
   sizeBytes: null,
   seeders: 10,
   leechers: 1,

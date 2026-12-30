@@ -1,13 +1,13 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { readableParts } from '@ValenceTv/library/readableParts';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { BiographyReaderProps } from './BiographyReader.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { readableParts } from "@ValenceTv/library/readableParts";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { BiographyReaderProps } from "./BiographyReader.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * Somebody's whole biography over their page, for reading from the sofa: their name at its head and
@@ -28,7 +28,7 @@ const BiographyReader = ({ name, biography, onClose }: BiographyReaderProps) => 
   return (
     <View style={styles.scrim}>
       <View style={styles.column}>
-        <Text style={styles.heading}>{t('common.aboutName', { name })}</Text>
+        <Text style={styles.heading}>{t("common.aboutName", { name })}</Text>
 
         <FocusGuide trapsUp trapsDown trapsLeft trapsRight style={styles.reading}>
           <ScrollView style={styles.reading} contentContainerStyle={styles.inside}>
@@ -46,16 +46,16 @@ const BiographyReader = ({ name, biography, onClose }: BiographyReaderProps) => 
   );
 };
 
-BiographyReader.displayName = 'BiographyReader';
+BiographyReader.displayName = "BiographyReader";
 
 const styles = StyleSheet.create({
   scrim: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     right: 0,
     bottom: 0,
     left: 0,
-    alignItems: 'center',
+    alignItems: "center",
     backgroundColor: withAlpha(tokens.colours.canvas, 0.94),
   },
   column: {
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   reading: { flex: 1 },
   inside: { gap: tokens.space.md, paddingBottom: tokens.space.xl * 3 },

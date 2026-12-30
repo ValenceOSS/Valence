@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { SharedValue } from 'react-native-reanimated';
+import type { ReactNode } from "react";
+import type { SharedValue } from "react-native-reanimated";
 
 type AStackedPage = {
   key: string;

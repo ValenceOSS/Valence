@@ -1,17 +1,17 @@
-import { describe, expect, it } from 'vitest';
-import { NOTHING_SHARED } from '@ValenceContracts/constants/NOTHING_SHARED';
-import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
-import { library } from '#dialect/Schema';
-import { createDatabaseLinkStore } from './createDatabaseLinkStore';
-import { createDatabaseLinkSharingStore } from './createDatabaseLinkSharingStore';
+import { describe, expect, it } from "vitest";
+import { NOTHING_SHARED } from "@ValenceContracts/constants/NOTHING_SHARED";
+import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { library } from "#dialect/Schema";
+import { createDatabaseLinkStore } from "./createDatabaseLinkStore";
+import { createDatabaseLinkSharingStore } from "./createDatabaseLinkSharingStore";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 
-const AT = new Date('2026-10-02T12:00:00.000Z');
+const AT = new Date("2026-10-02T12:00:00.000Z");
 
-const FILMS = '00000000-0000-4000-8000-0000000000f1';
+const FILMS = "00000000-0000-4000-8000-0000000000f1";
 
-const ANIME = '00000000-0000-4000-8000-0000000000a1';
+const ANIME = "00000000-0000-4000-8000-0000000000a1";
 
 /**
  * A database with two libraries and one linked server.
@@ -22,27 +22,27 @@ const aLinkedDatabase = async () => {
   const db = await aMigratedDatabase();
 
   await db.insert(library).values([
-    { id: FILMS, name: 'Films', kind: 'movies', path: '/films' },
-    { id: ANIME, name: 'Anime', kind: 'shows', path: '/anime' },
+    { id: FILMS, name: "Films", kind: "movies", path: "/films" },
+    { id: ANIME, name: "Anime", kind: "shows", path: "/anime" },
   ]);
 
   const links = createDatabaseLinkStore(db);
   const server = await links.addServer({
-    name: 'Kai’s Valence',
-    colour: '#3a8ee8',
-    address: 'https://kai.example',
-    publicKey: { kty: 'OKP', crv: 'Ed25519', x: 'AAAA' },
-    fingerprint: 'abcd',
-    state: 'linked',
+    name: "Kai’s Valence",
+    colour: "#3a8ee8",
+    address: "https://kai.example",
+    publicKey: { kty: "OKP", crv: "Ed25519", x: "AAAA" },
+    fingerprint: "abcd",
+    state: "linked",
     theirPairingId: null,
   });
 
   return { links, store: createDatabaseLinkSharingStore(db), serverId: server.id };
 };
 
-describe('createDatabaseLinkSharingStore', () => {
+describe("createDatabaseLinkSharingStore", () => {
   it(
-    'shares nothing at first, then replaces the whole choice of libraries at once',
+    "shares nothing at first, then replaces the whole choice of libraries at once",
     async () => {
       const { store, serverId } = await aLinkedDatabase();
 
@@ -54,34 +54,34 @@ describe('createDatabaseLinkSharingStore', () => {
         libraryIds: [ANIME],
         maximumAge: 12,
       });
-      expect(await store.readSharing('00000000-0000-4000-8000-000000000000')).toBeNull();
+      expect(await store.readSharing("00000000-0000-4000-8000-000000000000")).toBeNull();
     },
     STARTING_THE_DATABASE_MS,
   );
 
   it(
-    'keeps people and their record, and forgets both with the server',
+    "keeps people and their record, and forgets both with the server",
     async () => {
       const { links, store, serverId } = await aLinkedDatabase();
-      const sam = await store.seePerson(serverId, 'p1', 'Sam', AT);
-      const again = await store.seePerson(serverId, 'p1', null, new Date(AT.getTime() + 1000));
+      const sam = await store.seePerson(serverId, "p1", "Sam", AT);
+      const again = await store.seePerson(serverId, "p1", null, new Date(AT.getTime() + 1000));
       const entry = {
         linkedServerId: serverId,
         remotePersonId: sam.id,
-        action: 'media',
+        action: "media",
         mediaId: FILMS,
-        mediaTitle: 'Arrival',
-        outcome: 'allowed',
+        mediaTitle: "Arrival",
+        outcome: "allowed",
       } as const;
 
-      expect(again).toMatchObject({ id: sam.id, name: 'Sam' });
+      expect(again).toMatchObject({ id: sam.id, name: "Sam" });
       expect((await store.blockPerson(serverId, sam.id, AT))?.blockedAt).toBe(AT.toISOString());
 
       await store.record(entry, AT);
       await store.record(entry, new Date(AT.getTime() + 10_000));
 
       expect(await store.listActivity(serverId, { limit: 10 })).toEqual([
-        expect.objectContaining({ personName: 'Sam', mediaTitle: 'Arrival', count: 2 }),
+        expect.objectContaining({ personName: "Sam", mediaTitle: "Arrival", count: 2 }),
       ]);
 
       await links.removeServer(serverId);
@@ -93,41 +93,41 @@ describe('createDatabaseLinkSharingStore', () => {
   );
 
   it(
-    'makes room for no new person past the most a server may bring, but always for one it knows',
+    "makes room for no new person past the most a server may bring, but always for one it knows",
     async () => {
       const { store, serverId } = await aLinkedDatabase();
 
-      expect(await store.hasRoomFor(serverId, 'p1', 2)).toBe(true);
+      expect(await store.hasRoomFor(serverId, "p1", 2)).toBe(true);
 
-      await store.seePerson(serverId, 'p1', 'Sam', AT);
-      await store.seePerson(serverId, 'p2', 'Kai', AT);
+      await store.seePerson(serverId, "p1", "Sam", AT);
+      await store.seePerson(serverId, "p2", "Kai", AT);
 
-      expect(await store.hasRoomFor(serverId, 'p3', 2)).toBe(false);
-      expect(await store.hasRoomFor(serverId, 'p1', 2)).toBe(true);
+      expect(await store.hasRoomFor(serverId, "p3", 2)).toBe(false);
+      expect(await store.hasRoomFor(serverId, "p1", 2)).toBe(true);
     },
     STARTING_THE_DATABASE_MS,
   );
 
   it(
-    'forgets the record from before a moment, and says how much it forgot',
+    "forgets the record from before a moment, and says how much it forgot",
     async () => {
       const { store, serverId } = await aLinkedDatabase();
       const entry = {
         linkedServerId: serverId,
         remotePersonId: null,
-        action: 'media',
+        action: "media",
         mediaId: FILMS,
-        mediaTitle: 'Arrival',
-        outcome: 'allowed',
+        mediaTitle: "Arrival",
+        outcome: "allowed",
       } as const;
 
       await store.record(entry, AT);
-      await store.record({ ...entry, mediaTitle: 'Dune' }, new Date(AT.getTime() + 86_400_000));
+      await store.record({ ...entry, mediaTitle: "Dune" }, new Date(AT.getTime() + 86_400_000));
 
       expect(await store.forgetActivityBefore(new Date(AT.getTime() + 1000))).toBe(1);
       expect(
         (await store.listActivity(serverId, { limit: 10 })).map((one) => one.mediaTitle),
-      ).toEqual(['Dune']);
+      ).toEqual(["Dune"]);
     },
     STARTING_THE_DATABASE_MS,
   );

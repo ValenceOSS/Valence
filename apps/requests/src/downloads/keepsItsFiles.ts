@@ -1,5 +1,5 @@
-import type { ReleaseProtocol } from '@ValenceContracts/schemas/Indexer';
-import type { DownloadClientRecord } from '@ValenceRequests/downloads/DownloadClientRecord';
+import type { ReleaseProtocol } from "@ValenceContracts/schemas/Indexer";
+import type { DownloadClientRecord } from "@ValenceRequests/downloads/DownloadClientRecord";
 
 /**
  * Whether a finished download must keep its files where its client put them, as a torrent still
@@ -12,7 +12,7 @@ import type { DownloadClientRecord } from '@ValenceRequests/downloads/DownloadCl
  */
 const keepsItsFiles = (
   protocol: ReleaseProtocol,
-  client: Pick<DownloadClientRecord, 'kind'>,
-): boolean => protocol === 'torrent' && client.kind !== 'plugin';
+  client: Pick<DownloadClientRecord, "kind">,
+): boolean => protocol === "torrent" && client.kind !== "plugin";
 
 export { keepsItsFiles };

@@ -1,4 +1,4 @@
-import type { Place } from '@ValenceClient/navigation/readLocation';
+import type { Place } from "@ValenceClient/navigation/readLocation";
 
 /**
  * Every filter the address chose for the search page, read from its list of them, and from the
@@ -7,9 +7,9 @@ import type { Place } from '@ValenceClient/navigation/readLocation';
  * @param place - Where the application is.
  * @returns The filters chosen, such as `genre:Drama` or `decade:1990`.
  */
-const filtersOf = (place: Pick<Place, 'genre' | 'filters'>): ReadonlySet<string> =>
+const filtersOf = (place: Pick<Place, "genre" | "filters">): ReadonlySet<string> =>
   new Set([
-    ...(place.filters ?? '').split(',').filter((id) => id.includes(':')),
+    ...(place.filters ?? "").split(",").filter((id) => id.includes(":")),
     ...(place.genre === null ? [] : [`genre:${place.genre}`]),
   ]);
 

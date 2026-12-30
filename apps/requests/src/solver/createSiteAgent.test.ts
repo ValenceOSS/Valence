@@ -1,18 +1,18 @@
-import { describe, expect, it, vi } from 'vitest';
-import { aFakeTab } from '@ValenceRequests/testing/aFakeTab';
-import { createGate } from '@ValenceRequests/solver/createGate';
-import { createSiteAgent } from './createSiteAgent';
-import type { Cookie } from './createSiteAgent';
+import { describe, expect, it, vi } from "vitest";
+import { aFakeTab } from "@ValenceRequests/testing/aFakeTab";
+import { createGate } from "@ValenceRequests/solver/createGate";
+import { createSiteAgent } from "./createSiteAgent";
+import type { Cookie } from "./createSiteAgent";
 
 const A_COOKIE: Cookie = {
-  name: 'cf_clearance',
-  value: 'yes',
-  domain: '.example.org',
-  path: '/',
+  name: "cf_clearance",
+  value: "yes",
+  domain: ".example.org",
+  path: "/",
   expires: -1,
   httpOnly: true,
   secure: true,
-  sameSite: 'None',
+  sameSite: "None",
 };
 
 /**
@@ -27,7 +27,7 @@ const aContext = () => {
     addCookies: vi.fn(() => Promise.resolve()),
     cookies: vi.fn(() => Promise.resolve([A_COOKIE])),
     close: vi.fn(() => Promise.resolve()),
-    on: (_event: 'close', listener: () => void) => {
+    on: (_event: "close", listener: () => void) => {
       onClose.push(listener);
 
       return onClose;
@@ -44,8 +44,8 @@ const aContext = () => {
   };
 };
 
-describe('createSiteAgent', () => {
-  it('keeps a tab for the next request rather than opening another', async () => {
+describe("createSiteAgent", () => {
+  it("keeps a tab for the next request rather than opening another", async () => {
     const { context } = aContext();
     const agent = createSiteAgent(context, 2, createGate(1));
 
@@ -56,17 +56,17 @@ describe('createSiteAgent', () => {
     expect(context.newPage).toHaveBeenCalledTimes(1);
   });
 
-  it('closes a tab that failed rather than keeping it', async () => {
+  it("closes a tab that failed rather than keeping it", async () => {
     const { context } = aContext();
     const agent = createSiteAgent(context, 1, createGate(1));
 
-    await expect(agent.withPage(() => Promise.reject(new Error('gone')))).rejects.toThrow('gone');
+    await expect(agent.withPage(() => Promise.reject(new Error("gone")))).rejects.toThrow("gone");
     await agent.withPage(() => Promise.resolve());
 
     expect(context.newPage).toHaveBeenCalledTimes(2);
   });
 
-  it('passes over a kept tab that has been closed since, and opens another', async () => {
+  it("passes over a kept tab that has been closed since, and opens another", async () => {
     const { context } = aContext();
     const agent = createSiteAgent(context, 1, createGate(1));
 
@@ -80,51 +80,51 @@ describe('createSiteAgent', () => {
     expect(context.newPage).toHaveBeenCalledTimes(2);
   });
 
-  it('opens a tab only when the browser’s turn for opening comes round', async () => {
+  it("opens a tab only when the browser’s turn for opening comes round", async () => {
     const { context } = aContext();
     const order: string[] = [];
     const agent = createSiteAgent(context, 1, {
       run: async (task) => {
-        order.push('turn');
+        order.push("turn");
 
         return task();
       },
     });
 
     context.newPage.mockImplementationOnce(() => {
-      order.push('open');
+      order.push("open");
 
       return Promise.resolve(aFakeTab().tab);
     });
 
     await agent.withPage(() => Promise.resolve());
 
-    expect(order).toEqual(['turn', 'open']);
+    expect(order).toEqual(["turn", "open"]);
   });
 
-  it('sets the cookies it is given for the site, and none where there are none', async () => {
+  it("sets the cookies it is given for the site, and none where there are none", async () => {
     const { context } = aContext();
     const agent = createSiteAgent(context, 1, createGate(1));
 
-    await agent.addCookies([], 'https://example.org');
+    await agent.addCookies([], "https://example.org");
     expect(context.addCookies).not.toHaveBeenCalled();
 
-    await agent.addCookies([{ name: 'uid', value: '7' }], 'https://example.org');
+    await agent.addCookies([{ name: "uid", value: "7" }], "https://example.org");
     expect(context.addCookies).toHaveBeenCalledWith([
-      { name: 'uid', value: '7', url: 'https://example.org' },
+      { name: "uid", value: "7", url: "https://example.org" },
     ]);
-    expect(await agent.cookies('https://example.org/')).toEqual([A_COOKIE]);
+    expect(await agent.cookies("https://example.org/")).toEqual([A_COOKIE]);
   });
 
-  it('reads the user agent once', async () => {
+  it("reads the user agent once", async () => {
     const agent = createSiteAgent(aContext().context, 1, createGate(1));
     const page = await agent.withPage((one) => Promise.resolve(one));
 
     await agent.userAgent(page);
-    expect(await agent.userAgent(page)).toContain('Firefox');
+    expect(await agent.userAgent(page)).toContain("Firefox");
   });
 
-  it('says how busy it is, and knows when its context has gone', async () => {
+  it("says how busy it is, and knows when its context has gone", async () => {
     const { context, crash } = aContext();
     const agent = createSiteAgent(context, 1, createGate(1));
     const held: { finish?: () => void } = {};
@@ -148,11 +148,11 @@ describe('createSiteAgent', () => {
     expect(agent.isOpen()).toBe(false);
   });
 
-  it('closes its context, even one that will not close cleanly', async () => {
+  it("closes its context, even one that will not close cleanly", async () => {
     const { context } = aContext();
     const agent = createSiteAgent(context, 1, createGate(1));
 
-    context.close.mockRejectedValueOnce(new Error('already closed'));
+    context.close.mockRejectedValueOnce(new Error("already closed"));
     await agent.close();
 
     expect(agent.isOpen()).toBe(false);

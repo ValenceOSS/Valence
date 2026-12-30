@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const GifSchema = z.object({
   id: z.string().min(1),
@@ -27,7 +27,7 @@ const GifCategoriesSchema = z.object({
 });
 
 const GifSearchSchema = z.object({
-  q: z.string().trim().max(100).default(''),
+  q: z.string().trim().max(100).default(""),
   page: z.coerce.number().int().min(1).max(50).default(1),
 });
 

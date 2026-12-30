@@ -1,10 +1,10 @@
-import { requireNativeView } from 'expo';
-import { Platform } from 'react-native';
-import { z } from 'zod';
-import { TypedSearch } from './components/TypedSearch/TypedSearch';
-import type { NativeSearchProps, SystemSearchProps } from './SystemSearch.types';
+import { requireNativeView } from "expo";
+import { Platform } from "react-native";
+import { z } from "zod";
+import { TypedSearch } from "./components/TypedSearch/TypedSearch";
+import type { NativeSearchProps, SystemSearchProps } from "./SystemSearch.types";
 
-const NativeSearch = requireNativeView<NativeSearchProps>('ValenceSearch');
+const NativeSearch = requireNativeView<NativeSearchProps>("ValenceSearch");
 
 const TypedSchema = z.object({ text: z.string() });
 
@@ -36,7 +36,7 @@ const SystemSearch = ({
   upTo,
   children,
 }: SystemSearchProps) =>
-  Platform.OS === 'android' ? (
+  Platform.OS === "android" ? (
     <TypedSearch
       placeholder={placeholder}
       onChangeText={onChangeText}
@@ -68,6 +68,6 @@ const SystemSearch = ({
     </NativeSearch>
   );
 
-SystemSearch.displayName = 'SystemSearch';
+SystemSearch.displayName = "SystemSearch";
 
 export { SystemSearch };

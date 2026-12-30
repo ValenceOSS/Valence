@@ -2,7 +2,7 @@ import type {
   CatalogueBrowse,
   CatalogueFilters,
   CatalogueSearch,
-} from '@ValenceContracts/schemas/CatalogueTitle';
+} from "@ValenceContracts/schemas/CatalogueTitle";
 
 type CatalogueGridProps = {
   browsing: CatalogueBrowse | CatalogueSearch;

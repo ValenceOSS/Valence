@@ -1,5 +1,5 @@
-import type { Message } from './MessageSchema';
-import { toMessage } from './toMessage';
+import type { Message } from "./MessageSchema";
+import { toMessage } from "./toMessage";
 
 /**
  * Runs several separate reasons together as one message.
@@ -10,6 +10,6 @@ import { toMessage } from './toMessage';
 const toReasonsMessage = ([first, second, ...others]: readonly [Message, ...Message[]]): Message =>
   second === undefined
     ? first
-    : toMessage('common.list.andAlso', { first, rest: toReasonsMessage([second, ...others]) });
+    : toMessage("common.list.andAlso", { first, rest: toReasonsMessage([second, ...others]) });
 
 export { toReasonsMessage };

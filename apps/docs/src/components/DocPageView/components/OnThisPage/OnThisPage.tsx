@@ -1,9 +1,9 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { groupVariants } from '@ValenceUI/animations/reveal';
-import { RevealItem } from '@ValenceUI/RevealItem';
-import { cn } from '@ValenceUI/cn';
-import { useActiveHeading } from '@ValenceDocs/components/DocPageView/components/OnThisPage/useActiveHeading';
-import type { PageHeading } from '@ValenceDocs/components/DocPageView/components/DocContent/readHeadings';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { groupVariants } from "@ValenceUI/animations/reveal";
+import { RevealItem } from "@ValenceUI/RevealItem";
+import { cn } from "@ValenceUI/cn";
+import { useActiveHeading } from "@ValenceDocs/components/DocPageView/components/OnThisPage/useActiveHeading";
+import type { PageHeading } from "@ValenceDocs/components/DocPageView/components/DocContent/readHeadings";
 
 type OnThisPageProps = {
   headings: readonly PageHeading[];
@@ -36,11 +36,11 @@ const OnThisPage = ({ headings }: OnThisPageProps) => {
           <RevealItem key={heading.id} index={index} className="relative list-none">
             <a
               href={`#${heading.id}`}
-              aria-current={heading.id === active ? 'location' : undefined}
+              aria-current={heading.id === active ? "location" : undefined}
               className={cn(
-                'block py-0.5 text-sm transition-colors duration-200',
-                heading.level === 2 ? 'pl-3' : 'pl-6',
-                heading.id === active ? 'font-medium text-text' : 'text-text-muted hover:text-text',
+                "block py-0.5 text-sm transition-colors duration-200",
+                heading.level === 2 ? "pl-3" : "pl-6",
+                heading.id === active ? "font-medium text-text" : "text-text-muted hover:text-text",
               )}
             >
               {heading.text}
@@ -53,7 +53,7 @@ const OnThisPage = ({ headings }: OnThisPageProps) => {
                 transition={
                   prefersReducedMotion === true
                     ? { duration: 0 }
-                    : { type: 'spring', stiffness: 420, damping: 38 }
+                    : { type: "spring", stiffness: 420, damping: 38 }
                 }
                 className="absolute inset-y-0 -left-px w-0.5 rounded-full bg-accent"
               />
@@ -65,7 +65,7 @@ const OnThisPage = ({ headings }: OnThisPageProps) => {
   );
 };
 
-OnThisPage.displayName = 'OnThisPage';
+OnThisPage.displayName = "OnThisPage";
 
 export type { OnThisPageProps };
 

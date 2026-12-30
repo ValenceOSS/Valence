@@ -1,4 +1,4 @@
-type DecidedBy = 'bom' | 'utf8' | 'language' | 'fallback';
+type DecidedBy = "bom" | "utf8" | "language" | "fallback";
 
 type DecodedSubtitle = {
   text: string;
@@ -6,40 +6,40 @@ type DecodedSubtitle = {
   decidedBy: DecidedBy;
 };
 
-const FALLBACK_CHARSET = 'windows-1252';
+const FALLBACK_CHARSET = "windows-1252";
 
 const CHARSET_BY_LANGUAGE: Record<string, string> = {
-  ar: 'windows-1256',
-  cs: 'windows-1250',
-  da: 'windows-1252',
-  de: 'windows-1252',
-  el: 'iso-8859-7',
-  en: 'windows-1252',
-  es: 'windows-1252',
-  fi: 'windows-1252',
-  fr: 'windows-1252',
-  he: 'windows-1255',
-  hu: 'windows-1250',
-  it: 'windows-1252',
-  ja: 'shift_jis',
-  ko: 'euc-kr',
-  nl: 'windows-1252',
-  no: 'windows-1252',
-  pl: 'windows-1250',
-  pt: 'windows-1252',
-  ru: 'windows-1251',
-  sv: 'windows-1252',
-  th: 'windows-874',
-  tr: 'windows-1254',
-  uk: 'windows-1251',
-  vi: 'windows-1258',
-  zh: 'gb18030',
+  ar: "windows-1256",
+  cs: "windows-1250",
+  da: "windows-1252",
+  de: "windows-1252",
+  el: "iso-8859-7",
+  en: "windows-1252",
+  es: "windows-1252",
+  fi: "windows-1252",
+  fr: "windows-1252",
+  he: "windows-1255",
+  hu: "windows-1250",
+  it: "windows-1252",
+  ja: "shift_jis",
+  ko: "euc-kr",
+  nl: "windows-1252",
+  no: "windows-1252",
+  pl: "windows-1250",
+  pt: "windows-1252",
+  ru: "windows-1251",
+  sv: "windows-1252",
+  th: "windows-874",
+  tr: "windows-1254",
+  uk: "windows-1251",
+  vi: "windows-1258",
+  zh: "gb18030",
 };
 
 const BYTE_ORDER_MARKS: { bytes: number[]; charset: string }[] = [
-  { bytes: [0xef, 0xbb, 0xbf], charset: 'utf-8' },
-  { bytes: [0xff, 0xfe], charset: 'utf-16le' },
-  { bytes: [0xfe, 0xff], charset: 'utf-16be' },
+  { bytes: [0xef, 0xbb, 0xbf], charset: "utf-8" },
+  { bytes: [0xff, 0xfe], charset: "utf-16le" },
+  { bytes: [0xfe, 0xff], charset: "utf-16be" },
 ];
 
 /**
@@ -68,7 +68,7 @@ const charsetFromByteOrderMark = (bytes: Uint8Array): string | null => {
  */
 const isUtf8 = (bytes: Uint8Array): boolean => {
   try {
-    new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 
     return true;
   } catch {
@@ -101,11 +101,11 @@ const decodeSubtitle = (bytes: Uint8Array, language: string | null): DecodedSubt
   const marked = charsetFromByteOrderMark(bytes);
 
   if (marked !== null) {
-    return { text: new TextDecoder(marked).decode(bytes), charset: marked, decidedBy: 'bom' };
+    return { text: new TextDecoder(marked).decode(bytes), charset: marked, decidedBy: "bom" };
   }
 
   if (isUtf8(bytes)) {
-    return { text: new TextDecoder('utf-8').decode(bytes), charset: 'utf-8', decidedBy: 'utf8' };
+    return { text: new TextDecoder("utf-8").decode(bytes), charset: "utf-8", decidedBy: "utf8" };
   }
 
   const claimed = language === null ? undefined : CHARSET_BY_LANGUAGE[language];
@@ -114,7 +114,7 @@ const decodeSubtitle = (bytes: Uint8Array, language: string | null): DecodedSubt
   return {
     text: new TextDecoder(charset).decode(bytes),
     charset,
-    decidedBy: claimed === undefined ? 'fallback' : 'language',
+    decidedBy: claimed === undefined ? "fallback" : "language",
   };
 };
 

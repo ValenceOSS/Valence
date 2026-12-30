@@ -1,29 +1,29 @@
-import { z } from 'zod';
-import { MessageError } from '@ValenceI18n/MessageError';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { isHostAllowed } from '@ValenceCore/network/isHostAllowed';
-import { AddAnswerSchema } from '@ValenceSDK/downloadClients/AddAnswerSchema';
-import type { AddAnswer } from '@ValenceSDK/downloadClients/AddAnswerSchema';
-import type { DownloadAsk } from '@ValenceSDK/downloadClients/DownloadAskSchema';
-import { FilesAnswerSchema } from '@ValenceSDK/downloadClients/FilesAnswerSchema';
-import type { FilesAnswer } from '@ValenceSDK/downloadClients/FilesAnswerSchema';
-import type { ReleaseIn } from '@ValenceSDK/downloadClients/ReleaseInSchema';
-import { SearchAnswerSchema } from '@ValenceSDK/downloadClients/SearchAnswerSchema';
-import type { SearchAnswer } from '@ValenceSDK/downloadClients/SearchAnswerSchema';
-import type { SearchAsk } from '@ValenceSDK/downloadClients/SearchAskSchema';
-import { StatusAnswerSchema } from '@ValenceSDK/downloadClients/StatusAnswerSchema';
-import type { StatusAnswer } from '@ValenceSDK/downloadClients/StatusAnswerSchema';
-import type { StatusAsk } from '@ValenceSDK/downloadClients/StatusAskSchema';
-import { TestAnswerSchema } from '@ValenceSDK/downloadClients/TestAnswerSchema';
-import type { TestAnswer } from '@ValenceSDK/downloadClients/TestAnswerSchema';
-import { ResolveAnswerSchema } from '@ValenceSDK/sources/ResolveAnswerSchema';
-import type { ResolveAnswer } from '@ValenceSDK/sources/ResolveAnswerSchema';
-import type { ResolveAsk } from '@ValenceSDK/sources/ResolveAskSchema';
-import { StreamsAnswerSchema } from '@ValenceSDK/sources/StreamsAnswerSchema';
-import type { StreamsAnswer } from '@ValenceSDK/sources/StreamsAnswerSchema';
-import type { StreamsAsk } from '@ValenceSDK/sources/StreamsAskSchema';
-import type { SandboxHandler } from '@ValenceServer/plugins/sandbox/SandboxProtocol';
-import type { InstalledRecord } from '@ValenceServer/plugins/store/PluginStore';
+import { z } from "zod";
+import { MessageError } from "@ValenceI18n/MessageError";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { isHostAllowed } from "@ValenceCore/network/isHostAllowed";
+import { AddAnswerSchema } from "@ValenceSDK/downloadClients/AddAnswerSchema";
+import type { AddAnswer } from "@ValenceSDK/downloadClients/AddAnswerSchema";
+import type { DownloadAsk } from "@ValenceSDK/downloadClients/DownloadAskSchema";
+import { FilesAnswerSchema } from "@ValenceSDK/downloadClients/FilesAnswerSchema";
+import type { FilesAnswer } from "@ValenceSDK/downloadClients/FilesAnswerSchema";
+import type { ReleaseIn } from "@ValenceSDK/downloadClients/ReleaseInSchema";
+import { SearchAnswerSchema } from "@ValenceSDK/downloadClients/SearchAnswerSchema";
+import type { SearchAnswer } from "@ValenceSDK/downloadClients/SearchAnswerSchema";
+import type { SearchAsk } from "@ValenceSDK/downloadClients/SearchAskSchema";
+import { StatusAnswerSchema } from "@ValenceSDK/downloadClients/StatusAnswerSchema";
+import type { StatusAnswer } from "@ValenceSDK/downloadClients/StatusAnswerSchema";
+import type { StatusAsk } from "@ValenceSDK/downloadClients/StatusAskSchema";
+import { TestAnswerSchema } from "@ValenceSDK/downloadClients/TestAnswerSchema";
+import type { TestAnswer } from "@ValenceSDK/downloadClients/TestAnswerSchema";
+import { ResolveAnswerSchema } from "@ValenceSDK/sources/ResolveAnswerSchema";
+import type { ResolveAnswer } from "@ValenceSDK/sources/ResolveAnswerSchema";
+import type { ResolveAsk } from "@ValenceSDK/sources/ResolveAskSchema";
+import { StreamsAnswerSchema } from "@ValenceSDK/sources/StreamsAnswerSchema";
+import type { StreamsAnswer } from "@ValenceSDK/sources/StreamsAnswerSchema";
+import type { StreamsAsk } from "@ValenceSDK/sources/StreamsAskSchema";
+import type { SandboxHandler } from "@ValenceServer/plugins/sandbox/SandboxProtocol";
+import type { InstalledRecord } from "@ValenceServer/plugins/store/PluginStore";
 
 type Runnable = { record: InstalledRecord; code: string };
 
@@ -62,7 +62,7 @@ type ContributionCalls = {
  */
 const linkHostsIn = (record: InstalledRecord): string[] =>
   record.manifest.permissions.flatMap((permission) =>
-    permission.kind === 'links' ? permission.hosts : [],
+    permission.kind === "links" ? permission.hosts : [],
   );
 
 /**
@@ -80,7 +80,7 @@ const createContributionCalls = ({
 }: CreateContributionCallsOptions): ContributionCalls => {
   const call = async <T>(
     pluginId: string,
-    kind: 'downloadClient' | 'source',
+    kind: "downloadClient" | "source",
     id: string,
     handler: SandboxHandler,
     ask: object,
@@ -90,19 +90,19 @@ const createContributionCalls = ({
 
     if (found === null) {
       throw new MessageError(
-        toMessage('server.service.contributionCalls.namePluginIsOffOrGone', { name: pluginId }),
+        toMessage("server.service.contributionCalls.namePluginIsOffOrGone", { name: pluginId }),
       );
     }
 
     const { record } = found;
     const declared =
-      kind === 'source'
+      kind === "source"
         ? record.manifest.contributes.sources
         : record.manifest.contributes.downloadClients;
 
     if (!declared.some((each) => each.id === id)) {
       throw new MessageError(
-        toMessage('server.service.contributionCalls.nameOffersNothingCalledId', {
+        toMessage("server.service.contributionCalls.nameOffersNothingCalledId", {
           name: record.manifest.name,
           id,
         }),
@@ -117,7 +117,7 @@ const createContributionCalls = ({
       throw error instanceof MessageError
         ? error
         : new MessageError(
-            toMessage('server.service.pluginService.nameIsNotAnswering', {
+            toMessage("server.service.pluginService.nameIsNotAnswering", {
               name: record.manifest.name,
             }),
           );
@@ -127,7 +127,7 @@ const createContributionCalls = ({
 
     if (!read.success) {
       throw new MessageError(
-        toMessage('server.service.contributionCalls.nameAnsweredSomethingValenceCouldNot', {
+        toMessage("server.service.contributionCalls.nameAnsweredSomethingValenceCouldNot", {
           name: record.manifest.name,
         }),
       );
@@ -144,7 +144,7 @@ const createContributionCalls = ({
 
     if (stray !== undefined) {
       throw new MessageError(
-        toMessage('server.service.contributionCalls.nameSentALinkToHost', {
+        toMessage("server.service.contributionCalls.nameSentALinkToHost", {
           name: record.manifest.name,
           host: stray,
         }),
@@ -158,9 +158,9 @@ const createContributionCalls = ({
         (
           await call(
             pluginId,
-            'downloadClient',
+            "downloadClient",
             clientId,
-            'downloadClient.test',
+            "downloadClient.test",
             {},
             TestAnswerSchema,
           )
@@ -169,9 +169,9 @@ const createContributionCalls = ({
         (
           await call(
             pluginId,
-            'downloadClient',
+            "downloadClient",
             clientId,
-            'downloadClient.add',
+            "downloadClient.add",
             release,
             AddAnswerSchema,
           )
@@ -180,9 +180,9 @@ const createContributionCalls = ({
         (
           await call(
             pluginId,
-            'downloadClient',
+            "downloadClient",
             clientId,
-            'downloadClient.status',
+            "downloadClient.status",
             ask,
             StatusAnswerSchema,
           )
@@ -190,14 +190,14 @@ const createContributionCalls = ({
       files: async (ask) => {
         const { value, record } = await call(
           pluginId,
-          'downloadClient',
+          "downloadClient",
           clientId,
-          'downloadClient.files',
+          "downloadClient.files",
           ask,
           FilesAnswerSchema,
         );
 
-        if ('files' in value) {
+        if ("files" in value) {
           holdToLinks(
             record,
             value.files.map((file) => file.url),
@@ -207,15 +207,15 @@ const createContributionCalls = ({
         return value;
       },
       remove: async (ask) => {
-        await call(pluginId, 'downloadClient', clientId, 'downloadClient.remove', ask, NOTHING);
+        await call(pluginId, "downloadClient", clientId, "downloadClient.remove", ask, NOTHING);
       },
       search: async (ask) =>
         (
           await call(
             pluginId,
-            'downloadClient',
+            "downloadClient",
             clientId,
-            'downloadClient.search',
+            "downloadClient.search",
             ask,
             SearchAnswerSchema,
           )
@@ -223,19 +223,19 @@ const createContributionCalls = ({
     }),
     source: (pluginId, sourceId) => ({
       streams: async (ask) =>
-        (await call(pluginId, 'source', sourceId, 'source.streams', ask, StreamsAnswerSchema))
+        (await call(pluginId, "source", sourceId, "source.streams", ask, StreamsAnswerSchema))
           .value,
       resolve: async (ask) => {
         const { value, record } = await call(
           pluginId,
-          'source',
+          "source",
           sourceId,
-          'source.resolve',
+          "source.resolve",
           ask,
           ResolveAnswerSchema,
         );
 
-        if (value.kind === 'ready') {
+        if (value.kind === "ready") {
           holdToLinks(record, [value.url]);
         }
 

@@ -1,7 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { keyFor, keyOf } from '@ValenceClient/library/ratingKeys';
-import type { RatingSubject } from '@ValenceClient/library/fetchRatings';
+import { useQuery } from "@tanstack/react-query";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { keyFor, keyOf } from "@ValenceClient/library/ratingKeys";
+import type { RatingSubject } from "@ValenceClient/library/fetchRatings";
 
 /**
  * What this viewer gave one thing, read by whoever is drawing that thing's stars.

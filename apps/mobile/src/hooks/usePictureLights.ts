@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
-import { AlphaType, ColorType, FilterMode, MipmapMode, Skia } from '@shopify/react-native-skia';
-import type { SkImage } from '@shopify/react-native-skia';
-import { lightsOfPixels, READ_AT } from '@ValenceCore/pictures/lightsOfPixels';
-import { ARTWORK_WIDTHS } from '@ValenceContracts/constants/ARTWORK_WIDTHS';
-import { readSkiaPicture } from '@ValenceMobile/pictures/readSkiaPicture';
-import type { ALight } from '@ValenceMobile/components/AMoodBackground/AMoodBackground.types';
+import { useEffect, useState } from "react";
+import { AlphaType, ColorType, FilterMode, MipmapMode, Skia } from "@shopify/react-native-skia";
+import type { SkImage } from "@shopify/react-native-skia";
+import { lightsOfPixels, READ_AT } from "@ValenceCore/pictures/lightsOfPixels";
+import { ARTWORK_WIDTHS } from "@ValenceContracts/constants/ARTWORK_WIDTHS";
+import { readSkiaPicture } from "@ValenceMobile/pictures/readSkiaPicture";
+import type { ALight } from "@ValenceMobile/components/AMoodBackground/AMoodBackground.types";
 
 const read = new Map<string, Promise<ALight[]>>();
 

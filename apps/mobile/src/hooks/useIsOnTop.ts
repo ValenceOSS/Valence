@@ -1,5 +1,5 @@
-import { useContext } from 'react';
-import { IS_ON_TOP } from '@ValenceMobile/components/APageStack/IS_ON_TOP';
+import { useContext } from "react";
+import { IS_ON_TOP } from "@ValenceMobile/components/APageStack/IS_ON_TOP";
 
 /**
  * Whether the page this is drawn on is the one on top, rather than one covered by a page pushed

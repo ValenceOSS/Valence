@@ -1,8 +1,8 @@
-import { createArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
-import type { ArrFetch } from '@ValenceRequests/arrApps/createArrCaller';
-import { aFakeArr } from '@ValenceRequests/arrApps/testing/aFakeArr';
-import type { ArrImportConnect } from '@ValenceRequests/arrImport/readArrImport';
-import { arrFixture } from '@ValenceRequests/arrImport/testing/arrFixture';
+import { createArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import type { ArrFetch } from "@ValenceRequests/arrApps/createArrCaller";
+import { aFakeArr } from "@ValenceRequests/arrApps/testing/aFakeArr";
+import type { ArrImportConnect } from "@ValenceRequests/arrImport/readArrImport";
+import { arrFixture } from "@ValenceRequests/arrImport/testing/arrFixture";
 
 /**
  * A network of recorded apps, each answering at its own address from its fixture, keeping every
@@ -25,11 +25,11 @@ const aFakeLan = (apps: Readonly<Record<string, string>>) => {
       origin: address.origin,
       method: init.method,
       path: address.pathname,
-      key: init.headers['X-Api-Key'] ?? '',
+      key: init.headers["X-Api-Key"] ?? "",
     });
 
     return fake === undefined
-      ? Promise.reject(new TypeError('fetch failed'))
+      ? Promise.reject(new TypeError("fetch failed"))
       : fake.fetch(url, init);
   };
 

@@ -1,4 +1,4 @@
-import type { MusicBrainzReleaseGroup } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema';
+import type { MusicBrainzReleaseGroup } from "@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema";
 
 /**
  * How well a kind of release stands for a song: an album first, then an EP or single, then
@@ -8,13 +8,13 @@ import type { MusicBrainzReleaseGroup } from '@ValenceServer/requests/musicBrain
  * @returns Its rank, lowest first.
  */
 const rankOfReleaseGroup = (
-  group: Pick<MusicBrainzReleaseGroup, 'primary-type' | 'secondary-types'>,
+  group: Pick<MusicBrainzReleaseGroup, "primary-type" | "secondary-types">,
 ): number =>
-  group['secondary-types'].length > 0
+  group["secondary-types"].length > 0
     ? 3
-    : group['primary-type'] === 'Album'
+    : group["primary-type"] === "Album"
       ? 0
-      : group['primary-type'] === 'EP' || group['primary-type'] === 'Single'
+      : group["primary-type"] === "EP" || group["primary-type"] === "Single"
         ? 1
         : 2;
 

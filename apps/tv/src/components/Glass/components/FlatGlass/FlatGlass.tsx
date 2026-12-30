@@ -1,7 +1,7 @@
-import { View } from 'react-native';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { GlassProps } from '@ValenceTv/components/Glass/Glass.types';
+import { View } from "react-native";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { GlassProps } from "@ValenceTv/components/Glass/Glass.types";
 
 /**
  * Glass where nothing can blur what lies behind a view: the palette's raised surface laid nearly
@@ -22,6 +22,6 @@ const FlatGlass = ({ cornerRadius, style, children }: GlassProps) => (
   </View>
 );
 
-FlatGlass.displayName = 'FlatGlass';
+FlatGlass.displayName = "FlatGlass";
 
 export { FlatGlass };

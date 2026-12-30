@@ -8,7 +8,7 @@
  */
 const readStationPlaylist = (text: string): { name: string; streamUrl: string }[] => {
   const lines = text
-    .replace(/^﻿/u, '')
+    .replace(/^﻿/u, "")
     .split(/\r?\n/u)
     .map((line) => line.trim());
   const isWeb = (address: string) => /^https?:\/\//iu.test(address);
@@ -43,9 +43,9 @@ const readStationPlaylist = (text: string): { name: string; streamUrl: string }[
 
     if (info !== null) {
       named = info[1]?.trim() ?? null;
-    } else if (line !== '' && !line.startsWith('#')) {
+    } else if (line !== "" && !line.startsWith("#")) {
       if (isWeb(line)) {
-        found.push({ name: named === null || named === '' ? line : named, streamUrl: line });
+        found.push({ name: named === null || named === "" ? line : named, streamUrl: line });
       }
 
       named = null;

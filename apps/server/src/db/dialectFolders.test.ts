@@ -1,6 +1,6 @@
-import { readdirSync } from 'node:fs';
-import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
 
 /**
  * Lists the members a dialect folder offers: its own files, leaving out tests and the helpers it
@@ -11,17 +11,17 @@ import { describe, expect, it } from 'vitest';
  */
 const membersOf = (dialect: string): string[] =>
   readdirSync(join(import.meta.dirname, dialect), { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith('.ts'))
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".ts"))
     .map((entry) => entry.name)
-    .filter((name) => !name.endsWith('.test.ts'))
+    .filter((name) => !name.endsWith(".test.ts"))
     .toSorted();
 
-describe('the dialect folders', () => {
-  it('offer the same members, so #dialect finds each of them in either', () => {
-    expect(membersOf('mysql')).toStrictEqual(membersOf('postgres'));
+describe("the dialect folders", () => {
+  it("offer the same members, so #dialect finds each of them in either", () => {
+    expect(membersOf("mysql")).toStrictEqual(membersOf("postgres"));
   });
 
-  it('hold something to compare', () => {
-    expect(membersOf('postgres')).toContain('Schema.ts');
+  it("hold something to compare", () => {
+    expect(membersOf("postgres")).toContain("Schema.ts");
   });
 });

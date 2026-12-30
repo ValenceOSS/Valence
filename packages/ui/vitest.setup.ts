@@ -1,11 +1,11 @@
-import { createElement } from 'react';
-import '@testing-library/jest-dom/vitest';
-import { configure } from '@testing-library/react';
-import { afterEach, vi } from 'vitest';
-import { tidyAfterATest } from './src/testing/tidyAfterATest';
-import { MotionGlobalConfig } from 'motion/react';
-import { quietLateRenderWarnings } from './src/testing/quietLateRenderWarnings';
-import './src/testing/stubLayout';
+import { createElement } from "react";
+import "@testing-library/jest-dom/vitest";
+import { configure } from "@testing-library/react";
+import { afterEach, vi } from "vitest";
+import { tidyAfterATest } from "./src/testing/tidyAfterATest";
+import { MotionGlobalConfig } from "motion/react";
+import { quietLateRenderWarnings } from "./src/testing/quietLateRenderWarnings";
+import "./src/testing/stubLayout";
 
 class LayoutlessResizeObserver implements ResizeObserver {
   observe(): void {
@@ -30,7 +30,7 @@ class LayoutlessResizeObserver implements ResizeObserver {
  * real browser returns null for a context it cannot give either.
  */
 const answerCanvasQuestions = (): void => {
-  if (typeof HTMLCanvasElement === 'undefined') {
+  if (typeof HTMLCanvasElement === "undefined") {
     return;
   }
 
@@ -47,7 +47,7 @@ answerCanvasQuestions();
  * test failing for the absence of a pointer rather than for anything the component did.
  */
 const answerPointerCapture = (): void => {
-  if (typeof Element === 'undefined' || typeof Element.prototype.hasPointerCapture === 'function') {
+  if (typeof Element === "undefined" || typeof Element.prototype.hasPointerCapture === "function") {
     return;
   }
 
@@ -61,7 +61,7 @@ answerPointerCapture();
 class AlwaysInView implements IntersectionObserver {
   readonly root = null;
 
-  readonly rootMargin = '0px';
+  readonly rootMargin = "0px";
 
   readonly thresholds = [0];
 
@@ -103,32 +103,32 @@ class AlwaysInView implements IntersectionObserver {
   }
 }
 
-if (!('IntersectionObserver' in globalThis)) {
+if (!("IntersectionObserver" in globalThis)) {
   globalThis.IntersectionObserver = AlwaysInView;
 }
 
-if (!('ResizeObserver' in globalThis)) {
+if (!("ResizeObserver" in globalThis)) {
   globalThis.ResizeObserver = LayoutlessResizeObserver;
 }
 
-if (!('scrollIntoView' in Element.prototype)) {
+if (!("scrollIntoView" in Element.prototype)) {
   Element.prototype.scrollIntoView = (): void => undefined;
 }
 
 MotionGlobalConfig.skipAnimations = true;
 
-if (!('PointerEvent' in globalThis)) {
-  Object.defineProperty(globalThis, 'PointerEvent', {
+if (!("PointerEvent" in globalThis)) {
+  Object.defineProperty(globalThis, "PointerEvent", {
     configurable: true,
     value: MouseEvent,
   });
 }
 
-vi.mock('@paper-design/shaders-react', () => ({
+vi.mock("@paper-design/shaders-react", () => ({
   ShaderMount: ({ className, maxPixelCount }: { className?: string; maxPixelCount?: number }) =>
-    createElement('div', {
-      'data-testid': 'shader-mount',
-      'data-max-pixels': maxPixelCount,
+    createElement("div", {
+      "data-testid": "shader-mount",
+      "data-max-pixels": maxPixelCount,
       className,
     }),
 }));

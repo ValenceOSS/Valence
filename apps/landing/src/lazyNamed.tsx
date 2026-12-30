@@ -1,5 +1,5 @@
-import { lazy } from 'react';
-import type { ComponentType } from 'react';
+import { lazy } from "react";
+import type { ComponentType } from "react";
 
 type Preloadable = ComponentType & { preload: () => Promise<ComponentType> };
 

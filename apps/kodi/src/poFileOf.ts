@@ -1,4 +1,4 @@
-import { poTextOf } from '@ValenceKodi/poTextOf';
+import { poTextOf } from "@ValenceKodi/poTextOf";
 
 type PoFile = {
   language: string;
@@ -16,12 +16,12 @@ type PoFile = {
  */
 const poFileOf = ({ language, numbered, english, translated }: PoFile): string => {
   const head = [
-    '# Written by the Kodi add-on build from packages/i18n. Change the strings there.',
+    "# Written by the Kodi add-on build from packages/i18n. Change the strings there.",
     'msgid ""',
     'msgstr ""',
-    poTextOf('Content-Type: text/plain; charset=UTF-8\n'),
+    poTextOf("Content-Type: text/plain; charset=UTF-8\n"),
     poTextOf(`Language: ${language}\n`),
-    '',
+    "",
   ];
   const entries = [...numbered].flatMap(([handler, number]) => {
     const said = english.get(handler) ?? handler;
@@ -30,12 +30,12 @@ const poFileOf = ({ language, numbered, english, translated }: PoFile): string =
     return [
       `msgctxt ${poTextOf(`#${number.toString()}`)}`,
       `msgid ${poTextOf(said)}`,
-      `msgstr ${poTextOf(theirs === undefined || theirs === said ? '' : theirs)}`,
-      '',
+      `msgstr ${poTextOf(theirs === undefined || theirs === said ? "" : theirs)}`,
+      "",
     ];
   });
 
-  return [...head, ...entries].join('\n');
+  return [...head, ...entries].join("\n");
 };
 
 export type { PoFile };

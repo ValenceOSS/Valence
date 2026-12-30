@@ -1,7 +1,7 @@
-import { render } from '@testing-library/react';
-import { useRef } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { useScrollHeldAsItShrinks } from './useScrollHeldAsItShrinks';
+import { render } from "@testing-library/react";
+import { useRef } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { useScrollHeldAsItShrinks } from "./useScrollHeldAsItShrinks";
 
 let told: () => void = () => undefined;
 
@@ -28,10 +28,10 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('useScrollHeldAsItShrinks', () => {
-  it('keeps room at the end to hold the place when what is held gets shorter', () => {
+describe("useScrollHeldAsItShrinks", () => {
+  it("keeps room at the end to hold the place when what is held gets shorter", () => {
     vi.stubGlobal(
-      'ResizeObserver',
+      "ResizeObserver",
       class {
         constructor(callback: () => void) {
           told = callback;
@@ -46,26 +46,26 @@ describe('useScrollHeldAsItShrinks', () => {
         }
       },
     );
-    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(400);
-    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(400);
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (
       this: HTMLElement,
     ) {
-      return Number.parseFloat(this.style.height || '0');
+      return Number.parseFloat(this.style.height || "0");
     });
 
     const drawn = render(<List contentHeight={1000} />);
-    const scroller = drawn.getByTestId('scroller');
+    const scroller = drawn.getByTestId("scroller");
     let contentHeight = 1000;
 
-    vi.spyOn(scroller, 'scrollHeight', 'get').mockImplementation(
-      () => contentHeight + Number.parseFloat(drawn.getByTestId('spacer').style.height || '0'),
+    vi.spyOn(scroller, "scrollHeight", "get").mockImplementation(
+      () => contentHeight + Number.parseFloat(drawn.getByTestId("spacer").style.height || "0"),
     );
     scroller.scrollTop = 600;
-    scroller.dispatchEvent(new Event('scroll'));
+    scroller.dispatchEvent(new Event("scroll"));
 
     contentHeight = 850;
     told();
 
-    expect(drawn.getByTestId('spacer').style.height).toBe('150px');
+    expect(drawn.getByTestId("spacer").style.height).toBe("150px");
   });
 });

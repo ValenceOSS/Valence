@@ -1,4 +1,4 @@
-import type { TintedGroundProps } from './TintedGround.types';
+import type { TintedGroundProps } from "./TintedGround.types";
 
 /**
  * The ground of a title's dialog, tinted with the colour of its artwork as the phone tints a title's
@@ -16,7 +16,7 @@ const TintedGround = ({ tint, children }: TintedGroundProps) => (
       ? {}
       : {
           style: {
-            ...Object.fromEntries([['--title-tint', tint]]),
+            ...Object.fromEntries([["--title-tint", tint]]),
             backgroundImage: `linear-gradient(to bottom, ${tint} 0%, ${tint} 40%, transparent 100%)`,
           },
         })}
@@ -25,6 +25,6 @@ const TintedGround = ({ tint, children }: TintedGroundProps) => (
   </div>
 );
 
-TintedGround.displayName = 'TintedGround';
+TintedGround.displayName = "TintedGround";
 
 export { TintedGround };

@@ -1,4 +1,4 @@
-import type { ConcernListProps } from '@ValenceScreens/components/AdminArea/components/ConcernList/ConcernList.types';
+import type { ConcernListProps } from "@ValenceScreens/components/AdminArea/components/ConcernList/ConcernList.types";
 
 type ConcernsBellProps = ConcernListProps;
 

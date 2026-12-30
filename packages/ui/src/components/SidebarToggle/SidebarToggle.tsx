@@ -4,14 +4,14 @@ import {
   PanelLeftCloseDashed as PanelLeftCloseDashedIcon,
   PanelLeftOpen as PanelLeftOpenIcon,
   PanelLeftOpenDashed as PanelLeftOpenDashedIcon,
-} from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import type { SidebarToggleProps } from './SidebarToggle.types';
+} from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
+import type { SidebarToggleProps } from "./SidebarToggle.types";
 
 const FADES =
-  'absolute inset-0 m-auto transition-[opacity,scale] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none';
+  "absolute inset-0 m-auto transition-[opacity,scale] duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none";
 
 /**
  * Folds a sidebar away or brings it back, saying which before it is pressed: the panel at rest, the
@@ -34,25 +34,25 @@ const SidebarToggle = ({ isOpen, label, onToggle }: SidebarToggleProps) => (
     <Icon
       of={PanelLeftIcon}
       size={17}
-      className={cn(FADES, 'group-hover/toggle:scale-90 group-hover/toggle:opacity-0')}
+      className={cn(FADES, "group-hover/toggle:scale-90 group-hover/toggle:opacity-0")}
     />
     <Icon
       of={isOpen ? PanelLeftCloseIcon : PanelLeftOpenIcon}
       size={17}
       className={cn(
         FADES,
-        'scale-90 opacity-0 group-hover/toggle:scale-100 group-hover/toggle:opacity-100',
-        'group-active/toggle:opacity-0',
+        "scale-90 opacity-0 group-hover/toggle:scale-100 group-hover/toggle:opacity-100",
+        "group-active/toggle:opacity-0",
       )}
     />
     <Icon
       of={isOpen ? PanelLeftCloseDashedIcon : PanelLeftOpenDashedIcon}
       size={17}
-      className={cn(FADES, 'opacity-0 group-active/toggle:opacity-100')}
+      className={cn(FADES, "opacity-0 group-active/toggle:opacity-100")}
     />
   </Button>
 );
 
-SidebarToggle.displayName = 'SidebarToggle';
+SidebarToggle.displayName = "SidebarToggle";
 
 export { SidebarToggle };

@@ -1,5 +1,5 @@
-import { SearchScopeSchema } from '@ValenceContracts/schemas/MediaRequest';
-import type { SearchScope } from '@ValenceContracts/schemas/MediaRequest';
+import { SearchScopeSchema } from "@ValenceContracts/schemas/MediaRequest";
+import type { SearchScope } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Reads which season, or which episode of it, a search is narrowed to from an address's query,

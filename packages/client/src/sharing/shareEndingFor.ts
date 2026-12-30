@@ -1,5 +1,5 @@
-import { openShare } from '@ValenceClient/sharing/fetchShares';
-import type { ShareEnding } from '@ValenceContracts/schemas/Share';
+import { openShare } from "@ValenceClient/sharing/fetchShares";
+import type { ShareEnding } from "@ValenceContracts/schemas/Share";
 
 /**
  * Asks whether a link has stopped working, and why, for a guest whose stream has just failed. A
@@ -16,7 +16,7 @@ import type { ShareEnding } from '@ValenceContracts/schemas/Share';
 const shareEndingFor = async (token: string): Promise<ShareEnding | null> => {
   const outcome = await openShare(token);
 
-  return outcome.kind === 'gone' ? outcome.ended : null;
+  return outcome.kind === "gone" ? outcome.ended : null;
 };
 
 export { shareEndingFor };

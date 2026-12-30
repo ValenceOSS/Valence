@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
-import { takeTheStatusDownWithTheWindow } from './takeTheStatusDownWithTheWindow';
+import { describe, expect, it, vi } from "vitest";
+import { takeTheStatusDownWithTheWindow } from "./takeTheStatusDownWithTheWindow";
 
-describe('takeTheStatusDownWithTheWindow', () => {
-  it('clears the status once the window is closed, and not before', () => {
+describe("takeTheStatusDownWithTheWindow", () => {
+  it("clears the status once the window is closed, and not before", () => {
     let close = (): void => undefined;
     const discord = { about: vi.fn() };
 

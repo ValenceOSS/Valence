@@ -1,10 +1,10 @@
-import { mayHearTopic, splitByEntitlement } from '@ValenceContracts/schemas/Realtime';
-import { createCoalescer } from './createCoalescer';
-import type { Coalesced, Schedule } from './createCoalescer';
-import type { Entitlements } from './createEntitlements';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { FromServer, RealtimeTopic } from '@ValenceContracts/schemas/Realtime';
-import type { GrantedPermission } from '@ValenceContracts/schemas/Permission';
+import { mayHearTopic, splitByEntitlement } from "@ValenceContracts/schemas/Realtime";
+import { createCoalescer } from "./createCoalescer";
+import type { Coalesced, Schedule } from "./createCoalescer";
+import type { Entitlements } from "./createEntitlements";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { FromServer, RealtimeTopic } from "@ValenceContracts/schemas/Realtime";
+import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
 
 type RealtimeConnection = {
   id: string;
@@ -14,10 +14,10 @@ type RealtimeConnection = {
 };
 
 type Reach =
-  | { kind: 'everyone' }
-  | { kind: 'accounts'; accountIds: readonly string[] }
-  | { kind: 'profiles'; profileIds: readonly string[] }
-  | { kind: 'connections'; connectionIds: readonly string[] };
+  | { kind: "everyone" }
+  | { kind: "accounts"; accountIds: readonly string[] }
+  | { kind: "profiles"; profileIds: readonly string[] }
+  | { kind: "connections"; connectionIds: readonly string[] };
 
 type RegistryOptions = {
   entitlements: Entitlements;
@@ -47,44 +47,44 @@ type RealtimeRegistry = {
 };
 
 const COALESCED_TOPICS: ReadonlySet<RealtimeTopic> = new Set([
-  'monitor',
-  'sessions',
-  'downloads',
-  'audit',
-  'linking',
-  'media',
-  'requests',
-  'profile',
-  'announcement',
-  'notifications',
-  'keeping',
+  "monitor",
+  "sessions",
+  "downloads",
+  "audit",
+  "linking",
+  "media",
+  "requests",
+  "profile",
+  "announcement",
+  "notifications",
+  "keeping",
 ]);
 
 const keyFor = (topic: RealtimeTopic, reach: Reach): string => {
-  if (reach.kind === 'everyone') {
+  if (reach.kind === "everyone") {
     return `${topic}|everyone`;
   }
 
   const ids =
-    reach.kind === 'accounts'
+    reach.kind === "accounts"
       ? reach.accountIds
-      : reach.kind === 'profiles'
+      : reach.kind === "profiles"
         ? reach.profileIds
         : reach.connectionIds;
 
-  return `${topic}|${reach.kind}|${[...ids].sort().join(',')}`;
+  return `${topic}|${reach.kind}|${[...ids].sort().join(",")}`;
 };
 
 const withinReach = (connection: RealtimeConnection, reach: Reach): boolean => {
-  if (reach.kind === 'everyone') {
+  if (reach.kind === "everyone") {
     return true;
   }
 
-  if (reach.kind === 'accounts') {
+  if (reach.kind === "accounts") {
     return connection.accountId !== null && reach.accountIds.includes(connection.accountId);
   }
 
-  if (reach.kind === 'connections') {
+  if (reach.kind === "connections") {
     return reach.connectionIds.includes(connection.id);
   }
 
@@ -180,7 +180,7 @@ const createRealtimeRegistry = ({
     }
 
     const message: FromServer = {
-      kind: 'event',
+      kind: "event",
       topic: addressed.topic,
       atMs: now(),
       folded: coalesced.folded,
@@ -201,7 +201,7 @@ const createRealtimeRegistry = ({
       if (!mayHearTopic(addressed.topic, held)) {
         subscriptions.get(connection.id)?.delete(addressed.topic);
         reconsider();
-        sendTo(connection, { kind: 'dropped', topics: [addressed.topic] });
+        sendTo(connection, { kind: "dropped", topics: [addressed.topic] });
 
         continue;
       }
@@ -230,7 +230,7 @@ const createRealtimeRegistry = ({
       }
 
       reconsider();
-      sendTo(connection, { kind: 'dropped', topics: lost });
+      sendTo(connection, { kind: "dropped", topics: lost });
     }
   };
 
@@ -289,7 +289,7 @@ const createRealtimeRegistry = ({
       }
 
       if (connection.accountId === null) {
-        sendTo(connection, { kind: 'subscribed', topics: [], refused: [...topics] });
+        sendTo(connection, { kind: "subscribed", topics: [], refused: [...topics] });
 
         return { allowed: [], refused: [...topics] };
       }
@@ -304,7 +304,7 @@ const createRealtimeRegistry = ({
 
       subscriptions.set(connectionId, already);
       reconsider();
-      sendTo(connection, { kind: 'subscribed', topics: split.allowed, refused: split.refused });
+      sendTo(connection, { kind: "subscribed", topics: split.allowed, refused: split.refused });
 
       return split;
     },

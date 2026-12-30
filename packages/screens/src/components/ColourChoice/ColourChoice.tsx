@@ -1,13 +1,13 @@
-import { ColourInput } from '@ValenceLabs/core/components/ColourInput/ColourInput';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { colourName } from '@ValenceClient/profiles/colourName';
-import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ColourChoiceProps } from './ColourChoice.types';
-import { t } from '@ValenceI18n/t';
+import { ColourInput } from "@ValenceLabs/core/components/ColourInput/ColourInput";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { colourName } from "@ValenceClient/profiles/colourName";
+import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ColourChoiceProps } from "./ColourChoice.types";
+import { t } from "@ValenceI18n/t";
 
-const CLEAR = 'transparent';
+const CLEAR = "transparent";
 
 /**
  * Choosing a colour: the ready ones laid out to be pressed, and one more swatch that opens a picker
@@ -40,7 +40,7 @@ const ColourChoice = ({
   const chosen = clear?.isChosen === true ? CLEAR : (preset ?? null);
 
   return (
-    <div className={cn('flex flex-wrap items-center gap-2.5', className)}>
+    <div className={cn("flex flex-wrap items-center gap-2.5", className)}>
       {isCompact ? null : (
         <RadioGroup
           look="swatches"
@@ -58,7 +58,7 @@ const ColourChoice = ({
           }}
         >
           {clear === undefined ? null : (
-            <Radio value={CLEAR} label={t('common.transparent')} colour="transparent" />
+            <Radio value={CLEAR} label={t("common.transparent")} colour="transparent" />
           )}
           {presets.map((one) => (
             <Radio key={one} value={one} label={colourName(one)} colour={one} />
@@ -67,7 +67,7 @@ const ColourChoice = ({
       )}
 
       <ColourInput
-        aria-label={isCompact ? label : t('screens.colourChoice.customColour')}
+        aria-label={isCompact ? label : t("screens.colourChoice.customColour")}
         value={value}
         onValueChange={onChange}
         presets={presets}
@@ -78,6 +78,6 @@ const ColourChoice = ({
   );
 };
 
-ColourChoice.displayName = 'ColourChoice';
+ColourChoice.displayName = "ColourChoice";
 
 export { ColourChoice };

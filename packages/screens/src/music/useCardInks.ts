@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
-import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
-import { inkOverPixels } from '@ValenceScreens/library/inkOverPixels';
-import type { Ink } from '@ValenceScreens/library/inkOverPixels';
+import { useEffect, useState } from "react";
+import { useLookedUpPicture } from "@ValenceClient/music/useLookedUpPicture";
+import { inkOverPixels } from "@ValenceScreens/library/inkOverPixels";
+import type { Ink } from "@ValenceScreens/library/inkOverPixels";
 
 type CardInks = { mark: Ink; badge: Ink; name: Ink };
 
 const READ_AT = 32;
 
-const ALL_LIGHT: CardInks = { mark: 'light', badge: 'light', name: 'light' };
+const ALL_LIGHT: CardInks = { mark: "light", badge: "light", name: "light" };
 
 /**
  * Whether light or dark letters read best in each corner a card writes over its picture: the mark
@@ -30,17 +30,17 @@ const useCardInks = (asked: string | null): CardInks => {
     let isCurrent = true;
     const picture = new Image();
 
-    picture.crossOrigin = 'anonymous';
+    picture.crossOrigin = "anonymous";
     picture.src = src;
     picture
       .decode()
       .then(() => {
-        const canvas = document.createElement('canvas');
+        const canvas = document.createElement("canvas");
 
         canvas.width = READ_AT;
         canvas.height = READ_AT;
 
-        const context = canvas.getContext('2d', { willReadFrequently: true });
+        const context = canvas.getContext("2d", { willReadFrequently: true });
 
         if (context === null || !isCurrent) {
           return;

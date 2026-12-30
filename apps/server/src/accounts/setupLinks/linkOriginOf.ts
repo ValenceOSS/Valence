@@ -7,9 +7,9 @@
  * @returns The origin to build the link on, or undefined to use the server's own address.
  */
 const linkOriginOf = (headers: Headers, trusted: readonly string[]): string | undefined => {
-  const origin = headers.get('origin');
+  const origin = headers.get("origin");
 
-  return origin !== null && origin.startsWith('http') && trusted.includes(origin)
+  return origin !== null && origin.startsWith("http") && trusted.includes(origin)
     ? origin
     : undefined;
 };

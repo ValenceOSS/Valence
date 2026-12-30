@@ -1,15 +1,15 @@
-import { describe, expect, it } from 'vitest';
-import { ProwlarrIndexerSchema } from './ProwlarrIndexerSchema';
+import { describe, expect, it } from "vitest";
+import { ProwlarrIndexerSchema } from "./ProwlarrIndexerSchema";
 
-describe('ProwlarrIndexerSchema', () => {
-  it('reads an indexer of Prowlarr’s, with its categories and whether it is public', () => {
+describe("ProwlarrIndexerSchema", () => {
+  it("reads an indexer of Prowlarr’s, with its categories and whether it is public", () => {
     expect(
       ProwlarrIndexerSchema.parse({
-        indexerUrls: ['https://animetracker.example/'],
+        indexerUrls: ["https://animetracker.example/"],
         legacyUrls: [],
-        definitionName: 'animetracker',
-        description: 'AnimeTracker is a Public torrent site for anime',
-        language: 'en-US',
+        definitionName: "animetracker",
+        description: "AnimeTracker is a Public torrent site for anime",
+        language: "en-US",
         enable: true,
         redirect: false,
         supportsRss: true,
@@ -17,42 +17,42 @@ describe('ProwlarrIndexerSchema', () => {
         supportsRedirect: false,
         supportsPagination: false,
         appProfileId: 1,
-        protocol: 'torrent',
-        privacy: 'public',
+        protocol: "torrent",
+        privacy: "public",
         capabilities: {
           limitsMax: 100,
           limitsDefault: 100,
           categories: [
             {
               id: 5000,
-              name: 'TV',
-              subCategories: [{ id: 5070, name: 'TV/Anime', subCategories: [] }],
+              name: "TV",
+              subCategories: [{ id: 5070, name: "TV/Anime", subCategories: [] }],
             },
-            { id: 100_001, name: 'Anime - English-translated', subCategories: [] },
+            { id: 100_001, name: "Anime - English-translated", subCategories: [] },
           ],
           supportsRawSearch: false,
-          searchParams: ['q'],
-          tvSearchParams: ['q', 'season', 'ep'],
+          searchParams: ["q"],
+          tvSearchParams: ["q", "season", "ep"],
         },
         priority: 25,
         downloadClientId: 0,
-        added: '2026-09-30T00:00:00Z',
-        sortName: 'animetracker',
-        name: 'AnimeTracker',
+        added: "2026-09-30T00:00:00Z",
+        sortName: "animetracker",
+        name: "AnimeTracker",
         fields: [],
-        implementationName: 'Cardigann',
-        implementation: 'Cardigann',
-        configContract: 'CardigannSettings',
+        implementationName: "Cardigann",
+        implementation: "Cardigann",
+        configContract: "CardigannSettings",
         tags: [],
         id: 1,
       }),
     ).toEqual({
       id: 1,
-      name: 'AnimeTracker',
+      name: "AnimeTracker",
       enable: true,
-      protocol: 'torrent',
+      protocol: "torrent",
       priority: 25,
-      privacy: 'public',
+      privacy: "public",
       capabilities: {
         categories: [
           { id: 5000, subCategories: [{ id: 5070 }] },
@@ -62,11 +62,11 @@ describe('ProwlarrIndexerSchema', () => {
     });
   });
 
-  it('reads a privacy it does not know, or none, as nothing', () => {
-    const minimal = { id: 1, name: 'AnimeTracker', protocol: 'torrent' };
+  it("reads a privacy it does not know, or none, as nothing", () => {
+    const minimal = { id: 1, name: "AnimeTracker", protocol: "torrent" };
 
     expect(
-      ProwlarrIndexerSchema.parse({ ...minimal, privacy: 'invitationOnly' }).privacy,
+      ProwlarrIndexerSchema.parse({ ...minimal, privacy: "invitationOnly" }).privacy,
     ).toBeNull();
     expect(ProwlarrIndexerSchema.parse(minimal).privacy).toBeUndefined();
   });

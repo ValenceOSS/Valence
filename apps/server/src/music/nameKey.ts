@@ -8,11 +8,11 @@
  */
 const nameKey = (name: string): string =>
   name
-    .normalize('NFKD')
-    .replace(/\p{Diacritic}/gu, '')
+    .normalize("NFKD")
+    .replace(/\p{Diacritic}/gu, "")
     .replace(/[‘’`´]/g, "'")
     .toLowerCase()
-    .replace(/\s+/g, ' ')
+    .replace(/\s+/g, " ")
     .trim();
 
 export { nameKey };

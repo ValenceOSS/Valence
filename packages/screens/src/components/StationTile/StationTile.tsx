@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { Heart as HeartIcon, ImagePlus as ImagePlusIcon } from '@keyline-icons/react';
-import { Heart as HeartFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { MonogramArt } from '@ValenceLabs/core/components/MonogramArt/MonogramArt';
-import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { useFavouriteStation } from '@ValenceScreens/radio/useFavouriteStation';
-import { usePlayStation } from '@ValenceClient/radio/usePlayStation';
-import type { StationTileProps } from './StationTile.types';
-import { StationIconDialog } from './components/StationIconDialog/StationIconDialog';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Heart as HeartIcon, ImagePlus as ImagePlusIcon } from "@keyline-icons/react";
+import { Heart as HeartFilledIcon, Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { MonogramArt } from "@ValenceLabs/core/components/MonogramArt/MonogramArt";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
+import { useFavouriteStation } from "@ValenceScreens/radio/useFavouriteStation";
+import { usePlayStation } from "@ValenceClient/radio/usePlayStation";
+import type { StationTileProps } from "./StationTile.types";
+import { StationIconDialog } from "./components/StationIconDialog/StationIconDialog";
+import { t } from "@ValenceI18n/t";
 
 const TAGS_SHOWN = 2;
 
@@ -26,8 +26,8 @@ const StationTile = ({ station }: StationTileProps) => {
   const [isChangingIcon, setIsChangingIcon] = useState(false);
   const [brokenLogo, setBrokenLogo] = useState<string | null>(null);
   const about = [station.country, ...station.tags.slice(0, TAGS_SHOWN)]
-    .filter((part) => part !== null && part !== '')
-    .join(' · ');
+    .filter((part) => part !== null && part !== "")
+    .join(" · ");
 
   return (
     <>
@@ -50,7 +50,7 @@ const StationTile = ({ station }: StationTileProps) => {
             )}
             {station.isFavourite ? (
               <span className="absolute end-2 top-2 flex size-7 items-center justify-center rounded-full bg-panel/85 text-text shadow-[var(--shadow-raise)] backdrop-blur-sm">
-                <Icon of={HeartFilledIcon} size={14} label={t('screens.radio.aFavourite')} />
+                <Icon of={HeartFilledIcon} size={14} label={t("screens.radio.aFavourite")} />
               </span>
             ) : null}
           </span>
@@ -62,26 +62,26 @@ const StationTile = ({ station }: StationTileProps) => {
           {
             items: [
               {
-                id: 'play',
-                label: t('common.play'),
+                id: "play",
+                label: t("common.play"),
                 icon: PlayFilledIcon,
                 onChoose: () => {
                   play(station);
                 },
               },
               {
-                id: 'favourite',
+                id: "favourite",
                 label: station.isFavourite
-                  ? t('screens.bookDialog.stopKeeping')
-                  : t('screens.bookDialog.keep'),
+                  ? t("screens.bookDialog.stopKeeping")
+                  : t("screens.bookDialog.keep"),
                 icon: station.isFavourite ? HeartFilledIcon : HeartIcon,
                 onChoose: () => {
                   favourite(station, !station.isFavourite);
                 },
               },
               {
-                id: 'icon',
-                label: t('screens.radio.changeIcon'),
+                id: "icon",
+                label: t("screens.radio.changeIcon"),
                 icon: ImagePlusIcon,
                 onChoose: () => {
                   setIsChangingIcon(true);
@@ -103,6 +103,6 @@ const StationTile = ({ station }: StationTileProps) => {
   );
 };
 
-StationTile.displayName = 'StationTile';
+StationTile.displayName = "StationTile";
 
 export { StationTile };

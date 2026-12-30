@@ -1,5 +1,5 @@
-import { frameWindow } from './frameWindow';
-import type { PictureFrame } from './PictureFrame';
+import { frameWindow } from "./frameWindow";
+import type { PictureFrame } from "./PictureFrame";
 
 /**
  * Where a picture sits once it is dragged, by a share of the window it is seen through: dragging it

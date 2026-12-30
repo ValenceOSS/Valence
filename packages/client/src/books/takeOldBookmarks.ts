@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { randomId } from '@ValenceClient/platform/randomId';
-import type { Bookmark } from '@ValenceContracts/schemas/Book';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { randomId } from "@ValenceClient/platform/randomId";
+import type { Bookmark } from "@ValenceContracts/schemas/Book";
 
 const OldMarksSchema = z.array(z.number().int().min(0));
 

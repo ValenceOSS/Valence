@@ -1,24 +1,24 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { describeRequestProgress } from '@ValenceClient/requests/describeRequestProgress';
-import { partOfItem } from '@ValenceClient/requests/partOfItem';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { TITLE_PART_LOOKS } from '@ValenceScreens/requests/TITLE_PART_LOOKS';
-import { DownloadRow } from '@ValenceScreens/components/AdminArea/components/TitlePage/components/DownloadRow/DownloadRow';
-import type { TitlePart } from '@ValenceClient/requests/TitlePart.types';
-import type { TitleProgressProps } from './TitleProgress.types';
-import { t } from '@ValenceI18n/t';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { describeRequestProgress } from "@ValenceClient/requests/describeRequestProgress";
+import { partOfItem } from "@ValenceClient/requests/partOfItem";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { TITLE_PART_LOOKS } from "@ValenceScreens/requests/TITLE_PART_LOOKS";
+import { DownloadRow } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/DownloadRow/DownloadRow";
+import type { TitlePart } from "@ValenceClient/requests/TitlePart.types";
+import type { TitleProgressProps } from "./TitleProgress.types";
+import { t } from "@ValenceI18n/t";
 
 const PART_ORDER: readonly TitlePart[] = [
-  'library',
-  'downloading',
-  'searching',
-  'queued',
-  'missing',
-  'failed',
-  'gone',
-  'toApprove',
-  'waiting',
-  'notFollowed',
+  "library",
+  "downloading",
+  "searching",
+  "queued",
+  "missing",
+  "failed",
+  "gone",
+  "toApprove",
+  "waiting",
+  "notFollowed",
 ];
 
 /**
@@ -44,13 +44,13 @@ const TitleProgress = ({ request, downloads, onStop }: TitleProgressProps) => {
   const now = describeRequestProgress(request);
 
   return (
-    <Card title={t('common.progress')}>
+    <Card title={t("common.progress")}>
       <div className="flex flex-col gap-4">
         {total === 0 ? null : (
           <>
             <span
               role="img"
-              aria-label={t('screens.adminArea.titlePage.titleProgress.whereEverythingStands')}
+              aria-label={t("screens.adminArea.titlePage.titleProgress.whereEverythingStands")}
               className="flex h-2.5 overflow-hidden rounded-full bg-[var(--color-wash-hover)]"
             >
               {shown.map((part) => (
@@ -65,7 +65,7 @@ const TitleProgress = ({ request, downloads, onStop }: TitleProgressProps) => {
             <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {shown.map((part) => (
                 <span key={part} className="flex items-center gap-2 text-sm text-muted">
-                  <span className={cn('size-2.5 rounded-full', TITLE_PART_LOOKS[part].cell)} />
+                  <span className={cn("size-2.5 rounded-full", TITLE_PART_LOOKS[part].cell)} />
                   <span className="font-medium tabular-nums text-text">
                     {(counts.get(part) ?? 0).toString()}
                   </span>
@@ -90,6 +90,6 @@ const TitleProgress = ({ request, downloads, onStop }: TitleProgressProps) => {
   );
 };
 
-TitleProgress.displayName = 'TitleProgress';
+TitleProgress.displayName = "TitleProgress";
 
 export { TitleProgress };

@@ -1,15 +1,15 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import type { APlayerActionProps } from './APlayerAction.types';
+import { StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import type { APlayerActionProps } from "./APlayerAction.types";
 
 const styles = StyleSheet.create({
   row: {
-    alignItems: 'center',
+    alignItems: "center",
     backgroundColor: PLAYER_LOOK.colours.chip,
     borderRadius: 999,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 8,
     height: 40,
     paddingHorizontal: 16,
@@ -52,6 +52,6 @@ const APlayerAction = ({ icon, label, onPress, isChosen }: APlayerActionProps) =
   </Button>
 );
 
-APlayerAction.displayName = 'APlayerAction';
+APlayerAction.displayName = "APlayerAction";
 
 export { APlayerAction };

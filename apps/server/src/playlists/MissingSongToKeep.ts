@@ -1,7 +1,7 @@
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
 
 type MissingSongToKeep = PlaylistMissingSong & {
-  albumType?: 'single' | 'ep';
+  albumType?: "single" | "ep";
   seconds?: number;
 };
 

@@ -1,9 +1,9 @@
-import { ChevronDown as ChevronDownIcon, ChevronUp as ChevronUpIcon } from '@keyline-icons/react';
-import { cn } from '@ValenceUI/cn';
-import { Badge } from '@ValenceUI/Badge';
-import { Icon } from '@ValenceUI/Icon';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import type { StatTileProps } from './StatTile.types';
+import { ChevronDown as ChevronDownIcon, ChevronUp as ChevronUpIcon } from "@keyline-icons/react";
+import { cn } from "@ValenceUI/cn";
+import { Badge } from "@ValenceUI/Badge";
+import { Icon } from "@ValenceUI/Icon";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import type { StatTileProps } from "./StatTile.types";
 
 /**
  * One figure about the server, said plainly: the number first, then what it means. Can carry a
@@ -40,7 +40,7 @@ const StatTile = ({
     title={label}
     {...(icon === undefined ? {} : { actions: icon })}
     isFlush
-    className={cn('h-full', className)}
+    className={cn("h-full", className)}
   >
     <div className="relative flex flex-1 flex-col gap-2 p-3">
       {history === undefined ? null : (
@@ -70,11 +70,11 @@ const StatTile = ({
         <span className="relative mt-auto flex items-center gap-1.5 truncate font-body text-xs text-text-muted">
           {trend === undefined ? null : (
             <Badge
-              tone={trend.direction === 'up' ? 'success' : 'danger'}
+              tone={trend.direction === "up" ? "success" : "danger"}
               size="sm"
               className="gap-1"
             >
-              <Icon of={trend.direction === 'up' ? ChevronUpIcon : ChevronDownIcon} size={12} />
+              <Icon of={trend.direction === "up" ? ChevronUpIcon : ChevronDownIcon} size={12} />
               {trend.label}
             </Badge>
           )}
@@ -86,6 +86,6 @@ const StatTile = ({
   </PanelCard>
 );
 
-StatTile.displayName = 'StatTile';
+StatTile.displayName = "StatTile";
 
 export { StatTile };

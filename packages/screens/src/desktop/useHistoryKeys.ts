@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 /**
  * Goes back and forward through a desktop window's history from the keyboard, with the keys
@@ -14,12 +14,12 @@ const useHistoryKeys = (
   const { canGoBack, canGoForward, back, forward } = ways;
 
   useEffect(() => {
-    const isMac = platform === 'darwin';
+    const isMac = platform === "darwin";
 
     const pressed = (event: KeyboardEvent): void => {
       const isHeld = isMac ? event.metaKey && !event.altKey : event.altKey && !event.metaKey;
-      const isBack = isMac ? event.key === '[' : event.key === 'ArrowLeft';
-      const isForward = isMac ? event.key === ']' : event.key === 'ArrowRight';
+      const isBack = isMac ? event.key === "[" : event.key === "ArrowLeft";
+      const isForward = isMac ? event.key === "]" : event.key === "ArrowRight";
 
       if (!isHeld || event.ctrlKey || event.shiftKey) {
         return;
@@ -34,10 +34,10 @@ const useHistoryKeys = (
       }
     };
 
-    window.addEventListener('keydown', pressed);
+    window.addEventListener("keydown", pressed);
 
     return () => {
-      window.removeEventListener('keydown', pressed);
+      window.removeEventListener("keydown", pressed);
     };
   }, [platform, canGoBack, canGoForward, back, forward]);
 };

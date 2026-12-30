@@ -1,8 +1,8 @@
-import type { DownloadOffer } from '@ValenceServer/downloads/DownloadService';
-import { qualityUnderCeiling } from '@ValenceContracts/functions/qualityUnderCeiling';
-import { isAboveQuality } from '@ValenceContracts/functions/isAboveQuality';
-import type { DownloadQuality } from '@ValenceContracts/schemas/Download';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
+import type { DownloadOffer } from "@ValenceServer/downloads/DownloadService";
+import { qualityUnderCeiling } from "@ValenceContracts/functions/qualityUnderCeiling";
+import { isAboveQuality } from "@ValenceContracts/functions/isAboveQuality";
+import type { DownloadQuality } from "@ValenceContracts/schemas/Download";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
 import {
   askForDownloadRoute,
   askForSeriesRoute,
@@ -16,11 +16,11 @@ import {
   readDownloadRoute,
   releaseDownloadRoute,
   resumeDownloadRoute,
-} from '@ValenceServer/routes/DownloadRoute';
-import { asAnAttachment } from '@ValenceServer/downloads/asAnAttachment';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/DownloadRoute";
+import { asAnAttachment } from "@ValenceServer/downloads/asAnAttachment";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Registers the endpoints for keeping a film to watch offline: what it would cost, asking for it to
@@ -81,11 +81,11 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
       return asked;
     }
 
-    if (asked === 'original' && (await allFit(mediaIds, limit.maxQuality))) {
+    if (asked === "original" && (await allFit(mediaIds, limit.maxQuality))) {
       return asked;
     }
 
-    return qualityUnderCeiling(asked === 'original' ? undefined : asked, limit.maxQuality);
+    return qualityUnderCeiling(asked === "original" ? undefined : asked, limit.maxQuality);
   };
 
   /**
@@ -129,7 +129,7 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
       options: offer.options.map((option) => ({
         ...option,
         isAboveLimit:
-          option.quality === 'original' ? isOriginalAbove : isAboveQuality(option.quality, ceiling),
+          option.quality === "original" ? isOriginalAbove : isAboveQuality(option.quality, ceiling),
       })),
     };
   };
@@ -142,20 +142,20 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    if (!(await requires(context.req.raw.headers, 'download.media'))) {
-      return context.json(refuse('error.downloads.thisAccountMayNotSaveCopies'), 403);
+    if (!(await requires(context.req.raw.headers, "download.media"))) {
+      return context.json(refuse("error.downloads.thisAccountMayNotSaveCopies"), 403);
     }
 
     const offer = await downloads.offer(
-      context.req.valid('param').mediaId,
-      context.req.valid('json').deviceProfile,
+      context.req.valid("param").mediaId,
+      context.req.valid("json").deviceProfile,
     );
 
     return offer === null
-      ? context.json(refuse('error.common.noSuchMediaItem'), 404)
+      ? context.json(refuse("error.common.noSuchMediaItem"), 404)
       : context.json(await markedAgainstLimit(offer, context.req.raw.headers), 200);
   });
 
@@ -163,25 +163,25 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    if (!(await requires(context.req.raw.headers, 'download.media'))) {
-      return context.json(refuse('error.downloads.thisAccountMayNotSaveCopies'), 403);
+    if (!(await requires(context.req.raw.headers, "download.media"))) {
+      return context.json(refuse("error.downloads.thisAccountMayNotSaveCopies"), 403);
     }
 
-    const { quality, audioLanguages } = context.req.valid('json');
+    const { quality, audioLanguages } = context.req.valid("json");
 
     const asked = await downloads.ask(
       profileId,
-      context.req.header('x-valence-client') ?? null,
-      context.req.valid('param').mediaId,
-      await withinLimit(quality, context.req.raw.headers, [context.req.valid('param').mediaId]),
+      context.req.header("x-valence-client") ?? null,
+      context.req.valid("param").mediaId,
+      await withinLimit(quality, context.req.raw.headers, [context.req.valid("param").mediaId]),
       audioLanguages ?? [],
     );
 
     return asked === null
-      ? context.json(refuse('error.common.noSuchMediaItem'), 404)
+      ? context.json(refuse("error.common.noSuchMediaItem"), 404)
       : context.json(asked, 200);
   });
 
@@ -189,22 +189,22 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    if (!(await requires(context.req.raw.headers, 'download.media'))) {
-      return context.json(refuse('error.downloads.thisAccountMayNotSaveCopies'), 403);
+    if (!(await requires(context.req.raw.headers, "download.media"))) {
+      return context.json(refuse("error.downloads.thisAccountMayNotSaveCopies"), 403);
     }
 
-    const { deviceProfile, mediaIds } = context.req.valid('json');
+    const { deviceProfile, mediaIds } = context.req.valid("json");
     const offer = await downloads.offerSeries(
-      context.req.valid('param').seriesId,
+      context.req.valid("param").seriesId,
       deviceProfile,
       mediaIds,
     );
 
     return offer === null
-      ? context.json(refuse('error.common.noSuchProgramme'), 404)
+      ? context.json(refuse("error.common.noSuchProgramme"), 404)
       : context.json(
           await markedAgainstLimit(offer, context.req.raw.headers, mediaIds ?? [offer.mediaId]),
           200,
@@ -215,19 +215,19 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    if (!(await requires(context.req.raw.headers, 'download.media'))) {
-      return context.json(refuse('error.downloads.thisAccountMayNotSaveCopies'), 403);
+    if (!(await requires(context.req.raw.headers, "download.media"))) {
+      return context.json(refuse("error.downloads.thisAccountMayNotSaveCopies"), 403);
     }
 
-    const { quality, audioLanguages, mediaIds } = context.req.valid('json');
+    const { quality, audioLanguages, mediaIds } = context.req.valid("json");
 
     const queued = await downloads.askForSeries(
       profileId,
-      context.req.header('x-valence-client') ?? null,
-      context.req.valid('param').seriesId,
+      context.req.header("x-valence-client") ?? null,
+      context.req.valid("param").seriesId,
       await withinLimit(quality, context.req.raw.headers, mediaIds ?? []),
       audioLanguages ?? [],
       mediaIds,
@@ -240,10 +240,10 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    await downloads.pause(profileId, context.req.valid('param').id);
+    await downloads.pause(profileId, context.req.valid("param").id);
 
     return context.body(null, 204);
   });
@@ -252,17 +252,17 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    if (!(await requires(context.req.raw.headers, 'download.media'))) {
-      return context.json(refuse('error.downloads.thisAccountMayNotSaveCopies'), 403);
+    if (!(await requires(context.req.raw.headers, "download.media"))) {
+      return context.json(refuse("error.downloads.thisAccountMayNotSaveCopies"), 403);
     }
 
-    const { id } = context.req.valid('param');
+    const { id } = context.req.valid("param");
 
     if (await isOutOfReach(context.req.raw.headers, profileId, id)) {
-      return context.json(refuse('error.downloads.nothingPreparedUnderThatName'), 404);
+      return context.json(refuse("error.downloads.nothingPreparedUnderThatName"), 404);
     }
 
     await downloads.resume(profileId, id);
@@ -274,7 +274,7 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     return context.json({ downloads: await downloads.list(profileId) }, 200);
@@ -284,10 +284,10 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    await downloads.forget(profileId, context.req.valid('param').id);
+    await downloads.forget(profileId, context.req.valid("param").id);
 
     return context.body(null, 204);
   });
@@ -296,25 +296,25 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    if (!(await requires(context.req.raw.headers, 'download.media'))) {
-      return context.json(refuse('error.downloads.thisAccountMayNotSaveCopies'), 403);
+    if (!(await requires(context.req.raw.headers, "download.media"))) {
+      return context.json(refuse("error.downloads.thisAccountMayNotSaveCopies"), 403);
     }
 
-    if (await isOutOfReach(context.req.raw.headers, profileId, context.req.valid('param').id)) {
-      return context.json(refuse('error.downloads.nothingPreparedUnderThatName'), 404);
+    if (await isOutOfReach(context.req.raw.headers, profileId, context.req.valid("param").id)) {
+      return context.json(refuse("error.downloads.nothingPreparedUnderThatName"), 404);
     }
 
     const found = await downloads.readFile(
       profileId,
-      context.req.valid('param').id,
-      context.req.header('range') ?? null,
+      context.req.valid("param").id,
+      context.req.header("range") ?? null,
     );
 
     if (found === null) {
-      return context.json(refuse('error.downloads.nothingPreparedUnderThatName'), 404);
+      return context.json(refuse("error.downloads.nothingPreparedUnderThatName"), 404);
     }
 
     const { file, title } = found;
@@ -324,9 +324,9 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
       file.status === 206 ? 206 : 200,
       forwardedFileHeaders(
         file,
-        context.req.valid('query').save === undefined
+        context.req.valid("query").save === undefined
           ? {}
-          : { 'content-disposition': asAnAttachment(title) },
+          : { "content-disposition": asAnAttachment(title) },
       ),
     );
   });
@@ -335,7 +335,7 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     return context.json({ holdings: await downloads.held(profileId) }, 200);
@@ -345,20 +345,20 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    if (!(await requires(context.req.raw.headers, 'download.media'))) {
-      return context.json(refuse('error.downloads.thisAccountMayNotSaveCopies'), 403);
+    if (!(await requires(context.req.raw.headers, "download.media"))) {
+      return context.json(refuse("error.downloads.thisAccountMayNotSaveCopies"), 403);
     }
 
-    const clientId = context.req.header('x-valence-client') ?? profileId;
+    const clientId = context.req.header("x-valence-client") ?? profileId;
 
     await downloads.hold(
       profileId,
       clientId,
-      context.req.valid('param').mediaId,
-      context.req.valid('json').quality,
+      context.req.valid("param").mediaId,
+      context.req.valid("json").quality,
     );
 
     return context.body(null, 204);
@@ -368,11 +368,11 @@ const serveDownloads = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const { mediaId, quality } = context.req.valid('param');
-    const clientId = context.req.header('x-valence-client') ?? profileId;
+    const { mediaId, quality } = context.req.valid("param");
+    const clientId = context.req.header("x-valence-client") ?? profileId;
 
     await downloads.release(profileId, clientId, mediaId, quality);
 

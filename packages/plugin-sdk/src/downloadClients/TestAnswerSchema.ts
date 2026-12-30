@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { RefusedSchema } from '@ValenceSDK/remoteFiles/RefusedSchema';
+import { z } from "zod";
+import { RefusedSchema } from "@ValenceSDK/remoteFiles/RefusedSchema";
 
 const TestAnswerSchema = z.union([
   RefusedSchema,

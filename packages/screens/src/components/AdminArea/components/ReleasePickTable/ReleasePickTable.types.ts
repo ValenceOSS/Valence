@@ -1,6 +1,6 @@
-import type { Release, ReleaseSearchOutcome } from '@ValenceContracts/schemas/Indexer';
-import type { ReleaseKind } from '@ValenceClient/requests/qualityOfReleaseTitle';
-import type { Narration } from '@ValenceContracts/schemas/MediaRequest';
+import type { Release, ReleaseSearchOutcome } from "@ValenceContracts/schemas/Indexer";
+import type { ReleaseKind } from "@ValenceClient/requests/qualityOfReleaseTitle";
+import type { Narration } from "@ValenceContracts/schemas/MediaRequest";
 
 type ReleasePickTableProps = {
   found: ReleaseSearchOutcome;

@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { HexColourSchema } from './HexColourSchema';
+import { z } from "zod";
+import { HexColourSchema } from "./HexColourSchema";
 
 const ThemeTokensSchema = z.object({
   accent: HexColourSchema,

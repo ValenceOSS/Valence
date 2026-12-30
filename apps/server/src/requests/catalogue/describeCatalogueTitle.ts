@@ -1,26 +1,26 @@
-import { releaseGroupCoverUrl } from '@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl';
-import { namedPreviewUrl } from '@ValenceServer/music/web/namedPreviewUrl';
-import { APPLE_ID_PREFIX } from '@ValenceServer/requests/apple/APPLE_ID_PREFIX';
-import { DEEZER_ID_PREFIX } from '@ValenceServer/requests/catalogue/DEEZER_ID_PREFIX';
-import type { AlbumFacts, CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
+import { releaseGroupCoverUrl } from "@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl";
+import { namedPreviewUrl } from "@ValenceServer/music/web/namedPreviewUrl";
+import { APPLE_ID_PREFIX } from "@ValenceServer/requests/apple/APPLE_ID_PREFIX";
+import { DEEZER_ID_PREFIX } from "@ValenceServer/requests/catalogue/DEEZER_ID_PREFIX";
+import type { AlbumFacts, CatalogueTitleDetail } from "@ValenceContracts/schemas/CatalogueTitle";
 import type {
   ReleaseType,
   MediaRequestKind,
   MusicCatalogueKind,
   RequestCatalogue,
-} from '@ValenceContracts/schemas/MediaRequest';
-import type { OpenLibraryDescription } from '@ValenceServer/requests/openLibrary/describeOpenLibraryBook';
-import type { AppleAlbumDetail } from '@ValenceServer/music/web/AppleAlbumDetailSchema';
-import type { DeezerAlbumDetail } from '@ValenceServer/music/web/deezer/describeDeezerAlbum';
-import type { CatalogueDescription } from '@ValenceServer/library/MetadataProvider';
-import type { AudiobookFound } from '@ValenceServer/books/matching/AudiobookFound';
-import { asinOfBookId } from '@ValenceContracts/functions/asinOfBookId';
-import { audibleBookIdOf } from '@ValenceContracts/functions/audibleBookIdOf';
+} from "@ValenceContracts/schemas/MediaRequest";
+import type { OpenLibraryDescription } from "@ValenceServer/requests/openLibrary/describeOpenLibraryBook";
+import type { AppleAlbumDetail } from "@ValenceServer/music/web/AppleAlbumDetailSchema";
+import type { DeezerAlbumDetail } from "@ValenceServer/music/web/deezer/describeDeezerAlbum";
+import type { CatalogueDescription } from "@ValenceServer/library/MetadataProvider";
+import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
+import { asinOfBookId } from "@ValenceContracts/functions/asinOfBookId";
+import { audibleBookIdOf } from "@ValenceContracts/functions/audibleBookIdOf";
 
-type UnstoodDetail = Omit<CatalogueTitleDetail, 'standing' | 'episodesOnTheWay'>;
+type UnstoodDetail = Omit<CatalogueTitleDetail, "standing" | "episodesOnTheWay">;
 
 type DescriptionSources = {
-  describeTitle: (tmdbId: string, kind: 'tv' | 'movie') => Promise<CatalogueDescription | null>;
+  describeTitle: (tmdbId: string, kind: "tv" | "movie") => Promise<CatalogueDescription | null>;
   describeMusic: (
     musicBrainzId: string,
     kind: MusicCatalogueKind,
@@ -39,7 +39,7 @@ type DescriptionSources = {
     artistName: string;
     releaseGroupId: string;
   }) => Promise<DeezerAlbumDetail | null | undefined>;
-  readLogo?: (tmdbId: string, kind: 'tv' | 'movie') => Promise<string | null>;
+  readLogo?: (tmdbId: string, kind: "tv" | "movie") => Promise<string | null>;
   readAlbumFacts?: (musicBrainzId: string) => Promise<AlbumFacts | null>;
   findBookSeries?: (
     title: string,
@@ -100,14 +100,14 @@ const describeCatalogueTitle = async (
   sources: DescriptionSources,
   kind: MediaRequestKind,
   id: string,
-  region = 'GB',
+  region = "GB",
 ): Promise<UnstoodDetail | null> => {
-  if (kind === 'film' || kind === 'series') {
-    const found = await sources.describeTitle(id, kind === 'film' ? 'movie' : 'tv');
+  if (kind === "film" || kind === "series") {
+    const found = await sources.describeTitle(id, kind === "film" ? "movie" : "tv");
     const logoUrl =
       found === null
         ? null
-        : ((await sources.readLogo?.(id, kind === 'film' ? 'movie' : 'tv').catch(() => null)) ??
+        : ((await sources.readLogo?.(id, kind === "film" ? "movie" : "tv").catch(() => null)) ??
           null);
 
     return found === null
@@ -139,14 +139,14 @@ const describeCatalogueTitle = async (
         };
   }
 
-  const asin = kind === 'book' ? asinOfBookId(id) : null;
+  const asin = kind === "book" ? asinOfBookId(id) : null;
   const audiobook =
     asin === null ? null : ((await sources.describeAudiobook?.(asin).catch(() => null)) ?? null);
 
   if (audiobook !== null) {
     return {
-      kind: 'book',
-      id: audibleBookIdOf(audiobook.asin ?? asin ?? ''),
+      kind: "book",
+      id: audibleBookIdOf(audiobook.asin ?? asin ?? ""),
       musicBrainzId: null,
       title: audiobook.title,
       subtitle: audiobook.authors[0] ?? null,
@@ -174,7 +174,7 @@ const describeCatalogueTitle = async (
     };
   }
 
-  if (kind === 'book') {
+  if (kind === "book") {
     const openLibraryId = /^\d+$/u.test(id)
       ? Number(id)
       : ((await sources.resolveBook?.(id)) ?? Number.NaN);
@@ -210,7 +210,7 @@ const describeCatalogueTitle = async (
         };
   }
 
-  if (kind === 'bookSeries' || kind === 'song') {
+  if (kind === "bookSeries" || kind === "song") {
     return null;
   }
 
@@ -220,12 +220,12 @@ const describeCatalogueTitle = async (
       ? [null, null]
       : await Promise.all([
           sources.describeMusic(musicBrainzId, kind),
-          kind === 'album'
+          kind === "album"
             ? (sources.readAlbumFacts?.(musicBrainzId).catch(() => null) ?? null)
             : null,
         ]);
   const [apple, deezer] =
-    kind !== 'album' || musicBrainzId === null || found === null || found.artist === null
+    kind !== "album" || musicBrainzId === null || found === null || found.artist === null
       ? [null, null]
       : await Promise.all([
           sources.describeAppleAlbum({
@@ -248,7 +248,7 @@ const describeCatalogueTitle = async (
         id: musicBrainzId,
         musicBrainzId,
         title: found.title,
-        subtitle: kind === 'album' ? found.artist : null,
+        subtitle: kind === "album" ? found.artist : null,
         year: found.year,
         overview: apple?.notes ?? found.overview,
         posterUrl: found.posterUrl,
@@ -261,7 +261,7 @@ const describeCatalogueTitle = async (
         runtimeMinutes: null,
         cast: [],
         albums:
-          kind === 'artist'
+          kind === "artist"
             ? found.albums.map((album) => ({
                 ...album,
                 coverUrl: releaseGroupCoverUrl(album.id, {
@@ -275,7 +275,7 @@ const describeCatalogueTitle = async (
         tracks:
           deezer !== null && deezer !== undefined && deezer.tracks.length > 0
             ? deezer.tracks
-            : kind === 'album'
+            : kind === "album"
               ? (found.albums[0]?.tracks ?? []).map((track, at) => ({
                   disc: 1,
                   number: at + 1,

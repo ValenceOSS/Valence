@@ -1,9 +1,9 @@
-import { resolveQualityStep } from '@ValenceCore/functions/resolveQualityStep';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import type { ReencodeCodec } from '@ValenceContracts/schemas/Reencode';
+import { resolveQualityStep } from "@ValenceCore/functions/resolveQualityStep";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import type { ReencodeCodec } from "@ValenceContracts/schemas/Reencode";
 
-const CODECS_STILL_WIDELY_DECODED: ReadonlySet<string> = new Set(['h264', 'hevc', 'av1']);
+const CODECS_STILL_WIDELY_DECODED: ReadonlySet<string> = new Set(["h264", "hevc", "av1"]);
 
 type PreTranscodeTarget = {
   quality: QualityStepId;
@@ -22,7 +22,7 @@ type PreTranscodeTarget = {
  * @returns Whether a copy would differ from the original in a way that helps.
  */
 const needsPreTranscode = (
-  item: Pick<MediaItem, 'height' | 'bitrateKbps' | 'videoCodec' | 'videoFrameRate'>,
+  item: Pick<MediaItem, "height" | "bitrateKbps" | "videoCodec" | "videoFrameRate">,
   target: PreTranscodeTarget,
 ): boolean => {
   if (resolveQualityStep(item, target.quality) !== null) {
@@ -37,7 +37,7 @@ const needsPreTranscode = (
 
   return (
     codec !== target.videoCodec &&
-    (target.videoCodec === 'h264' || !CODECS_STILL_WIDELY_DECODED.has(codec))
+    (target.videoCodec === "h264" || !CODECS_STILL_WIDELY_DECODED.has(codec))
   );
 };
 

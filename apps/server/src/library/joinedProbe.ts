@@ -1,4 +1,4 @@
-import type { MediaProbe } from '@ValenceServer/transcoder/TranscoderClient';
+import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
 
 /**
  * What has to be the same in every part of a film for its parts to be read as one input: the
@@ -56,7 +56,7 @@ const joinedProbe = (probes: readonly MediaProbe[]): MediaProbe | null => {
   }
 
   let offset = 0;
-  const chapters: MediaProbe['chapters'] = [];
+  const chapters: MediaProbe["chapters"] = [];
 
   for (const probe of probes) {
     const at = offset;

@@ -9,11 +9,11 @@ const OPENING = /^valence:\/\/open\/(film|show)\/([^/?#]+)/u;
  */
 const readOpeningLink = (
   link: string | null,
-): { kind: 'film' | 'show'; mediaId: string } | null => {
+): { kind: "film" | "show"; mediaId: string } | null => {
   const found = link === null ? null : OPENING.exec(link);
   const [, kind, mediaId] = found ?? [];
 
-  if (mediaId === undefined || (kind !== 'film' && kind !== 'show')) {
+  if (mediaId === undefined || (kind !== "film" && kind !== "show")) {
     return null;
   }
 

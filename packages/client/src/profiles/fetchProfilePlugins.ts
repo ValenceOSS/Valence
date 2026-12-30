@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { ProfilePluginsSchema } from '@ValenceContracts/schemas/ProfilePlugins';
-import { profilesAddress } from './profilesAddress';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { ProfilePluginsSchema } from "@ValenceContracts/schemas/ProfilePlugins";
+import { profilesAddress } from "./profilesAddress";
 
 /**
  * The plugins that say they are suitable for children, and which of them a child may use.

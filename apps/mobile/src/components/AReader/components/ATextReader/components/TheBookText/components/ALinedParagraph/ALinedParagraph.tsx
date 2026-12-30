@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { View } from 'react-native';
-import type { ALinedParagraphProps } from './ALinedParagraph.types';
+import { useState } from "react";
+import { View } from "react-native";
+import type { ALinedParagraphProps } from "./ALinedParagraph.types";
 
 /**
  * Holds a paragraph to a whole number of lines. The system rounds a paragraph's height up to the
@@ -27,6 +27,6 @@ const ALinedParagraph = ({ line, children }: ALinedParagraphProps) => {
   );
 };
 
-ALinedParagraph.displayName = 'ALinedParagraph';
+ALinedParagraph.displayName = "ALinedParagraph";
 
 export { ALinedParagraph };

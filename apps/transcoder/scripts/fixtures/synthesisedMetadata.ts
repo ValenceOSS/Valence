@@ -49,8 +49,8 @@ const FRAME_AVERAGE_NITS = 400;
  * @returns The generator configuration.
  */
 const dolbyVisionConfig = (frames: number): DolbyVisionConfig => ({
-  cm_version: 'V29',
-  profile: '8.1',
+  cm_version: "V29",
+  profile: "8.1",
   length: frames,
   level6: {
     max_display_mastering_luminance: MASTERING_PEAK_NITS,
@@ -74,7 +74,7 @@ const dolbyVisionConfig = (frames: number): DolbyVisionConfig => ({
  * @returns The metadata document.
  */
 const hdr10PlusMetadata = (frames: number): Hdr10PlusMetadata => ({
-  JSONInfo: { HDR10plusProfile: 'B', Version: '1.0' },
+  JSONInfo: { HDR10plusProfile: "B", Version: "1.0" },
   SceneInfo: Array.from({ length: frames }, (_, index) => ({
     BezierCurveData: {
       Anchors: [100, 200, 300, 400, 500, 600, 700, 800, 900],
@@ -96,7 +96,7 @@ const hdr10PlusMetadata = (frames: number): Hdr10PlusMetadata => ({
     TargetedSystemDisplayMaximumLuminance: FRAME_AVERAGE_NITS,
   })),
   SceneInfoSummary: { SceneFirstFrameIndex: [0], SceneFrameNumbers: [frames] },
-  ToolInfo: { Tool: 'valence-fixtures', Version: '1.0' },
+  ToolInfo: { Tool: "valence-fixtures", Version: "1.0" },
 });
 
 export type { DolbyVisionConfig, Hdr10PlusMetadata };

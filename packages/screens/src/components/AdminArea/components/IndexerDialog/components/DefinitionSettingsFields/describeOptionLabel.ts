@@ -1,8 +1,8 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 const NAMED: Readonly<Record<string, string>> = {
-  asc: t('screens.definitionSettingsFields.describeOptionLabel.ascending'),
-  desc: t('screens.definitionSettingsFields.describeOptionLabel.descending'),
+  asc: t("screens.definitionSettingsFields.describeOptionLabel.ascending"),
+  desc: t("screens.definitionSettingsFields.describeOptionLabel.descending"),
 };
 
 /**
@@ -19,7 +19,7 @@ const describeOptionLabel = (label: string): string => {
     return named;
   }
 
-  return label === '' ? label : `${label.charAt(0).toUpperCase()}${label.slice(1)}`;
+  return label === "" ? label : `${label.charAt(0).toUpperCase()}${label.slice(1)}`;
 };
 
 export { describeOptionLabel };

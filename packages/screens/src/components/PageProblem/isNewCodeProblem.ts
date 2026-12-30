@@ -7,9 +7,9 @@
  * @returns Whether it was code that has gone.
  */
 const isNewCodeProblem = (message: string | null): boolean => {
-  const said = (message ?? '').toLowerCase();
+  const said = (message ?? "").toLowerCase();
 
-  return said.includes('dynamically imported module') || said.includes('importing a module script');
+  return said.includes("dynamically imported module") || said.includes("importing a module script");
 };
 
 export { isNewCodeProblem };

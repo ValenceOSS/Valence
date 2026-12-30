@@ -1,21 +1,21 @@
 const TYPES: Readonly<Record<string, string>> = {
-  ts: 'video/mp2t',
-  m4s: 'video/mp4',
-  mp4: 'video/mp4',
-  mp3: 'audio/mpeg',
-  flac: 'audio/flac',
-  m4a: 'audio/mp4',
-  alac: 'audio/mp4',
-  aac: 'audio/aac',
-  ogg: 'audio/ogg',
-  oga: 'audio/ogg',
-  opus: 'audio/ogg',
-  wav: 'audio/wav',
-  wma: 'audio/x-ms-wma',
-  aiff: 'audio/aiff',
-  aif: 'audio/aiff',
-  ape: 'audio/x-ape',
-  wv: 'audio/x-wavpack',
+  ts: "video/mp2t",
+  m4s: "video/mp4",
+  mp4: "video/mp4",
+  mp3: "audio/mpeg",
+  flac: "audio/flac",
+  m4a: "audio/mp4",
+  alac: "audio/mp4",
+  aac: "audio/aac",
+  ogg: "audio/ogg",
+  oga: "audio/ogg",
+  opus: "audio/ogg",
+  wav: "audio/wav",
+  wma: "audio/x-ms-wma",
+  aiff: "audio/aiff",
+  aif: "audio/aiff",
+  ape: "audio/x-ape",
+  wv: "audio/x-wavpack",
 };
 
 /**
@@ -27,10 +27,10 @@ const TYPES: Readonly<Record<string, string>> = {
  * @returns Its content type.
  */
 const contentTypeOfMedia = (path: string): string => {
-  const name = path.slice(path.lastIndexOf('/') + 1);
-  const extension = name.includes('.') ? name.slice(name.lastIndexOf('.') + 1).toLowerCase() : '';
+  const name = path.slice(path.lastIndexOf("/") + 1);
+  const extension = name.includes(".") ? name.slice(name.lastIndexOf(".") + 1).toLowerCase() : "";
 
-  return TYPES[extension] ?? 'application/octet-stream';
+  return TYPES[extension] ?? "application/octet-stream";
 };
 
 export { contentTypeOfMedia };

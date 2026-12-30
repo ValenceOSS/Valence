@@ -1,16 +1,16 @@
-import { chartedTitles } from '@ValenceServer/requests/catalogue/chartedTitles';
-import { isAskedByMe } from '@ValenceContracts/functions/isAskedByMe';
-import { findSayingWhy } from '@ValenceServer/sources/findSayingWhy';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
-import { refuseForTrouble } from '@ValenceServer/sources/refuseForTrouble';
-import { heldMusicOf } from '@ValenceServer/requests/arrivals/heldMusicOf';
-import { filedInto } from '@ValenceServer/requests/filedInto';
-import { withAskerProfiles } from '@ValenceServer/requests/withAskerProfiles';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { messageFrom } from '@ValenceI18n/messageFrom';
-import { refuseWith } from '@ValenceI18n/refuseWith';
-import { bodyOf } from '@ValenceI18n/bodyOf';
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
+import { chartedTitles } from "@ValenceServer/requests/catalogue/chartedTitles";
+import { isAskedByMe } from "@ValenceContracts/functions/isAskedByMe";
+import { findSayingWhy } from "@ValenceServer/sources/findSayingWhy";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import { refuseForTrouble } from "@ValenceServer/sources/refuseForTrouble";
+import { heldMusicOf } from "@ValenceServer/requests/arrivals/heldMusicOf";
+import { filedInto } from "@ValenceServer/requests/filedInto";
+import { withAskerProfiles } from "@ValenceServer/requests/withAskerProfiles";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { messageFrom } from "@ValenceI18n/messageFrom";
+import { refuseWith } from "@ValenceI18n/refuseWith";
+import { bodyOf } from "@ValenceI18n/bodyOf";
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
 import {
   approveMediaRequestRoute,
   askForMediaRoute,
@@ -103,48 +103,48 @@ import {
   testIndexerRoute,
   tryIndexerChangeRoute,
   tryIndexerRoute,
-} from '@ValenceServer/routes/RequestsRoute';
-import { catalogueEntriesOf } from '@ValenceServer/requests/titles/catalogueEntriesOf';
-import type { HandOffDownload } from '@ValenceContracts/schemas/ArrApp';
-import type { RequestsAnswer, RequestsClient } from '@ValenceServer/requests/createRequestsClient';
-import { ReleaseDownloadRequestSchema } from '@ValenceContracts/schemas/Indexer';
-import { readSessionOnce } from '@ValenceServer/auth/readSessionOnce';
-import { bookDetailsRoute } from '@ValenceServer/routes/BookDetailsRoute';
-import type { MediaRequest, MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { isAskedBy } from '@ValenceContracts/functions/isAskedBy';
-import { seasonsOf } from '@ValenceContracts/functions/seasonsOf';
-import { courSeasonsOf } from '@ValenceContracts/functions/courSeasonsOf';
-import { describeCatalogueTitle } from '@ValenceServer/requests/catalogue/describeCatalogueTitle';
-import { bookAsTitle } from '@ValenceServer/requests/catalogue/discoverShelves';
-import { standTitles } from '@ValenceServer/requests/catalogue/standTitles';
-import { episodesOnTheWay } from '@ValenceServer/requests/catalogue/episodesOnTheWay';
-import { withinReachOf } from '@ValenceServer/requests/catalogue/withinReachOf';
-import type { CatalogueMatch } from '@ValenceServer/library/MetadataProvider';
-import { titleOfMusicHit } from '@ValenceServer/requests/catalogue/titleOfMusicHit';
-import { progressOf } from '@ValenceServer/requests/progressOf';
-import { withOfferedProtocol } from '@ValenceServer/plugins/downloadClients/withOfferedProtocol';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
-import { createTrailerParts } from '@ValenceServer/requests/trailers/createTrailerParts';
-import { rewritePlaylist } from '@ValenceServer/requests/trailers/rewritePlaylist';
-import { typedSegment } from '@ValenceServer/requests/trailers/typedSegment';
-import { requestableKindsOf } from '@ValenceContracts/functions/requestableKindsOf';
-import { takesSongRequests } from '@ValenceContracts/functions/takesSongRequests';
-import { requestableBookFormatsOf } from '@ValenceContracts/functions/requestableBookFormatsOf';
-import { bookFormatsFor } from '@ValenceContracts/functions/bookFormatsFor';
-import { withLibraryGone } from '@ValenceServer/requests/withLibraryGone';
+} from "@ValenceServer/routes/RequestsRoute";
+import { catalogueEntriesOf } from "@ValenceServer/requests/titles/catalogueEntriesOf";
+import type { HandOffDownload } from "@ValenceContracts/schemas/ArrApp";
+import type { RequestsAnswer, RequestsClient } from "@ValenceServer/requests/createRequestsClient";
+import { ReleaseDownloadRequestSchema } from "@ValenceContracts/schemas/Indexer";
+import { readSessionOnce } from "@ValenceServer/auth/readSessionOnce";
+import { bookDetailsRoute } from "@ValenceServer/routes/BookDetailsRoute";
+import type { MediaRequest, MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { isAskedBy } from "@ValenceContracts/functions/isAskedBy";
+import { seasonsOf } from "@ValenceContracts/functions/seasonsOf";
+import { courSeasonsOf } from "@ValenceContracts/functions/courSeasonsOf";
+import { describeCatalogueTitle } from "@ValenceServer/requests/catalogue/describeCatalogueTitle";
+import { bookAsTitle } from "@ValenceServer/requests/catalogue/discoverShelves";
+import { standTitles } from "@ValenceServer/requests/catalogue/standTitles";
+import { episodesOnTheWay } from "@ValenceServer/requests/catalogue/episodesOnTheWay";
+import { withinReachOf } from "@ValenceServer/requests/catalogue/withinReachOf";
+import type { CatalogueMatch } from "@ValenceServer/library/MetadataProvider";
+import { titleOfMusicHit } from "@ValenceServer/requests/catalogue/titleOfMusicHit";
+import { progressOf } from "@ValenceServer/requests/progressOf";
+import { withOfferedProtocol } from "@ValenceServer/plugins/downloadClients/withOfferedProtocol";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
+import { createTrailerParts } from "@ValenceServer/requests/trailers/createTrailerParts";
+import { rewritePlaylist } from "@ValenceServer/requests/trailers/rewritePlaylist";
+import { typedSegment } from "@ValenceServer/requests/trailers/typedSegment";
+import { requestableKindsOf } from "@ValenceContracts/functions/requestableKindsOf";
+import { takesSongRequests } from "@ValenceContracts/functions/takesSongRequests";
+import { requestableBookFormatsOf } from "@ValenceContracts/functions/requestableBookFormatsOf";
+import { bookFormatsFor } from "@ValenceContracts/functions/bookFormatsFor";
+import { withLibraryGone } from "@ValenceServer/requests/withLibraryGone";
 
-const NO_SUCH_PLUGIN_CLIENT = refuse('error.downloads.noPluginOffersThatDownloadClient');
+const NO_SUCH_PLUGIN_CLIENT = refuse("error.downloads.noPluginOffersThatDownloadClient");
 
 const TRAILERS_PREPARED_PER_SHELF = 6;
 
 const A_CATALOGUE_ID = /^\d{1,12}$/u;
 
-const HLS_PLAYLIST = 'application/vnd.apple.mpegurl';
+const HLS_PLAYLIST = "application/vnd.apple.mpegurl";
 
-const PICTURE_FRAMING_HEADER = 'x-valence-picture-framing';
+const PICTURE_FRAMING_HEADER = "x-valence-picture-framing";
 
 /**
  * Registers the requests endpoints.
@@ -234,7 +234,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     return trailers !== null && current.fetchesCatalogueTrailers && current.playsCatalogueTrailers;
   };
 
-  const trailerOf = (kind: 'film' | 'series', id: string) => ({
+  const trailerOf = (kind: "film" | "series", id: string) => ({
     title: `${kind}:${id}`,
     readYouTubeId: async () =>
       (await describeCatalogueTitle(discovery, kind, id))?.trailerKey ?? null,
@@ -242,7 +242,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
   app.openapi(requestsAvailabilityRoute, async (context) => {
     if ((await readSessionOnce(auth, context.req.raw.headers)) === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     const libraries = await library.list(asTheServer);
@@ -262,20 +262,20 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(adminRequestsOverviewRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'requests.manage'))) {
-      return context.json(refuse('error.common.thatIsForWhoeverSetsUp'), 403);
+    if (!(await requires(context.req.raw.headers, "requests.manage"))) {
+      return context.json(refuse("error.common.thatIsForWhoeverSetsUp"), 403);
     }
 
     const overview = await requestsOverview();
 
     return overview === null
-      ? context.json(refuse('error.common.requestingIsOff'), 404)
+      ? context.json(refuse("error.common.requestingIsOff"), 404)
       : context.json(overview, 200);
   });
 
   app.openapi(adminCatalogueRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'requests.manage'))) {
-      return context.json(refuse('error.common.thatIsForWhoeverSetsUp'), 403);
+    if (!(await requires(context.req.raw.headers, "requests.manage"))) {
+      return context.json(refuse("error.common.thatIsForWhoeverSetsUp"), 403);
     }
 
     const [held, asked, libraries] = await Promise.all([
@@ -284,29 +284,29 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       library.list(asTheServer),
     ]);
     const anime = new Set(
-      libraries.filter((entry) => entry.kind === 'anime').map((entry) => entry.id),
+      libraries.filter((entry) => entry.kind === "anime").map((entry) => entry.id),
     );
 
     return context.json({ entries: catalogueEntriesOf(held, asked, anime) }, 200);
   });
 
   app.openapi(adminTitleFilesRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'requests.manage'))) {
-      return context.json(refuse('error.common.thatIsForWhoeverSetsUp'), 403);
+    if (!(await requires(context.req.raw.headers, "requests.manage"))) {
+      return context.json(refuse("error.common.thatIsForWhoeverSetsUp"), 403);
     }
 
-    const { kind, catalogueId } = context.req.valid('query');
+    const { kind, catalogueId } = context.req.valid("query");
 
     return context.json(await discovery.lookup.titleFiles(kind, catalogueId), 200);
   });
 
   app.openapi(adminCheckRequestsRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'requests.manage'))) {
-      return context.json(refuse('error.common.thatIsForWhoeverSetsUp'), 403);
+    if (!(await requires(context.req.raw.headers, "requests.manage"))) {
+      return context.json(refuse("error.common.thatIsForWhoeverSetsUp"), 403);
     }
 
     if (requests === null) {
-      return context.json(refuse('error.common.requestingIsOff'), 404);
+      return context.json(refuse("error.common.requestingIsOff"), 404);
     }
 
     await requests.check();
@@ -314,7 +314,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     const overview = await requestsOverview();
 
     return overview === null
-      ? context.json(refuse('error.common.requestingIsOff'), 404)
+      ? context.json(refuse("error.common.requestingIsOff"), 404)
       : context.json(overview, 200);
   });
 
@@ -337,14 +337,14 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       ...SEES_EVERY_REQUEST,
     ]);
 
-    if (answer.kind !== 'answered') {
+    if (answer.kind !== "answered") {
       return context.json(bodyOf(answer), answer.status);
     }
 
     const seesAll = await seesEveryRequest(headers);
-    const readsSongs = context.req.valid('query').songs === 'true';
+    const readsSongs = context.req.valid("query").songs === "true";
     const shown = withLibraryGone(
-      readsSongs ? answer.value : answer.value.filter((request) => request.kind !== 'song'),
+      readsSongs ? answer.value : answer.value.filter((request) => request.kind !== "song"),
       new Set((await library.list(asTheServer)).map((entry) => entry.id)),
     );
 
@@ -359,20 +359,20 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
   app.openapi(askForMediaRoute, async (context) => {
     const { headers } = context.req.raw;
-    const asked = context.req.valid('json');
+    const asked = context.req.valid("json");
     const isByHand = asked.isPickedByHand || asked.release !== undefined;
 
-    if (isByHand && !(await requires(headers, 'requests.manage'))) {
-      return context.json(refuse('error.requests.pickingAReleaseIsForWhoever'), 403);
+    if (isByHand && !(await requires(headers, "requests.manage"))) {
+      return context.json(refuse("error.requests.pickingAReleaseIsForWhoever"), 403);
     }
 
-    if (asked.origin === 'monitored' && !(await requires(headers, 'requests.manage'))) {
-      return context.json(refuse('error.requests.followingIsForWhoever'), 403);
+    if (asked.origin === "monitored" && !(await requires(headers, "requests.manage"))) {
+      return context.json(refuse("error.requests.followingIsForWhoever"), 403);
     }
 
     const profile = await profileForAsk(headers, asked);
 
-    if (profile.kind === 'refused') {
+    if (profile.kind === "refused") {
       return context.json(bodyOf(profile), profile.status);
     }
 
@@ -380,26 +380,26 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     const answer = await throughRequests(
       headers,
       (client) =>
-        drafted.kind === 'refused'
+        drafted.kind === "refused"
           ? Promise.resolve({
-              kind: 'refused' as const,
+              kind: "refused" as const,
               status: drafted.status,
               refusal: bodyOf(drafted),
             })
           : client.addRequest(drafted.draft),
-      [isMusicRequest(asked.kind) ? 'requests.askMusic' : 'requests.ask'],
+      [isMusicRequest(asked.kind) ? "requests.askMusic" : "requests.ask"],
     );
 
-    if (answer.kind !== 'answered') {
+    if (answer.kind !== "answered") {
       return context.json(bodyOf(answer), answer.status);
     }
 
     const { request, isNew } = answer.value;
 
-    sayOfAsk(request, isNew, drafted.kind === 'drafted' && drafted.draft.isApproved);
+    sayOfAsk(request, isNew, drafted.kind === "drafted" && drafted.draft.isApproved);
 
     if (isNew) {
-      await recordAudit(context, 'request.made', request.title, {
+      await recordAudit(context, "request.made", request.title, {
         kind: request.kind,
         ...(request.year === null ? {} : { year: request.year.toString() }),
       });
@@ -411,10 +411,10 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
     const picked = await requestsClient.pickRelease(request.id, asked.release);
 
-    if (picked.kind !== 'answered') {
+    if (picked.kind !== "answered") {
       return context.json(
-        refuse('error.requests.askedButNotFetched', {
-          problem: picked.kind === 'silent' ? picked.reason : messageFrom(picked.refusal),
+        refuse("error.requests.askedButNotFetched", {
+          problem: picked.kind === "silent" ? picked.reason : messageFrom(picked.refusal),
         }),
         400,
       );
@@ -425,25 +425,25 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
   app.openapi(draftReleasesRoute, async (context) => {
     const { headers } = context.req.raw;
-    const asked = context.req.valid('json');
+    const asked = context.req.valid("json");
     const profile = await profileForAsk(headers, asked);
 
-    if (profile.kind === 'refused') {
+    if (profile.kind === "refused") {
       return context.json(bodyOf(profile), profile.status);
     }
 
     const drafted = await draftFor(headers, asked, profile.profileId);
     const answer = await throughRequests(headers, (client) =>
-      drafted.kind === 'refused'
+      drafted.kind === "refused"
         ? Promise.resolve({
-            kind: 'refused' as const,
+            kind: "refused" as const,
             status: drafted.status,
             refusal: bodyOf(drafted),
           })
         : client.releasesForDraft(drafted.draft),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -452,7 +452,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     const { headers } = context.req.raw;
     const may = (
       await Promise.all(
-        ['requests.ask' as const, ...APPROVERS].map((permission) => requires(headers, permission)),
+        ["requests.ask" as const, ...APPROVERS].map((permission) => requires(headers, permission)),
       )
     ).some(Boolean);
 
@@ -460,20 +460,20 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_YOURS, 403);
     }
 
-    const { tmdbId } = context.req.valid('param');
+    const { tmdbId } = context.req.valid("param");
     const [catalogue, requested, held, matched] = await Promise.all([
-      describeForRequest(tmdbId, 'series'),
+      describeForRequest(tmdbId, "series"),
       everyRequest(),
       discovery.lookup.episodesHeld(tmdbId.toString()),
       discovery.lookup.matchedSeasons(tmdbId.toString()),
     ]);
 
     if (catalogue === null) {
-      return context.json(refuse('error.requests.theCatalogueDoesNotKnowThat'), 404);
+      return context.json(refuse("error.requests.theCatalogueDoesNotKnowThat"), 404);
     }
 
     const asked = requested.filter(
-      (request) => request.kind === 'series' && request.tmdbId === tmdbId,
+      (request) => request.kind === "series" && request.tmdbId === tmdbId,
     );
     const anime = catalogue.anime ?? null;
 
@@ -512,7 +512,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     const { headers } = context.req.raw;
     const may = (
       await Promise.all(
-        ['requests.askMusic' as const, ...APPROVERS].map((permission) =>
+        ["requests.askMusic" as const, ...APPROVERS].map((permission) =>
           requires(headers, permission),
         ),
       )
@@ -522,7 +522,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_YOURS, 403);
     }
 
-    const { query, kind } = context.req.valid('query');
+    const { query, kind } = context.req.valid("query");
     const { found, refusal } = await findSayingWhy(() => searchMusicCatalogue(query, kind));
 
     return refusal === null ? context.json(found, 200) : context.json(refusal, 503);
@@ -554,7 +554,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
           shelf.titles
             .slice(0, TRAILERS_PREPARED_PER_SHELF)
             .flatMap((title) =>
-              title.kind === 'film' || title.kind === 'series'
+              title.kind === "film" || title.kind === "series"
                 ? [trailerOf(title.kind, title.id)]
                 : [],
             ),
@@ -572,7 +572,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
             titles: await standTitles(shelf.titles, lookup, requested),
           })),
         ),
-        studios: kinds.has('film') ? discovered.studios : [],
+        studios: kinds.has("film") ? discovered.studios : [],
       },
       200,
     );
@@ -580,7 +580,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
   app.openapi(catalogueBrowseRoute, async (context) => {
     const { kind, list, studio, page, genre, yearFrom, yearTo, minRating } =
-      context.req.valid('query');
+      context.req.valid("query");
 
     if (requestsClient === null) {
       return context.json(REQUESTING_OFF, 404);
@@ -598,7 +598,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
     const browsed = await discovery.browse({
       list,
-      kind: kind === 'film' ? 'movie' : 'tv',
+      kind: kind === "film" ? "movie" : "tv",
       page,
       studio: studio ?? null,
       filters: {
@@ -634,7 +634,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(musicChartRoute, async (context) => {
-    const { kind, genre, country } = context.req.valid('query');
+    const { kind, genre, country } = context.req.valid("query");
 
     if (requestsClient === null) {
       return context.json(REQUESTING_OFF, 404);
@@ -677,7 +677,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOT_YOURS, 403);
     }
 
-    if (!(await requestableKinds()).has('album')) {
+    if (!(await requestableKinds()).has("album")) {
       return context.json({ releases: [] }, 200);
     }
 
@@ -712,13 +712,13 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     const [work, kinds] = await Promise.all([
-      discovery.personWork(context.req.valid('param').personId),
+      discovery.personWork(context.req.valid("param").personId),
       requestableKinds(),
     ]);
 
     const asTitles = (matches: readonly CatalogueMatch[]) =>
       matches.flatMap((match) => {
-        const kind = match.kind === 'movie' ? ('film' as const) : ('series' as const);
+        const kind = match.kind === "movie" ? ("film" as const) : ("series" as const);
 
         return kinds.has(kind)
           ? [
@@ -756,7 +756,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(similarTitlesRoute, async (context) => {
-    const { kind, id } = context.req.valid('param');
+    const { kind, id } = context.req.valid("param");
 
     if (requestsClient === null) {
       return context.json(REQUESTING_OFF, 404);
@@ -772,7 +772,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       return context.json({ titles: [] }, 200);
     }
 
-    const matches = await discovery.similarTitles(id, kind === 'film' ? 'movie' : 'tv');
+    const matches = await discovery.similarTitles(id, kind === "film" ? "movie" : "tv");
 
     return context.json(
       {
@@ -806,17 +806,17 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     return context.json(
-      await discovery.genres(context.req.valid('query').kind === 'film' ? 'movie' : 'tv'),
+      await discovery.genres(context.req.valid("query").kind === "film" ? "movie" : "tv"),
       200,
     );
   });
 
   app.openapi(bookDetailsRoute, async (context) => {
     if ((await readSessionOnce(auth, context.req.raw.headers)) === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const query = context.req.valid('query');
+    const query = context.req.valid("query");
     const subject =
       query.bookId === undefined || books === undefined
         ? null
@@ -824,7 +824,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     const title = subject?.book.title ?? query.title;
 
     if (title === undefined) {
-      return context.json(refuse('error.common.nameABookOrATitle'), 400);
+      return context.json(refuse("error.common.nameABookOrATitle"), 400);
     }
 
     const found = await bookDetails({
@@ -833,8 +833,8 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       asin: subject?.asin ?? null,
       isHeard:
         subject === null
-          ? query.heard === 'true'
-          : subject.book.layout === 'audio' || subject.book.hasAudio === true,
+          ? query.heard === "true"
+          : subject.book.layout === "audio" || subject.book.hasAudio === true,
     });
 
     if (found === null) {
@@ -854,7 +854,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(bookAboutRoute, async (context) => {
-    const { title, author } = context.req.valid('query');
+    const { title, author } = context.req.valid("query");
 
     if (requestsClient === null) {
       return context.json(REQUESTING_OFF, 404);
@@ -883,7 +883,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(catalogueSearchRoute, async (context) => {
-    const { query, kind } = context.req.valid('query');
+    const { query, kind } = context.req.valid("query");
 
     if (requestsClient === null) {
       return context.json(REQUESTING_OFF, 404);
@@ -910,7 +910,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(catalogueSearchPagesRoute, async (context) => {
-    const { query, kind, page } = context.req.valid('query');
+    const { query, kind, page } = context.req.valid("query");
 
     if (requestsClient === null) {
       return context.json(REQUESTING_OFF, 404);
@@ -928,7 +928,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
     const searched = await discovery.search({
       query,
-      kind: kind === 'film' ? 'movie' : 'tv',
+      kind: kind === "film" ? "movie" : "tv",
       page,
     });
 
@@ -967,16 +967,16 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
     if (
       missingAlbums === null ||
-      viewer?.kind !== 'account' ||
+      viewer?.kind !== "account" ||
       !(await whatMayBeAsked(headers)).music
     ) {
       return context.json(NOT_YOURS, 403);
     }
 
-    const match = await missingAlbums.match(viewer, context.req.valid('param').playlistId);
+    const match = await missingAlbums.match(viewer, context.req.valid("param").playlistId);
 
     if (match === null) {
-      return context.json(refuse('error.music.noSuchPlaylist'), 404);
+      return context.json(refuse("error.music.noSuchPlaylist"), 404);
     }
 
     const hits = new Map(
@@ -1016,17 +1016,17 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     );
   });
 
-  app.get('/api/requests/catalogue/title/:kind/:id/trailer.m3u8', async (context) => {
-    const kind = context.req.param('kind');
-    const id = context.req.param('id');
+  app.get("/api/requests/catalogue/title/:kind/:id/trailer.m3u8", async (context) => {
+    const kind = context.req.param("kind");
+    const id = context.req.param("id");
 
     if (
       trailers === null ||
       requestsClient === null ||
-      (kind !== 'film' && kind !== 'series') ||
+      (kind !== "film" && kind !== "series") ||
       !A_CATALOGUE_ID.test(id)
     ) {
-      return context.json(refuse('error.playback.noPreviewYet'), 404);
+      return context.json(refuse("error.playback.noPreviewYet"), 404);
     }
 
     if (!(await whatMayBeAsked(context.req.raw.headers)).video) {
@@ -1034,7 +1034,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if (!(await playsTrailers())) {
-      return context.json(refuse('error.playback.noPreviewYet'), 404);
+      return context.json(refuse("error.playback.noPreviewYet"), 404);
     }
 
     const { title, readYouTubeId } = trailerOf(kind, id);
@@ -1054,7 +1054,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if (master === null) {
-      return context.json(refuse('error.playback.noPreviewYet'), 404);
+      return context.json(refuse("error.playback.noPreviewYet"), 404);
     }
 
     const token = trailerParts.open();
@@ -1066,8 +1066,8 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       ),
       200,
       {
-        'content-type': HLS_PLAYLIST,
-        'cache-control': 'no-store',
+        "content-type": HLS_PLAYLIST,
+        "cache-control": "no-store",
         ...(framing === null
           ? {}
           : {
@@ -1078,44 +1078,44 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
                 framing.right,
                 framing.bottom,
                 framing.left,
-              ].join(','),
+              ].join(","),
             }),
       },
     );
   });
 
-  app.get('/api/requests/trailers/:token/:part', async (context) => {
-    const token = context.req.param('token');
-    const part = context.req.param('part');
+  app.get("/api/requests/trailers/:token/:part", async (context) => {
+    const token = context.req.param("token");
+    const part = context.req.param("part");
     const url = trailerParts.urlOf(token, part);
     const answer = url === null ? null : await fetch(url).catch(() => null);
 
     if (url === null || answer === null || !answer.ok || answer.body === null) {
       await answer?.body?.cancel();
 
-      return context.json(refuse('error.playback.noPreviewYet'), 404);
+      return context.json(refuse("error.playback.noPreviewYet"), 404);
     }
 
-    if (part.endsWith('.m3u8')) {
+    if (part.endsWith(".m3u8")) {
       return context.body(
         rewritePlaylist(await answer.text(), url, (inside, isPlaylist) =>
           trailerParts.addressOf(token, inside, isPlaylist),
         ),
         200,
-        { 'content-type': HLS_PLAYLIST, 'cache-control': 'no-store' },
+        { "content-type": HLS_PLAYLIST, "cache-control": "no-store" },
       );
     }
 
-    const typed = await typedSegment(answer.body, answer.headers.get('content-type'));
+    const typed = await typedSegment(answer.body, answer.headers.get("content-type"));
     const headers = {
-      'content-type': typed.contentType,
-      'cache-control': 'private, max-age=3600',
-      ...(answer.headers.get('content-length') === null
+      "content-type": typed.contentType,
+      "cache-control": "private, max-age=3600",
+      ...(answer.headers.get("content-length") === null
         ? {}
-        : { 'content-length': answer.headers.get('content-length') ?? '' }),
+        : { "content-length": answer.headers.get("content-length") ?? "" }),
     };
 
-    if (context.req.method === 'HEAD') {
+    if (context.req.method === "HEAD") {
       await typed.body.cancel();
 
       return context.body(null, 200, headers);
@@ -1125,7 +1125,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(catalogueTitleRoute, async (context) => {
-    const { kind, id } = context.req.valid('param');
+    const { kind, id } = context.req.valid("param");
 
     if (requestsClient === null) {
       return context.json(REQUESTING_OFF, 404);
@@ -1144,7 +1144,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
     if (described === null) {
       return trouble === null
-        ? context.json(refuse('error.common.theCatalogueDoesNotKnowThat'), 404)
+        ? context.json(refuse("error.common.theCatalogueDoesNotKnowThat"), 404)
         : context.json(refuseForTrouble(trouble), 503);
     }
 
@@ -1177,26 +1177,26 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       async (client) => {
         const listed = await client.listRequests();
 
-        if (listed.kind !== 'answered') {
+        if (listed.kind !== "answered") {
           return listed;
         }
 
         const queue = await client.downloads();
 
         return {
-          kind: 'answered' as const,
+          kind: "answered" as const,
           value: progressOf(
             seesAll
               ? listed.value
               : listed.value.filter((request) => isAskedBy(request, session?.user.id)),
-            queue.kind === 'answered' ? queue.value.downloads : [],
+            queue.kind === "answered" ? queue.value.downloads : [],
           ),
         };
       },
       [...ASKERS, ...SEES_EVERY_REQUEST],
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1206,14 +1206,14 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       client.searchMissing(),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(changeMediaRequestRoute, async (context) => {
-    const { id } = context.req.valid('param');
-    const change = context.req.valid('json');
+    const { id } = context.req.valid("param");
+    const change = context.req.valid("json");
     const answer = await throughRequests(
       context.req.raw.headers,
       async (client) => {
@@ -1234,7 +1234,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
         const found = await client.findRequest(id);
 
-        if (found.kind !== 'answered') {
+        if (found.kind !== "answered") {
           return found;
         }
 
@@ -1243,19 +1243,19 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
         if (change.libraryId !== undefined && into === undefined) {
           return {
-            kind: 'refused' as const,
+            kind: "refused" as const,
             status: 404 as const,
-            refusal: refuse('error.common.noSuchLibrary'),
+            refusal: refuse("error.common.noSuchLibrary"),
           };
         }
 
-        const isBook = found.value.kind === 'book' || found.value.kind === 'bookSeries';
+        const isBook = found.value.kind === "book" || found.value.kind === "bookSeries";
         const fitted =
           isBook && into !== undefined
             ? {
                 ...change,
                 bookFormats: bookFormatsFor(
-                  change.bookFormats ?? found.value.bookFormats ?? ['ebook'],
+                  change.bookFormats ?? found.value.bookFormats ?? ["ebook"],
                   into.kind,
                 ),
               }
@@ -1264,7 +1264,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
           ? await catalogueFor({
               ...found.value,
               courOrder: change.courOrder ?? found.value.courOrder ?? null,
-              asAnime: into?.kind === 'anime',
+              asAnime: into?.kind === "anime",
             })
           : null;
 
@@ -1272,7 +1272,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
           change: filedInto(fitted, change.libraryId === undefined ? undefined : into),
           ...(catalogue === null ? {} : { catalogue }),
           held:
-            found.value.kind === 'series' && found.value.tmdbId !== null && into !== undefined
+            found.value.kind === "series" && found.value.tmdbId !== null && into !== undefined
               ? await heldFor(into, found.value.tmdbId)
               : catalogue === null
                 ? null
@@ -1282,7 +1282,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       APPROVERS,
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1311,7 +1311,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
     const found = await client.findRequest(id);
 
-    return found.kind === 'answered' && found.value.isHandedOff === true;
+    return found.kind === "answered" && found.value.isHandedOff === true;
   };
 
   /**
@@ -1325,14 +1325,14 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   const letGoInItsApp = async (
     client: RequestsClient,
     id: string,
-  ): Promise<Exclude<RequestsAnswer<null>, { kind: 'answered' }> | null> => {
+  ): Promise<Exclude<RequestsAnswer<null>, { kind: "answered" }> | null> => {
     if (!(await isThroughItsApp(client, id))) {
       return null;
     }
 
     const released = await client.handOffRelease(id);
 
-    return released.kind === 'answered' || (released.kind === 'refused' && released.status === 404)
+    return released.kind === "answered" || (released.kind === "refused" && released.status === 404)
       ? null
       : released;
   };
@@ -1359,13 +1359,13 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   ): Promise<RequestsAnswer<null>> => {
     const found = await client.findRequest(id);
 
-    if (found.kind !== 'answered') {
+    if (found.kind !== "answered") {
       return found;
     }
 
     const deleted = await client.deleteFiled(id);
 
-    if (deleted.kind !== 'answered') {
+    if (deleted.kind !== "answered") {
       return deleted;
     }
 
@@ -1380,9 +1380,9 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
   app.openapi(removeMediaRequestRoute, async (context) => {
     const { headers } = context.req.raw;
-    const { id } = context.req.valid('param');
-    const isDeletingFiles = context.req.valid('query').deleteFiles === 'true';
-    const isManager = await requires(headers, 'requests.manage');
+    const { id } = context.req.valid("param");
+    const isDeletingFiles = context.req.valid("query").deleteFiles === "true";
+    const isManager = await requires(headers, "requests.manage");
     const session = await readSessionOnce(auth, headers);
     const removing = await requestsClient?.findRequest(id);
     const answer = await throughRequests(
@@ -1400,7 +1400,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
         const found = await client.findRequest(id);
 
-        if (found.kind !== 'answered') {
+        if (found.kind !== "answered") {
           return found;
         }
 
@@ -1409,17 +1409,17 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
         if (userId === undefined || !isAskedByMe(found.value, { accountId: userId, profileId })) {
           return {
-            kind: 'refused',
+            kind: "refused",
             status: 404,
-            refusal: refuse('error.requests.noSuchRequest'),
+            refusal: refuse("error.requests.noSuchRequest"),
           };
         }
 
-        if (found.value.state === 'filed' || found.value.state === 'available') {
+        if (found.value.state === "filed" || found.value.state === "available") {
           return {
-            kind: 'refused',
+            kind: "refused",
             status: 400,
-            refusal: refuse('error.requests.itIsInTheLibraryAlready'),
+            refusal: refuse("error.requests.itIsInTheLibraryAlready"),
           };
         }
 
@@ -1429,40 +1429,40 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
         const left = await client.leaveRequest(id, userId, profileId);
 
-        return left.kind === 'answered' ? { kind: 'answered', value: null } : left;
+        return left.kind === "answered" ? { kind: "answered", value: null } : left;
       },
-      ['requests.manage', ...ASKERS],
+      ["requests.manage", ...ASKERS],
     );
 
-    if (answer.kind === 'answered') {
+    if (answer.kind === "answered") {
       sayRequestsChanged();
       await recordAudit(
         context,
-        isManager ? 'request.removed' : 'request.cancelled',
-        removing?.kind === 'answered' ? removing.value.title : null,
-        isDeletingFiles ? { files: 'deleted' } : null,
+        isManager ? "request.removed" : "request.cancelled",
+        removing?.kind === "answered" ? removing.value.title : null,
+        isDeletingFiles ? { files: "deleted" } : null,
       );
     }
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.body(null, 204)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(joinMediaRequestRoute, async (context) => {
     const { headers } = context.req.raw;
-    const { id } = context.req.valid('param');
+    const { id } = context.req.valid("param");
     const session = await readSessionOnce(auth, headers);
     const found = await throughRequests(headers, (client) => client.findRequest(id), ASKERS);
 
-    if (found.kind !== 'answered') {
+    if (found.kind !== "answered") {
       return context.json(bodyOf(found), found.status);
     }
 
-    const needs = isMusicRequest(found.value.kind) ? 'requests.askMusic' : 'requests.ask';
+    const needs = isMusicRequest(found.value.kind) ? "requests.askMusic" : "requests.ask";
 
     if (session === null || !(await requires(headers, needs))) {
-      return context.json(refuse('error.requests.thisAccountMayNotRequestThat'), 403);
+      return context.json(refuse("error.requests.thisAccountMayNotRequestThat"), 403);
     }
 
     const answer = await throughRequests(
@@ -1476,31 +1476,31 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       [needs],
     );
 
-    if (answer.kind === 'answered') {
+    if (answer.kind === "answered") {
       sayRequestsChanged();
     }
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(stopRequestDownloadRoute, async (context) => {
-    const { id, downloadId } = context.req.valid('param');
+    const { id, downloadId } = context.req.valid("param");
     const answer = await throughRequests(
       context.req.raw.headers,
       async (client) =>
         (await isThroughItsApp(client, id))
-          ? client.handOffStop(id, downloadId, context.req.valid('json'))
-          : client.stopDownload(id, downloadId, context.req.valid('json')),
-      ['requests.manage'],
+          ? client.handOffStop(id, downloadId, context.req.valid("json"))
+          : client.stopDownload(id, downloadId, context.req.valid("json")),
+      ["requests.manage"],
     );
 
-    if (answer.kind === 'answered') {
+    if (answer.kind === "answered") {
       sayRequestsChanged();
     }
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1509,20 +1509,20 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     const answer = await throughRequests(
       context.req.raw.headers,
       async (client) => {
-        const { id } = context.req.valid('param');
+        const { id } = context.req.valid("param");
 
         return (await isThroughItsApp(client, id))
-          ? client.handOffFollow(id, context.req.valid('json'))
-          : client.followItems(id, context.req.valid('json'));
+          ? client.handOffFollow(id, context.req.valid("json"))
+          : client.followItems(id, context.req.valid("json"));
       },
-      ['requests.manage'],
+      ["requests.manage"],
     );
 
-    if (answer.kind === 'answered') {
+    if (answer.kind === "answered") {
       sayRequestsChanged();
     }
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1530,27 +1530,27 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(handedToRoute, async (context) => {
     const answer = await throughRequests(
       context.req.raw.headers,
-      (client) => client.handedTo(context.req.valid('param').id),
-      ['requests.manage'],
+      (client) => client.handedTo(context.req.valid("param").id),
+      ["requests.manage"],
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(handOffDownloadsRoute, async (context) => {
-    const { id } = context.req.valid('param');
+    const { id } = context.req.valid("param");
     const answer = await throughRequests(
       context.req.raw.headers,
       async (client): Promise<RequestsAnswer<HandOffDownload[]>> =>
         (await isThroughItsApp(client, id))
           ? client.handOffDownloads(id)
-          : { kind: 'answered', value: [] },
-      ['requests.manage'],
+          : { kind: "answered", value: [] },
+      ["requests.manage"],
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1558,15 +1558,15 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(decideNarrationRoute, async (context) => {
     const answer = await throughRequests(
       context.req.raw.headers,
-      (client) => client.decideNarration(context.req.valid('param').id, context.req.valid('json')),
-      ['requests.manage'],
+      (client) => client.decideNarration(context.req.valid("param").id, context.req.valid("json")),
+      ["requests.manage"],
     );
 
-    if (answer.kind === 'answered') {
+    if (answer.kind === "answered") {
       sayRequestsChanged();
     }
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1574,15 +1574,15 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(decideProfileAskRoute, async (context) => {
     const answer = await throughRequests(
       context.req.raw.headers,
-      (client) => client.decideProfileAsk(context.req.valid('param').id, context.req.valid('json')),
-      ['requests.manage'],
+      (client) => client.decideProfileAsk(context.req.valid("param").id, context.req.valid("json")),
+      ["requests.manage"],
     );
 
-    if (answer.kind === 'answered') {
+    if (answer.kind === "answered") {
       sayRequestsChanged();
     }
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1592,41 +1592,41 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     const session = await readSessionOnce(auth, headers);
     const answer = await throughRequests(
       headers,
-      (client) => client.approveRequest(context.req.valid('param').id),
+      (client) => client.approveRequest(context.req.valid("param").id),
       APPROVERS,
     );
 
-    if (answer.kind !== 'answered') {
+    if (answer.kind !== "answered") {
       return context.json(bodyOf(answer), answer.status);
     }
 
     sayOfRequest({
-      event: 'requests.approved',
+      event: "requests.approved",
       data: {
         title: answer.value.title,
         approvedBy: session?.user.name ?? null,
         request: await describeForWebhooks(answer.value),
       },
     });
-    await recordAudit(context, 'request.approved', answer.value.title);
+    await recordAudit(context, "request.approved", answer.value.title);
 
     return context.json(answer.value, 200);
   });
 
   app.openapi(refuseMediaRequestRoute, async (context) => {
-    const { reason } = context.req.valid('json');
+    const { reason } = context.req.valid("json");
     const answer = await throughRequests(
       context.req.raw.headers,
-      (client) => refuseLettingGo(client, context.req.valid('param').id, reason),
+      (client) => refuseLettingGo(client, context.req.valid("param").id, reason),
       APPROVERS,
     );
 
-    if (answer.kind !== 'answered') {
+    if (answer.kind !== "answered") {
       return context.json(bodyOf(answer), answer.status);
     }
 
     sayOfRequest({
-      event: 'requests.refused',
+      event: "requests.refused",
       data: {
         title: answer.value.title,
         reason: answer.value.refusedBecause?.message ?? null,
@@ -1635,9 +1635,9 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     });
     await recordAudit(
       context,
-      'request.refused',
+      "request.refused",
       answer.value.title,
-      reason === '' ? null : { reason },
+      reason === "" ? null : { reason },
     );
 
     return context.json(answer.value, 200);
@@ -1645,42 +1645,42 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
 
   app.openapi(retryMediaRequestRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.retryRequest(context.req.valid('param').id, context.req.valid('query')),
+      client.retryRequest(context.req.valid("param").id, context.req.valid("query")),
     );
 
-    if (answer.kind === 'answered') {
+    if (answer.kind === "answered") {
       sayRequestsChanged();
     }
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(stopSearchingMediaRequestRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.stopSearching(context.req.valid('param').id),
+      client.stopSearching(context.req.valid("param").id),
     );
 
-    if (answer.kind === 'answered') {
+    if (answer.kind === "answered") {
       sayRequestsChanged();
     }
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(fulfilMediaRequestRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.fulfilRequest(context.req.valid('param').id),
+      client.fulfilRequest(context.req.valid("param").id),
     );
 
-    if (answer.kind === 'answered') {
+    if (answer.kind === "answered") {
       sayRequestsChanged();
     }
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1688,11 +1688,11 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(mediaRequestLogRoute, async (context) => {
     const answer = await throughRequests(
       context.req.raw.headers,
-      (client) => client.requestLog(context.req.valid('param').id),
+      (client) => client.requestLog(context.req.valid("param").id),
       APPROVERS,
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1700,11 +1700,11 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(mediaRequestNowRoute, async (context) => {
     const answer = await throughRequests(
       context.req.raw.headers,
-      (client) => client.requestNow(context.req.valid('param').id),
+      (client) => client.requestNow(context.req.valid("param").id),
       APPROVERS,
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1713,7 +1713,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     const answer = await throughRequests(
       context.req.raw.headers,
       async (client) => {
-        const { id } = context.req.valid('param');
+        const { id } = context.req.valid("param");
 
         return (await isThroughItsApp(client, id))
           ? client.handOffBlocklist(id)
@@ -1722,13 +1722,13 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       APPROVERS,
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(liftMediaBlockRoute, async (context) => {
-    const { id, blockId } = context.req.valid('param');
+    const { id, blockId } = context.req.valid("param");
     const answer = await throughRequests(
       context.req.raw.headers,
       async (client) =>
@@ -1738,7 +1738,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       APPROVERS,
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.body(null, 204)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1757,7 +1757,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(REQUESTING_OFF, 404);
     }
 
-    const { ids, decision, reason } = context.req.valid('json');
+    const { ids, decision, reason } = context.req.valid("json");
     const decided: MediaRequest[] = [];
     const refused: { id: string; problem: Message }[] = [];
 
@@ -1765,17 +1765,17 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       const answer = await throughRequests(
         context.req.raw.headers,
         (client) =>
-          decision === 'approve' ? client.approveRequest(id) : refuseLettingGo(client, id, reason),
+          decision === "approve" ? client.approveRequest(id) : refuseLettingGo(client, id, reason),
         APPROVERS,
       );
 
-      if (answer.kind === 'answered') {
+      if (answer.kind === "answered") {
         decided.push(answer.value);
         await recordAudit(
           context,
-          decision === 'approve' ? 'request.approved' : 'request.refused',
+          decision === "approve" ? "request.approved" : "request.refused",
           answer.value.title,
-          decision === 'approve' || reason === '' ? null : { reason },
+          decision === "approve" || reason === "" ? null : { reason },
         );
       } else {
         refused.push({ id, problem: messageFrom(answer) });
@@ -1785,7 +1785,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     if (decided.length === 0 && refused.length > 0) {
       return context.json(
         refused[0] === undefined
-          ? refuse('server.requests.nothingCouldBeDecided')
+          ? refuse("server.requests.nothingCouldBeDecided")
           : refuseWith(refused[0].problem),
         502,
       );
@@ -1795,60 +1795,60 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(mediaRequestReleasesRoute, async (context) => {
-    const { id } = context.req.valid('param');
+    const { id } = context.req.valid("param");
     const answer = await throughRequests(context.req.raw.headers, async (client) =>
       (await isThroughItsApp(client, id))
         ? client.handOffReleases(id)
-        : client.requestReleases(id, context.req.valid('query')),
+        : client.requestReleases(id, context.req.valid("query")),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(pickMediaReleaseRoute, async (context) => {
-    const { id } = context.req.valid('param');
-    const { release, keepsBoth } = context.req.valid('json');
+    const { id } = context.req.valid("param");
+    const { release, keepsBoth } = context.req.valid("json");
     const answer = await throughRequests(context.req.raw.headers, async (client) =>
       (await isThroughItsApp(client, id))
         ? client.handOffPick(id, release)
         : client.pickRelease(id, release, keepsBoth === true),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(answerAnimeQuestionRoute, async (context) => {
-    const { id, questionId } = context.req.valid('param');
-    const answered = context.req.valid('json');
+    const { id, questionId } = context.req.valid("param");
+    const answered = context.req.valid("json");
     const answer = await throughRequests(context.req.raw.headers, (client) =>
       client.answerQuestion(id, questionId, answered),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(dismissAnimeQuestionRoute, async (context) => {
-    const { id, questionId } = context.req.valid('param');
+    const { id, questionId } = context.req.valid("param");
     const answer = await throughRequests(context.req.raw.headers, (client) =>
       client.dismissQuestion(id, questionId),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(profilesOnOfferRoute, async (context) => {
-    const { kind, libraryId, tmdbId } = context.req.valid('query');
+    const { kind, libraryId, tmdbId } = context.req.valid("query");
     const answer = await profilesFor(context.req.raw.headers, kind, libraryId, tmdbId);
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1858,47 +1858,47 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       client.listProfiles(),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(addQualityProfileRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.addProfile(context.req.valid('json')),
+      client.addProfile(context.req.valid("json")),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 201)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(changeQualityProfileRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.changeProfile(context.req.valid('param').id, context.req.valid('json')),
+      client.changeProfile(context.req.valid("param").id, context.req.valid("json")),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(reorderQualityProfilesRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.reorderProfiles(context.req.valid('json')),
+      client.reorderProfiles(context.req.valid("json")),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(removeQualityProfileRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.removeProfile(context.req.valid('param').id),
+      client.removeProfile(context.req.valid("param").id),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.body(null, 204)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1906,7 +1906,7 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(listDownloadClientsRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) => client.listClients());
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1915,30 +1915,30 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     const answer = await throughRequests(
       context.req.raw.headers,
       (client) => client.listArrApps(),
-      ['requests.manage', 'library.edit'],
+      ["requests.manage", "library.edit"],
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(addArrAppRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.addArrApp(context.req.valid('json')),
+      client.addArrApp(context.req.valid("json")),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 201)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(tryArrAppRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.tryArrApp(context.req.valid('json')),
+      client.tryArrApp(context.req.valid("json")),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1946,47 +1946,47 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(readArrQueueRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) => client.arrQueue());
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(changeArrAppRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.changeArrApp(context.req.valid('param').id, context.req.valid('json')),
+      client.changeArrApp(context.req.valid("param").id, context.req.valid("json")),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(removeArrAppRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.removeArrApp(context.req.valid('param').id),
+      client.removeArrApp(context.req.valid("param").id),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.body(null, 204)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(testArrAppRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.testArrApp(context.req.valid('param').id),
+      client.testArrApp(context.req.valid("param").id),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(tryArrAppChangeRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.tryArrApp(context.req.valid('json'), context.req.valid('param').id),
+      client.tryArrApp(context.req.valid("json"), context.req.valid("param").id),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -1994,21 +1994,21 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(readArrAppChoicesRoute, async (context) => {
     const answer = await throughRequests(
       context.req.raw.headers,
-      (client) => client.arrAppChoices(context.req.valid('param').id),
-      ['requests.manage', 'library.edit'],
+      (client) => client.arrAppChoices(context.req.valid("param").id),
+      ["requests.manage", "library.edit"],
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(importArrIndexersRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.importArrIndexers(context.req.valid('param').id),
+      client.importArrIndexers(context.req.valid("param").id),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -2018,17 +2018,17 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       client.readGiveUpRules(),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(changeGiveUpRulesRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.changeGiveUpRules(context.req.valid('json')),
+      client.changeGiveUpRules(context.req.valid("json")),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -2038,23 +2038,23 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       client.readMusicSources(),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(changeMusicSourcesRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.changeMusicSources(context.req.valid('json')),
+      client.changeMusicSources(context.req.valid("json")),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(addDownloadClientRoute, async (context) => {
-    const body = withOfferedProtocol(context.req.valid('json'), await offeredClients());
+    const body = withOfferedProtocol(context.req.valid("json"), await offeredClients());
 
     if (body === null) {
       return context.json(NO_SUCH_PLUGIN_CLIENT, 400);
@@ -2064,13 +2064,13 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       client.addClient(body),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 201)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(tryDownloadClientRoute, async (context) => {
-    const body = withOfferedProtocol(context.req.valid('json'), await offeredClients());
+    const body = withOfferedProtocol(context.req.valid("json"), await offeredClients());
 
     if (body === null) {
       return context.json(NO_SUCH_PLUGIN_CLIENT, 400);
@@ -2080,59 +2080,59 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       client.tryClient(body),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(changeDownloadClientRoute, async (context) => {
-    const body = withOfferedProtocol(context.req.valid('json'), await offeredClients());
+    const body = withOfferedProtocol(context.req.valid("json"), await offeredClients());
 
     if (body === null) {
       return context.json(NO_SUCH_PLUGIN_CLIENT, 400);
     }
 
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.changeClient(context.req.valid('param').id, body),
+      client.changeClient(context.req.valid("param").id, body),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(removeDownloadClientRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.removeClient(context.req.valid('param').id),
+      client.removeClient(context.req.valid("param").id),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.body(null, 204)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(testDownloadClientRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.testClient(context.req.valid('param').id),
+      client.testClient(context.req.valid("param").id),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(tryDownloadClientChangeRoute, async (context) => {
-    const body = withOfferedProtocol(context.req.valid('json'), await offeredClients());
+    const body = withOfferedProtocol(context.req.valid("json"), await offeredClients());
 
     if (body === null) {
       return context.json(NO_SUCH_PLUGIN_CLIENT, 400);
     }
 
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.tryClient(body, context.req.valid('param').id),
+      client.tryClient(body, context.req.valid("param").id),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -2140,13 +2140,13 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(readDownloadQueueRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) => client.downloads());
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(sendReleaseRoute, async (context) => {
-    const sending = context.req.valid('json');
+    const sending = context.req.valid("json");
     const fileable = (await library.list(asTheServer)).filter(
       (entry) => entry.kind === sending.libraryKind,
     );
@@ -2161,13 +2161,13 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
       }),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 201)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(fileQueuedDownloadRoute, async (context) => {
-    const { libraryId } = context.req.valid('json');
+    const { libraryId } = context.req.valid("json");
     const into =
       libraryId === undefined
         ? null
@@ -2175,37 +2175,37 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
       into === undefined
         ? Promise.resolve({
-            kind: 'refused' as const,
+            kind: "refused" as const,
             status: 400 as const,
-            refusal: refuse('error.common.noSuchLibrary'),
+            refusal: refuse("error.common.noSuchLibrary"),
           })
         : client.fileDownload(
-            context.req.valid('param').id,
+            context.req.valid("param").id,
             into === null ? null : { id: into.id, path: into.path },
           ),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(pauseQueuedDownloadRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.pauseDownload(context.req.valid('param').id),
+      client.pauseDownload(context.req.valid("param").id),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(resumeQueuedDownloadRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
-      client.resumeDownload(context.req.valid('param').id),
+      client.resumeDownload(context.req.valid("param").id),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -2213,12 +2213,12 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(removeQueuedDownloadRoute, async (context) => {
     const answer = await throughRequests(context.req.raw.headers, (client) =>
       client.removeDownload(
-        context.req.valid('param').id,
-        context.req.valid('query').deleteData === 'true',
+        context.req.valid("param").id,
+        context.req.valid("query").deleteData === "true",
       ),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.body(null, 204)
       : context.json(bodyOf(answer), answer.status);
   });
@@ -2226,39 +2226,39 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(listIndexersRoute, async (context) => {
     const client = await reachRequests(context.req.raw.headers);
 
-    if (client === 'refused') {
+    if (client === "refused") {
       return context.json(NOT_YOURS, 403);
     }
 
-    if (client === 'off') {
+    if (client === "off") {
       return context.json(REQUESTING_OFF, 404);
     }
 
     const answer = await client.listIndexers();
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
-      : context.json(answer.kind === 'silent' ? refuseWith(answer.reason) : answer.refusal, 502);
+      : context.json(answer.kind === "silent" ? refuseWith(answer.reason) : answer.refusal, 502);
   });
 
   app.openapi(addIndexerRoute, async (context) => {
     const client = await reachRequests(context.req.raw.headers);
 
-    if (client === 'refused') {
+    if (client === "refused") {
       return context.json(NOT_YOURS, 403);
     }
 
-    if (client === 'off') {
+    if (client === "off") {
       return context.json(REQUESTING_OFF, 404);
     }
 
-    const answer = await client.addIndexer(context.req.valid('json'));
+    const answer = await client.addIndexer(context.req.valid("json"));
 
-    if (answer.kind === 'silent') {
+    if (answer.kind === "silent") {
       return context.json(refuseWith(answer.reason), 502);
     }
 
-    if (answer.kind === 'refused') {
+    if (answer.kind === "refused") {
       return context.json(answer.refusal, 400);
     }
 
@@ -2270,21 +2270,21 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(tryIndexerRoute, async (context) => {
     const client = await reachRequests(context.req.raw.headers);
 
-    if (client === 'refused') {
+    if (client === "refused") {
       return context.json(NOT_YOURS, 403);
     }
 
-    if (client === 'off') {
+    if (client === "off") {
       return context.json(REQUESTING_OFF, 404);
     }
 
-    const answer = await client.tryIndexer(context.req.valid('json'));
+    const answer = await client.tryIndexer(context.req.valid("json"));
 
-    if (answer.kind === 'silent') {
+    if (answer.kind === "silent") {
       return context.json(refuseWith(answer.reason), 502);
     }
 
-    return answer.kind === 'refused'
+    return answer.kind === "refused"
       ? context.json(answer.refusal, 400)
       : context.json(answer.value, 200);
   });
@@ -2292,24 +2292,24 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(changeIndexerRoute, async (context) => {
     const client = await reachRequests(context.req.raw.headers);
 
-    if (client === 'refused') {
+    if (client === "refused") {
       return context.json(NOT_YOURS, 403);
     }
 
-    if (client === 'off') {
+    if (client === "off") {
       return context.json(REQUESTING_OFF, 404);
     }
 
     const answer = await client.changeIndexer(
-      context.req.valid('param').id,
-      context.req.valid('json'),
+      context.req.valid("param").id,
+      context.req.valid("json"),
     );
 
-    if (answer.kind === 'silent') {
+    if (answer.kind === "silent") {
       return context.json(refuseWith(answer.reason), 502);
     }
 
-    if (answer.kind === 'refused') {
+    if (answer.kind === "refused") {
       return answer.status === 404
         ? context.json(answer.refusal, 404)
         : context.json(answer.refusal, 400);
@@ -2323,21 +2323,21 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(removeIndexerRoute, async (context) => {
     const client = await reachRequests(context.req.raw.headers);
 
-    if (client === 'refused') {
+    if (client === "refused") {
       return context.json(NOT_YOURS, 403);
     }
 
-    if (client === 'off') {
+    if (client === "off") {
       return context.json(REQUESTING_OFF, 404);
     }
 
-    const answer = await client.removeIndexer(context.req.valid('param').id);
+    const answer = await client.removeIndexer(context.req.valid("param").id);
 
-    if (answer.kind === 'silent') {
+    if (answer.kind === "silent") {
       return context.json(refuseWith(answer.reason), 502);
     }
 
-    if (answer.kind === 'refused') {
+    if (answer.kind === "refused") {
       return context.json(answer.refusal, 404);
     }
 
@@ -2349,21 +2349,21 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(testIndexerRoute, async (context) => {
     const client = await reachRequests(context.req.raw.headers);
 
-    if (client === 'refused') {
+    if (client === "refused") {
       return context.json(NOT_YOURS, 403);
     }
 
-    if (client === 'off') {
+    if (client === "off") {
       return context.json(REQUESTING_OFF, 404);
     }
 
-    const answer = await client.testIndexer(context.req.valid('param').id);
+    const answer = await client.testIndexer(context.req.valid("param").id);
 
-    if (answer.kind === 'silent') {
+    if (answer.kind === "silent") {
       return context.json(refuseWith(answer.reason), 502);
     }
 
-    if (answer.kind === 'refused') {
+    if (answer.kind === "refused") {
       return context.json(answer.refusal, 404);
     }
 
@@ -2375,24 +2375,24 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(tryIndexerChangeRoute, async (context) => {
     const client = await reachRequests(context.req.raw.headers);
 
-    if (client === 'refused') {
+    if (client === "refused") {
       return context.json(NOT_YOURS, 403);
     }
 
-    if (client === 'off') {
+    if (client === "off") {
       return context.json(REQUESTING_OFF, 404);
     }
 
     const answer = await client.tryIndexer(
-      context.req.valid('json'),
-      context.req.valid('param').id,
+      context.req.valid("json"),
+      context.req.valid("param").id,
     );
 
-    if (answer.kind === 'silent') {
+    if (answer.kind === "silent") {
       return context.json(refuseWith(answer.reason), 502);
     }
 
-    return answer.kind === 'refused'
+    return answer.kind === "refused"
       ? context.json(answer.refusal, 400)
       : context.json(answer.value, 200);
   });
@@ -2400,69 +2400,69 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(listDefinitionsRoute, async (context) => {
     const client = await reachRequests(context.req.raw.headers);
 
-    if (client === 'refused') {
+    if (client === "refused") {
       return context.json(NOT_YOURS, 403);
     }
 
-    if (client === 'off') {
+    if (client === "off") {
       return context.json(REQUESTING_OFF, 404);
     }
 
     const answer = await client.catalogue();
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
-      : context.json(answer.kind === 'silent' ? refuseWith(answer.reason) : answer.refusal, 502);
+      : context.json(answer.kind === "silent" ? refuseWith(answer.reason) : answer.refusal, 502);
   });
 
   app.openapi(refreshDefinitionsRoute, async (context) => {
     const client = await reachRequests(context.req.raw.headers);
 
-    if (client === 'refused') {
+    if (client === "refused") {
       return context.json(NOT_YOURS, 403);
     }
 
-    if (client === 'off') {
+    if (client === "off") {
       return context.json(REQUESTING_OFF, 404);
     }
 
     const answer = await client.refreshCatalogue();
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
-      : context.json(answer.kind === 'silent' ? refuseWith(answer.reason) : answer.refusal, 502);
+      : context.json(answer.kind === "silent" ? refuseWith(answer.reason) : answer.refusal, 502);
   });
 
   app.openapi(readDefinitionRoute, async (context) => {
     const client = await reachRequests(context.req.raw.headers);
 
-    if (client === 'refused') {
+    if (client === "refused") {
       return context.json(NOT_YOURS, 403);
     }
 
-    if (client === 'off') {
+    if (client === "off") {
       return context.json(REQUESTING_OFF, 404);
     }
 
-    const answer = await client.definition(context.req.valid('param').id);
+    const answer = await client.definition(context.req.valid("param").id);
 
-    if (answer.kind === 'silent') {
+    if (answer.kind === "silent") {
       return context.json(refuseWith(answer.reason), 502);
     }
 
-    return answer.kind === 'refused'
+    return answer.kind === "refused"
       ? context.json(answer.refusal, 404)
       : context.json(answer.value, 200);
   });
 
-  app.post('/api/admin/requests/indexers/:id/download', async (context) => {
+  app.post("/api/admin/requests/indexers/:id/download", async (context) => {
     const client = await reachRequests(context.req.raw.headers);
 
-    if (client === 'refused') {
+    if (client === "refused") {
       return context.json(NOT_YOURS, 403);
     }
 
-    if (client === 'off') {
+    if (client === "off") {
       return context.json(REQUESTING_OFF, 404);
     }
 
@@ -2471,49 +2471,49 @@ const serveRequests = (app: OpenAPIHono, context: AppContext): void => {
     );
 
     if (!asked.success) {
-      return context.json(refuse('error.common.sayWhichReleaseToFetch'), 400);
+      return context.json(refuse("error.common.sayWhichReleaseToFetch"), 400);
     }
 
-    const answer = await client.download(context.req.param('id'), asked.data.url);
+    const answer = await client.download(context.req.param("id"), asked.data.url);
 
-    if (answer.kind === 'silent') {
+    if (answer.kind === "silent") {
       return context.json(refuseWith(answer.reason), 502);
     }
 
-    if (answer.kind === 'refused') {
+    if (answer.kind === "refused") {
       return context.json(answer.refusal, answer.status);
     }
 
-    if (answer.value.kind === 'magnet') {
+    if (answer.value.kind === "magnet") {
       return context.json({ magnet: answer.value.url }, 200);
     }
 
-    const isNzb = answer.value.contentType.includes('nzb');
+    const isNzb = answer.value.contentType.includes("nzb");
 
     return context.body(answer.value.bytes.slice(), 200, {
-      'content-type': answer.value.contentType,
-      'content-disposition': `attachment; filename="release.${isNzb ? 'nzb' : 'torrent'}"`,
+      "content-type": answer.value.contentType,
+      "content-disposition": `attachment; filename="release.${isNzb ? "nzb" : "torrent"}"`,
     });
   });
 
   app.openapi(searchReleasesRoute, async (context) => {
     const client = await reachRequests(context.req.raw.headers);
 
-    if (client === 'refused') {
+    if (client === "refused") {
       return context.json(NOT_YOURS, 403);
     }
 
-    if (client === 'off') {
+    if (client === "off") {
       return context.json(REQUESTING_OFF, 404);
     }
 
-    const answer = await client.search(context.req.valid('json'));
+    const answer = await client.search(context.req.valid("json"));
 
-    if (answer.kind === 'silent') {
+    if (answer.kind === "silent") {
       return context.json(refuseWith(answer.reason), 502);
     }
 
-    return answer.kind === 'refused'
+    return answer.kind === "refused"
       ? context.json(answer.refusal, 400)
       : context.json(answer.value, 200);
   });

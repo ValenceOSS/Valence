@@ -1,6 +1,6 @@
-import { settingsInAddress } from './settingsInAddress';
-import { WEBHOOK_ADDRESS_SETTINGS } from '@ValenceContracts/schemas/Webhook';
-import type { WebhookPreset } from '@ValenceContracts/schemas/Webhook';
+import { settingsInAddress } from "./settingsInAddress";
+import { WEBHOOK_ADDRESS_SETTINGS } from "@ValenceContracts/schemas/Webhook";
+import type { WebhookPreset } from "@ValenceContracts/schemas/Webhook";
 
 /**
  * Names the settings a receiver needs that a webhook's address does not carry, such as the chat a

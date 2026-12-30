@@ -2,7 +2,7 @@ import type {
   CatalogueState,
   DefinitionRecord,
   DefinitionStore,
-} from '@ValenceRequests/definitions/DefinitionRecord';
+} from "@ValenceRequests/definitions/DefinitionRecord";
 
 /**
  * Definitions held in memory, for tests of everything that keeps them without a database.

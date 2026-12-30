@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
+import { useQuery } from "@tanstack/react-query";
+import { aboutQueries } from "@ValenceClient/query/aboutQueries";
 
 /**
  * Whether somebody who forgot their password can be emailed a link to reset it, which the way in

@@ -1,6 +1,6 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { choiceListeners } from './choiceListeners';
-import type { StoredChoice } from './StoredChoice';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { choiceListeners } from "./choiceListeners";
+import type { StoredChoice } from "./StoredChoice";
 
 /**
  * Remembers an answer to one of this device's choices and tells whoever is watching it. The

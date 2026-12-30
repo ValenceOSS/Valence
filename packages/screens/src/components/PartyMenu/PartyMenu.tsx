@@ -1,11 +1,11 @@
-import { Users as UsersIcon } from '@keyline-icons/react';
-import { useEffect, useRef, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import { PartyPanel } from '@ValenceScreens/components/PartyPanel/PartyPanel';
-import { PLAYER_MENU_OFFSET } from '@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET';
-import type { PartyMenuProps } from './PartyMenu.types';
-import { t } from '@ValenceI18n/t';
+import { Users as UsersIcon } from "@keyline-icons/react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { PartyPanel } from "@ValenceScreens/components/PartyPanel/PartyPanel";
+import { PLAYER_MENU_OFFSET } from "@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET";
+import type { PartyMenuProps } from "./PartyMenu.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The watch party, from the player's own bar: who is in it and what they may do while it is running,
@@ -89,8 +89,8 @@ const PartyMenu = ({
       side="top"
       align="end"
       offset={PLAYER_MENU_OFFSET}
-      label={t('common.partyMenu.watchParty')}
-      {...(party === null ? { title: t('common.partyMenu.watchParty') } : {})}
+      label={t("common.partyMenu.watchParty")}
+      {...(party === null ? { title: t("common.partyMenu.watchParty") } : {})}
       open={isOpen && !isDisabled}
       onOpenChange={show}
       className="max-w-[min(26rem,calc(100vw-24px))]"
@@ -102,8 +102,8 @@ const PartyMenu = ({
           disabled={isDisabled}
           label={
             party === null
-              ? t('common.partyMenu.watchParty')
-              : t('common.partyMenu.watchPartyCountInTheParty', {
+              ? t("common.partyMenu.watchParty")
+              : t("common.partyMenu.watchPartyCountInTheParty", {
                   count: party.members.length.toString(),
                 })
           }
@@ -113,7 +113,7 @@ const PartyMenu = ({
       {party === null ? (
         <div className="flex w-80 max-w-full flex-col gap-3 text-text">
           <p className="text-sm leading-relaxed text-muted">
-            {t('common.partyMenu.watchThisWithOtherPeopleHere')}
+            {t("common.partyMenu.watchThisWithOtherPeopleHere")}
           </p>
 
           <Button
@@ -123,7 +123,7 @@ const PartyMenu = ({
               onOpen?.();
             }}
           >
-            {t('common.partyMenu.startAWatchParty')}
+            {t("common.partyMenu.startAWatchParty")}
           </Button>
         </div>
       ) : (
@@ -149,6 +149,6 @@ const PartyMenu = ({
   );
 };
 
-PartyMenu.displayName = 'PartyMenu';
+PartyMenu.displayName = "PartyMenu";
 
 export { PartyMenu };

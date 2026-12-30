@@ -1,7 +1,7 @@
-import type { ComponentProps } from 'react';
+import type { ComponentProps } from "react";
 
 type TextAreaProps = {
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | undefined;
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
   shadow?: boolean | undefined;
   code?: boolean | undefined;
   rows?: number | undefined;
@@ -10,6 +10,6 @@ type TextAreaProps = {
   limit?: number | undefined;
   limitLabel?: ((count: number, limit: number) => string) | undefined;
   className?: string | undefined;
-} & Omit<ComponentProps<'textarea'>, 'className' | 'rows' | 'maxLength'>;
+} & Omit<ComponentProps<"textarea">, "className" | "rows" | "maxLength">;
 
 export type { TextAreaProps };

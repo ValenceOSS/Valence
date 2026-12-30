@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { AgeExceptionListSchema } from '@ValenceContracts/schemas/LibraryAccess';
-import { profilesAddress } from './profilesAddress';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { AgeExceptionListSchema } from "@ValenceContracts/schemas/LibraryAccess";
+import { profilesAddress } from "./profilesAddress";
 
 /**
  * The single titles a profile is blocked from or allowed past its age limits, whatever those say.

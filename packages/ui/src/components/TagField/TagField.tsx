@@ -1,16 +1,16 @@
-import { useId, useRef, useState } from 'react';
-import { FIELD_SURFACE } from '@ValenceUI/tokens/FIELD_SURFACE';
-import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { TextField } from '@ValenceUI/TextField';
-import { MENU } from '@ValenceUI/tokens/menu';
-import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
-import { cn } from '@ValenceUI/cn';
-import { sameWord } from './sameWord';
-import type { KeyboardEvent } from 'react';
-import type { TagFieldProps } from './TagField.types';
-import { t } from '@ValenceI18n/t';
+import { useId, useRef, useState } from "react";
+import { FIELD_SURFACE } from "@ValenceUI/tokens/FIELD_SURFACE";
+import { X as XIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { TextField } from "@ValenceUI/TextField";
+import { MENU } from "@ValenceUI/tokens/menu";
+import { FIELD_TEXT } from "@ValenceUI/tokens/FIELD_TEXT";
+import { cn } from "@ValenceUI/cn";
+import { sameWord } from "./sameWord";
+import type { KeyboardEvent } from "react";
+import type { TagFieldProps } from "./TagField.types";
+import { t } from "@ValenceI18n/t";
 
 const MOST_SUGGESTED = 8;
 
@@ -41,7 +41,7 @@ const TagField = ({
   disabled = false,
   className,
 }: TagFieldProps) => {
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState("");
   const [isOpen, setOpen] = useState(false);
   const [at, setAt] = useState(0);
   const [dragging, setDragging] = useState<number | null>(null);
@@ -50,7 +50,7 @@ const TagField = ({
   const taken = new Set(values.map(sameWord));
   const typed = sameWord(draft);
   const offered =
-    typed === ''
+    typed === ""
       ? []
       : suggestions
           .filter((one) => !taken.has(sameWord(one.value)) && sameWord(one.value).includes(typed))
@@ -75,7 +75,7 @@ const TagField = ({
       const spelled =
         suggestions.find((one) => sameWord(one.value) === sameWord(trimmed))?.value ?? trimmed;
 
-      if (spelled !== '' && !added.some((one) => sameWord(one) === sameWord(spelled))) {
+      if (spelled !== "" && !added.some((one) => sameWord(one) === sameWord(spelled))) {
         added.push(spelled);
       }
     }
@@ -84,7 +84,7 @@ const TagField = ({
       onValuesChange(added);
     }
 
-    setDraft('');
+    setDraft("");
     setAt(0);
   };
 
@@ -108,25 +108,25 @@ const TagField = ({
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter') {
+    if (event.key === "Enter") {
       event.preventDefault();
       add([offered[at]?.value ?? draft]);
-    } else if (event.key === 'Backspace' && draft === '' && values.length > 0) {
+    } else if (event.key === "Backspace" && draft === "" && values.length > 0) {
       onValuesChange(values.slice(0, -1));
-    } else if (event.key === 'ArrowDown' && offered.length > 0) {
+    } else if (event.key === "ArrowDown" && offered.length > 0) {
       event.preventDefault();
       setAt((current) => Math.min(current + 1, offered.length - 1));
-    } else if (event.key === 'ArrowUp' && offered.length > 0) {
+    } else if (event.key === "ArrowUp" && offered.length > 0) {
       event.preventDefault();
       setAt((current) => Math.max(current - 1, 0));
-    } else if (event.key === 'Escape' && isOpen && offered.length > 0) {
+    } else if (event.key === "Escape" && isOpen && offered.length > 0) {
       event.preventDefault();
       setOpen(false);
     }
   };
 
   return (
-    <div data-slot="tag-field" className={cn('relative flex flex-col gap-2', className)}>
+    <div data-slot="tag-field" className={cn("relative flex flex-col gap-2", className)}>
       {isLabelHidden ? null : (
         <span aria-hidden className={FIELD_TEXT.label}>
           {label}
@@ -135,13 +135,13 @@ const TagField = ({
 
       <div
         className={cn(
-          'flex min-h-8 flex-wrap items-center gap-1 px-[3px] py-[3px]',
+          "flex min-h-8 flex-wrap items-center gap-1 px-[3px] py-[3px]",
           FIELD_SURFACE,
-          'transition-[border-color,box-shadow] duration-[var(--duration-instant)] ease-[var(--ease-out)] motion-reduce:transition-none',
-          'hover:border-[var(--surface-divider)] focus-within:focus-ring',
+          "transition-[border-color,box-shadow] duration-[var(--duration-instant)] ease-[var(--ease-out)] motion-reduce:transition-none",
+          "hover:border-[var(--surface-divider)] focus-within:focus-ring",
           disabled
-            ? 'cursor-not-allowed bg-transparent text-text-muted shadow-none opacity-70'
-            : '',
+            ? "cursor-not-allowed bg-transparent text-text-muted shadow-none opacity-70"
+            : "",
         )}
         onPointerDown={(event) => {
           if (event.target === event.currentTarget) {
@@ -156,14 +156,14 @@ const TagField = ({
             data-slot="tag"
             draggable={!disabled}
             className={cn(
-              'flex',
-              disabled ? '' : 'cursor-grab active:cursor-grabbing',
-              dragging === index ? 'opacity-50' : '',
+              "flex",
+              disabled ? "" : "cursor-grab active:cursor-grabbing",
+              dragging === index ? "opacity-50" : "",
             )}
             onDragStart={(event) => {
               setDragging(index);
-              event.dataTransfer.effectAllowed = 'move';
-              event.dataTransfer.setData('text/plain', value);
+              event.dataTransfer.effectAllowed = "move";
+              event.dataTransfer.setData("text/plain", value);
             }}
             onDragOver={(event) => {
               if (dragging !== null) {
@@ -183,16 +183,16 @@ const TagField = ({
               setDragging(null);
             }}
             onKeyDown={(event) => {
-              if (event.altKey && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+              if (event.altKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
                 event.preventDefault();
-                moveWord(index, index + (event.key === 'ArrowLeft' ? -1 : 1));
+                moveWord(index, index + (event.key === "ArrowLeft" ? -1 : 1));
               }
             }}
           >
             <Button
               variant="glossy"
               size="xs"
-              label={t('ui.appliedFilters.removeSaid', { said: value })}
+              label={t("ui.appliedFilters.removeSaid", { said: value })}
               hasTooltip={false}
               disabled={disabled}
               onClick={() => {
@@ -216,11 +216,11 @@ const TagField = ({
           autoComplete="off"
           className="min-w-24 flex-1"
           onValueChange={(next) => {
-            const parts = next.split(',');
+            const parts = next.split(",");
 
             if (parts.length > 1) {
               add(parts.slice(0, -1));
-              setDraft(parts.at(-1) ?? '');
+              setDraft(parts.at(-1) ?? "");
             } else {
               setDraft(next);
               setAt(0);
@@ -242,8 +242,8 @@ const TagField = ({
         <div
           id={listId}
           role="listbox"
-          aria-label={t('ui.tagField.suggestions', { label })}
-          className={cn(MENU.content, 'absolute inset-x-0 top-full mt-1')}
+          aria-label={t("ui.tagField.suggestions", { label })}
+          className={cn(MENU.content, "absolute inset-x-0 top-full mt-1")}
         >
           {offered.map((one, index) => (
             <Button
@@ -252,7 +252,7 @@ const TagField = ({
               size="none"
               role="option"
               aria-selected={index === at}
-              className={cn(MENU.item, index === at ? 'bg-[var(--surface-hover)]' : '')}
+              className={cn(MENU.item, index === at ? "bg-[var(--surface-hover)]" : "")}
               onPointerDown={(event) => {
                 event.preventDefault();
               }}
@@ -272,6 +272,6 @@ const TagField = ({
   );
 };
 
-TagField.displayName = 'TagField';
+TagField.displayName = "TagField";
 
 export { TagField };

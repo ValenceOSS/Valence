@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const WHEN_DEVICES_FULL = ['software', 'preferred'] as const;
+const WHEN_DEVICES_FULL = ["software", "preferred"] as const;
 
 const MOST_STREAMS_PER_DEVICE = 64;
 

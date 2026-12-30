@@ -1,4 +1,4 @@
-import { access } from 'node:fs/promises';
+import { access } from "node:fs/promises";
 
 /**
  * Whether a file is still where it was left. Only a file that is plainly not there counts as gone:
@@ -11,7 +11,7 @@ import { access } from 'node:fs/promises';
 const isStillThere = async (path: string): Promise<boolean> =>
   access(path).then(
     () => true,
-    (error: NodeJS.ErrnoException) => error.code !== 'ENOENT' && error.code !== 'ENOTDIR',
+    (error: NodeJS.ErrnoException) => error.code !== "ENOENT" && error.code !== "ENOTDIR",
   );
 
 export { isStillThere };

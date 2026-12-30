@@ -1,29 +1,29 @@
-import { describe, expect, it } from 'vitest';
-import { z } from 'zod';
-import { createApp } from '@ValenceServer/App';
-import { createMemoryAuth } from '@ValenceServer/auth/createMemoryAuth';
-import { createMemoryPermissionService } from '@ValenceServer/auth/createMemoryPermissionService';
-import { makeAdministrator, signUpForTest } from '@ValenceServer/auth/signUpForTest';
-import { createMemoryFavouriteService } from '@ValenceServer/favourites/createMemoryFavouriteService';
-import { createMemoryLibraryService } from '@ValenceServer/library/createMemoryLibraryService';
-import { hashSecret } from '@ValenceServer/locks/hashSecret';
-import { createMemoryPlaybackService } from '@ValenceServer/playback/createMemoryPlaybackService';
-import { createMemoryProfileService } from '@ValenceServer/profiles/createMemoryProfileService';
-import { createMemoryProfileLimits } from '@ValenceServer/profiles/limits/createMemoryProfileLimits';
-import { createMemoryWatchProgressService } from '@ValenceServer/progress/createMemoryWatchProgressService';
-import { createMemoryRatingService } from '@ValenceServer/ratings/createMemoryRatingService';
-import { createMemorySegmentService } from '@ValenceServer/segments/createMemorySegmentService';
-import { createMemorySubtitleService } from '@ValenceServer/subtitles/createMemorySubtitleService';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { GrantedPermission } from '@ValenceContracts/schemas/Permission';
+import { describe, expect, it } from "vitest";
+import { z } from "zod";
+import { createApp } from "@ValenceServer/App";
+import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
+import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
+import { makeAdministrator, signUpForTest } from "@ValenceServer/auth/signUpForTest";
+import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
+import { createMemoryLibraryService } from "@ValenceServer/library/createMemoryLibraryService";
+import { hashSecret } from "@ValenceServer/locks/hashSecret";
+import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
+import { createMemoryProfileService } from "@ValenceServer/profiles/createMemoryProfileService";
+import { createMemoryProfileLimits } from "@ValenceServer/profiles/limits/createMemoryProfileLimits";
+import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
+import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
+import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
+import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
 
-const BASE = 'http://localhost:8420';
+const BASE = "http://localhost:8420";
 
-const FILMS = '2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f';
+const FILMS = "2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f";
 
-const A_SHOW = '1b4e28ba-2fa1-41d2-883f-0016d3cca427';
+const A_SHOW = "1b4e28ba-2fa1-41d2-883f-0016d3cca427";
 
-const PASSWORD = 'a-long-enough-password';
+const PASSWORD = "a-long-enough-password";
 
 const ProfileListSchema = z.object({
   profiles: z.array(
@@ -37,7 +37,7 @@ const RefusalSchema = z.object({ code: z.string().nullable() });
 const shelf = (id: string, name: string): Library => ({
   id,
   name,
-  kind: 'movies',
+  kind: "movies",
   path: `/media/${name.toLowerCase()}`,
   itemCount: 0,
   lastScannedAt: null,
@@ -47,15 +47,15 @@ const shelf = (id: string, name: string): Library => ({
   requestProfileId: null,
   requestPath: null,
   keepsShowsTogether: true,
-  higherProfileAsks: 'ask',
-  coverShape: 'square',
+  higherProfileAsks: "ask",
+  coverShape: "square",
 });
 
 const build = () => {
   const { auth, settings, store } = createMemoryAuth();
   const profiles = createMemoryProfileService();
   const permissions = createMemoryPermissionService();
-  const profileLimits = createMemoryProfileLimits({ series: [{ id: A_SHOW, title: 'A Show' }] });
+  const profileLimits = createMemoryProfileLimits({ series: [{ id: A_SHOW, title: "A Show" }] });
 
   const app = createApp({
     auth,
@@ -70,10 +70,10 @@ const build = () => {
           name: one.id,
           email: `${one.id}@valence.local`,
           role: one.role ?? null,
-          createdAt: '2026-01-01T00:00:00.000Z',
+          createdAt: "2026-01-01T00:00:00.000Z",
         })),
       ),
-    library: createMemoryLibraryService({ libraries: [shelf(FILMS, 'Films')], media: [] }),
+    library: createMemoryLibraryService({ libraries: [shelf(FILMS, "Films")], media: [] }),
     playback: createMemoryPlaybackService(),
     segments: createMemorySegmentService(),
     subtitles: createMemorySubtitleService({}),
@@ -105,7 +105,7 @@ const ask = async (context: Context, cookie: string, method: string, path: strin
     headers: {
       cookie,
       origin: BASE,
-      ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+      ...(body === undefined ? {} : { "content-type": "application/json" }),
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
@@ -123,12 +123,12 @@ const somebody = async (context: Context, name: string) => {
     email: `${name.toLowerCase()}@valence.local`,
     password: PASSWORD,
   });
-  const accountId = context.store.user.at(-1)?.id ?? '';
+  const accountId = context.store.user.at(-1)?.id ?? "";
   const listed = ProfileListSchema.parse(
-    await (await ask(context, cookie, 'GET', '/api/profiles')).json(),
+    await (await ask(context, cookie, "GET", "/api/profiles")).json(),
   );
 
-  return { cookie, accountId, profileId: listed.profiles[0]?.id ?? '' };
+  return { cookie, accountId, profileId: listed.profiles[0]?.id ?? "" };
 };
 
 /**
@@ -162,14 +162,14 @@ const giveARole = async (
  * @returns The administrator, and the household.
  */
 const anAdministratorAndAHousehold = async (context: Context) => {
-  const administrator = await somebody(context, 'Ada');
+  const administrator = await somebody(context, "Ada");
 
   await makeAdministrator(context.permissions, administrator.accountId);
 
-  const household = await somebody(context, 'Dan');
+  const household = await somebody(context, "Dan");
   const kid = await context.profiles.create(household.accountId, {
-    name: 'Kid',
-    colour: '#3ac47d',
+    name: "Kid",
+    colour: "#3ac47d",
   });
 
   return {
@@ -180,10 +180,10 @@ const anAdministratorAndAHousehold = async (context: Context) => {
 };
 
 const listedAt = async (context: Context, cookie: string, base: string) =>
-  ProfileListSchema.parse(await (await ask(context, cookie, 'GET', base)).json());
+  ProfileListSchema.parse(await (await ask(context, cookie, "GET", base)).json());
 
-describe('an administrator managing somebody’s profiles', () => {
-  it('lists the profiles on somebody else’s account, with nobody chosen', async () => {
+describe("an administrator managing somebody’s profiles", () => {
+  it("lists the profiles on somebody else’s account, with nobody chosen", async () => {
     const context = build();
     const { administrator, household, base } = await anAdministratorAndAHousehold(context);
 
@@ -196,59 +196,59 @@ describe('an administrator managing somebody’s profiles', () => {
     ]);
   });
 
-  it('adds, renames and removes somebody', async () => {
+  it("adds, renames and removes somebody", async () => {
     const context = build();
     const { administrator, household, base } = await anAdministratorAndAHousehold(context);
 
-    const added = await ask(context, administrator.cookie, 'POST', base, {
-      name: 'Sam',
-      colour: '#3ac47d',
+    const added = await ask(context, administrator.cookie, "POST", base, {
+      name: "Sam",
+      colour: "#3ac47d",
     });
 
     expect(added.status).toBe(201);
     expect(
       (
-        await ask(context, administrator.cookie, 'PATCH', `${base}/${household.kidId}`, {
-          name: 'Big Kid',
-          colour: '#3ac47d',
+        await ask(context, administrator.cookie, "PATCH", `${base}/${household.kidId}`, {
+          name: "Big Kid",
+          colour: "#3ac47d",
         })
       ).status,
     ).toBe(204);
     expect(
-      (await ask(context, administrator.cookie, 'DELETE', `${base}/${household.kidId}`)).status,
+      (await ask(context, administrator.cookie, "DELETE", `${base}/${household.kidId}`)).status,
     ).toBe(204);
     expect(
       (await listedAt(context, administrator.cookie, base)).profiles.map((profile) => profile.name),
-    ).toEqual(['Dan', 'Sam']);
+    ).toEqual(["Dan", "Sam"]);
   });
 
-  it('never removes the owner’s profile', async () => {
+  it("never removes the owner’s profile", async () => {
     const context = build();
     const { administrator, household, base } = await anAdministratorAndAHousehold(context);
 
     const refused = await ask(
       context,
       administrator.cookie,
-      'DELETE',
+      "DELETE",
       `${base}/${household.ownerId}`,
     );
 
     expect(refused.status).toBe(409);
     expect(RefusalSchema.parse(await refused.json()).code).toBe(
-      'error.profiles.theOwnerProfileStays',
+      "error.profiles.theOwnerProfileStays",
     );
   });
 
-  it('clears a PIN the owner forgot, even one the account needs', async () => {
+  it("clears a PIN the owner forgot, even one the account needs", async () => {
     const context = build();
     const { administrator, household, base } = await anAdministratorAndAHousehold(context);
 
-    await giveARole(context, household.accountId, 100, ['library.edit']);
-    await context.profiles.setPin(household.ownerId, await hashSecret('2468'));
+    await giveARole(context, household.accountId, 100, ["library.edit"]);
+    await context.profiles.setPin(household.ownerId, await hashSecret("2468"));
 
     expect(
       (
-        await ask(context, administrator.cookie, 'PUT', `${base}/${household.ownerId}/pin`, {
+        await ask(context, administrator.cookie, "PUT", `${base}/${household.ownerId}/pin`, {
           pin: null,
         })
       ).status,
@@ -256,20 +256,20 @@ describe('an administrator managing somebody’s profiles', () => {
     expect((await listedAt(context, administrator.cookie, base)).profiles[0]?.hasPin).toBe(false);
   });
 
-  it('stops a profile asking, and hands the account over', async () => {
+  it("stops a profile asking, and hands the account over", async () => {
     const context = build();
     const { administrator, household, base } = await anAdministratorAndAHousehold(context);
 
     expect(
       (
-        await ask(context, administrator.cookie, 'PUT', `${base}/${household.kidId}/may-request`, {
+        await ask(context, administrator.cookie, "PUT", `${base}/${household.kidId}/may-request`, {
           mayRequest: false,
         })
       ).status,
     ).toBe(204);
     expect((await context.profiles.standingOf(household.kidId))?.mayRequest).toBe(false);
     expect(
-      (await ask(context, administrator.cookie, 'POST', `${base}/${household.kidId}/owner`)).status,
+      (await ask(context, administrator.cookie, "POST", `${base}/${household.kidId}/owner`)).status,
     ).toBe(204);
     expect(
       (await listedAt(context, administrator.cookie, base)).profiles.map(
@@ -278,14 +278,14 @@ describe('an administrator managing somebody’s profiles', () => {
     ).toEqual([true, false]);
   });
 
-  it('narrows what a profile may watch, and lets it back', async () => {
+  it("narrows what a profile may watch, and lets it back", async () => {
     const context = build();
     const { administrator, household, base } = await anAdministratorAndAHousehold(context);
     const shelfOf = `${base}/${household.kidId}/libraries/${FILMS}`;
 
-    expect((await ask(context, administrator.cookie, 'DELETE', shelfOf)).status).toBe(204);
+    expect((await ask(context, administrator.cookie, "DELETE", shelfOf)).status).toBe(204);
     expect(
-      (await ask(context, administrator.cookie, 'PUT', `${shelfOf}/ceiling`, { maximumAge: 7 }))
+      (await ask(context, administrator.cookie, "PUT", `${shelfOf}/ceiling`, { maximumAge: 7 }))
         .status,
     ).toBe(204);
     await expect(context.profileLimits.refusedLibraries(household.kidId)).resolves.toEqual([FILMS]);
@@ -296,7 +296,7 @@ describe('an administrator managing somebody’s profiles', () => {
     const libraries = await ask(
       context,
       administrator.cookie,
-      'GET',
+      "GET",
       `${base}/${household.kidId}/libraries`,
     );
 
@@ -304,111 +304,111 @@ describe('an administrator managing somebody’s profiles', () => {
       libraries: [{ id: FILMS, mayView: false, maximumAge: 7 }],
     });
 
-    await ask(context, administrator.cookie, 'PUT', shelfOf);
-    await ask(context, administrator.cookie, 'DELETE', `${shelfOf}/ceiling`);
+    await ask(context, administrator.cookie, "PUT", shelfOf);
+    await ask(context, administrator.cookie, "DELETE", `${shelfOf}/ceiling`);
 
     await expect(context.profileLimits.refusedLibraries(household.kidId)).resolves.toEqual([]);
     await expect(context.profileLimits.ceilingsFor(household.kidId)).resolves.toEqual([]);
   });
 
-  it('allows or denies a profile a single title, and forgets it', async () => {
+  it("allows or denies a profile a single title, and forgets it", async () => {
     const context = build();
     const { administrator, household, base } = await anAdministratorAndAHousehold(context);
     const titlesOf = `${base}/${household.kidId}/titles`;
 
     expect(
       (
-        await ask(context, administrator.cookie, 'PUT', titlesOf, {
-          kind: 'series',
+        await ask(context, administrator.cookie, "PUT", titlesOf, {
+          kind: "series",
           subjectId: A_SHOW,
-          effect: 'allow',
+          effect: "allow",
         })
       ).status,
     ).toBe(204);
-    expect(await (await ask(context, administrator.cookie, 'GET', titlesOf)).json()).toEqual({
+    expect(await (await ask(context, administrator.cookie, "GET", titlesOf)).json()).toEqual({
       exceptions: [
         {
-          kind: 'series',
+          kind: "series",
           subjectId: A_SHOW,
-          title: 'A Show',
-          effect: 'allow',
+          title: "A Show",
+          effect: "allow",
           artworkMediaId: null,
         },
       ],
     });
     expect(
-      (await ask(context, administrator.cookie, 'DELETE', `${titlesOf}/series/${A_SHOW}`)).status,
+      (await ask(context, administrator.cookie, "DELETE", `${titlesOf}/series/${A_SHOW}`)).status,
     ).toBe(204);
     await expect(context.profileLimits.titleExceptionsFor(household.kidId)).resolves.toEqual([]);
     expect(
       (
-        await ask(context, administrator.cookie, 'PUT', titlesOf, {
-          kind: 'item',
+        await ask(context, administrator.cookie, "PUT", titlesOf, {
+          kind: "item",
           subjectId: A_SHOW,
-          effect: 'allow',
+          effect: "allow",
         })
       ).status,
     ).toBe(404);
   });
 
-  it('chooses plugins only for a child’s profile, from those suitable for children', async () => {
+  it("chooses plugins only for a child’s profile, from those suitable for children", async () => {
     const context = build();
     const { administrator, household, base } = await anAdministratorAndAHousehold(context);
     const pluginsOf = `${base}/${household.kidId}/plugins`;
 
-    expect((await ask(context, administrator.cookie, 'GET', pluginsOf)).status).toBe(409);
+    expect((await ask(context, administrator.cookie, "GET", pluginsOf)).status).toBe(409);
 
     await context.profiles.setControls(household.kidId, { isKids: true });
 
-    expect(await (await ask(context, administrator.cookie, 'GET', pluginsOf)).json()).toEqual({
+    expect(await (await ask(context, administrator.cookie, "GET", pluginsOf)).json()).toEqual({
       plugins: [],
     });
     expect(
       (
-        await ask(context, administrator.cookie, 'PUT', `${pluginsOf}/unknown`, {
+        await ask(context, administrator.cookie, "PUT", `${pluginsOf}/unknown`, {
           isAllowed: false,
         })
       ).status,
     ).toBe(404);
   });
 
-  it('has no profile of another account to manage under this one', async () => {
+  it("has no profile of another account to manage under this one", async () => {
     const context = build();
     const { administrator, base } = await anAdministratorAndAHousehold(context);
 
     expect(
       (
-        await ask(context, administrator.cookie, 'PATCH', `${base}/${administrator.profileId}`, {
-          name: 'Moved',
-          colour: '#3ac47d',
+        await ask(context, administrator.cookie, "PATCH", `${base}/${administrator.profileId}`, {
+          name: "Moved",
+          colour: "#3ac47d",
         })
       ).status,
     ).toBe(404);
     expect(
       (
-        await ask(context, administrator.cookie, 'PUT', `${base}/${administrator.profileId}/pin`, {
-          pin: '2468',
+        await ask(context, administrator.cookie, "PUT", `${base}/${administrator.profileId}/pin`, {
+          pin: "2468",
         })
       ).status,
     ).toBe(404);
   });
 
-  it('has no account to manage that is not there', async () => {
+  it("has no account to manage that is not there", async () => {
     const context = build();
     const { administrator } = await anAdministratorAndAHousehold(context);
 
     const refused = await ask(
       context,
       administrator.cookie,
-      'GET',
-      '/api/admin/accounts/nobody/profiles',
+      "GET",
+      "/api/admin/accounts/nobody/profiles",
     );
 
     expect(refused.status).toBe(404);
-    expect(RefusalSchema.parse(await refused.json()).code).toBe('error.account.noSuchAccount');
+    expect(RefusalSchema.parse(await refused.json()).code).toBe("error.account.noSuchAccount");
   });
 
-  it('may manage the profiles on their own account', async () => {
+  it("may manage the profiles on their own account", async () => {
     const context = build();
     const { administrator } = await anAdministratorAndAHousehold(context);
 
@@ -417,7 +417,7 @@ describe('an administrator managing somebody’s profiles', () => {
         await ask(
           context,
           administrator.cookie,
-          'GET',
+          "GET",
           `/api/admin/accounts/${administrator.accountId}/profiles`,
         )
       ).status,
@@ -425,118 +425,118 @@ describe('an administrator managing somebody’s profiles', () => {
   });
 });
 
-describe('who may manage somebody else’s profiles', () => {
-  it('is somebody holding account.manage', async () => {
+describe("who may manage somebody else’s profiles", () => {
+  it("is somebody holding account.manage", async () => {
     const context = build();
     const { household, base } = await anAdministratorAndAHousehold(context);
-    const keeper = await somebody(context, 'Keeper');
+    const keeper = await somebody(context, "Keeper");
 
-    await giveARole(context, keeper.accountId, 200, ['account.manage']);
+    await giveARole(context, keeper.accountId, 200, ["account.manage"]);
 
-    expect((await ask(context, keeper.cookie, 'GET', base)).status).toBe(200);
+    expect((await ask(context, keeper.cookie, "GET", base)).status).toBe(200);
     expect(
-      (await ask(context, keeper.cookie, 'PUT', `${base}/${household.kidId}/pin`, { pin: '2468' }))
+      (await ask(context, keeper.cookie, "PUT", `${base}/${household.kidId}/pin`, { pin: "2468" }))
         .status,
     ).toBe(204);
   });
 
-  it('is not somebody without it, however much else they may do', async () => {
+  it("is not somebody without it, however much else they may do", async () => {
     const context = build();
     const { household, base } = await anAdministratorAndAHousehold(context);
-    const manager = await somebody(context, 'Manager');
+    const manager = await somebody(context, "Manager");
 
     await giveARole(context, manager.accountId, 200, [
-      'library.edit',
-      'server.settings',
-      'streaming.control',
+      "library.edit",
+      "server.settings",
+      "streaming.control",
     ]);
 
     for (const [method, path, body] of [
-      ['GET', base, undefined],
-      ['POST', base, { name: 'Sam', colour: '#3ac47d' }],
-      ['DELETE', `${base}/${household.kidId}`, undefined],
-      ['PUT', `${base}/${household.ownerId}/pin`, { pin: null }],
-      ['POST', `${base}/${household.kidId}/owner`, undefined],
+      ["GET", base, undefined],
+      ["POST", base, { name: "Sam", colour: "#3ac47d" }],
+      ["DELETE", `${base}/${household.kidId}`, undefined],
+      ["PUT", `${base}/${household.ownerId}/pin`, { pin: null }],
+      ["POST", `${base}/${household.kidId}/owner`, undefined],
     ] as const) {
       const refused = await ask(context, manager.cookie, method, path, body);
 
       expect(refused.status).toBe(403);
-      expect(RefusalSchema.parse(await refused.json()).code).toBe('common.thatIsForAdministrators');
+      expect(RefusalSchema.parse(await refused.json()).code).toBe("common.thatIsForAdministrators");
     }
 
     await expect(context.profiles.list(household.accountId)).resolves.toHaveLength(2);
   });
 
-  it('is not the household itself, which manages its own at its own address', async () => {
+  it("is not the household itself, which manages its own at its own address", async () => {
     const context = build();
     const { household, base } = await anAdministratorAndAHousehold(context);
 
-    expect((await ask(context, household.cookie, 'GET', base)).status).toBe(403);
+    expect((await ask(context, household.cookie, "GET", base)).status).toBe(403);
   });
 
-  it('is not an administrator watching as somebody other than their account’s owner', async () => {
+  it("is not an administrator watching as somebody other than their account’s owner", async () => {
     const context = build();
     const { administrator, base } = await anAdministratorAndAHousehold(context);
     const kid = await context.profiles.create(administrator.accountId, {
-      name: 'Little Ada',
-      colour: '#3ac47d',
+      name: "Little Ada",
+      colour: "#3ac47d",
     });
 
-    await ask(context, administrator.cookie, 'POST', `/api/profiles/${kid.id}/choose`, {});
+    await ask(context, administrator.cookie, "POST", `/api/profiles/${kid.id}/choose`, {});
 
-    expect((await ask(context, administrator.cookie, 'GET', base)).status).toBe(403);
+    expect((await ask(context, administrator.cookie, "GET", base)).status).toBe(403);
   });
 
-  it('is not anybody acting on an account at or above their own rank', async () => {
+  it("is not anybody acting on an account at or above their own rank", async () => {
     const context = build();
     const { administrator } = await anAdministratorAndAHousehold(context);
-    const keeper = await somebody(context, 'Keeper');
+    const keeper = await somebody(context, "Keeper");
 
-    await giveARole(context, keeper.accountId, 200, ['account.manage']);
+    await giveARole(context, keeper.accountId, 200, ["account.manage"]);
 
     const base = `/api/admin/accounts/${administrator.accountId}/profiles`;
     const answers = [
-      await ask(context, keeper.cookie, 'GET', base),
-      await ask(context, keeper.cookie, 'PUT', `${base}/${administrator.profileId}/pin`, {
+      await ask(context, keeper.cookie, "GET", base),
+      await ask(context, keeper.cookie, "PUT", `${base}/${administrator.profileId}/pin`, {
         pin: null,
       }),
-      await ask(context, keeper.cookie, 'POST', base, { name: 'Spy', colour: '#3ac47d' }),
+      await ask(context, keeper.cookie, "POST", base, { name: "Spy", colour: "#3ac47d" }),
     ];
 
     for (const refused of answers) {
       expect(refused.status).toBe(403);
       expect(RefusalSchema.parse(await refused.json()).code).toBe(
-        'server.appContext.thatAccountIsAtOrAbove',
+        "server.appContext.thatAccountIsAtOrAbove",
       );
     }
 
     await expect(context.profiles.list(administrator.accountId)).resolves.toHaveLength(1);
   });
 
-  it('is not anybody acting on the server’s owner, however they rank', async () => {
+  it("is not anybody acting on the server’s owner, however they rank", async () => {
     const context = build();
-    const owner = await somebody(context, 'Owner');
-    const keeper = await somebody(context, 'Keeper');
+    const owner = await somebody(context, "Owner");
+    const keeper = await somebody(context, "Keeper");
 
     await context.settings.write({ ownerAccountId: owner.accountId });
-    await giveARole(context, keeper.accountId, 900, ['account.manage']);
+    await giveARole(context, keeper.accountId, 900, ["account.manage"]);
 
     const refused = await ask(
       context,
       keeper.cookie,
-      'POST',
+      "POST",
       `/api/admin/accounts/${owner.accountId}/profiles`,
-      { name: 'Spy', colour: '#3ac47d' },
+      { name: "Spy", colour: "#3ac47d" },
     );
 
     expect(refused.status).toBe(403);
     await expect(context.profiles.list(owner.accountId)).resolves.toHaveLength(1);
   });
 
-  it('is not somebody who is not signed in', async () => {
+  it("is not somebody who is not signed in", async () => {
     const context = build();
     const { base } = await anAdministratorAndAHousehold(context);
 
-    expect((await ask(context, '', 'GET', base)).status).toBe(401);
+    expect((await ask(context, "", "GET", base)).status).toBe(401);
   });
 });

@@ -1,9 +1,9 @@
-import { Fragment } from 'react';
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
-import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
-import type { MusicShelfProps } from './MusicShelf.types';
+import { Fragment } from "react";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid";
+import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
+import type { MusicShelfProps } from "./MusicShelf.types";
 
 const TILE_WIDTHS: Record<MediaGridSize, number> = { small: 136, medium: 168, large: 224 };
 
@@ -33,19 +33,19 @@ const GAP = 24;
  */
 const MusicShelf = ({
   heading,
-  layout = 'rail',
-  size = 'large',
+  layout = "rail",
+  size = "large",
   count,
   about,
-  gridSize = 'medium',
+  gridSize = "medium",
   action,
   tiles,
 }: MusicShelfProps) => {
-  if (layout === 'rail') {
+  if (layout === "rail") {
     return (
       <Rail
         title={heading}
-        cards={size === 'large' ? 'square' : 'poster'}
+        cards={size === "large" ? "square" : "poster"}
         className="[--rail-lane:var(--music-lane)] sm:[--rail-lane:var(--music-lane)]"
         {...(count === undefined ? {} : { count })}
         about={about}
@@ -60,7 +60,7 @@ const MusicShelf = ({
 
   return (
     <section aria-label={heading} className="flex flex-col gap-4 px-[var(--music-lane)]">
-      {layout === 'page' ? null : (
+      {layout === "page" ? null : (
         <header className="flex items-end justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-0.5">
             <div className="flex flex-wrap items-center gap-2">
@@ -94,6 +94,6 @@ const MusicShelf = ({
   );
 };
 
-MusicShelf.displayName = 'MusicShelf';
+MusicShelf.displayName = "MusicShelf";
 
 export { MusicShelf };

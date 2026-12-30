@@ -1,4 +1,4 @@
-import type { StepTrailMarkKind } from '@ValenceUI/StepTrail.types';
+import type { StepTrailMarkKind } from "@ValenceUI/StepTrail.types";
 
 type StepTrailMarkProps = {
   kind: StepTrailMarkKind;

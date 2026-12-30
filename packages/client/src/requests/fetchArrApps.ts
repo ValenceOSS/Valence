@@ -1,15 +1,15 @@
-import { z } from 'zod';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { sendToRequests } from '@ValenceClient/requests/sendToRequests';
+import { z } from "zod";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { sendToRequests } from "@ValenceClient/requests/sendToRequests";
 import {
   ArrAppChoicesSchema,
   ArrAppSchema,
   ArrAppTestSchema,
   ArrQueueSchema,
   ProwlarrImportSchema,
-} from '@ValenceContracts/schemas/ArrApp';
-import type { Refusal } from '@ValenceClient/admin/readRefusal';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
+} from "@ValenceContracts/schemas/ArrApp";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
 import type {
   ArrApp,
   ArrAppChange,
@@ -18,9 +18,9 @@ import type {
   ArrAppTest,
   ArrQueue,
   ProwlarrImport,
-} from '@ValenceContracts/schemas/ArrApp';
+} from "@ValenceContracts/schemas/ArrApp";
 
-const APPS = '/api/admin/requests/arr-apps';
+const APPS = "/api/admin/requests/arr-apps";
 
 /**
  * Reads the connected Radarr, Sonarr, Lidarr and Prowlarr apps, without their keys.
@@ -52,7 +52,7 @@ const fetchArrAppChoices = (id: string): Promise<ArrAppChoices> =>
  * @returns It as kept, or why not.
  */
 const addArrApp = (draft: ArrAppDraft): Promise<Sent<ArrApp>> =>
-  sendToRequests(APPS, 'POST', draft, async (response) =>
+  sendToRequests(APPS, "POST", draft, async (response) =>
     ArrAppSchema.parse(await response.json()),
   );
 
@@ -64,7 +64,7 @@ const addArrApp = (draft: ArrAppDraft): Promise<Sent<ArrApp>> =>
  * @returns It as changed, or why not.
  */
 const changeArrApp = (id: string, change: ArrAppChange): Promise<Sent<ArrApp>> =>
-  sendToRequests(`${APPS}/${id}`, 'PATCH', change, async (response) =>
+  sendToRequests(`${APPS}/${id}`, "PATCH", change, async (response) =>
     ArrAppSchema.parse(await response.json()),
   );
 
@@ -75,7 +75,7 @@ const changeArrApp = (id: string, change: ArrAppChange): Promise<Sent<ArrApp>> =
  * @returns Why not, where it was refused.
  */
 const removeArrApp = async (id: string): Promise<Refusal> =>
-  (await sendToRequests(`${APPS}/${id}`, 'DELETE', undefined, () => Promise.resolve(null))).refusal;
+  (await sendToRequests(`${APPS}/${id}`, "DELETE", undefined, () => Promise.resolve(null))).refusal;
 
 /**
  * Asks a connected app whether it answers, and remembers how it went.
@@ -84,7 +84,7 @@ const removeArrApp = async (id: string): Promise<Refusal> =>
  * @returns Whether it answered, or why the question was refused.
  */
 const testArrApp = (id: string): Promise<Sent<ArrAppTest>> =>
-  sendToRequests(`${APPS}/${id}/test`, 'POST', undefined, async (response) =>
+  sendToRequests(`${APPS}/${id}/test`, "POST", undefined, async (response) =>
     ArrAppTestSchema.parse(await response.json()),
   );
 
@@ -98,7 +98,7 @@ const testArrApp = (id: string): Promise<Sent<ArrAppTest>> =>
 const tryArrApp = (draft: ArrAppDraft, id?: string): Promise<Sent<ArrAppTest>> =>
   sendToRequests(
     id === undefined ? `${APPS}/try` : `${APPS}/${id}/try`,
-    'POST',
+    "POST",
     draft,
     async (response) => ArrAppTestSchema.parse(await response.json()),
   );
@@ -110,7 +110,7 @@ const tryArrApp = (draft: ArrAppDraft, id?: string): Promise<Sent<ArrAppTest>> =
  * @returns How many were added, changed and removed, or why not.
  */
 const importArrIndexers = (id: string): Promise<Sent<ProwlarrImport>> =>
-  sendToRequests(`${APPS}/${id}/import-indexers`, 'POST', undefined, async (response) =>
+  sendToRequests(`${APPS}/${id}/import-indexers`, "POST", undefined, async (response) =>
     ProwlarrImportSchema.parse(await response.json()),
   );
 

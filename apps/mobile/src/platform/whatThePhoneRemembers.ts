@@ -1,5 +1,5 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { HELD_RESUMES } from '@ValenceMobile/platform/HELD_RESUMES';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { HELD_RESUMES } from "@ValenceMobile/platform/HELD_RESUMES";
 
 /**
  * Everything this phone has been told to remember, read in one go before anything asks for a piece

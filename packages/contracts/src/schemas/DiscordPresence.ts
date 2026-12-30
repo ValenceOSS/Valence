@@ -1,13 +1,13 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const DiscordPresenceSchema = z.object({
-  statusShows: z.enum(['valence', 'title']).default('valence'),
-  logo: z.enum(['light', 'dark']).default('light'),
+  statusShows: z.enum(["valence", "title"]).default("valence"),
+  logo: z.enum(["light", "dark"]).default("light"),
   showsDevLogo: z.boolean().default(true),
   showsArtwork: z.boolean().default(true),
   showsWhilePaused: z.boolean().default(true),
   showsBrowsing: z.boolean().default(true),
-  time: z.enum(['remaining', 'elapsed']).default('remaining'),
+  time: z.enum(["remaining", "elapsed"]).default("remaining"),
   showsTmdbLink: z.boolean().default(true),
   showsPartySize: z.boolean().default(true),
   sharesFilms: z.boolean().default(true),

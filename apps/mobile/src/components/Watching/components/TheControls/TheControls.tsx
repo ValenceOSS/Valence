@@ -1,4 +1,4 @@
-import { Shuffle } from '@keyline-icons/react-native';
+import { Shuffle } from "@keyline-icons/react-native";
 import {
   Info,
   ListVideo,
@@ -12,31 +12,31 @@ import {
   Users,
   Cast,
   X,
-} from '@keyline-icons/react-native/fill';
-import { useState } from 'react';
-import { Animated, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { TheFrameAt } from '@ValenceMobile/components/Watching/components/TheFrameAt/TheFrameAt';
-import { Slider } from '@ValenceMobile/components/Slider/Slider';
-import { asAClock } from '@ValenceMobile/components/Watching/asAClock';
-import { AirPlayButton } from '@ValenceMobile/components/AirPlayButton/AirPlayButton';
-import { ABrightness } from '@ValenceMobile/components/Watching/components/ABrightness/ABrightness';
-import { APlayerAction } from '@ValenceMobile/components/Watching/components/APlayerAction/APlayerAction';
-import { ASkipStep } from '@ValenceMobile/components/Watching/components/ASkipStep/ASkipStep';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { TheOnScreenStrip } from '@ValenceMobile/components/Watching/components/TheOnScreenStrip/TheOnScreenStrip';
-import { chapterAt } from '@ValenceClient/playback/chapterAt';
-import { nameOfChapter } from '@ValenceClient/playback/nameOfChapter';
-import { timelineMarks } from '@ValenceClient/playback/timelineMarks';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { APlayerCircle } from '@ValenceMobile/components/Watching/components/APlayerCircle/APlayerCircle';
-import { APlayerCapsule } from '@ValenceMobile/components/Watching/components/APlayerCapsule/APlayerCapsule';
-import { TheBadges } from '@ValenceMobile/components/TheBadges/TheBadges';
-import type { TheControlsProps } from './TheControls.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react-native/fill";
+import { useState } from "react";
+import { Animated, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { TheFrameAt } from "@ValenceMobile/components/Watching/components/TheFrameAt/TheFrameAt";
+import { Slider } from "@ValenceMobile/components/Slider/Slider";
+import { asAClock } from "@ValenceMobile/components/Watching/asAClock";
+import { AirPlayButton } from "@ValenceMobile/components/AirPlayButton/AirPlayButton";
+import { ABrightness } from "@ValenceMobile/components/Watching/components/ABrightness/ABrightness";
+import { APlayerAction } from "@ValenceMobile/components/Watching/components/APlayerAction/APlayerAction";
+import { ASkipStep } from "@ValenceMobile/components/Watching/components/ASkipStep/ASkipStep";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { TheOnScreenStrip } from "@ValenceMobile/components/Watching/components/TheOnScreenStrip/TheOnScreenStrip";
+import { chapterAt } from "@ValenceClient/playback/chapterAt";
+import { nameOfChapter } from "@ValenceClient/playback/nameOfChapter";
+import { timelineMarks } from "@ValenceClient/playback/timelineMarks";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { APlayerCircle } from "@ValenceMobile/components/Watching/components/APlayerCircle/APlayerCircle";
+import { APlayerCapsule } from "@ValenceMobile/components/Watching/components/APlayerCapsule/APlayerCapsule";
+import { TheBadges } from "@ValenceMobile/components/TheBadges/TheBadges";
+import type { TheControlsProps } from "./TheControls.types";
+import { t } from "@ValenceI18n/t";
 
 const A_STEP = 10;
 
@@ -50,35 +50,35 @@ const { colours, edge, icon: ICON, middle: MIDDLE, slot: SLOT } = PLAYER_LOOK;
 
 const styles = StyleSheet.create({
   actions: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 10,
   },
-  actionsAcross: { alignItems: 'center', marginTop: 10 },
-  actionsFit: { flexGrow: 0, maxWidth: '100%' },
+  actionsAcross: { alignItems: "center", marginTop: 10 },
+  actionsFit: { flexGrow: 0, maxWidth: "100%" },
   elapsed: {
     color: colours.text,
     fontFamily: FONTS.sans.semibold,
     fontSize: 15,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
     minWidth: 64,
   },
-  brightness: { justifyContent: 'center', position: 'absolute' },
+  brightness: { justifyContent: "center", position: "absolute" },
   clock: {
     color: colours.text,
     fontFamily: FONTS.sans.semibold,
     fontSize: 15,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
     minWidth: 64,
-    textAlign: 'right',
+    textAlign: "right",
   },
   foot: { gap: 2 },
-  frameAt: { alignItems: 'center', bottom: '100%', gap: 4, marginBottom: 8, position: 'absolute' },
+  frameAt: { alignItems: "center", bottom: "100%", gap: 4, marginBottom: 8, position: "absolute" },
   frameClock: {
     color: colours.text,
     fontFamily: FONTS.sans.semibold,
     fontSize: 13,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
   },
   frameChapter: {
     color: colours.text,
@@ -86,51 +86,51 @@ const styles = StyleSheet.create({
     fontSize: 13,
     maxWidth: FRAME_WIDE,
   },
-  head: { alignItems: 'center', flexDirection: 'row', gap: 12 },
+  head: { alignItems: "center", flexDirection: "row", gap: 12 },
   headEnd: {
-    alignItems: 'center',
+    alignItems: "center",
     flex: 1,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 10,
-    justifyContent: 'flex-end',
+    justifyContent: "flex-end",
   },
-  icon: { alignItems: 'center', height: SLOT, justifyContent: 'center', width: SLOT },
-  line: { alignItems: 'center', flexDirection: 'row', gap: 14 },
+  icon: { alignItems: "center", height: SLOT, justifyContent: "center", width: SLOT },
+  line: { alignItems: "center", flexDirection: "row", gap: 14 },
   middle: {
-    alignItems: 'center',
+    alignItems: "center",
     bottom: 0,
-    flexDirection: 'row',
-    justifyContent: 'center',
+    flexDirection: "row",
+    justifyContent: "center",
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
   middleRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 48,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
-  waiting: { alignItems: 'center', height: MIDDLE, justifyContent: 'center', width: MIDDLE },
+  waiting: { alignItems: "center", height: MIDDLE, justifyContent: "center", width: MIDDLE },
   said: {
-    alignItems: 'center',
+    alignItems: "center",
     flex: 1,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 8,
     minWidth: 0,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   playNudge: { marginLeft: 5 },
-  scene: { alignItems: 'flex-start', position: 'absolute' },
+  scene: { alignItems: "flex-start", position: "absolute" },
   slider: { flex: 1 },
   title: { color: colours.text, flexShrink: 1, fontFamily: FONTS.sans.bold, fontSize: 18 },
   whole: {
     backgroundColor: colours.scrim,
     bottom: 0,
-    justifyContent: 'space-between',
+    justifyContent: "space-between",
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
@@ -258,7 +258,7 @@ const TheControls = ({
 
           {castingTo === null ? null : (
             <Text style={styles.year} numberOfLines={1}>
-              {t('common.playingOnLabel', { label: castingTo })}
+              {t("common.playingOnLabel", { label: castingTo })}
             </Text>
           )}
 
@@ -272,7 +272,7 @@ const TheControls = ({
         <View style={styles.headEnd} pointerEvents="box-none">
           <APlayerCapsule>
             {onParty === undefined ? null : (
-              <Button tone="bare" label={t('common.partyMenu.watchParty')} onPress={onParty}>
+              <Button tone="bare" label={t("common.partyMenu.watchParty")} onPress={onParty}>
                 <View style={styles.icon}>
                   <Icon of={Users} size={ICON} colour={colours.text} />
                 </View>
@@ -284,7 +284,7 @@ const TheControls = ({
             </View>
 
             {onCast === undefined ? null : (
-              <Button tone="bare" label={t('common.cast')} onPress={onCast}>
+              <Button tone="bare" label={t("common.cast")} onPress={onCast}>
                 <View style={styles.icon}>
                   <Icon
                     of={Cast}
@@ -297,7 +297,7 @@ const TheControls = ({
 
             <Button
               tone="bare"
-              label={t('screens.videoPlayer.playerControls.popOut')}
+              label={t("screens.videoPlayer.playerControls.popOut")}
               onPress={onPictureInPicture}
             >
               <View style={styles.icon}>
@@ -305,19 +305,19 @@ const TheControls = ({
               </View>
             </Button>
 
-            <Button tone="bare" label={t('phone.watching.lockTheControls')} onPress={onLock}>
+            <Button tone="bare" label={t("phone.watching.lockTheControls")} onPress={onLock}>
               <View style={styles.icon}>
                 <Icon of={Lock} size={ICON} colour={colours.text} />
               </View>
             </Button>
 
-            <Button tone="bare" label={t('common.statsForNerds')} onPress={onStats}>
+            <Button tone="bare" label={t("common.statsForNerds")} onPress={onStats}>
               <View style={styles.icon}>
                 <Icon of={Info} size={ICON} colour={colours.text} />
               </View>
             </Button>
 
-            <Button tone="bare" label={t('common.settings')} onPress={onSettings}>
+            <Button tone="bare" label={t("common.settings")} onPress={onSettings}>
               <View style={styles.icon}>
                 <Icon of={Settings} size={ICON} colour={colours.text} />
               </View>
@@ -326,7 +326,7 @@ const TheControls = ({
 
           <Button
             tone="bare"
-            label={t('phone.watching.theControls.stopWatching')}
+            label={t("phone.watching.theControls.stopWatching")}
             onPress={onClose}
           >
             <APlayerCircle>
@@ -342,7 +342,7 @@ const TheControls = ({
 
           <Button
             tone="bare"
-            label={isPlaying ? t('common.pause') : t('common.play')}
+            label={isPlaying ? t("common.pause") : t("common.play")}
             onPress={onPlayPause}
           >
             <APlayerCircle size="big">
@@ -435,7 +435,7 @@ const TheControls = ({
 
           <View style={styles.slider}>
             <Slider
-              label={t('common.moveThroughTitle', { title })}
+              label={t("common.moveThroughTitle", { title })}
               value={at}
               furthest={runsFor}
               buffered={buffered}
@@ -468,13 +468,13 @@ const TheControls = ({
             contentContainerStyle={styles.actions}
           >
             {onEpisodes === undefined ? null : (
-              <APlayerAction icon={ListVideo} label={t('common.episodes')} onPress={onEpisodes} />
+              <APlayerAction icon={ListVideo} label={t("common.episodes")} onPress={onEpisodes} />
             )}
 
             {shuffle === undefined ? null : (
               <APlayerAction
                 icon={Shuffle}
-                label={shuffle.isOn ? t('common.stopShuffling') : t('common.shuffleEpisodes')}
+                label={shuffle.isOn ? t("common.stopShuffling") : t("common.shuffleEpisodes")}
                 isChosen={shuffle.isOn}
                 onPress={shuffle.onToggle}
               />
@@ -483,13 +483,13 @@ const TheControls = ({
             {onOnScreen === undefined ? null : (
               <APlayerAction
                 icon={UserSearch}
-                label={t('common.whosOnScreen')}
+                label={t("common.whosOnScreen")}
                 onPress={onOnScreen}
               />
             )}
 
             {onNext === undefined ? null : (
-              <APlayerAction icon={SkipForward} label={t('common.nextEpisode')} onPress={onNext} />
+              <APlayerAction icon={SkipForward} label={t("common.nextEpisode")} onPress={onNext} />
             )}
           </ScrollView>
         </View>
@@ -498,6 +498,6 @@ const TheControls = ({
   );
 };
 
-TheControls.displayName = 'TheControls';
+TheControls.displayName = "TheControls";
 
 export { TheControls };

@@ -1,17 +1,17 @@
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
-import { RailCardRest } from '@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { describeOnShelf } from '@ValenceScreens/components/BookRow/describeOnShelf';
-import { gatherSeries } from '@ValenceClient/books/gatherSeries';
-import { placeInSeries } from '@ValenceClient/books/placeInSeries';
-import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
-import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
-import type { BookRowProps } from './BookRow.types';
-import { t } from '@ValenceI18n/t';
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { seriesAuthors } from "@ValenceClient/books/seriesAuthors";
+import { RailCardRest } from "@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { describeOnShelf } from "@ValenceScreens/components/BookRow/describeOnShelf";
+import { gatherSeries } from "@ValenceClient/books/gatherSeries";
+import { placeInSeries } from "@ValenceClient/books/placeInSeries";
+import { useAudiobookCoverShape } from "@ValenceClient/books/useAudiobookCoverShape";
+import { useCardOrigin } from "@ValenceScreens/linking/useCardOrigin";
+import type { BookRowProps } from "./BookRow.types";
+import { t } from "@ValenceI18n/t";
 
 const SQUARE_LANES =
-  '[--rail-lane:var(--music-lane,1rem)] sm:[--rail-lane:var(--music-lane,1.5rem)]';
+  "[--rail-lane:var(--music-lane,1rem)] sm:[--rail-lane:var(--music-lane,1.5rem)]";
 
 /**
  * A row of books drawn the way the rest of the library is drawn.
@@ -46,15 +46,15 @@ const BookRow = ({
 }: BookRowProps) => {
   const cardOrigin = useCardOrigin();
   const heardShape = useAudiobookCoverShape(isHeard ? books : []);
-  const isSquare = isHeard && heardShape === 'square';
+  const isSquare = isHeard && heardShape === "square";
 
   return (
     <Rail title={title} cards="poster" {...(isSquare ? { className: SQUARE_LANES } : {})}>
       {(onOpenSeries === undefined
-        ? books.map((book) => ({ kind: 'book' as const, book }))
+        ? books.map((book) => ({ kind: "book" as const, book }))
         : gatherSeries(books)
       ).map((shown) => {
-        if (shown.kind === 'series') {
+        if (shown.kind === "series") {
           const { series } = shown;
           const [first] = series.books;
           const authors = seriesAuthors(series);
@@ -67,8 +67,8 @@ const BookRow = ({
               shape="poster"
               {...(first === undefined ? {} : { imageUrl: bookCoverUrl(first.id) })}
               {...(origin === undefined ? {} : { marks: [origin] })}
-              subtitle={[t('common.count.books', { count: series.books.length }), ...authors].join(
-                ' · ',
+              subtitle={[t("common.count.books", { count: series.books.length }), ...authors].join(
+                " · ",
               )}
               onSelect={() => {
                 onOpenSeries?.(series);
@@ -86,7 +86,7 @@ const BookRow = ({
           <RailCardRest
             key={book.id}
             title={book.title}
-            shape={isSquare ? 'square' : 'poster'}
+            shape={isSquare ? "square" : "poster"}
             fitsWhole={isHeard}
             imageUrl={bookCoverUrl(book.id)}
             {...(origin === undefined ? {} : { marks: [origin] })}
@@ -95,7 +95,7 @@ const BookRow = ({
             {...(book.year === null ? {} : { eyebrow: book.year.toString() })}
             {...(place === null
               ? {}
-              : { badges: [{ label: place.word, tone: 'contrast' as const, hint: place.label }] })}
+              : { badges: [{ label: place.word, tone: "contrast" as const, hint: place.label }] })}
             onSelect={() => {
               onOpen(book);
             }}
@@ -106,6 +106,6 @@ const BookRow = ({
   );
 };
 
-BookRow.displayName = 'BookRow';
+BookRow.displayName = "BookRow";
 
 export { BookRow };

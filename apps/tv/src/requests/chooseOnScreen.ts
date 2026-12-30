@@ -1,7 +1,7 @@
-import { Alert, Platform } from 'react-native';
-import { askOnScreen } from '@ValenceTv/navigation/prompts';
-import type { PromptButton } from '@ValenceTv/navigation/prompts';
-import type { OneChoice } from '@ValenceNative/requests/ChooseOne';
+import { Alert, Platform } from "react-native";
+import { askOnScreen } from "@ValenceTv/navigation/prompts";
+import type { PromptButton } from "@ValenceTv/navigation/prompts";
+import type { OneChoice } from "@ValenceNative/requests/ChooseOne";
 
 /**
  * Asks for one of several choices over the screen, one button for each and the cancelling one
@@ -19,13 +19,13 @@ const chooseOnScreen = (
 ): void => {
   const buttons: PromptButton[] = choice.options.map((text, at) => ({
     text,
-    style: at === choice.cancelButtonIndex ? 'cancel' : 'default',
+    style: at === choice.cancelButtonIndex ? "cancel" : "default",
     onPress: () => {
       onPicked(at);
     },
   }));
 
-  if (system === 'ios') {
+  if (system === "ios") {
     Alert.alert(choice.title, choice.message, buttons);
 
     return;

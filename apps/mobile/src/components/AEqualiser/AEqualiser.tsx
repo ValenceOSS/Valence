@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
-import { EQUALISER_BARS } from '@ValenceCore/tokens/EQUALISER_BARS';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import type { AEqualiserProps } from './AEqualiser.types';
+import { useEffect, useState } from "react";
+import { Animated, Easing, StyleSheet, View } from "react-native";
+import { EQUALISER_BARS } from "@ValenceCore/tokens/EQUALISER_BARS";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import type { AEqualiserProps } from "./AEqualiser.types";
 
 const styles = StyleSheet.create({
-  bar: { borderRadius: 2, height: '100%', transformOrigin: 'bottom', width: 3 },
-  whole: { alignItems: 'flex-end', flexDirection: 'row', gap: 2, height: 14, width: 18 },
+  bar: { borderRadius: 2, height: "100%", transformOrigin: "bottom", width: 3 },
+  whole: { alignItems: "flex-end", flexDirection: "row", gap: 2, height: 14, width: 18 },
 });
 
 /**
@@ -81,6 +81,6 @@ const AEqualiser = ({ label, isMoving, colour }: AEqualiserProps) => {
   );
 };
 
-AEqualiser.displayName = 'AEqualiser';
+AEqualiser.displayName = "AEqualiser";
 
 export { AEqualiser };

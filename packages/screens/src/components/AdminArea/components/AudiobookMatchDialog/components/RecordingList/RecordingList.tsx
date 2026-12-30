@@ -1,17 +1,17 @@
 import {
   ChevronRight as ChevronRightIcon,
   Headphones as HeadphonesIcon,
-} from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { describeLength } from '@ValenceClient/books/describeLength';
-import { whereFilesAre } from '@ValenceClient/books/whereFilesAre';
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import { AUDIOBOOK_SOURCE_NAMES } from '@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/AUDIOBOOK_SOURCE_NAMES';
-import type { RecordingListProps } from './RecordingList.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { describeLength } from "@ValenceClient/books/describeLength";
+import { whereFilesAre } from "@ValenceClient/books/whereFilesAre";
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
+import { AUDIOBOOK_SOURCE_NAMES } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/AUDIOBOOK_SOURCE_NAMES";
+import type { RecordingListProps } from "./RecordingList.types";
+import { t } from "@ValenceI18n/t";
 
 const CLOSE_LENGTH = 0.03;
 
@@ -43,20 +43,20 @@ const RecordingList = ({
   <div className="flex flex-col gap-1">
     {!saysFilesLength || filesSeconds === null || filesSeconds === 0 ? null : (
       <p className="px-3 text-xs text-muted">
-        {t('screens.adminArea.audiobookMatchDialog.yourFilesLast', {
+        {t("screens.adminArea.audiobookMatchDialog.yourFilesLast", {
           length: describeLength(filesSeconds),
         })}
       </p>
     )}
     {!saysFilesLength || files.length === 0 ? null : (
-      <p className="break-all px-3 text-xs text-muted">{whereFilesAre(files).join(' · ')}</p>
+      <p className="break-all px-3 text-xs text-muted">{whereFilesAre(files).join(" · ")}</p>
     )}
     {matches.length === 0 ? null : (
       <ul
         className={
           isInWell
-            ? 'valence-well flex flex-col divide-y divide-line overflow-hidden rounded-xl'
-            : 'flex flex-col gap-0.5'
+            ? "valence-well flex flex-col divide-y divide-line overflow-hidden rounded-xl"
+            : "flex flex-col gap-0.5"
         }
       >
         {matches.map((match) => {
@@ -65,11 +65,11 @@ const RecordingList = ({
               ? null
               : match.runtimeSeconds - filesSeconds;
           const who = [
-            match.authors.length === 0 ? null : match.authors.join(', '),
+            match.authors.length === 0 ? null : match.authors.join(", "),
             match.narrators.length === 0
               ? null
-              : t('screens.adminArea.audiobookMatchDialog.readByNames', {
-                  names: match.narrators.join(', '),
+              : t("screens.adminArea.audiobookMatchDialog.readByNames", {
+                  names: match.narrators.join(", "),
                 }),
           ].filter((part) => part !== null);
           const about = [
@@ -93,8 +93,8 @@ const RecordingList = ({
                 tooltip={false}
                 morph={false}
                 className={cn(
-                  'w-full items-center gap-3 px-3 py-2.5 h-auto justify-start whitespace-normal text-start [&>.v-btn-text]:contents',
-                  isInWell ? 'rounded-none' : '',
+                  "w-full items-center gap-3 px-3 py-2.5 h-auto justify-start whitespace-normal text-start [&>.v-btn-text]:contents",
+                  isInWell ? "rounded-none" : "",
                 )}
                 onClick={() => {
                   onChoose(match);
@@ -118,15 +118,15 @@ const RecordingList = ({
                     </span>
                     {match.isAbridged ? (
                       <Badge size="sm" tone="warning">
-                        {t('screens.adminArea.audiobookMatchDialog.abridged')}
+                        {t("screens.adminArea.audiobookMatchDialog.abridged")}
                       </Badge>
                     ) : null}
                   </span>
                   {who.length === 0 ? null : (
-                    <span className="truncate text-xs text-text">{who.join(' · ')}</span>
+                    <span className="truncate text-xs text-text">{who.join(" · ")}</span>
                   )}
                   {about.length === 0 ? null : (
-                    <span className="truncate text-xs text-muted">{about.join(' · ')}</span>
+                    <span className="truncate text-xs text-muted">{about.join(" · ")}</span>
                   )}
                 </span>
 
@@ -140,14 +140,14 @@ const RecordingList = ({
                       filesSeconds <=
                     CLOSE_LENGTH ? (
                     <Badge size="sm" tone="success">
-                      {t('screens.adminArea.audiobookMatchDialog.aboutAsLongAsYours')}
+                      {t("screens.adminArea.audiobookMatchDialog.aboutAsLongAsYours")}
                     </Badge>
                   ) : (
                     <Badge size="sm" tone="warning">
                       {t(
                         difference > 0
-                          ? 'screens.adminArea.audiobookMatchDialog.lengthLonger'
-                          : 'screens.adminArea.audiobookMatchDialog.lengthShorter',
+                          ? "screens.adminArea.audiobookMatchDialog.lengthLonger"
+                          : "screens.adminArea.audiobookMatchDialog.lengthShorter",
                         { length: describeLength(Math.abs(difference)) },
                       )}
                     </Badge>
@@ -164,6 +164,6 @@ const RecordingList = ({
   </div>
 );
 
-RecordingList.displayName = 'RecordingList';
+RecordingList.displayName = "RecordingList";
 
 export { RecordingList };

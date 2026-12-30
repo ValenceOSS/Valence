@@ -1,4 +1,4 @@
-import type { TvBrowser } from '@ValenceCore/functions/TvBrowser';
+import type { TvBrowser } from "@ValenceCore/functions/TvBrowser";
 
 const LG = /\b(?:Web0S|webOS|NetCast)\b/i;
 
@@ -21,18 +21,18 @@ const ANOTHER_TELEVISION =
  */
 const tvBrowserOf = (userAgent: string): TvBrowser | null => {
   if (LG.test(userAgent)) {
-    return 'lgTv';
+    return "lgTv";
   }
 
   if (SAMSUNG.test(userAgent)) {
-    return 'samsungTv';
+    return "samsungTv";
   }
 
   if (XBOX.test(userAgent)) {
-    return 'xbox';
+    return "xbox";
   }
 
-  return ANOTHER_TELEVISION.test(userAgent) ? 'smartTv' : null;
+  return ANOTHER_TELEVISION.test(userAgent) ? "smartTv" : null;
 };
 
 export { tvBrowserOf };

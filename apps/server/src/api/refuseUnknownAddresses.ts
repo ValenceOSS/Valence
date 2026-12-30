@@ -1,5 +1,5 @@
-import type { Hono } from 'hono';
-import { refuse } from '@ValenceI18n/refuse';
+import type { Hono } from "hono";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Answers any API address no route claimed with a refusal that says the server doesn't have it, so a
@@ -8,9 +8,9 @@ import { refuse } from '@ValenceI18n/refuse';
  *
  * @param app - The application to register it on.
  */
-const refuseUnknownAddresses = (app: Pick<Hono, 'all'>): void => {
-  app.all('/api/*', (context) =>
-    context.json(refuse('error.common.thisServerDoesNotHaveThatAddress'), 404),
+const refuseUnknownAddresses = (app: Pick<Hono, "all">): void => {
+  app.all("/api/*", (context) =>
+    context.json(refuse("error.common.thisServerDoesNotHaveThatAddress"), 404),
   );
 };
 

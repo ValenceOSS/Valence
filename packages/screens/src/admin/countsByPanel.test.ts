@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { countsByPanel } from './countsByPanel';
+import { describe, expect, it } from "vitest";
+import { countsByPanel } from "./countsByPanel";
 
-describe('countsByPanel', () => {
-  it('puts each count on the page it is dealt with in, failures marked urgent', () => {
+describe("countsByPanel", () => {
+  it("puts each count on the page it is dealt with in, failures marked urgent", () => {
     const counts = countsByPanel({
       requests: 2,
       failedRequests: 5,
@@ -18,7 +18,7 @@ describe('countsByPanel', () => {
     expect(counts.media?.count).toBe(4);
   });
 
-  it('counts failed requests on the catalogue, where they are listed, not on downloads', () => {
+  it("counts failed requests on the catalogue, where they are listed, not on downloads", () => {
     const counts = countsByPanel({
       requests: 0,
       failedRequests: 2,

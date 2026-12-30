@@ -1,27 +1,27 @@
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { SIDE_PANEL } from '@ValenceMobile/components/ASidePanel/SIDE_PANEL';
-import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
-import type { ASharedTimelineProps } from './ASharedTimeline.types';
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { SIDE_PANEL } from "@ValenceMobile/components/ASidePanel/SIDE_PANEL";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import type { ASharedTimelineProps } from "./ASharedTimeline.types";
 
 const FACE = 22;
 
 const styles = StyleSheet.create({
-  bar: { borderRadius: 2, height: 4, overflow: 'hidden' },
+  bar: { borderRadius: 2, height: 4, overflow: "hidden" },
   face: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: FACE / 2,
     borderWidth: 2,
     height: FACE,
-    justifyContent: 'center',
-    position: 'absolute',
+    justifyContent: "center",
+    position: "absolute",
     top: 0,
     width: FACE,
   },
   faces: { height: FACE + 4 },
-  filled: { bottom: 0, left: 0, position: 'absolute', top: 0 },
-  initial: { color: '#ffffff', fontSize: 10, fontWeight: '700' },
-  times: { flexDirection: 'row', justifyContent: 'space-between', paddingTop: 6 },
+  filled: { bottom: 0, left: 0, position: "absolute", top: 0 },
+  initial: { color: "#ffffff", fontSize: 10, fontWeight: "700" },
+  times: { flexDirection: "row", justifyContent: "space-between", paddingTop: 6 },
   timeline: { gap: 4, paddingVertical: 8 },
 });
 
@@ -67,8 +67,8 @@ const ASharedTimeline = ({
             style={[
               styles.face,
               {
-                backgroundColor: 'rgba(255, 255, 255, 0.24)',
-                borderColor: person.isTimekeeper ? '#ffffff' : 'transparent',
+                backgroundColor: "rgba(255, 255, 255, 0.24)",
+                borderColor: person.isTimekeeper ? "#ffffff" : "transparent",
                 left: along(person.atSeconds) * Math.max(wide - FACE * DRAWN_LARGER, 0),
               },
             ]}
@@ -78,11 +78,11 @@ const ASharedTimeline = ({
         ))}
       </View>
 
-      <View style={[styles.bar, { backgroundColor: 'rgba(255, 255, 255, 0.16)' }]}>
+      <View style={[styles.bar, { backgroundColor: "rgba(255, 255, 255, 0.16)" }]}>
         <View
           style={[
             styles.filled,
-            { backgroundColor: '#ffffff', width: `${(along(filledSeconds) * 100).toFixed(2)}%` },
+            { backgroundColor: "#ffffff", width: `${(along(filledSeconds) * 100).toFixed(2)}%` },
           ]}
         />
       </View>
@@ -95,6 +95,6 @@ const ASharedTimeline = ({
   );
 };
 
-ASharedTimeline.displayName = 'ASharedTimeline';
+ASharedTimeline.displayName = "ASharedTimeline";
 
 export { ASharedTimeline };

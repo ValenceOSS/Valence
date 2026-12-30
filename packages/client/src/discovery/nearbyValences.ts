@@ -1,4 +1,4 @@
-import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
+import type { NearbyValence } from "@ValenceContracts/schemas/NearbyValence";
 
 type Tracking = {
   reach: (address: string) => Promise<boolean>;

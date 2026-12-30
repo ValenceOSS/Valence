@@ -1,8 +1,8 @@
-import { and, desc, eq } from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
-import { podcastFollow, podcastProgress } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { PodcastStore } from './PodcastStore';
+import { and, desc, eq } from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
+import { podcastFollow, podcastProgress } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { PodcastStore } from "./PodcastStore";
 
 const MOST_PROGRESS = 500;
 

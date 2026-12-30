@@ -1,12 +1,12 @@
-import { and, eq, inArray, isNotNull, or, sql } from 'drizzle-orm';
-import { profileScreenTime, screenTimeDay } from '#dialect/Schema';
-import { upsert } from '@ValenceDatabase/upsert';
-import { incoming } from '@ValenceDatabase/incoming';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { ScreenTimeKind } from '@ValenceContracts/schemas/ScreenTime';
-import { emptyDay } from './emptyDay';
-import { SECONDS_COLUMN_OF } from './SECONDS_COLUMN_OF';
-import type { HeldRules, ScreenTimeStore } from './ScreenTimeStore';
+import { and, eq, inArray, isNotNull, or, sql } from "drizzle-orm";
+import { profileScreenTime, screenTimeDay } from "#dialect/Schema";
+import { upsert } from "@ValenceDatabase/upsert";
+import { incoming } from "@ValenceDatabase/incoming";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { ScreenTimeKind } from "@ValenceContracts/schemas/ScreenTime";
+import { emptyDay } from "./emptyDay";
+import { SECONDS_COLUMN_OF } from "./SECONDS_COLUMN_OF";
+import type { HeldRules, ScreenTimeStore } from "./ScreenTimeStore";
 
 type RulesRow = typeof profileScreenTime.$inferSelect;
 
@@ -40,7 +40,7 @@ const createDatabaseScreenTimeStore = (db: AnyValenceDatabase): ScreenTimeStore 
   const addTo = async (
     profileId: string,
     day: string,
-    column: (typeof SECONDS_COLUMN_OF)[ScreenTimeKind] | 'extraSeconds',
+    column: (typeof SECONDS_COLUMN_OF)[ScreenTimeKind] | "extraSeconds",
     seconds: number,
   ) => {
     await upsert(db, screenTimeDay, {
@@ -131,7 +131,7 @@ const createDatabaseScreenTimeStore = (db: AnyValenceDatabase): ScreenTimeStore 
     addUse: (profileId, day, kind, seconds) =>
       addTo(profileId, day, SECONDS_COLUMN_OF[kind], seconds),
 
-    addExtra: (profileId, day, seconds) => addTo(profileId, day, 'extraSeconds', seconds),
+    addExtra: (profileId, day, seconds) => addTo(profileId, day, "extraSeconds", seconds),
   };
 };
 

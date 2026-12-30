@@ -1,24 +1,24 @@
-import { SUBTITLE_DEFAULTS } from '@ValenceContracts/schemas/SubtitleSettings';
-import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
-import { PRE_TRANSCODING_DEFAULTS } from '@ValenceContracts/schemas/PreTranscoding';
-import { SEERR_DEFAULTS } from '@ValenceContracts/schemas/SeerrLink';
-import { MUSICBRAINZ_SERVER_DEFAULTS } from '@ValenceContracts/schemas/MusicBrainzServer';
-import { EMAIL_DEFAULTS } from '@ValenceContracts/schemas/EmailSettings';
-import { LINK_SETTINGS_DEFAULTS } from '@ValenceServer/linking/LinkSettings';
-import { CHAPTER_SETTINGS_DEFAULTS } from '@ValenceContracts/schemas/ChapterSettings';
-import { PRE_ROLL_DEFAULTS } from '@ValenceContracts/schemas/PreRollSettings';
-import { memoryAdapter } from 'better-auth/adapters/memory';
-import { createAuth } from './Auth';
-import { hashQuickly } from './hashQuickly';
-import { verifyQuickly } from './verifyQuickly';
-import type { ValenceAuth } from './Auth';
-import { readEnv } from '@ValenceServer/env/Env';
-import type { Env } from '@ValenceServer/env/Env';
-import { createMemorySettingsStore } from '@ValenceServer/settings/createMemorySettingsStore';
-import { EVERY_APP_ALLOWED } from '@ValenceContracts/schemas/AllowedApps';
-import type { SettingsStore } from '@ValenceServer/settings/ServerSettings';
+import { SUBTITLE_DEFAULTS } from "@ValenceContracts/schemas/SubtitleSettings";
+import { DEFAULT_RELEASE_TYPES } from "@ValenceContracts/schemas/MediaRequest";
+import { PRE_TRANSCODING_DEFAULTS } from "@ValenceContracts/schemas/PreTranscoding";
+import { SEERR_DEFAULTS } from "@ValenceContracts/schemas/SeerrLink";
+import { MUSICBRAINZ_SERVER_DEFAULTS } from "@ValenceContracts/schemas/MusicBrainzServer";
+import { EMAIL_DEFAULTS } from "@ValenceContracts/schemas/EmailSettings";
+import { LINK_SETTINGS_DEFAULTS } from "@ValenceServer/linking/LinkSettings";
+import { CHAPTER_SETTINGS_DEFAULTS } from "@ValenceContracts/schemas/ChapterSettings";
+import { PRE_ROLL_DEFAULTS } from "@ValenceContracts/schemas/PreRollSettings";
+import { memoryAdapter } from "better-auth/adapters/memory";
+import { createAuth } from "./Auth";
+import { hashQuickly } from "./hashQuickly";
+import { verifyQuickly } from "./verifyQuickly";
+import type { ValenceAuth } from "./Auth";
+import { readEnv } from "@ValenceServer/env/Env";
+import type { Env } from "@ValenceServer/env/Env";
+import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
+import { EVERY_APP_ALLOWED } from "@ValenceContracts/schemas/AllowedApps";
+import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
 
-const TEST_SECRET = 'valence-test-secret-value-at-least-32-chars';
+const TEST_SECRET = "valence-test-secret-value-at-least-32-chars";
 
 type MemoryUserRow = { id: string; role?: string };
 
@@ -84,9 +84,9 @@ const createMemoryAuth = (
 
   const env: Env = readEnv({
     BETTER_AUTH_SECRET: TEST_SECRET,
-    BETTER_AUTH_URL: 'http://localhost:8420',
-    TRUSTED_ORIGINS: 'http://localhost:8420,http://localhost:5173',
-    AUTH_RATE_LIMIT_ENABLED: 'false',
+    BETTER_AUTH_URL: "http://localhost:8420",
+    TRUSTED_ORIGINS: "http://localhost:8420,http://localhost:5173",
+    AUTH_RATE_LIMIT_ENABLED: "false",
     ...overrides,
   });
 
@@ -94,27 +94,27 @@ const createMemoryAuth = (
     trustedOrigins: env.TRUSTED_ORIGINS,
     cookieSecure: env.COOKIE_SECURE ?? false,
     setupCompletedAt: null,
-    setupFlow: 'finished',
-    catalogueApiKey: '',
-    hardwareAccel: '',
+    setupFlow: "finished",
+    catalogueApiKey: "",
+    hardwareAccel: "",
     spreadAcrossDevices: false,
     hardwareDevices: [],
-    whenDevicesFull: 'software',
-    previewQuality: 'high',
+    whenDevicesFull: "software",
+    previewQuality: "high",
     usesKeyframeThumbnails: false,
     showsProfilesBeforeSignIn: true,
     allowedApps: EVERY_APP_ALLOWED,
     seededJobTriggerKinds: [],
     seededRoleNames: [],
-    pushPublicKey: '',
-    pushPrivateKey: '',
+    pushPublicKey: "",
+    pushPrivateKey: "",
     usesPushRelay: false,
-    pushRelayServerId: '',
-    pushRelayCredential: '',
+    pushRelayServerId: "",
+    pushRelayCredential: "",
     pushRelayCredentialExpiresAt: null,
     mediaDigestReadTo: null,
-    jobsTimezone: '',
-    certificationRegion: 'GB',
+    jobsTimezone: "",
+    certificationRegion: "GB",
     fetchesCatalogueTrailers: false,
     playsCatalogueTrailers: false,
     showsCalendar: false,
@@ -125,14 +125,14 @@ const createMemoryAuth = (
     findsFaces: false,
     findsSongs: false,
     fetchesMusicDetails: false,
-    audioDbKey: '',
-    omdbKey: '',
-    fanartKey: '',
-    klipyKey: '',
-    lastFmKey: '',
-    youTubeKey: '',
-    hardcoverKey: '',
-    ownerAccountId: '',
+    audioDbKey: "",
+    omdbKey: "",
+    fanartKey: "",
+    klipyKey: "",
+    lastFmKey: "",
+    youTubeKey: "",
+    hardcoverKey: "",
+    ownerAccountId: "",
     splashscreenFile: null,
     libraryLocks: {},
     buckets: [],
@@ -143,7 +143,7 @@ const createMemoryAuth = (
     announcement: null,
     reencodesAwaitingReviewCap: 5,
     keepsDownloadsForDays: 14,
-    roundness: 'default',
+    roundness: "default",
     language: null,
     hiddenAlerts: [],
     preTranscoding: PRE_TRANSCODING_DEFAULTS,
@@ -153,7 +153,7 @@ const createMemoryAuth = (
     subtitles: SUBTITLE_DEFAULTS,
     pluginTrustedKeys: [],
     telemetryEnabled: false,
-    telemetryInstallId: '',
+    telemetryInstallId: "",
     linking: LINK_SETTINGS_DEFAULTS,
     chapters: CHAPTER_SETTINGS_DEFAULTS,
     preRoll: PRE_ROLL_DEFAULTS,
@@ -181,7 +181,7 @@ const createMemoryAuth = (
       return Promise.resolve();
     },
     onSessionStarted: (sessionId, headers) => {
-      sessionsStarted.push({ sessionId, userAgent: headers?.get('user-agent') ?? null });
+      sessionsStarted.push({ sessionId, userAgent: headers?.get("user-agent") ?? null });
 
       return Promise.resolve();
     },
@@ -189,7 +189,7 @@ const createMemoryAuth = (
       sessionsEnded.push(sessionId);
     },
     onDeviceCodeIssued: (userCode, headers) => {
-      codesIssued.push({ userCode, userAgent: headers?.get('user-agent') ?? null });
+      codesIssued.push({ userCode, userAgent: headers?.get("user-agent") ?? null });
     },
   });
 

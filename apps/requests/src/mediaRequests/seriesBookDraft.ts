@@ -1,5 +1,5 @@
-import type { MediaRequestDraft, SeriesBook } from '@ValenceContracts/schemas/MediaRequest';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import type { MediaRequestDraft, SeriesBook } from "@ValenceContracts/schemas/MediaRequest";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 /**
  * What a series request asks for one of its books: the book by its Open Library id, in the series'
@@ -19,19 +19,19 @@ const seriesBookDraft = (
   book.openLibraryId === null
     ? null
     : {
-        kind: 'book',
+        kind: "book",
         openLibraryId: book.openLibraryId,
         libraryId: series.libraryId,
         libraryPath: series.libraryPath,
         libraryLanguage: series.libraryLanguage,
-        bookFormats: series.bookFormats ?? ['ebook'],
+        bookFormats: series.bookFormats ?? ["ebook"],
         narrationsWanted,
         requestedBy: {
           id: series.requestedById,
           name: series.requestedByName,
           askingProfile: series.requestedByProfile ?? null,
         },
-        isApproved: series.approval === 'approved',
+        isApproved: series.approval === "approved",
         origin: series.origin,
         catalogue: {
           title: book.title,

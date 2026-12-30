@@ -1,13 +1,13 @@
-import { mkdir, rm, stat, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import type { HeldFile, WhatToKeep } from '@ValenceContracts/schemas/HeldFile';
-import { keepADownload } from '@ValenceDesktop/main/keepADownload';
-import type { AskingTheServer, Fetching, Outcome } from '@ValenceDesktop/main/keepADownload';
-import { KEPT_TRICKPLAY_INDEX } from '@ValenceClient/downloads/KEPT_TRICKPLAY_INDEX';
-import { trickplayToKeep } from '@ValenceClient/downloads/trickplayToKeep';
-import { theFileKept, thePosterKept, theTrickplayKept } from '@ValenceDesktop/main/theHeldFolder';
-import type { HeldIndex } from '@ValenceDesktop/main/theHeldIndex';
-import { t } from '@ValenceI18n/t';
+import { mkdir, rm, stat, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import type { HeldFile, WhatToKeep } from "@ValenceContracts/schemas/HeldFile";
+import { keepADownload } from "@ValenceDesktop/main/keepADownload";
+import type { AskingTheServer, Fetching, Outcome } from "@ValenceDesktop/main/keepADownload";
+import { KEPT_TRICKPLAY_INDEX } from "@ValenceClient/downloads/KEPT_TRICKPLAY_INDEX";
+import { trickplayToKeep } from "@ValenceClient/downloads/trickplayToKeep";
+import { theFileKept, thePosterKept, theTrickplayKept } from "@ValenceDesktop/main/theHeldFolder";
+import type { HeldIndex } from "@ValenceDesktop/main/theHeldIndex";
+import { t } from "@ValenceI18n/t";
 
 type HeldLibrary = {
   all: () => Promise<HeldFile[]>;
@@ -72,7 +72,7 @@ const theHeldLibrary = (needs: WhatTheLibraryNeeds): HeldLibrary => {
 
     const checked = await Promise.all(
       rows.map(async (row) => {
-        if (row.state !== 'here') {
+        if (row.state !== "here") {
           return row;
         }
 
@@ -113,7 +113,7 @@ const theHeldLibrary = (needs: WhatTheLibraryNeeds): HeldLibrary => {
   const fetchThePoster = async (row: HeldFile): Promise<boolean> => {
     const server = needs.where();
 
-    if (server === '') {
+    if (server === "") {
       return row.hasPoster;
     }
 
@@ -172,7 +172,7 @@ const theHeldLibrary = (needs: WhatTheLibraryNeeds): HeldLibrary => {
   const fetchTheSheets = async (row: HeldFile): Promise<boolean> => {
     const server = needs.where();
 
-    if (server === '') {
+    if (server === "") {
       return row.hasTrickplay;
     }
 
@@ -201,7 +201,7 @@ const theHeldLibrary = (needs: WhatTheLibraryNeeds): HeldLibrary => {
       }
 
       if (needs.index.read(row.downloadId) === null) {
-        throw new Error('It was forgotten while its thumbnails were fetched.');
+        throw new Error("It was forgotten while its thumbnails were fetched.");
       }
 
       return true;
@@ -233,8 +233,8 @@ const theHeldLibrary = (needs: WhatTheLibraryNeeds): HeldLibrary => {
   const start = (row: HeldFile): void => {
     const server = needs.where();
 
-    if (server === '') {
-      note(row.downloadId, { state: 'failed', failure: t('common.noValenceHasBeenChosenYet') });
+    if (server === "") {
+      note(row.downloadId, { state: "failed", failure: t("common.noValenceHasBeenChosenYet") });
 
       return;
     }
@@ -273,10 +273,10 @@ const theHeldLibrary = (needs: WhatTheLibraryNeeds): HeldLibrary => {
         hasPoster,
         hasTrickplay,
         ...(outcome.isComplete
-          ? { state: 'here', failure: null }
+          ? { state: "here", failure: null }
           : outcome.failure === null
-            ? { state: 'paused' }
-            : { state: 'failed', failure: outcome.failure }),
+            ? { state: "paused" }
+            : { state: "failed", failure: outcome.failure }),
       });
 
       await announce();
@@ -284,9 +284,9 @@ const theHeldLibrary = (needs: WhatTheLibraryNeeds): HeldLibrary => {
 
     void fetching.finished.then(settle).catch(() => {
       note(row.downloadId, {
-        state: 'failed',
+        state: "failed",
         bytesPerSecond: null,
-        failure: t('desktop.main.theHeldLibrary.thisClientCouldNotFinishKeeping'),
+        failure: t("desktop.main.theHeldLibrary.thisClientCouldNotFinishKeeping"),
       });
     });
   };
@@ -297,7 +297,7 @@ const theHeldLibrary = (needs: WhatTheLibraryNeeds): HeldLibrary => {
    */
   const fillInTheThumbnails = async (): Promise<void> => {
     for (const row of needs.index.all()) {
-      if (row.state === 'here' && !row.hasTrickplay && !busy.has(row.downloadId)) {
+      if (row.state === "here" && !row.hasTrickplay && !busy.has(row.downloadId)) {
         const hasTrickplay = await fetchTheTrickplay(row);
 
         if (hasTrickplay) {
@@ -317,7 +317,7 @@ const theHeldLibrary = (needs: WhatTheLibraryNeeds): HeldLibrary => {
 
       const already = needs.index.read(what.downloadId);
 
-      if (already?.state === 'here') {
+      if (already?.state === "here") {
         return;
       }
 
@@ -327,7 +327,7 @@ const theHeldLibrary = (needs: WhatTheLibraryNeeds): HeldLibrary => {
 
       const row: HeldFile = {
         ...what,
-        state: 'fetching',
+        state: "fetching",
         bytes: onDisk,
         bytesPerSecond: null,
         failure: null,
@@ -367,15 +367,15 @@ const theHeldLibrary = (needs: WhatTheLibraryNeeds): HeldLibrary => {
 
       const row = needs.index.read(downloadId);
 
-      if (row === null || busy.has(downloadId) || row.state === 'here') {
+      if (row === null || busy.has(downloadId) || row.state === "here") {
         return;
       }
 
-      note(downloadId, { state: 'fetching', failure: null });
+      note(downloadId, { state: "fetching", failure: null });
 
       start({
         ...row,
-        state: 'fetching',
+        state: "fetching",
         bytes: await howMuchIsThere(theFileKept(needs.folder, downloadId)),
       });
 
@@ -383,15 +383,15 @@ const theHeldLibrary = (needs: WhatTheLibraryNeeds): HeldLibrary => {
     },
     carryOnWhereItLeftOff: async () => {
       for (const row of needs.index.all()) {
-        if (busy.has(row.downloadId) || row.state === 'here' || row.state === 'paused') {
+        if (busy.has(row.downloadId) || row.state === "here" || row.state === "paused") {
           continue;
         }
 
-        note(row.downloadId, { state: 'fetching', failure: null });
+        note(row.downloadId, { state: "fetching", failure: null });
 
         start({
           ...row,
-          state: 'fetching',
+          state: "fetching",
           bytes: await howMuchIsThere(theFileKept(needs.folder, row.downloadId)),
         });
       }

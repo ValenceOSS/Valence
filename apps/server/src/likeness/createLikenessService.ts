@@ -1,31 +1,31 @@
-import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lte, or } from 'drizzle-orm';
-import { mediaItem, rating, watchHistory } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { BecauseYouWatchedRow } from '@ValenceContracts/schemas/Likeness';
-import { SUMMARY_COLUMNS } from '@ValenceServer/library/SUMMARY_COLUMNS';
-import { summaryOfRow } from '@ValenceServer/library/summaryOfRow';
-import type { ArtworkAddressOf } from '@ValenceServer/images/ArtworkAddressOf';
-import { isNotATrack } from '@ValenceServer/music/isNotATrack';
-import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { LikenessStore } from './createDatabaseLikenessStore';
-import { indexLikeness } from './indexLikeness';
-import type { LikenessIndex } from './indexLikeness';
-import type { TitleKind } from './Likeness';
-import { rankLikeness } from './rankLikeness';
-import { listSharingGenres } from './listSharingGenres';
-import { readPickedForYou } from '@ValenceServer/taste/readPickedForYou';
-import { readGenres } from '@ValenceServer/library/readGenres';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { readSummaries } from '@ValenceServer/library/readSummaries';
-import type { Ranked } from './rankLikeness';
-import { titleKey } from './titleKey';
-import { inSeasonOrder } from '@ValenceCore/functions/inSeasonOrder';
-import type { Season } from '@ValenceContracts/constants/SEASONS';
-import { readSeasonalFilms } from './readSeasonalFilms';
-import { keptOnHome } from '@ValenceServer/home/keptOnHome';
-import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
+import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lte, or } from "drizzle-orm";
+import { mediaItem, rating, watchHistory } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { BecauseYouWatchedRow } from "@ValenceContracts/schemas/Likeness";
+import { SUMMARY_COLUMNS } from "@ValenceServer/library/SUMMARY_COLUMNS";
+import { summaryOfRow } from "@ValenceServer/library/summaryOfRow";
+import type { ArtworkAddressOf } from "@ValenceServer/images/ArtworkAddressOf";
+import { isNotATrack } from "@ValenceServer/music/isNotATrack";
+import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { LikenessStore } from "./createDatabaseLikenessStore";
+import { indexLikeness } from "./indexLikeness";
+import type { LikenessIndex } from "./indexLikeness";
+import type { TitleKind } from "./Likeness";
+import { rankLikeness } from "./rankLikeness";
+import { listSharingGenres } from "./listSharingGenres";
+import { readPickedForYou } from "@ValenceServer/taste/readPickedForYou";
+import { readGenres } from "@ValenceServer/library/readGenres";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { readSummaries } from "@ValenceServer/library/readSummaries";
+import type { Ranked } from "./rankLikeness";
+import { titleKey } from "./titleKey";
+import { inSeasonOrder } from "@ValenceCore/functions/inSeasonOrder";
+import type { Season } from "@ValenceContracts/constants/SEASONS";
+import { readSeasonalFilms } from "./readSeasonalFilms";
+import { keptOnHome } from "@ValenceServer/home/keptOnHome";
+import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
 
 type LikenessService = {
   likeThis: (viewer: Viewer, mediaId: string, limit: number) => Promise<MediaSummary[] | null>;
@@ -75,7 +75,7 @@ const heldTitleOf = (row: {
 }): HeldTitle | null =>
   row.externalId === null
     ? null
-    : { kind: row.seriesTitle === null ? 'film' : 'series', catalogueId: row.externalId };
+    : { kind: row.seriesTitle === null ? "film" : "series", catalogueId: row.externalId };
 
 /**
  * Finds the titles in the libraries like another, and the rows of them a profile's recent viewing
@@ -96,7 +96,7 @@ const createLikenessService = ({
   artworkAddressOf,
 }: {
   db: AnyValenceDatabase;
-  store: Pick<LikenessStore, 'readAll'>;
+  store: Pick<LikenessStore, "readAll">;
   artworkAddressOf?: ArtworkAddressOf;
 }): LikenessService => {
   let held: Promise<LikenessIndex> | null = null;
@@ -136,8 +136,8 @@ const createLikenessService = ({
     homeLeavesOut?: HomePreferences,
   ): Promise<Map<string, MediaSummary>> => {
     const titles = keys.flatMap((key) => index.titles.get(key) ?? []);
-    const filmIds = titles.filter((one) => one.kind === 'film').map((one) => one.catalogueId);
-    const seriesIds = titles.filter((one) => one.kind === 'series').map((one) => one.catalogueId);
+    const filmIds = titles.filter((one) => one.kind === "film").map((one) => one.catalogueId);
+    const seriesIds = titles.filter((one) => one.kind === "series").map((one) => one.catalogueId);
     const reachable = and(
       isNull(mediaItem.extraKind),
       isNull(mediaItem.parentId),
@@ -315,7 +315,7 @@ const createLikenessService = ({
     },
 
     becauseYouWatched: async (viewer, rows, limit, homeLeavesOut) => {
-      if (viewer.kind !== 'account' || viewer.profileId === null) {
+      if (viewer.kind !== "account" || viewer.profileId === null) {
         return [];
       }
 

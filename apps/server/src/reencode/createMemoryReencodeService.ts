@@ -1,15 +1,15 @@
-import { randomUUID } from 'node:crypto';
-import { estimateReencodeBytes } from '@ValenceCore/functions/estimateReencodeBytes';
-import { projectDiskAfter } from '@ValenceCore/functions/projectDiskAfter';
+import { randomUUID } from "node:crypto";
+import { estimateReencodeBytes } from "@ValenceCore/functions/estimateReencodeBytes";
+import { projectDiskAfter } from "@ValenceCore/functions/projectDiskAfter";
 import {
   REENCODES_STILL_TO_BE_WRITTEN,
   REENCODES_UNDER_WAY,
-} from '@ValenceContracts/schemas/Reencode';
-import { refuseReencode } from './refuseReencode';
-import type { ReencodeService } from './ReencodeService';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { Reencode, ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
-import type { Rendition } from '@ValenceContracts/schemas/Rendition';
+} from "@ValenceContracts/schemas/Reencode";
+import { refuseReencode } from "./refuseReencode";
+import type { ReencodeService } from "./ReencodeService";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { Reencode, ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
+import type { Rendition } from "@ValenceContracts/schemas/Rendition";
 
 const AWAITING_REVIEW_CAP = 5;
 
@@ -83,7 +83,7 @@ const createMemoryReencodeService = ({
       ];
     });
 
-  const settle = (id: string, state: Reencode['state']): boolean => {
+  const settle = (id: string, state: Reencode["state"]): boolean => {
     const at = requests.findIndex((one) => one.id === id);
     const found = requests[at];
 
@@ -109,12 +109,12 @@ const createMemoryReencodeService = ({
         committedBytes: requests
           .filter((one) => REENCODES_STILL_TO_BE_WRITTEN.some((state) => state === one.state))
           .reduce((total, one) => total + (one.estimatedBytes ?? 0), 0),
-        awaitingReview: requests.filter((one) => one.state === 'awaitingReview').length,
+        awaitingReview: requests.filter((one) => one.state === "awaitingReview").length,
         awaitingReviewCap: AWAITING_REVIEW_CAP,
       });
     },
 
-    start: (mediaIds, settings, askedBy, origin = 'admin') => {
+    start: (mediaIds, settings, askedBy, origin = "admin") => {
       const candidates = weigh(mediaIds, settings);
       const started: Reencode[] = [];
 
@@ -130,7 +130,7 @@ const createMemoryReencodeService = ({
           title: candidate.title,
           seriesTitle: candidate.seriesTitle,
           mode: settings.mode,
-          state: 'queued',
+          state: "queued",
           origin,
           quality: settings.quality,
           videoCodec: settings.videoCodec,
@@ -165,18 +165,18 @@ const createMemoryReencodeService = ({
 
     list: () => Promise.resolve([...requests]),
 
-    cancel: (id) => Promise.resolve(settle(id, 'cancelled')),
+    cancel: (id) => Promise.resolve(settle(id, "cancelled")),
 
     confirm: (id) => {
       const found = requests.find((one) => one.id === id);
 
-      return Promise.resolve(found?.state === 'awaitingReview' ? settle(id, 'finished') : false);
+      return Promise.resolve(found?.state === "awaitingReview" ? settle(id, "finished") : false);
     },
 
     reject: (id) => {
       const found = requests.find((one) => one.id === id);
 
-      return Promise.resolve(found?.state === 'awaitingReview' ? settle(id, 'rejected') : false);
+      return Promise.resolve(found?.state === "awaitingReview" ? settle(id, "rejected") : false);
     },
 
     sample: (id) => {
@@ -211,12 +211,12 @@ const createMemoryReencodeService = ({
 
     work: (onProgress) => {
       for (const [at, one] of requests.entries()) {
-        if (one.state === 'encoding' || one.state === 'verifying') {
-          requests[at] = { ...one, state: 'queued', progress: 0, bytesPerSecond: null };
+        if (one.state === "encoding" || one.state === "verifying") {
+          requests[at] = { ...one, state: "queued", progress: 0, bytesPerSecond: null };
         }
       }
 
-      const queued = requests.filter((one) => one.state === 'queued');
+      const queued = requests.filter((one) => one.state === "queued");
 
       for (const [at, one] of queued.entries()) {
         onProgress(at, queued.length);
@@ -227,7 +227,7 @@ const createMemoryReencodeService = ({
         if (found !== undefined) {
           requests[position] = {
             ...found,
-            state: found.mode === 'keep' ? 'finished' : 'awaitingReview',
+            state: found.mode === "keep" ? "finished" : "awaitingReview",
             progress: 1,
             producedBytes: found.estimatedBytes,
             encodedAt: new Date().toISOString(),

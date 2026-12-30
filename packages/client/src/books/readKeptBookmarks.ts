@@ -1,6 +1,6 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { KeptBookmarksSchema } from '@ValenceClient/books/KeptBookmarks';
-import type { KeptBookmarks } from '@ValenceClient/books/KeptBookmarks';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { KeptBookmarksSchema } from "@ValenceClient/books/KeptBookmarks";
+import type { KeptBookmarks } from "@ValenceClient/books/KeptBookmarks";
 
 /**
  * The bookmarks this device holds for a book: the last the server said it had, and the changes made

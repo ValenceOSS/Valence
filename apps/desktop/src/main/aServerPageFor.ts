@@ -1,4 +1,4 @@
-import { ORIGIN } from '@ValenceDesktop/main/serveTheApplication';
+import { ORIGIN } from "@ValenceDesktop/main/serveTheApplication";
 
 const SERVER_PAGES = `${ORIGIN}/api/`;
 
@@ -15,7 +15,7 @@ const SERVER_PAGES = `${ORIGIN}/api/`;
  *   has been chosen.
  */
 const aServerPageFor = (url: string, server: string): string | null => {
-  if (!url.startsWith(SERVER_PAGES) || server === '') {
+  if (!url.startsWith(SERVER_PAGES) || server === "") {
     return null;
   }
 

@@ -1,23 +1,23 @@
-import { z } from 'zod';
-import { MusicTrackSchema } from './Music';
+import { z } from "zod";
+import { MusicTrackSchema } from "./Music";
 
 const MIX_KINDS = [
-  'daily',
-  'onRepeat',
-  'rediscover',
-  'station',
-  'genre',
-  'decade',
-  'newToYou',
-  'deepCuts',
-  'newReleases',
-  'radio',
-  'genreDiscovery',
-  'throwback',
-  'mood',
-  'blend',
-  'bestOf',
-  'unplayed',
+  "daily",
+  "onRepeat",
+  "rediscover",
+  "station",
+  "genre",
+  "decade",
+  "newToYou",
+  "deepCuts",
+  "newReleases",
+  "radio",
+  "genreDiscovery",
+  "throwback",
+  "mood",
+  "blend",
+  "bestOf",
+  "unplayed",
 ] as const;
 
 const MixKindSchema = z.enum(MIX_KINDS);

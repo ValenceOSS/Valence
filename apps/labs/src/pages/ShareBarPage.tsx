@@ -6,37 +6,37 @@ import {
   MusicNote,
   Sparkles,
   Tv,
-} from '@keyline-icons/react/fill';
-import { RefreshCw } from '@keyline-icons/react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { ShareBar } from '@ValenceLabs/core/components/ShareBar/ShareBar';
+} from "@keyline-icons/react/fill";
+import { RefreshCw } from "@keyline-icons/react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { ShareBar } from "@ValenceLabs/core/components/ShareBar/ShareBar";
 
 const TB = (gb: number) => (gb >= 1000 ? `${(gb / 1000).toFixed(1)} TB` : `${Math.round(gb)} GB`);
 const STORAGE = [
-  { label: 'Shows', amount: 3600, colour: 'var(--color-success)', icon: Tv },
-  { label: 'Anime', amount: 3590, colour: 'var(--color-error)', icon: Sparkles },
-  { label: 'Movies', amount: 3100, colour: 'var(--color-accent)', icon: Film },
-  { label: 'Music', amount: 103, colour: 'var(--color-highlight)', icon: MusicNote },
-  { label: 'Books', amount: 55, colour: 'var(--color-busy)', icon: BookOpen },
-  { label: 'Manga', amount: 14, colour: 'var(--color-busy)', icon: BookOpen },
+  { label: "Shows", amount: 3600, colour: "var(--color-success)", icon: Tv },
+  { label: "Anime", amount: 3590, colour: "var(--color-error)", icon: Sparkles },
+  { label: "Movies", amount: 3100, colour: "var(--color-accent)", icon: Film },
+  { label: "Music", amount: 103, colour: "var(--color-highlight)", icon: MusicNote },
+  { label: "Books", amount: 55, colour: "var(--color-busy)", icon: BookOpen },
+  { label: "Manga", amount: 14, colour: "var(--color-busy)", icon: BookOpen },
   {
-    label: 'Everything else',
+    label: "Everything else",
     amount: 828,
-    colour: 'var(--color-muted)',
+    colour: "var(--color-muted)",
     icon: File,
-    about: 'What is on the disk that is not a library or Valence’s.',
+    about: "What is on the disk that is not a library or Valence’s.",
   },
 ];
 const VERSIONS = [
-  '1.10.0',
-  '1.11.0',
-  '1.11.0-dev.6b95dbc',
-  '1.11.0-dev.6c8bf60',
-  '1.11.0-dev.d7a0537',
-  '1.11.1-dev.4681dd9',
+  "1.10.0",
+  "1.11.0",
+  "1.11.0-dev.6b95dbc",
+  "1.11.0-dev.6c8bf60",
+  "1.11.0-dev.d7a0537",
+  "1.11.1-dev.4681dd9",
 ].map((label) => ({ label, amount: 1 }));
 
 const ShareBarPage = () => (
@@ -57,7 +57,7 @@ const ShareBarPage = () => (
           label="How /media is used"
           total={15000}
           format={TB}
-          headline={{ value: '3.7 TB', caption: 'free of 15 TB' }}
+          headline={{ value: "3.7 TB", caption: "free of 15 TB" }}
           about={(share) => `${(share * 100).toFixed(1)}% of the disk.`}
           restIcon={HardDrive}
           restAbout="Room left on /media."
@@ -78,12 +78,12 @@ const ShareBarPage = () => (
             label="/media, 8 TB"
             total={8000}
             format={TB}
-            headline={{ value: '1.9 TB', caption: 'free of 8 TB on /media' }}
+            headline={{ value: "1.9 TB", caption: "free of 8 TB on /media" }}
             parts={[
-              { label: 'Films', amount: 3420 },
-              { label: 'Shows', amount: 2150 },
-              { label: 'Music', amount: 412 },
-              { label: 'Valence', amount: 96 },
+              { label: "Films", amount: 3420 },
+              { label: "Shows", amount: 2150 },
+              { label: "Music", amount: 412 },
+              { label: "Valence", amount: 96 },
             ]}
           />
         </Card>
@@ -98,6 +98,6 @@ const ShareBarPage = () => (
     </Demo>
   </Section>
 );
-ShareBarPage.displayName = 'ShareBarPage';
+ShareBarPage.displayName = "ShareBarPage";
 
 export { ShareBarPage };

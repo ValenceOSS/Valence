@@ -1,5 +1,5 @@
-import { DocHeading } from '@ValenceDocs/components/DocHeading/DocHeading';
-import type { HTMLAttributes } from 'react';
+import { DocHeading } from "@ValenceDocs/components/DocHeading/DocHeading";
+import type { HTMLAttributes } from "react";
 
 /**
  * Makes the component a page uses for one heading tag, fixed to its level.

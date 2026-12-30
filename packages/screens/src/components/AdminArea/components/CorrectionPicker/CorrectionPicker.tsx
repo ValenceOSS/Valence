@@ -1,23 +1,23 @@
 import {
   ArrowUTurnLeft as ArrowUTurnLeftIcon,
   Search as SearchIcon,
-} from '@keyline-icons/react/fill';
-import { useEffect, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+} from "@keyline-icons/react/fill";
+import { useEffect, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import type { CorrectionPickerProps } from './CorrectionPicker.types';
-import { t } from '@ValenceI18n/t';
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import type { CorrectionPickerProps } from "./CorrectionPicker.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Tells an album, an artist or a book what it really is: searches a catalogue under its name as it
@@ -49,11 +49,11 @@ const CorrectionPicker = <Match,>({
   keyOf,
   choose,
   forget,
-  forgetLabel = t('screens.adminArea.correctionPicker.useWhatTheFilesSay'),
+  forgetLabel = t("screens.adminArea.correctionPicker.useWhatTheFilesSay"),
   onChanged,
   onClose,
 }: CorrectionPickerProps<Match>) => {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [matches, setMatches] = useState<Match[] | { problem: string } | null>(null);
   const [isSearching, setIsSearching] = useState(false);
   const [saving, setSaving] = useState<string | null>(null);
@@ -67,7 +67,7 @@ const CorrectionPicker = <Match,>({
     setQuery(startingQuery);
     setMatches(null);
 
-    if (startingQuery.trim() === '') {
+    if (startingQuery.trim() === "") {
       return;
     }
 
@@ -106,7 +106,7 @@ const CorrectionPicker = <Match,>({
       return;
     }
 
-    worked(t('common.correctedTheMatch'));
+    worked(t("common.correctedTheMatch"));
     onChanged();
     onClose();
   };
@@ -124,14 +124,14 @@ const CorrectionPicker = <Match,>({
       return;
     }
 
-    worked(t('screens.adminArea.correctionPicker.itWillSayWhatItsFiles'));
+    worked(t("screens.adminArea.correctionPicker.itWillSayWhatItsFiles"));
     onChanged();
     onClose();
   };
 
   return (
     <Dialog
-      label={title ?? t('common.thisItem')}
+      label={title ?? t("common.thisItem")}
       open={title !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -140,7 +140,7 @@ const CorrectionPicker = <Match,>({
       }}
     >
       <DialogHeader compact>
-        <DialogTitle>{title ?? t('common.thisItem')}</DialogTitle>
+        <DialogTitle>{title ?? t("common.thisItem")}</DialogTitle>
         <DialogSubtitle>{detail}</DialogSubtitle>
       </DialogHeader>
 
@@ -151,7 +151,7 @@ const CorrectionPicker = <Match,>({
             onSubmit={(event) => {
               event.preventDefault();
 
-              if (query.trim() !== '') {
+              if (query.trim() !== "") {
                 void look(query);
               }
             }}
@@ -164,22 +164,22 @@ const CorrectionPicker = <Match,>({
               type="submit"
               variant="secondary"
               icon={SearchIcon}
-              disabled={query.trim() === ''}
+              disabled={query.trim() === ""}
               loading={isSearching}
             >
-              {t('common.search')}
+              {t("common.search")}
             </Button>
           </form>
 
-          {isSearching ? <Spinner label={t('common.askingTheCatalogue')} size="sm" /> : null}
+          {isSearching ? <Spinner label={t("common.askingTheCatalogue")} size="sm" /> : null}
 
-          {matches === null || isSearching ? null : 'problem' in matches ? (
+          {matches === null || isSearching ? null : "problem" in matches ? (
             <p role="alert" className="font-body text-sm text-muted">
               {matches.problem}
             </p>
           ) : matches.length === 0 ? (
             <p className="font-body text-sm text-muted">
-              {t('common.nothingCameBackUnderThatName')}
+              {t("common.nothingCameBackUnderThatName")}
             </p>
           ) : (
             drawMatches(matches, saving, (match) => {
@@ -190,7 +190,7 @@ const CorrectionPicker = <Match,>({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         lead={
           <Button
             variant="secondary"
@@ -208,6 +208,6 @@ const CorrectionPicker = <Match,>({
   );
 };
 
-CorrectionPicker.displayName = 'CorrectionPicker';
+CorrectionPicker.displayName = "CorrectionPicker";
 
 export { CorrectionPicker };

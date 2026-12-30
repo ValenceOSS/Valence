@@ -1,24 +1,24 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ARoundActionProps } from './ARoundAction.types';
+import { StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ARoundActionProps } from "./ARoundAction.types";
 
 const ROUND = 54;
 
 const styles = StyleSheet.create({
-  action: { alignItems: 'center', gap: 7, width: 64 },
+  action: { alignItems: "center", gap: 7, width: 64 },
   greyed: { opacity: 0.4 },
   circle: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: ROUND / 2,
     height: ROUND,
-    justifyContent: 'center',
+    justifyContent: "center",
     width: ROUND,
   },
-  said: { fontFamily: FONTS.sans.medium, fontSize: 12, textAlign: 'center' },
+  said: { fontFamily: FONTS.sans.medium, fontSize: 12, textAlign: "center" },
 });
 
 /**
@@ -85,6 +85,6 @@ const ARoundAction = ({
   );
 };
 
-ARoundAction.displayName = 'ARoundAction';
+ARoundAction.displayName = "ARoundAction";
 
 export { ARoundAction };

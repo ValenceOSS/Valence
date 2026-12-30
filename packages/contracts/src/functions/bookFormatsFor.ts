@@ -1,6 +1,6 @@
-import { bookFormatsHeldBy } from '@ValenceContracts/functions/bookFormatsHeldBy';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { BookFormat } from '@ValenceContracts/schemas/MediaRequest';
+import { bookFormatsHeldBy } from "@ValenceContracts/functions/bookFormatsHeldBy";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { BookFormat } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * The formats of a book to fetch into a library: those asked for that it holds, or, where it holds

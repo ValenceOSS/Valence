@@ -1,7 +1,7 @@
-import { StyleSheet } from 'react-native';
-import { Image } from 'expo-image';
-import { tomatoMarkOf } from '@ValenceNative/library/tomatoMarkOf';
-import type { TomatoMarkProps } from './TomatoMark.types';
+import { StyleSheet } from "react-native";
+import { Image } from "expo-image";
+import { tomatoMarkOf } from "@ValenceNative/library/tomatoMarkOf";
+import type { TomatoMarkProps } from "./TomatoMark.types";
 
 const SIZE = 30;
 
@@ -26,7 +26,7 @@ const TomatoMark = ({ score }: TomatoMarkProps) => {
   );
 };
 
-TomatoMark.displayName = 'TomatoMark';
+TomatoMark.displayName = "TomatoMark";
 
 const styles = StyleSheet.create({
   mark: { width: SIZE, height: SIZE },

@@ -1,6 +1,6 @@
-import type { Converted } from '@ValenceContracts/schemas/Converted';
-import type { PlaybackStartReason } from '@ValenceContracts/schemas/PlaybackStartReason';
-import type { QualityPreference } from '@ValenceClient/playback/qualityPreference';
+import type { Converted } from "@ValenceContracts/schemas/Converted";
+import type { PlaybackStartReason } from "@ValenceContracts/schemas/PlaybackStartReason";
+import type { QualityPreference } from "@ValenceClient/playback/qualityPreference";
 
 type Asked = {
   mediaId: string;
@@ -21,29 +21,29 @@ type Asked = {
  */
 const whyItAsksAgain = (before: Asked | null, now: Asked): PlaybackStartReason => {
   if (before === null || before.mediaId !== now.mediaId) {
-    return 'opened';
+    return "opened";
   }
 
   if (before.converted !== now.converted) {
-    return 'converting';
+    return "converting";
   }
 
   if (before.attempt !== now.attempt) {
-    return 'retried';
+    return "retried";
   }
 
   if (
     before.audioStreamIndex !== now.audioStreamIndex ||
     before.audioLanguage !== now.audioLanguage
   ) {
-    return 'audio';
+    return "audio";
   }
 
   if (before.requestedQuality !== now.requestedQuality) {
-    return 'quality';
+    return "quality";
   }
 
-  return 'opened';
+  return "opened";
 };
 
 export type { Asked };

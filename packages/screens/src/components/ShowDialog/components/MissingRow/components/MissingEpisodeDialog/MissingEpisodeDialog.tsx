@@ -1,25 +1,25 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { titleLogoUrl } from '@ValenceClient/library/titleLogoUrl';
-import { ArtworkBackButton } from '@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton';
-import { CastGrid } from '@ValenceScreens/components/CastGrid/CastGrid';
-import { DialogArrival } from '@ValenceScreens/components/DialogArrival/DialogArrival';
-import { DialogHeadline } from '@ValenceScreens/components/DialogHeadline/DialogHeadline';
-import { DialogHeadlinePart } from '@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart';
-import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
-import { DialogSections } from '@ValenceScreens/components/DialogSections/DialogSections';
-import { TintedGround } from '@ValenceScreens/components/TintedGround/TintedGround';
-import { TitleHero } from '@ValenceScreens/components/TitleHero/TitleHero';
-import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
-import { useArtworkTint } from '@ValenceScreens/library/useArtworkTint';
-import type { MissingEpisodeDialogProps } from './MissingEpisodeDialog.types';
-import { nameEpisodeOnTheWay } from '@ValenceClient/requests/nameEpisodeOnTheWay';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { titleLogoUrl } from "@ValenceClient/library/titleLogoUrl";
+import { ArtworkBackButton } from "@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton";
+import { CastGrid } from "@ValenceScreens/components/CastGrid/CastGrid";
+import { DialogArrival } from "@ValenceScreens/components/DialogArrival/DialogArrival";
+import { DialogHeadline } from "@ValenceScreens/components/DialogHeadline/DialogHeadline";
+import { DialogHeadlinePart } from "@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart";
+import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
+import { DialogSections } from "@ValenceScreens/components/DialogSections/DialogSections";
+import { TintedGround } from "@ValenceScreens/components/TintedGround/TintedGround";
+import { TitleHero } from "@ValenceScreens/components/TitleHero/TitleHero";
+import { TitleLogo } from "@ValenceScreens/components/TitleLogo/TitleLogo";
+import { useArtworkTint } from "@ValenceScreens/library/useArtworkTint";
+import type { MissingEpisodeDialogProps } from "./MissingEpisodeDialog.types";
+import { nameEpisodeOnTheWay } from "@ValenceClient/requests/nameEpisodeOnTheWay";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The page about an episode the library does not have, laid out as the page about one it does: the
@@ -65,11 +65,11 @@ const MissingEpisodeDialog = ({
   const asked = useQuery(libraryQueries.detail(isOpen ? (castMediaId ?? null) : null));
   const cast = asked.data?.metadata.cast ?? [];
   const facts = [
-    t('screens.mediaFacts.ePEpisodeNumber', { episodeNumber: episodeNumber.toString() }),
+    t("screens.mediaFacts.ePEpisodeNumber", { episodeNumber: episodeNumber.toString() }),
     ...(seasonNumber === null || seasonNumber === undefined
       ? []
-      : [t('screens.mediaFacts.sSeasonNumber', { seasonNumber: seasonNumber.toString() })]),
-    ...(airs === undefined || airs === '' ? [] : [airs]),
+      : [t("screens.mediaFacts.sSeasonNumber", { seasonNumber: seasonNumber.toString() })]),
+    ...(airs === undefined || airs === "" ? [] : [airs]),
   ];
 
   return (
@@ -96,7 +96,7 @@ const MissingEpisodeDialog = ({
               }
               corner={
                 <ArtworkBackButton
-                  label={t('common.backToName', { name: showTitle })}
+                  label={t("common.backToName", { name: showTitle })}
                   onBack={onClose}
                 />
               }
@@ -107,8 +107,8 @@ const MissingEpisodeDialog = ({
                   isTitle
                   className={
                     logoMediaId === null || logoMediaId === undefined || hasNoLogo
-                      ? 'max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim'
-                      : 'flex'
+                      ? "max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim"
+                      : "flex"
                   }
                 >
                   {logoMediaId === null || logoMediaId === undefined || hasNoLogo ? (
@@ -136,7 +136,7 @@ const MissingEpisodeDialog = ({
                         onRequest();
                       }}
                     >
-                      {t('screens.missingEpisodeDialog.requestSeason')}
+                      {t("screens.missingEpisodeDialog.requestSeason")}
                     </Button>
                   </DialogHeadlinePart>
                 )}
@@ -150,15 +150,15 @@ const MissingEpisodeDialog = ({
                 </DialogHeadlinePart>
 
                 <DialogHeadlinePart className="flex flex-col items-start gap-2.5">
-                  <span className="text-base text-muted">{facts.join(' · ')}</span>
+                  <span className="text-base text-muted">{facts.join(" · ")}</span>
                   <Badge size="sm" soft>
                     {onTheWay === null
-                      ? t('common.notInTheLibrary')
+                      ? t("common.notInTheLibrary")
                       : nameEpisodeOnTheWay(onTheWay)}
                   </Badge>
                 </DialogHeadlinePart>
 
-                {overview === null || overview === undefined || overview === '' ? null : (
+                {overview === null || overview === undefined || overview === "" ? null : (
                   <DialogHeadlinePart>
                     <p className="max-w-[65ch] text-base leading-relaxed text-text">{overview}</p>
                   </DialogHeadlinePart>
@@ -168,20 +168,20 @@ const MissingEpisodeDialog = ({
               <DialogHeadlinePart className="flex flex-col gap-4 text-sm leading-relaxed">
                 {cast.length === 0 ? null : (
                   <p>
-                    <span className="text-muted">{t('common.cast')}: </span>
+                    <span className="text-muted">{t("common.cast")}: </span>
                     <span className="text-text">
                       {cast
                         .slice(0, 3)
                         .map((member) => member.name)
-                        .join(', ')}
+                        .join(", ")}
                     </span>
                   </p>
                 )}
 
                 {genres.length === 0 ? null : (
                   <p>
-                    <span className="text-muted">{t('common.genres')}: </span>
-                    <span className="text-text">{genres.slice(0, 3).join(', ')}</span>
+                    <span className="text-muted">{t("common.genres")}: </span>
+                    <span className="text-text">{genres.slice(0, 3).join(", ")}</span>
                   </p>
                 )}
               </DialogHeadlinePart>
@@ -211,6 +211,6 @@ const MissingEpisodeDialog = ({
   );
 };
 
-MissingEpisodeDialog.displayName = 'MissingEpisodeDialog';
+MissingEpisodeDialog.displayName = "MissingEpisodeDialog";
 
 export { MissingEpisodeDialog };

@@ -1,10 +1,10 @@
-import { BlockList, isIP } from 'node:net';
+import { BlockList, isIP } from "node:net";
 
 const NEVER_REACHED = new BlockList();
 
-NEVER_REACHED.addSubnet('169.254.0.0', 16, 'ipv4');
-NEVER_REACHED.addSubnet('fe80::', 10, 'ipv6');
-NEVER_REACHED.addSubnet('fd00:ec2::', 64, 'ipv6');
+NEVER_REACHED.addSubnet("169.254.0.0", 16, "ipv4");
+NEVER_REACHED.addSubnet("fe80::", 10, "ipv6");
+NEVER_REACHED.addSubnet("fd00:ec2::", 64, "ipv6");
 
 const MAPPED_IPV4 = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i;
 
@@ -24,7 +24,7 @@ const isLinkLocal = (address: string): boolean => {
 
   const family = isIP(address);
 
-  return family !== 0 && NEVER_REACHED.check(address, family === 4 ? 'ipv4' : 'ipv6');
+  return family !== 0 && NEVER_REACHED.check(address, family === 4 ? "ipv4" : "ipv6");
 };
 
 export { isLinkLocal };

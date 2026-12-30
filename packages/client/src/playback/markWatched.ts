@@ -17,22 +17,22 @@ const markWatched = async (
         `/api/media/${item.id}/progress`,
         isWatched
           ? {
-              method: 'PUT',
-              headers: { 'content-type': 'application/json' },
+              method: "PUT",
+              headers: { "content-type": "application/json" },
               body: JSON.stringify({
                 positionSeconds: Math.max(item.durationSeconds, 1),
                 durationSeconds: Math.max(item.durationSeconds, 1),
                 isFinished: true,
               }),
             }
-          : { method: 'DELETE' },
+          : { method: "DELETE" },
       ),
     ),
   );
 
   if (answers.some((answer) => !answer.ok)) {
     throw new Error(
-      isWatched ? 'It could not be marked as watched.' : 'It could not be marked as unwatched.',
+      isWatched ? "It could not be marked as watched." : "It could not be marked as unwatched.",
     );
   }
 };

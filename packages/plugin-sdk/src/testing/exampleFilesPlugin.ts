@@ -1,17 +1,17 @@
-import { z } from 'zod';
-import type { PluginDefinition } from '@ValenceSDK/host/PluginDefinition';
-import type { ValenceHost } from '@ValenceSDK/host/ValenceHost';
-import { REMOTE_REFUSAL_REASONS } from '@ValenceSDK/remoteFiles/REMOTE_REFUSAL_REASONS';
+import { z } from "zod";
+import type { PluginDefinition } from "@ValenceSDK/host/PluginDefinition";
+import type { ValenceHost } from "@ValenceSDK/host/ValenceHost";
+import { REMOTE_REFUSAL_REASONS } from "@ValenceSDK/remoteFiles/REMOTE_REFUSAL_REASONS";
 
-const API = 'https://api.files.example.test/v1';
+const API = "https://api.files.example.test/v1";
 
-const ErrorSchema = z.object({ error: z.enum(REMOTE_REFUSAL_REASONS).catch('failed') });
+const ErrorSchema = z.object({ error: z.enum(REMOTE_REFUSAL_REASONS).catch("failed") });
 
 const ItemsSchema = z.object({
   items: z.array(
     z.object({
       id: z.string(),
-      state: z.enum(['downloading', 'done', 'failed']),
+      state: z.enum(["downloading", "done", "failed"]),
       progress: z.number(),
       sizeBytes: z.number(),
       doneBytes: z.number(),
@@ -55,20 +55,20 @@ const ask = async (
   valence: ValenceHost,
   path: string,
   body?: object,
-  method: 'GET' | 'POST' | 'DELETE' = body === undefined ? 'GET' : 'POST',
+  method: "GET" | "POST" | "DELETE" = body === undefined ? "GET" : "POST",
 ) => {
   const settings = await valence.settings.read();
-  const key = settings['apiKey'];
+  const key = settings["apiKey"];
   const answer = await valence.http.fetch(`${API}${path}`, {
     method,
     headers: {
-      authorization: `Bearer ${typeof key === 'string' ? key : ''}`,
-      'content-type': 'application/json',
+      authorization: `Bearer ${typeof key === "string" ? key : ""}`,
+      "content-type": "application/json",
     },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   });
   const parsed: object | null =
-    answer.text === '' ? null : z.looseObject({}).parse(JSON.parse(answer.text));
+    answer.text === "" ? null : z.looseObject({}).parse(JSON.parse(answer.text));
 
   return { status: answer.status, json: parsed };
 };
@@ -83,13 +83,13 @@ const reasonOf = (answered: {
   status: number;
   json: object | null;
 }): (typeof REMOTE_REFUSAL_REASONS)[number] =>
-  answered.status === 401 ? 'notSetUp' : ErrorSchema.parse(answered.json ?? {}).error;
+  answered.status === 401 ? "notSetUp" : ErrorSchema.parse(answered.json ?? {}).error;
 
 const exampleFilesPlugin: PluginDefinition = {
   downloadClients: {
     files: {
       test: async ({ valence }) => {
-        const answered = await ask(valence, '/account');
+        const answered = await ask(valence, "/account");
 
         if (answered.status !== 200) {
           return { refused: { reason: reasonOf(answered) } };
@@ -99,13 +99,13 @@ const exampleFilesPlugin: PluginDefinition = {
       },
       add: async ({ valence }, release) => {
         if (
-          (release.kind !== 'magnet' && release.kind !== 'torrent') ||
+          (release.kind !== "magnet" && release.kind !== "torrent") ||
           release.infoHash === null
         ) {
-          throw new Error('Only a torrent whose info hash is known can be sent here.');
+          throw new Error("Only a torrent whose info hash is known can be sent here.");
         }
 
-        const answered = await ask(valence, '/items', { infoHash: release.infoHash });
+        const answered = await ask(valence, "/items", { infoHash: release.infoHash });
 
         if (answered.status !== 201) {
           return { refused: { reason: reasonOf(answered) } };
@@ -114,7 +114,7 @@ const exampleFilesPlugin: PluginDefinition = {
         return { id: z.object({ id: z.string() }).parse(answered.json).id };
       },
       status: async ({ valence }, { ids }) => {
-        const answered = await ask(valence, `/items?ids=${ids.map(encodeURIComponent).join(',')}`);
+        const answered = await ask(valence, `/items?ids=${ids.map(encodeURIComponent).join(",")}`);
 
         return {
           items: ItemsSchema.parse(answered.json).items.map((item) => ({
@@ -137,14 +137,14 @@ const exampleFilesPlugin: PluginDefinition = {
         return FilesSchema.parse(answered.json);
       },
       remove: async ({ valence }, { id }) => {
-        await ask(valence, `/items/${encodeURIComponent(id)}`, undefined, 'DELETE');
+        await ask(valence, `/items/${encodeURIComponent(id)}`, undefined, "DELETE");
       },
     },
   },
   sources: {
     files: {
       streams: async ({ valence }, { title, candidates }) => {
-        const ready = await ask(valence, '/ready', {
+        const ready = await ask(valence, "/ready", {
           hashes: candidates.map((candidate) => candidate.infoHash),
         });
         const isReady = new Set(
@@ -156,7 +156,7 @@ const exampleFilesPlugin: PluginDefinition = {
         const search = [
           ...(title.tmdbId === null ? [] : [`tmdb=${encodeURIComponent(title.tmdbId)}`]),
           ...(title.imdbId === null ? [] : [`imdb=${encodeURIComponent(title.imdbId)}`]),
-        ].join('&');
+        ].join("&");
         const held = SearchSchema.catch({ results: [] }).parse(
           (await ask(valence, `/search?${search}`)).json,
         ).results;
@@ -184,23 +184,23 @@ const exampleFilesPlugin: PluginDefinition = {
         };
       },
       resolve: async ({ valence }, { stream }) => {
-        const answered = await ask(valence, '/links', {
+        const answered = await ask(valence, "/links", {
           infoHash: stream.key,
           ...(stream.fileName === null ? {} : { fileName: stream.fileName }),
         });
 
         if (answered.status === 202) {
           return {
-            kind: 'preparing',
+            kind: "preparing",
             progress: z.object({ progress: z.number() }).parse(answered.json).progress,
           };
         }
 
         if (answered.status !== 200) {
-          return { kind: 'refused', reason: reasonOf(answered) };
+          return { kind: "refused", reason: reasonOf(answered) };
         }
 
-        return { kind: 'ready', ...LinkSchema.parse(answered.json) };
+        return { kind: "ready", ...LinkSchema.parse(answered.json) };
       },
     },
   },

@@ -1,8 +1,8 @@
-import Conf from 'conf';
-import { HeldFileSchema } from '@ValenceContracts/schemas/HeldFile';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import Conf from "conf";
+import { HeldFileSchema } from "@ValenceContracts/schemas/HeldFile";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 let opened: Conf<Record<string, JsonValue>> | null = null;
 
@@ -33,8 +33,8 @@ type HeldIndex = {
  */
 const theHeldIndex = (): HeldIndex => {
   opened ??= new Conf<Record<string, JsonValue>>({
-    projectName: 'valence',
-    configName: 'held',
+    projectName: "valence",
+    configName: "held",
     accessPropertiesByDotNotation: false,
   });
 

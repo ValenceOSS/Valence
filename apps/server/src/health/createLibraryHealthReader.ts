@@ -1,19 +1,19 @@
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { heldOnThisServer } from '@ValenceServer/visibility/heldOnThisServer';
-import { hasSomethingStillThere } from '@ValenceServer/visibility/hasSomethingStillThere';
-import { and, eq, inArray, isNotNull, isNull, lte, or, sql } from 'drizzle-orm';
-import type { HealthItem, HealthList } from '@ValenceContracts/schemas/LibraryHealth';
-import { library, mediaItem, series } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { findDuplicates } from './findDuplicates';
-import { countProblemTitles } from './countProblemTitles';
-import { firstWholeGroups } from './firstWholeGroups';
-import type { LibraryHealthReader } from './LibraryHealthReader';
-import { readUnreadableFiles } from './readUnreadableFiles';
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
+import { hasSomethingStillThere } from "@ValenceServer/visibility/hasSomethingStillThere";
+import { and, eq, inArray, isNotNull, isNull, lte, or, sql } from "drizzle-orm";
+import type { HealthItem, HealthList } from "@ValenceContracts/schemas/LibraryHealth";
+import { library, mediaItem, series } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { findDuplicates } from "./findDuplicates";
+import { countProblemTitles } from "./countProblemTitles";
+import { firstWholeGroups } from "./firstWholeGroups";
+import type { LibraryHealthReader } from "./LibraryHealthReader";
+import { readUnreadableFiles } from "./readUnreadableFiles";
 
 const SHOWN = 100;
 
-const WATCHED_KINDS = ['movies', 'shows', 'anime'];
+const WATCHED_KINDS = ["movies", "shows", "anime"];
 
 /**
  * Builds the reader of what is wrong in this server's films and series: titles the catalogue never
@@ -50,7 +50,7 @@ const createLibraryHealthReader =
     };
 
     const listOf = (
-      rows: readonly Omit<HealthItem, 'group'>[],
+      rows: readonly Omit<HealthItem, "group">[],
       total = rows.length,
     ): HealthList => ({
       total,
@@ -67,7 +67,7 @@ const createLibraryHealthReader =
             and(
               topLevel,
               isNull(mediaItem.seriesId),
-              or(isNull(mediaItem.externalId), eq(mediaItem.externalId, '')),
+              or(isNull(mediaItem.externalId), eq(mediaItem.externalId, "")),
             ),
           ),
         db
@@ -82,7 +82,7 @@ const createLibraryHealthReader =
           .innerJoin(library, eq(library.id, series.libraryId))
           .where(
             and(
-              or(isNull(series.externalId), eq(series.externalId, '')),
+              or(isNull(series.externalId), eq(series.externalId, "")),
               inArray(library.kind, WATCHED_KINDS),
               hasSomethingStillThere(db),
             ),
@@ -158,7 +158,7 @@ const createLibraryHealthReader =
         items: duplicateRows
           .map((row) => ({ ...row, group: duplicated.get(row.id) ?? null }))
           .toSorted(
-            (a, b) => (a.group ?? '').localeCompare(b.group ?? '') || a.path.localeCompare(b.path),
+            (a, b) => (a.group ?? "").localeCompare(b.group ?? "") || a.path.localeCompare(b.path),
           ),
       },
       unreadable: listOf(

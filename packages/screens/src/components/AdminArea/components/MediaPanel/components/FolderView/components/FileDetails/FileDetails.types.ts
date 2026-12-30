@@ -1,5 +1,5 @@
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { LibraryEntry } from '@ValenceContracts/schemas/LibraryFiles';
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { LibraryEntry } from "@ValenceContracts/schemas/LibraryFiles";
 
 type FileDetailsProps = {
   kind: LibraryKind | null;

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type DialogTitleProps = {
   title: string;
@@ -7,7 +7,7 @@ type DialogTitleProps = {
   icon?: ReactNode;
   below?: ReactNode;
   children?: ReactNode;
-  size?: 'default' | 'compact';
+  size?: "default" | "compact";
   className?: string;
 };
 

@@ -1,70 +1,70 @@
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
-import { useEffect, useMemo, useState } from 'react';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { REENCODE_CODECS, REENCODE_CONTAINERS } from '@ValenceContracts/schemas/Reencode';
-import { readBitrate } from '@ValenceScreens/admin/readBitrate';
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import { CODEC_NAMES } from '@ValenceCore/functions/renditionLabel';
-import { describeCodecTrade } from '@ValenceCore/functions/describeCodecTrade';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { judgeFreeSpace } from '@ValenceCore/functions/judgeFreeSpace';
-import { Choice } from '@ValenceScreens/components/Choice/Choice';
-import { FileGroup } from './components/FileGroup/FileGroup';
-import { groupIntoThings } from './groupIntoThings';
-import { useWeighing } from './useWeighing';
-import { describeSaving } from '@ValenceScreens/components/AdminArea/components/EncodingPanel/describeSaving';
-import { isLargerThan } from '@ValenceScreens/components/AdminArea/components/EncodingPanel/isLargerThan';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { useEffect, useMemo, useState } from "react";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { REENCODE_CODECS, REENCODE_CONTAINERS } from "@ValenceContracts/schemas/Reencode";
+import { readBitrate } from "@ValenceScreens/admin/readBitrate";
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import { CODEC_NAMES } from "@ValenceCore/functions/renditionLabel";
+import { describeCodecTrade } from "@ValenceCore/functions/describeCodecTrade";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { judgeFreeSpace } from "@ValenceCore/functions/judgeFreeSpace";
+import { Choice } from "@ValenceScreens/components/Choice/Choice";
+import { FileGroup } from "./components/FileGroup/FileGroup";
+import { groupIntoThings } from "./groupIntoThings";
+import { useWeighing } from "./useWeighing";
+import { describeSaving } from "@ValenceScreens/components/AdminArea/components/EncodingPanel/describeSaving";
+import { isLargerThan } from "@ValenceScreens/components/AdminArea/components/EncodingPanel/isLargerThan";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type {
   ReencodeCodec,
   ReencodeContainer,
   ReencodeMode,
   ReencodePlacement,
   ReencodeSettings,
-} from '@ValenceContracts/schemas/Reencode';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import type { ReencodeDialogProps } from './ReencodeDialog.types';
+} from "@ValenceContracts/schemas/Reencode";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import type { ReencodeDialogProps } from "./ReencodeDialog.types";
 
 const NOTHING_CHOSEN: readonly MediaSummary[] = [];
 
 const MODES: readonly { id: ReencodeMode; label: string }[] = [
-  { id: 'replace', label: t('common.replace') },
-  { id: 'keep', label: t('screens.reencodeDialog.keepAlongside') },
-  { id: 'audioOnly', label: t('common.audioOnly') },
+  { id: "replace", label: t("common.replace") },
+  { id: "keep", label: t("screens.reencodeDialog.keepAlongside") },
+  { id: "audioOnly", label: t("common.audioOnly") },
 ];
 
 const MODE_MEANINGS: Record<ReencodeMode, string> = {
-  replace: t('screens.reencodeDialog.freesDiskTheOriginalIsKept'),
-  keep: t('screens.reencodeDialog.costsDiskAndBuysAHousehold'),
-  audioOnly: t('screens.reencodeDialog.thePictureIsCopiedUntouchedAnd'),
+  replace: t("screens.reencodeDialog.freesDiskTheOriginalIsKept"),
+  keep: t("screens.reencodeDialog.costsDiskAndBuysAHousehold"),
+  audioOnly: t("screens.reencodeDialog.thePictureIsCopiedUntouchedAnd"),
 };
 
-const SECTION = 'text-xs font-medium text-muted';
+const SECTION = "text-xs font-medium text-muted";
 
-const AS_IT_WAS = 'original';
+const AS_IT_WAS = "original";
 
 const CONTAINER_CHOICES = [
-  { id: AS_IT_WAS, label: t('screens.reencodeDialog.asTheOriginalIs') },
+  { id: AS_IT_WAS, label: t("screens.reencodeDialog.asTheOriginalIs") },
   ...REENCODE_CONTAINERS.map((container) => ({ id: container, label: container.toUpperCase() })),
 ];
 
 const PLACEMENT_CHOICES: readonly { id: ReencodePlacement; label: string }[] = [
-  { id: 'hidden', label: t('screens.reencodeDialog.inValencesOwnFolder') },
-  { id: 'beside', label: t('screens.reencodeDialog.besideTheOriginal') },
+  { id: "hidden", label: t("screens.reencodeDialog.inValencesOwnFolder") },
+  { id: "beside", label: t("screens.reencodeDialog.besideTheOriginal") },
 ];
 
 /**
@@ -114,30 +114,30 @@ const ReencodeDialog = ({
   onStart,
   onClose,
 }: ReencodeDialogProps) => {
-  const [mode, setMode] = useState<ReencodeMode>('replace');
-  const [quality, setQuality] = useState<QualityStepId>('1080p');
-  const [videoCodec, setVideoCodec] = useState<ReencodeCodec>('hevc');
+  const [mode, setMode] = useState<ReencodeMode>("replace");
+  const [quality, setQuality] = useState<QualityStepId>("1080p");
+  const [videoCodec, setVideoCodec] = useState<ReencodeCodec>("hevc");
   const [compressesAudio, setCompressesAudio] = useState(false);
   const [container, setContainer] = useState<ReencodeContainer | null>(null);
-  const [placement, setPlacement] = useState<ReencodePlacement>('hidden');
-  const [ceiling, setCeiling] = useState('');
-  const [largerThan, setLargerThan] = useState('');
-  const [search, setSearch] = useState('');
+  const [placement, setPlacement] = useState<ReencodePlacement>("hidden");
+  const [ceiling, setCeiling] = useState("");
+  const [largerThan, setLargerThan] = useState("");
+  const [search, setSearch] = useState("");
   const [libraryId, setLibraryId] = useState<string | null>(null);
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const [isConfirming, setIsConfirming] = useState(false);
   const [isStarting, setIsStarting] = useState(false);
 
   const ceilingRead = readBitrate(ceiling);
-  const ceilingKbps = ceilingRead.kind === 'kbps' ? ceilingRead.kbps : null;
+  const ceilingKbps = ceilingRead.kind === "kbps" ? ceilingRead.kbps : null;
 
   const settings = useMemo<ReencodeSettings>(
     () => ({
       mode,
-      quality: mode === 'audioOnly' ? null : quality,
-      videoCodec: mode === 'audioOnly' ? null : videoCodec,
-      audio: mode === 'audioOnly' || compressesAudio ? 'compress' : 'keep',
-      ...(mode !== 'keep'
+      quality: mode === "audioOnly" ? null : quality,
+      videoCodec: mode === "audioOnly" ? null : videoCodec,
+      audio: mode === "audioOnly" || compressesAudio ? "compress" : "keep",
+      ...(mode !== "keep"
         ? {}
         : {
             placement,
@@ -148,7 +148,7 @@ const ReencodeDialog = ({
     [mode, quality, videoCodec, compressesAudio, placement, container, ceilingKbps],
   );
 
-  const threshold = largerThan.trim() === '' ? null : Number(largerThan);
+  const threshold = largerThan.trim() === "" ? null : Number(largerThan);
 
   const looking = libraryId ?? libraries[0]?.id ?? null;
 
@@ -177,7 +177,7 @@ const ReencodeDialog = ({
   useEffect(() => {
     if (!isOpen) {
       setChosen(new Set());
-      setSearch('');
+      setSearch("");
       setLibraryId(null);
 
       return;
@@ -239,7 +239,7 @@ const ReencodeDialog = ({
 
   return (
     <Dialog
-      label={t('common.reEncodeMedia')}
+      label={t("common.reEncodeMedia")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -247,23 +247,23 @@ const ReencodeDialog = ({
         }
       }}
     >
-      <DialogHeader close closeLabel={t('common.close')}>
-        <DialogTitle>{t('common.reEncodeMedia')}</DialogTitle>
-        <DialogSubtitle>{t('screens.reencodeDialog.nothingStartsUntilYouPressThe')}</DialogSubtitle>
+      <DialogHeader close closeLabel={t("common.close")}>
+        <DialogTitle>{t("common.reEncodeMedia")}</DialogTitle>
+        <DialogSubtitle>{t("screens.reencodeDialog.nothingStartsUntilYouPressThe")}</DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-6">
           <fieldset className="flex flex-col gap-3">
-            <legend className={SECTION}>{t('screens.reencodeDialog.whatToWorkOn')}</legend>
+            <legend className={SECTION}>{t("screens.reencodeDialog.whatToWorkOn")}</legend>
 
             {libraries.length < 2 ? null : (
               <ToggleGroup
-                label={t('common.library')}
+                label={t("common.library")}
                 size="sm"
-                value={looking ?? ''}
+                value={looking ?? ""}
                 onValueChange={(next) => {
-                  if (next !== '') {
+                  if (next !== "") {
                     setLibraryId(next);
                   }
                 }}
@@ -277,22 +277,22 @@ const ReencodeDialog = ({
             )}
 
             <div className="flex flex-wrap items-end gap-3">
-              <Field label={t('common.findATitle')} className="min-w-0 flex-1">
+              <Field label={t("common.findATitle")} className="min-w-0 flex-1">
                 <Input
                   size="sm"
                   type="search"
-                  placeholder={t('screens.reencodeDialog.anyTitle')}
+                  placeholder={t("screens.reencodeDialog.anyTitle")}
                   value={search}
                   onValueChange={setSearch}
                 />
               </Field>
 
-              <Field label={t('screens.reencodeDialog.largerThanGB')} className="w-36">
+              <Field label={t("screens.reencodeDialog.largerThanGB")} className="w-36">
                 <Input
                   size="sm"
                   type="number"
                   min={0}
-                  placeholder={t('common.anySize')}
+                  placeholder={t("common.anySize")}
                   value={largerThan}
                   onValueChange={setLargerThan}
                 />
@@ -301,15 +301,15 @@ const ReencodeDialog = ({
 
             {media.length === 0 ? (
               <p className="text-sm text-muted">
-                {t('screens.reencodeDialog.nothingHasBeenScannedYet')}
+                {t("screens.reencodeDialog.nothingHasBeenScannedYet")}
               </p>
             ) : (
               <>
                 <Checkbox
                   label={
                     chosenElsewhere === 0
-                      ? t('screens.reencodeDialog.everythingShown', { count: shown.length })
-                      : t('screens.reencodeDialog.everythingShownChosenElsewhere', {
+                      ? t("screens.reencodeDialog.everythingShown", { count: shown.length })
+                      : t("screens.reencodeDialog.everythingShownChosenElsewhere", {
                           chosenElsewhere: chosenElsewhere.toString(),
                           count: shown.length,
                         })
@@ -334,7 +334,7 @@ const ReencodeDialog = ({
 
                   {groups.length === 0 ? (
                     <li className="px-2 py-3 text-sm text-muted">
-                      {t('common.nothingMatchesThat')}
+                      {t("common.nothingMatchesThat")}
                     </li>
                   ) : null}
                 </ul>
@@ -343,15 +343,15 @@ const ReencodeDialog = ({
           </fieldset>
 
           <fieldset className="flex flex-col gap-3">
-            <legend className={SECTION}>{t('screens.reencodeDialog.whatToDoWithThem')}</legend>
+            <legend className={SECTION}>{t("screens.reencodeDialog.whatToDoWithThem")}</legend>
 
             <ToggleGroup
-              label={t('screens.reencodeDialog.whatToDoWithTheEncode')}
+              label={t("screens.reencodeDialog.whatToDoWithTheEncode")}
               size="sm"
               value={mode}
               onValueChange={(id) => {
-                if (id !== '') {
-                  setMode(MODES.find((one) => one.id === id)?.id ?? 'replace');
+                if (id !== "") {
+                  setMode(MODES.find((one) => one.id === id)?.id ?? "replace");
                 }
               }}
             >
@@ -366,19 +366,19 @@ const ReencodeDialog = ({
               {MODE_MEANINGS[mode]}
             </p>
 
-            {mode === 'audioOnly' ? null : (
+            {mode === "audioOnly" ? null : (
               <div className="flex flex-col gap-2 rounded-lg border border-line bg-wash px-3 py-2">
                 <Choice
-                  label={t('common.quality')}
+                  label={t("common.quality")}
                   value={quality}
                   options={QUALITY_STEPS.map((step) => ({ id: step.id, label: step.label }))}
                   onSelect={(id) => {
-                    setQuality(QUALITY_STEPS.find((step) => step.id === id)?.id ?? '1080p');
+                    setQuality(QUALITY_STEPS.find((step) => step.id === id)?.id ?? "1080p");
                   }}
                 />
 
                 <Choice
-                  label={t('screens.reencodeDialog.codec')}
+                  label={t("screens.reencodeDialog.codec")}
                   value={videoCodec}
                   options={REENCODE_CODECS.map((codec) => ({
                     id: codec,
@@ -386,22 +386,22 @@ const ReencodeDialog = ({
                     detail: describeCodecTrade(codec),
                   }))}
                   onSelect={(id) => {
-                    setVideoCodec(REENCODE_CODECS.find((one) => one === id) ?? 'hevc');
+                    setVideoCodec(REENCODE_CODECS.find((one) => one === id) ?? "hevc");
                   }}
                 />
               </div>
             )}
 
-            {mode === 'audioOnly' ? null : (
+            {mode === "audioOnly" ? null : (
               <p className="font-body text-[0.8125rem] leading-snug text-muted">
                 {describeCodecTrade(videoCodec)}
               </p>
             )}
 
-            {mode === 'keep' ? (
+            {mode === "keep" ? (
               <div className="flex flex-col gap-2 rounded-lg border border-line bg-wash px-3 py-2">
                 <Choice
-                  label={t('screens.adminArea.preTranscodingCard.container')}
+                  label={t("screens.adminArea.preTranscodingCard.container")}
                   value={container ?? AS_IT_WAS}
                   options={CONTAINER_CHOICES}
                   onSelect={(id) => {
@@ -410,22 +410,22 @@ const ReencodeDialog = ({
                 />
 
                 <Choice
-                  label={t('screens.reencodeDialog.whereItIsKept')}
+                  label={t("screens.reencodeDialog.whereItIsKept")}
                   value={placement}
                   options={PLACEMENT_CHOICES}
                   onSelect={(id) => {
-                    setPlacement(id === 'beside' ? 'beside' : 'hidden');
+                    setPlacement(id === "beside" ? "beside" : "hidden");
                   }}
                 />
 
                 <Field
-                  label={t('screens.adminArea.preTranscodingCard.bitrateCeiling')}
+                  label={t("screens.adminArea.preTranscodingCard.bitrateCeiling")}
                   description={t(
-                    'screens.adminArea.preTranscodingCard.inKilobitsASecondLeaveEmpty',
+                    "screens.adminArea.preTranscodingCard.inKilobitsASecondLeaveEmpty",
                   )}
                   error={
-                    ceilingRead.kind === 'invalid'
-                      ? t('screens.adminArea.preTranscodingCard.aWholeNumberFrom100')
+                    ceilingRead.kind === "invalid"
+                      ? t("screens.adminArea.preTranscodingCard.aWholeNumberFrom100")
                       : undefined
                   }
                 >
@@ -433,7 +433,7 @@ const ReencodeDialog = ({
                     size="sm"
                     type="number"
                     min={100}
-                    placeholder={t('common.noBitrateCeiling')}
+                    placeholder={t("common.noBitrateCeiling")}
                     value={ceiling}
                     onValueChange={setCeiling}
                   />
@@ -441,11 +441,11 @@ const ReencodeDialog = ({
               </div>
             ) : null}
 
-            {mode === 'audioOnly' ? null : (
+            {mode === "audioOnly" ? null : (
               <Switch
                 look="row"
-                label={t('screens.reencodeDialog.compressTheLosslessAudioToo')}
-                description={t('screens.reencodeDialog.aTrueHDOrDTSHDTrack')}
+                label={t("screens.reencodeDialog.compressTheLosslessAudioToo")}
+                description={t("screens.reencodeDialog.aTrueHDOrDTSHDTrack")}
                 checked={compressesAudio}
                 onCheckedChange={setCompressesAudio}
               />
@@ -454,7 +454,7 @@ const ReencodeDialog = ({
 
           {estimate === null || ids.length === 0 ? null : (
             <fieldset className="flex flex-col gap-3">
-              <legend className={SECTION}>{t('screens.reencodeDialog.whatThatCosts')}</legend>
+              <legend className={SECTION}>{t("screens.reencodeDialog.whatThatCosts")}</legend>
 
               <div className="flex flex-col gap-1 rounded-lg border border-line bg-wash p-3">
                 <span className="text-sm text-text">
@@ -470,34 +470,34 @@ const ReencodeDialog = ({
                 <span className="font-body text-xs text-muted">
                   {estimate.freeBytes === null
                     ? estimate.committedBytes === 0
-                      ? t('screens.reencodeDialog.freeSpaceCouldNotBeRead')
-                      : t('screens.reencodeDialog.freeSpaceCouldNotBeReadAndCommitted', {
+                      ? t("screens.reencodeDialog.freeSpaceCouldNotBeRead")
+                      : t("screens.reencodeDialog.freeSpaceCouldNotBeReadAndCommitted", {
                           committed: formatBytes(estimate.committedBytes),
                         })
                     : estimate.committedBytes === 0
-                      ? t('screens.reencodeDialog.freeBytesFree', {
+                      ? t("screens.reencodeDialog.freeBytesFree", {
                           free: formatBytes(estimate.freeBytes),
                         })
-                      : t('screens.reencodeDialog.freeBytesFreeAndCommitted', {
+                      : t("screens.reencodeDialog.freeBytesFreeAndCommitted", {
                           free: formatBytes(estimate.freeBytes),
                           committed: formatBytes(estimate.committedBytes),
                         })}
                 </span>
               </div>
 
-              {room === 'willNotFit' ? (
-                <Alert title={t('screens.reencodeDialog.thereIsNotEnoughRoom')} tone="error">
-                  {t('screens.reencodeDialog.fillingAMediaServerDiskTakes')}
+              {room === "willNotFit" ? (
+                <Alert title={t("screens.reencodeDialog.thereIsNotEnoughRoom")} tone="error">
+                  {t("screens.reencodeDialog.fillingAMediaServerDiskTakes")}
                 </Alert>
-              ) : room === 'tight' ? (
-                <Alert title={t('screens.reencodeDialog.thisWouldUseMostOfWhat')} tone="warning">
-                  {t('screens.reencodeDialog.everyEncodeWaitingToBeJudged')}
+              ) : room === "tight" ? (
+                <Alert title={t("screens.reencodeDialog.thisWouldUseMostOfWhat")} tone="warning">
+                  {t("screens.reencodeDialog.everyEncodeWaitingToBeJudged")}
                 </Alert>
               ) : null}
 
               {isFull ? (
-                <Alert title={t('screens.reencodeDialog.theQueueIsPaused')} tone="warning">
-                  {t('screens.reencodeDialog.awaitingReviewEncodesAreAlreadyWaitingTo', {
+                <Alert title={t("screens.reencodeDialog.theQueueIsPaused")} tone="warning">
+                  {t("screens.reencodeDialog.awaitingReviewEncodesAreAlreadyWaitingTo", {
                     awaitingReview: estimate.awaitingReview.toString(),
                   })}
                 </Alert>
@@ -505,11 +505,11 @@ const ReencodeDialog = ({
 
               {refusedCount === 0 ? null : (
                 <Alert
-                  title={t('screens.reencodeDialog.refusedCountOfTheseWillBeTurned', {
+                  title={t("screens.reencodeDialog.refusedCountOfTheseWillBeTurned", {
                     refusedCount: refusedCount.toString(),
                   })}
                 >
-                  {t('screens.reencodeDialog.theReasonIsWrittenUnderEach')}
+                  {t("screens.reencodeDialog.theReasonIsWrittenUnderEach")}
                 </Alert>
               )}
             </fieldset>
@@ -518,20 +518,20 @@ const ReencodeDialog = ({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
           label:
             acceptedCount <= 0
-              ? t('screens.reencodeDialog.chooseSomethingFirst')
-              : mode === 'keep'
-                ? t('screens.reencodeDialog.keepAcceptedCountAlongside', {
+              ? t("screens.reencodeDialog.chooseSomethingFirst")
+              : mode === "keep"
+                ? t("screens.reencodeDialog.keepAcceptedCountAlongside", {
                     acceptedCount: acceptedCount.toString(),
                   })
-                : t('screens.reencodeDialog.count.reEncode', { count: acceptedCount }),
+                : t("screens.reencodeDialog.count.reEncode", { count: acceptedCount }),
           loading: isWeighing || isStarting,
-          disabled: acceptedCount <= 0 || room === 'willNotFit' || ceilingRead.kind === 'invalid',
+          disabled: acceptedCount <= 0 || room === "willNotFit" || ceilingRead.kind === "invalid",
           onChoose: () => {
-            if (mode === 'keep') {
+            if (mode === "keep") {
               void start();
 
               return;
@@ -551,10 +551,10 @@ const ReencodeDialog = ({
         }}
         destructive
         busy={isStarting}
-        dismissLabel={t('common.cancel')}
-        title={t('screens.reencodeDialog.reEncodeCountFiles', { count: acceptedCount })}
-        detail={t('screens.reencodeDialog.eachOriginalIsKeptUntilYou')}
-        confirmLabel={t('common.addToQueue')}
+        dismissLabel={t("common.cancel")}
+        title={t("screens.reencodeDialog.reEncodeCountFiles", { count: acceptedCount })}
+        detail={t("screens.reencodeDialog.eachOriginalIsKeptUntilYou")}
+        confirmLabel={t("common.addToQueue")}
         onConfirm={() => {
           void start();
         }}
@@ -563,6 +563,6 @@ const ReencodeDialog = ({
   );
 };
 
-ReencodeDialog.displayName = 'ReencodeDialog';
+ReencodeDialog.displayName = "ReencodeDialog";
 
 export { ReencodeDialog };

@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
+import { useEffect, useRef, useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Pagination } from "@ValenceLabs/core/components/Pagination/Pagination";
 
-const SLIDES = ['Arrival', 'Dune: Part Two', 'Blade Runner 2049', 'Sicario'];
+const SLIDES = ["Arrival", "Dune: Part Two", "Blade Runner 2049", "Sicario"];
 const SLIDE_MS = 6000;
 
 const Hero = () => {
@@ -55,7 +55,7 @@ const Hero = () => {
     </div>
   );
 };
-Hero.displayName = 'Hero';
+Hero.displayName = "Hero";
 
 const ROWS = 240;
 const PER = 25;
@@ -81,7 +81,7 @@ const Table = () => {
     </div>
   );
 };
-Table.displayName = 'Table';
+Table.displayName = "Table";
 
 const DotsSection = () => {
   const [page, setPage] = useState(1);
@@ -99,7 +99,7 @@ const DotsSection = () => {
     </Section>
   );
 };
-DotsSection.displayName = 'DotsSection';
+DotsSection.displayName = "DotsSection";
 
 const ArrowsSection = () => (
   <Section
@@ -111,7 +111,7 @@ const ArrowsSection = () => (
     </Demo>
   </Section>
 );
-ArrowsSection.displayName = 'ArrowsSection';
+ArrowsSection.displayName = "ArrowsSection";
 
 const PaginationPage = () => (
   <>
@@ -119,6 +119,6 @@ const PaginationPage = () => (
     <ArrowsSection />
   </>
 );
-PaginationPage.displayName = 'PaginationPage';
+PaginationPage.displayName = "PaginationPage";
 
 export { PaginationPage };

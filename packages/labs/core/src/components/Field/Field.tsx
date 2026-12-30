@@ -1,21 +1,21 @@
-import { Field as BaseField } from '@base-ui/react/field';
-import type { SchemaOutcome } from '@ValenceLabs/core/components/Form/StandardSchema';
-import type { FieldProps, ValidityKey } from './Field.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { fieldLabelStyles } from '@ValenceLabs/core/components/Field/fieldLabelStyles';
-import { fieldNoteStyles } from '@ValenceLabs/core/components/Field/fieldNoteStyles';
-import { fieldOptionalStyles } from '@ValenceLabs/core/components/Field/fieldOptionalStyles';
+import { Field as BaseField } from "@base-ui/react/field";
+import type { SchemaOutcome } from "@ValenceLabs/core/components/Form/StandardSchema";
+import type { FieldProps, ValidityKey } from "./Field.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { fieldLabelStyles } from "@ValenceLabs/core/components/Field/fieldLabelStyles";
+import { fieldNoteStyles } from "@ValenceLabs/core/components/Field/fieldNoteStyles";
+import { fieldOptionalStyles } from "@ValenceLabs/core/components/Field/fieldOptionalStyles";
 
 const KEYS: readonly ValidityKey[] = [
-  'valueMissing',
-  'typeMismatch',
-  'patternMismatch',
-  'tooShort',
-  'tooLong',
-  'rangeUnderflow',
-  'rangeOverflow',
-  'stepMismatch',
-  'badInput',
+  "valueMissing",
+  "typeMismatch",
+  "patternMismatch",
+  "tooShort",
+  "tooLong",
+  "rangeUnderflow",
+  "rangeOverflow",
+  "stepMismatch",
+  "badInput",
 ];
 
 const messagesOf = (outcome: SchemaOutcome) =>
@@ -39,11 +39,11 @@ const Field = ({
   invalid,
   ...rest
 }: FieldProps) => {
-  const check: FieldProps['validate'] =
+  const check: FieldProps["validate"] =
     schema === undefined
       ? validate
       : (value, all) => {
-          const outcome = schema['~standard'].validate(value);
+          const outcome = schema["~standard"].validate(value);
           const rest = () => (validate === undefined ? null : validate(value, all));
           return outcome instanceof Promise
             ? outcome.then((o) => messagesOf(o) ?? rest())
@@ -54,7 +54,7 @@ const Field = ({
       {...rest}
       {...(check === undefined ? {} : { validate: check })}
       invalid={invalid ?? (error === undefined ? undefined : true)}
-      className={cn('group/field v-field flex min-w-0 flex-col gap-1.5', className)}
+      className={cn("group/field v-field flex min-w-0 flex-col gap-1.5", className)}
     >
       <div
         className="flex min-h-5 items-center gap-2 data-hidden:absolute data-hidden:size-px data-hidden:overflow-hidden data-hidden:[clip-path:inset(50%)] data-hidden:whitespace-nowrap"
@@ -99,6 +99,6 @@ const Field = ({
     </BaseField.Root>
   );
 };
-Field.displayName = 'Field';
+Field.displayName = "Field";
 
 export { Field };

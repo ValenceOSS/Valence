@@ -1,4 +1,4 @@
-type TapZone = 'back' | 'middle' | 'forward';
+type TapZone = "back" | "middle" | "forward";
 
 /**
  * Which part of the picture a tap landed in: the left edge goes back, the right edge goes forward,
@@ -9,7 +9,7 @@ type TapZone = 'back' | 'middle' | 'forward';
  * @returns The part of the picture tapped.
  */
 const tapZoneOf = (across: number, edge: number): TapZone =>
-  across <= edge ? 'back' : across >= 1 - edge ? 'forward' : 'middle';
+  across <= edge ? "back" : across >= 1 - edge ? "forward" : "middle";
 
 export type { TapZone };
 

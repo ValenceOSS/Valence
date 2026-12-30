@@ -1,21 +1,21 @@
-import { Input as BaseInput } from '@base-ui/react/input';
-import { useRowSize } from '@ValenceLabs/core/components/ListRow/useRowSize';
-import { useId, useState } from 'react';
-import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/useInputGroup';
-import { useRestrict } from './useRestrict';
-import type { InputProps } from './Input.types';
-import { assignRef } from '@ValenceLabs/core/functions/assignRef';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { inputControlStyles } from './inputControlStyles';
-import { inputIconStyles } from './inputIconStyles';
-import { inputStyles } from './inputStyles';
-import './input.css';
+import { Input as BaseInput } from "@base-ui/react/input";
+import { useRowSize } from "@ValenceLabs/core/components/ListRow/useRowSize";
+import { useId, useState } from "react";
+import { useInputGroup } from "@ValenceLabs/core/components/InputGroup/useInputGroup";
+import { useRestrict } from "./useRestrict";
+import type { InputProps } from "./Input.types";
+import { assignRef } from "@ValenceLabs/core/functions/assignRef";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { inputControlStyles } from "./inputControlStyles";
+import { inputIconStyles } from "./inputIconStyles";
+import { inputStyles } from "./inputStyles";
+import "./input.css";
 
 /** A single line of text at Button's heights and corners: a box, a bare underline, or nothing at all inside a box drawn by something else. */
 const Input = ({
   size: sizeProp,
   shape: shapeProp,
-  look = 'box',
+  look = "box",
   shadow = false,
   allow,
   fit = false,
@@ -27,8 +27,8 @@ const Input = ({
   ...rest
 }: InputProps) => {
   const group = useInputGroup();
-  const size = useRowSize(sizeProp ?? group?.size ?? 'md');
-  const shape = shapeProp ?? group?.shape ?? 'rounded';
+  const size = useRowSize(sizeProp ?? group?.size ?? "md");
+  const shape = shapeProp ?? group?.shape ?? "rounded";
   const unitId = useId();
   const [control, setControl] = useState<HTMLInputElement | null>(null);
   useRestrict(control, { allow, min: rest.min, max: rest.max });
@@ -53,7 +53,7 @@ const Input = ({
         className={inputControlStyles()}
         {...(unit === undefined
           ? {}
-          : { 'aria-describedby': [props['aria-describedby'], unitId].filter(Boolean).join(' ') })}
+          : { "aria-describedby": [props["aria-describedby"], unitId].filter(Boolean).join(" ") })}
         spellCheck={code ? false : props.spellCheck}
       />
       {unit === undefined ? null : (
@@ -69,6 +69,6 @@ const Input = ({
     </span>
   );
 };
-Input.displayName = 'Input';
+Input.displayName = "Input";
 
 export { Input };

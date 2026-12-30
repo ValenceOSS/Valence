@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { joinMediaRequest } from '@ValenceClient/requests/fetchMediaRequests';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { joinMediaRequest } from "@ValenceClient/requests/fetchMediaRequests";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Adds whoever is looking to a request somebody else made, and reads the requests again once it
@@ -27,10 +27,10 @@ const useJoinTheRequest = (): {
       await cache.invalidateQueries({ queryKey: requestsQueries.key });
 
       return (
-        sent.refusal?.message ?? (sent.value === null ? t('common.thatCouldNotBeRequested') : null)
+        sent.refusal?.message ?? (sent.value === null ? t("common.thatCouldNotBeRequested") : null)
       );
     } catch {
-      return t('common.thatCouldNotBeRequested');
+      return t("common.thatCouldNotBeRequested");
     } finally {
       setIsJoining(false);
     }

@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { aStillPlatform } from '@ValenceClient/platform/aStillPlatform';
-import { installPlatform, platformIfAny } from '@ValenceClient/platform/installPlatform';
-import { answerShowcaseFetches } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/answerShowcaseFetches';
-import type { ShowcaseScopeProps } from './ShowcaseScope.types';
+import { useState } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { aStillPlatform } from "@ValenceClient/platform/aStillPlatform";
+import { installPlatform, platformIfAny } from "@ValenceClient/platform/installPlatform";
+import { answerShowcaseFetches } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/answerShowcaseFetches";
+import type { ShowcaseScopeProps } from "./ShowcaseScope.types";
 
 /**
  * Lets the app's own components draw on the landing, with nothing behind them: a platform that keeps
@@ -32,6 +32,6 @@ const ShowcaseScope = ({ seed, children }: ShowcaseScopeProps) => {
   return <QueryClientProvider client={cache}>{children}</QueryClientProvider>;
 };
 
-ShowcaseScope.displayName = 'ShowcaseScope';
+ShowcaseScope.displayName = "ShowcaseScope";
 
 export { ShowcaseScope };

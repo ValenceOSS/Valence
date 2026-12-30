@@ -1,20 +1,20 @@
-import { StyleSheet, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ADetailRowProps } from './ADetailRow.types';
+import { StyleSheet, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ADetailRowProps } from "./ADetailRow.types";
 
 const styles = StyleSheet.create({
   between: { flex: 1 },
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 12,
     paddingHorizontal: 16,
     paddingVertical: 13,
   },
-  value: { alignItems: 'center', flexDirection: 'row', flexShrink: 1, gap: 6 },
+  value: { alignItems: "center", flexDirection: "row", flexShrink: 1, gap: 6 },
 });
 
 /**
@@ -52,6 +52,6 @@ const ADetailRow = ({ label, value, before, icon, onPress }: ADetailRowProps) =>
   );
 };
 
-ADetailRow.displayName = 'ADetailRow';
+ADetailRow.displayName = "ADetailRow";
 
 export { ADetailRow };

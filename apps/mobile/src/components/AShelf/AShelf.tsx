@@ -1,11 +1,11 @@
-import { Children, isValidElement } from 'react';
-import { StyleSheet, View } from 'react-native';
-import type { ReactNode } from 'react';
-import { AShelfRow } from '@ValenceMobile/components/AShelf/components/AShelfRow/AShelfRow';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import type { AShelfProps } from './AShelf.types';
-import { t } from '@ValenceI18n/t';
+import { Children, isValidElement } from "react";
+import { StyleSheet, View } from "react-native";
+import type { ReactNode } from "react";
+import { AShelfRow } from "@ValenceMobile/components/AShelf/components/AShelfRow/AShelfRow";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import type { AShelfProps } from "./AShelf.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The key a card on a shelf is drawn under: the one it was given, or its place where it has none.
@@ -26,7 +26,7 @@ const keyOfCard = (card: ReactNode, at: number): string =>
 const asItWasHanded = (card: ReactNode): ReactNode => card;
 
 const styles = StyleSheet.create({
-  head: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  head: { alignItems: "center", flexDirection: "row", justifyContent: "space-between" },
   whole: { gap: 10 },
 });
 
@@ -67,10 +67,10 @@ const AShelf = <Item,>(props: AShelfProps<Item>) => (
       {props.onSeeAll === undefined ? null : (
         <Button
           tone="quiet"
-          label={t('phone.aShelf.seeAllTitle', { title: props.title.toLowerCase() })}
+          label={t("phone.aShelf.seeAllTitle", { title: props.title.toLowerCase() })}
           onPress={props.onSeeAll}
         >
-          {t('common.seeAll')}
+          {t("common.seeAll")}
         </Button>
       )}
     </View>
@@ -88,6 +88,6 @@ const AShelf = <Item,>(props: AShelfProps<Item>) => (
   </View>
 );
 
-AShelf.displayName = 'AShelf';
+AShelf.displayName = "AShelf";
 
 export { AShelf };

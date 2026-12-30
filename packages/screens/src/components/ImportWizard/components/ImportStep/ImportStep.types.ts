@@ -1,4 +1,4 @@
-import type { MediaImportRun } from '@ValenceContracts/schemas/MediaImport';
+import type { MediaImportRun } from "@ValenceContracts/schemas/MediaImport";
 
 type ImportStepProps = {
   started: MediaImportRun;

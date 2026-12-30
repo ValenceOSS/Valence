@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { capabilitiesOf } from './capabilitiesOf';
-import { readDefinition } from './readDefinition';
+import { describe, expect, it } from "vitest";
+import { capabilitiesOf } from "./capabilitiesOf";
+import { readDefinition } from "./readDefinition";
 
-describe('capabilitiesOf', () => {
-  it('says what a definition can search, as a Torznab indexer would', () => {
+describe("capabilitiesOf", () => {
+  it("says what a definition can search, as a Torznab indexer would", () => {
     const definition = readDefinition(`id: x
 name: X
 links: [https://x.example/]
@@ -24,11 +24,11 @@ search:
 `);
 
     expect(definition === null ? null : capabilitiesOf(definition)).toEqual({
-      categories: [{ id: 2000, name: 'Movies', subcategories: [] }],
+      categories: [{ id: 2000, name: "Movies", subcategories: [] }],
       modes: [
-        { mode: 'search', parameters: ['q'] },
-        { mode: 'movie', parameters: ['q', 'imdbid'] },
-        { mode: 'music', parameters: [] },
+        { mode: "search", parameters: ["q"] },
+        { mode: "movie", parameters: ["q", "imdbid"] },
+        { mode: "music", parameters: [] },
       ],
       limit: null,
     });

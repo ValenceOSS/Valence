@@ -1,12 +1,12 @@
-import { readAlbumGroup } from '@ValenceServer/requests/musicBrainz/readAlbumGroup';
-import { creditedArtistOf } from '@ValenceServer/requests/musicBrainz/creditedArtistOf';
-import { catalogueAlbumOf } from '@ValenceServer/requests/musicBrainz/catalogueAlbumOf';
-import { releaseGroupCoverUrl } from '@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl';
-import { readTracklists } from '@ValenceServer/requests/musicBrainz/readTracklists';
-import type { Tracklist } from '@ValenceServer/requests/musicBrainz/readTracklists';
-import { withTracklists } from '@ValenceServer/requests/musicBrainz/withTracklists';
-import type { RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { readAlbumGroup } from "@ValenceServer/requests/musicBrainz/readAlbumGroup";
+import { creditedArtistOf } from "@ValenceServer/requests/musicBrainz/creditedArtistOf";
+import { catalogueAlbumOf } from "@ValenceServer/requests/musicBrainz/catalogueAlbumOf";
+import { releaseGroupCoverUrl } from "@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl";
+import { readTracklists } from "@ValenceServer/requests/musicBrainz/readTracklists";
+import type { Tracklist } from "@ValenceServer/requests/musicBrainz/readTracklists";
+import { withTracklists } from "@ValenceServer/requests/musicBrainz/withTracklists";
+import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 /**
  * What MusicBrainz knows of an album that a request for it needs: its title, who it is credited
@@ -45,7 +45,7 @@ const describeAlbumForRequest = async (
     title: album.title,
     year: album.firstReleased === null ? null : Number(album.firstReleased.slice(0, 4)),
     aliases: [],
-    overview: group.disambiguation === '' ? null : group.disambiguation,
+    overview: group.disambiguation === "" ? null : group.disambiguation,
     posterUrl: releaseGroupCoverUrl(album.id, {
       title: album.title,
       artist: creditedArtistOf(group),

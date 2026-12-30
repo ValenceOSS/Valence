@@ -1,6 +1,6 @@
-import type { AudioLike } from '@ValenceClient/music/createMusicPlayer';
-import type { CastClient } from '@ValenceMobile/music/castAudio.types';
-import type { CastableAudio } from './castableAudio.types';
+import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
+import type { CastClient } from "@ValenceMobile/music/castAudio.types";
+import type { CastableAudio } from "./castableAudio.types";
 
 /**
  * The phone's speaker, which a song can be moved off onto a Chromecast and back again without the
@@ -53,7 +53,7 @@ const castableAudio = (
     to.muted = muted;
     to.src = src;
 
-    if (src !== '') {
+    if (src !== "") {
       to.currentTime = currentTime;
     }
 
@@ -61,10 +61,10 @@ const castableAudio = (
       to.lineUp?.(lined.src, lined.volume);
     }
 
-    if (src !== '' && !paused && isPlayingOn) {
+    if (src !== "" && !paused && isPlayingOn) {
       void to.play().catch(() => undefined);
     } else {
-      tell('pause');
+      tell("pause");
     }
   };
 

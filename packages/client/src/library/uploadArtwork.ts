@@ -1,8 +1,8 @@
-import { withFrameQuery } from '@ValenceContracts/functions/withFrameQuery';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import { z } from 'zod';
-import type { ArtworkKind } from '@ValenceContracts/schemas/ArtworkChoice';
-import { t } from '@ValenceI18n/t';
+import { withFrameQuery } from "@ValenceContracts/functions/withFrameQuery";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import { z } from "zod";
+import type { ArtworkKind } from "@ValenceContracts/schemas/ArtworkChoice";
+import { t } from "@ValenceI18n/t";
 
 const AnswerSchema = z.union([
   z.object({ jobId: z.string().nullable() }),
@@ -27,28 +27,28 @@ const uploadArtwork = async (
   const response = await fetch(
     withFrameQuery(`/api/media/${mediaId}/artwork/${kind}/upload`, frame),
     {
-      method: 'PUT',
-      credentials: 'same-origin',
-      headers: { 'content-type': picture.type },
+      method: "PUT",
+      credentials: "same-origin",
+      headers: { "content-type": picture.type },
       body: picture,
     },
   ).catch(() => null);
 
   if (response === null) {
-    return { problem: t('common.theServerCouldNotBeReached') };
+    return { problem: t("common.theServerCouldNotBeReached") };
   }
 
   const answer = AnswerSchema.safeParse(await response.json().catch(() => null));
 
-  if (response.ok && answer.success && 'jobId' in answer.data) {
+  if (response.ok && answer.success && "jobId" in answer.data) {
     return { jobId: answer.data.jobId };
   }
 
   return {
     problem:
-      answer.success && 'error' in answer.data
+      answer.success && "error" in answer.data
         ? answer.data.error
-        : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t("common.theServerAnsweredStatus", { status: response.status.toString() }),
   };
 };
 

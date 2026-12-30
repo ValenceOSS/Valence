@@ -1,5 +1,5 @@
-import { uploadExtensionsFor } from '@ValenceContracts/functions/uploadExtensionsFor';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import { uploadExtensionsFor } from "@ValenceContracts/functions/uploadExtensionsFor";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 /**
  * Whether a file is something a library of a given kind would read, judged by its name: video and
@@ -14,10 +14,10 @@ import type { LibraryKind } from '@ValenceContracts/schemas/Library';
  * @returns Whether the library would read it.
  */
 const isUploadableTo = (kind: LibraryKind, fileName: string): boolean => {
-  const name = fileName.split('/').pop() ?? '';
-  const at = name.lastIndexOf('.');
+  const name = fileName.split("/").pop() ?? "";
+  const at = name.lastIndexOf(".");
 
-  if (name.startsWith('.') || at === -1) {
+  if (name.startsWith(".") || at === -1) {
     return false;
   }
 

@@ -1,5 +1,5 @@
-import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
-import { pathInLibrary } from '@ValenceScreens/components/AdminArea/pathInLibrary';
+import type { UnreadableFile } from "@ValenceContracts/schemas/LibraryHealth";
+import { pathInLibrary } from "@ValenceScreens/components/AdminArea/pathInLibrary";
 
 /**
  * What to call something a scan could not read, the way the list would have named it had it been
@@ -18,7 +18,7 @@ const nameOfUnreadable = (file: UnreadableFile, libraryPath: string | null): str
     return last;
   }
 
-  return inside.length > 1 ? (inside.at(-2) ?? last) : last.replace(/\.[^.]+$/, '');
+  return inside.length > 1 ? (inside.at(-2) ?? last) : last.replace(/\.[^.]+$/, "");
 };
 
 export { nameOfUnreadable };

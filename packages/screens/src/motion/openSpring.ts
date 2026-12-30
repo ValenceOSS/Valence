@@ -1,5 +1,5 @@
 const openSpring = {
-  type: 'spring',
+  type: "spring",
   stiffness: 260,
   damping: 24,
   restDelta: 0.5,

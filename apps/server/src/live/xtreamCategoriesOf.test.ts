@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { xtreamCategoriesOf } from './xtreamCategoriesOf';
+import { describe, expect, it } from "vitest";
+import { xtreamCategoriesOf } from "./xtreamCategoriesOf";
 
 const stream = (id: string, categoryId: string | null, isAdult = false) => ({
   id,
@@ -12,21 +12,21 @@ const stream = (id: string, categoryId: string | null, isAdult = false) => ({
   archiveDays: null,
 });
 
-describe('xtreamCategoriesOf', () => {
-  it('counts the channels in each category and says which hold any for adults, in the provider’s order', () => {
+describe("xtreamCategoriesOf", () => {
+  it("counts the channels in each category and says which hold any for adults, in the provider’s order", () => {
     expect(
       xtreamCategoriesOf({
         categories: [
-          { id: '2', name: 'Sport' },
-          { id: '1', name: 'News' },
-          { id: '9', name: 'Empty' },
+          { id: "2", name: "Sport" },
+          { id: "1", name: "News" },
+          { id: "9", name: "Empty" },
         ],
-        streams: [stream('a', '1'), stream('b', '2'), stream('c', '2', true), stream('d', null)],
+        streams: [stream("a", "1"), stream("b", "2"), stream("c", "2", true), stream("d", null)],
       }),
     ).toStrictEqual([
-      { id: '2', name: 'Sport', channelCount: 2, isAdult: true },
-      { id: '1', name: 'News', channelCount: 1, isAdult: false },
-      { id: '9', name: 'Empty', channelCount: 0, isAdult: false },
+      { id: "2", name: "Sport", channelCount: 2, isAdult: true },
+      { id: "1", name: "News", channelCount: 1, isAdult: false },
+      { id: "9", name: "Empty", channelCount: 0, isAdult: false },
     ]);
   });
 });

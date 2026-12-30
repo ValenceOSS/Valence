@@ -1,4 +1,4 @@
-import type { ServerSettings, SettingsStore } from './ServerSettings';
+import type { ServerSettings, SettingsStore } from "./ServerSettings";
 
 /**
  * The server's settings held in memory, so the routes can be exercised without Postgres.

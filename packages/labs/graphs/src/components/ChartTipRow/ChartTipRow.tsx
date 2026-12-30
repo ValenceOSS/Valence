@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 /** One reading in a chart's tip: what it is, marked in its line's colour, and its value at the end. */
 const ChartTipRow = ({
@@ -20,6 +20,6 @@ const ChartTipRow = ({
     <span className="tabular-nums [unicode-bidi:plaintext]">{children}</span>
   </div>
 );
-ChartTipRow.displayName = 'ChartTipRow';
+ChartTipRow.displayName = "ChartTipRow";
 
 export { ChartTipRow };

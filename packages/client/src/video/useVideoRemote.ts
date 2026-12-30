@@ -1,14 +1,14 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   controlDevice,
   onControlledDevice,
   readControlledDevice,
-} from '@ValenceClient/video/controlledDevice';
-import { sendVideoCommand } from '@ValenceClient/video/videoDevices';
-import { useVideoDevices } from '@ValenceClient/video/useVideoDevices';
-import { whereItHasGot } from '@ValenceClient/video/whereItHasGot';
-import type { ControlledDevice } from '@ValenceClient/video/controlledDevice';
-import type { VideoCommand, VideoNowWatching } from '@ValenceContracts/schemas/VideoRemote';
+} from "@ValenceClient/video/controlledDevice";
+import { sendVideoCommand } from "@ValenceClient/video/videoDevices";
+import { useVideoDevices } from "@ValenceClient/video/useVideoDevices";
+import { whereItHasGot } from "@ValenceClient/video/whereItHasGot";
+import type { ControlledDevice } from "@ValenceClient/video/controlledDevice";
+import type { VideoCommand, VideoNowWatching } from "@ValenceContracts/schemas/VideoRemote";
 
 const TICK_MS = 500;
 

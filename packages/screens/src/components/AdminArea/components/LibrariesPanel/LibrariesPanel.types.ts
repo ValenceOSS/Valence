@@ -1,8 +1,8 @@
-import type { ArrApp } from '@ValenceContracts/schemas/ArrApp';
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
-import type { Job } from '@ValenceClient/admin/fetchAdmin';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { ScanEntry } from '@ValenceScreens/components/AdminArea/scanCoordinator';
+import type { ArrApp } from "@ValenceContracts/schemas/ArrApp";
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
+import type { Job } from "@ValenceClient/admin/fetchAdmin";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { ScanEntry } from "@ValenceScreens/components/AdminArea/scanCoordinator";
 
 type LibrariesPanelProps = {
   profiles?: readonly QualityProfile[];

@@ -1,15 +1,15 @@
-import { useMemo } from 'react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
-import { TITLE_PART_LOOKS } from '@ValenceScreens/requests/TITLE_PART_LOOKS';
-import { SearchButtons } from '@ValenceScreens/components/AdminArea/components/TitlePage/components/SearchButtons/SearchButtons';
-import { FolderLink } from '@ValenceScreens/components/FolderLink/FolderLink';
-import { folderOf } from '@ValenceCore/functions/folderOf';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import type { TitleEpisode } from '@ValenceClient/requests/seasonsOfTitle';
-import type { EpisodeTableProps } from './EpisodeTable.types';
-import { t } from '@ValenceI18n/t';
+import { useMemo } from "react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { TITLE_PART_LOOKS } from "@ValenceScreens/requests/TITLE_PART_LOOKS";
+import { SearchButtons } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/SearchButtons/SearchButtons";
+import { FolderLink } from "@ValenceScreens/components/FolderLink/FolderLink";
+import { folderOf } from "@ValenceCore/functions/folderOf";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { TitleEpisode } from "@ValenceClient/requests/seasonsOfTitle";
+import type { EpisodeTableProps } from "./EpisodeTable.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A season's episodes on a title page, a row each: its number — for anime counted from the first,
@@ -37,8 +37,8 @@ const EpisodeTable = ({
   const columns = useMemo<DataTableColumn<TitleEpisode>[]>(
     () => [
       {
-        id: 'number',
-        header: '#',
+        id: "number",
+        header: "#",
         accessorFn: (episode) => episode.episode,
         cell: ({ row }) => {
           const { aired } = row.original;
@@ -48,9 +48,9 @@ const EpisodeTable = ({
               <span>{row.original.episode}</span>
               {aired === undefined ? null : (
                 <span className="text-xs">
-                  {t('common.searchWhatEpisode', {
-                    season: aired.season.toString().padStart(2, '0'),
-                    episode: aired.episode.toString().padStart(2, '0'),
+                  {t("common.searchWhatEpisode", {
+                    season: aired.season.toString().padStart(2, "0"),
+                    episode: aired.episode.toString().padStart(2, "0"),
                   })}
                 </span>
               )}
@@ -59,8 +59,8 @@ const EpisodeTable = ({
         },
       },
       {
-        id: 'title',
-        header: t('common.episode'),
+        id: "title",
+        header: t("common.episode"),
         accessorFn: (episode) => episode.title,
         cell: ({ row }) => (
           <span className="block max-w-64 truncate text-sm font-medium text-text">
@@ -69,28 +69,28 @@ const EpisodeTable = ({
         ),
       },
       {
-        id: 'aired',
-        header: t('client.library.describeTitleDetails.aired'),
-        accessorFn: (episode) => episode.airDate ?? '',
+        id: "aired",
+        header: t("client.library.describeTitleDetails.aired"),
+        accessorFn: (episode) => episode.airDate ?? "",
         cell: ({ row }) => (
           <span className="whitespace-nowrap text-sm text-muted">
             {row.original.airDate === null
-              ? '—'
+              ? "—"
               : new Date(`${row.original.airDate}T12:00:00Z`).toLocaleDateString(undefined, {
-                  dateStyle: 'medium',
+                  dateStyle: "medium",
                 })}
           </span>
         ),
       },
       {
-        id: 'status',
-        header: t('common.status'),
+        id: "status",
+        header: t("common.status"),
         enableSorting: false,
         cell: ({ row }) => {
           const look = TITLE_PART_LOOKS[row.original.part];
 
           return (
-            <Tooltip label={row.original.problem ?? ''} disabled={row.original.problem === null}>
+            <Tooltip label={row.original.problem ?? ""} disabled={row.original.problem === null}>
               <span
                 tabIndex={row.original.problem === null ? undefined : 0}
                 className="rounded-full outline-none focus-visible:focus-ring"
@@ -104,8 +104,8 @@ const EpisodeTable = ({
         },
       },
       {
-        id: 'file',
-        header: t('screens.adminArea.titlePage.episodeTable.fileName'),
+        id: "file",
+        header: t("screens.adminArea.titlePage.episodeTable.fileName"),
         enableSorting: false,
         cell: ({ row }) => {
           const { path } = row.original;
@@ -115,7 +115,7 @@ const EpisodeTable = ({
           ) : onOpenFolder !== undefined ? (
             <span className="block max-w-52 text-xs">
               <FolderLink
-                shown={path.split('/').at(-1) ?? path}
+                shown={path.split("/").at(-1) ?? path}
                 folder={folderOf(path)}
                 onOpen={onOpenFolder}
               />
@@ -126,7 +126,7 @@ const EpisodeTable = ({
                 tabIndex={0}
                 className="block max-w-52 truncate text-xs text-muted outline-none"
               >
-                {path.split('/').at(-1) ?? path}
+                {path.split("/").at(-1) ?? path}
               </span>
             </Tooltip>
           );
@@ -136,8 +136,8 @@ const EpisodeTable = ({
         ? []
         : [
             {
-              id: 'search',
-              header: '',
+              id: "search",
+              header: "",
               enableSorting: false,
               cell: ({ row }: { row: { original: TitleEpisode } }) => (
                 <SearchButtons
@@ -164,6 +164,6 @@ const EpisodeTable = ({
   );
 };
 
-EpisodeTable.displayName = 'EpisodeTable';
+EpisodeTable.displayName = "EpisodeTable";
 
 export { EpisodeTable };

@@ -1,6 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { useQuery } from "@tanstack/react-query";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 
 /**
  * Whether somebody may ask for a single song: they may ask for music, and the server has a library
@@ -13,7 +13,7 @@ const useMayRequestSongs = (): boolean => {
   const requesting = useQuery(requestsQueries.availability());
 
   return (
-    may('requests.askMusic') &&
+    may("requests.askMusic") &&
     requesting.data?.isEnabled === true &&
     requesting.data.songs === true
   );

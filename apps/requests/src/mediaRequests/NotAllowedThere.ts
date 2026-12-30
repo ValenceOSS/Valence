@@ -1,15 +1,15 @@
-import { MessageError } from '@ValenceI18n/MessageError';
-import { toMessage } from '@ValenceI18n/toMessage';
+import { MessageError } from "@ValenceI18n/MessageError";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 class NotAllowedThere extends MessageError {
   public constructor(folder: string, runningAs: string) {
     super(
-      toMessage('requests.mediaRequests.notAllowedThere.theRequestsServiceRunningAsRunningAs', {
+      toMessage("requests.mediaRequests.notAllowedThere.theRequestsServiceRunningAsRunningAs", {
         runningAs,
         folder,
       }),
     );
-    this.name = 'NotAllowedThere';
+    this.name = "NotAllowedThere";
   }
 }
 

@@ -1,17 +1,17 @@
-import { z } from 'zod';
-import { ReleaseSchema } from './Indexer';
+import { z } from "zod";
+import { ReleaseSchema } from "./Indexer";
 
-const COUR_SOURCES = ['seasons', 'group', 'anilist'] as const;
+const COUR_SOURCES = ["seasons", "group", "anilist"] as const;
 
 const CourSourceSchema = z.enum(COUR_SOURCES);
 
-const ANIME_NUMBERINGS = ['aired', 'perCour', 'absolute'] as const;
+const ANIME_NUMBERINGS = ["aired", "perCour", "absolute"] as const;
 
 const AnimeNumberingSchema = z.enum(ANIME_NUMBERINGS);
 
 const EpisodeGroupIdSchema = z.string().regex(/^[0-9a-f]{24}$/);
 
-const COUR_ORDER_CHOICES = ['auto', 'seasons', 'anilist'] as const;
+const COUR_ORDER_CHOICES = ["auto", "seasons", "anilist"] as const;
 
 const CourOrderSchema = z.union([
   z.enum(COUR_ORDER_CHOICES),

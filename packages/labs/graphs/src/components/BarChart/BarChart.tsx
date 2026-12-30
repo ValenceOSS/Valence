@@ -1,15 +1,15 @@
-import { AxisBottom, AxisLeft } from '@visx/axis';
-import { GridRows } from '@visx/grid';
-import { Group } from '@visx/group';
-import { ParentSize } from '@visx/responsive';
-import { scaleBand, scaleLinear } from '@visx/scale';
-import { Bar } from '@visx/shape';
-import { useRef, useState } from 'react';
-import { TooltipAt } from '@ValenceLabs/core/components/TooltipAt/TooltipAt';
-import type { ChartProps } from '@ValenceLabs/graphs/components/Chart/Chart.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { chartStyles } from '@ValenceLabs/graphs/components/Chart/chartStyles';
-import { chartAxisStyles } from '@ValenceLabs/graphs/components/Chart/chartAxisStyles';
+import { AxisBottom, AxisLeft } from "@visx/axis";
+import { GridRows } from "@visx/grid";
+import { Group } from "@visx/group";
+import { ParentSize } from "@visx/responsive";
+import { scaleBand, scaleLinear } from "@visx/scale";
+import { Bar } from "@visx/shape";
+import { useRef, useState } from "react";
+import { TooltipAt } from "@ValenceLabs/core/components/TooltipAt/TooltipAt";
+import type { ChartProps } from "@ValenceLabs/graphs/components/Chart/Chart.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { chartStyles } from "@ValenceLabs/graphs/components/Chart/chartStyles";
+import { chartAxisStyles } from "@ValenceLabs/graphs/components/Chart/chartAxisStyles";
 
 const EDGE = { top: 12, right: 8, bottom: 28, left: 44 };
 
@@ -18,7 +18,7 @@ const BarChart = ({
   label,
   data,
   format = (v) => v.toLocaleString(),
-  tone = 'accent',
+  tone = "accent",
   height = 220,
   max,
   ticks = 4,
@@ -82,16 +82,16 @@ const BarChart = ({
                     hideAxisLine
                     hideTicks
                     tickFormat={(v) => format(Number(v))}
-                    axisClassName={chartAxisStyles({ size: 'chart' })}
-                    tickLabelProps={{ textAnchor: 'end', dx: -6, dy: 4 }}
+                    axisClassName={chartAxisStyles({ size: "chart" })}
+                    tickLabelProps={{ textAnchor: "end", dx: -6, dy: 4 }}
                   />
                   <AxisBottom
                     scale={across}
                     top={tall}
                     hideAxisLine
                     hideTicks
-                    axisClassName={chartAxisStyles({ size: 'chart' })}
-                    tickLabelProps={{ textAnchor: 'middle', dy: 6 }}
+                    axisClassName={chartAxisStyles({ size: "chart" })}
+                    tickLabelProps={{ textAnchor: "middle", dy: 6 }}
                   />
                 </Group>
               </svg>
@@ -105,7 +105,7 @@ const BarChart = ({
                         y: EDGE.top + up(point.value),
                       }
                 }
-                label={point === undefined ? '' : format(point.value)}
+                label={point === undefined ? "" : format(point.value)}
                 detail={point?.label}
               />
             </>
@@ -115,6 +115,6 @@ const BarChart = ({
     </figure>
   );
 };
-BarChart.displayName = 'BarChart';
+BarChart.displayName = "BarChart";
 
 export { BarChart };

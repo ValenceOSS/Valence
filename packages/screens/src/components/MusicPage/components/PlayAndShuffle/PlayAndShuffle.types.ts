@@ -1,5 +1,5 @@
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { QueueSource } from '@ValenceClient/music/playQueue';
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import type { QueueSource } from "@ValenceClient/music/playQueue";
 
 type PlayAndShuffleProps = {
   tracks: readonly MusicTrack[];

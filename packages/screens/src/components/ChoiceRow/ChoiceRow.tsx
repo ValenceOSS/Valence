@@ -1,7 +1,7 @@
-import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import type { ChoiceRowProps } from './ChoiceRow.types';
+import { ChevronRight as ChevronRightIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import type { ChoiceRowProps } from "./ChoiceRow.types";
 
 /**
  * One of the things a dialog's first step offers to start from — a kind of library, a kind of
@@ -35,6 +35,6 @@ const ChoiceRow = ({ label, about, lead, onChoose, isDisabled = false }: ChoiceR
   </Button>
 );
 
-ChoiceRow.displayName = 'ChoiceRow';
+ChoiceRow.displayName = "ChoiceRow";
 
 export { ChoiceRow };

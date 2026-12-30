@@ -1,4 +1,4 @@
-import { NO_EMAIL_DOMAIN } from '@ValenceContracts/constants/NO_EMAIL_DOMAIN';
+import { NO_EMAIL_DOMAIN } from "@ValenceContracts/constants/NO_EMAIL_DOMAIN";
 
 /**
  * An account's address as a person may see it: the address itself, or nothing where it is only the

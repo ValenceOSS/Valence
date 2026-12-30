@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
-import { wait } from './wait';
+import { describe, expect, it, vi } from "vitest";
+import { wait } from "./wait";
 
-describe('wait', () => {
-  it('carries on once the time has passed', async () => {
+describe("wait", () => {
+  it("carries on once the time has passed", async () => {
     vi.useFakeTimers();
 
     const waited = wait(500);
@@ -23,7 +23,7 @@ describe('wait', () => {
     vi.useRealTimers();
   });
 
-  it('waits no time at all when asked for none', async () => {
+  it("waits no time at all when asked for none", async () => {
     await expect(wait(0)).resolves.toBeUndefined();
   });
 });

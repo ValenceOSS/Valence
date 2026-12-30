@@ -1,6 +1,6 @@
-import { Logo } from '@ValenceUI/Logo';
-import { monogramOf } from './monogramOf';
-import type { MonogramArtProps } from './MonogramArt.types';
+import { Logo } from "@ValenceUI/Logo";
+import { monogramOf } from "./monogramOf";
+import type { MonogramArtProps } from "./MonogramArt.types";
 
 /**
  * What stands in for a picture nothing was found for: a field of dots fading from one corner, the
@@ -21,6 +21,6 @@ const MonogramArt = ({ title }: MonogramArtProps) => (
   </span>
 );
 
-MonogramArt.displayName = 'MonogramArt';
+MonogramArt.displayName = "MonogramArt";
 
 export { MonogramArt };

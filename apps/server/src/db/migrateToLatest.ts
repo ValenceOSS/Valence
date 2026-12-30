@@ -1,6 +1,6 @@
-import { describeNewerSchema } from '@ValenceServer/db/describeNewerSchema';
-import { planMigration } from '@ValenceServer/db/planMigration';
-import type { MigrationPlan } from '@ValenceServer/db/planMigration';
+import { describeNewerSchema } from "@ValenceServer/db/describeNewerSchema";
+import { planMigration } from "@ValenceServer/db/planMigration";
+import type { MigrationPlan } from "@ValenceServer/db/planMigration";
 
 type MigrateToLatestOptions = {
   pending: () => Promise<readonly string[]>;
@@ -9,7 +9,7 @@ type MigrateToLatestOptions = {
   beforeApply?: (pending: readonly string[]) => Promise<void>;
   newer?: () => Promise<readonly number[]>;
   isAllowed: boolean;
-  say: (level: 'info' | 'error', line: string) => void;
+  say: (level: "info" | "error", line: string) => void;
 };
 
 /**
@@ -55,17 +55,17 @@ const migrateToLatest = async ({
 
   const plan = planMigration({ pending: await pending(), isAllowed });
 
-  if (plan.kind === 'inStep') {
+  if (plan.kind === "inStep") {
     return plan;
   }
 
-  if (plan.kind === 'refuse') {
-    say('error', plan.saying);
+  if (plan.kind === "refuse") {
+    say("error", plan.saying);
 
     return plan;
   }
 
-  say('info', plan.saying);
+  say("info", plan.saying);
 
   await beforeApply?.(plan.pending);
   await apply();
@@ -75,8 +75,8 @@ const migrateToLatest = async ({
 
     if (missed.length > 0) {
       say(
-        'info',
-        `Drizzle skipped ${missed.length.toString()} of them, which it does for any migration stamped earlier than one already run: ${missed.join(', ')}. Applying them now, in the order they were written.`,
+        "info",
+        `Drizzle skipped ${missed.length.toString()} of them, which it does for any migration stamped earlier than one already run: ${missed.join(", ")}. Applying them now, in the order they were written.`,
       );
 
       await applyMissed();
@@ -84,12 +84,12 @@ const migrateToLatest = async ({
       const stillMissing = await pending();
 
       if (stillMissing.length > 0) {
-        throw new Error(`These migrations could not be applied: ${stillMissing.join(', ')}.`);
+        throw new Error(`These migrations could not be applied: ${stillMissing.join(", ")}.`);
       }
     }
   }
 
-  say('info', `The database is up to date with this release.`);
+  say("info", `The database is up to date with this release.`);
 
   return plan;
 };

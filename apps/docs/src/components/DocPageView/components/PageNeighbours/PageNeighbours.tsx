@@ -1,13 +1,13 @@
-import { Link } from '@tanstack/react-router';
+import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft as ArrowLeftIcon,
   ArrowRight as ArrowRightIcon,
-} from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import type { Neighbours } from '@ValenceDocs/content/findNeighbours';
+} from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceUI/Icon";
+import type { Neighbours } from "@ValenceDocs/content/findNeighbours";
 
 const LINK_CLASSES =
-  'flex flex-1 flex-col gap-1 rounded-xl border border-border p-4 transition-colors hover:bg-surface-raised';
+  "flex flex-1 flex-col gap-1 rounded-xl border border-border p-4 transition-colors hover:bg-surface-raised";
 
 /**
  * The links to the page before and the page after, at the foot of a page.
@@ -43,6 +43,6 @@ const PageNeighbours = ({ previous, next }: Neighbours) => (
   </nav>
 );
 
-PageNeighbours.displayName = 'PageNeighbours';
+PageNeighbours.displayName = "PageNeighbours";
 
 export { PageNeighbours };

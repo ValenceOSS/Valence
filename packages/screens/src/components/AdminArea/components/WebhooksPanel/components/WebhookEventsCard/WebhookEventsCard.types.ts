@@ -1,4 +1,4 @@
-import type { WebhookSubscribableEvent } from '@ValenceContracts/schemas/Webhook';
+import type { WebhookSubscribableEvent } from "@ValenceContracts/schemas/Webhook";
 
 type WebhookEventsCardProps = {
   events: readonly WebhookSubscribableEvent[];

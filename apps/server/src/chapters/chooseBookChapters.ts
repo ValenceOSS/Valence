@@ -1,14 +1,14 @@
-import { t } from '@ValenceI18n/t';
-import { overlayMatchedChapters } from '@ValenceServer/books/matching/overlayMatchedChapters';
-import type { MatchedChapter } from '@ValenceServer/books/matching/MatchedChapter';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
-import { areChaptersNamed } from './areChaptersNamed';
-import { chaptersAcross } from './chaptersAcross';
-import type { HeardFile } from './chaptersAcross';
-import type { ChapterEdits } from './KeptEditsSchema';
-import type { FoundChapters } from './KeptFoundSchema';
-import { secondsOfFiles } from './secondsOfFiles';
-import { stillFits } from './stillFits';
+import { t } from "@ValenceI18n/t";
+import { overlayMatchedChapters } from "@ValenceServer/books/matching/overlayMatchedChapters";
+import type { MatchedChapter } from "@ValenceServer/books/matching/MatchedChapter";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
+import { areChaptersNamed } from "./areChaptersNamed";
+import { chaptersAcross } from "./chaptersAcross";
+import type { HeardFile } from "./chaptersAcross";
+import type { ChapterEdits } from "./KeptEditsSchema";
+import type { FoundChapters } from "./KeptFoundSchema";
+import { secondsOfFiles } from "./secondsOfFiles";
+import { stillFits } from "./stillFits";
 
 const EDITED_LEEWAY_SECONDS = 0.1;
 
@@ -28,8 +28,8 @@ type BookChapterSources = {
  * @returns What to call it.
  */
 const chapterNamed = (title: string | null, at: number): string =>
-  title === null || title.trim() === ''
-    ? t('server.books.chapterNumbered', { number: (at + 1).toString() })
+  title === null || title.trim() === ""
+    ? t("server.books.chapterNumbered", { number: (at + 1).toString() })
     : title;
 
 /**
@@ -77,7 +77,7 @@ const chooseBookChapters = <File extends HeardFile>(
     return edited;
   }
 
-  if (edits.use === 'files') {
+  if (edits.use === "files") {
     return asTheyAre;
   }
 
@@ -91,7 +91,7 @@ const chooseBookChapters = <File extends HeardFile>(
     return fromMatch;
   }
 
-  return edits.use === 'found' || prefersFound || !areChaptersNamed(own, bookNames)
+  return edits.use === "found" || prefersFound || !areChaptersNamed(own, bookNames)
     ? (fromFinding ?? asTheyAre)
     : (fromMatch ?? asTheyAre);
 };

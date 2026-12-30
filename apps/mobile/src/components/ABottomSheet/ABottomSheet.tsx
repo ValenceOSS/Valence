@@ -1,8 +1,8 @@
-import { useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { IS_SHUT_AWAY } from '@ValenceMobile/components/SignedIn/IS_SHUT_AWAY';
-import { SHEETS_UP } from '@ValenceMobile/components/ABottomSheet/SHEETS_UP';
-import { SHEETS_LEAVING } from '@ValenceMobile/components/ABottomSheet/SHEETS_LEAVING';
-import { X } from '@keyline-icons/react-native';
+import { useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { IS_SHUT_AWAY } from "@ValenceMobile/components/SignedIn/IS_SHUT_AWAY";
+import { SHEETS_UP } from "@ValenceMobile/components/ABottomSheet/SHEETS_UP";
+import { SHEETS_LEAVING } from "@ValenceMobile/components/ABottomSheet/SHEETS_LEAVING";
+import { X } from "@keyline-icons/react-native";
 import {
   Animated,
   KeyboardAvoidingView,
@@ -12,23 +12,23 @@ import {
   StyleSheet,
   View,
   useWindowDimensions,
-} from 'react-native';
-import * as Haptics from 'expo-haptics';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import type { GestureResponderEvent, ViewProps } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { ABlur } from '@ValenceMobile/components/ABlur/ABlur';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ABottomSheetProps } from './ABottomSheet.types';
-import { t } from '@ValenceI18n/t';
+} from "react-native";
+import * as Haptics from "expo-haptics";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import type { GestureResponderEvent, ViewProps } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { ABlur } from "@ValenceMobile/components/ABlur/ABlur";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ABottomSheetProps } from "./ABottomSheet.types";
+import { t } from "@ValenceI18n/t";
 
 const ROUND = 28;
 
@@ -41,24 +41,24 @@ const TALLEST = 0.85;
 const WIDEST = 600;
 
 const styles = StyleSheet.create({
-  dim: { backgroundColor: 'rgba(0, 0, 0, 0.4)' },
-  floats: { alignSelf: 'center', borderRadius: ROUND },
-  grip: { alignItems: 'center', paddingBottom: 6, paddingTop: 10 },
+  dim: { backgroundColor: "rgba(0, 0, 0, 0.4)" },
+  floats: { alignSelf: "center", borderRadius: ROUND },
+  grip: { alignItems: "center", paddingBottom: 6, paddingTop: 10 },
   handle: { borderRadius: 3, height: 5, width: 38 },
   head: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 12,
     paddingBottom: 12,
     paddingTop: 2,
   },
-  rises: { flex: 1, justifyContent: 'flex-end' },
+  rises: { flex: 1, justifyContent: "flex-end" },
   sheet: {
     borderTopLeftRadius: ROUND,
     borderTopRightRadius: ROUND,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
-  tint: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  tint: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
   title: { flex: 1 },
 });
 
@@ -97,7 +97,7 @@ const ABottomSheet = ({
   isOpen,
   label,
   title,
-  closeLabel = t('common.close'),
+  closeLabel = t("common.close"),
   onClose,
   isTall = false,
   children,
@@ -140,7 +140,7 @@ const ABottomSheet = ({
   }, [isUp, sheet]);
 
   useEffect(() => {
-    if (!isShowing && Platform.OS !== 'ios') {
+    if (!isShowing && Platform.OS !== "ios") {
       SHEETS_LEAVING.delete(sheet);
     }
   }, [isShowing, sheet]);
@@ -153,15 +153,15 @@ const ABottomSheet = ({
   );
   const [lowered] = useState(() => new Animated.Value(height));
   const [dimmed] = useState(() => new Animated.Value(0));
-  const [latest] = useState(() => new Map([['onClose', onClose]]));
+  const [latest] = useState(() => new Map([["onClose", onClose]]));
 
   useEffect(() => {
-    latest.set('onClose', onClose);
+    latest.set("onClose", onClose);
   });
 
   useEffect(() => {
     if (isOpen && isShutAway) {
-      latest.get('onClose')?.();
+      latest.get("onClose")?.();
     }
   }, [isOpen, isShutAway, latest]);
 
@@ -269,7 +269,7 @@ const ABottomSheet = ({
 
       if (at - fromY > LETS_GO_PAST || speed > LETS_GO_FASTER_THAN) {
         void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-        latest.get('onClose')?.();
+        latest.get("onClose")?.();
 
         return;
       }
@@ -296,13 +296,13 @@ const ABottomSheet = ({
         <Pressable
           style={StyleSheet.absoluteFill}
           accessibilityRole="button"
-          accessibilityLabel={t('common.close')}
+          accessibilityLabel={t("common.close")}
           onPress={onClose}
         />
       </Animated.View>
       <KeyboardAvoidingView
         style={styles.rises}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
         pointerEvents="box-none"
       >
         <Animated.View
@@ -359,6 +359,6 @@ const ABottomSheet = ({
   );
 };
 
-ABottomSheet.displayName = 'ABottomSheet';
+ABottomSheet.displayName = "ABottomSheet";
 
 export { ABottomSheet };

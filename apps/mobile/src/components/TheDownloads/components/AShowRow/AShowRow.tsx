@@ -1,17 +1,17 @@
-import { ChevronRight } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AShowRowProps } from './AShowRow.types';
+import { ChevronRight } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AShowRowProps } from "./AShowRow.types";
 
 const POSTER_WIDE = 48;
 
 const styles = StyleSheet.create({
   poster: { borderRadius: 8, height: POSTER_WIDE * 1.5, width: POSTER_WIDE },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 14, padding: 12, paddingRight: 16 },
+  row: { alignItems: "center", flexDirection: "row", gap: 14, padding: 12, paddingRight: 16 },
   words: { flex: 1, gap: 4 },
 });
 
@@ -54,6 +54,6 @@ const AShowRow = ({ show, artwork, facts, onPress }: AShowRowProps) => {
   );
 };
 
-AShowRow.displayName = 'AShowRow';
+AShowRow.displayName = "AShowRow";
 
 export { AShowRow };

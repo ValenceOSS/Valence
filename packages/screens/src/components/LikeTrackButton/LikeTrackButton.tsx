@@ -1,9 +1,9 @@
-import { useFavourites } from '@ValenceClient/library/useFavourites';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { BarButton } from '@ValenceScreens/components/BarButton/BarButton';
-import { KeepHeart } from '@ValenceScreens/components/KeepHeart/KeepHeart';
-import type { LikeTrackButtonProps } from './LikeTrackButton.types';
-import { t } from '@ValenceI18n/t';
+import { useFavourites } from "@ValenceClient/library/useFavourites";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { BarButton } from "@ValenceScreens/components/BarButton/BarButton";
+import { KeepHeart } from "@ValenceScreens/components/KeepHeart/KeepHeart";
+import type { LikeTrackButtonProps } from "./LikeTrackButton.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The heart beside the track that is playing, the same in the player's bar and in the full-screen
@@ -25,7 +25,7 @@ const LikeTrackButton = ({
 
   return (
     <BarButton
-      label={isLiked ? t('common.unlikeTitle', { title }) : t('common.likeTitle', { title })}
+      label={isLiked ? t("common.unlikeTitle", { title }) : t("common.likeTitle", { title })}
       face={<KeepHeart isKept={isLiked} size={18} />}
       isLit={isLiked}
       isDisabled={isDisabled}
@@ -37,6 +37,6 @@ const LikeTrackButton = ({
   );
 };
 
-LikeTrackButton.displayName = 'LikeTrackButton';
+LikeTrackButton.displayName = "LikeTrackButton";
 
 export { LikeTrackButton };

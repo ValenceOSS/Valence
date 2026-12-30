@@ -1,10 +1,10 @@
-import { CalendarDays, ChevronDown } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Calendar } from '@ValenceLabs/core/components/Calendar/Calendar';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import type { DatePickerProps } from './DatePicker.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
+import { CalendarDays, ChevronDown } from "@keyline-icons/react";
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Calendar } from "@ValenceLabs/core/components/Calendar/Calendar";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import type { DatePickerProps } from "./DatePicker.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
 
 /** A field that shows a chosen date, or asks for one, and opens a Calendar beside it to pick it, closing once a day is chosen. */
 const DatePicker = ({
@@ -12,9 +12,9 @@ const DatePicker = ({
   value,
   defaultValue = null,
   onValueChange,
-  placeholder = 'Pick a date',
-  format = { dateStyle: 'medium' },
-  size = 'md',
+  placeholder = "Pick a date",
+  format = { dateStyle: "medium" },
+  size = "md",
   locale,
   className,
   ...calendar
@@ -35,14 +35,14 @@ const DatePicker = ({
           size={size}
           morph={false}
           className={cn(
-            'min-w-[220px] justify-start gap-2 [&>.v-btn-text]:flex [&>.v-btn-text]:w-full [&>.v-btn-text]:items-center [&>.v-btn-text]:gap-2',
+            "min-w-[220px] justify-start gap-2 [&>.v-btn-text]:flex [&>.v-btn-text]:w-full [&>.v-btn-text]:items-center [&>.v-btn-text]:gap-2",
             className,
           )}
           data-empty={chosen === null || undefined}
           aria-label={
             chosen === null
               ? label
-              : `${label}, ${new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(chosen)}`
+              : `${label}, ${new Intl.DateTimeFormat(locale, { dateStyle: "full" }).format(chosen)}`
           }
         >
           <CalendarDays className="size-4 flex-none text-muted" aria-hidden="true" />
@@ -70,6 +70,6 @@ const DatePicker = ({
     </Popover>
   );
 };
-DatePicker.displayName = 'DatePicker';
+DatePicker.displayName = "DatePicker";
 
 export { DatePicker };

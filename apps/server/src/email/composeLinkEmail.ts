@@ -1,8 +1,8 @@
-import { t } from '@ValenceI18n/t';
-import { formatEmailDate } from './formatEmailDate';
-import type { EmailContent } from './EmailContent';
+import { t } from "@ValenceI18n/t";
+import { formatEmailDate } from "./formatEmailDate";
+import type { EmailContent } from "./EmailContent";
 
-type LinkEmailKind = 'setupLink' | 'passwordReset';
+type LinkEmailKind = "setupLink" | "passwordReset";
 
 /**
  * Words an email carrying a link — an account's setup link, or a password reset — saying who it is
@@ -19,26 +19,26 @@ const composeLinkEmail = (
   timeZone?: string,
 ): EmailContent => {
   const { name, url, expiresAt, server } = link;
-  const expires = t('server.email.composeLinkEmail.theLinkWorksOnceUntil', {
+  const expires = t("server.email.composeLinkEmail.theLinkWorksOnceUntil", {
     expiresAt: formatEmailDate(expiresAt, timeZone),
   });
 
-  if (kind === 'setupLink') {
+  if (kind === "setupLink") {
     return {
-      subject: t('server.email.composeLinkEmail.yourAccountOn', { server }),
-      heading: t('server.email.composeLinkEmail.welcomeName', { name }),
-      paragraphs: [t('server.email.composeLinkEmail.serverMadeYouAnAccount', { server })],
-      action: { label: t('server.email.composeLinkEmail.setUpYourAccount'), url },
+      subject: t("server.email.composeLinkEmail.yourAccountOn", { server }),
+      heading: t("server.email.composeLinkEmail.welcomeName", { name }),
+      paragraphs: [t("server.email.composeLinkEmail.serverMadeYouAnAccount", { server })],
+      action: { label: t("server.email.composeLinkEmail.setUpYourAccount"), url },
       afterAction: [expires],
     };
   }
 
   return {
-    subject: t('server.email.composeLinkEmail.resetYourPasswordOn', { server }),
-    heading: t('server.email.composeLinkEmail.helloName', { name }),
-    paragraphs: [t('server.email.composeLinkEmail.somebodyAskedToReset', { server })],
-    action: { label: t('server.email.composeLinkEmail.chooseANewPassword'), url },
-    afterAction: [expires, t('server.email.composeLinkEmail.ifYouDidNotAsk')],
+    subject: t("server.email.composeLinkEmail.resetYourPasswordOn", { server }),
+    heading: t("server.email.composeLinkEmail.helloName", { name }),
+    paragraphs: [t("server.email.composeLinkEmail.somebodyAskedToReset", { server })],
+    action: { label: t("server.email.composeLinkEmail.chooseANewPassword"), url },
+    afterAction: [expires, t("server.email.composeLinkEmail.ifYouDidNotAsk")],
   };
 };
 

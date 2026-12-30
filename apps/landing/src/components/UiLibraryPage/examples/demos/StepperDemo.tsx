@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Stepper } from '@ValenceUI/Stepper';
+import { useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { Stepper } from "@ValenceUI/Stepper";
 
 const STEPS = [
-  { id: 'account', label: 'Your account', detail: 'The administrator' },
-  { id: 'access', label: 'How Valence is reached', detail: 'Addresses and HTTPS' },
-  { id: 'libraries', label: 'Libraries', detail: 'Where your media is' },
-  { id: 'done', label: 'Done', detail: 'Into Valence' },
+  { id: "account", label: "Your account", detail: "The administrator" },
+  { id: "access", label: "How Valence is reached", detail: "Addresses and HTTPS" },
+  { id: "libraries", label: "Libraries", detail: "Where your media is" },
+  { id: "done", label: "Done", detail: "Into Valence" },
 ] as const;
 
 /**
@@ -15,7 +15,7 @@ const STEPS = [
  */
 const StepperDemo = () => {
   const [at, setAt] = useState(1);
-  const current = STEPS[at]?.id ?? 'account';
+  const current = STEPS[at]?.id ?? "account";
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-6">
@@ -49,6 +49,6 @@ const StepperDemo = () => {
   );
 };
 
-StepperDemo.displayName = 'StepperDemo';
+StepperDemo.displayName = "StepperDemo";
 
 export { StepperDemo };

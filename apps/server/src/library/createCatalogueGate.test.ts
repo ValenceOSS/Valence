@@ -1,14 +1,14 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createCatalogueGate } from './createCatalogueGate';
+import { describe, expect, it, vi } from "vitest";
+import { createCatalogueGate } from "./createCatalogueGate";
 
-describe('createCatalogueGate', () => {
-  it('lets a request through without ceremony', async () => {
-    await expect(createCatalogueGate(2).run(() => Promise.resolve('answered'))).resolves.toBe(
-      'answered',
+describe("createCatalogueGate", () => {
+  it("lets a request through without ceremony", async () => {
+    await expect(createCatalogueGate(2).run(() => Promise.resolve("answered"))).resolves.toBe(
+      "answered",
     );
   });
 
-  it('holds a request back once the width is taken', async () => {
+  it("holds a request back once the width is taken", async () => {
     const gate = createCatalogueGate(2);
     let inFlight = 0;
     let mostAtOnce = 0;
@@ -29,14 +29,14 @@ describe('createCatalogueGate', () => {
     expect(mostAtOnce).toBe(2);
   });
 
-  it('gives the slot back even where the request failed', async () => {
+  it("gives the slot back even where the request failed", async () => {
     const gate = createCatalogueGate(1);
 
-    await expect(gate.run(() => Promise.reject(new Error('refused')))).rejects.toThrow('refused');
-    await expect(gate.run(() => Promise.resolve('through'))).resolves.toBe('through');
+    await expect(gate.run(() => Promise.reject(new Error("refused")))).rejects.toThrow("refused");
+    await expect(gate.run(() => Promise.resolve("through"))).resolves.toBe("through");
   });
 
-  it('makes everything wait once the catalogue has said it has had enough', async () => {
+  it("makes everything wait once the catalogue has said it has had enough", async () => {
     vi.useFakeTimers();
 
     const gate = createCatalogueGate(4);
@@ -46,12 +46,12 @@ describe('createCatalogueGate', () => {
 
     const asking = Promise.all([
       gate.run(() => {
-        ran.push('first');
+        ran.push("first");
 
         return Promise.resolve();
       }),
       gate.run(() => {
-        ran.push('second');
+        ran.push("second");
 
         return Promise.resolve();
       }),
@@ -64,12 +64,12 @@ describe('createCatalogueGate', () => {
     await vi.advanceTimersByTimeAsync(1000);
     await asking;
 
-    expect(ran).toEqual(['first', 'second']);
+    expect(ran).toEqual(["first", "second"]);
 
     vi.useRealTimers();
   });
 
-  it('keeps the longest hold it was given rather than the latest', async () => {
+  it("keeps the longest hold it was given rather than the latest", async () => {
     vi.useFakeTimers();
 
     const gate = createCatalogueGate(1);

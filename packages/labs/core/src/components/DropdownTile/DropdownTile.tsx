@@ -1,5 +1,5 @@
-import { Menu } from '@base-ui/react/menu';
-import type { ReactNode } from 'react';
+import { Menu } from "@base-ui/react/menu";
+import type { ReactNode } from "react";
 
 /**
  * One tile of a menu's row of them. The one in force stands lit, a little larger; one pointed at
@@ -27,7 +27,7 @@ const DropdownTile = ({
   <Menu.Item
     data-own-highlight=""
     data-current={current || undefined}
-    aria-current={current ? 'true' : undefined}
+    aria-current={current ? "true" : undefined}
     disabled={disabled ?? false}
     onClick={onClick}
     className="group/tile flex min-w-0 cursor-pointer snap-start flex-col items-center gap-2 px-1 py-2 text-muted [outline:0] transition-[color] duration-150 select-none data-disabled:cursor-not-allowed data-disabled:opacity-45 data-highlighted:text-text [.dd-tiles:not(:has([data-highlighted]))_&[data-current]]:text-text"
@@ -40,6 +40,6 @@ const DropdownTile = ({
     </span>
   </Menu.Item>
 );
-DropdownTile.displayName = 'DropdownTile';
+DropdownTile.displayName = "DropdownTile";
 
 export { DropdownTile };

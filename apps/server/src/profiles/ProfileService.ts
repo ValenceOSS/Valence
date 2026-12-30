@@ -1,12 +1,12 @@
-import type { Avatar, ProfileColour, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { PictureFault } from './whatIsWrongWithThePicture';
-import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
-import type { ProfileLook } from '@ValenceContracts/schemas/ProfileLook';
-import type { Language } from '@ValenceI18n/LANGUAGES';
+import type { Avatar, ProfileColour, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { PictureFault } from "./whatIsWrongWithThePicture";
+import type { DiscordPresence } from "@ValenceContracts/schemas/DiscordPresence";
+import type { ProfileLook } from "@ValenceContracts/schemas/ProfileLook";
+import type { Language } from "@ValenceI18n/LANGUAGES";
 import type {
   ProfileControls,
   ProfileControlsChange,
-} from '@ValenceContracts/schemas/ProfileControls';
+} from "@ValenceContracts/schemas/ProfileControls";
 
 type ProfileRequest = {
   name: string;
@@ -35,8 +35,8 @@ type ProfileStanding = {
 } & ProfileControls;
 
 type PinTry =
-  | { kind: 'locked'; until: Date }
-  | { kind: 'counted'; failures: number; lockedUntil: Date | null };
+  | { kind: "locked"; until: Date }
+  | { kind: "counted"; failures: number; lockedUntil: Date | null };
 
 type ProfileService = {
   list: (userId: string) => Promise<ViewerProfile[]>;

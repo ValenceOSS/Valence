@@ -1,8 +1,8 @@
-import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
-import type { HeldSegment } from './HeldSegment';
-import { kindOfChapter } from './kindOfChapter';
-import { isPlausible } from './SegmentProvider';
+import type { SegmentKind } from "@ValenceContracts/schemas/MediaSegment";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
+import type { HeldSegment } from "./HeldSegment";
+import { kindOfChapter } from "./kindOfChapter";
+import { isPlausible } from "./SegmentProvider";
 
 type Stretch = { kind: SegmentKind; startSeconds: number; endSeconds: number };
 
@@ -45,17 +45,17 @@ const segmentsFromChapters = (
 
   const plausible = stretches.filter((one) => isPlausible(one, runs));
   const kept = [
-    ...(['intro', 'recap'] as const).flatMap((kind) =>
+    ...(["intro", "recap"] as const).flatMap((kind) =>
       plausible.filter((one) => one.kind === kind).slice(0, 1),
     ),
-    ...(['credits', 'preview'] as const).flatMap((kind) =>
+    ...(["credits", "preview"] as const).flatMap((kind) =>
       plausible.filter((one) => one.kind === kind).slice(-1),
     ),
   ];
 
   return kept
     .toSorted((a, b) => a.startSeconds - b.startSeconds)
-    .map((one) => ({ ...one, source: 'chapter' }));
+    .map((one) => ({ ...one, source: "chapter" }));
 };
 
 export { segmentsFromChapters };

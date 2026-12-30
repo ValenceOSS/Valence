@@ -1,8 +1,8 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { ServerChoice } from './components/ServerChoice/ServerChoice';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
-import type { ServerChoicesProps } from './ServerChoices.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { ServerChoice } from "./components/ServerChoice/ServerChoice";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import type { ServerChoicesProps } from "./ServerChoices.types";
 
 /**
  * A few servers to press instead of an address to type, under a word saying where they came from.
@@ -48,6 +48,6 @@ const ServerChoices = ({ title, choices, onChoose, isDisabled = false }: ServerC
   );
 };
 
-ServerChoices.displayName = 'ServerChoices';
+ServerChoices.displayName = "ServerChoices";
 
 export { ServerChoices };

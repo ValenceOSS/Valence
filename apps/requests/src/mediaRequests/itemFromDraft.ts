@@ -1,5 +1,5 @@
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
-import type { ItemDraft } from '@ValenceRequests/mediaRequests/syncItems';
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
+import type { ItemDraft } from "@ValenceRequests/mediaRequests/syncItems";
 
 /**
  * A film or episode as a request first waits for it: not out yet, or already in the library, and

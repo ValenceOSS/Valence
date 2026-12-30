@@ -1,5 +1,5 @@
-import type { IAudioMetadata } from 'music-metadata';
-import type { TrackLoudness } from '@ValenceContracts/schemas/Music';
+import type { IAudioMetadata } from "music-metadata";
+import type { TrackLoudness } from "@ValenceContracts/schemas/Music";
 
 const MOST_GAIN_DB = 60;
 
@@ -39,13 +39,13 @@ const believablePeak = (peak: number | undefined): number | null =>
  * @param id - Which tag: the track's or the album's.
  * @returns The gain in ReplayGain's terms, or nothing where the file has no such tag.
  */
-const r128GainDb = (meta: Pick<IAudioMetadata, 'native'>, id: string): number | null => {
-  const tagged = (meta.native['vorbis'] ?? []).find((tag) => tag.id.toUpperCase() === id);
+const r128GainDb = (meta: Pick<IAudioMetadata, "native">, id: string): number | null => {
+  const tagged = (meta.native["vorbis"] ?? []).find((tag) => tag.id.toUpperCase() === id);
   const value = tagged?.value;
   const steps =
-    typeof value === 'number'
+    typeof value === "number"
       ? value
-      : typeof value === 'string'
+      : typeof value === "string"
         ? Number.parseInt(value, 10)
         : NaN;
 
@@ -61,11 +61,11 @@ const r128GainDb = (meta: Pick<IAudioMetadata, 'native'>, id: string): number | 
  * @returns Its loudness, or nothing where the file was never measured.
  */
 const loudnessFromMetadata = (
-  meta: Pick<IAudioMetadata, 'common' | 'native'>,
+  meta: Pick<IAudioMetadata, "common" | "native">,
 ): TrackLoudness | null => {
   const { common } = meta;
   const trackGainDb = believable(
-    common.replayGainTrackGain?.dB ?? r128GainDb(meta, 'R128_TRACK_GAIN'),
+    common.replayGainTrackGain?.dB ?? r128GainDb(meta, "R128_TRACK_GAIN"),
   );
 
   if (trackGainDb === null) {
@@ -73,7 +73,7 @@ const loudnessFromMetadata = (
   }
 
   const albumGainDb = believable(
-    common.replayGainAlbumGain?.dB ?? r128GainDb(meta, 'R128_ALBUM_GAIN'),
+    common.replayGainAlbumGain?.dB ?? r128GainDb(meta, "R128_ALBUM_GAIN"),
   );
 
   return {

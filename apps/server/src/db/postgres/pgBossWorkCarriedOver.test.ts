@@ -1,14 +1,14 @@
-import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { PGlite } from '@electric-sql/pglite';
-import { describe, expect, it } from 'vitest';
-import { z } from 'zod';
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { PGlite } from "@electric-sql/pglite";
+import { describe, expect, it } from "vitest";
+import { z } from "zod";
 
-const MIGRATIONS = fileURLToPath(new URL('../../../drizzle/postgres/', import.meta.url));
+const MIGRATIONS = fileURLToPath(new URL("../../../drizzle/postgres/", import.meta.url));
 
 const STARTING_POSTGRES_MS = 60_000;
 
-const MOVING_OFF = '0093_job_queue';
+const MOVING_OFF = "0093_job_queue";
 
 const JournalSchema = z.object({ entries: z.array(z.object({ tag: z.string() })) });
 
@@ -32,12 +32,12 @@ const CarriedSchema = z.array(
 const aDatabaseMovedOffPgBoss = async (): Promise<PGlite> => {
   const client = new PGlite();
   const journal = JournalSchema.parse(
-    JSON.parse(await readFile(`${MIGRATIONS}meta/_journal.json`, 'utf8')),
+    JSON.parse(await readFile(`${MIGRATIONS}meta/_journal.json`, "utf8")),
   );
   const tags = journal.entries.map((entry) => entry.tag);
 
   for (const tag of tags.slice(0, tags.indexOf(MOVING_OFF))) {
-    await client.exec(await readFile(`${MIGRATIONS}${tag}.sql`, 'utf8'));
+    await client.exec(await readFile(`${MIGRATIONS}${tag}.sql`, "utf8"));
   }
 
   await client.exec(`
@@ -62,14 +62,14 @@ const aDatabaseMovedOffPgBoss = async (): Promise<PGlite> => {
       ('00000000-0000-4000-8000-000000000005', 'library.scan.scheduled', null, 'created', 2, 0, 'library.scan.scheduled', now(), now());
   `);
 
-  await client.exec(await readFile(`${MIGRATIONS}${MOVING_OFF}.sql`, 'utf8'));
+  await client.exec(await readFile(`${MIGRATIONS}${MOVING_OFF}.sql`, "utf8"));
 
   return client;
 };
 
-describe('moving the queue off pg-boss', () => {
+describe("moving the queue off pg-boss", () => {
   it(
-    'carries across the work that was waiting, and nothing that had started, ended or fires on a clock',
+    "carries across the work that was waiting, and nothing that had started, ended or fires on a clock",
     async () => {
       const client = await aDatabaseMovedOffPgBoss();
       const { rows } = await client.query(
@@ -78,20 +78,20 @@ describe('moving the queue off pg-boss', () => {
 
       expect(CarriedSchema.parse(rows)).toEqual([
         {
-          id: '00000000-0000-4000-8000-000000000001',
-          kind: 'library.scan',
-          subject: 'films',
-          waitingKey: 'films',
+          id: "00000000-0000-4000-8000-000000000001",
+          kind: "library.scan",
+          subject: "films",
+          waitingKey: "films",
           attempts: 0,
-          payload: { libraryId: 'films' },
+          payload: { libraryId: "films" },
         },
         {
-          id: '00000000-0000-4000-8000-000000000002',
-          kind: 'server.prepareDownload',
-          subject: 'Arrival',
+          id: "00000000-0000-4000-8000-000000000002",
+          kind: "server.prepareDownload",
+          subject: "Arrival",
           waitingKey: null,
           attempts: 1,
-          payload: { subject: 'Arrival' },
+          payload: { subject: "Arrival" },
         },
       ]);
     },
@@ -99,10 +99,10 @@ describe('moving the queue off pg-boss', () => {
   );
 
   it(
-    'leaves pg-boss where it was, so the version before this can still be gone back to',
+    "leaves pg-boss where it was, so the version before this can still be gone back to",
     async () => {
       const client = await aDatabaseMovedOffPgBoss();
-      const { rows } = await client.query('select count(*)::int as left from valence_jobs.job');
+      const { rows } = await client.query("select count(*)::int as left from valence_jobs.job");
 
       expect(rows).toEqual([{ left: 5 }]);
     },

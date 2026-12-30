@@ -6,7 +6,7 @@
  * @returns The share, from nought to one.
  */
 const shareOf = (moved: number, across: number): number => {
-  'worklet';
+  "worklet";
 
   return across === 0 ? 0 : Math.min(Math.max(moved / across, 0), 1);
 };

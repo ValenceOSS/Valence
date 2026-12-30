@@ -1,10 +1,10 @@
-import { LogPageSchema, LogRecordSchema } from '@ValenceContracts/schemas/Log';
-import { postForLogs } from './postForLogs';
-import { getRealtimeClient } from '@ValenceClient/realtime/getRealtimeClient';
-import type { LogQuery, LogRecord } from '@ValenceContracts/schemas/Log';
-import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
+import { LogPageSchema, LogRecordSchema } from "@ValenceContracts/schemas/Log";
+import { postForLogs } from "./postForLogs";
+import { getRealtimeClient } from "@ValenceClient/realtime/getRealtimeClient";
+import type { LogQuery, LogRecord } from "@ValenceContracts/schemas/Log";
+import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
 
-type Subscribes = Pick<RealtimeClient, 'subscribe'>;
+type Subscribes = Pick<RealtimeClient, "subscribe">;
 
 type LogPage = { records: LogRecord[]; total: number };
 
@@ -21,7 +21,7 @@ const NOTHING: LogPage = { records: [], total: 0 };
  * @returns The records that matched, newest first.
  */
 const fetchLogs = (query: Partial<LogQuery>): Promise<LogPage> =>
-  postForLogs('/api/admin/logs', query, LogPageSchema, NOTHING);
+  postForLogs("/api/admin/logs", query, LogPageSchema, NOTHING);
 
 /**
  * Follows the log as it is written, over the connection the rest of the app already has.
@@ -34,7 +34,7 @@ const watchLogs = (
   onRecord: (record: LogRecord) => void,
   client: Subscribes = getRealtimeClient(),
 ): (() => void) =>
-  client.subscribe('logs', (event) => {
+  client.subscribe("logs", (event) => {
     const read = LogRecordSchema.safeParse(event.payload);
 
     if (read.success) {

@@ -17,7 +17,7 @@ const canonicalIdOf = (segment: string): string | null => {
     return null;
   }
 
-  const digits = segment.replace(/[{}-]/g, '').toLowerCase();
+  const digits = segment.replace(/[{}-]/g, "").toLowerCase();
 
   return [
     digits.slice(0, 8),
@@ -25,7 +25,7 @@ const canonicalIdOf = (segment: string): string | null => {
     digits.slice(12, 16),
     digits.slice(16, 20),
     digits.slice(20),
-  ].join('-');
+  ].join("-");
 };
 
 export { canonicalIdOf };

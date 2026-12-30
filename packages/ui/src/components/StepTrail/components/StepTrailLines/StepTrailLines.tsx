@@ -1,14 +1,14 @@
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { settleTween } from '@ValenceUI/animations/reveal';
-import type { StepTrailLinesProps } from './StepTrailLines.types';
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import { settleTween } from "@ValenceUI/animations/reveal";
+import type { StepTrailLinesProps } from "./StepTrailLines.types";
 
-const BEND = 'absolute w-[7px] border-[var(--surface-line)]';
+const BEND = "absolute w-[7px] border-[var(--surface-line)]";
 
 const DOTS = {
-  quiet: 'bg-[var(--surface-divider)]',
-  current: 'bg-accent',
-  failed: 'bg-danger',
+  quiet: "bg-[var(--surface-divider)]",
+  current: "bg-accent",
+  failed: "bg-danger",
 } as const;
 
 /**
@@ -30,11 +30,11 @@ const StepTrailLines = ({ lines, hasNext, isSettled }: StepTrailLinesProps) => {
     <div className="relative pt-3 pb-3">
       <span
         aria-hidden
-        className={cn(BEND, '-top-2 start-[11.5px] h-[17px] rounded-es-[7px] border-b border-s')}
+        className={cn(BEND, "-top-2 start-[11.5px] h-[17px] rounded-es-[7px] border-b border-s")}
       />
       <span
         aria-hidden
-        className={cn(BEND, 'top-2 start-[18px] h-[18px] rounded-se-[7px] border-t border-e')}
+        className={cn(BEND, "top-2 start-[18px] h-[18px] rounded-se-[7px] border-t border-e")}
       />
       {hasNext ? (
         <>
@@ -42,14 +42,14 @@ const StepTrailLines = ({ lines, hasNext, isSettled }: StepTrailLinesProps) => {
             aria-hidden
             className={cn(
               BEND,
-              'bottom-[9px] start-[18px] h-[18px] rounded-ee-[7px] border-b border-e',
+              "bottom-[9px] start-[18px] h-[18px] rounded-ee-[7px] border-b border-e",
             )}
           />
           <span
             aria-hidden
             className={cn(
               BEND,
-              '-bottom-2 start-[11.5px] h-[18px] rounded-ss-[7px] border-t border-s',
+              "-bottom-2 start-[11.5px] h-[18px] rounded-ss-[7px] border-t border-s",
             )}
           />
         </>
@@ -61,7 +61,7 @@ const StepTrailLines = ({ lines, hasNext, isSettled }: StepTrailLinesProps) => {
             <motion.li
               key={line.id}
               initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
+              animate={{ height: "auto", opacity: 1 }}
               transition={flow}
               className="relative"
             >
@@ -72,8 +72,8 @@ const StepTrailLines = ({ lines, hasNext, isSettled }: StepTrailLinesProps) => {
                   animate={{ scaleY: 1 }}
                   transition={flow}
                   className={cn(
-                    'absolute start-[24px] top-[14px] w-px origin-top bg-[var(--surface-line)]',
-                    at < lines.length - 1 ? 'h-full' : 'bottom-[15px]',
+                    "absolute start-[24px] top-[14px] w-px origin-top bg-[var(--surface-line)]",
+                    at < lines.length - 1 ? "h-full" : "bottom-[15px]",
                   )}
                 />
               ) : null}
@@ -83,7 +83,7 @@ const StepTrailLines = ({ lines, hasNext, isSettled }: StepTrailLinesProps) => {
                 animate={{ scale: 1 }}
                 transition={isStill ? { duration: 0 } : { ...settleTween, delay: 0.15 }}
                 className={cn(
-                  'absolute start-[21.5px] top-[11px] size-1.5 rounded-full transition-colors duration-300',
+                  "absolute start-[21.5px] top-[11px] size-1.5 rounded-full transition-colors duration-300",
                   DOTS[line.mark],
                 )}
               />
@@ -103,6 +103,6 @@ const StepTrailLines = ({ lines, hasNext, isSettled }: StepTrailLinesProps) => {
   );
 };
 
-StepTrailLines.displayName = 'StepTrailLines';
+StepTrailLines.displayName = "StepTrailLines";
 
 export { StepTrailLines };

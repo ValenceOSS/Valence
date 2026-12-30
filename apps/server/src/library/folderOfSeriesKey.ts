@@ -1,4 +1,4 @@
-const FOLDER_KEY = 'folder:';
+const FOLDER_KEY = "folder:";
 
 /**
  * Reads the folder a programme is kept under from the key it is filed by, which names its folder

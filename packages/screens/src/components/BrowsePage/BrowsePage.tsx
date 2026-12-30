@@ -1,20 +1,20 @@
-import { useCallback } from 'react';
-import { useNavigate } from '@tanstack/react-router';
-import { BrowseArea } from '@ValenceScreens/components/BrowseArea/BrowseArea';
-import { showSlug } from '@ValenceCore/functions/showSlug';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { filtersOf } from '@ValenceScreens/navigation/filtersOf';
-import { useShell } from '@ValenceClient/shell/useShell';
-import { useFavourites } from '@ValenceClient/library/useFavourites';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { useHidden } from '@ValenceClient/library/useHidden';
-import { ConfirmHiding } from '@ValenceScreens/components/ConfirmHiding/ConfirmHiding';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import type { BrowseKind } from '@ValenceScreens/components/BrowseArea/BrowseArea.types';
+import { useCallback } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { BrowseArea } from "@ValenceScreens/components/BrowseArea/BrowseArea";
+import { showSlug } from "@ValenceCore/functions/showSlug";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { filtersOf } from "@ValenceScreens/navigation/filtersOf";
+import { useShell } from "@ValenceClient/shell/useShell";
+import { useFavourites } from "@ValenceClient/library/useFavourites";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { useHidden } from "@ValenceClient/library/useHidden";
+import { ConfirmHiding } from "@ValenceScreens/components/ConfirmHiding/ConfirmHiding";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { watchedFraction } from "@ValenceContracts/schemas/WatchProgress";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import type { BrowseKind } from "@ValenceScreens/components/BrowseArea/BrowseArea.types";
 
-const BROWSABLE = ['shows', 'films', 'new', 'favourites'] as const;
+const BROWSABLE = ["shows", "films", "new", "favourites"] as const;
 
 /**
  * Says which of the browsable pages this is, falling back to films where the address named something
@@ -24,7 +24,7 @@ const BROWSABLE = ['shows', 'films', 'new', 'favourites'] as const;
  * @returns The page to draw.
  */
 const kindOf = (section: string): BrowseKind =>
-  BROWSABLE.find((candidate) => candidate === section) ?? 'films';
+  BROWSABLE.find((candidate) => candidate === section) ?? "films";
 
 /**
  * A grid of everything of one sort: programmes, films, what arrived lately, or what is kept.
@@ -35,7 +35,7 @@ const BrowsePage = () => {
   const navigate = useNavigate();
   const watching = useWatchingProfile();
   const favourites = useFavourites(watching);
-  const keptBooks = useFavourites(watching, 'books');
+  const keptBooks = useFavourites(watching, "books");
   const hiding = useHidden(watching);
   const { mayAdminister } = useWhatIMayDo();
   const isFinished = useCallback(
@@ -52,7 +52,7 @@ const BrowsePage = () => {
         libraryId={place.library}
         filters={filtersOf(place)}
         onFiltersChange={(next) => {
-          replace({ genre: null, filters: next.size === 0 ? null : [...next].join(',') });
+          replace({ genre: null, filters: next.size === 0 ? null : [...next].join(",") });
         }}
         favourites={[...favourites.kept]}
         keptBooks={[...keptBooks.kept]}
@@ -69,14 +69,14 @@ const BrowsePage = () => {
         {...(mayAdminister
           ? {
               onAddLibrary: () => {
-                void navigate({ to: '/admin/$panel', params: { panel: 'libraries' } });
+                void navigate({ to: "/admin/$panel", params: { panel: "libraries" } });
               },
             }
           : {})}
         onOpenShow={(media) => {
-          const series = media.seriesId ?? showSlug(media.seriesTitle ?? '');
+          const series = media.seriesId ?? showSlug(media.seriesTitle ?? "");
 
-          if (series !== '') {
+          if (series !== "") {
             go({ show: series });
           }
         }}
@@ -100,6 +100,6 @@ const BrowsePage = () => {
   );
 };
 
-BrowsePage.displayName = 'BrowsePage';
+BrowsePage.displayName = "BrowsePage";
 
 export { BrowsePage };

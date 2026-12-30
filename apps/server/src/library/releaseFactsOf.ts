@@ -1,4 +1,4 @@
-import type { Metadata } from '@ValenceServer/library/MetadataProvider';
+import type { Metadata } from "@ValenceServer/library/MetadataProvider";
 
 type ReleaseDetail = {
   release_date?: string | undefined;
@@ -26,16 +26,16 @@ type ReleaseDetail = {
 const releaseFactsOf = (
   detail: ReleaseDetail,
   airDate: string | null,
-): Pick<Metadata, 'releaseDate' | 'budget' | 'revenue' | 'status' | 'imdbId'> => {
-  const released = airDate ?? detail.release_date ?? detail.first_air_date ?? '';
-  const imdbId = detail.imdb_id ?? detail.external_ids?.imdb_id ?? '';
+): Pick<Metadata, "releaseDate" | "budget" | "revenue" | "status" | "imdbId"> => {
+  const released = airDate ?? detail.release_date ?? detail.first_air_date ?? "";
+  const imdbId = detail.imdb_id ?? detail.external_ids?.imdb_id ?? "";
 
   return {
-    ...(released === '' ? {} : { releaseDate: released }),
+    ...(released === "" ? {} : { releaseDate: released }),
     ...(detail.budget === undefined || detail.budget <= 0 ? {} : { budget: detail.budget }),
     ...(detail.revenue === undefined || detail.revenue <= 0 ? {} : { revenue: detail.revenue }),
-    ...(detail.status === undefined || detail.status === '' ? {} : { status: detail.status }),
-    ...(imdbId === '' ? {} : { imdbId }),
+    ...(detail.status === undefined || detail.status === "" ? {} : { status: detail.status }),
+    ...(imdbId === "" ? {} : { imdbId }),
   };
 };
 

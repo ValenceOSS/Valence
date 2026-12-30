@@ -1,3 +1,3 @@
-const UPLOADED_LOGO = 'picture:';
+const UPLOADED_LOGO = "picture:";
 
 export { UPLOADED_LOGO };

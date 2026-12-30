@@ -1,9 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
-import { keepCatalogueAnswers } from './keepCatalogueAnswers';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { DiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
-import type { MusicWeb } from './createMusicWeb';
+import { describe, expect, it, vi } from "vitest";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import { keepCatalogueAnswers } from "./keepCatalogueAnswers";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { DiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
+import type { MusicWeb } from "./createMusicWeb";
 
 const aDisk = (): DiskAnswers => {
   const held = new Map<string, JsonValue>();
@@ -31,7 +31,7 @@ const aWeb = (answer: (url: string) => JsonValue | null = () => ({ found: true }
 };
 
 const KEEPING = {
-  isKept: (url: string) => url.startsWith('https://itunes.apple.com/'),
+  isKept: (url: string) => url.startsWith("https://itunes.apple.com/"),
   livesForMs: 60_000,
   holds: 100,
 };
@@ -43,8 +43,8 @@ const onDisk = (answers: DiskAnswers) => ({
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe('keepCatalogueAnswers', () => {
-  it('lets somebody joining an answer still being fetched ask the web too, so their wait counts', async () => {
+describe("keepCatalogueAnswers", () => {
+  it("lets somebody joining an answer still being fetched ask the web too, so their wait counts", async () => {
     let release = (): void => undefined;
     const pending = new Promise<JsonValue>((done) => {
       release = () => {
@@ -56,7 +56,7 @@ describe('keepCatalogueAnswers', () => {
       { json: asked, bytes: () => Promise.resolve(null), text: () => Promise.resolve(null) },
       { ...KEEPING, onDisk: null },
     );
-    const url = 'https://itunes.apple.com/lookup?id=1';
+    const url = "https://itunes.apple.com/lookup?id=1";
 
     const first = kept.json(url);
 
@@ -73,31 +73,31 @@ describe('keepCatalogueAnswers', () => {
     expect(asked).toHaveBeenCalledTimes(2);
   });
 
-  it('answers a lookup asked again from what it kept', async () => {
+  it("answers a lookup asked again from what it kept", async () => {
     const { asked, web } = aWeb();
     const kept = keepCatalogueAnswers(web, onDisk(aDisk()));
 
-    expect(await kept.json('https://itunes.apple.com/lookup?id=1')).toEqual({ found: true });
-    expect(await kept.json('https://itunes.apple.com/lookup?id=1')).toEqual({ found: true });
+    expect(await kept.json("https://itunes.apple.com/lookup?id=1")).toEqual({ found: true });
+    expect(await kept.json("https://itunes.apple.com/lookup?id=1")).toEqual({ found: true });
     expect(asked).toHaveBeenCalledTimes(1);
   });
 
-  it('asks again every time for a lookup it is not told to keep', async () => {
+  it("asks again every time for a lookup it is not told to keep", async () => {
     const { asked, web } = aWeb();
     const kept = keepCatalogueAnswers(web, onDisk(aDisk()));
 
-    await kept.json('https://musicbrainz.org/ws/2/x');
-    await kept.json('https://musicbrainz.org/ws/2/x');
+    await kept.json("https://musicbrainz.org/ws/2/x");
+    await kept.json("https://musicbrainz.org/ws/2/x");
 
     expect(asked).toHaveBeenCalledTimes(2);
   });
 
-  it('keeps nothing that came back while the site was failing', async () => {
+  it("keeps nothing that came back while the site was failing", async () => {
     const { asked, web } = aWeb();
     const failing: MusicWeb = {
       ...web,
       json: (url) => {
-        troubleWatch.report({ source: 'Apple Music', reason: 'rateLimited' });
+        troubleWatch.report({ source: "Apple Music", reason: "rateLimited" });
 
         return web.json(url);
       },
@@ -105,23 +105,23 @@ describe('keepCatalogueAnswers', () => {
     const answers = aDisk();
 
     const { trouble } = await troubleWatch.during(() =>
-      keepCatalogueAnswers(failing, onDisk(answers)).json('https://itunes.apple.com/lookup?id=1'),
+      keepCatalogueAnswers(failing, onDisk(answers)).json("https://itunes.apple.com/lookup?id=1"),
     );
     await settle();
-    await keepCatalogueAnswers(web, onDisk(answers)).json('https://itunes.apple.com/lookup?id=1');
+    await keepCatalogueAnswers(web, onDisk(answers)).json("https://itunes.apple.com/lookup?id=1");
 
-    expect(trouble?.reason).toBe('rateLimited');
+    expect(trouble?.reason).toBe("rateLimited");
     expect(asked).toHaveBeenCalledTimes(2);
   });
 
-  it('counts a failure handed back from the minute it is held as a failure, as asking would', async () => {
+  it("counts a failure handed back from the minute it is held as a failure, as asking would", async () => {
     const { web } = aWeb();
     let failed = 0;
     const failing: MusicWeb = {
       ...web,
       json: () => {
         failed += 1;
-        troubleWatch.report({ source: 'Apple Music', reason: 'unreachable' });
+        troubleWatch.report({ source: "Apple Music", reason: "unreachable" });
 
         return Promise.resolve(null);
       },
@@ -129,55 +129,55 @@ describe('keepCatalogueAnswers', () => {
     };
     const kept = keepCatalogueAnswers(failing, onDisk(aDisk()));
 
-    await kept.json('https://itunes.apple.com/lookup?id=1');
+    await kept.json("https://itunes.apple.com/lookup?id=1");
     const before = kept.failures?.() ?? 0;
     const { trouble } = await troubleWatch.during(() =>
-      kept.json('https://itunes.apple.com/lookup?id=1'),
+      kept.json("https://itunes.apple.com/lookup?id=1"),
     );
 
-    expect(trouble?.reason).toBe('unreachable');
+    expect(trouble?.reason).toBe("unreachable");
     expect(kept.failures?.()).toBe(before + 1);
   });
 
-  it('lets a page read what a scan found, without waiting on the scan', async () => {
+  it("lets a page read what a scan found, without waiting on the scan", async () => {
     const { asked, web } = aWeb();
     const kept = keepCatalogueAnswers(web, onDisk(aDisk()));
 
-    await kept.json('https://itunes.apple.com/lookup?id=1');
+    await kept.json("https://itunes.apple.com/lookup?id=1");
     await settle();
 
-    expect(await kept.urgent?.json('https://itunes.apple.com/lookup?id=1')).toEqual({
+    expect(await kept.urgent?.json("https://itunes.apple.com/lookup?id=1")).toEqual({
       found: true,
     });
     expect(asked).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps answers in memory alone where told to keep none on disk', async () => {
+  it("keeps answers in memory alone where told to keep none on disk", async () => {
     const answers = aDisk();
     const { asked, web } = aWeb();
     const kept = keepCatalogueAnswers(web, { ...KEEPING, onDisk: null });
 
-    await kept.json('https://itunes.apple.com/lookup?id=1');
-    await kept.json('https://itunes.apple.com/lookup?id=1');
+    await kept.json("https://itunes.apple.com/lookup?id=1");
+    await kept.json("https://itunes.apple.com/lookup?id=1");
     await settle();
 
     expect(asked).toHaveBeenCalledTimes(1);
-    expect(await answers.read('web:https://itunes.apple.com/lookup?id=1', 1)).toBeUndefined();
+    expect(await answers.read("web:https://itunes.apple.com/lookup?id=1", 1)).toBeUndefined();
   });
 
-  it('answers from disk after a restart', async () => {
+  it("answers from disk after a restart", async () => {
     const answers = aDisk();
     const first = aWeb();
     const second = aWeb();
 
     await keepCatalogueAnswers(first.web, onDisk(answers)).json(
-      'https://itunes.apple.com/lookup?id=1',
+      "https://itunes.apple.com/lookup?id=1",
     );
     await settle();
 
     expect(
       await keepCatalogueAnswers(second.web, onDisk(answers)).json(
-        'https://itunes.apple.com/lookup?id=1',
+        "https://itunes.apple.com/lookup?id=1",
       ),
     ).toEqual({ found: true });
     expect(second.asked).not.toHaveBeenCalled();

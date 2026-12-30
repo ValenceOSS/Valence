@@ -1,18 +1,18 @@
-import { readdir, rm } from 'node:fs/promises';
-import { basename, dirname, extname, join } from 'node:path';
-import { isSidecarOf } from '@ValenceServer/library/isSidecarOf';
-import { isMediaFile } from '@ValenceServer/library/isMediaFile';
-import { readStackPart } from '@ValenceServer/library/naming/readStackPart';
-import { removeEmptyFoldersUpTo } from '@ValenceServer/library/removeEmptyFoldersUpTo';
-import { isUnderAny } from '@ValenceServer/library/isUnderAny';
-import { diskRefusalOf } from '@ValenceServer/files/diskRefusalOf';
+import { readdir, rm } from "node:fs/promises";
+import { basename, dirname, extname, join } from "node:path";
+import { isSidecarOf } from "@ValenceServer/library/isSidecarOf";
+import { isMediaFile } from "@ValenceServer/library/isMediaFile";
+import { readStackPart } from "@ValenceServer/library/naming/readStackPart";
+import { removeEmptyFoldersUpTo } from "@ValenceServer/library/removeEmptyFoldersUpTo";
+import { isUnderAny } from "@ValenceServer/library/isUnderAny";
+import { diskRefusalOf } from "@ValenceServer/files/diskRefusalOf";
 
 type MediaFileDeletion =
-  | { kind: 'deleted' }
-  | { kind: 'outside' }
-  | { kind: 'readOnly' }
-  | { kind: 'denied' }
-  | { kind: 'failed' };
+  | { kind: "deleted" }
+  | { kind: "outside" }
+  | { kind: "readOnly" }
+  | { kind: "denied" }
+  | { kind: "failed" };
 
 /**
  * Deletes one media file from its library's disk, with what was kept beside it for it alone —
@@ -44,7 +44,7 @@ const deleteMediaFile = async (
   const paths = [path, ...laterParts];
 
   if (paths.some((one) => one === root || !isUnderAny(one, [root]))) {
-    return { kind: 'outside' };
+    return { kind: "outside" };
   }
 
   const folders = [...new Set(paths.map((one) => dirname(one)))];
@@ -76,14 +76,14 @@ const deleteMediaFile = async (
   } catch (error) {
     const refusal = diskRefusalOf(error instanceof Error ? error : null);
 
-    return refusal.kind === 'missing' ? { kind: 'failed' } : refusal;
+    return refusal.kind === "missing" ? { kind: "failed" } : refusal;
   }
 
   for (const folder of folders) {
     await removeEmptyFoldersUpTo(folder, root);
   }
 
-  return { kind: 'deleted' };
+  return { kind: "deleted" };
 };
 
 export type { MediaFileDeletion };

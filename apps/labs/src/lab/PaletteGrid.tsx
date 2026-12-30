@@ -1,19 +1,19 @@
-import { resolveHex } from './resolveHex';
+import { resolveHex } from "./resolveHex";
 
-const LIGHT = ['mist', 'white', 'fog', 'stone', 'ink', 'blurple-ink'] as const;
-const STATUS = ['mint', 'lemon', 'peach', 'coral', 'periwinkle', 'mint'] as const;
-const DARK = ['void', 'carbon', 'graphite', 'ash', 'cloud', 'blurple'] as const;
+const LIGHT = ["mist", "white", "fog", "stone", "ink", "blurple-ink"] as const;
+const STATUS = ["mint", "lemon", "peach", "coral", "periwinkle", "mint"] as const;
+const DARK = ["void", "carbon", "graphite", "ash", "cloud", "blurple"] as const;
 const RAMP = [
-  'blurple-50',
-  'blurple-100',
-  'blurple-200',
-  'blurple-300',
-  'blurple',
-  'blurple-400',
-  'blurple-500',
-  'blurple-600',
-  'blurple-700',
-  'blurple-800',
+  "blurple-50",
+  "blurple-100",
+  "blurple-200",
+  "blurple-300",
+  "blurple",
+  "blurple-400",
+  "blurple-500",
+  "blurple-600",
+  "blurple-700",
+  "blurple-800",
 ] as const;
 
 const Cell = ({ name, ring }: { name: string; ring?: boolean | undefined }) => (
@@ -32,7 +32,7 @@ const Cell = ({ name, ring }: { name: string; ring?: boolean | undefined }) => (
     </span>
   </div>
 );
-Cell.displayName = 'Cell';
+Cell.displayName = "Cell";
 
 const PaletteGrid = () => (
   <div
@@ -45,7 +45,7 @@ const PaletteGrid = () => (
     ))}
     <div
       className="pg-ramp"
-      style={{ background: `linear-gradient(${RAMP.map((n) => `var(--color-${n})`).join(', ')})` }}
+      style={{ background: `linear-gradient(${RAMP.map((n) => `var(--color-${n})`).join(", ")})` }}
     />
     {STATUS.map((n, i) => (
       <Cell key={`s-${n}-${i}`} name={n} ring />
@@ -55,6 +55,6 @@ const PaletteGrid = () => (
     ))}
   </div>
 );
-PaletteGrid.displayName = 'PaletteGrid';
+PaletteGrid.displayName = "PaletteGrid";
 
 export { PaletteGrid };

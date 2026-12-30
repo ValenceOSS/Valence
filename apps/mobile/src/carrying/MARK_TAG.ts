@@ -1,3 +1,3 @@
-const MARK_TAG = 'mark';
+const MARK_TAG = "mark";
 
 export { MARK_TAG };

@@ -1,17 +1,17 @@
-import { createMiddleware } from 'hono/factory';
-import { getCookie, setCookie } from 'hono/cookie';
-import { randomUUID } from 'node:crypto';
-import { howShareEnded, isShareLive, whyShareEnded } from '@ValenceContracts/schemas/Share';
-import { covers, reachOf } from './shareReach';
-import type { ShareService } from './ShareService';
-import type { ShareSessions } from './createShareSessions';
-import { refuse } from '@ValenceI18n/refuse';
-import { t } from '@ValenceI18n/t';
-import { rememberGuestFor } from './rememberGuestFor';
+import { createMiddleware } from "hono/factory";
+import { getCookie, setCookie } from "hono/cookie";
+import { randomUUID } from "node:crypto";
+import { howShareEnded, isShareLive, whyShareEnded } from "@ValenceContracts/schemas/Share";
+import { covers, reachOf } from "./shareReach";
+import type { ShareService } from "./ShareService";
+import type { ShareSessions } from "./createShareSessions";
+import { refuse } from "@ValenceI18n/refuse";
+import { t } from "@ValenceI18n/t";
+import { rememberGuestFor } from "./rememberGuestFor";
 
-const SHARE_COOKIE = 'valence_share';
+const SHARE_COOKIE = "valence_share";
 
-const SHARE_JOINER = 'valence_share_joiner';
+const SHARE_JOINER = "valence_share_joiner";
 
 const DEFAULT_GUEST_KEPT_FOR_SECONDS = 30 * 86_400;
 
@@ -69,14 +69,14 @@ const createShareGate = ({
   createMiddleware(async (context, next) => {
     const token = getCookie(context, SHARE_COOKIE);
 
-    if (token === undefined || token === '') {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+    if (token === undefined || token === "") {
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     const found = await shares.resolve(token);
 
     if (found === null) {
-      return context.json(refuse('error.common.thisLinkDoesNotWork'), 404);
+      return context.json(refuse("error.common.thisLinkDoesNotWork"), 404);
     }
 
     const joiner = getCookie(context, SHARE_JOINER);
@@ -92,8 +92,8 @@ const createShareGate = ({
     if (!isShareLive(standing, new Date())) {
       return context.json(
         {
-          error: whyShareEnded(standing, new Date()) ?? t('common.thisLinkNoLongerWorks'),
-          ended: howShareEnded(standing, new Date()) ?? 'withdrawn',
+          error: whyShareEnded(standing, new Date()) ?? t("common.thisLinkNoLongerWorks"),
+          ended: howShareEnded(standing, new Date()) ?? "withdrawn",
         },
         410,
       );
@@ -101,7 +101,7 @@ const createShareGate = ({
 
     if (creator !== undefined && !(await creator.stillShares(found.createdBy))) {
       return context.json(
-        { error: t('common.thisLinkNoLongerWorks'), ended: 'withdrawn' as const },
+        { error: t("common.thisLinkNoLongerWorks"), ended: "withdrawn" as const },
         410,
       );
     }
@@ -114,17 +114,17 @@ const createShareGate = ({
 
         return context.json(
           {
-            error: whyShareEnded(spent, new Date()) ?? t('common.thisLinkNoLongerWorks'),
-            ended: howShareEnded(spent, new Date()) ?? 'withdrawn',
+            error: whyShareEnded(spent, new Date()) ?? t("common.thisLinkNoLongerWorks"),
+            ended: howShareEnded(spent, new Date()) ?? "withdrawn",
           },
           410,
         );
       }
 
       setCookie(context, SHARE_JOINER, arriving, {
-        path: '/',
+        path: "/",
         httpOnly: true,
-        sameSite: 'Lax',
+        sameSite: "Lax",
         secure: (await isCookieSecure?.()) ?? false,
         maxAge: rememberGuestFor(found.expiresAt, new Date(), guestKeptForSeconds),
       });
@@ -132,13 +132,13 @@ const createShareGate = ({
 
     const reach = reachOf({ method: context.req.method, path: context.req.path });
 
-    if (reach.kind === 'refused') {
-      return context.json(refuse('error.share.thatIsNotPartOfWhat'), 403);
+    if (reach.kind === "refused") {
+      return context.json(refuse("error.share.thatIsNotPartOfWhat"), 403);
     }
 
-    if (reach.kind === 'needsSession') {
+    if (reach.kind === "needsSession") {
       if (!sessions.isClaimedBy(reach.sessionId, found.id)) {
-        return context.json(refuse('error.share.thatIsNotPartOfWhat'), 403);
+        return context.json(refuse("error.share.thatIsNotPartOfWhat"), 403);
       }
 
       await next();
@@ -146,9 +146,9 @@ const createShareGate = ({
       return;
     }
 
-    if (reach.kind === 'needsTab') {
+    if (reach.kind === "needsTab") {
       if (shareHoldingTab?.(reach.clientId) !== found.id) {
-        return context.json(refuse('error.share.thatIsNotPartOfWhat'), 403);
+        return context.json(refuse("error.share.thatIsNotPartOfWhat"), 403);
       }
 
       await next();
@@ -157,15 +157,15 @@ const createShareGate = ({
     }
 
     if (
-      reach.kind === 'needsBook' &&
-      (found.kind !== 'book' ||
+      reach.kind === "needsBook" &&
+      (found.kind !== "book" ||
         found.bookId !== reach.bookId ||
         (creator !== undefined && !(await creator.reachesBook(found.createdBy, reach.bookId))))
     ) {
-      return context.json(refuse('error.share.thatIsNotPartOfWhat'), 403);
+      return context.json(refuse("error.share.thatIsNotPartOfWhat"), 403);
     }
 
-    if (reach.kind === 'needsItem') {
+    if (reach.kind === "needsItem") {
       const item = await itemOf(reach.mediaId);
 
       if (
@@ -173,7 +173,7 @@ const createShareGate = ({
         !covers(found, item) ||
         (creator !== undefined && !(await creator.reaches(found.createdBy, item.id)))
       ) {
-        return context.json(refuse('error.share.thatIsNotPartOfWhat'), 403);
+        return context.json(refuse("error.share.thatIsNotPartOfWhat"), 403);
       }
     }
 

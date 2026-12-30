@@ -1,6 +1,6 @@
-import { BookOpen as BookOpenIcon } from '@keyline-icons/react';
-import { BookOpen as BookOpenFilledIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
+import { BookOpen as BookOpenIcon } from "@keyline-icons/react";
+import { BookOpen as BookOpenFilledIcon } from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceUI/Icon";
 
 /**
  * The open book of the docs with its right page solid, which turns over the spine to lie solid on
@@ -16,6 +16,6 @@ const DocsGlyph = () => (
   </span>
 );
 
-DocsGlyph.displayName = 'DocsGlyph';
+DocsGlyph.displayName = "DocsGlyph";
 
 export { DocsGlyph };

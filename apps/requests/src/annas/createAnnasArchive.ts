@@ -1,22 +1,22 @@
-import { createHash } from 'node:crypto';
-import { z } from 'zod';
-import { readBodyOrFail } from '@ValenceRequests/network/readBodyOrFail';
-import { readAnnasResults } from '@ValenceRequests/annas/readAnnasResults';
-import { BROWSER_USER_AGENT } from '@ValenceRequests/cardigann/BROWSER_USER_AGENT';
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import { BOOK_CAPABILITIES } from '@ValenceRequests/opds/BOOK_CAPABILITIES';
-import { BOOK_FILE_TYPES } from '@ValenceRequests/opds/BOOK_FILE_TYPES';
-import { directBookRelease } from '@ValenceRequests/opds/directBookRelease';
-import { measureLink } from '@ValenceRequests/opds/measureLink';
-import type { Solution, Solver } from '@ValenceRequests/solver/createSolver';
-import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
-import type { AnnasBookStore } from '@ValenceRequests/annas/createDatabaseAnnasBookStore';
-import type { AnnasTorrents } from '@ValenceRequests/annas/createAnnasTorrents';
-import type { GuardFor } from '@ValenceRequests/network/GuardFor';
-import { isSameOriginOrUpgrade } from '@ValenceRequests/network/isSameOriginOrUpgrade';
-import { safeFileName } from '@ValenceCore/functions/safeFileName';
-import type { IndexerCapabilities, Release } from '@ValenceContracts/schemas/Indexer';
-import { toMessage } from '@ValenceI18n/toMessage';
+import { createHash } from "node:crypto";
+import { z } from "zod";
+import { readBodyOrFail } from "@ValenceRequests/network/readBodyOrFail";
+import { readAnnasResults } from "@ValenceRequests/annas/readAnnasResults";
+import { BROWSER_USER_AGENT } from "@ValenceRequests/cardigann/BROWSER_USER_AGENT";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import { BOOK_CAPABILITIES } from "@ValenceRequests/opds/BOOK_CAPABILITIES";
+import { BOOK_FILE_TYPES } from "@ValenceRequests/opds/BOOK_FILE_TYPES";
+import { directBookRelease } from "@ValenceRequests/opds/directBookRelease";
+import { measureLink } from "@ValenceRequests/opds/measureLink";
+import type { Solution, Solver } from "@ValenceRequests/solver/createSolver";
+import type { ReleaseFile } from "@ValenceRequests/indexers/ReleaseFile";
+import type { AnnasBookStore } from "@ValenceRequests/annas/createDatabaseAnnasBookStore";
+import type { AnnasTorrents } from "@ValenceRequests/annas/createAnnasTorrents";
+import type { GuardFor } from "@ValenceRequests/network/GuardFor";
+import { isSameOriginOrUpgrade } from "@ValenceRequests/network/isSameOriginOrUpgrade";
+import { safeFileName } from "@ValenceCore/functions/safeFileName";
+import type { IndexerCapabilities, Release } from "@ValenceContracts/schemas/Indexer";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 type ArchiveFetch = (
   url: string,
@@ -24,14 +24,14 @@ type ArchiveFetch = (
     method?: string;
     headers: Record<string, string>;
     body?: string;
-    redirect?: 'manual' | 'follow' | 'error';
+    redirect?: "manual" | "follow" | "error";
     signal: AbortSignal;
   },
 ) => Promise<Response>;
 
 type AnnasLibrary = {
-  books: Pick<AnnasBookStore, 'search' | 'find' | 'count'>;
-  torrents: Pick<AnnasTorrents, 'find'>;
+  books: Pick<AnnasBookStore, "search" | "find" | "count">;
+  torrents: Pick<AnnasTorrents, "find">;
 };
 
 type Archive = {
@@ -71,10 +71,10 @@ const FastDownloadSchema = z.object({
  * @returns Whether it is the bot check.
  */
 const isBotCheck = (response: Response): boolean =>
-  (response.status === 403 && /ddos-guard/i.test(response.headers.get('server') ?? '')) ||
+  (response.status === 403 && /ddos-guard/i.test(response.headers.get("server") ?? "")) ||
   (response.status >= 300 &&
     response.status < 400 &&
-    /[?&]check=1/.test(response.headers.get('location') ?? ''));
+    /[?&]check=1/.test(response.headers.get("location") ?? ""));
 
 /**
  * The address of a mirror of Anna's Archive with nothing after its host.
@@ -102,23 +102,23 @@ const originOf = (archive: Archive): string => new URL(archive.url).origin;
 const createAnnasArchive = (
   fetch: ArchiveFetch,
   wait: (archive: Archive) => Promise<void>,
-  solver: Pick<Solver, 'fetch'> | null = null,
+  solver: Pick<Solver, "fetch"> | null = null,
   library: AnnasLibrary | null = null,
   guard?: GuardFor,
 ) => {
   const sessions = new Map<string, Session>();
 
-  const headers = { 'user-agent': BROWSER_USER_AGENT, 'accept-language': 'en-US,en;q=0.9' };
+  const headers = { "user-agent": BROWSER_USER_AGENT, "accept-language": "en-US,en;q=0.9" };
 
   const sessionKeyOf = (archive: Archive): string =>
-    createHash('sha256')
+    createHash("sha256")
       .update(`${archive.apiKey}\n${originOf(archive)}`)
-      .digest('hex');
+      .digest("hex");
 
   const cookieOf = (session: Session): string =>
     Object.entries(session.cookies)
       .map(([name, value]) => `${name}=${value}`)
-      .join('; ');
+      .join("; ");
 
   const ask = async (
     archive: Archive,
@@ -131,12 +131,12 @@ const createAnnasArchive = (
       return await fetch(url, {
         ...init,
         headers: { ...headers, ...init.headers },
-        redirect: 'manual',
+        redirect: "manual",
         signal: AbortSignal.timeout(archive.timeoutSeconds * 1000),
       });
     } catch {
       throw new IndexerFailure(
-        toMessage('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
+        toMessage("requests.indexers.indexerService.theIndexerCouldNotBeAsked"),
       );
     }
   };
@@ -149,7 +149,7 @@ const createAnnasArchive = (
       return known;
     }
 
-    if (archive.apiKey === '') {
+    if (archive.apiKey === "") {
       const anonymous = { cookies: {}, at: Date.now(), isBrowsed: known?.isBrowsed ?? false };
 
       sessions.set(key, anonymous);
@@ -158,8 +158,8 @@ const createAnnasArchive = (
     }
 
     const response = await ask(archive, `${originOf(archive)}/account/`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ key: archive.apiKey }).toString(),
     });
 
@@ -167,22 +167,22 @@ const createAnnasArchive = (
 
     const cookies = Object.fromEntries(
       response.headers.getSetCookie().flatMap((each) => {
-        const pair = each.split(';')[0]?.trim() ?? '';
-        const split = pair.indexOf('=');
+        const pair = each.split(";")[0]?.trim() ?? "";
+        const split = pair.indexOf("=");
 
-        return pair.startsWith('aa_') && split > 0
+        return pair.startsWith("aa_") && split > 0
           ? [[pair.slice(0, split), pair.slice(split + 1)]]
           : [];
       }),
     );
 
-    if (!Object.keys(cookies).some((name) => name.startsWith('aa_account_id'))) {
+    if (!Object.keys(cookies).some((name) => name.startsWith("aa_account_id"))) {
       sessions.delete(key);
 
       throw new IndexerFailure(
         isBotCheck(response)
-          ? toMessage('requests.annas.annasArchive.aBotCheckStoodInTheWay')
-          : toMessage('requests.annas.annasArchive.theAccountKeyWasRefused'),
+          ? toMessage("requests.annas.annasArchive.aBotCheckStoodInTheWay")
+          : toMessage("requests.annas.annasArchive.theAccountKeyWasRefused"),
       );
     }
 
@@ -195,7 +195,7 @@ const createAnnasArchive = (
 
   const browse = async (archive: Archive, session: Session, address: string): Promise<string> => {
     if (solver === null) {
-      throw new IndexerFailure(toMessage('requests.annas.annasArchive.aBotCheckStoodInTheWay'));
+      throw new IndexerFailure(toMessage("requests.annas.annasArchive.aBotCheckStoodInTheWay"));
     }
 
     await wait(archive);
@@ -204,7 +204,7 @@ const createAnnasArchive = (
 
     try {
       solution = await solver.fetch(
-        { url: address, method: 'GET', body: null, headers: {} },
+        { url: address, method: "GET", body: null, headers: {} },
         { ...session.cookies },
         sessionKeyOf(archive),
       );
@@ -214,8 +214,8 @@ const createAnnasArchive = (
       throw error instanceof IndexerFailure
         ? error
         : new IndexerFailure(
-            toMessage('requests.cardigann.siteClient.theBrowserThatGetsPastCloudflares'),
-            'CloudflareCheckFailed',
+            toMessage("requests.cardigann.siteClient.theBrowserThatGetsPastCloudflares"),
+            "CloudflareCheckFailed",
           );
     }
 
@@ -224,13 +224,13 @@ const createAnnasArchive = (
 
     if (solution.status < 200 || solution.status >= 300) {
       throw new IndexerFailure(
-        toMessage('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
+        toMessage("requests.indexers.indexerClient.theIndexerAnsweredStatus", {
           status: solution.status.toString(),
         }),
       );
     }
 
-    return solution.bytes.toString('utf8');
+    return solution.bytes.toString("utf8");
   };
 
   const page = async (archive: Archive, address: string, isFresh = false): Promise<string> => {
@@ -245,7 +245,7 @@ const createAnnasArchive = (
     for (let hop = 0; hop <= MOST_REDIRECTS; hop += 1) {
       const cookie = cookieOf(session);
       const response = await ask(archive, current.toString(), {
-        headers: cookie === '' ? {} : { cookie },
+        headers: cookie === "" ? {} : { cookie },
       });
 
       if (isBotCheck(response)) {
@@ -254,7 +254,7 @@ const createAnnasArchive = (
         return browse(archive, session, address);
       }
 
-      const location = response.headers.get('location');
+      const location = response.headers.get("location");
 
       if (response.status >= 300 && response.status < 400 && location !== null) {
         await response.body?.cancel().catch(() => undefined);
@@ -262,7 +262,7 @@ const createAnnasArchive = (
 
         if (!isSameOriginOrUpgrade(originOf(archive), current.toString())) {
           throw new IndexerFailure(
-            toMessage('requests.indexers.indexerService.theIndexerCouldNotBeAsked'),
+            toMessage("requests.indexers.indexerService.theIndexerCouldNotBeAsked"),
           );
         }
 
@@ -273,7 +273,7 @@ const createAnnasArchive = (
         await response.body?.cancel().catch(() => undefined);
 
         throw new IndexerFailure(
-          toMessage('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
+          toMessage("requests.indexers.indexerClient.theIndexerAnsweredStatus", {
             status: response.status.toString(),
           }),
         );
@@ -282,7 +282,7 @@ const createAnnasArchive = (
       return new TextDecoder().decode(await readBodyOrFail(response, MOST_PAGE_BYTES));
     }
 
-    throw new IndexerFailure(toMessage('requests.annas.annasArchive.tooManyRedirects'));
+    throw new IndexerFailure(toMessage("requests.annas.annasArchive.tooManyRedirects"));
   };
 
   return {
@@ -291,13 +291,13 @@ const createAnnasArchive = (
         return BOOK_CAPABILITIES;
       }
 
-      await page(archive, `${originOf(archive)}/search?q=`, archive.apiKey !== '');
+      await page(archive, `${originOf(archive)}/search?q=`, archive.apiKey !== "");
 
       return BOOK_CAPABILITIES;
     },
 
     search: async (archive: Archive, query: string): Promise<Release[]> => {
-      if (query.trim() === '') {
+      if (query.trim() === "") {
         return [];
       }
 
@@ -331,15 +331,15 @@ const createAnnasArchive = (
                 archive,
               );
 
-              return [{ ...release, protocol: 'torrent', seeders: torrent.seeders }];
+              return [{ ...release, protocol: "torrent", seeders: torrent.seeders }];
             }),
           )
         ).flat();
       }
 
-      const address = new URL('/search', originOf(archive));
+      const address = new URL("/search", originOf(archive));
 
-      address.searchParams.set('q', query.trim());
+      address.searchParams.set("q", query.trim());
 
       return readAnnasResults(await page(archive, address.toString()))
         .slice(0, MOST_RESULTS)
@@ -372,7 +372,7 @@ const createAnnasArchive = (
       const md5 = /\/md5\/([a-f0-9]{32})(?:[/?#]|$)/.exec(url)?.[1];
 
       if (md5 === undefined) {
-        throw new IndexerFailure(toMessage('requests.annas.annasArchive.thatIsNotABookOnAnnas'));
+        throw new IndexerFailure(toMessage("requests.annas.annasArchive.thatIsNotABookOnAnnas"));
       }
 
       const kept = library === null ? null : await library.books.find(md5);
@@ -386,13 +386,13 @@ const createAnnasArchive = (
 
         if (torrent === null) {
           throw new IndexerFailure(
-            toMessage('requests.annas.annasArchive.itsTorrentIsNoLongerOffered'),
+            toMessage("requests.annas.annasArchive.itsTorrentIsNoLongerOffered"),
           );
         }
 
         if (new URL(torrent.url).origin !== originOf(archive)) {
           throw new IndexerFailure(
-            toMessage('requests.annas.annasArchive.itsTorrentIsNoLongerOffered'),
+            toMessage("requests.annas.annasArchive.itsTorrentIsNoLongerOffered"),
           );
         }
 
@@ -402,52 +402,52 @@ const createAnnasArchive = (
           await answer.body?.cancel().catch(() => undefined);
 
           throw new IndexerFailure(
-            toMessage('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
+            toMessage("requests.indexers.indexerClient.theIndexerAnsweredStatus", {
               status: answer.status.toString(),
             }),
           );
         }
 
         const named = safeFileName(
-          `${kept.title}${kept.author === null ? '' : ` - ${kept.author}`}`,
+          `${kept.title}${kept.author === null ? "" : ` - ${kept.author}`}`,
         );
 
         return {
-          kind: 'torrent',
+          kind: "torrent",
           bytes: await readBodyOrFail(answer, MOST_TORRENT_BYTES),
           onlyFile: {
             path: kept.fileInTorrent,
-            name: `${named === '' ? kept.md5 : named}.${kept.extension}`,
+            name: `${named === "" ? kept.md5 : named}.${kept.extension}`,
           },
         };
       }
 
-      if (archive.apiKey === '') {
+      if (archive.apiKey === "") {
         throw new IndexerFailure(
-          toMessage('requests.annas.annasArchive.downloadingNeedsAMembersKey'),
+          toMessage("requests.annas.annasArchive.downloadingNeedsAMembersKey"),
         );
       }
 
-      const address = new URL('/dyn/api/fast_download.json', originOf(archive));
+      const address = new URL("/dyn/api/fast_download.json", originOf(archive));
 
-      address.searchParams.set('md5', md5);
-      address.searchParams.set('key', archive.apiKey);
+      address.searchParams.set("md5", md5);
+      address.searchParams.set("key", archive.apiKey);
 
       const response = await ask(archive, address.toString(), {
-        headers: { accept: 'application/json' },
+        headers: { accept: "application/json" },
       });
       const read = FastDownloadSchema.safeParse(await response.json().catch(() => null));
       const link = read.success ? read.data.download_url : null;
 
       if (!response.ok || link === null || link === undefined) {
-        const reason = read.success ? (read.data.error ?? '') : '';
+        const reason = read.success ? (read.data.error ?? "") : "";
 
         throw new IndexerFailure(
           /member/i.test(reason)
-            ? toMessage('requests.annas.annasArchive.downloadingNeedsAMembersKey')
+            ? toMessage("requests.annas.annasArchive.downloadingNeedsAMembersKey")
             : /key/i.test(reason)
-              ? toMessage('requests.annas.annasArchive.theAccountKeyWasRefused')
-              : toMessage('requests.annas.annasArchive.noDownloadLinkWasGiven', {
+              ? toMessage("requests.annas.annasArchive.theAccountKeyWasRefused")
+              : toMessage("requests.annas.annasArchive.noDownloadLinkWasGiven", {
                   status: response.status.toString(),
                 }),
         );

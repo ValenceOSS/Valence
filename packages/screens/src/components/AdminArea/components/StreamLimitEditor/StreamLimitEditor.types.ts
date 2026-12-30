@@ -1,4 +1,4 @@
-import type { StreamLimit } from '@ValenceContracts/schemas/StreamLimit';
+import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
 
 type StreamLimitEditorProps = {
   own: StreamLimit | undefined;

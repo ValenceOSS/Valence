@@ -1,5 +1,5 @@
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { t } from '@ValenceI18n/t';
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A rate written for reading, such as `1.2 MB/s`, or a dash where it is unknown.
@@ -9,7 +9,7 @@ import { t } from '@ValenceI18n/t';
  */
 const rateOf = (bytesPerSecond: number | null | undefined): string =>
   bytesPerSecond === undefined || bytesPerSecond === null
-    ? '—'
-    : t('screens.adminArea.overviewPanel.perSecond', { size: formatBytes(bytesPerSecond) });
+    ? "—"
+    : t("screens.adminArea.overviewPanel.perSecond", { size: formatBytes(bytesPerSecond) });
 
 export { rateOf };

@@ -1,12 +1,12 @@
-import { MediaTile } from '@ValenceLabs/core/components/MediaTile/MediaTile';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
-import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
-import { canOpenPerson } from '@ValenceContracts/schemas/Person';
-import type { CastGridProps } from './CastGrid.types';
-import { t } from '@ValenceI18n/t';
-import { useContext } from 'react';
-import { AreSectionsOpen } from '@ValenceScreens/components/DialogSections/AreSectionsOpen';
+import { MediaTile } from "@ValenceLabs/core/components/MediaTile/MediaTile";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { useHrefOf } from "@ValenceScreens/navigation/useHrefOf";
+import { NOTHING_OPEN } from "@ValenceScreens/navigation/NOTHING_OPEN";
+import { canOpenPerson } from "@ValenceContracts/schemas/Person";
+import type { CastGridProps } from "./CastGrid.types";
+import { t } from "@ValenceI18n/t";
+import { useContext } from "react";
+import { AreSectionsOpen } from "@ValenceScreens/components/DialogSections/AreSectionsOpen";
 
 /**
  * Shows the cast of a film or programme as a rail of portraits, each with the performer's name and
@@ -16,12 +16,12 @@ import { AreSectionsOpen } from '@ValenceScreens/components/DialogSections/AreSe
  * @param title - What the row is called, the cast unless said — the people a search found, say.
  * @param onOpenPerson - Told which performer to open, where opening one is offered at all.
  */
-const CastGrid = ({ members, title = t('common.cast'), onOpenPerson }: CastGridProps) => {
+const CastGrid = ({ members, title = t("common.cast"), onOpenPerson }: CastGridProps) => {
   const hrefOf = useHrefOf();
   const isOpen = useContext(AreSectionsOpen);
 
   return (
-    <Rail title={title} count={members.length} cards="poster" look={isOpen ? 'title' : 'section'}>
+    <Rail title={title} count={members.length} cards="poster" look={isOpen ? "title" : "section"}>
       {members.map((member) => {
         const opens = canOpenPerson(member.personId) && onOpenPerson !== undefined;
 
@@ -33,7 +33,7 @@ const CastGrid = ({ members, title = t('common.cast'), onOpenPerson }: CastGridP
             picture={member.imageUrl}
             {...(opens
               ? {
-                  label: t('common.aboutName', { name: member.name }),
+                  label: t("common.aboutName", { name: member.name }),
                   onPress: () => {
                     onOpenPerson(member);
                   },
@@ -49,6 +49,6 @@ const CastGrid = ({ members, title = t('common.cast'), onOpenPerson }: CastGridP
   );
 };
 
-CastGrid.displayName = 'CastGrid';
+CastGrid.displayName = "CastGrid";
 
 export { CastGrid };

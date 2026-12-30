@@ -1,8 +1,8 @@
-import { ContextMenu } from '@base-ui/react/context-menu';
-import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { DropdownContext } from '@ValenceLabs/core/components/Dropdown/DropdownContext';
+import { ContextMenu } from "@base-ui/react/context-menu";
+import { useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { DropdownContext } from "@ValenceLabs/core/components/Dropdown/DropdownContext";
 
-type ContextMenuRootProps = Omit<ComponentProps<typeof ContextMenu.Root>, 'children'> & {
+type ContextMenuRootProps = Omit<ComponentProps<typeof ContextMenu.Root>, "children"> & {
   children: ReactNode;
 };
 
@@ -32,6 +32,6 @@ const ContextMenuRoot = ({
     </DropdownContext.Provider>
   );
 };
-ContextMenuRoot.displayName = 'ContextMenuRoot';
+ContextMenuRoot.displayName = "ContextMenuRoot";
 
 export { ContextMenuRoot };

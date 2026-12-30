@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { fetchTracks } from '@ValenceClient/music/fetchMusic';
-import { listeningPartyFrom } from '@ValenceClient/party/listeningPartyFrom';
-import { readListeningParty, setListeningParty } from '@ValenceClient/party/listeningParty';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
-import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
+import { useEffect, useMemo, useRef } from "react";
+import { fetchTracks } from "@ValenceClient/music/fetchMusic";
+import { listeningPartyFrom } from "@ValenceClient/party/listeningPartyFrom";
+import { readListeningParty, setListeningParty } from "@ValenceClient/party/listeningParty";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
+import type { MusicPlayer } from "@ValenceClient/music/createMusicPlayer";
 
 const REPORT_EVERY_MS = 2000;
 
@@ -101,7 +101,7 @@ const useListenAlong = (
 
     const told = command.command;
 
-    if (told.kind === 'changeWhatIsPlaying') {
+    if (told.kind === "changeWhatIsPlaying") {
       return;
     }
 
@@ -116,11 +116,11 @@ const useListenAlong = (
     settlingRef.current = true;
     player.seek(told.atSeconds);
 
-    if (told.kind === 'play') {
+    if (told.kind === "play") {
       player.resume();
     }
 
-    if (told.kind === 'pause') {
+    if (told.kind === "pause") {
       player.pause();
     }
   }, [command, partySong, meConnectionId, isChoosing, player]);
@@ -130,7 +130,7 @@ const useListenAlong = (
       return;
     }
 
-    send({ kind: 'changeWhatIsPlaying', mediaId: current });
+    send({ kind: "changeWhatIsPlaying", mediaId: current });
   }, [isChoosing, partySong, current, send]);
 
   useEffect(() => {
@@ -144,7 +144,7 @@ const useListenAlong = (
       return;
     }
 
-    send({ kind: heard.isPlaying ? 'play' : 'pause', atSeconds: heard.positionSeconds });
+    send({ kind: heard.isPlaying ? "play" : "pause", atSeconds: heard.positionSeconds });
   }, [isChoosing, partySong, isPartyPlaying, state.isPlaying, player, send]);
 
   useEffect(() => {
@@ -186,7 +186,7 @@ const useListenAlong = (
         return;
       }
 
-      send({ kind: 'seek', atSeconds: now.positionSeconds });
+      send({ kind: "seek", atSeconds: now.positionSeconds });
     });
   }, [isChoosing, partyId, player, send]);
 

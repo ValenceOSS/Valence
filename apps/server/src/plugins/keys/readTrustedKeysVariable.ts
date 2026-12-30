@@ -1,4 +1,4 @@
-import { publicKeyPemOf } from './publicKeyPemOf';
+import { publicKeyPemOf } from "./publicKeyPemOf";
 
 /**
  * Reads the keys an operator trusts from `VALENCE_PLUGIN_TRUSTED_KEYS`: pairs of a key id and its
@@ -14,11 +14,11 @@ const readTrustedKeysVariable = (
   const unreadable: string[] = [];
 
   for (const pair of text.split(/[,\n]/).map((each) => each.trim())) {
-    if (pair === '') {
+    if (pair === "") {
       continue;
     }
 
-    const at = pair.indexOf('=');
+    const at = pair.indexOf("=");
     const id = at === -1 ? pair : pair.slice(0, at).trim();
     const pem = at === -1 ? null : publicKeyPemOf(pair.slice(at + 1));
 

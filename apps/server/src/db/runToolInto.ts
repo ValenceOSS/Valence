@@ -1,10 +1,10 @@
-import { spawn } from 'node:child_process';
-import { createWriteStream } from 'node:fs';
-import { rm } from 'node:fs/promises';
-import { pipeline } from 'node:stream/promises';
-import { createGzip } from 'node:zlib';
-import { awaitTool } from '@ValenceServer/db/awaitTool';
-import type { ToolRun } from '@ValenceServer/db/ToolRun';
+import { spawn } from "node:child_process";
+import { createWriteStream } from "node:fs";
+import { rm } from "node:fs/promises";
+import { pipeline } from "node:stream/promises";
+import { createGzip } from "node:zlib";
+import { awaitTool } from "@ValenceServer/db/awaitTool";
+import type { ToolRun } from "@ValenceServer/db/ToolRun";
 
 /**
  * Runs a command-line tool and gzips what it prints into a file, for a tool such as `mariadb-dump`
@@ -25,10 +25,10 @@ const runToolInto = async ({
   args,
   env = {},
   file,
-}: ToolRun): Promise<'ran' | 'missing'> => {
+}: ToolRun): Promise<"ran" | "missing"> => {
   const child = spawn(command, [...args], {
     env: { ...process.env, ...env },
-    stdio: ['ignore', 'pipe', 'pipe'],
+    stdio: ["ignore", "pipe", "pipe"],
   });
   const exited = awaitTool(child, command);
 
@@ -38,7 +38,7 @@ const runToolInto = async ({
       pipeline(child.stdout, createGzip(), createWriteStream(file)),
     ]);
 
-    if (outcome === 'missing') {
+    if (outcome === "missing") {
       await rm(file, { force: true });
     }
 

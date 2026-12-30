@@ -1,14 +1,14 @@
 import {
   ListenBrainzPlaylistsSchema,
   PlaylistImportResultSchema,
-} from '@ValenceContracts/schemas/PlaylistImport';
-import { sendToServer } from '@ValenceClient/admin/sendToServer';
-import type { Answer } from '@ValenceClient/admin/sendToServer';
+} from "@ValenceContracts/schemas/PlaylistImport";
+import { sendToServer } from "@ValenceClient/admin/sendToServer";
+import type { Answer } from "@ValenceClient/admin/sendToServer";
 import type {
   ImportPlaylist,
   ListenBrainzPlaylists,
   PlaylistImportResult,
-} from '@ValenceContracts/schemas/PlaylistImport';
+} from "@ValenceContracts/schemas/PlaylistImport";
 
 /**
  * Imports a playlist from a file, ListenBrainz or Last.fm.
@@ -18,8 +18,8 @@ import type {
  */
 const importPlaylist = (asked: ImportPlaylist): Promise<Answer<PlaylistImportResult>> =>
   sendToServer(
-    '/api/music/playlists/import',
-    { method: 'POST', body: asked },
+    "/api/music/playlists/import",
+    { method: "POST", body: asked },
     PlaylistImportResultSchema,
   );
 
@@ -32,7 +32,7 @@ const importPlaylist = (asked: ImportPlaylist): Promise<Answer<PlaylistImportRes
 const listListenBrainzPlaylists = (user: string): Promise<Answer<ListenBrainzPlaylists>> =>
   sendToServer(
     `/api/music/playlists/import/listenbrainz?${new URLSearchParams({ user }).toString()}`,
-    { method: 'GET' },
+    { method: "GET" },
     ListenBrainzPlaylistsSchema,
   );
 

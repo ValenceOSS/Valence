@@ -1,30 +1,30 @@
-import { FEDERATION_PATH } from './FEDERATION_PATH';
-import type { FederationReach, PeerClaimKind, PeerSubject } from './FederationReach';
-import type { FederationAction } from '@ValenceContracts/schemas/LinkSharing';
+import { FEDERATION_PATH } from "./FEDERATION_PATH";
+import type { FederationReach, PeerClaimKind, PeerSubject } from "./FederationReach";
+import type { FederationAction } from "@ValenceContracts/schemas/LinkSharing";
 
-const ID = '[0-9a-fA-F-]{36}';
+const ID = "[0-9a-fA-F-]{36}";
 
-const NAME = '(?!\\.\\.?(?:/|$))[A-Za-z0-9._~-]+';
+const NAME = "(?!\\.\\.?(?:/|$))[A-Za-z0-9._~-]+";
 
-const PASSTHROUGH = '/api';
+const PASSTHROUGH = "/api";
 
 const PAIRING_ROUTES: readonly { method: string; path: RegExp }[] = [
-  { method: 'GET', path: /^\/server$/ },
-  { method: 'GET', path: /^\/server\/picture$/ },
-  { method: 'POST', path: /^\/pair$/ },
-  { method: 'GET', path: new RegExp(`^/pair/${ID}$`) },
-  { method: 'POST', path: /^\/unlink$/ },
+  { method: "GET", path: /^\/server$/ },
+  { method: "GET", path: /^\/server\/picture$/ },
+  { method: "POST", path: /^\/pair$/ },
+  { method: "GET", path: new RegExp(`^/pair/${ID}$`) },
+  { method: "POST", path: /^\/unlink$/ },
 ];
 
 const SERVER_ROUTES = [
-  { method: 'GET', path: /^\/libraries$/, action: 'libraries' },
-  { method: 'GET', path: /^\/activity$/, action: 'activity' },
-  { method: 'POST', path: /^\/changed$/, action: 'libraries' },
-  { method: 'POST', path: /^\/parties\/say$/, action: 'parties' },
-  { method: 'GET', path: /^\/parties\/hear$/, action: 'parties' },
-  { method: 'POST', path: /^\/parties\/asked$/, action: 'parties' },
-  { method: 'POST', path: /^\/requests$/, action: 'requests' },
-  { method: 'POST', path: /^\/direct$/, action: 'media' },
+  { method: "GET", path: /^\/libraries$/, action: "libraries" },
+  { method: "GET", path: /^\/activity$/, action: "activity" },
+  { method: "POST", path: /^\/changed$/, action: "libraries" },
+  { method: "POST", path: /^\/parties\/say$/, action: "parties" },
+  { method: "GET", path: /^\/parties\/hear$/, action: "parties" },
+  { method: "POST", path: /^\/parties\/asked$/, action: "parties" },
+  { method: "POST", path: /^\/requests$/, action: "requests" },
+  { method: "POST", path: /^\/direct$/, action: "media" },
 ] as const;
 
 const CATALOGUE_ROUTE = new RegExp(`^/catalogue/(${ID})$`);
@@ -34,55 +34,55 @@ const TICKET_ROUTE = /^\/direct\/[A-Za-z0-9_-]{32,64}\/[^/]+$/;
 const SUBJECT_ROUTES: readonly {
   method: string;
   path: RegExp;
-  kind: PeerSubject['kind'];
+  kind: PeerSubject["kind"];
   action?: FederationAction;
 }[] = [
   {
-    method: 'GET',
+    method: "GET",
     path: new RegExp(`^/api/media/(${ID})/subtitles/(?:found|finding)$`),
-    kind: 'item',
-    action: 'subtitles',
+    kind: "item",
+    action: "subtitles",
   },
   {
-    method: 'POST',
+    method: "POST",
     path: new RegExp(`^/api/media/(${ID})/subtitles/found$`),
-    kind: 'item',
-    action: 'subtitles',
+    kind: "item",
+    action: "subtitles",
   },
-  { method: 'GET', path: new RegExp(`^/api/media/(${ID})/image/[a-z]+$`), kind: 'item' },
-  { method: 'GET', path: new RegExp(`^/api/media/(${ID})/segments$`), kind: 'item' },
-  { method: 'GET', path: new RegExp(`^/api/media/(${ID})/chapters$`), kind: 'item' },
+  { method: "GET", path: new RegExp(`^/api/media/(${ID})/image/[a-z]+$`), kind: "item" },
+  { method: "GET", path: new RegExp(`^/api/media/(${ID})/segments$`), kind: "item" },
+  { method: "GET", path: new RegExp(`^/api/media/(${ID})/chapters$`), kind: "item" },
   {
-    method: 'GET',
+    method: "GET",
     path: new RegExp(`^/api/media/(${ID})/subtitles(?:/${NAME}(?:/cues)?)?$`),
-    kind: 'item',
+    kind: "item",
   },
-  { method: 'GET', path: new RegExp(`^/api/media/(${ID})/preview$`), kind: 'item' },
+  { method: "GET", path: new RegExp(`^/api/media/(${ID})/preview$`), kind: "item" },
   {
-    method: 'POST',
+    method: "POST",
     path: new RegExp(`^/api/playback/(${ID})/(?:explain|session|trickplay)$`),
-    kind: 'item',
+    kind: "item",
   },
   {
-    method: 'GET',
+    method: "GET",
     path: new RegExp(`^/api/playback/(${ID})/(?:file|frame)$`),
-    kind: 'item',
+    kind: "item",
   },
   {
-    method: 'GET',
+    method: "GET",
     path: new RegExp(`^/api/music/tracks/(${ID})/(?:stream|lyrics)$`),
-    kind: 'item',
+    kind: "item",
   },
-  { method: 'GET', path: new RegExp(`^/api/books/(${ID})/cover$`), kind: 'book' },
+  { method: "GET", path: new RegExp(`^/api/books/(${ID})/cover$`), kind: "book" },
   {
-    method: 'GET',
+    method: "GET",
     path: new RegExp(
       `^/api/books/(${ID})/chapters/${ID}/(?:audio|contents|document|resource|pages/\\d+)$`,
     ),
-    kind: 'book',
+    kind: "book",
   },
-  { method: 'GET', path: new RegExp(`^/api/music/albums/(${ID})/artwork$`), kind: 'album' },
-  { method: 'GET', path: new RegExp(`^/api/music/artists/(${ID})/image$`), kind: 'artist' },
+  { method: "GET", path: new RegExp(`^/api/music/albums/(${ID})/artwork$`), kind: "album" },
+  { method: "GET", path: new RegExp(`^/api/music/artists/(${ID})/image$`), kind: "artist" },
 ];
 
 const CLAIMED_ROUTES: readonly {
@@ -91,22 +91,22 @@ const CLAIMED_ROUTES: readonly {
   claim: PeerClaimKind;
   isAHeartbeat?: true;
 }[] = [
-  { method: 'DELETE', path: new RegExp(`^/api/playback/session/(${NAME})$`), claim: 'session' },
+  { method: "DELETE", path: new RegExp(`^/api/playback/session/(${NAME})$`), claim: "session" },
   {
-    method: 'POST',
+    method: "POST",
     path: new RegExp(`^/api/playback/session/(${NAME})/heartbeat$`),
-    claim: 'session',
+    claim: "session",
     isAHeartbeat: true,
   },
   {
-    method: 'GET',
+    method: "GET",
     path: new RegExp(`^/api/playback/session/(${NAME})/${NAME}$`),
-    claim: 'session',
+    claim: "session",
   },
   {
-    method: 'GET',
+    method: "GET",
     path: new RegExp(`^/api/playback/trickplay/(${NAME})/${NAME}$`),
-    claim: 'trickplay',
+    claim: "trickplay",
   },
 ];
 
@@ -125,8 +125,8 @@ const passedThroughTo = (method: string, inner: string): FederationReach => {
 
     if (found?.[1] !== undefined) {
       return {
-        kind: 'subject',
-        action: route.action ?? 'media',
+        kind: "subject",
+        action: route.action ?? "media",
         subject: { kind: route.kind, id: found[1] },
         inner,
       };
@@ -138,8 +138,8 @@ const passedThroughTo = (method: string, inner: string): FederationReach => {
 
     if (found?.[1] !== undefined) {
       return {
-        kind: 'claimed',
-        action: 'media',
+        kind: "claimed",
+        action: "media",
         claim: route.claim,
         id: found[1],
         inner,
@@ -148,7 +148,7 @@ const passedThroughTo = (method: string, inner: string): FederationReach => {
     }
   }
 
-  return { kind: 'refused' };
+  return { kind: "refused" };
 };
 
 /**
@@ -170,35 +170,35 @@ const passedThroughTo = (method: string, inner: string): FederationReach => {
  */
 const federationReachOf = (method: string, path: string): FederationReach => {
   if (!path.startsWith(`${FEDERATION_PATH}/`)) {
-    return { kind: 'refused' };
+    return { kind: "refused" };
   }
 
   const within = path.slice(FEDERATION_PATH.length);
   const asked = method.toUpperCase();
 
   if (PAIRING_ROUTES.some((route) => route.method === asked && route.path.test(within))) {
-    return { kind: 'pairing' };
+    return { kind: "pairing" };
   }
 
-  if (asked === 'GET' && TICKET_ROUTE.test(within)) {
-    return { kind: 'ticket' };
+  if (asked === "GET" && TICKET_ROUTE.test(within)) {
+    return { kind: "ticket" };
   }
 
   const server = SERVER_ROUTES.find((route) => route.method === asked && route.path.test(within));
 
   if (server !== undefined) {
-    return { kind: 'server', action: server.action };
+    return { kind: "server", action: server.action };
   }
 
-  const catalogue = asked === 'GET' ? CATALOGUE_ROUTE.exec(within) : null;
+  const catalogue = asked === "GET" ? CATALOGUE_ROUTE.exec(within) : null;
 
   if (catalogue?.[1] !== undefined) {
-    return { kind: 'catalogue', action: 'catalogue', libraryId: catalogue[1] };
+    return { kind: "catalogue", action: "catalogue", libraryId: catalogue[1] };
   }
 
   return within.startsWith(`${PASSTHROUGH}/`)
     ? passedThroughTo(asked, within)
-    : { kind: 'refused' };
+    : { kind: "refused" };
 };
 
 export { federationReachOf };

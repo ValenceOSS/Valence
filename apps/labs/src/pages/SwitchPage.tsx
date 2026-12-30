@@ -1,10 +1,10 @@
-import { Bell, Moon, Subtitles } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { Bell, Moon, Subtitles } from "@keyline-icons/react";
+import { useState } from "react";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const SwitchPage = () => {
   const [dark, setDark] = useState(true);
@@ -26,7 +26,7 @@ const SwitchPage = () => {
         </Demo>
         <Demo title="Sizes">
           <div className="in-stack">
-            {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((s) => (
+            {(["xs", "sm", "md", "lg", "xl"] as const).map((s) => (
               <Switch key={s} size={s} label={s} defaultChecked />
             ))}
           </div>
@@ -86,7 +86,7 @@ const SwitchPage = () => {
         <Demo title="Field and switch" wide>
           <Field
             label="Proxy server"
-            description={proxy ? 'Traffic goes through this server.' : 'Off: connecting directly.'}
+            description={proxy ? "Traffic goes through this server." : "Off: connecting directly."}
           >
             <div className="sw-pair">
               <Input
@@ -112,6 +112,6 @@ const SwitchPage = () => {
     </>
   );
 };
-SwitchPage.displayName = 'SwitchPage';
+SwitchPage.displayName = "SwitchPage";
 
 export { SwitchPage };

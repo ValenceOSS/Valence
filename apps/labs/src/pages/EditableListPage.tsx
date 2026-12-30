@@ -1,22 +1,22 @@
-import { useRef, useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { EditableList } from '@ValenceLabs/core/components/EditableList/EditableList';
-import { EditableListRow } from '@ValenceLabs/core/components/EditableListRow/EditableListRow';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { useRef, useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { EditableList } from "@ValenceLabs/core/components/EditableList/EditableList";
+import { EditableListRow } from "@ValenceLabs/core/components/EditableListRow/EditableListRow";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
 
 type Rule = { key: string; kind: string; value: string };
 
 const KINDS = [
-  { id: 'genre', label: 'Genre', hint: 'Drama' },
-  { id: 'released', label: 'Released after', hint: '1990' },
-  { id: 'ageRating', label: 'Age rating', hint: '12' },
-  { id: 'runtime', label: 'Runs under', hint: '120 minutes' },
+  { id: "genre", label: "Genre", hint: "Drama" },
+  { id: "released", label: "Released after", hint: "1990" },
+  { id: "ageRating", label: "Age rating", hint: "12" },
+  { id: "runtime", label: "Runs under", hint: "120 minutes" },
 ] as const;
 
-const hintOf = (kind: string) => KINDS.find((one) => one.id === kind)?.hint ?? '';
+const hintOf = (kind: string) => KINDS.find((one) => one.id === kind)?.hint ?? "";
 
 const Rules = ({ starts }: { starts: readonly Rule[] }) => {
   const [rules, setRules] = useState<readonly Rule[]>(starts);
@@ -32,7 +32,7 @@ const Rules = ({ starts }: { starts: readonly Rule[] }) => {
         const unused = KINDS.find((kind) => !rules.some((rule) => rule.kind === kind.id));
         setRules([
           ...rules,
-          { key: `new-${String(made.current)}`, kind: unused?.id ?? 'genre', value: '' },
+          { key: `new-${String(made.current)}`, kind: unused?.id ?? "genre", value: "" },
         ]);
       }}
     >
@@ -91,8 +91,8 @@ const EditableListPage = () => (
     <Demo title="A smart collection's rules" wide>
       <Rules
         starts={[
-          { key: 'a', kind: 'genre', value: 'Drama' },
-          { key: 'b', kind: 'ageRating', value: '12' },
+          { key: "a", kind: "genre", value: "Drama" },
+          { key: "b", kind: "ageRating", value: "12" },
         ]}
       />
     </Demo>
@@ -102,6 +102,6 @@ const EditableListPage = () => (
   </Section>
 );
 
-EditableListPage.displayName = 'EditableListPage';
+EditableListPage.displayName = "EditableListPage";
 
 export { EditableListPage };

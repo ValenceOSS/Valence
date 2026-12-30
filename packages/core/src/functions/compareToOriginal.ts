@@ -1,18 +1,18 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 const FRACTIONS: readonly (readonly [share: number, words: string])[] = [
-  [1, t('common.aboutTheSameSizeAsThe')],
-  [3 / 4, 'about three-quarters of the original'],
-  [2 / 3, 'about two-thirds of the original'],
-  [1 / 2, t('core.compareToOriginal.aboutHalfTheSizeOfThe')],
-  [1 / 3, t('core.compareToOriginal.aboutAThirdOfTheOriginal')],
-  [1 / 4, t('core.compareToOriginal.aboutAQuarterOfTheOriginal')],
-  [1 / 5, t('core.compareToOriginal.aboutAFifthOfTheOriginal')],
-  [1 / 6, t('core.compareToOriginal.aboutASixthOfTheOriginal')],
-  [1 / 7, t('core.compareToOriginal.aboutASeventhOfTheOriginal')],
-  [1 / 8, t('core.compareToOriginal.aboutAnEighthOfTheOriginal')],
-  [1 / 9, t('core.compareToOriginal.aboutANinthOfTheOriginal')],
-  [1 / 10, t('core.compareToOriginal.aboutATenthOfTheOriginal')],
+  [1, t("common.aboutTheSameSizeAsThe")],
+  [3 / 4, "about three-quarters of the original"],
+  [2 / 3, "about two-thirds of the original"],
+  [1 / 2, t("core.compareToOriginal.aboutHalfTheSizeOfThe")],
+  [1 / 3, t("core.compareToOriginal.aboutAThirdOfTheOriginal")],
+  [1 / 4, t("core.compareToOriginal.aboutAQuarterOfTheOriginal")],
+  [1 / 5, t("core.compareToOriginal.aboutAFifthOfTheOriginal")],
+  [1 / 6, t("core.compareToOriginal.aboutASixthOfTheOriginal")],
+  [1 / 7, t("core.compareToOriginal.aboutASeventhOfTheOriginal")],
+  [1 / 8, t("core.compareToOriginal.aboutAnEighthOfTheOriginal")],
+  [1 / 9, t("core.compareToOriginal.aboutANinthOfTheOriginal")],
+  [1 / 10, t("core.compareToOriginal.aboutATenthOfTheOriginal")],
 ];
 
 const A_LOT_SMALLER = 10;
@@ -42,7 +42,7 @@ const compareToOriginal = (bytes: number, originalBytes: number): string | null 
   const times = Math.round(originalBytes / bytes);
 
   if (times >= A_LOT_SMALLER) {
-    return t('core.compareToOriginal.aSmallFractionOfTheOriginal', { times: times.toString() });
+    return t("core.compareToOriginal.aSmallFractionOfTheOriginal", { times: times.toString() });
   }
 
   const share = bytes / originalBytes;

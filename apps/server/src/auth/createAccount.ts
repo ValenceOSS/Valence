@@ -1,4 +1,4 @@
-import { APIError } from 'better-auth/api';
+import { APIError } from "better-auth/api";
 
 type CreatesUsers = {
   api: {
@@ -11,11 +11,11 @@ type CreatesUsers = {
 type CreatedAccount = { id: string; name: string; email: string; createdAt: string };
 
 type AccountCreation =
-  | { kind: 'created'; account: CreatedAccount }
-  | { kind: 'taken' }
-  | { kind: 'failed'; reason: string };
+  | { kind: "created"; account: CreatedAccount }
+  | { kind: "taken" }
+  | { kind: "failed"; reason: string };
 
-const ADDRESS_TAKEN = 'USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL';
+const ADDRESS_TAKEN = "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL";
 
 /**
  * Makes an account on somebody else's behalf, as an administrator adding a person or a profile being
@@ -35,7 +35,7 @@ const createAccount = async (
     const { user } = await auth.api.createUser({ body: request });
 
     return {
-      kind: 'created',
+      kind: "created",
       account: {
         id: user.id,
         name: user.name,
@@ -45,10 +45,10 @@ const createAccount = async (
     };
   } catch (error) {
     if (error instanceof APIError && error.body?.code === ADDRESS_TAKEN) {
-      return { kind: 'taken' };
+      return { kind: "taken" };
     }
 
-    return { kind: 'failed', reason: error instanceof Error ? error.message : String(error) };
+    return { kind: "failed", reason: error instanceof Error ? error.message : String(error) };
   }
 };
 

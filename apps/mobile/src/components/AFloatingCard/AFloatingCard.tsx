@@ -1,23 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
-import { Modal, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useEffect, useRef, useState } from "react";
+import { Modal, StyleSheet, View, useWindowDimensions } from "react-native";
 import Animated, {
   Easing,
   interpolate,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
-} from 'react-native-reanimated';
-import { scheduleOnRN } from 'react-native-worklets';
-import { BlurView } from 'expo-blur';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { X } from '@keyline-icons/react-native';
-import { AGlassCircle } from '@ValenceMobile/components/AGlassCircle/AGlassCircle';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import type { AFloatingCardProps } from './AFloatingCard.types';
-import { t } from '@ValenceI18n/t';
+} from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
+import { BlurView } from "expo-blur";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { X } from "@keyline-icons/react-native";
+import { AGlassCircle } from "@ValenceMobile/components/AGlassCircle/AGlassCircle";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import type { AFloatingCardProps } from "./AFloatingCard.types";
+import { t } from "@ValenceI18n/t";
 
 const CARD_MARGIN = 10;
 
@@ -31,16 +31,16 @@ const MOTION = Easing.bezier(0.32, 0.72, 0, 1);
 
 const styles = StyleSheet.create({
   card: {
-    borderCurve: 'continuous',
+    borderCurve: "continuous",
     borderRadius: CARD_CORNER,
     gap: 18,
     paddingBottom: 22,
     paddingHorizontal: 20,
     paddingTop: 22,
-    position: 'absolute',
+    position: "absolute",
   },
-  dim: { backgroundColor: 'rgba(0, 0, 0, 0.28)' },
-  head: { alignItems: 'center', flexDirection: 'row', gap: 12, justifyContent: 'space-between' },
+  dim: { backgroundColor: "rgba(0, 0, 0, 0.28)" },
+  head: { alignItems: "center", flexDirection: "row", gap: 12, justifyContent: "space-between" },
   title: { flexShrink: 1 },
 });
 
@@ -101,7 +101,7 @@ const AFloatingCard = ({
         isOpen ? 1 : 0,
         { duration: isStill ? 0 : isOpen ? OPENS_OVER : CLOSES_OVER, easing: MOTION },
         (isDone) => {
-          'worklet';
+          "worklet";
 
           if (isDone === true && !isOpen) {
             scheduleOnRN(finish);
@@ -134,7 +134,7 @@ const AFloatingCard = ({
       onRequestClose={onClose}
     >
       <Animated.View style={[StyleSheet.absoluteFill, behind]}>
-        <BlurView tint={isDark ? 'dark' : 'light'} intensity={60} style={StyleSheet.absoluteFill} />
+        <BlurView tint={isDark ? "dark" : "light"} intensity={60} style={StyleSheet.absoluteFill} />
         <View style={[StyleSheet.absoluteFill, styles.dim]} />
       </Animated.View>
 
@@ -143,7 +143,7 @@ const AFloatingCard = ({
           styles.card,
           rising,
           {
-            backgroundColor: isDark ? '#19191b' : '#ffffff',
+            backgroundColor: isDark ? "#19191b" : "#ffffff",
             bottom: Math.max(insets.bottom, CARD_MARGIN),
             left: CARD_MARGIN,
             width: width - CARD_MARGIN * 2,
@@ -156,7 +156,7 @@ const AFloatingCard = ({
               {title}
             </Words>
           </View>
-          <AGlassCircle of={X} label={t('common.close')} onPress={onClose} />
+          <AGlassCircle of={X} label={t("common.close")} onPress={onClose} />
         </View>
 
         {children}
@@ -169,6 +169,6 @@ const AFloatingCard = ({
   );
 };
 
-AFloatingCard.displayName = 'AFloatingCard';
+AFloatingCard.displayName = "AFloatingCard";
 
 export { AFloatingCard };

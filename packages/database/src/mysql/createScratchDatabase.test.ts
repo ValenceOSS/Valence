@@ -1,8 +1,8 @@
-import { createConnection } from 'mysql2/promise';
-import { describe, expect, it } from 'vitest';
-import { z } from 'zod';
-import { readMysqlAddress } from './connection/readMysqlAddress';
-import { createScratchDatabase } from './createScratchDatabase';
+import { createConnection } from "mysql2/promise";
+import { describe, expect, it } from "vitest";
+import { z } from "zod";
+import { readMysqlAddress } from "./connection/readMysqlAddress";
+import { createScratchDatabase } from "./createScratchDatabase";
 
 const SchemataSchema = z.array(z.object({ collation: z.string() }));
 
@@ -19,7 +19,7 @@ const collationsOf = async (url: string, name: string): Promise<string[]> => {
 
   try {
     const [rows] = await connection.query(
-      'select default_collation_name as collation from information_schema.schemata where schema_name = ?',
+      "select default_collation_name as collation from information_schema.schemata where schema_name = ?",
       [name],
     );
 
@@ -29,8 +29,8 @@ const collationsOf = async (url: string, name: string): Promise<string[]> => {
   }
 };
 
-describe('createScratchDatabase', () => {
-  it('makes a database in the binary, no-pad collation the engine names, and drops it again', async () => {
+describe("createScratchDatabase", () => {
+  it("makes a database in the binary, no-pad collation the engine names, and drops it again", async () => {
     const scratch = await createScratchDatabase();
 
     expect(new URL(scratch.url).pathname).toBe(`/${scratch.name}`);

@@ -1,7 +1,7 @@
-import { useCallback, useRef } from 'react';
-import { whereOnScreen } from '@ValenceTv/layout/whereOnScreen';
-import type { View } from 'react-native';
-import type { Spot } from '@ValenceTv/components/Flight/Flight.types';
+import { useCallback, useRef } from "react";
+import { whereOnScreen } from "@ValenceTv/layout/whereOnScreen";
+import type { View } from "react-native";
+import type { Spot } from "@ValenceTv/components/Flight/Flight.types";
 
 /**
  * Keeps track of where a view is drawn, for something to fly to it or from it: it says where the

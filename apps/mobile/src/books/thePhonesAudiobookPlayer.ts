@@ -1,13 +1,13 @@
-import { requireOptionalNativeModule } from 'expo';
-import { chapterPlaying } from '@ValenceClient/books/chapterPlaying';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { goToChapterBeside } from '@ValenceClient/books/goToChapterBeside';
-import { LISTENING_CHOICES } from '@ValenceClient/books/LISTENING_CHOICES';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import { RemoteCommandSchema } from '@ValenceMobile/audio/RemoteCommandSchema';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import type { AudiobookPlayer } from '@ValenceClient/books/createAudiobookPlayer';
-import type { NativeMusic } from '@ValenceMobile/music/NativeMusic.types';
+import { requireOptionalNativeModule } from "expo";
+import { chapterPlaying } from "@ValenceClient/books/chapterPlaying";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { goToChapterBeside } from "@ValenceClient/books/goToChapterBeside";
+import { LISTENING_CHOICES } from "@ValenceClient/books/LISTENING_CHOICES";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import { RemoteCommandSchema } from "@ValenceMobile/audio/RemoteCommandSchema";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import type { AudiobookPlayer } from "@ValenceClient/books/createAudiobookPlayer";
+import type { NativeMusic } from "@ValenceMobile/music/NativeMusic.types";
 
 let made: AudiobookPlayer | null = null;
 
@@ -37,10 +37,10 @@ const thePhonesAudiobookPlayer = (): AudiobookPlayer => {
 
   unwire?.();
 
-  const speaker = requireOptionalNativeModule<NativeMusic>('ValenceMusic');
+  const speaker = requireOptionalNativeModule<NativeMusic>("ValenceMusic");
 
   if (speaker === null) {
-    throw new Error('This build of Valence cannot play audiobooks.');
+    throw new Error("This build of Valence cannot play audiobooks.");
   }
 
   let described: string | null = null;
@@ -68,9 +68,9 @@ const thePhonesAudiobookPlayer = (): AudiobookPlayer => {
       .reduce((all, track) => all + track.durationSeconds, 0);
 
     described = key;
-    speaker.describe('book', {
+    speaker.describe("book", {
       title: chapter.title,
-      artist: book.authors?.join(', ') ?? '',
+      artist: book.authors?.join(", ") ?? "",
       album: book.title,
       artwork: book.hasCover ? onThisServer(bookCoverUrl(book.id)) : null,
       from: chapter.bookStartSeconds - trackStarts,
@@ -78,38 +78,38 @@ const thePhonesAudiobookPlayer = (): AudiobookPlayer => {
     });
   });
 
-  const listening = speaker.addListener('onRemote', (said) => {
+  const listening = speaker.addListener("onRemote", (said) => {
     const read = RemoteCommandSchema.safeParse(said);
 
-    if (!read.success || read.data.channel !== 'book') {
+    if (!read.success || read.data.channel !== "book") {
       return;
     }
 
     const { seconds } = read.data;
 
     switch (read.data.command) {
-      case 'play':
+      case "play":
         player.play();
         break;
-      case 'pause':
+      case "pause":
         player.pause();
         break;
-      case 'toggle':
+      case "toggle":
         player.toggle();
         break;
-      case 'back':
+      case "back":
         player.skip(-(seconds ?? LISTENING_CHOICES.backSeconds));
         break;
-      case 'forward':
+      case "forward":
         player.skip(seconds ?? LISTENING_CHOICES.forwardSeconds);
         break;
-      case 'next':
+      case "next":
         goToChapterBeside(player, 1);
         break;
-      case 'previous':
+      case "previous":
         goToChapterBeside(player, -1);
         break;
-      case 'seek': {
+      case "seek": {
         const state = player.read();
 
         player.seek(
@@ -117,7 +117,7 @@ const thePhonesAudiobookPlayer = (): AudiobookPlayer => {
         );
         break;
       }
-      case 'rate':
+      case "rate":
         player.setSpeed(seconds ?? 1);
         break;
     }

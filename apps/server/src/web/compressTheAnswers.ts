@@ -1,4 +1,4 @@
-import { compress } from 'hono/compress';
+import { compress } from "hono/compress";
 
 const JSON_TYPE = /^application\/(?:[\w.-]+\+)?json(?:[;\s]|$)/i;
 

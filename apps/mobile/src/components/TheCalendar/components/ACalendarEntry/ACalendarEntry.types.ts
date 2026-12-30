@@ -1,4 +1,4 @@
-import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
+import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 type ACalendarEntryProps = {
   entry: CalendarEntry;

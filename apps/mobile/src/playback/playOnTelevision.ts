@@ -1,10 +1,10 @@
-import { controlDevice } from '@ValenceClient/video/controlledDevice';
-import { sendVideoCommand } from '@ValenceClient/video/videoDevices';
+import { controlDevice } from "@ValenceClient/video/controlledDevice";
+import { sendVideoCommand } from "@ValenceClient/video/videoDevices";
 import {
   readAudioLanguage,
   readSubtitleLanguage,
-} from '@ValenceClient/playback/languagePreference';
-import type { ControlledDevice } from '@ValenceClient/video/controlledDevice';
+} from "@ValenceClient/playback/languagePreference";
+import type { ControlledDevice } from "@ValenceClient/video/controlledDevice";
 
 /**
  * Starts a title on one of this person's televisions, from the whole second it had got to, in the
@@ -20,7 +20,7 @@ const playOnTelevision = (
   startSeconds: number,
 ): void => {
   void sendVideoCommand(device.clientId, {
-    kind: 'play',
+    kind: "play",
     mediaId,
     startSeconds: Math.floor(startSeconds),
     subtitleLanguage: readSubtitleLanguage(),

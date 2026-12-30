@@ -1,10 +1,10 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { rampVolume, STEP_MILLISECONDS } from './rampVolume';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { rampVolume, STEP_MILLISECONDS } from "./rampVolume";
 
 const OVER_MILLISECONDS = 700;
 
 const aClip = (volume: number): HTMLVideoElement => {
-  const element = document.createElement('video');
+  const element = document.createElement("video");
 
   element.volume = volume;
 
@@ -19,8 +19,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('rampVolume', () => {
-  it('arrives at once where it is already there', async () => {
+describe("rampVolume", () => {
+  it("arrives at once where it is already there", async () => {
     const element = aClip(1);
 
     await rampVolume(element, 1, OVER_MILLISECONDS);
@@ -28,7 +28,7 @@ describe('rampVolume', () => {
     expect(element.volume).toBe(1);
   });
 
-  it('jumps straight there when given no time', async () => {
+  it("jumps straight there when given no time", async () => {
     const element = aClip(0);
 
     await rampVolume(element, 1, 0);
@@ -36,7 +36,7 @@ describe('rampVolume', () => {
     expect(element.volume).toBe(1);
   });
 
-  it('climbs to where it was asked for', async () => {
+  it("climbs to where it was asked for", async () => {
     const element = aClip(0);
     const climbing = rampVolume(element, 1, OVER_MILLISECONDS);
 
@@ -46,7 +46,7 @@ describe('rampVolume', () => {
     expect(element.volume).toBe(1);
   });
 
-  it('is part way up part way through rather than arriving at the end', async () => {
+  it("is part way up part way through rather than arriving at the end", async () => {
     const element = aClip(0);
     const climbing = rampVolume(element, 1, OVER_MILLISECONDS);
 
@@ -59,7 +59,7 @@ describe('rampVolume', () => {
     await climbing;
   });
 
-  it('falls as readily as it climbs', async () => {
+  it("falls as readily as it climbs", async () => {
     const element = aClip(1);
     const falling = rampVolume(element, 0, OVER_MILLISECONDS);
 
@@ -69,7 +69,7 @@ describe('rampVolume', () => {
     expect(element.volume).toBe(0);
   });
 
-  it('starts from wherever the clip already was', async () => {
+  it("starts from wherever the clip already was", async () => {
     const element = aClip(0.5);
     const climbing = rampVolume(element, 1, OVER_MILLISECONDS);
 

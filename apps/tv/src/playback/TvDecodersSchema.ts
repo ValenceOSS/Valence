@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const TvDecodersSchema = z.object({
   video: z.array(
@@ -12,7 +12,7 @@ const TvDecodersSchema = z.object({
   ),
   audio: z.array(z.string().min(1)),
   passthrough: z.array(z.string().min(1)),
-  hdr: z.array(z.enum(['HDR10', 'HLG', 'HDR10Plus', 'DolbyVision'])),
+  hdr: z.array(z.enum(["HDR10", "HLG", "HDR10Plus", "DolbyVision"])),
   screen: z
     .object({ width: z.number().int().positive(), height: z.number().int().positive() })
     .nullable(),

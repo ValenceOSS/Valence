@@ -1,7 +1,7 @@
-import { Dimensions } from 'react-native';
-import { lockAsync, OrientationLock } from 'expo-screen-orientation';
-import { initialWindowMetrics } from 'react-native-safe-area-context';
-import { sideStripOf } from '@ValenceMobile/platform/sideStripOf';
+import { Dimensions } from "react-native";
+import { lockAsync, OrientationLock } from "expo-screen-orientation";
+import { initialWindowMetrics } from "react-native-safe-area-context";
+import { sideStripOf } from "@ValenceMobile/platform/sideStripOf";
 
 const ROOMY_FROM = 600;
 
@@ -21,7 +21,7 @@ let isWatchingTheWindow = false;
  * the size the app is drawn at.
  */
 const isRoomy = (): boolean => {
-  const { width, height } = Dimensions.get('window');
+  const { width, height } = Dimensions.get("window");
   const isFolding =
     initialWindowMetrics !== null && sideStripOf(initialWindowMetrics.insets) !== null;
 
@@ -49,7 +49,7 @@ const settleTheOrientation = (by: number): Promise<void> => {
 
   if (!isWatchingTheWindow) {
     isWatchingTheWindow = true;
-    Dimensions.addEventListener('change', () => {
+    Dimensions.addEventListener("change", () => {
       void settleTheOrientation(0);
     });
   }

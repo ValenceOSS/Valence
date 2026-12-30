@@ -1,4 +1,4 @@
-const MAKERS = new Set(['nvidia', 'geforce', 'amd', 'ati', 'intel', 'intel(r)', 'apple']);
+const MAKERS = new Set(["nvidia", "geforce", "amd", "ati", "intel", "intel(r)", "apple"]);
 
 /**
  * Shortens a graphics device's name by the maker's words it starts with, so a card reads as
@@ -11,7 +11,7 @@ const shortDeviceName = (name: string): string => {
   const words = name.trim().split(/\s+/u);
   const firstOwn = words.findIndex((word) => !MAKERS.has(word.toLowerCase()));
 
-  return firstOwn <= 0 ? name.trim() : words.slice(firstOwn).join(' ');
+  return firstOwn <= 0 ? name.trim() : words.slice(firstOwn).join(" ");
 };
 
 export { shortDeviceName };

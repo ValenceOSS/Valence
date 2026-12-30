@@ -1,7 +1,7 @@
-import { theServerThisPhoneWatches } from '@ValenceMobile/platform/theServerThisPhoneWatches';
-import { tellThisServerWhoAsks } from '@ValenceMobile/platform/tellThisServerWhoAsks';
-import { answeredByJellyfin } from '@ValenceClient/jellyfin/answeredByJellyfin';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import { theServerThisPhoneWatches } from "@ValenceMobile/platform/theServerThisPhoneWatches";
+import { tellThisServerWhoAsks } from "@ValenceMobile/platform/tellThisServerWhoAsks";
+import { answeredByJellyfin } from "@ValenceClient/jellyfin/answeredByJellyfin";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 /**
  * Teaches this phone to ask its Valence the way a page served by it would: resolving a path against
@@ -54,7 +54,7 @@ const giveThisPhoneAnOrigin = (store: DeviceStore): void => {
     }
 
     const wanted = String(input);
-    const whole = wanted.startsWith('/') ? new URL(wanted, address).toString() : wanted;
+    const whole = wanted.startsWith("/") ? new URL(wanted, address).toString() : wanted;
 
     if (!whole.startsWith(address)) {
       return asked(input, init);

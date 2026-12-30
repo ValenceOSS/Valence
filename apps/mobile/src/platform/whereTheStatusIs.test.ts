@@ -1,8 +1,8 @@
-import { requireOptionalNativeModule } from 'expo';
-import { whereTheStatusIs } from './whereTheStatusIs';
+import { requireOptionalNativeModule } from "expo";
+import { whereTheStatusIs } from "./whereTheStatusIs";
 
-jest.mock('expo', () => ({
-  ...jest.requireActual<object>('expo'),
+jest.mock("expo", () => ({
+  ...jest.requireActual<object>("expo"),
   requireOptionalNativeModule: jest.fn(),
 }));
 
@@ -12,19 +12,19 @@ beforeEach(() => {
   jest.mocked(requireOptionalNativeModule).mockReset();
 });
 
-describe('whereTheStatusIs', () => {
-  it('cannot say in a build without the Swift that knows', async () => {
+describe("whereTheStatusIs", () => {
+  it("cannot say in a build without the Swift that knows", async () => {
     jest.mocked(requireOptionalNativeModule).mockReturnValue(null);
 
     expect(await whereTheStatusIs()).toBeNull();
   });
 
-  it('answers with where the system draws its status', async () => {
+  it("answers with where the system draws its status", async () => {
     jest
       .mocked(requireOptionalNativeModule)
       .mockReturnValue({ statusFrame: () => Promise.resolve(FRAME) });
 
     expect(await whereTheStatusIs()).toEqual(FRAME);
-    expect(requireOptionalNativeModule).toHaveBeenCalledWith('ValenceSideStrip');
+    expect(requireOptionalNativeModule).toHaveBeenCalledWith("ValenceSideStrip");
   });
 });

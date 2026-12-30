@@ -1,8 +1,8 @@
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
-import { SwitchList } from '@ValenceScreens/components/AdminArea/components/SwitchList/SwitchList';
-import type { LibraryUseListProps } from './LibraryUseList.types';
-import { t } from '@ValenceI18n/t';
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
+import { libraryLookOf } from "@ValenceScreens/components/AdminArea/libraryLookOf";
+import { SwitchList } from "@ValenceScreens/components/AdminArea/components/SwitchList/SwitchList";
+import type { LibraryUseListProps } from "./LibraryUseList.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Which libraries something is used for, as the libraries themselves — each drawn as the Libraries
@@ -20,14 +20,14 @@ const LibraryUseList = ({ libraries, chosen, onChange }: LibraryUseListProps) =>
 
   return (
     <SwitchList
-      label={t('common.libraries')}
+      label={t("common.libraries")}
       items={libraries.map((library) => {
         const look = libraryLookOf(library.kind, library.flavour);
 
         return {
           id: library.id,
           name: library.name,
-          detail: t('common.count.items', { count: library.itemCount }),
+          detail: t("common.count.items", { count: library.itemCount }),
           face: <IconTile of={look.icon} colour={look.colour} />,
         };
       })}
@@ -44,6 +44,6 @@ const LibraryUseList = ({ libraries, chosen, onChange }: LibraryUseListProps) =>
   );
 };
 
-LibraryUseList.displayName = 'LibraryUseList';
+LibraryUseList.displayName = "LibraryUseList";
 
 export { LibraryUseList };

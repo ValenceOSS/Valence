@@ -1,4 +1,4 @@
-import type { IndexerCategory } from '@ValenceContracts/schemas/Indexer';
+import type { IndexerCategory } from "@ValenceContracts/schemas/Indexer";
 
 type CategoryPickerProps = {
   categories: readonly IndexerCategory[];

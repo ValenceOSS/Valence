@@ -1,9 +1,9 @@
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from 'remotion';
-import { ChevronsLeftRight as ChevronsLeftRightIcon } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceUI/Badge';
-import { Icon } from '@ValenceUI/Icon';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
-import { Dusk } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/HdrVignette/components/HdrScene/components/Dusk/Dusk';
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
+import { ChevronsLeftRight as ChevronsLeftRightIcon } from "@keyline-icons/react/fill";
+import { Badge } from "@ValenceUI/Badge";
+import { Icon } from "@ValenceUI/Icon";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
+import { Dusk } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/HdrVignette/components/HdrScene/components/Dusk/Dusk";
 
 const SWEEP = [0, 30, 96, 120, 180, 212, 239] as const;
 
@@ -16,7 +16,7 @@ const HdrScene = () => {
   const frame = useCurrentFrame();
   const line = interpolate(frame, [...SWEEP], [...LINE_AT], {
     easing: Easing.inOut((at) => Easing.cubic(at)),
-    extrapolateRight: 'clamp',
+    extrapolateRight: "clamp",
   });
   const glow = 0.5 + 0.5 * Math.sin((frame / 240) * Math.PI * 4);
 
@@ -70,6 +70,6 @@ const HdrScene = () => {
   );
 };
 
-HdrScene.displayName = 'HdrScene';
+HdrScene.displayName = "HdrScene";
 
 export { HdrScene };

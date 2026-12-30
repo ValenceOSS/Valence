@@ -1,23 +1,23 @@
-import { Icon } from '@ValenceUI/Icon';
-import { Star as StarIcon } from '@keyline-icons/react';
-import { Star as StarFilledIcon } from '@keyline-icons/react/fill';
-import { useState } from 'react';
-import { motion } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { Button } from '@ValenceUI/Button';
-import type { StarRatingProps, StarRatingSize } from './StarRating.types';
+import { Icon } from "@ValenceUI/Icon";
+import { Star as StarIcon } from "@keyline-icons/react";
+import { Star as StarFilledIcon } from "@keyline-icons/react/fill";
+import { useState } from "react";
+import { motion } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import { Button } from "@ValenceUI/Button";
+import type { StarRatingProps, StarRatingSize } from "./StarRating.types";
 
 const STEPS = [1, 2, 3, 4, 5] as const;
 
 const GLYPH_SIZES: Record<StarRatingSize, number> = { sm: 14, md: 18, lg: 24 };
 
-const GAP_CLASSES: Record<StarRatingSize, string> = { sm: 'gap-0.5', md: 'gap-1', lg: 'gap-1.5' };
+const GAP_CLASSES: Record<StarRatingSize, string> = { sm: "gap-0.5", md: "gap-1", lg: "gap-1.5" };
 
 const RIPPLE_SECONDS = 0.035;
 
 const WAVE_SECONDS = 0.07;
 
-const SPRING = { type: 'spring', stiffness: 520, damping: 20 } as const;
+const SPRING = { type: "spring", stiffness: 520, damping: 20 } as const;
 
 /**
  * Shows a rating out of five as a row of stars, and takes one where it is given a way to report it.
@@ -47,7 +47,7 @@ const StarRating = ({
   label,
   onRate,
   onClear,
-  size = 'md',
+  size = "md",
   isDisabled = false,
   className,
 }: StarRatingProps) => {
@@ -62,11 +62,11 @@ const StarRating = ({
 
     return (
       <span
-        className={cn('relative inline-flex w-fit', GAP_CLASSES[size], className)}
+        className={cn("relative inline-flex w-fit", GAP_CLASSES[size], className)}
         role="img"
         aria-label={`${label}: ${given.toFixed(1)} out of 5`}
       >
-        <span className={cn('flex text-text-muted', GAP_CLASSES[size])} aria-hidden>
+        <span className={cn("flex text-text-muted", GAP_CLASSES[size])} aria-hidden>
           {STEPS.map((step) => (
             <Icon of={StarIcon} key={step} size={glyph} />
           ))}
@@ -77,7 +77,7 @@ const StarRating = ({
           style={{ width: `${(filled * 100).toString()}%` }}
           aria-hidden
         >
-          <span className={cn('flex w-max text-amber-400', GAP_CLASSES[size])}>
+          <span className={cn("flex w-max text-amber-400", GAP_CLASSES[size])}>
             {STEPS.map((step) => (
               <Icon of={StarIcon} key={step} size={glyph} className="shrink-0" />
             ))}
@@ -91,7 +91,7 @@ const StarRating = ({
 
   return (
     <span
-      className={cn('inline-flex w-fit', GAP_CLASSES[size], className)}
+      className={cn("inline-flex w-fit", GAP_CLASSES[size], className)}
       role="radiogroup"
       aria-label={label}
       onPointerLeave={() => {
@@ -112,8 +112,8 @@ const StarRating = ({
             label={`${label}: ${step.toString()} of 5`}
             disabled={isDisabled}
             className={cn(
-              'rounded-sm p-0.5 transition-colors duration-200',
-              isLit ? 'text-amber-400' : 'text-text-muted',
+              "rounded-sm p-0.5 transition-colors duration-200",
+              isLit ? "text-amber-400" : "text-text-muted",
             )}
             onPointerEnter={() => {
               setHovered(step);
@@ -133,7 +133,7 @@ const StarRating = ({
             }}
           >
             <motion.span
-              key={step <= wave.to ? `wave-${wave.times.toString()}` : 'still'}
+              key={step <= wave.to ? `wave-${wave.times.toString()}` : "still"}
               className="flex"
               onAnimationComplete={() => {
                 if (step === wave.to) {
@@ -147,7 +147,7 @@ const StarRating = ({
               }
               transition={
                 step <= wave.to && wave.times > 0
-                  ? { duration: 0.42, ease: 'easeOut', delay: (step - 1) * WAVE_SECONDS }
+                  ? { duration: 0.42, ease: "easeOut", delay: (step - 1) * WAVE_SECONDS }
                   : {
                       ...SPRING,
                       delay: hovered !== null && isLit ? (step - 1) * RIPPLE_SECONDS : 0,
@@ -163,6 +163,6 @@ const StarRating = ({
   );
 };
 
-StarRating.displayName = 'StarRating';
+StarRating.displayName = "StarRating";
 
 export { StarRating };

@@ -1,27 +1,27 @@
-import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
-import sharp from 'sharp';
+import { PICTURE_LIMITS } from "@ValenceContracts/constants/PICTURE_LIMITS";
+import sharp from "sharp";
 
 const ACCEPTED: Record<string, string> = {
-  'image/jpeg': '.jpg',
-  'image/png': '.png',
-  'image/webp': '.webp',
-  'image/avif': '.avif',
-  'image/gif': '.gif',
+  "image/jpeg": ".jpg",
+  "image/png": ".png",
+  "image/webp": ".webp",
+  "image/avif": ".avif",
+  "image/gif": ".gif",
 };
 
 const READ_AS: Record<string, string> = {
-  'image/jpeg': 'jpeg',
-  'image/png': 'png',
-  'image/webp': 'webp',
-  'image/avif': 'heif',
-  'image/gif': 'gif',
+  "image/jpeg": "jpeg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/avif": "heif",
+  "image/gif": "gif",
 };
 
 const MOST_BYTES = PICTURE_LIMITS.face.mostBytes;
 
 const MOST_PIXELS_AN_EDGE = PICTURE_LIMITS.face.mostPixelsAnEdge;
 
-type PictureFault = 'notAPicture' | 'tooLarge' | 'tooDetailed' | 'unreadable' | 'notYours';
+type PictureFault = "notAPicture" | "tooLarge" | "tooDetailed" | "unreadable" | "notYours";
 
 type PictureLimits = {
   mostBytes: number;
@@ -73,11 +73,11 @@ const whatIsWrongWithThePicture = async (
   limits: PictureLimits = FACE_LIMITS,
 ): Promise<PictureFault | null> => {
   if (extensionFor(photo.contentType) === undefined) {
-    return 'notAPicture';
+    return "notAPicture";
   }
 
   if (photo.body.byteLength > limits.mostBytes) {
-    return 'tooLarge';
+    return "tooLarge";
   }
 
   const measured = await sharp(photo.body)
@@ -85,16 +85,16 @@ const whatIsWrongWithThePicture = async (
     .catch(() => null);
 
   if (measured === null) {
-    return 'unreadable';
+    return "unreadable";
   }
 
   if (measured.format !== READ_AS[photo.contentType]) {
-    return 'notAPicture';
+    return "notAPicture";
   }
 
   const { width, height } = measured;
 
-  return width > limits.mostPixelsAnEdge || height > limits.mostPixelsAnEdge ? 'tooDetailed' : null;
+  return width > limits.mostPixelsAnEdge || height > limits.mostPixelsAnEdge ? "tooDetailed" : null;
 };
 
 export type { PictureFault, PictureLimits };

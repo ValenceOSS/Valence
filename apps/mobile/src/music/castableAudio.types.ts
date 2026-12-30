@@ -1,5 +1,5 @@
-import type { CastClient } from '@ValenceMobile/music/castAudio.types';
-import type { AudioLike } from '@ValenceClient/music/createMusicPlayer';
+import type { CastClient } from "@ValenceMobile/music/castAudio.types";
+import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
 
 type CastableAudio = AudioLike & {
   castTo: (client: CastClient, deviceName: string | null) => void;

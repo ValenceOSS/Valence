@@ -1,18 +1,18 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { z } from 'zod';
-import { readDefinition } from '@ValenceRequests/cardigann/readDefinition';
-import { describeDefinition } from '@ValenceRequests/definitions/describeDefinition';
-import { summariseDefinition } from '@ValenceRequests/definitions/summariseDefinition';
-import type { CardigannDefinition } from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { z } from "zod";
+import { readDefinition } from "@ValenceRequests/cardigann/readDefinition";
+import { describeDefinition } from "@ValenceRequests/definitions/describeDefinition";
+import { summariseDefinition } from "@ValenceRequests/definitions/summariseDefinition";
+import type { CardigannDefinition } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
 import type {
   IndexerCatalogue,
   IndexerDefinitionDetail,
-} from '@ValenceContracts/schemas/IndexerDefinition';
+} from "@ValenceContracts/schemas/IndexerDefinition";
 import type {
   DefinitionRecord,
   DefinitionStore,
-} from '@ValenceRequests/definitions/DefinitionRecord';
+} from "@ValenceRequests/definitions/DefinitionRecord";
 
 type DefinitionSource = { repository: string; branch: string; path: string };
 
@@ -85,7 +85,7 @@ const createDefinitionCatalogue = ({
     try {
       const listing = await fetch(
         `https://api.github.com/repos/${source.repository}/contents/${source.path}?ref=${encodeURIComponent(source.branch)}`,
-        { headers: { accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(30_000) },
+        { headers: { accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(30_000) },
       );
 
       if (!listing.ok) {
@@ -93,7 +93,7 @@ const createDefinitionCatalogue = ({
       }
 
       const files = ListingSchema.parse(await listing.json()).filter(
-        (file) => file.type === 'file' && file.name.endsWith('.yml'),
+        (file) => file.type === "file" && file.name.endsWith(".yml"),
       );
       const stored = await store.list();
       const kept = new Map(stored.map((summary) => [`${summary.id}.yml`, summary.sha]));
@@ -108,7 +108,7 @@ const createDefinitionCatalogue = ({
               `https://raw.githubusercontent.com/${source.repository}/${source.branch}/${source.path}/${file.name}`,
               { headers: {}, signal: AbortSignal.timeout(30_000) },
             );
-            const yaml = response.ok ? await response.text() : '';
+            const yaml = response.ok ? await response.text() : "";
             const read = readDefinition(yaml);
 
             return read === null ? [] : [summariseDefinition(read, yaml, file.sha, fetchedAt)];
@@ -140,12 +140,12 @@ const createDefinitionCatalogue = ({
 
       await store.writeState({
         updatedAt,
-        problem: toMessage('requests.definitions.couldNotBeFetched', {
+        problem: toMessage("requests.definitions.couldNotBeFetched", {
           source: label,
           reason:
             error instanceof Error
               ? verbatimMessage(error.message)
-              : toMessage('common.noReasonGiven'),
+              : toMessage("common.noReasonGiven"),
         }),
       });
     }

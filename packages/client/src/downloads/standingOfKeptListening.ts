@@ -1,12 +1,12 @@
 import {
   filesOfKeptListening,
   keptArtworkName,
-} from '@ValenceClient/downloads/filesOfKeptListening';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import type { KeptListening, KeptListeningShelf } from '@ValenceContracts/schemas/KeptListening';
+} from "@ValenceClient/downloads/filesOfKeptListening";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
+import type { KeptListening, KeptListeningShelf } from "@ValenceContracts/schemas/KeptListening";
 
 type KeptListeningStanding = {
-  state: HeldFile['state'];
+  state: HeldFile["state"];
   filesHere: number;
   filesInAll: number;
   bytes: number;
@@ -34,18 +34,18 @@ const standingOfKeptListening = (
       .filter((name) => name !== artwork),
   );
   const files = shelf.files.filter((file) => names.has(file.name));
-  const failed = files.find((file) => file.state === 'failed');
-  const filesHere = files.filter((file) => file.state === 'here').length;
+  const failed = files.find((file) => file.state === "failed");
+  const filesHere = files.filter((file) => file.state === "here").length;
 
   return {
     state:
       filesHere === names.size
-        ? 'here'
-        : files.some((file) => file.state === 'fetching')
-          ? 'fetching'
+        ? "here"
+        : files.some((file) => file.state === "fetching")
+          ? "fetching"
           : failed !== undefined
-            ? 'failed'
-            : 'paused',
+            ? "failed"
+            : "paused",
     filesHere,
     filesInAll: names.size,
     bytes: files.reduce((sum, file) => sum + file.bytes, 0),

@@ -1,43 +1,43 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
-import { animate, useMotionValue, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import type { StatusRingProps } from './StatusRing.types';
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { animate, useMotionValue, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import type { StatusRingProps } from "./StatusRing.types";
 
-const SETTLE = { type: 'spring', duration: 0.3, bounce: 0 } as const;
+const SETTLE = { type: "spring", duration: 0.3, bounce: 0 } as const;
 
 const MORPH = { duration: 0.3, ease: [0.77, 0, 0.175, 1] } as const;
 
-const CHECK = 'M7.5 12.25 10.5 15.25 16.75 8.75';
+const CHECK = "M7.5 12.25 10.5 15.25 16.75 8.75";
 
-const CROSS = 'M8.5 8.5 15.5 15.5M15.5 8.5 8.5 15.5';
+const CROSS = "M8.5 8.5 15.5 15.5M15.5 8.5 8.5 15.5";
 
 const IDLE_DASH = 0.3;
 
-const STROKE = 'fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round]';
+const STROKE = "fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round]";
 
 const DRAWN = [
-  '[stroke-dasharray:1_2] [stroke-dashoffset:1.05] opacity-0',
-  '[transition:stroke-dashoffset_160ms_cubic-bezier(0.23,1,0.32,1),opacity_0ms_linear_160ms]',
-  'still:[stroke-dashoffset:0] still:[transition:opacity_200ms_ease]',
-].join(' ');
+  "[stroke-dasharray:1_2] [stroke-dashoffset:1.05] opacity-0",
+  "[transition:stroke-dashoffset_160ms_cubic-bezier(0.23,1,0.32,1),opacity_0ms_linear_160ms]",
+  "still:[stroke-dashoffset:0] still:[transition:opacity_200ms_ease]",
+].join(" ");
 
 const TICK_IN = [
-  'group-data-[status=done]:[stroke-dashoffset:0] group-data-[status=done]:opacity-100',
-  'group-data-[status=done]:[transition:stroke-dashoffset_240ms_cubic-bezier(0.23,1,0.32,1)_120ms,opacity_0ms_linear_120ms]',
-  'still:group-data-[status=done]:[transition:opacity_200ms_ease]',
-].join(' ');
+  "group-data-[status=done]:[stroke-dashoffset:0] group-data-[status=done]:opacity-100",
+  "group-data-[status=done]:[transition:stroke-dashoffset_240ms_cubic-bezier(0.23,1,0.32,1)_120ms,opacity_0ms_linear_120ms]",
+  "still:group-data-[status=done]:[transition:opacity_200ms_ease]",
+].join(" ");
 
 const FAILED_IN = [
-  'group-data-[status=failed]:[stroke-dashoffset:0] group-data-[status=failed]:opacity-100',
-  'group-data-[status=failed]:[transition:stroke-dashoffset_240ms_cubic-bezier(0.23,1,0.32,1)_120ms,opacity_0ms_linear_120ms]',
-  'still:group-data-[status=failed]:[transition:opacity_200ms_ease]',
-].join(' ');
+  "group-data-[status=failed]:[stroke-dashoffset:0] group-data-[status=failed]:opacity-100",
+  "group-data-[status=failed]:[transition:stroke-dashoffset_240ms_cubic-bezier(0.23,1,0.32,1)_120ms,opacity_0ms_linear_120ms]",
+  "still:group-data-[status=failed]:[transition:opacity_200ms_ease]",
+].join(" ");
 
 const CANCELLED_IN = [
-  'group-data-[status=cancelled]:[stroke-dashoffset:0] group-data-[status=cancelled]:opacity-100',
-  'group-data-[status=cancelled]:[transition:stroke-dashoffset_240ms_cubic-bezier(0.23,1,0.32,1)_120ms,opacity_0ms_linear_120ms]',
-  'still:group-data-[status=cancelled]:[transition:opacity_200ms_ease]',
-].join(' ');
+  "group-data-[status=cancelled]:[stroke-dashoffset:0] group-data-[status=cancelled]:opacity-100",
+  "group-data-[status=cancelled]:[transition:stroke-dashoffset_240ms_cubic-bezier(0.23,1,0.32,1)_120ms,opacity_0ms_linear_120ms]",
+  "still:group-data-[status=cancelled]:[transition:opacity_200ms_ease]",
+].join(" ");
 
 const clampToOne = (value: number): number => Math.min(1, Math.max(0, value));
 
@@ -58,7 +58,7 @@ const clampToOne = (value: number): number => Math.min(1, Math.max(0, value));
  * @param className - Extra classes for the caller's own layout.
  */
 const StatusRing = ({
-  status = 'pending',
+  status = "pending",
   progress,
   size = 20,
   strokeWidth = 2,
@@ -71,9 +71,9 @@ const StatusRing = ({
   const radius = 10 - strokeWidth / 2;
   const around = 2 * Math.PI * radius;
   const dash = around / Math.max(1, dashes);
-  const isKnown = status === 'running' && progress !== undefined && Number.isFinite(progress);
-  const isUnknown = status === 'running' && !isKnown;
-  const isSolid = status === 'running' || status === 'done' || status === 'failed';
+  const isKnown = status === "running" && progress !== undefined && Number.isFinite(progress);
+  const isUnknown = status === "running" && !isKnown;
+  const isSolid = status === "running" || status === "done" || status === "failed";
   const arcTo = isUnknown ? arcLength : isKnown ? clampToOne(progress) : 1;
   const mode = useMotionValue(isSolid ? 1 : 0);
   const arc = useMotionValue(arcTo);
@@ -96,21 +96,21 @@ const StatusRing = ({
         (1 - IDLE_DASH) * step + ((1 - covered) * length - (1 - IDLE_DASH) * step) * blend;
 
       ring.current?.setAttribute(
-        'stroke-dasharray',
+        "stroke-dasharray",
         `${Math.max(0, on).toString()} ${Math.max(0, off).toString()}`,
       );
     };
     const writeOffset = (value: number) => {
-      ring.current?.setAttribute('stroke-dashoffset', value.toString());
+      ring.current?.setAttribute("stroke-dashoffset", value.toString());
     };
 
     writeDash();
     writeOffset(travel.get());
 
     const stops = [
-      mode.on('change', writeDash),
-      arc.on('change', writeDash),
-      travel.on('change', writeOffset),
+      mode.on("change", writeDash),
+      arc.on("change", writeDash),
+      travel.on("change", writeOffset),
     ];
 
     return () => {
@@ -175,8 +175,8 @@ const StatusRing = ({
     <span
       aria-hidden
       data-status={status}
-      {...(isUnknown ? { 'data-unknown': '' } : {})}
-      className={cn('group inline-flex shrink-0 items-center leading-none', className)}
+      {...(isUnknown ? { "data-unknown": "" } : {})}
+      className={cn("group inline-flex shrink-0 items-center leading-none", className)}
     >
       <svg
         viewBox="0 0 24 24"
@@ -205,7 +205,7 @@ const StatusRing = ({
           transform="rotate(-90 12 12)"
           className={cn(
             STROKE,
-            'opacity-55 transition-opacity duration-200 group-data-[status=done]:opacity-100 group-data-[status=failed]:opacity-100 group-data-[status=running]:opacity-100 still:group-data-[unknown]:animate-pulse',
+            "opacity-55 transition-opacity duration-200 group-data-[status=done]:opacity-100 group-data-[status=failed]:opacity-100 group-data-[status=running]:opacity-100 still:group-data-[unknown]:animate-pulse",
           )}
         />
         <path d={CHECK} pathLength="1" className={cn(STROKE, DRAWN, TICK_IN)} />
@@ -215,6 +215,6 @@ const StatusRing = ({
   );
 };
 
-StatusRing.displayName = 'StatusRing';
+StatusRing.displayName = "StatusRing";
 
 export { StatusRing };

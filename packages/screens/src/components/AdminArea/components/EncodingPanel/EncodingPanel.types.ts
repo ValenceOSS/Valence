@@ -1,5 +1,5 @@
-import type { Freshness } from '@ValenceClient/query/Freshness';
-import type { Reencode } from '@ValenceContracts/schemas/Reencode';
+import type { Freshness } from "@ValenceClient/query/Freshness";
+import type { Reencode } from "@ValenceContracts/schemas/Reencode";
 
 type EncodingPanelProps = {
   isUnreachable?: boolean;

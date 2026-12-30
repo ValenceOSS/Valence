@@ -1,19 +1,19 @@
-import { BrandGlyph } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph';
-import type { BrandMarkName } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph.types';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Monitor as MonitorIcon } from '@keyline-icons/react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { BrandGlyph } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph";
+import type { BrandMarkName } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph.types";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Monitor as MonitorIcon } from "@keyline-icons/react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
-const SYSTEMS: readonly BrandMarkName[] = ['apple', 'android', 'windows', 'linux', 'samsung', 'lg'];
+const SYSTEMS: readonly BrandMarkName[] = ["apple", "android", "windows", "linux", "samsung", "lg"];
 
 const BROWSERS: readonly BrandMarkName[] = [
-  'chrome',
-  'safari',
-  'firefox',
-  'brave',
-  'opera',
-  'vivaldi',
+  "chrome",
+  "safari",
+  "firefox",
+  "brave",
+  "opera",
+  "vivaldi",
 ];
 
 const BrandGlyphPage = () => (
@@ -60,6 +60,6 @@ const BrandGlyphPage = () => (
     </Section>
   </>
 );
-BrandGlyphPage.displayName = 'BrandGlyphPage';
+BrandGlyphPage.displayName = "BrandGlyphPage";
 
 export { BrandGlyphPage };

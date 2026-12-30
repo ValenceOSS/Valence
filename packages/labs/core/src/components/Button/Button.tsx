@@ -1,32 +1,32 @@
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { useRowSize } from '@ValenceLabs/core/components/ListRow/useRowSize';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Button as BaseButton } from '@base-ui/react/button';
-import { ChevronDown } from '@keyline-icons/react/fill';
-import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
-import { DropdownPopup } from '@ValenceLabs/core/components/DropdownPopup/DropdownPopup';
-import { DropdownRoot } from '@ValenceLabs/core/components/DropdownRoot/DropdownRoot';
-import { DropdownTrigger } from '@ValenceLabs/core/components/DropdownTrigger/DropdownTrigger';
-import type { ButtonProps } from './Button.types';
-import { ButtonContainer } from '@ValenceLabs/core/components/ButtonContainer/ButtonContainer';
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { useRowSize } from "@ValenceLabs/core/components/ListRow/useRowSize";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { Button as BaseButton } from "@base-ui/react/button";
+import { ChevronDown } from "@keyline-icons/react/fill";
+import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
+import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";
+import { DropdownRoot } from "@ValenceLabs/core/components/DropdownRoot/DropdownRoot";
+import { DropdownTrigger } from "@ValenceLabs/core/components/DropdownTrigger/DropdownTrigger";
+import type { ButtonProps } from "./Button.types";
+import { ButtonContainer } from "@ValenceLabs/core/components/ButtonContainer/ButtonContainer";
 import {
   ButtonMenu,
   type ButtonMenuProps,
-} from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
+} from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
 import {
   ButtonSplit,
   type ButtonSplitProps,
-} from '@ValenceLabs/core/components/ButtonSplit/ButtonSplit';
-import { useInputGroup } from '@ValenceLabs/core/components/InputGroup/useInputGroup';
-import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
-import { useWidthMorph } from './useWidthMorph';
-import { useHoldToConfirm } from './useHoldToConfirm';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import './button.css';
-import { buttonGroupStyles } from './buttonGroupStyles';
-import { buttonStyles } from './buttonStyles';
-import { ButtonSpinner } from './components/ButtonSpinner/ButtonSpinner';
+} from "@ValenceLabs/core/components/ButtonSplit/ButtonSplit";
+import { useInputGroup } from "@ValenceLabs/core/components/InputGroup/useInputGroup";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { useWidthMorph } from "./useWidthMorph";
+import { useHoldToConfirm } from "./useHoldToConfirm";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import "./button.css";
+import { buttonGroupStyles } from "./buttonGroupStyles";
+import { buttonStyles } from "./buttonStyles";
+import { ButtonSpinner } from "./components/ButtonSpinner/ButtonSpinner";
 
 const partOf = <P,>(nodes: ReactNode, type: (p: P) => ReactNode): ReactElement<P> | undefined =>
   Children.toArray(nodes).find((c): c is ReactElement<P> => isValidElement(c) && c.type === type);
@@ -35,7 +35,7 @@ const withoutPart = (nodes: ReactNode, type: typeof ButtonSplit | typeof ButtonM
   Children.toArray(nodes).filter((c) => !(isValidElement(c) && c.type === type));
 
 const Button = ({
-  variant = 'secondary',
+  variant = "secondary",
   size: sizeProp,
   shape: shapeProp,
   shadow,
@@ -48,7 +48,7 @@ const Button = ({
   tooltip: tooltipProp,
   shortcut,
   progress,
-  progressLabel = 'Watched',
+  progressLabel = "Watched",
   avatar,
   count,
   countMax = 99,
@@ -63,8 +63,8 @@ const Button = ({
   const morph = useWidthMorph(ref, morphs && swap === undefined && hold === undefined);
   const held = useHoldToConfirm(hold);
   const group = useInputGroup();
-  const size = useRowSize(sizeProp ?? group?.size ?? 'md');
-  const shape = shapeProp ?? group?.shape ?? 'rounded';
+  const size = useRowSize(sizeProp ?? group?.size ?? "md");
+  const shape = shapeProp ?? group?.shape ?? "rounded";
   const container = partOf<{ children: ReactNode }>(children, ButtonContainer);
   const menu = partOf<ButtonMenuProps>(children, ButtonMenu);
   const split = container
@@ -76,7 +76,7 @@ const Button = ({
   const hasText = content.length > 0;
   const counted = count !== undefined && count > 0;
   const iconOnly = !hasText && Boolean(Icon);
-  const isTooSmallToCount = iconOnly && size === 'xs';
+  const isTooSmallToCount = iconOnly && size === "xs";
   const look = (onlyIcon: boolean) => ({
     className: cn(
       buttonStyles({
@@ -89,23 +89,23 @@ const Button = ({
       }),
       className,
     ),
-    'data-variant': variant,
-    'data-size': size,
-    'data-shape': shape,
-    'data-shadow': shadow ? '' : undefined,
-    'data-icon-only': onlyIcon ? '' : undefined,
-    'data-avatar': avatar ? '' : undefined,
-    'data-progress': progress === undefined ? undefined : '',
-    'data-loading': loading ? '' : undefined,
-    'data-swap': swap === undefined ? undefined : '',
-    'data-hold': hold === undefined ? undefined : '',
-    'data-holding': held.holding ? '' : undefined,
-    'data-confirmed': held.confirmed ? '' : undefined,
-    'aria-busy': loading || undefined,
+    "data-variant": variant,
+    "data-size": size,
+    "data-shape": shape,
+    "data-shadow": shadow ? "" : undefined,
+    "data-icon-only": onlyIcon ? "" : undefined,
+    "data-avatar": avatar ? "" : undefined,
+    "data-progress": progress === undefined ? undefined : "",
+    "data-loading": loading ? "" : undefined,
+    "data-swap": swap === undefined ? undefined : "",
+    "data-hold": hold === undefined ? undefined : "",
+    "data-holding": held.holding ? "" : undefined,
+    "data-confirmed": held.confirmed ? "" : undefined,
+    "aria-busy": loading || undefined,
   });
   const face = (
     <>
-      {variant === 'dashed' ? (
+      {variant === "dashed" ? (
         <svg
           data-slot="dash"
           className="pointer-events-none absolute -inset-px h-[calc(100%+2px)] w-[calc(100%+2px)] overflow-visible [&>rect]:h-[calc(100%-var(--sw))] [&>rect]:w-[calc(100%-var(--sw))] [&>rect]:fill-none [&>rect]:stroke-(--dash) [&>rect]:transition-[stroke] [&>rect]:duration-150 [&>rect]:ease-[ease] [&>rect]:[rx:calc(var(--radius)-var(--sw)/2)] [&>rect]:[stroke-dasharray:calc(var(--sw)*2.2)_calc(var(--sw)*2)] [&>rect]:[stroke-width:var(--sw)] [&>rect]:[x:calc(var(--sw)/2)] [&>rect]:[y:calc(var(--sw)/2)]"
@@ -161,7 +161,7 @@ const Button = ({
         <span
           className="pointer-events-none absolute inset-0 flex items-center justify-center gap-[inherit] bg-[color:var(--hold-fill,var(--color-error))] text-[color:var(--hold-on,var(--color-error-on))] transition-[clip-path] duration-[0.18s] ease-(--ease-out) [clip-path:inset(0_100%_0_0)] group-data-holding/btn:duration-[var(--hold-for,1.2s)] group-data-holding/btn:ease-linear group-data-holding/btn:[clip-path:inset(0_0_0_0)] rtl:[clip-path:inset(0_0_0_100%)]"
           aria-hidden="true"
-          ref={(el) => el?.style.setProperty('--hold-for', `${held.duration}ms`)}
+          ref={(el) => el?.style.setProperty("--hold-for", `${held.duration}ms`)}
         >
           <span className="v-btn-text inline-flex min-w-0 items-center gap-1.5 has-[>.v-badge,>.v-kbd]:flex-1 has-[>.v-badge,>.v-kbd]:justify-between has-[>.v-badge,>.v-kbd]:gap-3">
             {content}
@@ -169,7 +169,7 @@ const Button = ({
         </span>
       )}
       {hold === undefined ? null : (
-        <span className="sr-only">{hold.hint ?? 'Press and hold to confirm.'}</span>
+        <span className="sr-only">{hold.hint ?? "Press and hold to confirm."}</span>
       )}
       {progress === undefined ? null : (
         <span
@@ -189,8 +189,8 @@ const Button = ({
       {counted && !isTooSmallToCount ? (
         <span
           className={cn(
-            'pointer-events-none absolute top-[calc(var(--h)*-0.06)] flex [direction:ltr] [&>.v-badge]:[box-shadow:0_0_0_2px_var(--ring,var(--color-surface))]',
-            iconOnly ? 'start-[calc(var(--h)*0.55)] end-auto' : 'end-[calc(var(--h)*-0.1)]',
+            "pointer-events-none absolute top-[calc(var(--h)*-0.06)] flex [direction:ltr] [&>.v-badge]:[box-shadow:0_0_0_2px_var(--ring,var(--color-surface))]",
+            iconOnly ? "start-[calc(var(--h)*0.55)] end-auto" : "end-[calc(var(--h)*-0.1)]",
           )}
           aria-hidden="true"
         >
@@ -210,7 +210,7 @@ const Button = ({
           progress === undefined ? undefined : `${progressLabel} ${Math.round(progress)}%`,
         ]
           .filter(Boolean)
-          .join(', ')
+          .join(", ")
       : undefined;
   const tooltip = tooltipProp ?? (children === undefined || children === null);
   const named = (control: ReactElement) =>
@@ -234,8 +234,8 @@ const Button = ({
             ref={morph}
             {...look(iconOnly)}
             disabled={disabled || loading}
-            aria-label={spoken ?? rest['aria-label']}
-            data-pressed={pressed ? '' : undefined}
+            aria-label={spoken ?? rest["aria-label"]}
+            data-pressed={pressed ? "" : undefined}
           >
             {face}
           </DropdownTrigger>,
@@ -259,9 +259,9 @@ const Button = ({
       {...look(iconOnly)}
       disabled={disabled || loading}
       focusableWhenDisabled={loading}
-      aria-label={spoken ?? rest['aria-label']}
+      aria-label={spoken ?? rest["aria-label"]}
       aria-pressed={pressed}
-      data-pressed={pressed ? '' : undefined}
+      data-pressed={pressed ? "" : undefined}
     >
       {face}
     </BaseButton>
@@ -275,7 +275,7 @@ const Button = ({
           {...look(true)}
           disabled={disabled || loading}
           aria-label={split.props.label}
-          data-marked={split.props.marked ? '' : undefined}
+          data-marked={split.props.marked ? "" : undefined}
         >
           {split.props.icon === undefined ? (
             <ChevronDown className="v-ic" aria-hidden="true" />
@@ -285,7 +285,7 @@ const Button = ({
         </DropdownTrigger>
         <DropdownPopup
           side={split.props.side}
-          align={split.props.align ?? 'end'}
+          align={split.props.align ?? "end"}
           label={split.props.label}
         >
           {split.props.children}
@@ -294,6 +294,6 @@ const Button = ({
     </div>
   );
 };
-Button.displayName = 'Button';
+Button.displayName = "Button";
 
 export { Button };

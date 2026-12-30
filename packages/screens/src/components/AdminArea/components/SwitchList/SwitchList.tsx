@@ -1,5 +1,5 @@
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import type { SwitchListProps } from './SwitchList.types';
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import type { SwitchListProps } from "./SwitchList.types";
 
 /**
  * A short list of things each switched on or off — libraries, roles, people — every one drawn with
@@ -50,6 +50,6 @@ const SwitchList = ({
   </ul>
 );
 
-SwitchList.displayName = 'SwitchList';
+SwitchList.displayName = "SwitchList";
 
 export { SwitchList };

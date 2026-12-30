@@ -1,12 +1,12 @@
-import { describe, expect, it } from 'vitest';
-import { JellyfinItemSchema, JellyfinPublicInfoSchema } from './JellyfinSchemas';
+import { describe, expect, it } from "vitest";
+import { JellyfinItemSchema, JellyfinPublicInfoSchema } from "./JellyfinSchemas";
 
-describe('JellyfinSchemas', () => {
-  it('reads an item with the nulls Jellyfin sends', () => {
+describe("JellyfinSchemas", () => {
+  it("reads an item with the nulls Jellyfin sends", () => {
     expect(
       JellyfinItemSchema.safeParse({
-        Id: 'a',
-        Type: 'Movie',
+        Id: "a",
+        Type: "Movie",
         Name: null,
         ProductionYear: null,
         UserData: null,
@@ -14,7 +14,7 @@ describe('JellyfinSchemas', () => {
     ).toBe(true);
   });
 
-  it('refuses what is not a server’s public information', () => {
-    expect(JellyfinPublicInfoSchema.safeParse({ ServerName: 'x' }).success).toBe(false);
+  it("refuses what is not a server’s public information", () => {
+    expect(JellyfinPublicInfoSchema.safeParse({ ServerName: "x" }).success).toBe(false);
   });
 });

@@ -1,23 +1,23 @@
-import { useMemo } from 'react';
-import { experimental_streamedQuery as streamedQuery, useQuery } from '@tanstack/react-query';
-import { arrangeForBrowsing } from '@ValenceClient/library/arrangeForBrowsing';
-import { narrowAsTheServerDoes } from '@ValenceClient/library/narrowAsTheServerDoes';
-import { readEveryItemAsItComes } from '@ValenceClient/library/readEveryItemAsItComes';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import type { Arrangement } from '@ValenceClient/library/browseArrangementPreference';
-import type { ListItemsOptions } from '@ValenceClient/library/fetchLibrary';
-import type { NarrowedHere } from '@ValenceClient/library/narrowAsTheServerDoes';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { useMemo } from "react";
+import { experimental_streamedQuery as streamedQuery, useQuery } from "@tanstack/react-query";
+import { arrangeForBrowsing } from "@ValenceClient/library/arrangeForBrowsing";
+import { narrowAsTheServerDoes } from "@ValenceClient/library/narrowAsTheServerDoes";
+import { readEveryItemAsItComes } from "@ValenceClient/library/readEveryItemAsItComes";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import type { Arrangement } from "@ValenceClient/library/browseArrangementPreference";
+import type { ListItemsOptions } from "@ValenceClient/library/fetchLibrary";
+import type { NarrowedHere } from "@ValenceClient/library/narrowAsTheServerDoes";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 type Asked = NarrowedHere &
   Pick<
     ListItemsOptions,
-    'occasions' | 'audioLanguages' | 'audioCodecs' | 'audioChannels' | 'minYourStars'
+    "occasions" | "audioLanguages" | "audioCodecs" | "audioChannels" | "minYourStars"
   >;
 
 type Browsing = {
   libraryIds: readonly string[];
-  kind: 'films' | 'shows';
+  kind: "films" | "shows";
   asked: Asked;
   arrangement: Arrangement;
   isFinished: (mediaId: string) => boolean;
@@ -64,9 +64,9 @@ const useEverythingToBrowse = ({
     [genres, decades, minRating],
   );
   const ofTheServer = useMemo(
-    (): Omit<ListItemsOptions, 'limit' | 'offset'> => ({
+    (): Omit<ListItemsOptions, "limit" | "offset"> => ({
       kind,
-      order: 'newest',
+      order: "newest",
       ...(occasions === undefined ? {} : { occasions }),
       ...(audioLanguages === undefined ? {} : { audioLanguages }),
       ...(audioCodecs === undefined ? {} : { audioCodecs }),
@@ -78,14 +78,14 @@ const useEverythingToBrowse = ({
   const read = useQuery({
     queryKey: [
       ...libraryQueries.key,
-      'everything',
-      'as-it-comes',
+      "everything",
+      "as-it-comes",
       [...libraryIds].sort(),
       ofTheServer,
     ],
     queryFn: streamedQuery<readonly MediaSummary[], readonly MediaSummary[]>({
       streamFn: ({ signal }) => readEveryItemAsItComes(libraryIds, ofTheServer, signal),
-      refetchMode: 'replace',
+      refetchMode: "replace",
       reducer: (all, page) => [...all, ...page],
       initialValue: NOTHING,
     }),
@@ -105,8 +105,8 @@ const useEverythingToBrowse = ({
   return {
     found,
     cells,
-    isWaiting: isWanted && read.isPending && read.fetchStatus !== 'idle',
-    isStillReading: isWanted && held !== undefined && read.fetchStatus === 'fetching',
+    isWaiting: isWanted && read.isPending && read.fetchStatus !== "idle",
+    isStillReading: isWanted && held !== undefined && read.fetchStatus === "fetching",
   };
 };
 

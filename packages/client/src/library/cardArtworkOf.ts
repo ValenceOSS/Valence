@@ -1,5 +1,5 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * The pictures a card draws for a title: the wide one it opens into, and the one it rests on, which
@@ -13,20 +13,20 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  * @returns The wide picture and the resting one, each where the title has one.
  */
 const cardArtworkOf = (
-  media: Pick<MediaSummary, 'id' | 'hasBackdrop' | 'hasPoster'>,
+  media: Pick<MediaSummary, "id" | "hasBackdrop" | "hasPoster">,
   look: { shape: string; isSeries: boolean; drawsLarge: boolean },
 ): { wide: string | undefined; resting: string | undefined } => {
   const wide = media.hasBackdrop
-    ? artworkUrl(media.id, 'backdrop', { isOfTitle: look.isSeries, size: 'medium' })
+    ? artworkUrl(media.id, "backdrop", { isOfTitle: look.isSeries, size: "medium" })
     : media.hasPoster
-      ? artworkUrl(media.id, 'poster', { size: 'medium' })
+      ? artworkUrl(media.id, "poster", { size: "medium" })
       : undefined;
 
   return {
     wide,
     resting:
-      look.shape === 'poster' && media.hasPoster
-        ? artworkUrl(media.id, 'poster', { size: look.drawsLarge ? 'medium' : 'small' })
+      look.shape === "poster" && media.hasPoster
+        ? artworkUrl(media.id, "poster", { size: look.drawsLarge ? "medium" : "small" })
         : wide,
   };
 };

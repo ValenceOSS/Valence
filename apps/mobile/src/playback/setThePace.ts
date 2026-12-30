@@ -1,4 +1,4 @@
-import type { VideoPlayer } from 'expo-video';
+import type { VideoPlayer } from "expo-video";
 
 /**
  * Sets how fast a player plays.

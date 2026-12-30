@@ -1,20 +1,20 @@
-import { useEffect, useState } from 'react';
-import { Bookmark, ChevronLeft, SlidersHorizontal } from '@keyline-icons/react-native';
-import { Bookmark as BookmarkFilled } from '@keyline-icons/react-native/fill';
-import { StatusBar } from 'expo-status-bar';
-import { Animated, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ABlur } from '@ValenceMobile/components/ABlur/ABlur';
-import { AReaderControl } from '@ValenceMobile/components/AReader/components/AReaderChrome/components/AReaderControl/AReaderControl';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { readerBarLook } from '@ValenceMobile/components/AReader/readerBarLook';
-import type { AReaderChromeProps } from './AReaderChrome.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { Bookmark, ChevronLeft, SlidersHorizontal } from "@keyline-icons/react-native";
+import { Bookmark as BookmarkFilled } from "@keyline-icons/react-native/fill";
+import { StatusBar } from "expo-status-bar";
+import { Animated, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ABlur } from "@ValenceMobile/components/ABlur/ABlur";
+import { AReaderControl } from "@ValenceMobile/components/AReader/components/AReaderChrome/components/AReaderControl/AReaderControl";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { readerBarLook } from "@ValenceMobile/components/AReader/readerBarLook";
+import type { AReaderChromeProps } from "./AReaderChrome.types";
+import { t } from "@ValenceI18n/t";
 
 const BAR = 52;
 
@@ -28,18 +28,18 @@ const SIDE_WITH_MARK = 92;
 
 const styles = StyleSheet.create({
   bar: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 20,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 4,
     height: BAR,
     paddingHorizontal: 4,
   },
-  end: { justifyContent: 'flex-end' },
-  side: { alignItems: 'center', flexDirection: 'row', gap: 8 },
-  foot: { bottom: 0, left: 0, position: 'absolute', right: 0 },
-  head: { left: 0, position: 'absolute', right: 0, top: 0 },
-  titles: { alignItems: 'center', flex: 1, gap: 1 },
+  end: { justifyContent: "flex-end" },
+  side: { alignItems: "center", flexDirection: "row", gap: 8 },
+  foot: { bottom: 0, left: 0, position: "absolute", right: 0 },
+  head: { left: 0, position: "absolute", right: 0, top: 0 },
+  titles: { alignItems: "center", flex: 1, gap: 1 },
   whole: { flex: 1 },
 });
 
@@ -104,7 +104,7 @@ const AReaderChrome = ({
     <View style={[styles.whole, { backgroundColor: paper }]}>
       <StatusBar
         hidden={!isShown}
-        style={isDarkPage ? 'light' : 'dark'}
+        style={isDarkPage ? "light" : "dark"}
         animated
         verticalBarBehaviorIOS="automatic"
       />
@@ -112,7 +112,7 @@ const AReaderChrome = ({
       {children}
 
       <Animated.View
-        pointerEvents={isShown ? 'box-none' : 'none'}
+        pointerEvents={isShown ? "box-none" : "none"}
         style={[
           styles.head,
           {
@@ -135,7 +135,7 @@ const AReaderChrome = ({
         {isFrosted ? <ABlur isDark /> : null}
         <View style={[styles.bar, readerBarLook(paper, ink, isDarkPage)]}>
           <View style={[styles.side, mark === undefined ? null : { width: SIDE_WITH_MARK }]}>
-            <AReaderControl label={t('common.back')} onPress={onBack}>
+            <AReaderControl label={t("common.back")} onPress={onBack}>
               <Icon of={ChevronLeft} size={22} colour={ink} />
             </AReaderControl>
           </View>
@@ -154,13 +154,13 @@ const AReaderChrome = ({
           >
             {mark === undefined ? null : (
               <AReaderControl
-                label={mark.isMarked ? t('common.removeBookmark') : t('common.bookmarkThisPage')}
+                label={mark.isMarked ? t("common.removeBookmark") : t("common.bookmarkThisPage")}
                 onPress={mark.onMark}
               >
                 <Icon of={mark.isMarked ? BookmarkFilled : Bookmark} size={22} colour={ink} />
               </AReaderControl>
             )}
-            <AReaderControl label={t('common.contentsAndSettings')} onPress={onPanel}>
+            <AReaderControl label={t("common.contentsAndSettings")} onPress={onPanel}>
               <Icon of={SlidersHorizontal} size={22} colour={ink} />
             </AReaderControl>
           </View>
@@ -168,7 +168,7 @@ const AReaderChrome = ({
       </Animated.View>
 
       <Animated.View
-        pointerEvents={isShown ? 'box-none' : 'none'}
+        pointerEvents={isShown ? "box-none" : "none"}
         onLayout={({ nativeEvent }) => {
           setFootTall(nativeEvent.layout.height);
         }}
@@ -198,6 +198,6 @@ const AReaderChrome = ({
   );
 };
 
-AReaderChrome.displayName = 'AReaderChrome';
+AReaderChrome.displayName = "AReaderChrome";
 
 export { AReaderChrome };

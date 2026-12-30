@@ -1,7 +1,7 @@
-import { driveKeyOf } from './driveKeyOf';
-import { libraryDisks } from './libraryDisks';
-import { wholeDriveOf } from './wholeDriveOf';
-import type { DiskUse } from './libraryDisks';
+import { driveKeyOf } from "./driveKeyOf";
+import { libraryDisks } from "./libraryDisks";
+import { wholeDriveOf } from "./wholeDriveOf";
+import type { DiskUse } from "./libraryDisks";
 
 /**
  * Finds every drive a set of libraries lives on, each once, the one with the least room left first,

@@ -1,16 +1,16 @@
-import { Check as CheckIcon, Filter as FilterIcon } from '@keyline-icons/react';
-import { Filter as FilterFilledIcon } from '@keyline-icons/react/fill';
-import * as RadixMenu from '@radix-ui/react-dropdown-menu';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { MENU } from '@ValenceUI/tokens/menu';
-import { POPUP_MOTION } from '@ValenceUI/animations/motion';
-import { usePortalContainer } from '@ValenceUI/usePortalContainer';
-import type { FilterMenuProps } from './FilterMenu.types';
-import { t } from '@ValenceI18n/t';
+import { Check as CheckIcon, Filter as FilterIcon } from "@keyline-icons/react";
+import { Filter as FilterFilledIcon } from "@keyline-icons/react/fill";
+import * as RadixMenu from "@radix-ui/react-dropdown-menu";
+import { FormattedNumber } from "@ValenceUI/FormattedNumber";
+import { Badge } from "@ValenceUI/Badge";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
+import { MENU } from "@ValenceUI/tokens/menu";
+import { POPUP_MOTION } from "@ValenceUI/animations/motion";
+import { usePortalContainer } from "@ValenceUI/usePortalContainer";
+import type { FilterMenuProps } from "./FilterMenu.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A filter icon that opens a menu of choices, grouped, where any number can be chosen at once —
@@ -43,7 +43,7 @@ const FilterMenu = ({ label, groups, selected, hasLabel = false, onChange }: Fil
               isActive={selected.size > 0}
               size={16}
             />
-            {t('common.filters')}
+            {t("common.filters")}
             {selected.size === 0 ? null : (
               <Badge tone="solid" size="sm">
                 <FormattedNumber value={selected.size} />
@@ -78,7 +78,7 @@ const FilterMenu = ({ label, groups, selected, hasLabel = false, onChange }: Fil
           aria-label={label}
           className={cn(
             MENU.content,
-            'flex max-h-[min(70vh,34rem)] flex-col overflow-y-auto',
+            "flex max-h-[min(70vh,34rem)] flex-col overflow-y-auto",
             POPUP_MOTION,
           )}
         >
@@ -86,7 +86,7 @@ const FilterMenu = ({ label, groups, selected, hasLabel = false, onChange }: Fil
             <RadixMenu.Group
               key={group.name}
               aria-label={group.name}
-              className={cn(MENU.group, '[&:not(:first-child)]:mt-2')}
+              className={cn(MENU.group, "[&:not(:first-child)]:mt-2")}
             >
               <RadixMenu.Label className={MENU.stickyLabel}>{group.name}</RadixMenu.Label>
 
@@ -117,7 +117,7 @@ const FilterMenu = ({ label, groups, selected, hasLabel = false, onChange }: Fil
                   className={cn(
                     MENU.item,
                     MENU.itemPlain,
-                    'data-[highlighted]:bg-[var(--surface-hover)]',
+                    "data-[highlighted]:bg-[var(--surface-hover)]",
                   )}
                 >
                   <span className={MENU.marker}>
@@ -143,13 +143,13 @@ const FilterMenu = ({ label, groups, selected, hasLabel = false, onChange }: Fil
               <RadixMenu.Item
                 className={cn(
                   MENU.item,
-                  'text-text-muted data-[highlighted]:bg-[var(--surface-hover)]',
+                  "text-text-muted data-[highlighted]:bg-[var(--surface-hover)]",
                 )}
                 onSelect={() => {
                   onChange(new Set());
                 }}
               >
-                {t('ui.filterMenu.clearFilters')}
+                {t("ui.filterMenu.clearFilters")}
               </RadixMenu.Item>
             </>
           )}
@@ -159,6 +159,6 @@ const FilterMenu = ({ label, groups, selected, hasLabel = false, onChange }: Fil
   );
 };
 
-FilterMenu.displayName = 'FilterMenu';
+FilterMenu.displayName = "FilterMenu";
 
 export { FilterMenu };

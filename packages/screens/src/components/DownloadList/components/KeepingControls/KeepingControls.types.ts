@@ -1,5 +1,5 @@
-import type { Download } from '@ValenceContracts/schemas/Download';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
+import type { Download } from "@ValenceContracts/schemas/Download";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
 
 type KeepingControlsProps = {
   download: Download;

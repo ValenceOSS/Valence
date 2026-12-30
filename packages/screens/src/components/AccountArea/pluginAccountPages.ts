@@ -1,5 +1,5 @@
-import type { PluginContributions } from '@ValenceContracts/schemas/Plugin';
-import type { PluginAccountPage } from './AccountArea.types';
+import type { PluginContributions } from "@ValenceContracts/schemas/Plugin";
+import type { PluginAccountPage } from "./AccountArea.types";
 
 /**
  * The account pages plugins add, each named the way it is addressed in the account dialog: the
@@ -11,7 +11,7 @@ import type { PluginAccountPage } from './AccountArea.types';
  */
 const pluginAccountPages = (contributions: PluginContributions | undefined): PluginAccountPage[] =>
   (contributions?.pages ?? [])
-    .filter((page) => page.placement === 'account')
+    .filter((page) => page.placement === "account")
     .map((page) => ({
       id: `plugin.${page.pluginId}.${page.pageId}`,
       label: page.title,

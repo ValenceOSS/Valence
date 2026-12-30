@@ -14,7 +14,7 @@ const releasesAddress = (
   perPage: number,
 ): string => {
   const filter =
-    'artist' in of
+    "artist" in of
       ? `artist=${encodeURIComponent(of.artist)}`
       : `release-group=${encodeURIComponent(of.releaseGroup)}`;
 

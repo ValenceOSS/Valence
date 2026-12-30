@@ -1,12 +1,12 @@
-import { NumberField as BaseNumberField } from '@base-ui/react/number-field';
-import { Minus, Plus } from '@keyline-icons/react';
-import { useMemo, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { RollingText } from '@ValenceLabs/core/components/NumberField/components/RollingText/RollingText';
-import type { NumberFieldProps } from './NumberField.types';
-import './number-field.css';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { rollStyles } from './rollStyles';
+import { NumberField as BaseNumberField } from "@base-ui/react/number-field";
+import { Minus, Plus } from "@keyline-icons/react";
+import { useMemo, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { RollingText } from "@ValenceLabs/core/components/NumberField/components/RollingText/RollingText";
+import type { NumberFieldProps } from "./NumberField.types";
+import "./number-field.css";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { rollStyles } from "./rollStyles";
 
 /** A number set a step at a time between a least and a most: minus and plus on either side, the value between them rolling to its new digits, optionally written as something else such as a duration, with a ring of how far along it is and ready values beneath. */
 const NumberField = ({
@@ -21,9 +21,9 @@ const NumberField = ({
   format,
   ring = false,
   presets,
-  lessLabel = 'Less',
-  moreLabel = 'More',
-  size = 'md',
+  lessLabel = "Less",
+  moreLabel = "More",
+  size = "md",
   className,
 }: NumberFieldProps) => {
   const [inner, setInner] = useState(defaultValue ?? min);
@@ -48,7 +48,7 @@ const NumberField = ({
   return (
     <div
       className={cn(
-        'inline-flex flex-col items-center gap-3 font-sans [--num-size:26px] data-[size=lg]:[--num-size:34px]',
+        "inline-flex flex-col items-center gap-3 font-sans [--num-size:26px] data-[size=lg]:[--num-size:34px]",
         className,
       )}
       data-size={size}
@@ -73,7 +73,7 @@ const NumberField = ({
               <Button
                 variant="ghost"
                 shape="pill"
-                size={size === 'lg' ? 'lg' : 'md'}
+                size={size === "lg" ? "lg" : "md"}
                 icon={Minus}
                 label={lessLabel}
                 tooltip={false}
@@ -84,7 +84,7 @@ const NumberField = ({
             {ring ? (
               <span
                 className="flex-none size-[22px] rounded-[50%] [corner-shape:round] bg-[conic-gradient(var(--color-accent)_calc(var(--share)*1turn),color-mix(in_oklab,var(--color-text)_14%,transparent)_0)] [mask:radial-gradient(farthest-side,transparent_calc(100%-4px),var(--color-black)_calc(100%-3.5px))] transition-[--share] duration-[0.22s] ease-(--ease-out) motion-reduce:[transition:none]"
-                ref={(el) => el?.style.setProperty('--share', String(share))}
+                ref={(el) => el?.style.setProperty("--share", String(share))}
                 aria-hidden="true"
               />
             ) : null}
@@ -96,12 +96,12 @@ const NumberField = ({
                 data-typing={typing || undefined}
                 onKeyDown={(event) => {
                   if (/^\d$/.test(event.key)) setTyping(true);
-                  if (event.key === 'Enter' || event.key === 'Escape') setTyping(false);
+                  if (event.key === "Enter" || event.key === "Escape") setTyping(false);
                 }}
                 onBlur={() => setTyping(false)}
               />
               {widest.map((t) => (
-                <span key={t} className={cn(rollStyles(), 'invisible')} aria-hidden="true">
+                <span key={t} className={cn(rollStyles(), "invisible")} aria-hidden="true">
                   {t}
                 </span>
               ))}
@@ -113,7 +113,7 @@ const NumberField = ({
               <Button
                 variant="ghost"
                 shape="pill"
-                size={size === 'lg' ? 'lg' : 'md'}
+                size={size === "lg" ? "lg" : "md"}
                 icon={Plus}
                 label={moreLabel}
                 tooltip={false}
@@ -144,6 +144,6 @@ const NumberField = ({
     </div>
   );
 };
-NumberField.displayName = 'NumberField';
+NumberField.displayName = "NumberField";
 
 export { NumberField };

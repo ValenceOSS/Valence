@@ -1,16 +1,16 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const MOST_SMART_ENTRIES = 1000;
 
 const MOST_SMART_RULES = 20;
 
-const SONG_ORDERS = ['random', 'mostPlayed', 'lastPlayed', 'added', 'released', 'title'] as const;
+const SONG_ORDERS = ["random", "mostPlayed", "lastPlayed", "added", "released", "title"] as const;
 
-const TITLE_ORDERS = ['added', 'released', 'title', 'rating', 'yourStars', 'random'] as const;
+const TITLE_ORDERS = ["added", "released", "title", "rating", "yourStars", "random"] as const;
 
-const TITLE_HOLDS = ['films', 'series'] as const;
+const TITLE_HOLDS = ["films", "series"] as const;
 
-const WATCHED_STATES = ['unwatched', 'inProgress', 'finished', 'notFinished'] as const;
+const WATCHED_STATES = ["unwatched", "inProgress", "finished", "notFinished"] as const;
 
 const YearSchema = z.number().int().min(1800).max(2200);
 
@@ -21,96 +21,96 @@ const CountSchema = z.number().int().min(0).max(100_000);
 const MinutesSchema = z.number().int().min(1).max(1440);
 
 const GenreRuleSchema = z.strictObject({
-  kind: z.literal('genre'),
+  kind: z.literal("genre"),
   anyOf: z.array(z.string().trim().min(1).max(100)).min(1).max(50),
   isNegated: z.boolean(),
 });
 
 const ReleasedRuleSchema = z
   .strictObject({
-    kind: z.literal('released'),
+    kind: z.literal("released"),
     from: YearSchema.nullable(),
     to: YearSchema.nullable(),
   })
-  .refine(({ from, to }) => from !== null || to !== null, { path: ['from'] })
-  .refine(({ from, to }) => from === null || to === null || from <= to, { path: ['to'] });
+  .refine(({ from, to }) => from !== null || to !== null, { path: ["from"] })
+  .refine(({ from, to }) => from === null || to === null || from <= to, { path: ["to"] });
 
 const AddedRuleSchema = z.strictObject({
-  kind: z.literal('added'),
+  kind: z.literal("added"),
   withinDays: DaysSchema,
 });
 
 const LikedRuleSchema = z.strictObject({
-  kind: z.literal('liked'),
+  kind: z.literal("liked"),
   is: z.boolean(),
 });
 
 const FollowedArtistRuleSchema = z.strictObject({
-  kind: z.literal('followedArtist'),
+  kind: z.literal("followedArtist"),
   is: z.boolean(),
 });
 
 const PlaysRuleSchema = z
   .strictObject({
-    kind: z.literal('plays'),
+    kind: z.literal("plays"),
     atLeast: CountSchema.nullable(),
     atMost: CountSchema.nullable(),
   })
-  .refine(({ atLeast, atMost }) => atLeast !== null || atMost !== null, { path: ['atLeast'] })
+  .refine(({ atLeast, atMost }) => atLeast !== null || atMost !== null, { path: ["atLeast"] })
   .refine(({ atLeast, atMost }) => atLeast === null || atMost === null || atLeast <= atMost, {
-    path: ['atMost'],
+    path: ["atMost"],
   });
 
 const LastPlayedRuleSchema = z.strictObject({
-  kind: z.literal('lastPlayed'),
+  kind: z.literal("lastPlayed"),
   withinDays: DaysSchema,
   isNegated: z.boolean(),
 });
 
 const RuntimeRuleSchema = z
   .strictObject({
-    kind: z.literal('runtime'),
+    kind: z.literal("runtime"),
     atLeastMinutes: MinutesSchema.nullable(),
     atMostMinutes: MinutesSchema.nullable(),
   })
   .refine(
     ({ atLeastMinutes, atMostMinutes }) => atLeastMinutes !== null || atMostMinutes !== null,
     {
-      path: ['atLeastMinutes'],
+      path: ["atLeastMinutes"],
     },
   )
   .refine(
     ({ atLeastMinutes, atMostMinutes }) =>
       atLeastMinutes === null || atMostMinutes === null || atLeastMinutes <= atMostMinutes,
-    { path: ['atMostMinutes'] },
+    { path: ["atMostMinutes"] },
   );
 
 const WatchedRuleSchema = z.strictObject({
-  kind: z.literal('watched'),
+  kind: z.literal("watched"),
   state: z.enum(WATCHED_STATES),
 });
 
 const RatingRuleSchema = z.strictObject({
-  kind: z.literal('rating'),
+  kind: z.literal("rating"),
   atLeast: z.number().min(0).max(10),
 });
 
 const YourStarsRuleSchema = z.strictObject({
-  kind: z.literal('yourStars'),
+  kind: z.literal("yourStars"),
   atLeast: z.number().int().min(1).max(5),
 });
 
 const LibraryRuleSchema = z.strictObject({
-  kind: z.literal('library'),
+  kind: z.literal("library"),
   anyOf: z.array(z.string().min(1).max(100)).min(1).max(50),
 });
 
 const AgeRatingRuleSchema = z.strictObject({
-  kind: z.literal('ageRating'),
+  kind: z.literal("ageRating"),
   atMost: z.number().int().min(0).max(21),
 });
 
-const SongRuleSchema = z.discriminatedUnion('kind', [
+const SongRuleSchema = z.discriminatedUnion("kind", [
   LikedRuleSchema,
   FollowedArtistRuleSchema,
   GenreRuleSchema,
@@ -120,7 +120,7 @@ const SongRuleSchema = z.discriminatedUnion('kind', [
   AddedRuleSchema,
 ]);
 
-const TitleRuleSchema = z.discriminatedUnion('kind', [
+const TitleRuleSchema = z.discriminatedUnion("kind", [
   GenreRuleSchema,
   ReleasedRuleSchema,
   RuntimeRuleSchema,

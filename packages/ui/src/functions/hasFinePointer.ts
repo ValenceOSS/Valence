@@ -7,8 +7,8 @@
  * @returns Whether hovering is something this device can do.
  */
 const hasFinePointer = (): boolean =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 export { hasFinePointer };

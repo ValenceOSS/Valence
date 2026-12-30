@@ -1,48 +1,48 @@
-import { At, Lock, User } from '@keyline-icons/react';
-import { useEffect, useRef, useState } from 'react';
-import { z } from 'zod';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { At, Lock, User } from "@keyline-icons/react";
+import { useEffect, useRef, useState } from "react";
+import { z } from "zod";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { FormActions } from "@ValenceLabs/core/components/Form/components/FormActions/FormActions";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const USERNAME = z
   .string()
-  .min(3, 'At least 3 characters.')
-  .regex(/^[a-z0-9_]+$/, 'Lower-case letters, numbers and _ only.');
+  .min(3, "At least 3 characters.")
+  .regex(/^[a-z0-9_]+$/, "Lower-case letters, numbers and _ only.");
 
 const SIGN_UP = z
   .object({
-    email: z.email('Enter an email address.'),
-    password: z.string().min(8, 'At least 8 characters.'),
+    email: z.email("Enter an email address."),
+    password: z.string().min(8, "At least 8 characters."),
     confirm: z.string(),
   })
   .refine((v) => v.password === v.confirm, {
     message: "Passwords don't match.",
-    path: ['confirm'],
+    path: ["confirm"],
   });
 
 const AriaReadout = () => {
   const ref = useRef<HTMLDivElement | null>(null);
   const [rows, setRows] = useState<string[][]>([]);
   useEffect(() => {
-    const box = ref.current?.closest('.demo');
+    const box = ref.current?.closest(".demo");
     if (!box) return undefined;
     const read = () => {
-      const input = box.querySelector<HTMLInputElement>('.v-input-control');
+      const input = box.querySelector<HTMLInputElement>(".v-input-control");
       if (!input) return;
-      const said = (input.getAttribute('aria-describedby') ?? '')
-        .split(' ')
+      const said = (input.getAttribute("aria-describedby") ?? "")
+        .split(" ")
         .filter(Boolean)
-        .map((id) => document.getElementById(id)?.textContent ?? '');
+        .map((id) => document.getElementById(id)?.textContent ?? "");
       setRows([
-        ['label', input.labels?.[0]?.textContent ?? '—'],
-        ['required', String(input.required)],
-        ['aria-invalid', input.getAttribute('aria-invalid') ?? '—'],
-        ['described by', said.length === 0 ? '—' : said.join(' · ')],
+        ["label", input.labels?.[0]?.textContent ?? "—"],
+        ["required", String(input.required)],
+        ["aria-invalid", input.getAttribute("aria-invalid") ?? "—"],
+        ["described by", said.length === 0 ? "—" : said.join(" · ")],
       ]);
     };
     read();
@@ -61,7 +61,7 @@ const AriaReadout = () => {
     </div>
   );
 };
-AriaReadout.displayName = 'AriaReadout';
+AriaReadout.displayName = "AriaReadout";
 
 const FieldPage = () => {
   const [sent, setSent] = useState<string | null>(null);
@@ -107,8 +107,8 @@ const FieldPage = () => {
             label="PIN"
             validationMode="onBlur"
             messages={{
-              valueMissing: 'Enter your PIN.',
-              patternMismatch: 'Four digits, like 1234.',
+              valueMissing: "Enter your PIN.",
+              patternMismatch: "Four digits, like 1234.",
             }}
           >
             <Input
@@ -124,7 +124,7 @@ const FieldPage = () => {
           <Field
             label="Rating"
             validationMode="onChange"
-            messages={{ rangeOverflow: 'Ten at most.', rangeUnderflow: 'One at least.' }}
+            messages={{ rangeOverflow: "Ten at most.", rangeUnderflow: "One at least." }}
           >
             <Input type="number" min={1} max={10} defaultValue="11" unit="/ 10" />
           </Field>
@@ -154,8 +154,8 @@ const FieldPage = () => {
             schema={SIGN_UP}
             errors={server}
             onFormSubmit={(values) => {
-              if (values.email === 'taken@valence.media') {
-                setServer({ email: 'An account already uses this email.' });
+              if (values.email === "taken@valence.media") {
+                setServer({ email: "An account already uses this email." });
                 setSent(null);
                 return;
               }
@@ -199,7 +199,7 @@ const FieldPage = () => {
               label="Library name"
               description="Shown in the sidebar."
               validationMode="onChange"
-              schema={z.string().min(2, 'At least 2 characters.')}
+              schema={z.string().min(2, "At least 2 characters.")}
             >
               <Input required placeholder="Type one letter" />
             </Field>
@@ -210,6 +210,6 @@ const FieldPage = () => {
     </>
   );
 };
-FieldPage.displayName = 'FieldPage';
+FieldPage.displayName = "FieldPage";
 
 export { FieldPage };

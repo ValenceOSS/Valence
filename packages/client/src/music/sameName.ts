@@ -11,12 +11,12 @@ const APOSTROPHES = /[‘’`´]/gu;
  */
 const nameKeyOf = (name: string): string =>
   name
-    .normalize('NFKD')
-    .replace(/\p{Diacritic}/gu, '')
-    .replace(DASHES, '-')
+    .normalize("NFKD")
+    .replace(/\p{Diacritic}/gu, "")
+    .replace(DASHES, "-")
     .replace(APOSTROPHES, "'")
     .toLowerCase()
-    .replace(/\s+/gu, ' ')
+    .replace(/\s+/gu, " ")
     .trim();
 
 /**

@@ -1,5 +1,5 @@
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { RequestsMemory } from '@ValenceContracts/schemas/Requests';
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { RequestsMemory } from "@ValenceContracts/schemas/Requests";
 
 type ValenceUse = {
   requests: RequestsMemory | null;
@@ -26,7 +26,7 @@ const withValenceUse = (
   reading: JsonValue,
   { requests, apiCpuPercent, streamedBytesPerSecond }: ValenceUse,
 ): JsonValue => {
-  if (reading === null || typeof reading !== 'object' || Array.isArray(reading)) {
+  if (reading === null || typeof reading !== "object" || Array.isArray(reading)) {
     return reading;
   }
 
@@ -35,7 +35,7 @@ const withValenceUse = (
   if (
     resources === undefined ||
     resources === null ||
-    typeof resources !== 'object' ||
+    typeof resources !== "object" ||
     Array.isArray(resources)
   ) {
     return reading;

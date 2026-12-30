@@ -1,6 +1,6 @@
-import { render, userEvent } from '@testing-library/react-native';
-import { readBookDocument } from '@ValenceCore/books/readBookDocument';
-import { TheBookText } from './TheBookText';
+import { render, userEvent } from "@testing-library/react-native";
+import { readBookDocument } from "@ValenceCore/books/readBookDocument";
+import { TheBookText } from "./TheBookText";
 
 const aPart = (html: string, onLink = jest.fn(), onAnchors = jest.fn()) => (
   <TheBookText
@@ -13,28 +13,28 @@ const aPart = (html: string, onLink = jest.fn(), onAnchors = jest.fn()) => (
   />
 );
 
-describe('TheBookText', () => {
-  it('draws headings and paragraphs, with emphasis running on in them', async () => {
-    const drawn = await render(aPart('<h1>Chapter one</h1><p>It was <em>cold</em> there.</p>'));
+describe("TheBookText", () => {
+  it("draws headings and paragraphs, with emphasis running on in them", async () => {
+    const drawn = await render(aPart("<h1>Chapter one</h1><p>It was <em>cold</em> there.</p>"));
 
-    expect(drawn.getByText('Chapter one')).toBeTruthy();
-    expect(drawn.getByText('cold')).toBeTruthy();
+    expect(drawn.getByText("Chapter one")).toBeTruthy();
+    expect(drawn.getByText("cold")).toBeTruthy();
   });
 
-  it('folds whitespace as a browser does', async () => {
-    const drawn = await render(aPart('<p>far   \n  away</p>'));
+  it("folds whitespace as a browser does", async () => {
+    const drawn = await render(aPart("<p>far   \n  away</p>"));
 
-    expect(drawn.getByText('far away')).toBeTruthy();
+    expect(drawn.getByText("far away")).toBeTruthy();
   });
 
-  it('follows a link, handing it to the reader', async () => {
+  it("follows a link, handing it to the reader", async () => {
     const onLink = jest.fn();
     const drawn = await render(
       aPart('<p>See <a href="#valence-part-3:note">note 1</a>.</p>', onLink),
     );
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Open link to note 1' }));
+    await userEvent.press(drawn.getByRole("button", { name: "Open link to note 1" }));
 
-    expect(onLink).toHaveBeenCalledWith('#valence-part-3:note');
+    expect(onLink).toHaveBeenCalledWith("#valence-part-3:note");
   });
 });

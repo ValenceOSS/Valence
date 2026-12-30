@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const SeasonSourceSchema = z.object({
   externalId: z.string(),

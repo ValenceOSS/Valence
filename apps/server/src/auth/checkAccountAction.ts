@@ -1,4 +1,4 @@
-type AccountActionRefusal = 'outranked' | 'self' | 'owner';
+type AccountActionRefusal = "outranked" | "self" | "owner";
 
 type CheckAccountActionOptions = {
   actorId: string;
@@ -35,11 +35,11 @@ const checkAccountAction = ({
   ownerId,
 }: CheckAccountActionOptions): AccountActionRefusal | null => {
   if (actorId === targetId) {
-    return 'self';
+    return "self";
   }
 
   if (ownerId !== null && targetId === ownerId) {
-    return 'owner';
+    return "owner";
   }
 
   if (ownerId !== null && actorId === ownerId) {
@@ -47,14 +47,14 @@ const checkAccountAction = ({
   }
 
   if (actorHighestPosition === null) {
-    return 'outranked';
+    return "outranked";
   }
 
   if (targetHighestPosition === null) {
     return null;
   }
 
-  return targetHighestPosition >= actorHighestPosition ? 'outranked' : null;
+  return targetHighestPosition >= actorHighestPosition ? "outranked" : null;
 };
 
 export { checkAccountAction };

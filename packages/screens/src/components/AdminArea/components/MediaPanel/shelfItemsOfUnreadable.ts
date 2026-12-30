@@ -1,10 +1,10 @@
-import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { pathInLibrary } from '@ValenceScreens/components/AdminArea/pathInLibrary';
-import { folderOfUnreadable } from './folderOfUnreadable';
-import { shelfItemOfUnreadable } from './shelfItemOfUnreadable';
-import type { ShelfItem } from './ShelfItem.types';
+import type { UnreadableFile } from "@ValenceContracts/schemas/LibraryHealth";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { pathInLibrary } from "@ValenceScreens/components/AdminArea/pathInLibrary";
+import { folderOfUnreadable } from "./folderOfUnreadable";
+import { shelfItemOfUnreadable } from "./shelfItemOfUnreadable";
+import type { ShelfItem } from "./ShelfItem.types";
 
 /**
  * The files a scan could not add to a shelf of books or albums, as rows of that shelf: one for
@@ -50,7 +50,7 @@ const shelfItemsOfUnreadable = (
       {
         ...group,
         id: `unreadable-folder:${folder}`,
-        detail: t('screens.adminArea.mediaPanel.filesThatCouldNotBeRead', {
+        detail: t("screens.adminArea.mediaPanel.filesThatCouldNotBeRead", {
           count: held.length.toLocaleString(),
         }),
         sizeBytes: held.some((file) => file.sizeBytes === null)

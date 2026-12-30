@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { runSpring } from './runSpring';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { runSpring } from "./runSpring";
 
 let frames: FrameRequestCallback[] = [];
 let clock = 0;
@@ -7,9 +7,9 @@ let clock = 0;
 beforeEach(() => {
   frames = [];
   clock = 0;
-  vi.spyOn(performance, 'now').mockImplementation(() => clock);
-  vi.stubGlobal('requestAnimationFrame', (run: FrameRequestCallback) => frames.push(run));
-  vi.stubGlobal('cancelAnimationFrame', () => {
+  vi.spyOn(performance, "now").mockImplementation(() => clock);
+  vi.stubGlobal("requestAnimationFrame", (run: FrameRequestCallback) => frames.push(run));
+  vi.stubGlobal("cancelAnimationFrame", () => {
     frames = [];
   });
 });
@@ -27,8 +27,8 @@ const play = () => {
   }
 };
 
-describe('runSpring', () => {
-  it('moves to its target and says it rested', async () => {
+describe("runSpring", () => {
+  it("moves to its target and says it rested", async () => {
     const seen: number[] = [];
     const run = runSpring(0, 100, { stiffness: 300, damping: 30 }, (v) => seen.push(v));
     play();
@@ -36,7 +36,7 @@ describe('runSpring', () => {
     expect(await run.done).toBe(true);
   });
 
-  it('says it did not rest when stopped', async () => {
+  it("says it did not rest when stopped", async () => {
     const run = runSpring(0, 100, { stiffness: 300, damping: 30, mass: 2 }, () => undefined, 50);
     run.stop();
     expect(await run.done).toBe(false);

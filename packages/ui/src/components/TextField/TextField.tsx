@@ -1,10 +1,10 @@
-import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
-import { FIELD_DISABLED } from '@ValenceUI/tokens/FIELD_DISABLED';
-import { FIELD_SURFACE } from '@ValenceUI/tokens/FIELD_SURFACE';
-import { useId } from 'react';
-import { FieldNote } from './components/FieldNote/FieldNote';
-import { cn } from '@ValenceUI/cn';
-import type { TextFieldProps } from './TextField.types';
+import { FIELD_TEXT } from "@ValenceUI/tokens/FIELD_TEXT";
+import { FIELD_DISABLED } from "@ValenceUI/tokens/FIELD_DISABLED";
+import { FIELD_SURFACE } from "@ValenceUI/tokens/FIELD_SURFACE";
+import { useId } from "react";
+import { FieldNote } from "./components/FieldNote/FieldNote";
+import { cn } from "@ValenceUI/cn";
+import type { TextFieldProps } from "./TextField.types";
 
 /**
  * The one place a single line of text is typed. Owns the label, the description and the error
@@ -61,9 +61,9 @@ const TextField = ({
   onKeyDown,
   onFocus,
   onBlur,
-  type = 'text',
+  type = "text",
   description,
-  descriptionPlacement = 'above',
+  descriptionPlacement = "above",
   error,
   placeholder,
   required = false,
@@ -73,7 +73,7 @@ const TextField = ({
   autoComplete,
   inputMode,
   isPill = false,
-  size = 'md',
+  size = "md",
   isBare = false,
   isInset = false,
   isLabelHidden = false,
@@ -94,7 +94,7 @@ const TextField = ({
   const describedBy = `${fieldId}-said`;
   const wrongBy = `${fieldId}-wrong`;
   const unitBy = `${fieldId}-unit`;
-  const isBelow = descriptionPlacement === 'below';
+  const isBelow = descriptionPlacement === "below";
   const describers = [
     ...(description === undefined && !(isBelow && error !== undefined) ? [] : [describedBy]),
     ...(error === undefined || isBelow ? [] : [wrongBy]),
@@ -110,8 +110,8 @@ const TextField = ({
       placeholder={placeholder}
       required={required}
       disabled={disabled}
-      {...(error === undefined ? {} : { 'aria-invalid': true })}
-      {...(describers.length === 0 ? {} : { 'aria-describedby': describers.join(' ') })}
+      {...(error === undefined ? {} : { "aria-invalid": true })}
+      {...(describers.length === 0 ? {} : { "aria-describedby": describers.join(" ") })}
       {...(autoComplete === undefined ? {} : { autoComplete })}
       {...(inputMode === undefined ? {} : { inputMode })}
       {...(min === undefined ? {} : { min })}
@@ -124,47 +124,47 @@ const TextField = ({
       {...(onBlur === undefined ? {} : { onBlur })}
       autoFocus={hasFocusOnMount}
       className={cn(
-        'valence-field text-text outline-none',
-        'transition-[color,border-color,box-shadow] duration-[var(--duration-instant)] ease-[var(--ease-out)]',
-        'motion-reduce:transition-none placeholder:text-text-muted',
+        "valence-field text-text outline-none",
+        "transition-[color,border-color,box-shadow] duration-[var(--duration-instant)] ease-[var(--ease-out)]",
+        "motion-reduce:transition-none placeholder:text-text-muted",
         isInset
-          ? 'h-6 bg-transparent px-1 text-[0.8125rem]'
+          ? "h-6 bg-transparent px-1 text-[0.8125rem]"
           : isBare
-            ? ''
-            : 'focus-visible:focus-ring',
+            ? ""
+            : "focus-visible:focus-ring",
         FIELD_DISABLED,
-        'w-full',
-        type === 'number'
-          ? '[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none'
-          : '',
+        "w-full",
+        type === "number"
+          ? "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          : "",
         isInset
-          ? ''
+          ? ""
           : isBare
-            ? 'bg-transparent outline-none'
-            : cn(FIELD_SURFACE, 'hover:border-[var(--surface-divider)]'),
+            ? "bg-transparent outline-none"
+            : cn(FIELD_SURFACE, "hover:border-[var(--surface-divider)]"),
         isBare || isInset
-          ? ''
-          : size === 'sm'
-            ? 'h-7 px-2.5 text-[0.8125rem]'
-            : size === 'lg'
-              ? 'h-9 px-3.5 text-sm'
-              : size === 'xl'
-                ? 'h-12 px-6 text-base'
-                : 'h-8 px-3 text-[0.8125rem]',
-        isBare && size === 'xl' ? '' : 'coarse:text-[length:max(1rem,1em)]',
-        isBare && size === 'xl' ? 'text-2xl tracking-tight sm:text-3xl' : '',
-        isBare || isInset || !isPill ? '' : 'rounded-full',
-        joins === 'next' ? 'rounded-e-none border-e-0' : '',
-        error === undefined ? '' : 'border-destructive',
-        unit === undefined ? '' : 'pe-12',
-        inside === undefined ? '' : 'pe-9',
+          ? ""
+          : size === "sm"
+            ? "h-7 px-2.5 text-[0.8125rem]"
+            : size === "lg"
+              ? "h-9 px-3.5 text-sm"
+              : size === "xl"
+                ? "h-12 px-6 text-base"
+                : "h-8 px-3 text-[0.8125rem]",
+        isBare && size === "xl" ? "" : "coarse:text-[length:max(1rem,1em)]",
+        isBare && size === "xl" ? "text-2xl tracking-tight sm:text-3xl" : "",
+        isBare || isInset || !isPill ? "" : "rounded-full",
+        joins === "next" ? "rounded-e-none border-e-0" : "",
+        error === undefined ? "" : "border-destructive",
+        unit === undefined ? "" : "pe-12",
+        inside === undefined ? "" : "pe-9",
       )}
     />
   );
 
   return (
-    <div data-slot="field" className={cn('flex flex-col gap-2', className)}>
-      <label htmlFor={fieldId} className={cn(FIELD_TEXT.label, isLabelHidden ? 'sr-only' : '')}>
+    <div data-slot="field" className={cn("flex flex-col gap-2", className)}>
+      <label htmlFor={fieldId} className={cn(FIELD_TEXT.label, isLabelHidden ? "sr-only" : "")}>
         {label}
       </label>
 
@@ -176,10 +176,10 @@ const TextField = ({
 
       <span
         className={cn(
-          'flex w-full items-center gap-3',
+          "flex w-full items-center gap-3",
           isBare
-            ? 'border-b border-[var(--surface-line)] pb-3 transition-colors duration-[var(--duration-fast)] focus-within:border-text-muted'
-            : '',
+            ? "border-b border-[var(--surface-line)] pb-3 transition-colors duration-[var(--duration-fast)] focus-within:border-text-muted"
+            : "",
         )}
       >
         {icon === undefined ? null : <span className="shrink-0 text-text-muted">{icon}</span>}
@@ -194,21 +194,21 @@ const TextField = ({
             required={required}
             disabled={disabled}
             spellCheck={!isCode}
-            {...(error === undefined ? {} : { 'aria-invalid': true })}
-            {...(describers.length === 0 ? {} : { 'aria-describedby': describers.join(' ') })}
+            {...(error === undefined ? {} : { "aria-invalid": true })}
+            {...(describers.length === 0 ? {} : { "aria-describedby": describers.join(" ") })}
             onChange={(event) => {
               onValueChange(event.currentTarget.value);
             }}
             {...(onFocus === undefined ? {} : { onFocus })}
             {...(onBlur === undefined ? {} : { onBlur })}
             className={cn(
-              'valence-field w-full resize-y px-3 py-2.5 text-text outline-none',
+              "valence-field w-full resize-y px-3 py-2.5 text-text outline-none",
               FIELD_SURFACE,
-              'hover:border-[var(--surface-divider)] focus-visible:focus-ring placeholder:text-text-muted',
+              "hover:border-[var(--surface-divider)] focus-visible:focus-ring placeholder:text-text-muted",
               FIELD_DISABLED,
-              isCode ? 'font-mono text-xs leading-relaxed' : 'text-[0.8125rem] leading-snug',
-              isGrowing ? 'field-sizing-content max-h-96 min-h-8 resize-none py-1.5' : '',
-              error === undefined ? '' : 'border-destructive',
+              isCode ? "font-mono text-xs leading-relaxed" : "text-[0.8125rem] leading-snug",
+              isGrowing ? "field-sizing-content max-h-96 min-h-8 resize-none py-1.5" : "",
+              error === undefined ? "" : "border-destructive",
             )}
           />
         )}
@@ -248,6 +248,6 @@ const TextField = ({
   );
 };
 
-TextField.displayName = 'TextField';
+TextField.displayName = "TextField";
 
 export { TextField };

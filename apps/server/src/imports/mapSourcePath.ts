@@ -1,5 +1,5 @@
-import { tidyPath } from './tidyPath';
-import type { PathMapping } from '@ValenceContracts/schemas/MediaImport';
+import { tidyPath } from "./tidyPath";
+import type { PathMapping } from "@ValenceContracts/schemas/MediaImport";
 
 /**
  * Moves a path as the source sees it to where the same file is as Valence sees it, by the longest
@@ -15,12 +15,12 @@ const mapSourcePath = (path: string, mappings: readonly PathMapping[]): string =
     .map((mapping) => ({ from: tidyPath(mapping.from), to: tidyPath(mapping.to) }))
     .filter(
       (mapping) =>
-        mapping.from !== '' && (tidied === mapping.from || tidied.startsWith(`${mapping.from}/`)),
+        mapping.from !== "" && (tidied === mapping.from || tidied.startsWith(`${mapping.from}/`)),
     )
     .sort((one, other) => other.from.length - one.from.length)[0];
 
   if (best === undefined) {
-    return tidied === '' ? path : tidied;
+    return tidied === "" ? path : tidied;
   }
 
   return `${best.to}${tidied.slice(best.from.length)}`;

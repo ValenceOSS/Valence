@@ -1,5 +1,5 @@
-import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
-import { translateMessage } from '@ValenceI18n/translateMessage';
+import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
+import { translateMessage } from "@ValenceI18n/translateMessage";
 
 /**
  * What an open session's device is called and what it reaches Valence through, in this client's

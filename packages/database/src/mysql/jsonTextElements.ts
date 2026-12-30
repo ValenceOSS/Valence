@@ -1,5 +1,5 @@
-import { sql } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
+import { sql } from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
 
 /**
  * Spreads a JSON array of strings into rows, one string each, to join or filter on like a table.
@@ -13,8 +13,8 @@ const jsonTextElements = (
   column: Column | SQL,
   alias: string,
 ): { rows: SQL; value: SQL<string> } => ({
-  rows: sql`json_table(coalesce(${column}, json_array()), '$[*]' columns (${sql.identifier('value')} text path '$')) as ${sql.identifier(alias)}`,
-  value: sql<string>`${sql.identifier(alias)}.${sql.identifier('value')}`,
+  rows: sql`json_table(coalesce(${column}, json_array()), '$[*]' columns (${sql.identifier("value")} text path '$')) as ${sql.identifier(alias)}`,
+  value: sql<string>`${sql.identifier(alias)}.${sql.identifier("value")}`,
 });
 
 export { jsonTextElements };

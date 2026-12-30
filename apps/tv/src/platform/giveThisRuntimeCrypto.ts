@@ -1,4 +1,4 @@
-import { getRandomValues, randomUUID } from 'expo-crypto';
+import { getRandomValues, randomUUID } from "expo-crypto";
 
 /**
  * Gives this runtime the `crypto` every other one already has.
@@ -12,11 +12,11 @@ import { getRandomValues, randomUUID } from 'expo-crypto';
  * runs while modules are still loading.
  */
 const giveThisRuntimeCrypto = (): void => {
-  if (Reflect.has(globalThis, 'crypto')) {
+  if (Reflect.has(globalThis, "crypto")) {
     return;
   }
 
-  Object.defineProperty(globalThis, 'crypto', {
+  Object.defineProperty(globalThis, "crypto", {
     value: { getRandomValues, randomUUID },
     configurable: true,
     writable: true,

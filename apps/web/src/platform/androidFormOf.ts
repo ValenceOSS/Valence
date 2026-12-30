@@ -1,8 +1,8 @@
-import type { DeviceForm } from '@ValenceContracts/schemas/DeviceIdentity';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
-import { isAndroidAsAComputer } from '@ValenceCore/functions/isAndroidAsAComputer';
-import { systemOf } from '@ValenceCore/functions/systemOf';
-import { tvBrowserOf } from '@ValenceCore/functions/tvBrowserOf';
+import type { DeviceForm } from "@ValenceContracts/schemas/DeviceIdentity";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
+import { isAndroidAsAComputer } from "@ValenceCore/functions/isAndroidAsAComputer";
+import { systemOf } from "@ValenceCore/functions/systemOf";
+import { tvBrowserOf } from "@ValenceCore/functions/tvBrowserOf";
 
 type AndroidPage = {
   navigator: {
@@ -15,7 +15,7 @@ type AndroidPage = {
 
 const NARROWEST_TABLET = 600;
 
-const KEY = 'valence.isAPhone';
+const KEY = "valence.isAPhone";
 
 /**
  * The shape an Android device shows itself in now. Its user agent says, unless the page asks for the
@@ -26,17 +26,17 @@ const KEY = 'valence.isAPhone';
  * @returns The shape, or nothing where the page is not on an Android phone or tablet.
  */
 const formNow = ({ navigator, screen }: AndroidPage): DeviceForm | null => {
-  const { userAgent, platform = '', userAgentData } = navigator;
+  const { userAgent, platform = "", userAgentData } = navigator;
 
-  if (isAndroidAsAComputer(userAgent, [platform, userAgentData?.platform ?? ''])) {
+  if (isAndroidAsAComputer(userAgent, [platform, userAgentData?.platform ?? ""])) {
     return screen !== undefined && Math.min(screen.width, screen.height) >= NARROWEST_TABLET
-      ? 'tablet'
-      : 'phone';
+      ? "tablet"
+      : "phone";
   }
 
   const seen = tvBrowserOf(userAgent) === null ? systemOf(userAgent) : null;
 
-  return seen?.system === 'android' ? seen.form : null;
+  return seen?.system === "android" ? seen.form : null;
 };
 
 /**
@@ -55,12 +55,12 @@ const androidFormOf = (page: AndroidPage, store?: DeviceStore): DeviceForm | nul
     return form;
   }
 
-  if (store.read(KEY) === 'true') {
-    return 'phone';
+  if (store.read(KEY) === "true") {
+    return "phone";
   }
 
-  if (form === 'phone') {
-    store.write(KEY, 'true');
+  if (form === "phone") {
+    store.write(KEY, "true");
   }
 
   return form;

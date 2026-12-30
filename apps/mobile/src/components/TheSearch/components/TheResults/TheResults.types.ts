@@ -1,6 +1,6 @@
 type TheResultsProps = {
   asked: string;
-  kind: 'films' | 'shows' | null;
+  kind: "films" | "shows" | null;
   libraryIds: readonly string[];
   howFarThrough: (mediaId: string) => number;
   onLookAt: (mediaId: string) => void;

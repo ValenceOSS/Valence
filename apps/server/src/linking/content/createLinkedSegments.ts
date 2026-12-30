@@ -1,8 +1,8 @@
-import { boundedAnswer } from '@ValenceServer/linking/boundedAnswer';
-import { ChapterListSchema, SegmentListSchema } from '@ValenceServer/routes/SegmentRoute';
-import type { SegmentService } from '@ValenceServer/segments/SegmentService';
-import type { LinkedAsker } from './createLinkedAsker';
-import type { LinkedTitle } from './createLinkedPlayback';
+import { boundedAnswer } from "@ValenceServer/linking/boundedAnswer";
+import { ChapterListSchema, SegmentListSchema } from "@ValenceServer/routes/SegmentRoute";
+import type { SegmentService } from "@ValenceServer/segments/SegmentService";
+import type { LinkedAsker } from "./createLinkedAsker";
+import type { LinkedTitle } from "./createLinkedPlayback";
 
 /**
  * The intros, recaps, credits and chapters of this server's own titles as they are kept, and of a

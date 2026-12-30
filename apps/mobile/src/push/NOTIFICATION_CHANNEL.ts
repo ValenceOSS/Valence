@@ -1,3 +1,3 @@
-const NOTIFICATION_CHANNEL = 'valence';
+const NOTIFICATION_CHANNEL = "valence";
 
 export { NOTIFICATION_CHANNEL };

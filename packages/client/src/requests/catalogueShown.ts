@@ -1,5 +1,5 @@
-import type { CatalogueEntry } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { CatalogueView } from '@ValenceClient/requests/CatalogueView.types';
+import type { CatalogueEntry } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { CatalogueView } from "@ValenceClient/requests/CatalogueView.types";
 
 /**
  * Whether a title is one of the kind a tab is narrowed to: artists or albums for music, ebooks or
@@ -9,17 +9,17 @@ import type { CatalogueView } from '@ValenceClient/requests/CatalogueView.types'
  * @param kind - What the tab is narrowed to.
  * @returns Whether it is.
  */
-const isOfKind = (entry: CatalogueEntry, kind: CatalogueView['kind']): boolean => {
+const isOfKind = (entry: CatalogueEntry, kind: CatalogueView["kind"]): boolean => {
   switch (kind) {
-    case 'all':
+    case "all":
       return true;
-    case 'artist':
-    case 'album':
+    case "artist":
+    case "album":
       return entry.kind === kind;
-    case 'ebook':
-      return entry.kind === 'book' && !entry.isAudio;
-    case 'audiobook':
-      return entry.kind === 'book' && entry.isAudio;
+    case "ebook":
+      return entry.kind === "book" && !entry.isAudio;
+    case "audiobook":
+      return entry.kind === "book" && entry.isAudio;
   }
 };
 
@@ -42,16 +42,16 @@ const catalogueShown = (
       (entry) =>
         entry.tab === view.tab &&
         (view.libraryId === null || entry.libraryId === view.libraryId) &&
-        (view.status === 'all' || entry.status === view.status) &&
+        (view.status === "all" || entry.status === view.status) &&
         isOfKind(entry, view.kind) &&
-        (query === '' ||
+        (query === "" ||
           entry.title.toLocaleLowerCase().includes(query) ||
-          (entry.subtitle ?? '').toLocaleLowerCase().includes(query)),
+          (entry.subtitle ?? "").toLocaleLowerCase().includes(query)),
     )
     .sort((left, right) =>
-      view.sort === 'title'
+      view.sort === "title"
         ? left.title.localeCompare(right.title)
-        : (right.addedAt ?? '').localeCompare(left.addedAt ?? '') ||
+        : (right.addedAt ?? "").localeCompare(left.addedAt ?? "") ||
           left.title.localeCompare(right.title),
     );
 };

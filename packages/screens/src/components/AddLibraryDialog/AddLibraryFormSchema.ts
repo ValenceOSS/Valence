@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { LibraryKindSchema } from '@ValenceContracts/schemas/Library';
-import { CUSTOM_PRESET } from './CUSTOM_PRESET';
-import { t } from '@ValenceI18n/t';
+import { z } from "zod";
+import { LibraryKindSchema } from "@ValenceContracts/schemas/Library";
+import { CUSTOM_PRESET } from "./CUSTOM_PRESET";
+import { t } from "@ValenceI18n/t";
 
 const AddLibraryFormSchema = z
   .object({
@@ -9,7 +9,7 @@ const AddLibraryFormSchema = z
       .string()
       .trim()
       .min(1, {
-        error: t('screens.addLibraryDialog.validateAddLibraryForm.enterANameForThisLibrary'),
+        error: t("screens.addLibraryDialog.validateAddLibraryForm.enterANameForThisLibrary"),
       }),
     preset: z.string(),
     customKind: LibraryKindSchema,
@@ -18,12 +18,12 @@ const AddLibraryFormSchema = z
       .string()
       .trim()
       .min(1, {
-        error: t('screens.addLibraryDialog.validateAddLibraryForm.enterThePathToThisLibrary'),
+        error: t("screens.addLibraryDialog.validateAddLibraryForm.enterThePathToThisLibrary"),
       }),
   })
-  .refine((form) => form.preset !== CUSTOM_PRESET || form.flavour !== '', {
-    error: t('screens.addLibraryDialog.validateAddLibraryForm.sayWhatKindOfLibraryThis'),
-    path: ['flavour'],
+  .refine((form) => form.preset !== CUSTOM_PRESET || form.flavour !== "", {
+    error: t("screens.addLibraryDialog.validateAddLibraryForm.sayWhatKindOfLibraryThis"),
+    path: ["flavour"],
   });
 
 export { AddLibraryFormSchema };

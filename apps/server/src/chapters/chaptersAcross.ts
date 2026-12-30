@@ -1,4 +1,4 @@
-import type { MatchedChapter } from '@ValenceServer/books/matching/MatchedChapter';
+import type { MatchedChapter } from "@ValenceServer/books/matching/MatchedChapter";
 
 type HeardFile = {
   title: string;

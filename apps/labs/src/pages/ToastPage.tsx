@@ -1,19 +1,19 @@
-import { useRef } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { during } from '@ValenceLabs/core/components/Toast/during';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { say } from '@ValenceLabs/core/components/Toast/say';
-import { warn } from '@ValenceLabs/core/components/Toast/warn';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { working } from '@ValenceLabs/core/components/Toast/working';
-import { Toaster } from '@ValenceLabs/core/components/Toaster/Toaster';
+import { useRef } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { during } from "@ValenceLabs/core/components/Toast/during";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { say } from "@ValenceLabs/core/components/Toast/say";
+import { warn } from "@ValenceLabs/core/components/Toast/warn";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { working } from "@ValenceLabs/core/components/Toast/working";
+import { Toaster } from "@ValenceLabs/core/components/Toaster/Toaster";
 
 const wait = (ms: number, fails = false) =>
   new Promise<number>((done, fail) =>
-    setTimeout(() => (fails ? fail(new Error('The server stopped answering')) : done(214)), ms),
+    setTimeout(() => (fails ? fail(new Error("The server stopped answering")) : done(214)), ms),
   );
 
 const NowPlaying = () => {
@@ -27,7 +27,7 @@ const NowPlaying = () => {
           size="sm"
           onClick={() => {
             n.current += 1;
-            say('Subtitles on', { description: 'English (SDH)', compact: true, where: 'player' });
+            say("Subtitles on", { description: "English (SDH)", compact: true, where: "player" });
           }}
         >
           Subtitles
@@ -36,13 +36,13 @@ const NowPlaying = () => {
           variant="secondary"
           size="sm"
           onClick={() =>
-            failed('Lost the connection', {
-              description: 'Paused at 1:12:40',
+            failed("Lost the connection", {
+              description: "Paused at 1:12:40",
               compact: true,
-              where: 'player',
+              where: "player",
               action: {
-                label: 'Retry',
-                onPress: () => worked('Back on', { compact: true, where: 'player' }),
+                label: "Retry",
+                onPress: () => worked("Back on", { compact: true, where: "player" }),
               },
             })
           }
@@ -53,7 +53,7 @@ const NowPlaying = () => {
     </div>
   );
 };
-NowPlaying.displayName = 'NowPlaying';
+NowPlaying.displayName = "NowPlaying";
 
 const ToastPage = () => (
   <>
@@ -64,13 +64,13 @@ const ToastPage = () => (
     >
       <Demo title="Each kind" wide>
         <Row>
-          <Button variant="secondary" onClick={() => say('Arrival was added to Watch later')}>
+          <Button variant="secondary" onClick={() => say("Arrival was added to Watch later")}>
             Info
           </Button>
           <Button
             variant="secondary"
             onClick={() =>
-              worked('Settings saved', { description: 'Changes apply on the next play.' })
+              worked("Settings saved", { description: "Changes apply on the next play." })
             }
           >
             Worked
@@ -78,8 +78,8 @@ const ToastPage = () => (
           <Button
             variant="secondary"
             onClick={() =>
-              failed('Couldn’t reach the server', {
-                description: 'Check that Valence is running on Home.',
+              failed("Couldn’t reach the server", {
+                description: "Check that Valence is running on Home.",
               })
             }
           >
@@ -88,14 +88,14 @@ const ToastPage = () => (
           <Button
             variant="secondary"
             onClick={() =>
-              warn('Transcoding is slow', { description: 'Hardware acceleration is off.' })
+              warn("Transcoding is slow", { description: "Hardware acceleration is off." })
             }
           >
             Warning
           </Button>
           <Button
             variant="secondary"
-            onClick={() => working('Downloading Dune: Part Two', { staysUntilDismissed: true })}
+            onClick={() => working("Downloading Dune: Part Two", { staysUntilDismissed: true })}
           >
             Working
           </Button>
@@ -106,10 +106,10 @@ const ToastPage = () => (
           <Button
             variant="error"
             onClick={() =>
-              worked('Playlist deleted', {
-                description: 'Sunday films, 12 titles',
-                countdown: { lead: 'Gone for good in' },
-                action: { label: 'Undo', onPress: () => say('Playlist restored') },
+              worked("Playlist deleted", {
+                description: "Sunday films, 12 titles",
+                countdown: { lead: "Gone for good in" },
+                action: { label: "Undo", onPress: () => say("Playlist restored") },
               })
             }
           >
@@ -118,9 +118,9 @@ const ToastPage = () => (
           <Button
             variant="secondary"
             onClick={() =>
-              failed('Sign-in failed', {
+              failed("Sign-in failed", {
                 countdown: true,
-                action: { label: 'Try again', onPress: () => worked('Signed in') },
+                action: { label: "Try again", onPress: () => worked("Signed in") },
               })
             }
           >
@@ -134,10 +134,10 @@ const ToastPage = () => (
             variant="secondary"
             onClick={() => {
               void during(
-                'Scanning Films',
+                "Scanning Films",
                 wait(2500),
                 (found) => ({ worked: `Found ${found} new titles` }),
-                { tags: ['Films', '/media/films'] },
+                { tags: ["Films", "/media/films"] },
               ).catch(() => undefined);
             }}
           >
@@ -146,8 +146,8 @@ const ToastPage = () => (
           <Button
             variant="secondary"
             onClick={() => {
-              void during('Refreshing metadata', wait(2000, true), () => ({
-                worked: 'Metadata refreshed',
+              void during("Refreshing metadata", wait(2000, true), () => ({
+                worked: "Metadata refreshed",
               })).catch(() => undefined);
             }}
           >
@@ -166,6 +166,6 @@ const ToastPage = () => (
     </Section>
   </>
 );
-ToastPage.displayName = 'ToastPage';
+ToastPage.displayName = "ToastPage";
 
 export { ToastPage };

@@ -1,5 +1,5 @@
-import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
-import { t } from '@ValenceI18n/t';
+import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Which episode of a show somebody is watching, by season and number and then its title, where
@@ -14,13 +14,13 @@ const episodeOfSession = ({ playback }: ActiveSession): string | null =>
     : [
         playback.seasonNumber === null || playback.episodeNumber === null
           ? null
-          : t('common.searchWhatEpisode', {
-              season: playback.seasonNumber.toString().padStart(2, '0'),
-              episode: playback.episodeNumber.toString().padStart(2, '0'),
+          : t("common.searchWhatEpisode", {
+              season: playback.seasonNumber.toString().padStart(2, "0"),
+              episode: playback.episodeNumber.toString().padStart(2, "0"),
             }),
         playback.mediaTitle,
       ]
         .filter((part) => part !== null)
-        .join(' - ');
+        .join(" - ");
 
 export { episodeOfSession };

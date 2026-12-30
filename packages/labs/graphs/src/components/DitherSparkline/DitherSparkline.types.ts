@@ -1,4 +1,4 @@
-import type { ChartTone } from '@ValenceLabs/graphs/components/Chart/Chart.types';
+import type { ChartTone } from "@ValenceLabs/graphs/components/Chart/Chart.types";
 
 type DitherSparklineProps = {
   label: string;

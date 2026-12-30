@@ -1,6 +1,6 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { useSwell } from './useSwell';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useSwell } from "./useSwell";
 
 let frames: FrameRequestCallback[] = [];
 let clock = 0;
@@ -8,9 +8,9 @@ let clock = 0;
 beforeEach(() => {
   frames = [];
   clock = 0;
-  vi.spyOn(performance, 'now').mockImplementation(() => clock);
-  vi.stubGlobal('requestAnimationFrame', (run: FrameRequestCallback) => frames.push(run));
-  vi.stubGlobal('cancelAnimationFrame', () => undefined);
+  vi.spyOn(performance, "now").mockImplementation(() => clock);
+  vi.stubGlobal("requestAnimationFrame", (run: FrameRequestCallback) => frames.push(run));
+  vi.stubGlobal("cancelAnimationFrame", () => undefined);
 });
 
 afterEach(() => {
@@ -18,8 +18,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('useSwell', () => {
-  it('springs to its target, drawing every frame', () => {
+describe("useSwell", () => {
+  it("springs to its target, drawing every frame", () => {
     const draw = vi.fn();
     const { result } = renderHook(() => useSwell(draw));
     act(() => result.current.to(1));

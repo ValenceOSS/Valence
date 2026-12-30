@@ -1,4 +1,4 @@
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 
 type IntroWatch = {
   lastSeconds: number;
@@ -55,7 +55,7 @@ const watchForIntros = ({
         : { runFrom: seconds, isOpening: false, settled: watch.settled };
   const intro = segments.find(
     (segment) =>
-      segment.kind === 'intro' &&
+      segment.kind === "intro" &&
       seconds >= segment.startSeconds &&
       seconds < segment.endSeconds &&
       !run.settled.includes(segment.startSeconds),

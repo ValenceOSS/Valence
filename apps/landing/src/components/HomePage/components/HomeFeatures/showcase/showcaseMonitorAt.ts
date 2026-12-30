@@ -1,4 +1,4 @@
-import type { Monitor } from '@ValenceClient/admin/fetchAdmin';
+import type { Monitor } from "@ValenceClient/admin/fetchAdmin";
 
 const GB = 1_000_000_000;
 
@@ -34,15 +34,15 @@ const showcaseMonitorAt = (atMs: number): Monitor => {
       loadAverage: 0.4 + sway * 0.1,
       disks: [
         {
-          mountPoint: '/media',
-          device: '/dev/sda1',
+          mountPoint: "/media",
+          device: "/dev/sda1",
           totalBytes: 16_000 * GB,
           availableBytes: 5_100 * GB,
         },
       ],
       drives: [
         {
-          name: 'Media',
+          name: "Media",
           readBytesPerSecond: (1.1 + sway * 0.2) * 1_000_000,
           writtenBytesPerSecond: 40_000,
           usedBytes: 10_900 * GB,
@@ -55,10 +55,10 @@ const showcaseMonitorAt = (atMs: number): Monitor => {
       },
       streamedBytesPerSecond: 980_000 + sway * 120_000,
       graphics: {
-        name: 'Intel UHD Graphics 770',
+        name: "Intel UHD Graphics 770",
         encoderPercent: 0,
         devicePercent: 1 + Math.max(0, sway),
-        measured: 'wholeMachine',
+        measured: "wholeMachine",
         engines: null,
       },
       graphicsNotes: [],

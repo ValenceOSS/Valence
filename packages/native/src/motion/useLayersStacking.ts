@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing } from 'react-native';
-import { usePrefersStillness } from './usePrefersStillness';
+import { useEffect, useRef, useState } from "react";
+import { Animated, Easing } from "react-native";
+import { usePrefersStillness } from "./usePrefersStillness";
 
 const DROPS_AFTER_MS = [0, 130, 240] as const;
 

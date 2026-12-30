@@ -1,23 +1,23 @@
-import { useRef, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
-import type { View } from 'react-native';
-import { keepPluginTheme } from '@ValenceClient/plugins/keepPluginTheme';
-import { usePluginThemeChoice } from '@ValenceClient/plugins/usePluginThemeChoice';
-import { languageChoices } from '@ValenceClient/language/languageChoices';
-import { ChoicePanel } from '@ValenceTv/components/ChoicePanel/ChoicePanel';
-import { SettingGroup } from '@ValenceTv/components/SettingGroup/SettingGroup';
-import { SettingRow } from '@ValenceTv/components/SettingRow/SettingRow';
-import { useDarkThemes } from '@ValenceTv/plugins/useDarkThemes';
-import { AccountPane } from '@ValenceTv/screens/Account/components/AccountPane/AccountPane';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
-import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { AppearancePageProps } from './AppearancePage.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useRef, useState } from "react";
+import { StyleSheet, Text } from "react-native";
+import type { View } from "react-native";
+import { keepPluginTheme } from "@ValenceClient/plugins/keepPluginTheme";
+import { usePluginThemeChoice } from "@ValenceClient/plugins/usePluginThemeChoice";
+import { languageChoices } from "@ValenceClient/language/languageChoices";
+import { ChoicePanel } from "@ValenceTv/components/ChoicePanel/ChoicePanel";
+import { SettingGroup } from "@ValenceTv/components/SettingGroup/SettingGroup";
+import { SettingRow } from "@ValenceTv/components/SettingRow/SettingRow";
+import { useDarkThemes } from "@ValenceTv/plugins/useDarkThemes";
+import { AccountPane } from "@ValenceTv/screens/Account/components/AccountPane/AccountPane";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { giveFocusTo } from "@ValenceTv/navigation/giveFocusTo";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { AppearancePageProps } from "./AppearancePage.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
-const VALENCE = 'valence';
+const VALENCE = "valence";
 
 /**
  * How Valence looks on this television, as a page of its account: its theme, where a plugin offers
@@ -41,7 +41,7 @@ const AppearancePage = ({
 }: AppearancePageProps) => {
   const themes = useDarkThemes();
   const { choice, choose } = usePluginThemeChoice();
-  const [open, setOpen] = useState<'theme' | 'language' | null>(null);
+  const [open, setOpen] = useState<"theme" | "language" | null>(null);
   const themeRow = useRef<View>(null);
   const languageRow = useRef<View>(null);
   const openedFrom = useRef<View>(null);
@@ -54,9 +54,9 @@ const AppearancePage = ({
   };
 
   const list =
-    open === 'language' ? (
+    open === "language" ? (
       <ChoicePanel
-        title={t('common.language')}
+        title={t("common.language")}
         onClose={close}
         choices={languages.map((one) => ({ ...one, isCurrent: one.id === language }))}
         onChoose={(id) => {
@@ -64,12 +64,12 @@ const AppearancePage = ({
           close();
         }}
       />
-    ) : open === 'theme' ? (
+    ) : open === "theme" ? (
       <ChoicePanel
-        title={t('common.theme')}
+        title={t("common.theme")}
         onClose={close}
         choices={[
-          { id: VALENCE, label: t('common.valence'), isCurrent: choice === null },
+          { id: VALENCE, label: t("common.valence"), isCurrent: choice === null },
           ...themes.map((theme) => {
             const id = `${theme.pluginId}/${theme.id}`;
 
@@ -80,7 +80,7 @@ const AppearancePage = ({
           const theme = themes.find((one) => `${one.pluginId}/${one.id}` === id) ?? null;
 
           if (theme === null) {
-            keepPluginTheme('', null);
+            keepPluginTheme("", null);
             choose(null);
           } else {
             keepPluginTheme(theme.pluginId, theme);
@@ -93,50 +93,50 @@ const AppearancePage = ({
     ) : null;
 
   return (
-    <AccountPane title={t('common.appearance')} list={list} onCloseList={close}>
+    <AccountPane title={t("common.appearance")} list={list} onCloseList={close}>
       <SettingGroup>
         {hasThemes ? (
           <SettingRow
             ref={themeRow}
-            label={t('common.theme')}
+            label={t("common.theme")}
             detail={
               themes.find((theme) => `${theme.pluginId}/${theme.id}` === choice)?.name ??
-              t('common.valence')
+              t("common.valence")
             }
             opensAList
             onFocus={onTop}
             onPress={() => {
               openedFrom.current = themeRow.current;
-              setOpen('theme');
+              setOpen("theme");
             }}
           />
         ) : null}
 
         <SettingRow
           ref={languageRow}
-          label={t('common.language')}
+          label={t("common.language")}
           detail={languages.find((one) => one.id === language)?.label ?? language}
           opensAList
           onFocus={hasThemes ? onBelow : onTop}
           onPress={() => {
             openedFrom.current = languageRow.current;
-            setOpen('language');
+            setOpen("language");
           }}
         />
       </SettingGroup>
 
       {isThemeNextTime ? (
-        <Text style={styles.note}>{t('tv.account.themeChoice.valenceOpensInThisThemeThe')}</Text>
+        <Text style={styles.note}>{t("tv.account.themeChoice.valenceOpensInThisThemeThe")}</Text>
       ) : null}
 
       {isTurningNextTime ? (
-        <Text style={styles.note}>{t('common.layoutTurnsNextTime')}</Text>
+        <Text style={styles.note}>{t("common.layoutTurnsNextTime")}</Text>
       ) : null}
     </AccountPane>
   );
 };
 
-AppearancePage.displayName = 'AppearancePage';
+AppearancePage.displayName = "AppearancePage";
 
 const styles = StyleSheet.create({
   note: {

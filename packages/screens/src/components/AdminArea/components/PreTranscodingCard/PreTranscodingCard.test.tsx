@@ -1,17 +1,17 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   DEFAULT_PRE_TRANSCODE_TARGET,
   PRE_TRANSCODING_DEFAULTS,
-} from '@ValenceContracts/schemas/PreTranscoding';
-import { PreTranscodingCard } from './PreTranscodingCard';
-import type { Library } from '@ValenceContracts/schemas/Library';
+} from "@ValenceContracts/schemas/PreTranscoding";
+import { PreTranscodingCard } from "./PreTranscodingCard";
+import type { Library } from "@ValenceContracts/schemas/Library";
 import type {
   PreTranscodingSettings,
   PreTranscodingStatus,
-} from '@ValenceContracts/schemas/PreTranscoding';
+} from "@ValenceContracts/schemas/PreTranscoding";
 
 const fetchPreTranscodingMock = vi.hoisted(() => vi.fn());
 
@@ -19,19 +19,19 @@ const savePreTranscodingMock = vi.hoisted(() => vi.fn());
 
 const runPreTranscodingNowMock = vi.hoisted(() => vi.fn());
 
-vi.mock('@ValenceClient/admin/fetchPreTranscoding', () => ({
+vi.mock("@ValenceClient/admin/fetchPreTranscoding", () => ({
   fetchPreTranscoding: fetchPreTranscodingMock,
 }));
-vi.mock('@ValenceClient/admin/savePreTranscoding', () => ({
+vi.mock("@ValenceClient/admin/savePreTranscoding", () => ({
   savePreTranscoding: savePreTranscodingMock,
 }));
-vi.mock('@ValenceClient/admin/runPreTranscodingNow', () => ({
+vi.mock("@ValenceClient/admin/runPreTranscodingNow", () => ({
   runPreTranscodingNow: runPreTranscodingNowMock,
 }));
 
 const ON: PreTranscodingSettings = { ...PRE_TRANSCODING_DEFAULTS, isEnabled: true };
 
-const aLibrary = (id: string, name: string, kind: Library['kind']): Library => ({
+const aLibrary = (id: string, name: string, kind: Library["kind"]): Library => ({
   id,
   name,
   kind,
@@ -44,14 +44,14 @@ const aLibrary = (id: string, name: string, kind: Library['kind']): Library => (
   requestProfileId: null,
   requestPath: null,
   keepsShowsTogether: true,
-  higherProfileAsks: 'ask',
-  coverShape: 'square',
+  higherProfileAsks: "ask",
+  coverShape: "square",
 });
 
 const LIBRARIES = [
-  aLibrary('3f2504e0-4f89-41d3-9a0c-0305e82c3301', 'Films', 'movies'),
-  aLibrary('3f2504e0-4f89-41d3-9a0c-0305e82c3302', 'Shows', 'shows'),
-  aLibrary('3f2504e0-4f89-41d3-9a0c-0305e82c3303', 'Music', 'music'),
+  aLibrary("3f2504e0-4f89-41d3-9a0c-0305e82c3301", "Films", "movies"),
+  aLibrary("3f2504e0-4f89-41d3-9a0c-0305e82c3302", "Shows", "shows"),
+  aLibrary("3f2504e0-4f89-41d3-9a0c-0305e82c3303", "Music", "music"),
 ];
 
 const statusOf = (settings: PreTranscodingSettings): PreTranscodingStatus => ({
@@ -69,7 +69,7 @@ const statusOf = (settings: PreTranscodingSettings): PreTranscodingStatus => ({
   })),
   current: null,
   isInWindow: false,
-  timezone: 'Europe/London',
+  timezone: "Europe/London",
 });
 
 beforeEach(() => {
@@ -98,8 +98,8 @@ const draw = (settings: PreTranscodingSettings = ON) => {
   );
 };
 
-describe('PreTranscodingCard', () => {
-  it('shows no settings until the saved ones are read, so the defaults are never taken for them', async () => {
+describe("PreTranscodingCard", () => {
+  it("shows no settings until the saved ones are read, so the defaults are never taken for them", async () => {
     let answer: (status: PreTranscodingStatus) => void = () => {};
 
     fetchPreTranscodingMock.mockReturnValue(
@@ -117,28 +117,28 @@ describe('PreTranscodingCard', () => {
       </QueryClientProvider>,
     );
 
-    expect(screen.getByLabelText('Reading the pre-transcoding settings')).toBeInTheDocument();
-    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Reading the pre-transcoding settings")).toBeInTheDocument();
+    expect(screen.queryByRole("switch")).not.toBeInTheDocument();
 
     answer(statusOf(ON));
 
-    expect(await screen.findAllByRole('switch')).not.toHaveLength(0);
+    expect(await screen.findAllByRole("switch")).not.toHaveLength(0);
   });
 
-  it('says how far it has got and that it waits for quiet hours', async () => {
+  it("says how far it has got and that it waits for quiet hours", async () => {
     draw();
 
-    expect(await screen.findByText('Remaining')).toBeVisible();
-    expect(screen.getByText('12')).toBeVisible();
-    expect(screen.getByText('Waiting for quiet hours')).toBeVisible();
+    expect(await screen.findByText("Remaining")).toBeVisible();
+    expect(screen.getByText("12")).toBeVisible();
+    expect(screen.getByText("Waiting for quiet hours")).toBeVisible();
   });
 
-  it('turns it on and saves the whole of it, without a save button', async () => {
+  it("turns it on and saves the whole of it, without a save button", async () => {
     draw(PRE_TRANSCODING_DEFAULTS);
 
-    await userEvent.click(await screen.findByRole('switch', { name: 'Pre-transcoding' }));
+    await userEvent.click(await screen.findByRole("switch", { name: "Pre-transcoding" }));
 
-    expect(screen.queryByRole('button', { name: 'Save' })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
     await waitFor(
       () => {
         expect(savePreTranscodingMock).toHaveBeenCalledWith({
@@ -150,41 +150,41 @@ describe('PreTranscodingCard', () => {
     );
   });
 
-  it('works at any time when asked to', async () => {
+  it("works at any time when asked to", async () => {
     draw();
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Any time' }));
+    await userEvent.click(await screen.findByRole("button", { name: "Any time" }));
 
     await waitFor(
       () => {
-        expect(savePreTranscodingMock).toHaveBeenCalledWith({ ...ON, schedule: 'untilDone' });
+        expect(savePreTranscodingMock).toHaveBeenCalledWith({ ...ON, schedule: "untilDone" });
       },
       { timeout: 8000 },
     );
   });
 
-  it('starts from every film and series library when they are to be chosen', async () => {
+  it("starts from every film and series library when they are to be chosen", async () => {
     draw();
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Choose' }));
+    await userEvent.click(await screen.findByRole("button", { name: "Choose" }));
 
-    expect(screen.getByRole('checkbox', { name: /Films/ })).toBeChecked();
-    expect(screen.getByRole('checkbox', { name: /Shows/ })).toBeChecked();
-    expect(screen.queryByRole('checkbox', { name: /Music/ })).toBeNull();
+    expect(screen.getByRole("checkbox", { name: /Films/ })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: /Shows/ })).toBeChecked();
+    expect(screen.queryByRole("checkbox", { name: /Music/ })).toBeNull();
   });
 
-  it('pauses at once, without waiting', async () => {
+  it("pauses at once, without waiting", async () => {
     draw();
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Pause' }));
+    await userEvent.click(await screen.findByRole("button", { name: "Pause" }));
 
     expect(savePreTranscodingMock).toHaveBeenCalledWith({ ...ON, isPaused: true });
   });
 
-  it('adds a version one step below the lowest, and saves the ladder', async () => {
+  it("adds a version one step below the lowest, and saves the ladder", async () => {
     draw();
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Add a version' }));
+    await userEvent.click(await screen.findByRole("button", { name: "Add a version" }));
 
     await waitFor(
       () => {
@@ -192,7 +192,7 @@ describe('PreTranscodingCard', () => {
           ...ON,
           targets: [
             DEFAULT_PRE_TRANSCODE_TARGET,
-            { ...DEFAULT_PRE_TRANSCODE_TARGET, quality: '720p' },
+            { ...DEFAULT_PRE_TRANSCODE_TARGET, quality: "720p" },
           ],
         });
       },
@@ -200,32 +200,32 @@ describe('PreTranscodingCard', () => {
     );
   });
 
-  it('asks before the original stops being kept, then says which version replaces it', async () => {
+  it("asks before the original stops being kept, then says which version replaces it", async () => {
     draw();
 
-    expect(await screen.findByRole('switch', { name: 'Keep the original' })).toBeChecked();
+    expect(await screen.findByRole("switch", { name: "Keep the original" })).toBeChecked();
 
-    await userEvent.click(screen.getByRole('switch', { name: 'Keep the original' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Delete originals' }));
+    await userEvent.click(screen.getByRole("switch", { name: "Keep the original" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Delete originals" }));
 
-    expect(screen.getByText('Replaces the original')).toBeVisible();
+    expect(screen.getByText("Replaces the original")).toBeVisible();
   });
 
-  it('asks for the next copy now', async () => {
+  it("asks for the next copy now", async () => {
     runPreTranscodingNowMock.mockResolvedValue(true);
     draw();
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Start the next copy now' }));
+    await userEvent.click(await screen.findByRole("button", { name: "Start the next copy now" }));
 
     expect(runPreTranscodingNowMock).toHaveBeenCalled();
   });
 
-  it('offers no pause or next copy while it is off', async () => {
+  it("offers no pause or next copy while it is off", async () => {
     draw(PRE_TRANSCODING_DEFAULTS);
 
-    await screen.findByRole('switch', { name: 'Pre-transcoding' });
+    await screen.findByRole("switch", { name: "Pre-transcoding" });
 
-    expect(screen.queryByRole('button', { name: 'Pause' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Start the next copy now' })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Pause" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Start the next copy now" })).toBeNull();
   });
 });

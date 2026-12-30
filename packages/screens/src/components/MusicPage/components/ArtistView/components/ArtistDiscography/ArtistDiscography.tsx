@@ -1,22 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { FilterMenu } from '@ValenceLabs/core/components/FilterMenu/FilterMenu';
-import { RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
-import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
-import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { CoverOrigin } from '@ValenceScreens/components/CoverOrigin/CoverOrigin';
-import { takeOffCover } from '@ValenceScreens/music/coverFlight';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import type { DiscographyRelease } from '@ValenceContracts/schemas/ArtistDiscography';
-import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
-import type { ArtistDiscographyProps } from './ArtistDiscography.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { FilterMenu } from "@ValenceLabs/core/components/FilterMenu/FilterMenu";
+import { RELEASE_TYPES } from "@ValenceContracts/schemas/MediaRequest";
+import { RELEASE_TYPE_NAMES } from "@ValenceClient/requests/RELEASE_TYPE_NAMES";
+import { useMayRequestMusic } from "@ValenceClient/requests/useMayRequestMusic";
+import { CoverOrigin } from "@ValenceScreens/components/CoverOrigin/CoverOrigin";
+import { takeOffCover } from "@ValenceScreens/music/coverFlight";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import type { DiscographyRelease } from "@ValenceContracts/schemas/ArtistDiscography";
+import type { FilterGroup } from "@ValenceLabs/core/components/FilterMenu/FilterMenu.types";
+import type { ArtistDiscographyProps } from "./ArtistDiscography.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Whether a release passes the filters chosen: in the library or missing from it, and of the types
@@ -27,12 +27,12 @@ import { t } from '@ValenceI18n/t';
  * @returns Whether it is shown.
  */
 const isShown = (release: DiscographyRelease, chosen: ReadonlySet<string>): boolean => {
-  const types = [...chosen].filter((id) => id.startsWith('type:'));
+  const types = [...chosen].filter((id) => id.startsWith("type:"));
 
   return (
-    (!chosen.has('owned') || release.albumId !== null) &&
-    (!chosen.has('missing') || release.albumId === null) &&
-    (types.length === 0 || types.includes(`type:${release.type ?? ''}`))
+    (!chosen.has("owned") || release.albumId !== null) &&
+    (!chosen.has("missing") || release.albumId === null) &&
+    (types.length === 0 || types.includes(`type:${release.type ?? ""}`))
   );
 };
 
@@ -59,20 +59,20 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
   const mayRequestMusic = useMayRequestMusic();
   const kinds = RELEASE_TYPES.filter((type) => releases.some((release) => release.type === type));
   const [chosen, setChosen] = useState<ReadonlySet<string>>(
-    () => new Set(kinds.includes('album') ? ['type:album'] : []),
+    () => new Set(kinds.includes("album") ? ["type:album"] : []),
   );
   const shown = releases.filter((release) => isShown(release, chosen));
   const groups: FilterGroup[] = [
     {
-      name: t('common.inTheLibrary'),
+      name: t("common.inTheLibrary"),
       isSingle: true,
       options: [
-        { id: 'owned', label: t('common.inYourLibrary') },
-        { id: 'missing', label: t('client.requests.titleStatusNames.missing') },
+        { id: "owned", label: t("common.inYourLibrary") },
+        { id: "missing", label: t("client.requests.titleStatusNames.missing") },
       ],
     },
     {
-      name: t('common.kind'),
+      name: t("common.kind"),
       options: kinds.map((type) => ({ id: `type:${type}`, label: RELEASE_TYPE_NAMES[type].label })),
     },
   ];
@@ -82,7 +82,7 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
 
     if (reading !== null && reading !== exceptId) {
       readingAhead.current = null;
-      void cache.cancelQueries({ queryKey: requestsQueries.askable('album', reading).queryKey });
+      void cache.cancelQueries({ queryKey: requestsQueries.askable("album", reading).queryKey });
     }
   };
 
@@ -108,7 +108,7 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
       }
 
       readingAhead.current = release.id;
-      void cache.prefetchQuery(requestsQueries.askable('album', release.id)).finally(() => {
+      void cache.prefetchQuery(requestsQueries.askable("album", release.id)).finally(() => {
         if (readingAhead.current === release.id) {
           readingAhead.current = null;
         }
@@ -124,7 +124,7 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
 
       if (readingAhead.current !== null) {
         void cache.cancelQueries({
-          queryKey: requestsQueries.askable('album', readingAhead.current).queryKey,
+          queryKey: requestsQueries.askable("album", readingAhead.current).queryKey,
         });
       }
     },
@@ -133,16 +133,16 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
 
   return (
     <MusicShelf
-      heading={t('common.fullDiscography')}
+      heading={t("common.fullDiscography")}
       layout="grid"
       count={shown.length}
       action={
         <FilterMenu
-          label={t('screens.musicPage.artistDiscography.filterTheDiscography')}
+          label={t("screens.musicPage.artistDiscography.filterTheDiscography")}
           showsWords
-          filtersLabel={t('common.filters')}
-          clearLabel={t('ui.filterMenu.clearFilters')}
-          countLabel={(count) => t('common.countFiltersOn', { count })}
+          filtersLabel={t("common.filters")}
+          clearLabel={t("ui.filterMenu.clearFilters")}
+          countLabel={(count) => t("common.countFiltersOn", { count })}
           groups={groups}
           selected={chosen}
           onChange={setChosen}
@@ -168,7 +168,7 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
                 release.type === null ? undefined : RELEASE_TYPE_NAMES[release.type].one,
               ]
                 .filter((part) => part !== undefined)
-                .join(' · ')}
+                .join(" · ")}
               artwork={
                 albumId === null ? (
                   <div className="opacity-55">{cover}</div>
@@ -176,7 +176,7 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
                   <CoverOrigin name={`album:${albumId}`}>{cover}</CoverOrigin>
                 )
               }
-              {...(albumId === null ? {} : { badge: t('common.inYourLibrary') })}
+              {...(albumId === null ? {} : { badge: t("common.inYourLibrary") })}
               {...(albumId === null
                 ? {
                     onPointingAt: () => {
@@ -191,7 +191,7 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
                 } else {
                   takeOffCover(`album:${albumId}`, cover);
                   letGoOfReadingAhead();
-                  open({ kind: 'album', id: albumId });
+                  open({ kind: "album", id: albumId });
                 }
               }}
               {...(albumId === null && mayRequestMusic
@@ -209,6 +209,6 @@ const ArtistDiscography = ({ releases }: ArtistDiscographyProps) => {
   );
 };
 
-ArtistDiscography.displayName = 'ArtistDiscography';
+ArtistDiscography.displayName = "ArtistDiscography";
 
 export { ArtistDiscography };

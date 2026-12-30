@@ -1,25 +1,25 @@
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { Star as StarIcon } from '@keyline-icons/react/fill';
-import { TitleRating } from '@ValenceScreens/components/TitleRating/TitleRating';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import type { ReactNode } from 'react';
-import type { MediaFactsProps } from './MediaFacts.types';
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { t } from '@ValenceI18n/t';
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Star as StarIcon } from "@keyline-icons/react/fill";
+import { TitleRating } from "@ValenceScreens/components/TitleRating/TitleRating";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import type { ReactNode } from "react";
+import type { MediaFactsProps } from "./MediaFacts.types";
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import { t } from "@ValenceI18n/t";
 
 const SIZES = {
-  inherit: '',
-  xs: 'text-xs font-medium tracking-[0.1em]',
-  sm: 'text-sm font-medium tracking-[0.14em]',
-  base: 'text-base font-medium',
+  inherit: "",
+  xs: "text-xs font-medium tracking-[0.1em]",
+  sm: "text-sm font-medium tracking-[0.14em]",
+  base: "text-base font-medium",
 } as const;
 
 const TONES = {
-  inherit: '',
-  muted: 'text-muted',
-  scrim: 'text-mist/80',
+  inherit: "",
+  muted: "text-muted",
+  scrim: "text-mist/80",
 } as const;
 
 /**
@@ -37,8 +37,8 @@ const TONES = {
  */
 const MediaFacts = ({
   media,
-  size = 'inherit',
-  tone = 'inherit',
+  size = "inherit",
+  tone = "inherit",
   hasRuntime = false,
   hasEpisode = true,
   hasSize = false,
@@ -47,13 +47,13 @@ const MediaFacts = ({
   const rating = media.rating ?? null;
 
   const facts: { key: string; said: ReactNode }[] = [
-    ...(hasEpisode && typeof media.episodeNumber === 'number'
+    ...(hasEpisode && typeof media.episodeNumber === "number"
       ? [
           {
-            key: 'episode',
+            key: "episode",
             said: (
               <span className="tabular-nums">
-                {t('screens.mediaFacts.ePEpisodeNumber', {
+                {t("screens.mediaFacts.ePEpisodeNumber", {
                   episodeNumber: describeEpisodeNumbers(
                     media.episodeNumber,
                     media.episodeNumberEnd,
@@ -64,13 +64,13 @@ const MediaFacts = ({
           },
         ]
       : []),
-    ...(hasEpisode && typeof media.seasonNumber === 'number'
+    ...(hasEpisode && typeof media.seasonNumber === "number"
       ? [
           {
-            key: 'season',
+            key: "season",
             said: (
               <span className="tabular-nums">
-                {t('screens.mediaFacts.sSeasonNumber', { seasonNumber: media.seasonNumber })}
+                {t("screens.mediaFacts.sSeasonNumber", { seasonNumber: media.seasonNumber })}
               </span>
             ),
           },
@@ -80,7 +80,7 @@ const MediaFacts = ({
       ? []
       : [
           {
-            key: 'rating',
+            key: "rating",
             said: (
               <span className="flex items-center gap-1.5 tabular-nums">
                 <Icon of={StarIcon} size={14} />
@@ -91,19 +91,19 @@ const MediaFacts = ({
         ]),
     ...(media.year === null
       ? []
-      : [{ key: 'year', said: <span className="tabular-nums">{media.year}</span> }]),
+      : [{ key: "year", said: <span className="tabular-nums">{media.year}</span> }]),
     ...(hasRuntime
       ? [
           {
-            key: 'runtime',
+            key: "runtime",
             said: <span className="tabular-nums">{formatDuration(media.durationSeconds)}</span>,
           },
         ]
       : []),
-    ...(hasSize && typeof media.sizeBytes === 'number' && media.sizeBytes > 0
+    ...(hasSize && typeof media.sizeBytes === "number" && media.sizeBytes > 0
       ? [
           {
-            key: 'size',
+            key: "size",
             said: <span className="tabular-nums">{formatBytes(media.sizeBytes)}</span>,
           },
         ]
@@ -112,7 +112,7 @@ const MediaFacts = ({
       ? []
       : [
           {
-            key: 'age',
+            key: "age",
             said: <TitleRating certification={ageRating.certification} region={ageRating.region} />,
           },
         ]),
@@ -123,7 +123,7 @@ const MediaFacts = ({
   }
 
   return (
-    <span className={cn('flex flex-wrap items-center gap-2', SIZES[size], TONES[tone])}>
+    <span className={cn("flex flex-wrap items-center gap-2", SIZES[size], TONES[tone])}>
       {facts.map((fact, at) => (
         <span key={fact.key} className="flex items-center gap-2">
           {at === 0 ? null : <span aria-hidden>·</span>}
@@ -134,6 +134,6 @@ const MediaFacts = ({
   );
 };
 
-MediaFacts.displayName = 'MediaFacts';
+MediaFacts.displayName = "MediaFacts";
 
 export { MediaFacts };

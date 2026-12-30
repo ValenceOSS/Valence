@@ -1,8 +1,8 @@
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { ShowStatusBadge } from '@ValenceScreens/components/ShowStatusBadge/ShowStatusBadge';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { titleLogoUrl } from '@ValenceClient/library/titleLogoUrl';
-import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { ShowStatusBadge } from "@ValenceScreens/components/ShowStatusBadge/ShowStatusBadge";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { titleLogoUrl } from "@ValenceClient/library/titleLogoUrl";
+import { TitleLogo } from "@ValenceScreens/components/TitleLogo/TitleLogo";
 import {
   CircleCheck as CircleCheckIcon,
   Download as DownloadIcon,
@@ -12,87 +12,87 @@ import {
   Shuffle as ShuffleIcon,
   SquarePlay as SquarePlayIcon,
   X as XIcon,
-} from '@keyline-icons/react';
+} from "@keyline-icons/react";
 import {
   CircleCheck as CircleCheckFilledIcon,
   Play as PlayFilledIcon,
-} from '@keyline-icons/react/fill';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { EmbeddedVideo } from '@ValenceLabs/core/components/EmbeddedVideo/EmbeddedVideo';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { TitleRating } from '@ValenceScreens/components/TitleRating/TitleRating';
-import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { canShuffle } from '@ValenceCore/functions/canShuffle';
-import { randomEpisode } from '@ValenceCore/functions/randomEpisode';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { PartOfCollections } from '@ValenceScreens/components/PartOfCollections/PartOfCollections';
-import { AddToCollectionDialog } from '@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { PluginPanels } from '@ValenceScreens/components/PluginPanels/PluginPanels';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { useHasScrolledPast } from '@ValenceLabs/core/functions/useHasScrolledPast';
-import { ScrolledTitle } from '@ValenceScreens/components/ScrolledTitle/ScrolledTitle';
-import { showQualityBadges } from '@ValenceClient/library/showQualityBadges';
-import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
-import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
-import { waysToDownloadAProgramme } from '@ValenceClient/downloads/waysToDownloadAProgramme';
-import { DownloadDialog } from '@ValenceScreens/components/DownloadDialog/DownloadDialog';
-import { catalogueTrailerUrl } from '@ValenceScreens/library/catalogueTrailerUrl';
-import { PlayWithRestart } from '@ValenceScreens/components/PlayWithRestart/PlayWithRestart';
-import { ArtworkBackButton } from '@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton';
-import { ArtworkCloseButton } from '@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton';
-import { TintedGround } from '@ValenceScreens/components/TintedGround/TintedGround';
-import { useArtworkTint } from '@ValenceScreens/library/useArtworkTint';
-import { TitleHero } from '@ValenceScreens/components/TitleHero/TitleHero';
-import { useShowCopies } from '@ValenceScreens/library/useShowCopies';
-import { RoundActions } from '@ValenceScreens/components/RoundActions/RoundActions';
-import type { RoundAction } from '@ValenceScreens/components/RoundActions/RoundActions.types';
-import { DialogHeadline } from '@ValenceScreens/components/DialogHeadline/DialogHeadline';
-import { DialogHeadlinePart } from '@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { Server as ServerDuotoneIcon } from '@keyline-icons/react/duotone';
-import type { ShowCopy } from '@ValenceScreens/library/useShowCopies';
-import { useHeldWhileLeaving } from '@ValenceClient/shell/useHeldWhileLeaving';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { episodeOnTheWayOf } from '@ValenceClient/requests/episodeOnTheWayOf';
-import { useEpisodesOnTheWay } from '@ValenceClient/requests/useEpisodesOnTheWay';
-import { useJoinTheRequest } from '@ValenceClient/requests/useJoinTheRequest';
-import { hasEpisodesToAskFor } from '@ValenceClient/library/hasEpisodesToAskFor';
-import { isWholeSeasonToAskFor } from '@ValenceClient/library/isWholeSeasonToAskFor';
-import { mayJoinTheRequest } from '@ValenceClient/requests/mayJoinTheRequest';
-import { useMe } from '@ValenceClient/requests/useMe';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { MediaPreview } from '@ValenceScreens/components/MediaPreview/MediaPreview';
-import { scrollToTopOf } from '@ValenceScreens/navigation/scrollToTopOf';
-import { RatingPanel } from '@ValenceScreens/components/RatingPanel/RatingPanel';
-import { pickUpFrom } from '@ValenceClient/library/pickUpFrom';
-import { watchedAtFor } from '@ValenceClient/playback/watchedAtFor';
-import { byMediaId } from '@ValenceClient/playback/watchProgress';
-import { SeasonPicker } from './components/SeasonPicker/SeasonPicker';
-import { EpisodeRow } from './components/EpisodeRow/EpisodeRow';
-import { MissingRow } from './components/MissingRow/MissingRow';
-import { DialogSections } from '@ValenceScreens/components/DialogSections/DialogSections';
-import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
-import { SlidingList } from '@ValenceScreens/components/SlidingList/SlidingList';
-import { ChooseEpisodes } from './components/ChooseEpisodes/ChooseEpisodes';
-import { isWatchedThrough } from '@ValenceClient/library/isWatchedThrough';
-import { laySeasonsOut } from '@ValenceClient/library/laySeasonsOut';
-import { describeAirDate } from '@ValenceCore/functions/describeAirDate';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ShowDialogProps } from './ShowDialog.types';
-import { t } from '@ValenceI18n/t';
-import { LikeThisShelf } from '@ValenceScreens/components/LikeThisShelf/LikeThisShelf';
-import { isShowMissingEpisodes } from '@ValenceClient/library/isShowMissingEpisodes';
+} from "@keyline-icons/react/fill";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { EmbeddedVideo } from "@ValenceLabs/core/components/EmbeddedVideo/EmbeddedVideo";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { TitleRating } from "@ValenceScreens/components/TitleRating/TitleRating";
+import { nameSeason } from "@ValenceClient/library/nameSeason";
+import { canShuffle } from "@ValenceCore/functions/canShuffle";
+import { randomEpisode } from "@ValenceCore/functions/randomEpisode";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { PartOfCollections } from "@ValenceScreens/components/PartOfCollections/PartOfCollections";
+import { AddToCollectionDialog } from "@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { PluginPanels } from "@ValenceScreens/components/PluginPanels/PluginPanels";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { useHasScrolledPast } from "@ValenceLabs/core/functions/useHasScrolledPast";
+import { ScrolledTitle } from "@ValenceScreens/components/ScrolledTitle/ScrolledTitle";
+import { showQualityBadges } from "@ValenceClient/library/showQualityBadges";
+import { canKeepFiles } from "@ValenceClient/downloads/canKeepFiles";
+import { useHeldFiles } from "@ValenceClient/downloads/useHeldFiles";
+import { waysToDownloadAProgramme } from "@ValenceClient/downloads/waysToDownloadAProgramme";
+import { DownloadDialog } from "@ValenceScreens/components/DownloadDialog/DownloadDialog";
+import { catalogueTrailerUrl } from "@ValenceScreens/library/catalogueTrailerUrl";
+import { PlayWithRestart } from "@ValenceScreens/components/PlayWithRestart/PlayWithRestart";
+import { ArtworkBackButton } from "@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton";
+import { ArtworkCloseButton } from "@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton";
+import { TintedGround } from "@ValenceScreens/components/TintedGround/TintedGround";
+import { useArtworkTint } from "@ValenceScreens/library/useArtworkTint";
+import { TitleHero } from "@ValenceScreens/components/TitleHero/TitleHero";
+import { useShowCopies } from "@ValenceScreens/library/useShowCopies";
+import { RoundActions } from "@ValenceScreens/components/RoundActions/RoundActions";
+import type { RoundAction } from "@ValenceScreens/components/RoundActions/RoundActions.types";
+import { DialogHeadline } from "@ValenceScreens/components/DialogHeadline/DialogHeadline";
+import { DialogHeadlinePart } from "@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { Server as ServerDuotoneIcon } from "@keyline-icons/react/duotone";
+import type { ShowCopy } from "@ValenceScreens/library/useShowCopies";
+import { useHeldWhileLeaving } from "@ValenceClient/shell/useHeldWhileLeaving";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { episodeOnTheWayOf } from "@ValenceClient/requests/episodeOnTheWayOf";
+import { useEpisodesOnTheWay } from "@ValenceClient/requests/useEpisodesOnTheWay";
+import { useJoinTheRequest } from "@ValenceClient/requests/useJoinTheRequest";
+import { hasEpisodesToAskFor } from "@ValenceClient/library/hasEpisodesToAskFor";
+import { isWholeSeasonToAskFor } from "@ValenceClient/library/isWholeSeasonToAskFor";
+import { mayJoinTheRequest } from "@ValenceClient/requests/mayJoinTheRequest";
+import { useMe } from "@ValenceClient/requests/useMe";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { MediaPreview } from "@ValenceScreens/components/MediaPreview/MediaPreview";
+import { scrollToTopOf } from "@ValenceScreens/navigation/scrollToTopOf";
+import { RatingPanel } from "@ValenceScreens/components/RatingPanel/RatingPanel";
+import { pickUpFrom } from "@ValenceClient/library/pickUpFrom";
+import { watchedAtFor } from "@ValenceClient/playback/watchedAtFor";
+import { byMediaId } from "@ValenceClient/playback/watchProgress";
+import { SeasonPicker } from "./components/SeasonPicker/SeasonPicker";
+import { EpisodeRow } from "./components/EpisodeRow/EpisodeRow";
+import { MissingRow } from "./components/MissingRow/MissingRow";
+import { DialogSections } from "@ValenceScreens/components/DialogSections/DialogSections";
+import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
+import { SlidingList } from "@ValenceScreens/components/SlidingList/SlidingList";
+import { ChooseEpisodes } from "./components/ChooseEpisodes/ChooseEpisodes";
+import { isWatchedThrough } from "@ValenceClient/library/isWatchedThrough";
+import { laySeasonsOut } from "@ValenceClient/library/laySeasonsOut";
+import { describeAirDate } from "@ValenceCore/functions/describeAirDate";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ShowDialogProps } from "./ShowDialog.types";
+import { t } from "@ValenceI18n/t";
+import { LikeThisShelf } from "@ValenceScreens/components/LikeThisShelf/LikeThisShelf";
+import { isShowMissingEpisodes } from "@ValenceClient/library/isShowMissingEpisodes";
 
 const LOOKS_FOR_THE_EPISODE_FRAMES = 60;
 
@@ -162,7 +162,7 @@ const ShowDialog = ({
   const tint = useArtworkTint(
     show === null
       ? null
-      : artworkUrl(show.coverMediaId, 'backdrop', { isOfTitle: true, size: 'small' }),
+      : artworkUrl(show.coverMediaId, "backdrop", { isOfTitle: true, size: "small" }),
   );
 
   const asked = useQuery(libraryQueries.show(show?.libraryId ?? null, show?.id ?? null));
@@ -187,11 +187,11 @@ const ShowDialog = ({
     }
 
     void joinTheRequest(requestId).then((failure) => {
-      tellOutcome(t('screens.showDialog.addedYouToTheRequestFor', { title: show.title }), failure);
+      tellOutcome(t("screens.showDialog.addedYouToTheRequestFor", { title: show.title }), failure);
     });
   };
   const isKids = useIsWatchingKids();
-  const trailer = (detail?.extras ?? []).find((one) => one.extraKind === 'trailer') ?? null;
+  const trailer = (detail?.extras ?? []).find((one) => one.extraKind === "trailer") ?? null;
   const trailerKey = trailer === null ? (detail?.trailerKey ?? null) : null;
   const hasTrailer = !isKids && (trailer !== null || trailerKey !== null);
 
@@ -257,8 +257,8 @@ const ShowDialog = ({
 
       if (row !== null && row !== undefined) {
         row.scrollIntoView({
-          block: 'center',
-          behavior: prefersReducedMotion === true ? 'auto' : 'smooth',
+          block: "center",
+          behavior: prefersReducedMotion === true ? "auto" : "smooth",
         });
         setGoingTo(null);
 
@@ -339,16 +339,16 @@ const ShowDialog = ({
     carryingOn === null
       ? null
       : carryingOn.isResuming
-        ? t('screens.showDialog.resumeStartSeconds', {
+        ? t("screens.showDialog.resumeStartSeconds", {
             startSeconds: formatDuration(carryingOn.startSeconds),
           })
-        : t('screens.showDialog.playValueEpisodeValue2', {
+        : t("screens.showDialog.playValueEpisodeValue2", {
             value: nameSeason(carryingOn.episode.seasonNumber ?? null),
             value2: (carryingOn.episode.episodeNumber ?? 1).toString(),
           });
   const playLook = {
-    variant: 'primary',
-    size: 'lg',
+    variant: "primary",
+    size: "lg",
     morph: false,
     icon: PlayFilledIcon,
     ...(showWatched === null ? {} : { progress: showWatched }),
@@ -396,14 +396,14 @@ const ShowDialog = ({
     carryingOn === null ? (
       <PlayWithRestart size="pill">
         <Button variant="primary" size="lg" morph={false} loading disabled>
-          {t('screens.showDialog.readingTheEpisodes')}
+          {t("screens.showDialog.readingTheEpisodes")}
         </Button>
       </PlayWithRestart>
     ) : copies.length > 1 && onSwitchCopy !== undefined ? (
-      <Button {...playLook} aria-label={t('common.playFrom')} className="w-full">
+      <Button {...playLook} aria-label={t("common.playFrom")} className="w-full">
         {playSays}
         <ButtonMenu align="start">
-          <DropdownGroup label={t('common.playFrom')}>
+          <DropdownGroup label={t("common.playFrom")}>
             {copies.map((copy) => (
               <DropdownItem
                 key={copy.show.id}
@@ -412,13 +412,13 @@ const ShowDialog = ({
                   void playFrom(copy);
                 }}
               >
-                {`${copy.server ?? t('common.thisServer')} · ${t('common.count.episodes', { count: copy.show.episodeCount })}`}
+                {`${copy.server ?? t("common.thisServer")} · ${t("common.count.episodes", { count: copy.show.episodeCount })}`}
               </DropdownItem>
             ))}
           </DropdownGroup>
           {startShuffle === null ? null : (
             <DropdownItem icon={ShuffleIcon} onClick={startShuffle}>
-              {t('common.shuffleEpisodes')}
+              {t("common.shuffleEpisodes")}
             </DropdownItem>
           )}
         </ButtonMenu>
@@ -451,8 +451,8 @@ const ShowDialog = ({
       ? []
       : [
           {
-            id: 'trailer',
-            label: t('common.watchTheTrailer'),
+            id: "trailer",
+            label: t("common.watchTheTrailer"),
             icon: SquarePlayIcon,
             onChoose: () => {
               if (trailer === null) {
@@ -469,8 +469,8 @@ const ShowDialog = ({
       ? []
       : [
           {
-            id: 'download',
-            label: t('common.download'),
+            id: "download",
+            label: t("common.download"),
             icon: DownloadIcon,
             onChoose: () => {
               setIsChoosing(true);
@@ -479,7 +479,7 @@ const ShowDialog = ({
               id: way.label,
               label: way.label,
               onChoose: () => {
-                if (way.kind === 'choose') {
+                if (way.kind === "choose") {
                   setIsChoosing(true);
 
                   return;
@@ -493,12 +493,12 @@ const ShowDialog = ({
             })),
           },
         ]),
-    ...(!may('library.edit') || (shown.seriesId ?? null) === null
+    ...(!may("library.edit") || (shown.seriesId ?? null) === null
       ? []
       : [
           {
-            id: 'collection',
-            label: t('common.addToACollection'),
+            id: "collection",
+            label: t("common.addToACollection"),
             icon: LayersIcon,
             onChoose: () => {
               setIsCollecting(true);
@@ -512,8 +512,8 @@ const ShowDialog = ({
       ? []
       : [
           {
-            id: 'request-more',
-            label: t('common.requestMore'),
+            id: "request-more",
+            label: t("common.requestMore"),
             icon: PlusIcon,
             onChoose: () => {
               onRequestMore(detail.tmdbId ?? 0);
@@ -524,8 +524,8 @@ const ShowDialog = ({
       ? []
       : [
           {
-            id: 'share',
-            label: t('common.share'),
+            id: "share",
+            label: t("common.share"),
             icon: ShareIcon,
             onChoose: () => {
               onShare(shown);
@@ -550,13 +550,13 @@ const ShowDialog = ({
       <DialogContent>
         <ScrolledTitle
           title={shown.title}
-          artwork={artworkUrl(shown.coverMediaId, 'backdrop', { isOfTitle: true })}
+          artwork={artworkUrl(shown.coverMediaId, "backdrop", { isOfTitle: true })}
           detail={
             <>
-              {t('common.count.episodes', { count: shown.episodeCount })}
+              {t("common.count.episodes", { count: shown.episodeCount })}
               {detail?.status === undefined ||
               detail.status === null ||
-              detail.status === '' ? null : (
+              detail.status === "" ? null : (
                 <ShowStatusBadge status={detail.status} />
               )}
             </>
@@ -568,7 +568,7 @@ const ShowDialog = ({
             variant="primary"
             size="sm"
             icon={XIcon}
-            label={t('common.close')}
+            label={t("common.close")}
             onClick={onClose}
           />
         </ScrolledTitle>
@@ -579,7 +579,7 @@ const ShowDialog = ({
             preview={
               <MediaPreview
                 mediaId={shown.coverMediaId}
-                backdropUrl={artworkUrl(shown.coverMediaId, 'backdrop', { isOfTitle: true })}
+                backdropUrl={artworkUrl(shown.coverMediaId, "backdrop", { isOfTitle: true })}
                 durationSeconds={0}
                 controlsAtTop
                 closing={
@@ -589,8 +589,8 @@ const ShowDialog = ({
                     <ArtworkBackButton
                       label={
                         backLabel === undefined
-                          ? t('common.back')
-                          : t('common.backToName', { name: backLabel })
+                          ? t("common.back")
+                          : t("common.backToName", { name: backLabel })
                       }
                       onBack={onBack}
                     />
@@ -607,8 +607,8 @@ const ShowDialog = ({
                 isTitle
                 className={
                   lettered === null || unlettered === lettered.id
-                    ? 'max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim'
-                    : 'flex'
+                    ? "max-w-[18ch] text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim"
+                    : "flex"
                 }
               >
                 {lettered === null || unlettered === lettered.id ? (
@@ -629,7 +629,7 @@ const ShowDialog = ({
                 <div className="w-full md:w-[24rem]">{play}</div>
 
                 <RoundActions
-                  label={t('screens.bookDialog.moreToDoWithThisBook')}
+                  label={t("screens.bookDialog.moreToDoWithThisBook")}
                   actions={actions}
                   className="md:ms-auto"
                 />
@@ -644,20 +644,20 @@ const ShowDialog = ({
               <DialogHeadlinePart className="flex flex-wrap items-center gap-3">
                 <span className="text-base text-muted">
                   {shown.seasonCount === 1
-                    ? t('common.count.episodes', { count: shown.episodeCount })
+                    ? t("common.count.episodes", { count: shown.episodeCount })
                     : [
-                        t('common.count.seasons', { count: shown.seasonCount }),
-                        t('common.count.episodes', { count: shown.episodeCount }),
-                      ].join(' · ')}
+                        t("common.count.seasons", { count: shown.seasonCount }),
+                        t("common.count.episodes", { count: shown.episodeCount }),
+                      ].join(" · ")}
                 </span>
 
                 {detail === null ||
                 detail.certification === null ||
                 detail.certification === undefined ||
-                detail.certification === '' ? null : (
+                detail.certification === "" ? null : (
                   <TitleRating
                     certification={detail.certification}
-                    region={detail.certificationRegion ?? ''}
+                    region={detail.certificationRegion ?? ""}
                   />
                 )}
 
@@ -666,32 +666,32 @@ const ShowDialog = ({
                 ).map((badge) => (
                   <Badge
                     key={badge.label}
-                    tone={badge.isMixed ? 'warning' : 'quiet'}
+                    tone={badge.isMixed ? "warning" : "quiet"}
                     soft
                     icon={null}
                   >
-                    {badge.isMixed && !badge.label.includes(' / ')
-                      ? t('screens.showDialog.onSomeEpisodes', { label: badge.label })
+                    {badge.isMixed && !badge.label.includes(" / ")
+                      ? t("screens.showDialog.onSomeEpisodes", { label: badge.label })
                       : badge.label}
                   </Badge>
                 ))}
 
                 {isSeenThrough ? (
                   <Badge tone="success" size="sm" soft>
-                    {t('common.watched')}
+                    {t("common.watched")}
                   </Badge>
                 ) : null}
 
                 {detail?.status === undefined ||
                 detail.status === null ||
-                detail.status === '' ? null : (
+                detail.status === "" ? null : (
                   <ShowStatusBadge status={detail.status} />
                 )}
               </DialogHeadlinePart>
 
               {detail?.nextEpisode === undefined || detail.nextEpisode === null ? null : (
                 <DialogHeadlinePart className="text-sm text-muted">
-                  {t('common.nextSSeasonNumberEEpisodeNumberAirDate', {
+                  {t("common.nextSSeasonNumberEEpisodeNumberAirDate", {
                     seasonNumber: detail.nextEpisode.seasonNumber.toString(),
                     episodeNumber: detail.nextEpisode.episodeNumber.toString(),
                     airDate: describeAirDate(detail.nextEpisode.airDate, today),
@@ -699,7 +699,7 @@ const ShowDialog = ({
                 </DialogHeadlinePart>
               )}
 
-              {(detail?.overview ?? '') === '' ? null : (
+              {(detail?.overview ?? "") === "" ? null : (
                 <DialogHeadlinePart>
                   <p className="max-w-[65ch] text-base leading-relaxed text-text">
                     {detail?.overview}
@@ -711,14 +711,14 @@ const ShowDialog = ({
             <DialogHeadlinePart className="flex flex-col gap-4 text-sm leading-relaxed">
               {(shown.genres ?? []).length === 0 ? null : (
                 <p>
-                  <span className="text-muted">{t('common.genres')}: </span>
-                  <span className="text-text">{(shown.genres ?? []).slice(0, 3).join(', ')}</span>
+                  <span className="text-muted">{t("common.genres")}: </span>
+                  <span className="text-text">{(shown.genres ?? []).slice(0, 3).join(", ")}</span>
                 </p>
               )}
 
               {onRate === undefined || isKids || (shown.seriesId ?? null) === null ? null : (
                 <RatingPanel
-                  subject={{ seriesId: shown.seriesId ?? '' }}
+                  subject={{ seriesId: shown.seriesId ?? "" }}
                   title={shown.title}
                   isBare
                   onRate={(given) => {
@@ -732,26 +732,26 @@ const ShowDialog = ({
           <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
             <DialogSection>
               <header className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-lg font-semibold text-text">{t('common.episodes')}</h3>
+                <h3 className="text-lg font-semibold text-text">{t("common.episodes")}</h3>
 
                 <span className="flex flex-wrap items-center gap-2">
                   {!mayJoin || onTheWay.length === 0 ? null : (
                     <Button variant="secondary" loading={isJoining} onClick={join}>
-                      {t('common.iWantThisToo')}
+                      {t("common.iWantThisToo")}
                     </Button>
                   )}
 
                   {askForTheRest === null ? null : (
                     <Button variant="primary" onClick={askForTheRest}>
                       {isWholeSeasonToAskFor(inOrder, onTheWay, seasonShown)
-                        ? t('screens.missingEpisodeDialog.requestSeason')
-                        : t('screens.showDialog.requestTheRest')}
+                        ? t("screens.missingEpisodeDialog.requestSeason")
+                        : t("screens.showDialog.requestTheRest")}
                     </Button>
                   )}
 
                   {(onMarkWatched === undefined || shownEpisodes.length === 0) &&
                   chooseFrom.length < 2 ? null : (
-                    <ButtonGroup label={t('common.season')} variant="secondary">
+                    <ButtonGroup label={t("common.season")} variant="secondary">
                       {onMarkWatched === undefined || shownEpisodes.length === 0 ? null : (
                         <Button
                           variant="secondary"
@@ -763,11 +763,11 @@ const ShowDialog = ({
                         >
                           {isSeasonWatched
                             ? chooseFrom.length < 2
-                              ? t('screens.showDialog.markAllUnwatched')
-                              : t('common.markSeasonUnwatched')
+                              ? t("screens.showDialog.markAllUnwatched")
+                              : t("common.markSeasonUnwatched")
                             : chooseFrom.length < 2
-                              ? t('screens.showDialog.markAllWatched')
-                              : t('common.markSeasonWatched')}
+                              ? t("screens.showDialog.markAllWatched")
+                              : t("common.markSeasonWatched")}
                         </Button>
                       )}
 
@@ -785,7 +785,7 @@ const ShowDialog = ({
 
               {show !== null && asked.isError ? (
                 <ErrorState
-                  title={t('screens.showDialog.theEpisodesCouldNotBeRead')}
+                  title={t("screens.showDialog.theEpisodesCouldNotBeRead")}
                   size="compact"
                   tryingAgain={asked.isFetching}
                   onTryAgain={() => {
@@ -795,16 +795,16 @@ const ShowDialog = ({
               ) : isLoading ? (
                 <Spinner
                   center="area"
-                  label={t('screens.showDialog.readingTheEpisodes')}
+                  label={t("screens.showDialog.readingTheEpisodes")}
                   size="sm"
                 />
               ) : inOrder.length === 0 ? (
                 <p className="text-sm text-muted">
-                  {t('screens.showDialog.nothingHereYetEpisodesAppearAs')}
+                  {t("screens.showDialog.nothingHereYetEpisodesAppearAs")}
                 </p>
               ) : (
                 <SlidingList
-                  label={t('common.episodes')}
+                  label={t("common.episodes")}
                   items={inOrder}
                   keyOf={(row) => row.key}
                   renderItem={({ at, episode, listed, airs }) =>
@@ -818,7 +818,7 @@ const ShowDialog = ({
                         genres={shown.genres ?? []}
                         {...(onOpenPerson === undefined ? {} : { onOpenPerson })}
                         episodeNumber={at}
-                        {...(airs === '' ? {} : { airs })}
+                        {...(airs === "" ? {} : { airs })}
                         {...(listed === null ? {} : { title: listed.title })}
                         {...(listed?.stillUrl === null || listed?.stillUrl === undefined
                           ? {}
@@ -838,7 +838,7 @@ const ShowDialog = ({
                       <EpisodeRow
                         episode={episode}
                         onPlay={onPlay}
-                        {...(airs === '' ? {} : { airs })}
+                        {...(airs === "" ? {} : { airs })}
                         {...(onInspect === undefined ? {} : { onInspect })}
                         {...(onMarkWatched === undefined
                           ? {}
@@ -864,7 +864,7 @@ const ShowDialog = ({
               subject={
                 show === null || (shown.seriesId ?? null) === null
                   ? null
-                  : { seriesId: shown.seriesId ?? '' }
+                  : { seriesId: shown.seriesId ?? "" }
               }
             />
 
@@ -885,7 +885,7 @@ const ShowDialog = ({
             )}
 
             {(shown.seriesId ?? null) === null ? null : (
-              <PluginPanels on="series" subjectId={shown.seriesId ?? ''} />
+              <PluginPanels on="series" subjectId={shown.seriesId ?? ""} />
             )}
           </DialogSections>
         </TintedGround>
@@ -895,7 +895,7 @@ const ShowDialog = ({
         series={
           downloading !== null && (shown.seriesId ?? null) !== null
             ? {
-                id: shown.seriesId ?? '',
+                id: shown.seriesId ?? "",
                 title: shown.title,
                 episodes: downloading.episodes,
                 mediaIds: downloading.mediaIds,
@@ -911,7 +911,7 @@ const ShowDialog = ({
       <AddToCollectionDialog
         subject={
           isCollecting && show !== null && (shown.seriesId ?? null) !== null
-            ? { seriesId: shown.seriesId ?? '' }
+            ? { seriesId: shown.seriesId ?? "" }
             : null
         }
         title={shown.title}
@@ -935,7 +935,7 @@ const ShowDialog = ({
       />
 
       <Dialog
-        label={t('common.titleTheTrailer', { title: shown.title })}
+        label={t("common.titleTheTrailer", { title: shown.title })}
         open={isWatchingTrailer && trailerKey !== null}
         className="sm:w-[min(64rem,94vw)]"
         onOpenChange={(open) => {
@@ -947,7 +947,7 @@ const ShowDialog = ({
         <DialogContent>
           {trailerKey === null ? null : (
             <EmbeddedVideo
-              label={t('common.titleTheTrailer', { title: shown.title })}
+              label={t("common.titleTheTrailer", { title: shown.title })}
               src={catalogueTrailerUrl(trailerKey)}
             />
           )}
@@ -957,6 +957,6 @@ const ShowDialog = ({
   );
 };
 
-ShowDialog.displayName = 'ShowDialog';
+ShowDialog.displayName = "ShowDialog";
 
 export { ShowDialog };

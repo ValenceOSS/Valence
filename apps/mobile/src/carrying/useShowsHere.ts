@@ -1,5 +1,5 @@
-import { useCallback, useSyncExternalStore } from 'react';
-import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
+import { useCallback, useSyncExternalStore } from "react";
+import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
 
 /**
  * Whether a place shows the thing carried to it right now, read so that it changes in the same

@@ -1,5 +1,5 @@
-import { Platform } from 'react-native';
-import { HStack, Host, Image, Menu, Picker, Text } from '@expo/ui/swift-ui';
+import { Platform } from "react-native";
+import { HStack, Host, Image, Menu, Picker, Text } from "@expo/ui/swift-ui";
 import {
   background,
   buttonStyle,
@@ -9,11 +9,11 @@ import {
   padding,
   pickerStyle,
   tag,
-} from '@expo/ui/swift-ui/modifiers';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
-import type { AChoiceMenuProps } from './AChoiceMenu.types';
+} from "@expo/ui/swift-ui/modifiers";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
+import type { AChoiceMenuProps } from "./AChoiceMenu.types";
 
 const CORNER = 12;
 
@@ -43,14 +43,14 @@ const AChoiceMenu = ({
 }: AChoiceMenuProps) => {
   const colours = useTheColours();
   const chosen = items.find((item) => item.id === value)?.label ?? label;
-  const ink = isDark ? '#ffffff' : isPlain ? colours.textMuted : colours.text;
+  const ink = isDark ? "#ffffff" : isPlain ? colours.textMuted : colours.text;
 
-  if (Platform.OS !== 'ios') {
+  if (Platform.OS !== "ios") {
     return <SegmentedRow label={label} items={items} value={value} onSelect={onSelect} />;
   }
 
   return (
-    <Host matchContents {...(isDark ? { colorScheme: 'dark' as const } : {})}>
+    <Host matchContents {...(isDark ? { colorScheme: "dark" as const } : {})}>
       <Menu
         label={
           <HStack
@@ -70,7 +70,7 @@ const AChoiceMenu = ({
             <Image systemName="chevron.up.chevron.down" size={11} />
           </HStack>
         }
-        modifiers={[buttonStyle('plain')]}
+        modifiers={[buttonStyle("plain")]}
       >
         <Picker
           label={label}
@@ -82,7 +82,7 @@ const AChoiceMenu = ({
               onSelect(found.id);
             }
           }}
-          modifiers={[pickerStyle('inline')]}
+          modifiers={[pickerStyle("inline")]}
         >
           {items.map((item) => (
             <Text key={item.id} modifiers={[tag(item.id)]}>
@@ -95,6 +95,6 @@ const AChoiceMenu = ({
   );
 };
 
-AChoiceMenu.displayName = 'AChoiceMenu';
+AChoiceMenu.displayName = "AChoiceMenu";
 
 export { AChoiceMenu };

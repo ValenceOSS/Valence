@@ -1,5 +1,5 @@
-import { possessiveOf } from '@ValenceCore/functions/possessiveOf';
-import { t } from '@ValenceI18n/t';
+import { possessiveOf } from "@ValenceCore/functions/possessiveOf";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What to call somebody watching on a link, on a screen listing who is watching.
@@ -11,11 +11,11 @@ import { t } from '@ValenceI18n/t';
  * @returns What to call them.
  */
 const describeGuest = (invitedBy: string | null): string => {
-  const whose = invitedBy === null ? '' : possessiveOf(invitedBy);
+  const whose = invitedBy === null ? "" : possessiveOf(invitedBy);
 
-  return whose === ''
-    ? t('core.describeGuest.aGuest')
-    : t('core.describeGuest.whoseGuest', { whose });
+  return whose === ""
+    ? t("core.describeGuest.aGuest")
+    : t("core.describeGuest.whoseGuest", { whose });
 };
 
 export { describeGuest };

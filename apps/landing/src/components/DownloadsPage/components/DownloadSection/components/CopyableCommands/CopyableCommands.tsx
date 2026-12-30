@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { Check as CheckIcon, Copy as CopyIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { Button } from '@ValenceUI/Button';
-import type { CopyableCommandsProps } from './CopyableCommands.types';
+import { useEffect, useRef, useState } from "react";
+import { Check as CheckIcon, Copy as CopyIcon } from "@keyline-icons/react";
+import { Icon } from "@ValenceUI/Icon";
+import { Button } from "@ValenceUI/Button";
+import type { CopyableCommandsProps } from "./CopyableCommands.types";
 
 const COPIED_FOR_MILLISECONDS = 1600;
 
@@ -44,20 +44,20 @@ const CopyableCommands = ({ commands, label }: CopyableCommandsProps) => {
         <Button
           variant="ghost"
           size="xs"
-          label={isCopied ? 'Copied' : 'Copy the commands'}
+          label={isCopied ? "Copied" : "Copy the commands"}
           className="text-text"
           onClick={copy}
         >
           {isCopied ? <Icon of={CheckIcon} size={14} /> : <Icon of={CopyIcon} size={14} />}
-          <span>{isCopied ? 'Copied' : 'Copy'}</span>
+          <span>{isCopied ? "Copied" : "Copy"}</span>
         </Button>
       </figcaption>
 
       <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-text sm:text-[0.8rem]">
-        {commands.split('\n').map((line) => (
+        {commands.split("\n").map((line) => (
           <span key={line} className="block">
             <span aria-hidden className="select-none text-text-muted/60">
-              ${' '}
+              ${" "}
             </span>
             {line}
           </span>
@@ -67,6 +67,6 @@ const CopyableCommands = ({ commands, label }: CopyableCommandsProps) => {
   );
 };
 
-CopyableCommands.displayName = 'CopyableCommands';
+CopyableCommands.displayName = "CopyableCommands";
 
 export { CopyableCommands };

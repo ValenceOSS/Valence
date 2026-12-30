@@ -1,5 +1,5 @@
-import type { BookChapter, ReadingProgress } from '@ValenceContracts/schemas/Book';
-import type { BookOpening } from './whereToOpen.types';
+import type { BookChapter, ReadingProgress } from "@ValenceContracts/schemas/Book";
+import type { BookOpening } from "./whereToOpen.types";
 
 /**
  * Where a book opens: in the chapter somebody last read and at the page, or the fraction of the way
@@ -20,7 +20,7 @@ const whereToOpen = (
     [...progress].sort(
       (one, other) => Date.parse(other.updatedAt) - Date.parse(one.updatedAt),
     )[0] ?? null;
-  const chapterId = chosen ?? furthest?.chapterId ?? chapters[0]?.id ?? '';
+  const chapterId = chosen ?? furthest?.chapterId ?? chapters[0]?.id ?? "";
 
   return {
     chapterId,

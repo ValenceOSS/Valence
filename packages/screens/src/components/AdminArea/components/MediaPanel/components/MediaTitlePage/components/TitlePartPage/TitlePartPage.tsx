@@ -1,25 +1,25 @@
-import { ArtworkChooser } from '@ValenceScreens/components/AdminArea/components/ArtworkChooser/ArtworkChooser';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { TitlePeople } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePeople/TitlePeople';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { MoveLeft as MoveLeftIcon, MoveRight as MoveRightIcon } from '@keyline-icons/react';
-import { Breadcrumbs } from '@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
-import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
-import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
-import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
-import { useShortcut } from '@ValenceLabs/core/functions/useShortcut';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
-import { MediaTitleHero } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/MediaTitleHero/MediaTitleHero';
-import { TitleDetails } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/TitleDetails';
-import { TitleHistory } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleHistory/TitleHistory';
-import type { TitleTab } from '@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types';
-import type { TitlePartPageProps } from './TitlePartPage.types';
-import { t } from '@ValenceI18n/t';
+import { ArtworkChooser } from "@ValenceScreens/components/AdminArea/components/ArtworkChooser/ArtworkChooser";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { TitlePeople } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePeople/TitlePeople";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { MoveLeft as MoveLeftIcon, MoveRight as MoveRightIcon } from "@keyline-icons/react";
+import { Breadcrumbs } from "@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { TabPanel } from "@ValenceLabs/core/components/TabPanel/TabPanel";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { useShortcut } from "@ValenceLabs/core/functions/useShortcut";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import { MediaTitleHero } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/MediaTitleHero/MediaTitleHero";
+import { TitleDetails } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/TitleDetails";
+import { TitleHistory } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleHistory/TitleHistory";
+import type { TitleTab } from "@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types";
+import type { TitlePartPageProps } from "./TitlePartPage.types";
+import { t } from "@ValenceI18n/t";
 
-const PART_TABS: readonly TitleTab[] = ['details', 'people', 'artwork', 'files', 'history'];
+const PART_TABS: readonly TitleTab[] = ["details", "people", "artwork", "files", "history"];
 
 /**
  * One season or one episode of a programme as a page of its own, laid out as the programme's is:
@@ -66,14 +66,14 @@ const TitlePartPage = ({
 }: TitlePartPageProps) => {
   const shown =
     PART_TABS.includes(tab) &&
-    (tab !== 'people' || scope === 'episode') &&
-    (tab !== 'artwork' || artworkPart !== undefined)
+    (tab !== "people" || scope === "episode") &&
+    (tab !== "artwork" || artworkPart !== undefined)
       ? tab
-      : 'details';
+      : "details";
   const prefersReducedMotion = useReducedMotionConfig();
 
-  useShortcut('K', onPrevious);
-  useShortcut('J', onNext);
+  useShortcut("K", onPrevious);
+  useShortcut("J", onNext);
 
   return (
     <Tabs
@@ -91,11 +91,11 @@ const TitlePartPage = ({
         initial="hidden"
         animate="shown"
         variants={revealVariants(prefersReducedMotion)}
-        transition={revealTransition(prefersReducedMotion, 'heavy')}
+        transition={revealTransition(prefersReducedMotion, "heavy")}
       >
         <div className="flex items-center justify-between gap-3">
           <Breadcrumbs
-            label={t('common.whereYouAre')}
+            label={t("common.whereYouAre")}
             crumbs={trail}
             onNavigate={onTrail}
             className="min-w-0"
@@ -106,8 +106,8 @@ const TitlePartPage = ({
               <Button
                 variant="secondary"
                 size="sm"
-                label={t('common.previous')}
-                shortcut={['K']}
+                label={t("common.previous")}
+                shortcut={["K"]}
                 disabled={onPrevious === undefined}
                 {...(onPrevious === undefined ? {} : { onClick: onPrevious })}
                 icon={MoveLeftIcon}
@@ -115,8 +115,8 @@ const TitlePartPage = ({
               <Button
                 variant="secondary"
                 size="sm"
-                label={t('common.next')}
-                shortcut={['J']}
+                label={t("common.next")}
+                shortcut={["J"]}
                 disabled={onNext === undefined}
                 {...(onNext === undefined ? {} : { onClick: onNext })}
                 icon={MoveRightIcon}
@@ -129,21 +129,21 @@ const TitlePartPage = ({
           name={name}
           aside={aside}
           posterUrl={imageUrl}
-          isWide={scope === 'episode'}
+          isWide={scope === "episode"}
           badges={badges}
           facts={facts}
           actions={actions}
           tabs={
             <TabList
-              label={t('screens.adminArea.mediaTitlePage.whatToShowOfTheTitle')}
+              label={t("screens.adminArea.mediaTitlePage.whatToShowOfTheTitle")}
               look="underline"
               size="sm"
             >
-              <Tab value="details">{t('common.details')}</Tab>
-              {scope === 'episode' ? <Tab value="people">{t('common.people')}</Tab> : null}
-              <Tab value="artwork">{t('common.artwork')}</Tab>
+              <Tab value="details">{t("common.details")}</Tab>
+              {scope === "episode" ? <Tab value="people">{t("common.people")}</Tab> : null}
+              <Tab value="artwork">{t("common.artwork")}</Tab>
               <Tab value="files">{filesLabel}</Tab>
-              <Tab value="history">{t('common.history')}</Tab>
+              <Tab value="history">{t("common.history")}</Tab>
             </TabList>
           }
         >
@@ -153,12 +153,12 @@ const TitlePartPage = ({
               mediaId={mediaId}
               scope={scope}
               onShowHistory={() => {
-                onTab('history');
+                onTab("history");
               }}
             />
           </TabPanel>
 
-          {scope === 'episode' ? (
+          {scope === "episode" ? (
             <TabPanel value="people">
               <TitlePeople
                 key={mediaId}
@@ -166,7 +166,7 @@ const TitlePartPage = ({
                 scope="episode"
                 field="guestStars"
                 onShowHistory={() => {
-                  onTab('history');
+                  onTab("history");
                 }}
               />
             </TabPanel>
@@ -174,7 +174,7 @@ const TitlePartPage = ({
 
           {artworkPart === undefined ? null : (
             <TabPanel value="artwork">
-              <Card title={t('screens.adminArea.artworkChooser.picturesOfTheTitle')}>
+              <Card title={t("screens.adminArea.artworkChooser.picturesOfTheTitle")}>
                 <ArtworkChooser
                   key={mediaId}
                   subject={{ mediaId, name, isSeries: true, mediaIds: [mediaId] }}
@@ -196,6 +196,6 @@ const TitlePartPage = ({
   );
 };
 
-TitlePartPage.displayName = 'TitlePartPage';
+TitlePartPage.displayName = "TitlePartPage";
 
 export { TitlePartPage };

@@ -1,17 +1,17 @@
-import { useId } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Check as CheckIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
+import { useId } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Check as CheckIcon } from "@keyline-icons/react";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
 import {
   popArrival,
   revealItemVariants,
   revealTransition,
   settleTween,
   staggerVariants,
-} from '@ValenceUI/animations/reveal';
-import type { StepperProps } from './Stepper.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceUI/animations/reveal";
+import type { StepperProps } from "./Stepper.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Shows where somebody is in a flow of several steps, its steps arriving one after another when it
@@ -27,7 +27,7 @@ import { t } from '@ValenceI18n/t';
  *   room for it.
  * @param className - Extra classes for the caller's own layout.
  */
-const Stepper = ({ label, steps, current, shape = 'fits', className }: StepperProps) => {
+const Stepper = ({ label, steps, current, shape = "fits", className }: StepperProps) => {
   const markId = useId();
   const prefersReducedMotion = useReducedMotionConfig();
   const isStill = prefersReducedMotion === true;
@@ -43,13 +43,13 @@ const Stepper = ({ label, steps, current, shape = 'fits', className }: StepperPr
     <nav aria-label={label} className={className}>
       <div
         className={cn(
-          'flex-col gap-3',
-          shape === 'list' ? 'hidden' : shape === 'bar' ? 'flex' : 'flex lg:hidden',
+          "flex-col gap-3",
+          shape === "list" ? "hidden" : shape === "bar" ? "flex" : "flex lg:hidden",
         )}
       >
         <div className="flex items-baseline justify-between gap-3">
           <span className="shrink-0 text-xs font-medium text-text-muted">
-            {t('common.stepNumberOfTotal', {
+            {t("common.stepNumberOfTotal", {
               number: (index + 1).toString(),
               total: steps.length.toString(),
             })}
@@ -77,8 +77,8 @@ const Stepper = ({ label, steps, current, shape = 'fits', className }: StepperPr
             >
               <motion.span
                 className={cn(
-                  'absolute inset-0 origin-left rounded-full',
-                  at === index ? 'bg-primary' : 'bg-text/70',
+                  "absolute inset-0 origin-left rounded-full",
+                  at === index ? "bg-primary" : "bg-text/70",
                 )}
                 initial={false}
                 animate={{ scaleX: at <= index ? 1 : 0 }}
@@ -94,8 +94,8 @@ const Stepper = ({ label, steps, current, shape = 'fits', className }: StepperPr
         initial="hidden"
         animate="shown"
         className={cn(
-          'flex-col',
-          shape === 'list' ? 'flex' : shape === 'bar' ? 'hidden' : 'hidden lg:flex',
+          "flex-col",
+          shape === "list" ? "flex" : shape === "bar" ? "hidden" : "hidden lg:flex",
         )}
       >
         {steps.map((step, at) => {
@@ -107,7 +107,7 @@ const Stepper = ({ label, steps, current, shape = 'fits', className }: StepperPr
               key={step.id}
               custom={at}
               variants={revealItemVariants(prefersReducedMotion)}
-              aria-current={isCurrent ? 'step' : undefined}
+              aria-current={isCurrent ? "step" : undefined}
               className="relative flex items-start gap-3.5 px-3 py-2.5"
             >
               {isCurrent ? (
@@ -134,19 +134,19 @@ const Stepper = ({ label, steps, current, shape = 'fits', className }: StepperPr
 
               <span
                 className={cn(
-                  'relative flex size-6 shrink-0 items-center justify-center rounded-full text-[0.6875rem] font-semibold tabular-nums',
-                  'transition-colors duration-300',
+                  "relative flex size-6 shrink-0 items-center justify-center rounded-full text-[0.6875rem] font-semibold tabular-nums",
+                  "transition-colors duration-300",
                   isCurrent
-                    ? 'bg-primary text-primary-foreground'
+                    ? "bg-primary text-primary-foreground"
                     : isDone
-                      ? 'bg-text text-background'
-                      : 'text-text-muted ring-1 ring-inset ring-[var(--surface-divider)]',
+                      ? "bg-text text-background"
+                      : "text-text-muted ring-1 ring-inset ring-[var(--surface-divider)]",
                 )}
               >
                 <AnimatePresence mode="popLayout" initial={false}>
                   {isDone ? (
                     <motion.span key="done" className="flex" {...popArrival(0.05, isStill)}>
-                      <Icon of={CheckIcon} size={13} label={t('common.done')} />
+                      <Icon of={CheckIcon} size={13} label={t("common.done")} />
                     </motion.span>
                   ) : (
                     <motion.span
@@ -165,8 +165,8 @@ const Stepper = ({ label, steps, current, shape = 'fits', className }: StepperPr
               <span className="relative flex min-w-0 flex-col gap-0.5">
                 <span
                   className={cn(
-                    'text-sm font-medium leading-6 transition-colors duration-300',
-                    isCurrent ? 'text-text' : isDone ? 'text-text/80' : 'text-text-muted',
+                    "text-sm font-medium leading-6 transition-colors duration-300",
+                    isCurrent ? "text-text" : isDone ? "text-text/80" : "text-text-muted",
                   )}
                 >
                   {step.label}
@@ -184,6 +184,6 @@ const Stepper = ({ label, steps, current, shape = 'fits', className }: StepperPr
   );
 };
 
-Stepper.displayName = 'Stepper';
+Stepper.displayName = "Stepper";
 
 export { Stepper };

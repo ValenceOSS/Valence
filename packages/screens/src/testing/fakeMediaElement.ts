@@ -44,31 +44,31 @@ const fakeMediaElement = (element: HTMLElement): FakeMediaControls => {
 
   const range = (end: number) => ({ length: end > 0 ? 1 : 0, start: () => 0, end: () => end });
 
-  define('play', () => {
-    define('paused', false);
-    element.dispatchEvent(new Event('play'));
-    element.dispatchEvent(new Event('playing'));
+  define("play", () => {
+    define("paused", false);
+    element.dispatchEvent(new Event("play"));
+    element.dispatchEvent(new Event("playing"));
 
     return Promise.resolve();
   });
 
-  define('pause', () => {
-    define('paused', true);
-    element.dispatchEvent(new Event('pause'));
+  define("pause", () => {
+    define("paused", true);
+    element.dispatchEvent(new Event("pause"));
   });
 
-  define('paused', true);
-  define('readyState', 4);
-  define('videoWidth', 1920);
-  define('videoHeight', 1080);
-  define('currentTime', 0);
-  define('duration', 0);
-  define('buffered', range(0));
-  define('seekable', range(0));
-  define('textTracks', tracks);
+  define("paused", true);
+  define("readyState", 4);
+  define("videoWidth", 1920);
+  define("videoHeight", 1080);
+  define("currentTime", 0);
+  define("duration", 0);
+  define("buffered", range(0));
+  define("seekable", range(0));
+  define("textTracks", tracks);
 
   define(
-    'requestVideoFrameCallback',
+    "requestVideoFrameCallback",
     (callback: (now: number, metadata: { mediaTime: number }) => void) => {
       frameCallbacks.push(callback);
 
@@ -76,10 +76,10 @@ const fakeMediaElement = (element: HTMLElement): FakeMediaControls => {
     },
   );
 
-  define('cancelVideoFrameCallback', () => undefined);
+  define("cancelVideoFrameCallback", () => undefined);
 
-  define('requestPictureInPicture', () => {
-    Object.defineProperty(document, 'pictureInPictureElement', {
+  define("requestPictureInPicture", () => {
+    Object.defineProperty(document, "pictureInPictureElement", {
       configurable: true,
       writable: true,
       value: element,
@@ -88,23 +88,23 @@ const fakeMediaElement = (element: HTMLElement): FakeMediaControls => {
     return Promise.resolve({});
   });
 
-  Object.defineProperty(document, 'pictureInPictureEnabled', {
+  Object.defineProperty(document, "pictureInPictureEnabled", {
     configurable: true,
     writable: true,
     value: true,
   });
 
-  Object.defineProperty(document, 'pictureInPictureElement', {
+  Object.defineProperty(document, "pictureInPictureElement", {
     configurable: true,
     writable: true,
     value: null,
   });
 
-  Object.defineProperty(document, 'exitPictureInPicture', {
+  Object.defineProperty(document, "exitPictureInPicture", {
     configurable: true,
     writable: true,
     value: () => {
-      Object.defineProperty(document, 'pictureInPictureElement', {
+      Object.defineProperty(document, "pictureInPictureElement", {
         configurable: true,
         writable: true,
         value: null,
@@ -117,21 +117,21 @@ const fakeMediaElement = (element: HTMLElement): FakeMediaControls => {
   return {
     loaded: ({ seekableTo, bufferedTo, duration }) => {
       if (duration !== undefined) {
-        define('duration', duration);
+        define("duration", duration);
       }
 
       if (seekableTo !== undefined) {
-        define('seekable', range(seekableTo));
+        define("seekable", range(seekableTo));
       }
 
       if (bufferedTo !== undefined) {
-        define('buffered', range(bufferedTo));
+        define("buffered", range(bufferedTo));
       }
 
-      element.dispatchEvent(new Event('progress'));
+      element.dispatchEvent(new Event("progress"));
     },
 
-    addTextTrack: ({ mode = 'showing', cues = [] } = {}) => {
+    addTextTrack: ({ mode = "showing", cues = [] } = {}) => {
       const track = { mode, cues };
 
       tracks.push(track);
@@ -146,7 +146,7 @@ const fakeMediaElement = (element: HTMLElement): FakeMediaControls => {
     },
 
     popOut: () => {
-      Object.defineProperty(document, 'pictureInPictureElement', {
+      Object.defineProperty(document, "pictureInPictureElement", {
         configurable: true,
         writable: true,
         value: element,
@@ -154,7 +154,7 @@ const fakeMediaElement = (element: HTMLElement): FakeMediaControls => {
     },
 
     popBack: () => {
-      Object.defineProperty(document, 'pictureInPictureElement', {
+      Object.defineProperty(document, "pictureInPictureElement", {
         configurable: true,
         writable: true,
         value: null,
@@ -162,12 +162,12 @@ const fakeMediaElement = (element: HTMLElement): FakeMediaControls => {
     },
 
     playTo: (seconds) => {
-      define('currentTime', seconds);
-      element.dispatchEvent(new Event('timeupdate'));
+      define("currentTime", seconds);
+      element.dispatchEvent(new Event("timeupdate"));
     },
 
     stop: () => {
-      element.dispatchEvent(new Event('ended'));
+      element.dispatchEvent(new Event("ended"));
     },
   };
 };

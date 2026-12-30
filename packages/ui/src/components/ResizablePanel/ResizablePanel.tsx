@@ -1,17 +1,17 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { KeyboardEvent, PointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
 import {
   animate,
   useMotionValue,
   useMotionValueEvent,
   useReducedMotionConfig,
   useSpring,
-} from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { VALENCE_TOKENS } from '@ValenceUI/tokens';
-import { drawStroke } from './drawStroke';
-import { rubberBand } from './rubberBand';
-import type { ResizablePanelProps, ResizePhase } from './ResizablePanel.types';
+} from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import { VALENCE_TOKENS } from "@ValenceUI/tokens";
+import { drawStroke } from "./drawStroke";
+import { rubberBand } from "./rubberBand";
+import type { ResizablePanelProps, ResizePhase } from "./ResizablePanel.types";
 
 const STEP = 16;
 const PRESS_SLOP = 4;
@@ -22,7 +22,7 @@ const BEND_PER_SPEED = 0.012;
 const STILL_AFTER_MS = 60;
 const DRAGGED = { length: 92, thickness: 4 };
 const LET_GO = { length: 110, thickness: 2 };
-const SPRING_BACK = { type: 'spring', stiffness: 380, damping: 30 } as const;
+const SPRING_BACK = { type: "spring", stiffness: 380, damping: 30 } as const;
 const BEND_SPRING = { stiffness: 520, damping: 14, mass: 0.6 };
 
 /**
@@ -59,7 +59,7 @@ const ResizablePanel = ({
   defaultWidth,
   minWidth,
   maxWidth,
-  edge = 'start',
+  edge = "start",
   isDisabled = false,
   canFold = false,
   children,
@@ -68,7 +68,7 @@ const ResizablePanel = ({
 }: ResizablePanelProps) => {
   const isStill = useReducedMotionConfig() === true;
   const width = useMotionValue(defaultWidth);
-  const outward = edge === 'start' ? -1 : 1;
+  const outward = edge === "start" ? -1 : 1;
   const bendTarget = useMotionValue(0);
   const bend = useSpring(bendTarget, BEND_SPRING);
   const length = useMotionValue(DRAGGED.length);
@@ -80,7 +80,7 @@ const ResizablePanel = ({
   const held = useRef<{ x: number; width: number; lastX: number; lastTime: number } | null>(null);
   const stillTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const gesture = useRef(0);
-  const [phase, setPhase] = useState<ResizePhase>('resting');
+  const [phase, setPhase] = useState<ResizePhase>("resting");
   const [foldedFrom, setFoldedFrom] = useState<number | null>(null);
   const [heldWidth, setHeldWidth] = useState<number | null>(null);
   const foldTurn = useRef(0);
@@ -90,7 +90,7 @@ const ResizablePanel = ({
 
   const paint = () => {
     const canvas = canvasRef.current;
-    const pen = canvas?.getContext('2d') ?? null;
+    const pen = canvas?.getContext("2d") ?? null;
 
     if (canvas === null || pen === null) {
       return;
@@ -114,22 +114,22 @@ const ResizablePanel = ({
     });
   };
 
-  useMotionValueEvent(bend, 'change', paint);
-  useMotionValueEvent(length, 'change', paint);
-  useMotionValueEvent(thickness, 'change', paint);
-  useMotionValueEvent(opacity, 'change', paint);
+  useMotionValueEvent(bend, "change", paint);
+  useMotionValueEvent(length, "change", paint);
+  useMotionValueEvent(thickness, "change", paint);
+  useMotionValueEvent(opacity, "change", paint);
 
   const showWidth = (next: number) => {
-    panelRef.current?.style.setProperty('--panel-width', `${next.toString()}px`);
+    panelRef.current?.style.setProperty("--panel-width", `${next.toString()}px`);
   };
 
   useLayoutEffect(() => {
-    panelRef.current?.style.setProperty('--panel-width', `${width.get().toString()}px`);
+    panelRef.current?.style.setProperty("--panel-width", `${width.get().toString()}px`);
   }, [width]);
 
-  useMotionValueEvent(width, 'change', (next) => {
+  useMotionValueEvent(width, "change", (next) => {
     showWidth(next);
-    edgeRef.current?.setAttribute('aria-valuenow', settle(next).toString());
+    edgeRef.current?.setAttribute("aria-valuenow", settle(next).toString());
   });
 
   useEffect(
@@ -210,7 +210,7 @@ const ResizablePanel = ({
     length.jump(DRAGGED.length);
     thickness.jump(DRAGGED.thickness);
     void animate(opacity, 1, { duration: isStill ? 0 : VALENCE_TOKENS.duration.fast });
-    setPhase('dragging');
+    setPhase("dragging");
   };
 
   const pull = (event: PointerEvent<HTMLDivElement>) => {
@@ -250,7 +250,7 @@ const ResizablePanel = ({
 
     const moved = event.clientX - hold.x;
 
-    if (canFold && event.type === 'pointerup' && Math.abs(moved) < PRESS_SLOP) {
+    if (canFold && event.type === "pointerup" && Math.abs(moved) < PRESS_SLOP) {
       width.set(hold.width);
       fold();
     } else if (canFold && hold.width + moved * outward < minWidth - FOLD_PAST) {
@@ -262,7 +262,7 @@ const ResizablePanel = ({
       goTo(width.get());
     }
 
-    setPhase('settling');
+    setPhase("settling");
 
     const thisGesture = gesture.current;
     const fade = { duration: isStill ? 0 : VALENCE_TOKENS.duration.normal };
@@ -279,7 +279,7 @@ const ResizablePanel = ({
       )
       .then(() => {
         if (gesture.current === thisGesture) {
-          setPhase('resting');
+          setPhase("resting");
         }
       });
   };
@@ -293,7 +293,7 @@ const ResizablePanel = ({
     };
     const next = moves[event.key];
 
-    if (canFold && (event.key === 'Enter' || event.key === ' ')) {
+    if (canFold && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
       fold();
 
@@ -309,8 +309,8 @@ const ResizablePanel = ({
   return (
     <div
       ref={panelRef}
-      {...(phase === 'resting' ? {} : { 'data-resizing': '' })}
-      className={cn('relative w-[var(--panel-width)] shrink-0', className)}
+      {...(phase === "resting" ? {} : { "data-resizing": "" })}
+      className={cn("relative w-[var(--panel-width)] shrink-0", className)}
     >
       {canFold ? (
         <div inert={isFolded} className="h-full min-w-0 overflow-hidden">
@@ -341,16 +341,16 @@ const ResizablePanel = ({
         onKeyDown={press}
         hidden={isDisabled}
         className={cn(
-          'group absolute inset-y-0 z-20 flex w-4 cursor-col-resize touch-none items-center justify-center outline-none select-none',
-          edge === 'start' ? (isFolded ? 'start-0' : '-start-2') : isFolded ? 'end-0' : '-end-2',
+          "group absolute inset-y-0 z-20 flex w-4 cursor-col-resize touch-none items-center justify-center outline-none select-none",
+          edge === "start" ? (isFolded ? "start-0" : "-start-2") : isFolded ? "end-0" : "-end-2",
         )}
       >
         <span
           aria-hidden
           className={cn(
-            'h-[76px] w-3.5 rounded-full bg-text-muted/45 opacity-0 ring-2 ring-[var(--card-face)]',
-            'transition-opacity duration-150 ease-out motion-reduce:transition-none',
-            phase === 'resting' ? 'group-hover:opacity-100 group-focus-visible:opacity-100' : '',
+            "h-[76px] w-3.5 rounded-full bg-text-muted/45 opacity-0 ring-2 ring-[var(--card-face)]",
+            "transition-opacity duration-150 ease-out motion-reduce:transition-none",
+            phase === "resting" ? "group-hover:opacity-100 group-focus-visible:opacity-100" : "",
           )}
         />
 
@@ -364,6 +364,6 @@ const ResizablePanel = ({
   );
 };
 
-ResizablePanel.displayName = 'ResizablePanel';
+ResizablePanel.displayName = "ResizablePanel";
 
 export { ResizablePanel };

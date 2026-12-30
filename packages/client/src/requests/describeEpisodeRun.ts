@@ -1,4 +1,4 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 /**
  * A run of episodes by the catalogue's season and episode: one, such as S01E13, or the first and
@@ -9,20 +9,20 @@ import { t } from '@ValenceI18n/t';
  */
 const describeEpisodeRun = (places: readonly { season: number; episode: number }[]): string => {
   const codeOf = (place: { season: number; episode: number }) =>
-    t('common.searchWhatEpisode', {
-      season: place.season.toString().padStart(2, '0'),
-      episode: place.episode.toString().padStart(2, '0'),
+    t("common.searchWhatEpisode", {
+      season: place.season.toString().padStart(2, "0"),
+      episode: place.episode.toString().padStart(2, "0"),
     });
   const [first] = places;
   const last = places.at(-1);
 
   if (first === undefined || last === undefined) {
-    return '';
+    return "";
   }
 
   return places.length === 1
     ? codeOf(first)
-    : t('client.requests.describeAnimeReading.fromTo', {
+    : t("client.requests.describeAnimeReading.fromTo", {
         first: codeOf(first),
         last: codeOf(last),
       });

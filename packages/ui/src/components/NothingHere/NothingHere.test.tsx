@@ -1,32 +1,32 @@
-import { render, screen } from '@testing-library/react';
-import { FolderOpen as FolderOpenIcon } from '@keyline-icons/react';
-import { describe, expect, it } from 'vitest';
-import { NothingHere } from './NothingHere';
+import { render, screen } from "@testing-library/react";
+import { FolderOpen as FolderOpenIcon } from "@keyline-icons/react";
+import { describe, expect, it } from "vitest";
+import { NothingHere } from "./NothingHere";
 
-describe('NothingHere', () => {
-  it('says what is missing as a heading, so a screen reader has somewhere to land', () => {
+describe("NothingHere", () => {
+  it("says what is missing as a heading, so a screen reader has somewhere to land", () => {
     render(<NothingHere of={FolderOpenIcon} title="No libraries yet" detail="Add one." />);
 
-    expect(screen.getByRole('heading', { name: 'No libraries yet' })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "No libraries yet" })).toBeInTheDocument();
   });
 
-  it('says why, rather than only that', () => {
+  it("says why, rather than only that", () => {
     render(
       <NothingHere of={FolderOpenIcon} title="No libraries yet" detail="Point one at a folder." />,
     );
 
-    expect(screen.getByText('Point one at a folder.')).toBeInTheDocument();
+    expect(screen.getByText("Point one at a folder.")).toBeInTheDocument();
   });
 
-  it('draws nothing to press where there is nothing to be done', () => {
+  it("draws nothing to press where there is nothing to be done", () => {
     render(
       <NothingHere of={FolderOpenIcon} title="Nothing kept" detail="The heart puts it here." />,
     );
 
-    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
-  it('draws what it was given to press', () => {
+  it("draws what it was given to press", () => {
     render(
       <NothingHere
         of={FolderOpenIcon}
@@ -36,18 +36,18 @@ describe('NothingHere', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: 'Add a library' })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add a library" })).toBeInTheDocument();
   });
 
-  it('takes the page only when asked to, since most of these sit under a heading', () => {
+  it("takes the page only when asked to, since most of these sit under a heading", () => {
     const { container, rerender } = render(
       <NothingHere of={FolderOpenIcon} title="Nothing" detail="Nothing." />,
     );
 
-    expect(container.firstElementChild?.className).toContain('py-24');
+    expect(container.firstElementChild?.className).toContain("py-24");
 
     rerender(<NothingHere of={FolderOpenIcon} title="Nothing" detail="Nothing." fills />);
 
-    expect(container.firstElementChild?.className).toContain('min-h-[70vh]');
+    expect(container.firstElementChild?.className).toContain("min-h-[70vh]");
   });
 });

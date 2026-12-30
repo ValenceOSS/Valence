@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
-import { useGlide } from '@ValenceLabs/core/components/Sidebar/useGlide';
-import type { SlidingListProps } from './SlidingList.types';
+import { useRef, useState } from "react";
+import { useGlide } from "@ValenceLabs/core/components/Sidebar/useGlide";
+import type { SlidingListProps } from "./SlidingList.types";
 
 /**
  * A list of rows inside a dialog's panel — episodes, chapters — with one highlight that glides from
@@ -16,18 +16,18 @@ import type { SlidingListProps } from './SlidingList.types';
 const SlidingList = <Item,>({ items, keyOf, renderItem, label }: SlidingListProps<Item>) => {
   const list = useRef<HTMLUListElement>(null);
   const [lit, setLit] = useState<string | null>(null);
-  const { mark } = useGlide(list, lit ?? '');
+  const { mark } = useGlide(list, lit ?? "");
 
   return (
     <ul
       ref={list}
-      {...(label === undefined ? {} : { 'aria-label': label })}
+      {...(label === undefined ? {} : { "aria-label": label })}
       className="relative -mx-2 flex flex-col"
       onPointerMove={(event) => {
         const item =
-          event.target instanceof Element ? event.target.closest('[data-highlight]') : null;
+          event.target instanceof Element ? event.target.closest("[data-highlight]") : null;
 
-        setLit(item?.getAttribute('data-highlight') ?? null);
+        setLit(item?.getAttribute("data-highlight") ?? null);
       }}
       onPointerLeave={() => {
         setLit(null);
@@ -57,6 +57,6 @@ const SlidingList = <Item,>({ items, keyOf, renderItem, label }: SlidingListProp
   );
 };
 
-SlidingList.displayName = 'SlidingList';
+SlidingList.displayName = "SlidingList";
 
 export { SlidingList };

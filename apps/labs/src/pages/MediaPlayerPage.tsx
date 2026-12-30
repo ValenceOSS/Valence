@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { Record } from '@keyline-icons/react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { MediaPlayer } from '@ValenceLabs/core/components/MediaPlayer/MediaPlayer';
+import { useState } from "react";
+import { Record } from "@keyline-icons/react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { MediaPlayer } from "@ValenceLabs/core/components/MediaPlayer/MediaPlayer";
 
 const MINUTE_MS = 60_000;
 
@@ -28,7 +28,7 @@ const LiveChannel = () => {
           size="lg"
           shape="pill"
           icon={Record}
-          label={isRecording ? 'Stop recording' : 'Record'}
+          label={isRecording ? "Stop recording" : "Record"}
           pressed={isRecording}
           onClick={() => {
             setIsRecording((was) => !was);
@@ -38,7 +38,7 @@ const LiveChannel = () => {
     />
   );
 };
-LiveChannel.displayName = 'LiveChannel';
+LiveChannel.displayName = "LiveChannel";
 
 const MediaPlayerPage = () => (
   <Section
@@ -58,6 +58,6 @@ const MediaPlayerPage = () => (
     </Demo>
   </Section>
 );
-MediaPlayerPage.displayName = 'MediaPlayerPage';
+MediaPlayerPage.displayName = "MediaPlayerPage";
 
 export { MediaPlayerPage };

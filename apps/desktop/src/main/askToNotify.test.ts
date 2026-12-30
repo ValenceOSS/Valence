@@ -1,10 +1,10 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const isSupported = vi.fn(() => true);
 
-vi.mock('electron', () => ({ Notification: { isSupported } }));
+vi.mock("electron", () => ({ Notification: { isSupported } }));
 
-const { askToNotify } = await import('./askToNotify');
+const { askToNotify } = await import("./askToNotify");
 
 const REAL_PLATFORM = process.platform;
 
@@ -14,7 +14,7 @@ const REAL_PLATFORM = process.platform;
  * @param platform - The system.
  */
 const runningOn = (platform: NodeJS.Platform): void => {
-  Object.defineProperty(process, 'platform', { value: platform, configurable: true });
+  Object.defineProperty(process, "platform", { value: platform, configurable: true });
 };
 
 beforeEach(() => {
@@ -25,17 +25,17 @@ afterEach(() => {
   runningOn(REAL_PLATFORM);
 });
 
-describe('askToNotify', () => {
-  it('gets notifications ready on macOS, which is what has it ask', () => {
-    runningOn('darwin');
+describe("askToNotify", () => {
+  it("gets notifications ready on macOS, which is what has it ask", () => {
+    runningOn("darwin");
 
     askToNotify();
 
     expect(isSupported).toHaveBeenCalledOnce();
   });
 
-  it('leaves other systems alone', () => {
-    runningOn('win32');
+  it("leaves other systems alone", () => {
+    runningOn("win32");
 
     askToNotify();
 

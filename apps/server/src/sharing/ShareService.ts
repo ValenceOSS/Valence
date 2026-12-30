@@ -4,7 +4,7 @@ import type {
   NewShare,
   Share,
   ShareKind,
-} from '@ValenceContracts/schemas/Share';
+} from "@ValenceContracts/schemas/Share";
 
 type ResolvedShare = {
   id: string;

@@ -1,13 +1,13 @@
-import { and, not, notInArray } from 'drizzle-orm';
-import { mediaItem } from '#dialect/Schema';
-import type { SQL } from 'drizzle-orm';
-import { hiddenByViewer } from '@ValenceServer/visibility/hiddenByViewer';
-import { reachableByViewer } from '@ValenceServer/visibility/reachableByViewer';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { fromLinkedServersOnly } from '@ValenceServer/visibility/fromLinkedServersOnly';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { notStreamed } from '@ValenceServer/visibility/notStreamed';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { and, not, notInArray } from "drizzle-orm";
+import { mediaItem } from "#dialect/Schema";
+import type { SQL } from "drizzle-orm";
+import { hiddenByViewer } from "@ValenceServer/visibility/hiddenByViewer";
+import { reachableByViewer } from "@ValenceServer/visibility/reachableByViewer";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { fromLinkedServersOnly } from "@ValenceServer/visibility/fromLinkedServersOnly";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { notStreamed } from "@ValenceServer/visibility/notStreamed";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**
  * What a viewer should be shown: everything their account may reach, less whatever they have hidden
@@ -41,12 +41,12 @@ const visibleToViewer = (
 ): SQL | undefined => {
   const hiding = includesHidden ? undefined : hiddenByViewer(db, viewer);
 
-  const locked = viewer.kind === 'account' ? (viewer.lockedLibraries ?? []) : [];
+  const locked = viewer.kind === "account" ? (viewer.lockedLibraries ?? []) : [];
 
   return and(
     isStillThere(),
-    includesStreamed ? undefined : notStreamed(db, 'item'),
-    viewer.kind === 'server' ? undefined : fromLinkedServersOnly(db, 'item'),
+    includesStreamed ? undefined : notStreamed(db, "item"),
+    viewer.kind === "server" ? undefined : fromLinkedServersOnly(db, "item"),
     reachableByViewer(db, viewer),
     hiding === undefined ? undefined : not(hiding),
     locked.length === 0 ? undefined : notInArray(mediaItem.libraryId, [...locked]),

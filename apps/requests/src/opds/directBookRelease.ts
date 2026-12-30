@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
+import { createHash } from "node:crypto";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
 
 const EBOOK_CATEGORY = 7020;
 
@@ -26,15 +26,15 @@ type DirectBook = {
  * @returns The release.
  */
 const directBookRelease = (book: DirectBook, indexer: { id: string; name: string }): Release => {
-  const by = book.authors.length === 0 ? '' : ` - ${book.authors.join(', ')}`;
+  const by = book.authors.length === 0 ? "" : ` - ${book.authors.join(", ")}`;
   const published = book.publishedAt === null ? null : new Date(book.publishedAt);
 
   return {
-    id: createHash('sha256').update(`${indexer.id}:${book.key}`).digest('hex').slice(0, 32),
+    id: createHash("sha256").update(`${indexer.id}:${book.key}`).digest("hex").slice(0, 32),
     title: `${book.title}${by} [${book.label}]`,
     indexerId: indexer.id,
     indexerName: indexer.name,
-    protocol: 'direct',
+    protocol: "direct",
     sizeBytes: book.sizeBytes,
     seeders: null,
     leechers: null,

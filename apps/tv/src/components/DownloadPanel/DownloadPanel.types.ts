@@ -1,4 +1,4 @@
-import type { RequestProgress } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { RequestProgress } from "@ValenceContracts/schemas/CatalogueTitle";
 
 type DownloadPanelProps = {
   label: string;

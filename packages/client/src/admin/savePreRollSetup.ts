@@ -1,5 +1,5 @@
-import { PreRollSetupSchema } from '@ValenceContracts/schemas/PreRoll';
-import type { PreRollChange, PreRollSetup } from '@ValenceContracts/schemas/PreRoll';
+import { PreRollSetupSchema } from "@ValenceContracts/schemas/PreRoll";
+import type { PreRollChange, PreRollSetup } from "@ValenceContracts/schemas/PreRoll";
 
 /**
  * Changes whether a clip plays before films and episodes, and where the clips are kept.
@@ -8,10 +8,10 @@ import type { PreRollChange, PreRollSetup } from '@ValenceContracts/schemas/PreR
  * @returns The setup as saved, or nothing where the server would not take it.
  */
 const savePreRollSetup = async (change: PreRollChange): Promise<PreRollSetup | null> => {
-  const response = await fetch('/api/admin/pre-roll', {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/pre-roll", {
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(change),
   }).catch(() => null);
 

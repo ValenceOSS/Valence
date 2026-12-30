@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { Tv } from '@keyline-icons/react-native/fill';
-import { useVideoDevices } from '@ValenceClient/video/useVideoDevices';
-import { APlayOnSheet } from '@ValenceMobile/components/APlayOnSheet/APlayOnSheet';
-import { AWideButton } from '@ValenceMobile/components/AWideButton/AWideButton';
-import { playOnTelevision } from '@ValenceMobile/playback/playOnTelevision';
-import type { APlayOnATelevisionProps } from './APlayOnATelevision.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Tv } from "@keyline-icons/react-native/fill";
+import { useVideoDevices } from "@ValenceClient/video/useVideoDevices";
+import { APlayOnSheet } from "@ValenceMobile/components/APlayOnSheet/APlayOnSheet";
+import { AWideButton } from "@ValenceMobile/components/AWideButton/AWideButton";
+import { playOnTelevision } from "@ValenceMobile/playback/playOnTelevision";
+import type { APlayOnATelevisionProps } from "./APlayOnATelevision.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A wide button beneath the way to watch a title that plays it on this person's television instead,
@@ -18,7 +18,7 @@ import { t } from '@ValenceI18n/t';
  * @param onSent - Told once the title is on its way to a television, to bring up its remote.
  */
 const APlayOnATelevision = ({ media, startSeconds, onSent }: APlayOnATelevisionProps) => {
-  const televisions = useVideoDevices().filter((device) => device.kind === 'tv');
+  const televisions = useVideoDevices().filter((device) => device.kind === "tv");
   const [isChoosing, setIsChoosing] = useState(false);
   const [only] = televisions;
 
@@ -30,8 +30,8 @@ const APlayOnATelevision = ({ media, startSeconds, onSent }: APlayOnATelevisionP
     return (
       <AWideButton
         icon={Tv}
-        says={t('common.playOnLabel', { label: only.label })}
-        label={t('common.playOnLabel', { label: only.label })}
+        says={t("common.playOnLabel", { label: only.label })}
+        label={t("common.playOnLabel", { label: only.label })}
         onPress={() => {
           playOnTelevision(only, media.id, startSeconds);
           onSent();
@@ -44,8 +44,8 @@ const APlayOnATelevision = ({ media, startSeconds, onSent }: APlayOnATelevisionP
     <>
       <AWideButton
         icon={Tv}
-        says={t('common.playOnTV')}
-        label={t('common.playOnTV')}
+        says={t("common.playOnTV")}
+        label={t("common.playOnTV")}
         onPress={() => {
           setIsChoosing(true);
         }}
@@ -63,6 +63,6 @@ const APlayOnATelevision = ({ media, startSeconds, onSent }: APlayOnATelevisionP
   );
 };
 
-APlayOnATelevision.displayName = 'APlayOnATelevision';
+APlayOnATelevision.displayName = "APlayOnATelevision";
 
 export { APlayOnATelevision };

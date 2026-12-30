@@ -1,6 +1,6 @@
-import type { LinkPerson } from './LinkPerson';
-import type { LinkService } from './LinkService';
-import type { LinkSharingStore } from './LinkSharingStore';
+import type { LinkPerson } from "./LinkPerson";
+import type { LinkService } from "./LinkService";
+import type { LinkSharingStore } from "./LinkSharingStore";
 
 /**
  * Signs a request to a linked server as one of this server's people, or as the server itself where

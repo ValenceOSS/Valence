@@ -1,8 +1,8 @@
-import { useMemo } from 'react';
-import { useQueries, useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import type { WallTitle } from './PosterWall.types';
+import { useMemo } from "react";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import type { WallTitle } from "./PosterWall.types";
 
 /**
  * Where a title falls in an order that holds for one seed and changes with the next.
@@ -25,18 +25,18 @@ const useWallTitles = (seed: number) => {
   const libraries = useQuery(libraryQueries.all());
   const filmLibraries = useMemo(
     () =>
-      (libraries.data ?? []).filter((one) => one.kind === 'movies').map((library) => library.id),
+      (libraries.data ?? []).filter((one) => one.kind === "movies").map((library) => library.id),
     [libraries.data],
   );
   const showLibraries = useMemo(
     () =>
       (libraries.data ?? [])
-        .filter((one) => one.kind === 'shows' || one.kind === 'anime')
+        .filter((one) => one.kind === "shows" || one.kind === "anime")
         .map((library) => library.id),
     [libraries.data],
   );
 
-  const films = useQuery(libraryQueries.everything(filmLibraries, { kind: 'films' }));
+  const films = useQuery(libraryQueries.everything(filmLibraries, { kind: "films" }));
   const shows = useQueries({
     queries: showLibraries.map((id) => libraryQueries.shows(id)),
     combine: (answers) => ({
@@ -50,19 +50,19 @@ const useWallTitles = (seed: number) => {
       .filter((film) => (film.extraKind ?? null) === null && (film.parentId ?? null) === null)
       .map((film) => ({
         key: `film:${film.id}`,
-        kind: 'film',
+        kind: "film",
         id: film.id,
         title: film.title,
         year: film.year,
-        poster: film.hasPoster ? artworkUrl(film.id, 'poster', { size: 'small' }) : null,
+        poster: film.hasPoster ? artworkUrl(film.id, "poster", { size: "small" }) : null,
       }));
     const showTitles: WallTitle[] = shows.found.map((show) => ({
       key: `show:${show.id}`,
-      kind: 'show',
+      kind: "show",
       id: show.id,
       title: show.title,
       year: show.year ?? null,
-      poster: artworkUrl(show.coverMediaId, 'poster', { isOfTitle: true, size: 'small' }),
+      poster: artworkUrl(show.coverMediaId, "poster", { isOfTitle: true, size: "small" }),
     }));
 
     return [...filmTitles, ...showTitles].toSorted(

@@ -1,6 +1,6 @@
-import { resolve } from 'node:path';
-import { isUnderAny } from '@ValenceServer/library/isUnderAny';
-import type { Library } from '@ValenceContracts/schemas/Library';
+import { resolve } from "node:path";
+import { isUnderAny } from "@ValenceServer/library/isUnderAny";
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 /**
  * The library a path sits in, where it sits in one — the deepest, where one library's folder is

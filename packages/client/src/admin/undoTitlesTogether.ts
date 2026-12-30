@@ -1,11 +1,11 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { BulkTitleUndoOutcomeSchema } from '@ValenceContracts/schemas/BulkTitleEdit';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { BulkTitleUndoOutcomeSchema } from "@ValenceContracts/schemas/BulkTitleEdit";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type {
   BulkTitleUndoOutcome,
   BulkTitleUndoRequest,
-} from '@ValenceContracts/schemas/BulkTitleEdit';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/BulkTitleEdit";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Undoes a change made to many titles, every one of them or none.
@@ -18,9 +18,9 @@ import { t } from '@ValenceI18n/t';
 const undoTitlesTogether = async (request: BulkTitleUndoRequest): Promise<BulkTitleUndoOutcome> =>
   BulkTitleUndoOutcomeSchema.parse(
     await changeOnServer(
-      '/api/admin/titles/bulk/undo',
-      { method: 'POST', json: JsonValueSchema.parse(request) },
-      t('client.admin.undoTitlesTogether.theChangeCouldNotBeUndone'),
+      "/api/admin/titles/bulk/undo",
+      { method: "POST", json: JsonValueSchema.parse(request) },
+      t("client.admin.undoTitlesTogether.theChangeCouldNotBeUndone"),
     ),
   );
 

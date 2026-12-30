@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { LoadingBarProps } from './LoadingBar.types';
+import { useEffect, useState } from "react";
+import { Animated, Easing, StyleSheet, View } from "react-native";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { LoadingBarProps } from "./LoadingBar.types";
 
 const WIDE = 240;
 
@@ -62,14 +62,14 @@ const LoadingBar = ({ isStill }: LoadingBarProps) => {
   );
 };
 
-LoadingBar.displayName = 'LoadingBar';
+LoadingBar.displayName = "LoadingBar";
 
 const styles = StyleSheet.create({
   track: {
     width: WIDE,
     height: 4,
     borderRadius: 2,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.muted,
   },
   piece: { width: PIECE, height: 4, borderRadius: 2, backgroundColor: tokens.colours.text },

@@ -1,8 +1,8 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { colourName } from '@ValenceClient/profiles/colourName';
-import { t } from '@ValenceI18n/t';
-import { theDrawnRoot } from '@ValenceMobile/testing/theDrawnRoot';
-import { AColourGroup } from './AColourGroup';
+import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { colourName } from "@ValenceClient/profiles/colourName";
+import { t } from "@ValenceI18n/t";
+import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
+import { AColourGroup } from "./AColourGroup";
 
 /**
  * Lays the ready colours out across a card as wide as a phone's, as they wait to be before drawing.
@@ -13,68 +13,68 @@ const layTheSwatchesOut = async () => {
   );
 
   if (row === undefined) {
-    throw new Error('No row of colours waits to be laid out.');
+    throw new Error("No row of colours waits to be laid out.");
   }
 
-  await fireEvent(row, 'layout', {
+  await fireEvent(row, "layout", {
     nativeEvent: { layout: { x: 0, y: 0, width: 330, height: 120 } },
   });
 };
 
-describe('AColourGroup', () => {
-  it('is headed by what it chooses', async () => {
+describe("AColourGroup", () => {
+  it("is headed by what it chooses", async () => {
     await render(<AColourGroup value="#e8503a" onChoose={jest.fn()} />);
 
-    expect(screen.getByText(t('common.colour'))).toBeTruthy();
+    expect(screen.getByText(t("common.colour"))).toBeTruthy();
   });
 
-  it('marks the ready colour chosen, and not the picker', async () => {
+  it("marks the ready colour chosen, and not the picker", async () => {
     await render(<AColourGroup value="#E8503A" onChoose={jest.fn()} />);
     await layTheSwatchesOut();
 
-    expect(screen.getByRole('button', { name: colourName('#e8503a') })).toBeSelected();
+    expect(screen.getByRole("button", { name: colourName("#e8503a") })).toBeSelected();
     expect(
-      screen.getByRole('button', { name: t('screens.colourChoice.customColour') }),
+      screen.getByRole("button", { name: t("screens.colourChoice.customColour") }),
     ).not.toBeSelected();
   });
 
-  it('passes a ready colour on as soon as it is pressed', async () => {
+  it("passes a ready colour on as soon as it is pressed", async () => {
     const onChoose = jest.fn();
 
     await render(<AColourGroup value="#e8503a" onChoose={onChoose} />);
     await layTheSwatchesOut();
-    await fireEvent.press(screen.getByRole('button', { name: colourName('#3ac47d') }));
+    await fireEvent.press(screen.getByRole("button", { name: colourName("#3ac47d") }));
 
-    expect(onChoose).toHaveBeenCalledWith('#3ac47d');
+    expect(onChoose).toHaveBeenCalledWith("#3ac47d");
   });
 
-  it('marks the picker chosen for a colour of its own', async () => {
+  it("marks the picker chosen for a colour of its own", async () => {
     await render(<AColourGroup value="#123456" onChoose={jest.fn()} />);
 
     expect(
-      screen.getByRole('button', { name: t('screens.colourChoice.customColour') }),
+      screen.getByRole("button", { name: t("screens.colourChoice.customColour") }),
     ).toBeSelected();
   });
 
-  it('passes on a colour from the picker only once it has stayed put, and only the last', async () => {
+  it("passes on a colour from the picker only once it has stayed put, and only the last", async () => {
     const onChoose = jest.fn();
 
     await render(<AColourGroup value="#123456" onChoose={onChoose} />);
     await fireEvent.press(
-      screen.getByRole('button', { name: t('screens.colourChoice.customColour') }),
+      screen.getByRole("button", { name: t("screens.colourChoice.customColour") }),
     );
-    await fireEvent.changeText(screen.getByDisplayValue('#123456'), '#223344');
-    await fireEvent.changeText(screen.getByDisplayValue('#223344'), '#334455');
+    await fireEvent.changeText(screen.getByDisplayValue("#123456"), "#223344");
+    await fireEvent.changeText(screen.getByDisplayValue("#223344"), "#334455");
 
     expect(onChoose).not.toHaveBeenCalled();
 
     await waitFor(() => {
-      expect(onChoose).toHaveBeenCalledWith('#334455');
+      expect(onChoose).toHaveBeenCalledWith("#334455");
     });
     expect(onChoose).toHaveBeenCalledTimes(1);
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(AColourGroup.displayName).toBe('AColourGroup');
+  it("sets a display name so devtools can identify it", () => {
+    expect(AColourGroup.displayName).toBe("AColourGroup");
   });
 });

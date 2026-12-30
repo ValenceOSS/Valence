@@ -6,7 +6,7 @@
  * @param id - Its catalogue id.
  * @returns The address of its stream.
  */
-const catalogueTrailerStreamUrl = (kind: 'film' | 'series', id: string): string =>
+const catalogueTrailerStreamUrl = (kind: "film" | "series", id: string): string =>
   `/api/requests/catalogue/title/${kind}/${encodeURIComponent(id)}/trailer.m3u8`;
 
 export { catalogueTrailerStreamUrl };

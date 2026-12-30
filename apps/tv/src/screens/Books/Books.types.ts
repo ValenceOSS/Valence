@@ -1,6 +1,6 @@
-import type { View } from 'react-native';
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { BookSeries } from '@ValenceClient/books/gatherSeries';
+import type { View } from "react-native";
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { BookSeries } from "@ValenceClient/books/gatherSeries";
 
 type BooksProps = {
   libraryIds: readonly string[];

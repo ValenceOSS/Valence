@@ -7,7 +7,7 @@
  */
 const glassOf = (isDark: boolean): { band: string; edge: string } =>
   isDark
-    ? { band: 'rgba(255, 255, 255, 0.12)', edge: 'rgba(255, 255, 255, 0.32)' }
-    : { band: 'rgba(255, 255, 255, 0.55)', edge: 'rgba(255, 255, 255, 0.9)' };
+    ? { band: "rgba(255, 255, 255, 0.12)", edge: "rgba(255, 255, 255, 0.32)" }
+    : { band: "rgba(255, 255, 255, 0.55)", edge: "rgba(255, 255, 255, 0.9)" };
 
 export { glassOf };

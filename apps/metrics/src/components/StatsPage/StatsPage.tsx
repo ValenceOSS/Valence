@@ -1,7 +1,7 @@
-import { connection } from 'next/server';
-import { StatsDashboard } from '@ValenceMetrics/components/StatsDashboard/StatsDashboard';
-import { readDownloads } from '@ValenceMetrics/downloads/readDownloads';
-import { readCachedStats } from '@ValenceMetrics/stats/readCachedStats';
+import { connection } from "next/server";
+import { StatsDashboard } from "@ValenceMetrics/components/StatsDashboard/StatsDashboard";
+import { readDownloads } from "@ValenceMetrics/downloads/readDownloads";
+import { readCachedStats } from "@ValenceMetrics/stats/readCachedStats";
 
 /**
  * Reads the figures and the download counts as each visitor asks for the page, rather than once
@@ -15,6 +15,6 @@ const StatsPage = async () => {
   return <StatsDashboard stats={stats} downloads={downloads} />;
 };
 
-StatsPage.displayName = 'StatsPage';
+StatsPage.displayName = "StatsPage";
 
 export { StatsPage };

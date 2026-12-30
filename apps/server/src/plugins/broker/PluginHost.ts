@@ -12,11 +12,11 @@ import type {
   PlaylistContents,
   ProgressEntry,
   ViewingState,
-} from '@ValenceSDK/host/ValenceHost';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { App } from '@ValenceServer/music/apps/createAppListening';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { PanelPlace } from '@ValenceSDK/manifest/PanelPlace';
+} from "@ValenceSDK/host/ValenceHost";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { App } from "@ValenceServer/music/apps/createAppListening";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { PanelPlace } from "@ValenceSDK/manifest/PanelPlace";
 
 type PluginPerson = { id: string; name: string; accountId: string; isChild: boolean };
 
@@ -29,23 +29,23 @@ type PluginHost = {
     get: (mediaId: string, viewer: Viewer) => Promise<MediaRef | null>;
     search: (
       query: string,
-      kinds: readonly MediaRef['kind'][],
+      kinds: readonly MediaRef["kind"][],
       viewer: Viewer,
     ) => Promise<MediaRef[]>;
     findByExternalId: (
-      source: keyof MediaRef['externalIds'],
+      source: keyof MediaRef["externalIds"],
       id: string,
       viewer: Viewer,
     ) => Promise<MediaRef[]>;
     episodes: (seriesId: string, viewer: Viewer) => Promise<MediaRef[]>;
     list: (
-      ask: { kind: MediaRef['kind']; after: string | null; limit: number },
+      ask: { kind: MediaRef["kind"]; after: string | null; limit: number },
       viewer: Viewer,
     ) => Promise<LibraryPage>;
     children: (id: string, viewer: Viewer) => Promise<MediaRef[]>;
     details: (ids: readonly string[], viewer: Viewer) => Promise<MediaDetails[]>;
     sees: (
-      subject: { kind: Exclude<PanelPlace, 'playlist'>; id: string },
+      subject: { kind: Exclude<PanelPlace, "playlist">; id: string },
       viewer: Viewer,
     ) => Promise<boolean>;
   };
@@ -56,14 +56,14 @@ type PluginHost = {
     state: (profileId: string, mediaIds: readonly string[]) => Promise<ViewingState[]>;
     favourite: (viewer: Viewer, subject: MediaRef, isFavourite: boolean) => Promise<Kept>;
     rate: (viewer: Viewer, subject: MediaRef, stars: number | null) => Promise<Kept>;
-    favourites: (viewer: Viewer, kind: 'track' | 'artist') => Promise<string[]>;
+    favourites: (viewer: Viewer, kind: "track" | "artist") => Promise<string[]>;
   };
   requests: {
-    searchCatalogue: (query: string, kind: CatalogueHit['kind']) => Promise<CatalogueHit[]>;
+    searchCatalogue: (query: string, kind: CatalogueHit["kind"]) => Promise<CatalogueHit[]>;
     create: (
       profileId: string,
-      hit: Pick<CatalogueHit, 'catalogueId' | 'kind'>,
-    ) => Promise<{ status: 'made' | 'already' | 'refused' }>;
+      hit: Pick<CatalogueHit, "catalogueId" | "kind">,
+    ) => Promise<{ status: "made" | "already" | "refused" }>;
     missingAlbums: (
       profileId: string,
       playlistId: string,

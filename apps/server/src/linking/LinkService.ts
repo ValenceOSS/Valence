@@ -7,18 +7,18 @@ import type {
   PairAnswer,
   PairRequest,
   ServerIdentity,
-} from '@ValenceContracts/schemas/LinkedServer';
-import type { LinkTokenPerson, LinkTokenSigner } from './LinkTokenPerson';
+} from "@ValenceContracts/schemas/LinkedServer";
+import type { LinkTokenPerson, LinkTokenSigner } from "./LinkTokenPerson";
 
 type InviteRefusal =
-  | 'notAnInvite'
-  | 'itself'
-  | 'alreadyLinked'
-  | 'unreachable'
-  | 'notTheServerThatInvited'
-  | 'inviteSpent';
+  | "notAnInvite"
+  | "itself"
+  | "alreadyLinked"
+  | "unreachable"
+  | "notTheServerThatInvited"
+  | "inviteSpent";
 
-type PairRefusal = 'itself' | 'alreadyLinked' | 'inviteSpent';
+type PairRefusal = "itself" | "alreadyLinked" | "inviteSpent";
 
 type LinkService = {
   identity: () => Promise<LinkIdentity>;
@@ -40,14 +40,14 @@ type LinkService = {
   withdrawInvite: (id: string) => Promise<boolean>;
   useInvite: (
     invite: string,
-  ) => Promise<{ kind: 'used'; server: LinkedServer } | { kind: 'refused'; why: InviteRefusal }>;
+  ) => Promise<{ kind: "used"; server: LinkedServer } | { kind: "refused"; why: InviteRefusal }>;
   approve: (id: string) => Promise<LinkedServer | null>;
   refuse: (id: string) => Promise<LinkedServer | null>;
   check: (id: string) => Promise<LinkedServer | null>;
   unlink: (id: string) => Promise<boolean>;
   pair: (
     request: PairRequest,
-  ) => Promise<{ kind: 'paired'; answer: PairAnswer } | { kind: 'refused'; why: PairRefusal }>;
+  ) => Promise<{ kind: "paired"; answer: PairAnswer } | { kind: "refused"; why: PairRefusal }>;
   pairingState: (pairingId: string, token: string) => Promise<PairAnswer | null>;
   hearUnlinked: (token: string) => Promise<boolean>;
 };

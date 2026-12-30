@@ -1,9 +1,9 @@
-import { theTvsMusicPlayer, whenTheTvsMusicPlayerChanges } from '@ValenceTv/music/theTvsMusicAudio';
-import type { AudioPlayer } from 'expo-audio';
+import { theTvsMusicPlayer, whenTheTvsMusicPlayerChanges } from "@ValenceTv/music/theTvsMusicAudio";
+import type { AudioPlayer } from "expo-audio";
 
 const listeners = new Set<(frames: readonly number[]) => void>();
 
-let heard: { from: AudioPlayer; hearing: ReturnType<AudioPlayer['addListener']> } | null = null;
+let heard: { from: AudioPlayer; hearing: ReturnType<AudioPlayer["addListener"]> } | null = null;
 
 let following: (() => void) | null = null;
 
@@ -16,7 +16,7 @@ const listenTo = (system: AudioPlayer): void => {
   system.setAudioSamplingEnabled(true);
   heard = {
     from: system,
-    hearing: system.addListener('audioSampleUpdate', (sample) => {
+    hearing: system.addListener("audioSampleUpdate", (sample) => {
       const frames = sample.channels[0]?.frames;
 
       if (frames !== undefined && frames.length > 0) {

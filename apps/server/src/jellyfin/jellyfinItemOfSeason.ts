@@ -1,13 +1,13 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Jellyfin's own field values and kinds, which its apps match on and no person reads */
-import { nameOfSeason } from '@ValenceServer/jellyfin/nameOfSeason';
-import { JELLYFIN_ITEM_DEFAULTS } from '@ValenceServer/jellyfin/JELLYFIN_ITEM_DEFAULTS';
-import { artworkNameIn } from '@ValenceServer/jellyfin/artworkNameIn';
-import { seasonJellyfinId } from '@ValenceServer/jellyfin/seasonJellyfinId';
-import { showJellyfinId } from '@ValenceServer/jellyfin/showJellyfinId';
-import { showKeyOf } from '@ValenceServer/jellyfin/showKeyOf';
-import type { ShowDetail } from '@ValenceContracts/schemas/Show';
-import type { JellyfinItem } from '@ValenceServer/jellyfin/JellyfinDtos';
-import type { JellyfinViewing } from '@ValenceServer/jellyfin/JellyfinViewing';
+import { nameOfSeason } from "@ValenceServer/jellyfin/nameOfSeason";
+import { JELLYFIN_ITEM_DEFAULTS } from "@ValenceServer/jellyfin/JELLYFIN_ITEM_DEFAULTS";
+import { artworkNameIn } from "@ValenceServer/jellyfin/artworkNameIn";
+import { seasonJellyfinId } from "@ValenceServer/jellyfin/seasonJellyfinId";
+import { showJellyfinId } from "@ValenceServer/jellyfin/showJellyfinId";
+import { showKeyOf } from "@ValenceServer/jellyfin/showKeyOf";
+import type { ShowDetail } from "@ValenceContracts/schemas/Show";
+import type { JellyfinItem } from "@ValenceServer/jellyfin/JellyfinDtos";
+import type { JellyfinViewing } from "@ValenceServer/jellyfin/JellyfinViewing";
 
 const POSTER_SHAPE = 2 / 3;
 
@@ -22,7 +22,7 @@ const POSTER_SHAPE = 2 / 3;
  */
 const jellyfinItemOfSeason = (
   show: ShowDetail,
-  season: ShowDetail['seasons'][number],
+  season: ShowDetail["seasons"][number],
   viewing: JellyfinViewing,
 ): JellyfinItem => {
   const showKey = showKeyOf(show.libraryId, show.id);
@@ -41,17 +41,17 @@ const jellyfinItemOfSeason = (
     Id: id,
     CanDelete: false,
     CanDownload: false,
-    SortName: (season.seasonNumber ?? 0).toString().padStart(4, '0'),
+    SortName: (season.seasonNumber ?? 0).toString().padStart(4, "0"),
     ...(season.seasonNumber === null ? {} : { IndexNumber: season.seasonNumber }),
     IsFolder: true,
-    Type: 'Season',
+    Type: "Season",
     ParentId: seriesId,
     SeriesId: seriesId,
     SeriesName: show.title,
     ...(poster === undefined ? {} : { SeriesPrimaryImageTag: poster }),
     ChildCount: season.episodes.length,
-    LocationType: 'FileSystem',
-    MediaType: 'Unknown',
+    LocationType: "FileSystem",
+    MediaType: "Unknown",
     ImageTags: poster === undefined ? {} : { Primary: poster },
     BackdropImageTags: [],
     PrimaryImageAspectRatio: POSTER_SHAPE,

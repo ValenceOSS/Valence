@@ -1,5 +1,5 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { t } from '@ValenceI18n/t';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The versions of a title somebody can choose between, as every client names them: the title itself
@@ -13,13 +13,13 @@ import { t } from '@ValenceI18n/t';
  */
 const theVersionsOf = (
   mediaId: string,
-  versions: readonly Pick<MediaSummary, 'id' | 'versionLabel'>[],
+  versions: readonly Pick<MediaSummary, "id" | "versionLabel">[],
   ownLabel: string | null = null,
 ): { id: string; label: string }[] => [
-  { id: mediaId, label: ownLabel ?? t('common.original') },
+  { id: mediaId, label: ownLabel ?? t("common.original") },
   ...versions.map((one) => ({
     id: one.id,
-    label: one.versionLabel ?? t('client.library.theVersionsOf.anotherVersion'),
+    label: one.versionLabel ?? t("client.library.theVersionsOf.anotherVersion"),
   })),
 ];
 

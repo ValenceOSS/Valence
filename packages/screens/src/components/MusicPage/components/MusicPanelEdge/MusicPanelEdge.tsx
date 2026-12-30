@@ -1,7 +1,7 @@
-import { ChevronLeft as ChevronLeftIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import type { MusicPanelEdgeProps } from './MusicPanelEdge.types';
+import { ChevronLeft as ChevronLeftIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import type { MusicPanelEdgeProps } from "./MusicPanelEdge.types";
 
 /**
  * The far edge of the music section while the side panel is closed: nothing to see until the
@@ -30,6 +30,6 @@ const MusicPanelEdge = ({ label, onOpen }: MusicPanelEdgeProps) => (
   </Button>
 );
 
-MusicPanelEdge.displayName = 'MusicPanelEdge';
+MusicPanelEdge.displayName = "MusicPanelEdge";
 
 export { MusicPanelEdge };

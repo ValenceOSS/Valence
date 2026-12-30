@@ -1,6 +1,6 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { ExplicitMarkProps } from './ExplicitMark.types';
-import { t } from '@ValenceI18n/t';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { ExplicitMarkProps } from "./ExplicitMark.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The small E set beside a song or an album whose tags say it is explicit — the mark people already
@@ -11,17 +11,17 @@ import { t } from '@ValenceI18n/t';
 const ExplicitMark = ({ className }: ExplicitMarkProps) => (
   <span
     role="img"
-    aria-label={t('screens.explicitMark.explicit')}
-    title={t('screens.explicitMark.explicit')}
+    aria-label={t("screens.explicitMark.explicit")}
+    title={t("screens.explicitMark.explicit")}
     className={cn(
-      'inline-flex size-4 shrink-0 items-center justify-center rounded-xs bg-muted text-[0.625rem] font-bold leading-none text-surface',
+      "inline-flex size-4 shrink-0 items-center justify-center rounded-xs bg-muted text-[0.625rem] font-bold leading-none text-surface",
       className,
     )}
   >
-    {t('common.e')}
+    {t("common.e")}
   </span>
 );
 
-ExplicitMark.displayName = 'ExplicitMark';
+ExplicitMark.displayName = "ExplicitMark";
 
 export { ExplicitMark };

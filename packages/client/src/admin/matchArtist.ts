@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { sendSayingWhy } from '@ValenceClient/admin/sendSayingWhy';
+import { z } from "zod";
+import { sendSayingWhy } from "@ValenceClient/admin/sendSayingWhy";
 
 const MatchedSchema = z.object({ artistId: z.string() });
 
@@ -17,7 +17,7 @@ const matchArtist = (
 ): Promise<{ artistId: string } | { problem: string }> =>
   sendSayingWhy(
     `/api/admin/music/artists/${encodeURIComponent(artistId)}/match`,
-    musicBrainzId === null ? 'DELETE' : 'PUT',
+    musicBrainzId === null ? "DELETE" : "PUT",
     MatchedSchema,
     musicBrainzId === null ? undefined : { musicBrainzId },
   );

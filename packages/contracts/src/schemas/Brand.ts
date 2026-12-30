@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const HEX = /^#[0-9a-f]{6}$/iu;
 
@@ -12,7 +12,7 @@ const BrandSchema = BrandSettingsSchema.extend({
   logo: z.string().nullable().default(null),
 });
 
-const VALENCE_ACCENT = '#3d63dd';
+const VALENCE_ACCENT = "#3d63dd";
 
 const NO_BRAND: Brand = { name: null, accent: null, description: null, logo: null };
 

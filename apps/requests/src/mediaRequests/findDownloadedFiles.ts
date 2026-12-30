@@ -1,5 +1,5 @@
-import { readdir, stat } from 'node:fs/promises';
-import { basename, join } from 'node:path';
+import { readdir, stat } from "node:fs/promises";
+import { basename, join } from "node:path";
 
 type DownloadedFile = { path: string; name: string; sizeBytes: number };
 

@@ -1,11 +1,11 @@
-import { Search } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { useDiscoverSearch } from '@ValenceClient/requests/useDiscoverSearch';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheDiscoverPointerProps } from './TheDiscoverPointer.types';
-import { t } from '@ValenceI18n/t';
+import { Search } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { useDiscoverSearch } from "@ValenceClient/requests/useDiscoverSearch";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheDiscoverPointerProps } from "./TheDiscoverPointer.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   card: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, gap: 12, padding: 16 },
@@ -33,9 +33,9 @@ const TheDiscoverPointer = ({ asked, onDiscover }: TheDiscoverPointerProps) => {
       style={[styles.card, { backgroundColor: colours.surfaceRaised, borderColor: colours.border }]}
     >
       <View style={styles.said}>
-        <Words size="heading">{t('screens.searchArea.discoverPointer.cantFindIt')}</Words>
+        <Words size="heading">{t("screens.searchArea.discoverPointer.cantFindIt")}</Words>
         <Words tone="muted">
-          {t('screens.searchArea.discoverPointer.discoverHasCount', { query: asked, count })}
+          {t("screens.searchArea.discoverPointer.discoverHasCount", { query: asked, count })}
         </Words>
       </View>
 
@@ -46,12 +46,12 @@ const TheDiscoverPointer = ({ asked, onDiscover }: TheDiscoverPointerProps) => {
           onDiscover(asked);
         }}
       >
-        {t('screens.searchArea.discoverPointer.seeCountInDiscover', { count })}
+        {t("screens.searchArea.discoverPointer.seeCountInDiscover", { count })}
       </Button>
     </View>
   );
 };
 
-TheDiscoverPointer.displayName = 'TheDiscoverPointer';
+TheDiscoverPointer.displayName = "TheDiscoverPointer";
 
 export { TheDiscoverPointer };

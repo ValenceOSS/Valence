@@ -1,4 +1,4 @@
-import { pageFor } from '@ValenceLanding/components/LandingShell/pageFor';
+import { pageFor } from "@ValenceLanding/components/LandingShell/pageFor";
 
 /**
  * Fetches the code of the page at an address ahead of drawing it, so it renders whole on its first
@@ -9,7 +9,7 @@ import { pageFor } from '@ValenceLanding/components/LandingShell/pageFor';
 const preloadPage = async (pathname: string): Promise<void> => {
   const page = pageFor(pathname);
 
-  if ('preload' in page) {
+  if ("preload" in page) {
     await page.preload().catch(() => undefined);
   }
 };

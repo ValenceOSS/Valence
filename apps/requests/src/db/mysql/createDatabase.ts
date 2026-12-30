@@ -1,8 +1,8 @@
-import { drizzle } from 'drizzle-orm/mysql2';
-import { DEFAULT_CONNECTION } from '@ValenceDatabase/DEFAULT_CONNECTION';
-import type { DatabaseConnection } from '@ValenceDatabase/DatabaseConnection';
-import { REQUESTS_SCHEMA } from '@ValenceRequests/db/mysql/REQUESTS_SCHEMA';
-import { openPool } from '@ValenceDatabase/mysql/connection/openPool';
+import { drizzle } from "drizzle-orm/mysql2";
+import { DEFAULT_CONNECTION } from "@ValenceDatabase/DEFAULT_CONNECTION";
+import type { DatabaseConnection } from "@ValenceDatabase/DatabaseConnection";
+import { REQUESTS_SCHEMA } from "@ValenceRequests/db/mysql/REQUESTS_SCHEMA";
+import { openPool } from "@ValenceDatabase/mysql/connection/openPool";
 
 /**
  * Opens the connection pool and binds the service's own tables to it.
@@ -16,7 +16,7 @@ const createDatabase = (
   connection: DatabaseConnection = DEFAULT_CONNECTION,
 ) => {
   const pool = openPool(databaseUrl, connection);
-  const db = drizzle(pool, { schema: REQUESTS_SCHEMA, mode: 'default' });
+  const db = drizzle(pool, { schema: REQUESTS_SCHEMA, mode: "default" });
 
   return { db, pool };
 };

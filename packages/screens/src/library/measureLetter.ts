@@ -1,4 +1,4 @@
-import type { LetterShape } from '@ValenceScreens/library/LetterShape';
+import type { LetterShape } from "@ValenceScreens/library/LetterShape";
 
 const SIZE = 100;
 
@@ -15,7 +15,7 @@ const ROOM = 3;
  * @returns The letter's shape, each length a share of its size, or nothing.
  */
 const measureLetter = (letter: string, family: string, weight: number): LetterShape | null => {
-  const canvas = typeof document === 'undefined' ? null : document.createElement('canvas');
+  const canvas = typeof document === "undefined" ? null : document.createElement("canvas");
   const side = SIZE * ROOM;
 
   if (canvas === null) {
@@ -25,16 +25,16 @@ const measureLetter = (letter: string, family: string, weight: number): LetterSh
   canvas.width = side;
   canvas.height = side;
 
-  const pen = canvas.getContext('2d', { willReadFrequently: true });
+  const pen = canvas.getContext("2d", { willReadFrequently: true });
 
   if (pen === null) {
     return null;
   }
 
   pen.font = `${weight.toString()} ${SIZE.toString()}px ${family}`;
-  pen.textBaseline = 'alphabetic';
-  pen.textAlign = 'left';
-  pen.fillStyle = '#000';
+  pen.textBaseline = "alphabetic";
+  pen.textAlign = "left";
+  pen.fillStyle = "#000";
 
   const metrics = pen.measureText(letter);
 

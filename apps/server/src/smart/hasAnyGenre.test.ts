@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { mediaItem } from '#dialect/Schema';
-import { aHousehold } from '@ValenceServer/testing/aHousehold';
-import { aMediaItemRow } from '@ValenceServer/testing/aMediaItemRow';
-import { hasAnyGenre } from './hasAnyGenre';
+import { describe, expect, it } from "vitest";
+import { mediaItem } from "#dialect/Schema";
+import { aHousehold } from "@ValenceServer/testing/aHousehold";
+import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
+import { hasAnyGenre } from "./hasAnyGenre";
 
 const STARTING_POSTGRES_MS = 60_000;
 
@@ -16,9 +16,9 @@ const aShelf = async () => {
   const { db } = await aHousehold();
 
   await db.insert(mediaItem).values([
-    { ...aMediaItemRow('comedy', 'films'), genres: ['Comedy'] },
-    { ...aMediaItemRow('drama', 'films'), genres: ['Drama'] },
-    { ...aMediaItemRow('none', 'films'), genres: null },
+    { ...aMediaItemRow("comedy", "films"), genres: ["Comedy"] },
+    { ...aMediaItemRow("drama", "films"), genres: ["Drama"] },
+    { ...aMediaItemRow("none", "films"), genres: null },
   ]);
 
   return async (anyOf: string[], isNegated: boolean) =>
@@ -32,16 +32,16 @@ const aShelf = async () => {
       .sort();
 };
 
-describe('hasAnyGenre', { timeout: STARTING_POSTGRES_MS }, () => {
-  it('keeps what has one of the genres asked for', async () => {
+describe("hasAnyGenre", { timeout: STARTING_POSTGRES_MS }, () => {
+  it("keeps what has one of the genres asked for", async () => {
     const asked = await aShelf();
 
-    await expect(asked(['Comedy', 'Drama'], false)).resolves.toEqual(['comedy', 'drama']);
+    await expect(asked(["Comedy", "Drama"], false)).resolves.toEqual(["comedy", "drama"]);
   });
 
-  it('keeps what has none of them, a title with no genres at all among them', async () => {
+  it("keeps what has none of them, a title with no genres at all among them", async () => {
     const asked = await aShelf();
 
-    await expect(asked(['Comedy'], true)).resolves.toEqual(['drama', 'film', 'none']);
+    await expect(asked(["Comedy"], true)).resolves.toEqual(["drama", "film", "none"]);
   });
 });

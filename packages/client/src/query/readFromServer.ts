@@ -1,9 +1,9 @@
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
-import { isUnknownToServer } from '@ValenceClient/query/isUnknownToServer';
-import { saidInRefusal } from '@ValenceClient/query/saidInRefusal';
-import { artworkAddresses } from '@ValenceClient/library/artworkAddresses';
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
+import { isUnknownToServer } from "@ValenceClient/query/isUnknownToServer";
+import { saidInRefusal } from "@ValenceClient/query/saidInRefusal";
+import { artworkAddresses } from "@ValenceClient/library/artworkAddresses";
 
 /**
  * Reads something from Valence, and throws where it could not be read.
@@ -37,7 +37,7 @@ const readFromServer = async <Value>(
   signal: AbortSignal | null = null,
 ): Promise<Value> => {
   const response = await fetch(path, {
-    headers: { accept: 'application/json', ...headers },
+    headers: { accept: "application/json", ...headers },
     ...(signal === null ? {} : { signal }),
   });
 

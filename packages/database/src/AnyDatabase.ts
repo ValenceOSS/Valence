@@ -1,1 +1,1 @@
-export type { AnyDatabase } from '#dialect/AnyDatabase';
+export type { AnyDatabase } from "#dialect/AnyDatabase";

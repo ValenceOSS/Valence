@@ -1,41 +1,41 @@
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { stepSlide } from '@ValenceScreens/motion/stepSlide';
-import { Rise } from '@ValenceLabs/core/components/Rise/Rise';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { useSettled } from '@ValenceClient/timing/useSettled';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { CastGrid } from '@ValenceScreens/components/CastGrid/CastGrid';
-import { collapseToShows } from '@ValenceCore/functions/collapseToShows';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { groupCopies } from '@ValenceScreens/library/groupCopies';
-import { MediaGrid } from '@ValenceScreens/components/MediaGrid/MediaGrid';
-import { GridSizeChooser } from '@ValenceScreens/components/GridSizeChooser/GridSizeChooser';
-import { readGridSize, saveGridSize } from '@ValenceScreens/library/gridSizePreference';
-import { useLibraryFilters } from '@ValenceClient/library/useLibraryFilters';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { SearchAreaProps, SearchKind } from './SearchArea.types';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { AlbumShelf } from '@ValenceScreens/components/AlbumShelf/AlbumShelf';
-import { ArtistShelf } from '@ValenceScreens/components/ArtistShelf/ArtistShelf';
-import { BookRow } from '@ValenceScreens/components/BookRow/BookRow';
-import { RequestableResults } from './components/RequestableResults/RequestableResults';
-import { useDiscoverSearch } from '@ValenceClient/requests/useDiscoverSearch';
-import type { DiscoverKind } from '@ValenceScreens/components/RequestsPage/components/DiscoverResults/DiscoverResults.types';
-import { ResultsSection } from './components/ResultsSection/ResultsSection';
-import { SearchSkeletons } from './components/SearchSkeletons/SearchSkeletons';
-import { AppliedFilters } from '@ValenceLabs/core/components/AppliedFilters/AppliedFilters';
-import { FilterSplit } from '@ValenceLabs/core/components/FilterSplit/FilterSplit';
-import { t } from '@ValenceI18n/t';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { stepSlide } from "@ValenceScreens/motion/stepSlide";
+import { Rise } from "@ValenceLabs/core/components/Rise/Rise";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useSettled } from "@ValenceClient/timing/useSettled";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { CastGrid } from "@ValenceScreens/components/CastGrid/CastGrid";
+import { collapseToShows } from "@ValenceCore/functions/collapseToShows";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { groupCopies } from "@ValenceScreens/library/groupCopies";
+import { MediaGrid } from "@ValenceScreens/components/MediaGrid/MediaGrid";
+import { GridSizeChooser } from "@ValenceScreens/components/GridSizeChooser/GridSizeChooser";
+import { readGridSize, saveGridSize } from "@ValenceScreens/library/gridSizePreference";
+import { useLibraryFilters } from "@ValenceClient/library/useLibraryFilters";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { SearchAreaProps, SearchKind } from "./SearchArea.types";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { AlbumShelf } from "@ValenceScreens/components/AlbumShelf/AlbumShelf";
+import { ArtistShelf } from "@ValenceScreens/components/ArtistShelf/ArtistShelf";
+import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
+import { RequestableResults } from "./components/RequestableResults/RequestableResults";
+import { useDiscoverSearch } from "@ValenceClient/requests/useDiscoverSearch";
+import type { DiscoverKind } from "@ValenceScreens/components/RequestsPage/components/DiscoverResults/DiscoverResults.types";
+import { ResultsSection } from "./components/ResultsSection/ResultsSection";
+import { SearchSkeletons } from "./components/SearchSkeletons/SearchSkeletons";
+import { AppliedFilters } from "@ValenceLabs/core/components/AppliedFilters/AppliedFilters";
+import { FilterSplit } from "@ValenceLabs/core/components/FilterSplit/FilterSplit";
+import { t } from "@ValenceI18n/t";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 
 const LIBRARY_SETTLES_AFTER_MS = 120;
 
@@ -47,26 +47,26 @@ const isAProgramme = (media: MediaSummary): boolean =>
 const PAGE_SIZE = 60;
 
 const KINDS: { id: SearchKind; label: string }[] = [
-  { id: 'everything', label: t('common.everything') },
-  { id: 'films', label: t('common.films') },
-  { id: 'shows', label: t('common.shows') },
-  { id: 'books', label: t('common.books') },
-  { id: 'audiobooks', label: t('screens.adminArea.cataloguePanel.audiobooks') },
-  { id: 'music', label: t('common.music') },
-  { id: 'people', label: t('common.people') },
+  { id: "everything", label: t("common.everything") },
+  { id: "films", label: t("common.films") },
+  { id: "shows", label: t("common.shows") },
+  { id: "books", label: t("common.books") },
+  { id: "audiobooks", label: t("screens.adminArea.cataloguePanel.audiobooks") },
+  { id: "music", label: t("common.music") },
+  { id: "people", label: t("common.people") },
 ];
 
-const EVERY_KIND = ['films', 'shows', 'books', 'audiobooks', 'music'] as const;
+const EVERY_KIND = ["films", "shows", "books", "audiobooks", "music"] as const;
 
-const LANE = 'px-4 sm:px-6';
+const LANE = "px-4 sm:px-6";
 
 const REQUESTABLE: Record<SearchKind, ReadonlySet<DiscoverKind> | null | undefined> = {
   everything: undefined,
-  films: new Set(['films']),
-  shows: new Set(['shows']),
-  books: new Set(['books']),
-  audiobooks: new Set(['books']),
-  music: new Set(['artists']),
+  films: new Set(["films"]),
+  shows: new Set(["shows"]),
+  books: new Set(["books"]),
+  audiobooks: new Set(["books"]),
+  music: new Set(["artists"]),
   people: null,
 };
 
@@ -120,7 +120,7 @@ const SearchArea = ({
   onSeeAllRequestable,
   onOpenPerson,
 }: SearchAreaProps) => {
-  const [kind, setKind] = useState<SearchKind>('everything');
+  const [kind, setKind] = useState<SearchKind>("everything");
   const [direction, setDirection] = useState(0);
   const filters = useLibraryFilters({ selected: chosenFilters, onChange: onFiltersChange });
   const [size, setSize] = useState(readGridSize);
@@ -167,8 +167,8 @@ const SearchArea = ({
 
   const asked = useMemo(
     () => ({
-      ...(liveSearch.trim() === '' ? {} : { search: liveSearch }),
-      ...(kind === 'films' || kind === 'shows' ? { kind } : {}),
+      ...(liveSearch.trim() === "" ? {} : { search: liveSearch }),
+      ...(kind === "films" || kind === "shows" ? { kind } : {}),
       ...filters.asked,
       limit: PAGE_SIZE,
     }),
@@ -200,12 +200,12 @@ const SearchArea = ({
     settled.minRating !== undefined ||
     settled.minYourStars !== undefined;
 
-  const hasWords = settled.search !== undefined && settled.search.trim() !== '';
+  const hasWords = settled.search !== undefined && settled.search.trim() !== "";
 
   const wantsMusic = hasWords && !isFilteredByLibrary;
 
   const foundMusic = useQuery({
-    ...musicQueries.search(settled.search ?? ''),
+    ...musicQueries.search(settled.search ?? ""),
     enabled: wantsMusic,
     placeholderData: keepPreviousData,
   });
@@ -217,19 +217,19 @@ const SearchArea = ({
   const wantsBooks = onOpenBook !== undefined && hasWords && !isFilteredByLibrary;
 
   const foundBooks = useQuery({
-    ...bookQueries.find({ search: settled.search ?? '' }),
+    ...bookQueries.find({ search: settled.search ?? "" }),
     enabled: wantsBooks,
     placeholderData: keepPreviousData,
   });
 
   const everyBook = wantsBooks ? (foundBooks.data ?? []) : [];
-  const books = everyBook.filter((book) => book.layout !== 'audio');
-  const audiobooks = everyBook.filter((book) => book.layout === 'audio');
+  const books = everyBook.filter((book) => book.layout !== "audio");
+  const audiobooks = everyBook.filter((book) => book.layout === "audio");
 
   const wantsPeople = onOpenPerson !== undefined && hasWords;
 
   const foundPeople = useQuery({
-    ...libraryQueries.people(settled.search ?? ''),
+    ...libraryQueries.people(settled.search ?? ""),
     enabled: wantsPeople,
     placeholderData: keepPreviousData,
   });
@@ -278,20 +278,20 @@ const SearchArea = ({
       ),
     );
     setKind(next);
-    results.current?.scrollIntoView({ block: 'start' });
+    results.current?.scrollIntoView({ block: "start" });
   };
 
   const kinds = KINDS.filter(
     (option) =>
-      (option.id !== 'people' || onOpenPerson !== undefined) &&
-      ((option.id !== 'books' && option.id !== 'audiobooks') || onOpenBook !== undefined),
+      (option.id !== "people" || onOpenPerson !== undefined) &&
+      ((option.id !== "books" && option.id !== "audiobooks") || onOpenBook !== undefined),
   );
 
-  const isNarrowed = kind !== 'everything' || filters.selected.size > 0 || liveSearch.trim() !== '';
-  const isEverything = kind === 'everything';
+  const isNarrowed = kind !== "everything" || filters.selected.size > 0 || liveSearch.trim() !== "";
+  const isEverything = kind === "everything";
   const wanted = REQUESTABLE[kind];
   const isAsking = onAsk !== undefined && hasWords && wanted !== null;
-  const catalogue = useDiscoverSearch(isAsking ? catalogueSearch : '');
+  const catalogue = useDiscoverSearch(isAsking ? catalogueSearch : "");
   const isCatalogueComing = catalogue.isPending || (isAsking && catalogueSearch !== liveSearch);
   const isShowing = (some: SearchKind) => (isEverything || kind === some) && counts[some] > 0;
   const seeAll = (some: SearchKind) =>
@@ -305,8 +305,8 @@ const SearchArea = ({
   const comingKinds = EVERY_KIND.filter(
     (one) =>
       (isEverything || one === kind) &&
-      ((one !== 'books' && one !== 'audiobooks') || wantsBooks) &&
-      (one !== 'music' || wantsMusic),
+      ((one !== "books" && one !== "audiobooks") || wantsBooks) &&
+      (one !== "music" || wantsMusic),
   );
   const isWaiting = isReading && howMany === 0;
 
@@ -332,18 +332,18 @@ const SearchArea = ({
       <header
         className={cn(
           LANE,
-          'relative z-10 flex shrink-0 flex-col gap-4 border-b border-line bg-raised py-6 shadow-(--shadow-raise)',
+          "relative z-10 flex shrink-0 flex-col gap-4 border-b border-line bg-raised py-6 shadow-(--shadow-raise)",
         )}
       >
         <div className="font-display">
           <Input
-            aria-label={t('screens.searchArea.searchTheLibrary')}
+            aria-label={t("screens.searchArea.searchTheLibrary")}
             look="bare"
             size="xl"
             type="search"
             autoFocus
             value={liveSearch}
-            placeholder={t('screens.searchArea.everythingYouOwn')}
+            placeholder={t("screens.searchArea.everythingYouOwn")}
             onValueChange={(next: string) => {
               setLiveSearch(next);
             }}
@@ -352,9 +352,9 @@ const SearchArea = ({
 
         <div className="flex flex-wrap items-center gap-3">
           <FilterSplit
-            label={t('screens.searchArea.filterTheLibrary')}
+            label={t("screens.searchArea.filterTheLibrary")}
             scope={{
-              label: t('common.whatToLookFor'),
+              label: t("common.whatToLookFor"),
               options: kinds,
               value: kind,
               onChange: (id) => {
@@ -368,7 +368,7 @@ const SearchArea = ({
             groups={filters.groups}
             selected={filters.selected}
             onChange={filters.change}
-            countLabel={(count) => t('common.countFiltersOn', { count })}
+            countLabel={(count) => t("common.countFiltersOn", { count })}
           />
 
           {items.length === 0 ? null : (
@@ -383,9 +383,9 @@ const SearchArea = ({
 
           <span className="ms-auto text-sm text-muted">
             {isReading || (howMany === 0 && isCatalogueComing) ? (
-              <Spinner label={t('common.searching')} size="sm" />
+              <Spinner label={t("common.searching")} size="sm" />
             ) : howMany === 0 ? (
-              t('screens.searchArea.nothingHere')
+              t("screens.searchArea.nothingHere")
             ) : (
               <Sentence
                 counted="common.count.results"
@@ -406,23 +406,23 @@ const SearchArea = ({
             filters.change(next);
           }}
           onClear={filters.clear}
-          label={t('ui.appliedFilters.appliedFilters')}
-          removeLabel={(said) => t('ui.appliedFilters.removeSaid', { said })}
-          clearLabel={t('common.clearAll')}
+          label={t("ui.appliedFilters.appliedFilters")}
+          removeLabel={(said) => t("ui.appliedFilters.removeSaid", { said })}
+          clearLabel={t("common.clearAll")}
         />
       </header>
 
       <ScrollArea className="flex-1">
         <section
           ref={results}
-          aria-label={t('screens.searchArea.results')}
-          className={cn(LANE, 'flex flex-col gap-8 pt-5 pb-8 [--music-lane:0px] [--rail-lane:0px]')}
+          aria-label={t("screens.searchArea.results")}
+          className={cn(LANE, "flex flex-col gap-8 pt-5 pb-8 [--music-lane:0px] [--rail-lane:0px]")}
         >
           <AnimatePresence initial={false} mode="popLayout" custom={direction}>
             <motion.div
               key={kind}
               custom={direction}
-              variants={stepSlide(prefersReducedMotion, 'y')}
+              variants={stepSlide(prefersReducedMotion, "y")}
               initial="enter"
               animate="center"
               exit="exit"
@@ -430,12 +430,12 @@ const SearchArea = ({
               className="flex flex-col gap-8"
             >
               <div
-                key={[isWaiting ? 'waiting' : 'found', ...filters.selected].join(':')}
+                key={[isWaiting ? "waiting" : "found", ...filters.selected].join(":")}
                 className="flex flex-col gap-8"
               >
                 {libraries.isError || found.isError ? (
                   <ErrorState
-                    title={t('common.theLibraryCouldNotBeRead')}
+                    title={t("common.theLibraryCouldNotBeRead")}
                     tryingAgain={libraries.isFetching || found.isFetching}
                     onTryAgain={() => {
                       void libraries.refetch();
@@ -446,52 +446,52 @@ const SearchArea = ({
                   <SearchSkeletons
                     kinds={
                       comingKinds.length === 0
-                        ? ['films', 'shows']
+                        ? ["films", "shows"]
                         : comingKinds.flatMap((one) =>
-                            one === 'music' ? (['artists', 'albums'] as const) : [one],
+                            one === "music" ? (["artists", "albums"] as const) : [one],
                           )
                     }
                   />
                 ) : howMany === 0 && isCatalogueComing ? null : howMany === 0 ? (
                   <p className="max-w-prose text-muted">
-                    {(kind === 'books' || kind === 'audiobooks') && !hasWords
-                      ? t('screens.searchArea.typeTheNameOfABook')
+                    {(kind === "books" || kind === "audiobooks") && !hasWords
+                      ? t("screens.searchArea.typeTheNameOfABook")
                       : isNarrowed
                         ? hasWords && filters.selected.size === 0
-                          ? t('screens.searchArea.nothingInYourLibraryMatchesQuery', {
-                              query: settled.search ?? '',
+                          ? t("screens.searchArea.nothingInYourLibraryMatchesQuery", {
+                              query: settled.search ?? "",
                             })
-                          : t('screens.searchArea.nothingMatchesAllOfThatTaking')
-                        : t('screens.searchArea.thisLibraryHasNothingInIt')}
+                          : t("screens.searchArea.nothingMatchesAllOfThatTaking")
+                        : t("screens.searchArea.thisLibraryHasNothingInIt")}
                   </p>
                 ) : (
                   <>
-                    {isShowing('films') ? (
+                    {isShowing("films") ? (
                       <Rise step={0}>
-                        <ResultsSection title={t('common.films')} {...seeAll('films')}>
+                        <ResultsSection title={t("common.films")} {...seeAll("films")}>
                           {grid(films)}
                         </ResultsSection>
                       </Rise>
                     ) : null}
 
-                    {isShowing('shows') ? (
+                    {isShowing("shows") ? (
                       <Rise step={1}>
-                        <ResultsSection title={t('common.shows')} {...seeAll('shows')}>
+                        <ResultsSection title={t("common.shows")} {...seeAll("shows")}>
                           {grid(shows)}
                         </ResultsSection>
                       </Rise>
                     ) : null}
 
-                    {isShowing('books') && onOpenBook !== undefined ? (
+                    {isShowing("books") && onOpenBook !== undefined ? (
                       <Rise step={2}>
-                        <BookRow title={t('common.books')} books={books} onOpen={onOpenBook} />
+                        <BookRow title={t("common.books")} books={books} onOpen={onOpenBook} />
                       </Rise>
                     ) : null}
 
-                    {isShowing('audiobooks') && onOpenBook !== undefined ? (
+                    {isShowing("audiobooks") && onOpenBook !== undefined ? (
                       <Rise step={3}>
                         <BookRow
-                          title={t('screens.adminArea.cataloguePanel.audiobooks')}
+                          title={t("screens.adminArea.cataloguePanel.audiobooks")}
                           books={audiobooks}
                           onOpen={onOpenBook}
                           isHeard
@@ -499,23 +499,23 @@ const SearchArea = ({
                       </Rise>
                     ) : null}
 
-                    {isShowing('music') ? (
+                    {isShowing("music") ? (
                       <Rise step={4}>
                         <div className="flex flex-col gap-8 [--music-lane:0px]">
-                          <ArtistShelf heading={t('common.artists')} artists={music.artists} />
-                          <AlbumShelf heading={t('common.albums')} albums={music.albums} />
+                          <ArtistShelf heading={t("common.artists")} artists={music.artists} />
+                          <AlbumShelf heading={t("common.albums")} albums={music.albums} />
                         </div>
                       </Rise>
                     ) : null}
 
-                    {isShowing('people') ? (
+                    {isShowing("people") ? (
                       <Rise step={5}>
                         <CastGrid
-                          title={t('common.people')}
+                          title={t("common.people")}
                           members={people.map((person) => ({
                             personId: person.personId,
                             name: person.name,
-                            role: t('common.count.titles', { count: person.titleCount }),
+                            role: t("common.count.titles", { count: person.titleCount }),
                             imageUrl: person.imageUrl,
                           }))}
                           onOpenPerson={(member) => {
@@ -550,6 +550,6 @@ const SearchArea = ({
   );
 };
 
-SearchArea.displayName = 'SearchArea';
+SearchArea.displayName = "SearchArea";
 
 export { SearchArea };

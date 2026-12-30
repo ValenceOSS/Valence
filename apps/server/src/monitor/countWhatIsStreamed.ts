@@ -1,16 +1,16 @@
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import type { StreamMeter } from '@ValenceServer/monitor/createStreamMeter';
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { StreamMeter } from "@ValenceServer/monitor/createStreamMeter";
 
 const STREAMED_PATHS = [
-  '/api/playback/session/:sessionId/:name',
-  '/api/playback/cast/:ticket/:name',
-  '/api/playback/:mediaId/file',
-  '/api/music/tracks/:trackId/stream',
-  '/api/books/:bookId/chapters/:chapterId/audio',
-  '/api/live/relay/:channelId',
-  '/api/live/session/:liveId/:name',
-  '/api/live/relayed/:channelId/:token/*',
-  '/api/downloads/:id/file',
+  "/api/playback/session/:sessionId/:name",
+  "/api/playback/cast/:ticket/:name",
+  "/api/playback/:mediaId/file",
+  "/api/music/tracks/:trackId/stream",
+  "/api/books/:bookId/chapters/:chapterId/audio",
+  "/api/live/relay/:channelId",
+  "/api/live/session/:liveId/:name",
+  "/api/live/relayed/:channelId/:token/*",
+  "/api/downloads/:id/file",
 ] as const;
 
 /**

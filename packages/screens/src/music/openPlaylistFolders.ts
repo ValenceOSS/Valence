@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const STORAGE_KEY = 'valence.openPlaylistFolders';
+const STORAGE_KEY = "valence.openPlaylistFolders";
 
 const OpenFoldersSchema = z.array(z.string().max(64)).max(500);
 
@@ -12,7 +12,7 @@ const OpenFoldersSchema = z.array(z.string().max(64)).max(500);
 const readOpenPlaylistFolders = (): ReadonlySet<string> => {
   try {
     const parsed = OpenFoldersSchema.safeParse(
-      JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? '[]'),
+      JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]"),
     );
 
     return new Set(parsed.success ? parsed.data : []);

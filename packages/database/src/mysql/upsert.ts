@@ -1,13 +1,13 @@
-import { getTableColumns, getTableName, is } from 'drizzle-orm';
-import { MySqlColumn, getTableConfig } from 'drizzle-orm/mysql-core';
-import type { SQL } from 'drizzle-orm';
+import { getTableColumns, getTableName, is } from "drizzle-orm";
+import { MySqlColumn, getTableConfig } from "drizzle-orm/mysql-core";
+import type { SQL } from "drizzle-orm";
 import type {
   IndexColumn,
   MySqlInsertValue,
   MySqlTable,
   MySqlUpdateSetSource,
-} from 'drizzle-orm/mysql-core';
-import type { AnyDatabase } from './AnyDatabase';
+} from "drizzle-orm/mysql-core";
+import type { AnyDatabase } from "./AnyDatabase";
 
 type KeyField = { column: string; field: string; hasDefault: boolean };
 
@@ -58,7 +58,7 @@ const keysOf = (table: MySqlTable): TableKeys => {
   const hashed = new Map(
     config.columns
       .filter((column) => column.generated !== undefined && HASH.test(column.name))
-      .map((column) => [column.name, column.name.replace(HASH, '')]),
+      .map((column) => [column.name, column.name.replace(HASH, "")]),
   );
   const keyOf = (columns: IndexColumn[]): KeyField[] =>
     columns.map((column) => {
@@ -133,7 +133,7 @@ const assertOnlyTargetCanClash = <T extends MySqlTable>(
 
   if (!isPrimary && !keys.unique.some((key) => isSameKey(key, wanted))) {
     throw new Error(
-      `upsert into ${getTableName(table)} by (${wanted.join(', ')}), which is not one of its unique keys`,
+      `upsert into ${getTableName(table)} by (${wanted.join(", ")}), which is not one of its unique keys`,
     );
   }
 
@@ -147,7 +147,7 @@ const assertOnlyTargetCanClash = <T extends MySqlTable>(
 
   if (clashing !== undefined) {
     throw new Error(
-      `upsert into ${getTableName(table)} by (${wanted.join(', ')}) could also clash on (${clashing.map((part) => part.column).join(', ')}), and MySQL would change that row instead`,
+      `upsert into ${getTableName(table)} by (${wanted.join(", ")}) could also clash on (${clashing.map((part) => part.column).join(", ")}), and MySQL would change that row instead`,
     );
   }
 };

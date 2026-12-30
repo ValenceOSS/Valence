@@ -1,7 +1,7 @@
-import { setPriority } from 'node:os';
-import { parentPort } from 'node:worker_threads';
-import { z } from 'zod';
-import { matchSeason, SeasonToMatchSchema } from './matchSeason';
+import { setPriority } from "node:os";
+import { parentPort } from "node:worker_threads";
+import { z } from "zod";
+import { matchSeason, SeasonToMatchSchema } from "./matchSeason";
 
 const AskedSchema = z.object({ id: z.number(), season: SeasonToMatchSchema });
 
@@ -18,7 +18,7 @@ const BACKGROUND_PRIORITY = 10;
  * @returns Whether it now gives way.
  */
 const stepAside = (): boolean => {
-  if (process.platform !== 'linux') {
+  if (process.platform !== "linux") {
     return false;
   }
 
@@ -62,4 +62,4 @@ const answer = (message: Parameters<typeof AskedSchema.safeParse>[0]) => {
 };
 
 stepAside();
-parentPort?.on('message', answer);
+parentPort?.on("message", answer);

@@ -1,62 +1,62 @@
-import { describe, expect, it, vi } from 'vitest';
-import { z } from 'zod';
-import { createApp } from '@ValenceServer/App';
-import { createMemoryAuth } from '@ValenceServer/auth/createMemoryAuth';
-import { signUpForTest, makeAdministrator, TEST_ORIGIN } from '@ValenceServer/auth/signUpForTest';
-import { createMemoryPermissionService } from '@ValenceServer/auth/createMemoryPermissionService';
-import { createMemoryLibraryService } from '@ValenceServer/library/createMemoryLibraryService';
-import { createMemoryPlaybackService } from '@ValenceServer/playback/createMemoryPlaybackService';
-import { createMemoryWatchProgressService } from '@ValenceServer/progress/createMemoryWatchProgressService';
-import { createMemoryFavouriteService } from '@ValenceServer/favourites/createMemoryFavouriteService';
-import { createMemoryRatingService } from '@ValenceServer/ratings/createMemoryRatingService';
-import { createMemorySegmentService } from '@ValenceServer/segments/createMemorySegmentService';
-import { createMemorySubtitleService } from '@ValenceServer/subtitles/createMemorySubtitleService';
-import { createRequestsClient } from '@ValenceServer/requests/createRequestsClient';
-import { jobDefinitionsFor } from '@ValenceServer/jobs/jobDefinitions';
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
+import { describe, expect, it, vi } from "vitest";
+import { z } from "zod";
+import { createApp } from "@ValenceServer/App";
+import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
+import { signUpForTest, makeAdministrator, TEST_ORIGIN } from "@ValenceServer/auth/signUpForTest";
+import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
+import { createMemoryLibraryService } from "@ValenceServer/library/createMemoryLibraryService";
+import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
+import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
+import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
+import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
+import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
+import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
+import { createRequestsClient } from "@ValenceServer/requests/createRequestsClient";
+import { jobDefinitionsFor } from "@ValenceServer/jobs/jobDefinitions";
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
 import {
   ArrImportAppliedSchema,
   ArrImportOrderSchema,
   ArrWantedOutcomeSchema,
-} from '@ValenceContracts/schemas/ArrImport';
-import { MediaRequestDraftSchema } from '@ValenceContracts/schemas/MediaRequest';
+} from "@ValenceContracts/schemas/ArrImport";
+import { MediaRequestDraftSchema } from "@ValenceContracts/schemas/MediaRequest";
 import type {
   ArrImportApplied,
   ArrImportPlan,
   ArrWanted,
-} from '@ValenceContracts/schemas/ArrImport';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
+} from "@ValenceContracts/schemas/ArrImport";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
 
 const FILMS: Library = {
-  id: '9b2d4f6e-1a3c-4e5f-8a7b-0c1d2e3f4a5b',
-  name: 'Films',
-  kind: 'movies',
-  path: '/media/Films',
+  id: "9b2d4f6e-1a3c-4e5f-8a7b-0c1d2e3f4a5b",
+  name: "Films",
+  kind: "movies",
+  path: "/media/Films",
   itemCount: 0,
   lastScannedAt: null,
-  defaultAudioLanguage: 'en',
+  defaultAudioLanguage: "en",
   filesAtOnce: null,
   takesRequests: true,
   requestProfileId: null,
   requestPath: null,
   keepsShowsTogether: true,
-  higherProfileAsks: 'ask',
-  coverShape: 'square',
+  higherProfileAsks: "ask",
+  coverShape: "square",
 };
 
 const SERIES: Library = {
   ...FILMS,
-  id: '2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f',
-  name: 'Series',
-  kind: 'shows',
-  path: '/media/Series',
+  id: "2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f",
+  name: "Series",
+  kind: "shows",
+  path: "/media/Series",
 };
 
-const PROFILE_ID = 'b3c8a7f2-1d4e-4f5a-9b6c-7d8e9f0a1b2c';
+const PROFILE_ID = "b3c8a7f2-1d4e-4f5a-9b6c-7d8e9f0a1b2c";
 
-const APP_ID = '3f0e8a52-7b1c-4d2e-9f3a-5b6c7d8e9f01';
+const APP_ID = "3f0e8a52-7b1c-4d2e-9f3a-5b6c7d8e9f01";
 
 const A_PLAN: ArrImportPlan = {
   sources: [],
@@ -79,24 +79,24 @@ const APPLIED: ArrImportApplied = {
   libraries: [
     {
       libraryId: FILMS.id,
-      choice: 'handOff',
+      choice: "handOff",
       fulfilment: {
         appId: APP_ID,
-        rootFolderPath: '/movies',
+        rootFolderPath: "/movies",
         qualityProfileId: 4,
         metadataProfileId: null,
         searchesOnAdd: true,
       },
       profileId: null,
     },
-    { libraryId: SERIES.id, choice: 'takeOver', fulfilment: null, profileId: PROFILE_ID },
+    { libraryId: SERIES.id, choice: "takeOver", fulfilment: null, profileId: PROFILE_ID },
   ],
   wanted: [],
   problems: [],
 };
 
 const A_CATALOGUE: RequestCatalogue = {
-  title: 'Dune: Part Two',
+  title: "Dune: Part Two",
   year: 2024,
   aliases: [],
   overview: null,
@@ -110,12 +110,12 @@ const A_CATALOGUE: RequestCatalogue = {
 };
 
 const A_WANTED: ArrWanted = {
-  key: 'film:693134',
-  kind: 'film',
+  key: "film:693134",
+  kind: "film",
   tmdbId: 693_134,
   tvdbId: null,
   musicBrainzId: null,
-  title: 'Dune: Part Two',
+  title: "Dune: Part Two",
   seasons: null,
   libraryId: FILMS.id,
   profileId: null,
@@ -123,7 +123,7 @@ const A_WANTED: ArrWanted = {
   requester: null,
 };
 
-const ORDER = { sources: [{ kind: 'radarr', url: 'http://radarr:7878', apiKey: 'key' }] };
+const ORDER = { sources: [{ kind: "radarr", url: "http://radarr:7878", apiKey: "key" }] };
 
 /**
  * A server with requesting on, an administrator signed in, and a requests service that answers
@@ -138,23 +138,23 @@ const build = async ({
   const sent: { url: string; body: string }[] = [];
   const library = createMemoryLibraryService({ libraries: [FILMS, SERIES], media: [] });
   const service = (url: string, init: { method?: string; body?: string }): Response => {
-    sent.push({ url, body: init.body ?? '' });
+    sent.push({ url, body: init.body ?? "" });
 
-    if (url.endsWith('/api/imports/arr/plan')) {
+    if (url.endsWith("/api/imports/arr/plan")) {
       return Response.json(A_PLAN);
     }
 
-    if (url.endsWith('/api/imports/arr/apply')) {
+    if (url.endsWith("/api/imports/arr/apply")) {
       return Response.json(APPLIED);
     }
 
-    if (url.endsWith('/api/requests')) {
-      const draft = MediaRequestDraftSchema.parse(JSON.parse(init.body ?? '{}'));
+    if (url.endsWith("/api/requests")) {
+      const draft = MediaRequestDraftSchema.parse(JSON.parse(init.body ?? "{}"));
 
       return Response.json(
         {
           request: {
-            id: '6ba7b810-9dad-11d1-80b4-00c04fd430c8',
+            id: "6ba7b810-9dad-11d1-80b4-00c04fd430c8",
             kind: draft.kind,
             tmdbId: draft.tmdbId,
             musicBrainzId: null,
@@ -167,10 +167,10 @@ const build = async ({
             libraryId: draft.libraryId,
             profileId: draft.profileId,
             isPickedByHand: false,
-            state: 'wanted',
+            state: "wanted",
             problem: null,
             problemCode: null,
-            approval: draft.isApproved ? 'approved' : 'awaiting',
+            approval: draft.isApproved ? "approved" : "awaiting",
             refusedBecause: null,
             requestedBy: draft.requestedBy,
             seasons: draft.seasons,
@@ -178,8 +178,8 @@ const build = async ({
             releaseDate: null,
             items: [],
             mediaId: null,
-            createdAt: '2026-10-02T00:00:00.000Z',
-            updatedAt: '2026-10-02T00:00:00.000Z',
+            createdAt: "2026-10-02T00:00:00.000Z",
+            updatedAt: "2026-10-02T00:00:00.000Z",
           },
           isNew: draft.tmdbId !== 438_631,
         },
@@ -197,8 +197,8 @@ const build = async ({
     requests: null,
     requestsClient: isOn
       ? createRequestsClient({
-          address: 'http://requests:8421',
-          secret: 'a-secret-long-enough-to-be-worth-keeping',
+          address: "http://requests:8421",
+          secret: "a-secret-long-enough-to-be-worth-keeping",
           fetch: (url, init) => Promise.resolve(service(url, init)),
         })
       : null,
@@ -213,15 +213,15 @@ const build = async ({
     listUsers: () =>
       Promise.resolve([
         {
-          id: 'sam',
-          name: 'Sam',
-          email: 'sam@example.com',
+          id: "sam",
+          name: "Sam",
+          email: "sam@example.com",
           role: null,
-          createdAt: '2026-10-01T00:00:00.000Z',
+          createdAt: "2026-10-01T00:00:00.000Z",
         },
       ]),
     importedAccounts: () =>
-      Promise.resolve([{ sourceKind: 'plex', sourceKey: '1234567', accountId: 'sam' }]),
+      Promise.resolve([{ sourceKind: "plex", sourceKey: "1234567", accountId: "sam" }]),
     playback: createMemoryPlaybackService(),
     segments: createMemorySegmentService(),
     subtitles: createMemorySubtitleService({}),
@@ -231,13 +231,13 @@ const build = async ({
   });
 
   const cookie = await signUpForTest(app, auth);
-  const accountId = store.user[0]?.id ?? '';
+  const accountId = store.user[0]?.id ?? "";
 
   if (granted === undefined) {
     await makeAdministrator(permissions, accountId);
   } else {
     const role = await permissions.createRole({
-      name: 'Purpose-made',
+      name: "Purpose-made",
       position: 200,
       color: null,
       permissions: [...granted],
@@ -248,44 +248,44 @@ const build = async ({
 
   const ask = (path: string, body: object) =>
     app.request(`${TEST_ORIGIN}${path}`, {
-      method: 'POST',
-      headers: { cookie, origin: TEST_ORIGIN, 'content-type': 'application/json' },
+      method: "POST",
+      headers: { cookie, origin: TEST_ORIGIN, "content-type": "application/json" },
       body: JSON.stringify(body),
     });
 
   return { ask, sent, library, accountId };
 };
 
-describe('POST /api/admin/imports/arr/plan', () => {
-  it('asks the requests service for a plan, with the server’s libraries to match against', async () => {
+describe("POST /api/admin/imports/arr/plan", () => {
+  it("asks the requests service for a plan, with the server’s libraries to match against", async () => {
     const { ask, sent } = await build();
-    const response = await ask('/api/admin/imports/arr/plan', ORDER);
+    const response = await ask("/api/admin/imports/arr/plan", ORDER);
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual(A_PLAN);
 
-    const order = ArrImportOrderSchema.parse(JSON.parse(sent[0]?.body ?? '{}'));
+    const order = ArrImportOrderSchema.parse(JSON.parse(sent[0]?.body ?? "{}"));
 
-    expect(order.libraries.map((one) => one.name)).toEqual(['Films', 'Series']);
+    expect(order.libraries.map((one) => one.name)).toEqual(["Films", "Series"]);
   });
 
-  it('refuses somebody who does not manage requesting, and says requesting is off', async () => {
-    const refused = await build({ granted: ['requests.ask'] });
+  it("refuses somebody who does not manage requesting, and says requesting is off", async () => {
+    const refused = await build({ granted: ["requests.ask"] });
 
-    expect((await refused.ask('/api/admin/imports/arr/plan', ORDER)).status).toBe(403);
+    expect((await refused.ask("/api/admin/imports/arr/plan", ORDER)).status).toBe(403);
 
     const off = await build({ isOn: false });
 
-    expect((await off.ask('/api/admin/imports/arr/plan', ORDER)).status).toBe(404);
+    expect((await off.ask("/api/admin/imports/arr/plan", ORDER)).status).toBe(404);
   });
 });
 
-describe('POST /api/admin/imports/arr/apply', () => {
-  it('brings the setup in and sets how each library is fulfilled', async () => {
+describe("POST /api/admin/imports/arr/apply", () => {
+  it("brings the setup in and sets how each library is fulfilled", async () => {
     const { ask, library } = await build();
-    const response = await ask('/api/admin/imports/arr/apply', {
+    const response = await ask("/api/admin/imports/arr/apply", {
       ...ORDER,
-      choices: { [SERIES.id]: 'takeOver' },
+      choices: { [SERIES.id]: "takeOver" },
     });
 
     expect(response.status).toBe(200);
@@ -297,29 +297,29 @@ describe('POST /api/admin/imports/arr/apply', () => {
     expect(kept.find((one) => one.id === SERIES.id)).toMatchObject({
       fulfilment: null,
       requestProfileId: PROFILE_ID,
-      defaultAudioLanguage: 'en',
+      defaultAudioLanguage: "en",
     });
   });
 });
 
-describe('POST /api/admin/imports/arr/requests', () => {
-  it('asks for each as whoever asked for it there, and as the admin otherwise', async () => {
+describe("POST /api/admin/imports/arr/requests", () => {
+  it("asks for each as whoever asked for it there, and as the admin otherwise", async () => {
     const { ask, sent, accountId } = await build();
-    const response = await ask('/api/admin/imports/arr/requests', {
+    const response = await ask("/api/admin/imports/arr/requests", {
       items: [
         A_WANTED,
         {
           ...A_WANTED,
-          key: 'series:tvdb:371980',
-          kind: 'series',
+          key: "series:tvdb:371980",
+          kind: "series",
           tmdbId: null,
           tvdbId: 371_980,
           seasons: [2],
           libraryId: null,
           isApproved: false,
-          requester: { name: 'Sam', email: null, plexId: 1_234_567, jellyfinUserId: null },
+          requester: { name: "Sam", email: null, plexId: 1_234_567, jellyfinUserId: null },
         },
-        { ...A_WANTED, key: 'film:438631', tmdbId: 438_631 },
+        { ...A_WANTED, key: "film:438631", tmdbId: 438_631 },
       ],
     });
 
@@ -330,7 +330,7 @@ describe('POST /api/admin/imports/arr/requests', () => {
     });
 
     const drafts = sent
-      .filter((one) => one.url.endsWith('/api/requests'))
+      .filter((one) => one.url.endsWith("/api/requests"))
       .map((one) => MediaRequestDraftSchema.parse(JSON.parse(one.body)));
 
     expect(
@@ -344,7 +344,7 @@ describe('POST /api/admin/imports/arr/requests', () => {
       })),
     ).toEqual([
       {
-        kind: 'film',
+        kind: "film",
         tmdbId: 693_134,
         seasons: null,
         isApproved: true,
@@ -352,15 +352,15 @@ describe('POST /api/admin/imports/arr/requests', () => {
         libraryId: FILMS.id,
       },
       {
-        kind: 'series',
+        kind: "series",
         tmdbId: 95_396,
         seasons: [2],
         isApproved: false,
-        requestedBy: 'sam',
+        requestedBy: "sam",
         libraryId: SERIES.id,
       },
       {
-        kind: 'film',
+        kind: "film",
         tmdbId: 438_631,
         seasons: null,
         isApproved: true,
@@ -370,14 +370,14 @@ describe('POST /api/admin/imports/arr/requests', () => {
     ]);
   });
 
-  it('hands imported titles to the app without asking it to search for each one at first', async () => {
+  it("hands imported titles to the app without asking it to search for each one at first", async () => {
     const { ask, sent } = await build();
 
-    await ask('/api/admin/imports/arr/apply', { ...ORDER, choices: { [SERIES.id]: 'takeOver' } });
-    await ask('/api/admin/imports/arr/requests', { items: [A_WANTED] });
+    await ask("/api/admin/imports/arr/apply", { ...ORDER, choices: { [SERIES.id]: "takeOver" } });
+    await ask("/api/admin/imports/arr/requests", { items: [A_WANTED] });
 
     const [draft] = sent
-      .filter((one) => one.url.endsWith('/api/requests'))
+      .filter((one) => one.url.endsWith("/api/requests"))
       .map((one) => MediaRequestDraftSchema.parse(JSON.parse(one.body)));
 
     expect(draft?.handOff).toMatchObject({
@@ -387,15 +387,15 @@ describe('POST /api/admin/imports/arr/requests', () => {
     });
   });
 
-  it('says what could not be asked for, and why', async () => {
+  it("says what could not be asked for, and why", async () => {
     const { ask } = await build();
-    const response = await ask('/api/admin/imports/arr/requests', {
+    const response = await ask("/api/admin/imports/arr/requests", {
       items: [
-        { ...A_WANTED, key: 'film:1', tmdbId: 1 },
+        { ...A_WANTED, key: "film:1", tmdbId: 1 },
         {
           ...A_WANTED,
-          key: 'series:tvdb:2',
-          kind: 'series',
+          key: "series:tvdb:2",
+          kind: "series",
           tmdbId: null,
           tvdbId: 2,
           seasons: [1],
@@ -405,15 +405,15 @@ describe('POST /api/admin/imports/arr/requests', () => {
     const outcome = ArrWantedOutcomeSchema.parse(await response.json());
 
     expect(outcome.made).toBe(0);
-    expect(outcome.failed.map((one) => one.key)).toEqual(['film:1', 'series:tvdb:2']);
+    expect(outcome.failed.map((one) => one.key)).toEqual(["film:1", "series:tvdb:2"]);
     expect(
       z.array(z.string()).parse(outcome.failed.map((one) => one.problem.message)),
     ).toHaveLength(2);
   });
 
-  it('refuses somebody who does not manage requesting', async () => {
-    const { ask } = await build({ granted: ['requests.ask'] });
+  it("refuses somebody who does not manage requesting", async () => {
+    const { ask } = await build({ granted: ["requests.ask"] });
 
-    expect((await ask('/api/admin/imports/arr/requests', { items: [A_WANTED] })).status).toBe(403);
+    expect((await ask("/api/admin/imports/arr/requests", { items: [A_WANTED] })).status).toBe(403);
   });
 });

@@ -93,16 +93,16 @@ render: async ({ valence, viewer }) => {
 ## 4. Use the connection
 
 ```ts
-const connection = await valence.accounts.connection(profileId, 'anilist');
+const connection = await valence.accounts.connection(profileId, "anilist");
 
 if (connection !== null) {
-  const response = await valence.http.fetch('https://graphql.anilist.co', {
-    method: 'POST',
+  const response = await valence.http.fetch("https://graphql.anilist.co", {
+    method: "POST",
     headers: {
       Authorization: `Bearer ${connection.accessToken}`,
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
-    body: JSON.stringify({ query: '{ Viewer { id name } }' }),
+    body: JSON.stringify({ query: "{ Viewer { id name } }" }),
   });
 }
 ```

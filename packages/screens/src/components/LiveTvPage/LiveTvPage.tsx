@@ -1,41 +1,41 @@
-import { Search as SearchIcon, Star as StarIcon } from '@keyline-icons/react';
-import { Tv as EmptyTvIcon } from '@keyline-icons/react/fill';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Drawer } from '@ValenceLabs/core/components/Drawer/Drawer';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { ProgrammeGuide } from '@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
-import { liveChannelLogoUrl } from '@ValenceClient/live/liveChannelLogoUrl';
-import { liveClockTime } from '@ValenceClient/live/liveClockTime';
-import { useKeepLiveChannel } from '@ValenceClient/live/useKeepLiveChannel';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { NotOnAKidsProfile } from '@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile';
-import { narrowLiveChannels } from '@ValenceClient/live/narrowLiveChannels';
-import { onNowAndNext } from '@ValenceClient/live/onNowAndNext';
-import { LIVE_SHOWING } from '@ValenceClient/live/LIVE_SHOWING';
-import { useLiveWindow } from '@ValenceClient/live/useLiveWindow';
-import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { CatchUpList } from '@ValenceScreens/components/LiveTvPage/components/CatchUpList/CatchUpList';
-import { GuideTools } from '@ValenceScreens/components/LiveTvPage/components/GuideTools/GuideTools';
-import { LivePlayer } from '@ValenceScreens/components/LiveTvPage/components/LivePlayer/LivePlayer';
-import { readLastChannel, saveLastChannel } from '@ValenceScreens/live/lastChannelPreference';
-import { groupsOf } from '@ValenceClient/live/groupsOf';
-import { t } from '@ValenceI18n/t';
-import type { LiveHealth, LiveRecording } from '@ValenceContracts/schemas/LiveTv';
+import { Search as SearchIcon, Star as StarIcon } from "@keyline-icons/react";
+import { Tv as EmptyTvIcon } from "@keyline-icons/react/fill";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Drawer } from "@ValenceLabs/core/components/Drawer/Drawer";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { ProgrammeGuide } from "@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
+import { liveChannelLogoUrl } from "@ValenceClient/live/liveChannelLogoUrl";
+import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import { useKeepLiveChannel } from "@ValenceClient/live/useKeepLiveChannel";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { NotOnAKidsProfile } from "@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile";
+import { narrowLiveChannels } from "@ValenceClient/live/narrowLiveChannels";
+import { onNowAndNext } from "@ValenceClient/live/onNowAndNext";
+import { LIVE_SHOWING } from "@ValenceClient/live/LIVE_SHOWING";
+import { useLiveWindow } from "@ValenceClient/live/useLiveWindow";
+import { liveQueries } from "@ValenceClient/query/liveQueries";
+import { CatchUpList } from "@ValenceScreens/components/LiveTvPage/components/CatchUpList/CatchUpList";
+import { GuideTools } from "@ValenceScreens/components/LiveTvPage/components/GuideTools/GuideTools";
+import { LivePlayer } from "@ValenceScreens/components/LiveTvPage/components/LivePlayer/LivePlayer";
+import { readLastChannel, saveLastChannel } from "@ValenceScreens/live/lastChannelPreference";
+import { groupsOf } from "@ValenceClient/live/groupsOf";
+import { t } from "@ValenceI18n/t";
+import type { LiveHealth, LiveRecording } from "@ValenceContracts/schemas/LiveTv";
 
 const { all: ALL, favourites: FAVOURITES } = LIVE_SHOWING;
 
-const UNAVAILABLE = new Set<LiveHealth>(['refused', 'gone', 'unreachable', 'notAStream']);
+const UNAVAILABLE = new Set<LiveHealth>(["refused", "gone", "unreachable", "notAStream"]);
 
 /**
  * Says a channel could not be kept as a favourite.
  */
 const failedToKeep = () => {
-  failed(t('screens.liveTvPage.thatCouldNotBeKept'));
+  failed(t("screens.liveTvPage.thatCouldNotBeKept"));
 };
 
 /**
@@ -57,7 +57,7 @@ const LiveTvPage = () => {
   const guide = useQuery({ ...query, enabled: !isKids });
   const [chosenId, setChosenId] = useState<string | null>(readLastChannel);
   const [showing, setShowing] = useState<string>(ALL);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const [isCatchingUp, setIsCatchingUp] = useState(false);
   const [caughtUp, setCaughtUp] = useState<{
     channelId: string;
@@ -91,7 +91,7 @@ const LiveTvPage = () => {
     return (
       <ErrorState
         size="page"
-        title={t('common.thatCouldNotBeRead')}
+        title={t("common.thatCouldNotBeRead")}
         tryingAgain={guide.isFetching}
         onTryAgain={() => {
           void guide.refetch();
@@ -101,7 +101,7 @@ const LiveTvPage = () => {
   }
 
   if (guide.isPending) {
-    return <Spinner center="page" label={t('common.reading')} />;
+    return <Spinner center="page" label={t("common.reading")} />;
   }
 
   if (chosen === null) {
@@ -109,8 +109,8 @@ const LiveTvPage = () => {
       <EmptyState
         icon={EmptyTvIcon}
         size="page"
-        title={t('screens.liveTvPage.noLiveChannelsYet')}
-        detail={t('screens.liveTvPage.noChannelsAndHowToAddThem')}
+        title={t("screens.liveTvPage.noLiveChannelsYet")}
+        detail={t("screens.liveTvPage.noChannelsAndHowToAddThem")}
       />
     );
   }
@@ -128,7 +128,7 @@ const LiveTvPage = () => {
   return (
     <main className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance))] min-h-[28rem] flex-col px-2 pb-2">
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[calc(40px*var(--round))] bg-raised">
-        <h1 className="sr-only">{t('common.live')}</h1>
+        <h1 className="sr-only">{t("common.live")}</h1>
         <LivePlayer
           channel={chosen}
           onNow={onNow}
@@ -149,11 +149,11 @@ const LiveTvPage = () => {
         />
 
         <section
-          aria-label={t('screens.liveTvPage.guide')}
+          aria-label={t("screens.liveTvPage.guide")}
           className="flex min-h-0 flex-1 flex-col"
         >
           <ProgrammeGuide
-            label={t('screens.liveTvPage.guide')}
+            label={t("screens.liveTvPage.guide")}
             channels={shown.map((channel) => ({
               id: channel.id,
               name: channelTagsOf(channel.name).name,
@@ -174,10 +174,10 @@ const LiveTvPage = () => {
             inViewId={chosen.id}
             onChoose={watchFromTheGuide}
             timeOf={(at) => liveClockTime(new Date(at).toISOString())}
-            timeLeftLabel={(minutes) => t('screens.podcasts.minutesLeft', { minutes })}
-            watchLabel={(name) => t('screens.liveTvPage.watchName', { name })}
-            noGuideLabel={t('screens.liveTvPage.liveNowNoGuide')}
-            nowLabel={t('screens.adminArea.overviewPanel.loadFigures.now')}
+            timeLeftLabel={(minutes) => t("screens.podcasts.minutesLeft", { minutes })}
+            watchLabel={(name) => t("screens.liveTvPage.watchName", { name })}
+            noGuideLabel={t("screens.liveTvPage.liveNowNoGuide")}
+            nowLabel={t("screens.adminArea.overviewPanel.loadFigures.now")}
             corner={tools}
             empty={
               <EmptyState
@@ -185,16 +185,16 @@ const LiveTvPage = () => {
                 icon={showing === FAVOURITES ? StarIcon : SearchIcon}
                 title={
                   showing === FAVOURITES
-                    ? t('screens.liveTvPage.noFavouriteChannels')
-                    : t('common.nothingHereMatchesThat')
+                    ? t("screens.liveTvPage.noFavouriteChannels")
+                    : t("common.nothingHereMatchesThat")
                 }
                 {...(showing === FAVOURITES
-                  ? { detail: t('screens.liveTvPage.noFavouritesYet') }
+                  ? { detail: t("screens.liveTvPage.noFavouritesYet") }
                   : {})}
                 action={{
-                  label: t('common.clear'),
+                  label: t("common.clear"),
                   onPress: () => {
-                    setSearch('');
+                    setSearch("");
                     setShowing(ALL);
                   },
                 }}
@@ -228,6 +228,6 @@ const LiveTvPage = () => {
   );
 };
 
-LiveTvPage.displayName = 'LiveTvPage';
+LiveTvPage.displayName = "LiveTvPage";
 
 export { LiveTvPage };

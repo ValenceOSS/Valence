@@ -1,10 +1,10 @@
-import { memo, useEffect, useState } from 'react';
-import { Animated } from 'react-native';
-import { ASoftFocus } from '@ValenceMobile/components/ASoftFocus/ASoftFocus';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import type { ALyricLineProps } from './ALyricLine.types';
+import { memo, useEffect, useState } from "react";
+import { Animated } from "react-native";
+import { ASoftFocus } from "@ValenceMobile/components/ASoftFocus/ASoftFocus";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import type { ALyricLineProps } from "./ALyricLine.types";
 
 const SETTLES = { ...SPRINGS.liquid, overshootClamping: true, useNativeDriver: true } as const;
 
@@ -12,7 +12,7 @@ const LIGHTS = { duration: 320, easing: EASINGS.outCubic, useNativeDriver: true 
 
 const BLUR_FOR_SMALLER_WORDS = 0.5;
 
-const FROM_THE_LEFT = { transformOrigin: 'left center' } as const;
+const FROM_THE_LEFT = { transformOrigin: "left center" } as const;
 
 /**
  * One line of a song's words, standing as the web's immersive words do: the line being sung full
@@ -61,6 +61,6 @@ const ALyricLine = memo(
     was.standing.blur === now.standing.blur,
 );
 
-ALyricLine.displayName = 'ALyricLine';
+ALyricLine.displayName = "ALyricLine";
 
 export { ALyricLine };

@@ -1,5 +1,5 @@
-import { useIsDarkPage } from '@ValenceScreens/library/useIsDarkPage';
-import type { AccountGlowProps } from './AccountGlow.types';
+import { useIsDarkPage } from "@ValenceScreens/library/useIsDarkPage";
+import type { AccountGlowProps } from "./AccountGlow.types";
 
 /**
  * The light behind the top of an account's list, as the phone lights its account pages: the
@@ -40,13 +40,13 @@ const AccountGlow = ({ colour, theme = null }: AccountGlowProps) => {
         className="absolute inset-x-0 top-0 h-60 [mask-image:linear-gradient(to_bottom,black,transparent)]"
         style={{
           backgroundImage: `radial-gradient(circle, color-mix(in oklab, var(--color-text) ${String(isDark ? 22 : 12)}%, transparent) 0.8px, transparent 1.3px)`,
-          backgroundSize: '6px 6px',
+          backgroundSize: "6px 6px",
         }}
       />
     </div>
   );
 };
 
-AccountGlow.displayName = 'AccountGlow';
+AccountGlow.displayName = "AccountGlow";
 
 export { AccountGlow };

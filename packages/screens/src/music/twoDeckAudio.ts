@@ -1,4 +1,4 @@
-import type { AudioLike } from '@ValenceClient/music/createMusicPlayer';
+import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
 
 type Deck = {
   src: string;
@@ -30,16 +30,16 @@ type TwoDecks = {
 const FADE_TICK_MS = 50;
 
 const FORWARDED = [
-  'play',
-  'playing',
-  'pause',
-  'timeupdate',
-  'durationchange',
-  'loadedmetadata',
-  'waiting',
-  'canplay',
-  'seeked',
-  'error',
+  "play",
+  "playing",
+  "pause",
+  "timeupdate",
+  "durationchange",
+  "loadedmetadata",
+  "waiting",
+  "canplay",
+  "seeked",
+  "error",
 ] as const;
 
 /**
@@ -56,7 +56,7 @@ const twoDeckAudio = ({ make, every }: TwoDeckNeeds): TwoDecks => {
   const decks: [Deck, Deck] = [make(), make()];
   const listeners = new Map<string, Set<() => void>>();
   let playing = 0;
-  let shownSrc = '';
+  let shownSrc = "";
   let linedUp: { src: string; volume: number } | null = null;
   let waiting: { src: string; volume: number } | null = null;
   let fadeSeconds = 0;
@@ -65,7 +65,7 @@ const twoDeckAudio = ({ make, every }: TwoDeckNeeds): TwoDecks => {
   let stopFade: (() => void) | null = null;
 
   for (const deck of decks) {
-    deck.preload = 'auto';
+    deck.preload = "auto";
   }
 
   const now = (): Deck => decks[playing === 0 ? 0 : 1];
@@ -80,12 +80,12 @@ const twoDeckAudio = ({ make, every }: TwoDeckNeeds): TwoDecks => {
 
   const empty = (deck: Deck): void => {
     deck.pause();
-    deck.removeAttribute('src');
+    deck.removeAttribute("src");
     deck.load();
   };
 
   const load = (deck: Deck, src: string): void => {
-    if (src === '') {
+    if (src === "") {
       empty(deck);
 
       return;
@@ -107,8 +107,8 @@ const twoDeckAudio = ({ make, every }: TwoDeckNeeds): TwoDecks => {
       return;
     }
 
-    linedUp = next === null || next.src === '' ? null : next;
-    load(spare(), linedUp?.src ?? '');
+    linedUp = next === null || next.src === "" ? null : next;
+    load(spare(), linedUp?.src ?? "");
   };
 
   const settleFade = (): void => {
@@ -147,7 +147,7 @@ const twoDeckAudio = ({ make, every }: TwoDeckNeeds): TwoDecks => {
     arriving.currentTime = 0;
     arriving.volume = isFading ? 0 : level;
     arriving.play().catch(() => {
-      emit('error');
+      emit("error");
     });
 
     if (isFading) {
@@ -169,7 +169,7 @@ const twoDeckAudio = ({ make, every }: TwoDeckNeeds): TwoDecks => {
       empty(leaving);
     }
 
-    emit('advanced');
+    emit("advanced");
   };
 
   const isNearTheEnd = (deck: Deck): boolean =>
@@ -188,7 +188,7 @@ const twoDeckAudio = ({ make, every }: TwoDeckNeeds): TwoDecks => {
         }
 
         if (
-          type === 'timeupdate' &&
+          type === "timeupdate" &&
           stopFade === null &&
           linedUp !== null &&
           !deck.paused &&
@@ -203,7 +203,7 @@ const twoDeckAudio = ({ make, every }: TwoDeckNeeds): TwoDecks => {
       });
     }
 
-    deck.addEventListener('ended', () => {
+    deck.addEventListener("ended", () => {
       if (!isPlaying()) {
         return;
       }
@@ -214,7 +214,7 @@ const twoDeckAudio = ({ make, every }: TwoDeckNeeds): TwoDecks => {
         return;
       }
 
-      emit('ended');
+      emit("ended");
     });
   });
 
@@ -283,7 +283,7 @@ const twoDeckAudio = ({ make, every }: TwoDeckNeeds): TwoDecks => {
         return;
       }
 
-      if (src !== '' && src === linedUp?.src) {
+      if (src !== "" && src === linedUp?.src) {
         linedUp = { src, volume };
 
         return;
@@ -296,7 +296,7 @@ const twoDeckAudio = ({ make, every }: TwoDeckNeeds): TwoDecks => {
     },
   };
 
-  return { audio, canPlay: (type) => decks[0].canPlayType(type) !== '' };
+  return { audio, canPlay: (type) => decks[0].canPlayType(type) !== "" };
 };
 
 export type { Deck, TwoDeckNeeds, TwoDecks };

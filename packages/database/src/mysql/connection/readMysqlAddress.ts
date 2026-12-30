@@ -8,7 +8,7 @@ type MysqlAddress = {
 
 const MYSQL_PORT = 3306;
 
-const PROTOCOLS = new Set(['mysql:', 'mariadb:']);
+const PROTOCOLS = new Set(["mysql:", "mariadb:"]);
 
 /**
  * Reads where a MySQL or MariaDB database is from its URL. mysql2 reads only `mysql://`, and the
@@ -29,10 +29,10 @@ const readMysqlAddress = (url: string): MysqlAddress => {
 
   return {
     host: parsed.hostname,
-    port: parsed.port === '' ? MYSQL_PORT : Number(parsed.port),
+    port: parsed.port === "" ? MYSQL_PORT : Number(parsed.port),
     user: decodeURIComponent(parsed.username),
     password: decodeURIComponent(parsed.password),
-    database: decodeURIComponent(parsed.pathname.replace(/^\//, '')),
+    database: decodeURIComponent(parsed.pathname.replace(/^\//, "")),
   };
 };
 

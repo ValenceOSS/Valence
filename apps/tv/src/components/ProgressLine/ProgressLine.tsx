@@ -1,7 +1,7 @@
-import { StyleSheet, View } from 'react-native';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { ProgressLineProps } from './ProgressLine.types';
-import { t } from '@ValenceI18n/t';
+import { StyleSheet, View } from "react-native";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { ProgressLineProps } from "./ProgressLine.types";
+import { t } from "@ValenceI18n/t";
 
 const HEIGHT = 8;
 
@@ -17,7 +17,7 @@ const ProgressLine = ({ fraction, isInline = false, isBelow = false }: ProgressL
   <View
     accessible
     accessibilityRole="progressbar"
-    accessibilityLabel={t('common.watched')}
+    accessibilityLabel={t("common.watched")}
     accessibilityValue={{
       min: 0,
       max: 100,
@@ -30,31 +30,31 @@ const ProgressLine = ({ fraction, isInline = false, isBelow = false }: ProgressL
   </View>
 );
 
-ProgressLine.displayName = 'ProgressLine';
+ProgressLine.displayName = "ProgressLine";
 
 const styles = StyleSheet.create({
   track: {
-    position: 'absolute',
+    position: "absolute",
     left: tokens.space.sm,
     right: tokens.space.sm,
     bottom: tokens.space.sm,
     height: HEIGHT,
     borderRadius: tokens.radii.round,
-    backgroundColor: 'rgba(255,255,255,0.22)',
-    overflow: 'hidden',
-    flexDirection: 'row',
+    backgroundColor: "rgba(255,255,255,0.22)",
+    overflow: "hidden",
+    flexDirection: "row",
   },
-  inline: { position: 'relative', left: 0, right: 0, bottom: 0, width: 140, height: 6 },
+  inline: { position: "relative", left: 0, right: 0, bottom: 0, width: 140, height: 6 },
   below: {
-    position: 'relative',
+    position: "relative",
     left: 0,
     right: 0,
     bottom: 0,
-    width: '60%',
-    alignSelf: 'center',
+    width: "60%",
+    alignSelf: "center",
     marginTop: tokens.space.sm,
   },
-  watched: { backgroundColor: '#ffffff' },
+  watched: { backgroundColor: "#ffffff" },
 });
 
 export { ProgressLine };

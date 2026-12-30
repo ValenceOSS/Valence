@@ -9,7 +9,7 @@
  * @returns The mix, as `#rrggbb`.
  */
 const mixColours = (from: string, to: string, share: number): string => {
-  const read = (colour: string) => Number.parseInt(colour.replace('#', '').slice(0, 6), 16);
+  const read = (colour: string) => Number.parseInt(colour.replace("#", "").slice(0, 6), 16);
   const a = read(from);
   const b = read(to);
 
@@ -23,10 +23,10 @@ const mixColours = (from: string, to: string, share: number): string => {
 
     return Math.round(one + (other - one) * share)
       .toString(16)
-      .padStart(2, '0');
+      .padStart(2, "0");
   });
 
-  return `#${mixed.join('')}`;
+  return `#${mixed.join("")}`;
 };
 
 export { mixColours };

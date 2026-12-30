@@ -1,9 +1,9 @@
-import { User as UserIcon } from '@keyline-icons/react/duotone';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { ReadMore } from '@ValenceLabs/core/components/ReadMore/ReadMore';
-import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
-import type { AuthorAboutProps } from './AuthorAbout.types';
-import { t } from '@ValenceI18n/t';
+import { User as UserIcon } from "@keyline-icons/react/duotone";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { ReadMore } from "@ValenceLabs/core/components/ReadMore/ReadMore";
+import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
+import type { AuthorAboutProps } from "./AuthorAbout.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Who wrote a book, in its dialog: their portrait, their name, when they lived and how many books
@@ -16,11 +16,11 @@ const AuthorAbout = ({ author }: AuthorAboutProps) => {
     author.born === null
       ? null
       : author.died === null
-        ? t('screens.bookDialog.bornOn', { date: author.born })
-        : t('screens.bookDialog.livedFromTo', { born: author.born, died: author.died });
+        ? t("screens.bookDialog.bornOn", { date: author.born })
+        : t("screens.bookDialog.livedFromTo", { born: author.born, died: author.died });
 
   return (
-    <DialogSection heading={t('screens.bookDialog.aboutTheAuthor')}>
+    <DialogSection heading={t("screens.bookDialog.aboutTheAuthor")}>
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
         {author.photoUrl === null ? (
           <span className="flex aspect-[2/3] w-32 shrink-0 items-center justify-center rounded-xl bg-wash sm:w-40">
@@ -42,18 +42,18 @@ const AuthorAbout = ({ author }: AuthorAboutProps) => {
                 lived,
                 author.workCount === null
                   ? null
-                  : t('common.count.books', { count: author.workCount }),
+                  : t("common.count.books", { count: author.workCount }),
               ]
                 .filter((part) => part !== null)
-                .join(' · ')}
+                .join(" · ")}
             </span>
           </div>
 
           {author.bio === null ? null : (
             <ReadMore
               lines={7}
-              moreLabel={t('common.readMore')}
-              lessLabel={t('common.readLess')}
+              moreLabel={t("common.readMore")}
+              lessLabel={t("common.readLess")}
               className="text-[0.95rem] leading-relaxed text-text"
             >
               {author.bio}
@@ -65,6 +65,6 @@ const AuthorAbout = ({ author }: AuthorAboutProps) => {
   );
 };
 
-AuthorAbout.displayName = 'AuthorAbout';
+AuthorAbout.displayName = "AuthorAbout";
 
 export { AuthorAbout };

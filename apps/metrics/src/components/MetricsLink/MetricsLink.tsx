@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import NextLink from 'next/link';
-import type { InSiteLinkProps } from '@ValenceUI/SiteFooter.types';
+import NextLink from "next/link";
+import type { InSiteLinkProps } from "@ValenceUI/SiteFooter.types";
 
 /**
  * Links the shared bar and footer to one of the statistics site's own pages without reloading it.
@@ -14,6 +14,6 @@ const MetricsLink = ({ to, className, children, ...handlers }: InSiteLinkProps) 
   </NextLink>
 );
 
-MetricsLink.displayName = 'MetricsLink';
+MetricsLink.displayName = "MetricsLink";
 
 export { MetricsLink };

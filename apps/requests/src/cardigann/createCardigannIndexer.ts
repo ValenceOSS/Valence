@@ -1,38 +1,38 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { t } from '@ValenceI18n/t';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { load } from 'cheerio';
-import { applyFilters } from '@ValenceRequests/cardigann/applyFilters';
-import { buildMagnet } from '@ValenceRequests/cardigann/buildMagnet';
-import { buildSearchRequests } from '@ValenceRequests/cardigann/buildSearchRequests';
-import { configVariables } from '@ValenceRequests/cardigann/configVariables';
-import { isNextPage } from '@ValenceRequests/cardigann/isNextPage';
-import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
-import { createCategoryMap } from '@ValenceRequests/cardigann/createCategoryMap';
-import { createSiteHostCheck } from '@ValenceRequests/cardigann/createSiteHostCheck';
-import { encodeForm } from '@ValenceRequests/cardigann/encodeForm';
-import { findInHtml } from '@ValenceRequests/cardigann/findInHtml';
-import { queryVariables } from '@ValenceRequests/cardigann/queryVariables';
-import { readCookieHeader } from '@ValenceRequests/cardigann/readCookieHeader';
-import { readHtmlSelector } from '@ValenceRequests/cardigann/readHtmlSelector';
-import { readSearchResults } from '@ValenceRequests/cardigann/readSearchResults';
-import type { SearchResultsReader } from '@ValenceRequests/cardigann/SearchResultsReader';
-import { renderTemplate } from '@ValenceRequests/cardigann/renderTemplate';
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import { pauseAskedFor } from '@ValenceRequests/indexers/pauseAskedFor';
-import type { Release, ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { t } from "@ValenceI18n/t";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { load } from "cheerio";
+import { applyFilters } from "@ValenceRequests/cardigann/applyFilters";
+import { buildMagnet } from "@ValenceRequests/cardigann/buildMagnet";
+import { buildSearchRequests } from "@ValenceRequests/cardigann/buildSearchRequests";
+import { configVariables } from "@ValenceRequests/cardigann/configVariables";
+import { isNextPage } from "@ValenceRequests/cardigann/isNextPage";
+import { isSingleMagnetLink } from "@ValenceRequests/indexers/isSingleMagnetLink";
+import { createCategoryMap } from "@ValenceRequests/cardigann/createCategoryMap";
+import { createSiteHostCheck } from "@ValenceRequests/cardigann/createSiteHostCheck";
+import { encodeForm } from "@ValenceRequests/cardigann/encodeForm";
+import { findInHtml } from "@ValenceRequests/cardigann/findInHtml";
+import { queryVariables } from "@ValenceRequests/cardigann/queryVariables";
+import { readCookieHeader } from "@ValenceRequests/cardigann/readCookieHeader";
+import { readHtmlSelector } from "@ValenceRequests/cardigann/readHtmlSelector";
+import { readSearchResults } from "@ValenceRequests/cardigann/readSearchResults";
+import type { SearchResultsReader } from "@ValenceRequests/cardigann/SearchResultsReader";
+import { renderTemplate } from "@ValenceRequests/cardigann/renderTemplate";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import { pauseAskedFor } from "@ValenceRequests/indexers/pauseAskedFor";
+import type { Release, ReleaseSearch } from "@ValenceContracts/schemas/Indexer";
 import type {
   CardigannDefinition,
   CardigannErrorBlock,
   CardigannSelectorField,
-} from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
-import type { FormPair } from '@ValenceRequests/cardigann/encodeForm';
-import type { IndexerSettings } from '@ValenceRequests/cardigann/IndexerSettings';
-import type { SiteClient, SiteResponse } from '@ValenceRequests/cardigann/createSiteClient';
-import type { SiteRequest } from '@ValenceRequests/cardigann/SiteRequest';
-import type { SiteSession } from '@ValenceRequests/cardigann/SiteSession';
-import type { TemplateValue } from '@ValenceRequests/cardigann/TemplateVariables';
-import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
+} from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
+import type { FormPair } from "@ValenceRequests/cardigann/encodeForm";
+import type { IndexerSettings } from "@ValenceRequests/cardigann/IndexerSettings";
+import type { SiteClient, SiteResponse } from "@ValenceRequests/cardigann/createSiteClient";
+import type { SiteRequest } from "@ValenceRequests/cardigann/SiteRequest";
+import type { SiteSession } from "@ValenceRequests/cardigann/SiteSession";
+import type { TemplateValue } from "@ValenceRequests/cardigann/TemplateVariables";
+import type { ReleaseFile } from "@ValenceRequests/indexers/ReleaseFile";
 
 type CreateCardigannIndexerOptions = {
   definition: CardigannDefinition;
@@ -154,7 +154,7 @@ const createCardigannIndexer = ({
 
     if (response.status === 429) {
       throw new IndexerFailure(
-        toMessage('requests.cardigann.cardigannIndexer.theSiteAnsweredStatus', {
+        toMessage("requests.cardigann.cardigannIndexer.theSiteAnsweredStatus", {
           status: response.status.toString(),
         }),
         null,
@@ -176,7 +176,7 @@ const createCardigannIndexer = ({
   ) => {
     if (response.status === 401) {
       throw new IndexerFailure(
-        toMessage('requests.cardigann.cardigannIndexer.theSiteRefusedTheLoginCheck'),
+        toMessage("requests.cardigann.cardigannIndexer.theSiteRefusedTheLoginCheck"),
       );
     }
 
@@ -198,11 +198,11 @@ const createCardigannIndexer = ({
               );
 
         throw new IndexerFailure(
-          toMessage('requests.cardigann.cardigannIndexer.siteRefusedLoginSaying', {
+          toMessage("requests.cardigann.cardigannIndexer.siteRefusedLoginSaying", {
             reason:
-              (message ?? '').trim() === ''
-                ? toMessage('common.noReasonGiven')
-                : verbatimMessage((message ?? '').trim()),
+              (message ?? "").trim() === ""
+                ? toMessage("common.noReasonGiven")
+                : verbatimMessage((message ?? "").trim()),
           }),
         );
       }
@@ -221,7 +221,7 @@ const createCardigannIndexer = ({
     }
 
     const marker = login.test?.selector;
-    const isHtml = response.contentType === null || response.contentType.includes('html');
+    const isHtml = response.contentType === null || response.contentType.includes("html");
 
     return (
       marker !== undefined &&
@@ -233,14 +233,14 @@ const createCardigannIndexer = ({
   const landing = async () => {
     const { login } = definition;
     const variables = config();
-    const url = at(renderTemplate(login?.path ?? '', variables));
+    const url = at(renderTemplate(login?.path ?? "", variables));
 
-    startOver(login?.cookies === undefined ? {} : readCookieHeader(login.cookies.join('; ')));
+    startOver(login?.cookies === undefined ? {} : readCookieHeader(login.cookies.join("; ")));
 
     const response = await send(
       {
         url,
-        method: 'GET',
+        method: "GET",
         body: null,
         headers: headersFor(
           variables,
@@ -275,67 +275,67 @@ const createCardigannIndexer = ({
     let response: SiteResponse;
 
     switch (block.method) {
-      case 'cookie': {
+      case "cookie": {
         const cookie =
-          typeof settings['cookie'] === 'string'
-            ? settings['cookie']
-            : renderTemplate(block.inputs['cookie'] ?? '', variables);
+          typeof settings["cookie"] === "string"
+            ? settings["cookie"]
+            : renderTemplate(block.inputs["cookie"] ?? "", variables);
 
         session.cookies = readCookieHeader(cookie);
 
         return;
       }
-      case 'post':
-      case 'get':
-      case 'oneurl': {
-        startOver(block.cookies === undefined ? {} : readCookieHeader(block.cookies.join('; ')));
+      case "post":
+      case "get":
+      case "oneurl": {
+        startOver(block.cookies === undefined ? {} : readCookieHeader(block.cookies.join("; ")));
 
         const path = renderTemplate(block.path, variables);
-        const isPost = block.method === 'post';
+        const isPost = block.method === "post";
         const form = encodeForm(inputs, definition.encoding);
         const url =
-          block.method === 'oneurl'
-            ? at(path + renderTemplate(block.inputs['oneurl'] ?? '', variables))
-            : at(isPost || form === '' ? path : `${path}${path.includes('?') ? '&' : '?'}${form}`);
+          block.method === "oneurl"
+            ? at(path + renderTemplate(block.inputs["oneurl"] ?? "", variables))
+            : at(isPost || form === "" ? path : `${path}${path.includes("?") ? "&" : "?"}${form}`);
 
         response = await send(
-          { url, method: isPost ? 'POST' : 'GET', body: isPost ? form : null, headers },
+          { url, method: isPost ? "POST" : "GET", body: isPost ? form : null, headers },
           true,
         );
         break;
       }
-      case 'form': {
+      case "form": {
         const page = await landing();
-        const form = findInHtml(page.$, page.$.root(), block.form ?? 'form');
+        const form = findInHtml(page.$, page.$.root(), block.form ?? "form");
 
         if (form.length === 0) {
           throw new IndexerFailure(
-            toMessage('requests.cardigann.loginPageHasNoForm', { form: block.form ?? 'form' }),
+            toMessage("requests.cardigann.loginPageHasNoForm", { form: block.form ?? "form" }),
           );
         }
 
         const pairs = new Map<string, string>();
 
-        form.find('input').each((_, element) => {
+        form.find("input").each((_, element) => {
           const input = page.$(element);
-          const name = input.attr('name');
-          const type = (input.attr('type') ?? '').toLowerCase();
+          const name = input.attr("name");
+          const type = (input.attr("type") ?? "").toLowerCase();
 
           if (
             name !== undefined &&
-            input.attr('disabled') === undefined &&
-            !((type === 'checkbox' || type === 'radio') && input.attr('checked') === undefined)
+            input.attr("disabled") === undefined &&
+            !((type === "checkbox" || type === "radio") && input.attr("checked") === undefined)
           ) {
-            pairs.set(name, input.attr('value') ?? '');
+            pairs.set(name, input.attr("value") ?? "");
           }
         });
 
         for (const { key, value } of inputs) {
-          const name = block.selectors ? findInHtml(page.$, page.$.root(), key).attr('name') : key;
+          const name = block.selectors ? findInHtml(page.$, page.$.root(), key).attr("name") : key;
 
           if (name === undefined) {
             throw new IndexerFailure(
-              toMessage('requests.cardigann.cardigannIndexer.theSitesLoginFormHasNo', { key }),
+              toMessage("requests.cardigann.cardigannIndexer.theSitesLoginFormHasNo", { key }),
             );
           }
 
@@ -374,35 +374,35 @@ const createCardigannIndexer = ({
           }
         }
 
-        const answer = typeof settings['CAPTCHA'] === 'string' ? settings['CAPTCHA'].trim() : '';
+        const answer = typeof settings["CAPTCHA"] === "string" ? settings["CAPTCHA"].trim() : "";
 
-        if (block.captcha !== undefined && answer !== '') {
+        if (block.captcha !== undefined && answer !== "") {
           const name = block.selectors
-            ? findInHtml(page.$, page.$.root(), block.captcha.input ?? '').attr('name')
+            ? findInHtml(page.$, page.$.root(), block.captcha.input ?? "").attr("name")
             : block.captcha.input;
 
-          pairs.set(name ?? 'captcha', answer);
+          pairs.set(name ?? "captcha", answer);
         }
 
-        const action = block.submitpath ?? form.attr('action') ?? page.url;
+        const action = block.submitpath ?? form.attr("action") ?? page.url;
         const target = at(action, page.url);
         const queried =
           query.length === 0
             ? target
-            : `${target}${target.includes('?') ? '&' : '?'}${encodeForm(query, definition.encoding)}`;
+            : `${target}${target.includes("?") ? "&" : "?"}${encodeForm(query, definition.encoding)}`;
         const fields = [...pairs].map(([key, value]) => ({ key, value, isEncoded: false }));
-        const isMultipart = form.attr('enctype') === 'multipart/form-data';
+        const isMultipart = form.attr("enctype") === "multipart/form-data";
         const boundary = `----valence${now().toString()}`;
 
         response = await send(
           {
             url: queried,
-            method: 'POST',
+            method: "POST",
             body: isMultipart
-              ? `${fields.map(({ key, value }) => `--${boundary}\r\nContent-Disposition: form-data; name="${key}"\r\n\r\n${value}`).join('\r\n')}\r\n--${boundary}--`
+              ? `${fields.map(({ key, value }) => `--${boundary}\r\nContent-Disposition: form-data; name="${key}"\r\n\r\n${value}`).join("\r\n")}\r\n--${boundary}--`
               : encodeForm(fields, definition.encoding),
             headers: isMultipart
-              ? { ...headers, 'content-type': `multipart/form-data; boundary=${boundary}` }
+              ? { ...headers, "content-type": `multipart/form-data; boundary=${boundary}` }
               : headers,
           },
           true,
@@ -412,7 +412,7 @@ const createCardigannIndexer = ({
       }
       default:
         throw new IndexerFailure(
-          toMessage('requests.cardigann.cardigannIndexer.theDefinitionLogsInWithMethod', {
+          toMessage("requests.cardigann.cardigannIndexer.theDefinitionLogsInWithMethod", {
             method: block.method,
           }),
         );
@@ -422,13 +422,13 @@ const createCardigannIndexer = ({
 
     if (block.test?.path !== undefined) {
       const tested = await send(
-        { url: at(renderTemplate(block.test.path, variables)), method: 'GET', body: null, headers },
+        { url: at(renderTemplate(block.test.path, variables)), method: "GET", body: null, headers },
         false,
       );
 
       if (needsLogin(tested)) {
         throw new IndexerFailure(
-          toMessage('requests.cardigann.cardigannIndexer.loggingInToTheSiteDid'),
+          toMessage("requests.cardigann.cardigannIndexer.loggingInToTheSiteDid"),
         );
       }
     }
@@ -440,7 +440,7 @@ const createCardigannIndexer = ({
     asked: ReleaseSearch,
     askedCategories: readonly number[],
   ): Promise<Release[]> => {
-    if (definition.login !== undefined && (definition.login.method === 'cookie' || !hasSession())) {
+    if (definition.login !== undefined && (definition.login.method === "cookie" || !hasSession())) {
       await login();
     }
 
@@ -456,7 +456,7 @@ const createCardigannIndexer = ({
     let last: { asked: string; found: number } | null = null;
 
     for (const request of requests) {
-      const asked = `${request.url} ${request.body ?? ''}`;
+      const asked = `${request.url} ${request.body ?? ""}`;
 
       if (last !== null && last.found === 0 && isNextPage(last.asked, asked)) {
         last = { asked, found: 0 };
@@ -473,14 +473,14 @@ const createCardigannIndexer = ({
 
         if (needsLogin(response, follows)) {
           throw new IndexerFailure(
-            toMessage('requests.cardigann.cardigannIndexer.theSiteStillAsksToLog'),
+            toMessage("requests.cardigann.cardigannIndexer.theSiteStillAsksToLog"),
           );
         }
       }
 
       if (response.redirectedTo !== null && !follows) {
         throw new IndexerFailure(
-          toMessage('requests.cardigann.cardigannIndexer.theSiteSentTheSearchSomewhere', {
+          toMessage("requests.cardigann.cardigannIndexer.theSiteSentTheSearchSomewhere", {
             redirectedTo: response.redirectedTo,
           }),
         );
@@ -488,7 +488,7 @@ const createCardigannIndexer = ({
 
       if (response.status >= 400) {
         throw new IndexerFailure(
-          toMessage('requests.cardigann.cardigannIndexer.theSiteAnsweredStatus', {
+          toMessage("requests.cardigann.cardigannIndexer.theSiteAnsweredStatus", {
             status: response.status.toString(),
           }),
         );
@@ -498,8 +498,8 @@ const createCardigannIndexer = ({
       const found = (await readResults?.(page)) ?? readSearchResults({ ...page, categories });
 
       onAsked?.(
-        request.method === 'POST' && request.body !== null && request.body !== ''
-          ? `${request.url}${request.url.includes('?') ? '&' : '?'}${request.body}`
+        request.method === "POST" && request.body !== null && request.body !== ""
+          ? `${request.url}${request.url.includes("?") ? "&" : "?"}${request.body}`
           : request.url,
         found.length,
       );
@@ -517,25 +517,25 @@ const createCardigannIndexer = ({
   const captcha = async (): Promise<{ image: string } | null> => {
     const block = definition.login;
 
-    if (block?.method !== 'form' || block.captcha?.selector === undefined) {
+    if (block?.method !== "form" || block.captcha?.selector === undefined) {
       return null;
     }
 
     const page = await landing();
-    const source = findInHtml(page.$, page.$.root(), block.captcha.selector).attr('src');
+    const source = findInHtml(page.$, page.$.root(), block.captcha.selector).attr("src");
 
     if (source === undefined) {
       return null;
     }
 
     const image = await send(
-      { url: at(source, page.url), method: 'GET', body: null, headers: {} },
+      { url: at(source, page.url), method: "GET", body: null, headers: {} },
       true,
       page.url,
     );
 
     return {
-      image: `data:${image.contentType ?? 'image/png'};base64,${Buffer.from(image.bytes).toString('base64')}`,
+      image: `data:${image.contentType ?? "image/png"};base64,${Buffer.from(image.bytes).toString("base64")}`,
     };
   };
 
@@ -566,15 +566,15 @@ const createCardigannIndexer = ({
   const magnetFile = (url: string): ReleaseFile => {
     if (!isSingleMagnetLink(url)) {
       throw new IndexerFailure(
-        toMessage('requests.cardigann.cardigannIndexer.theSiteAnsweredTheDownloadWith'),
+        toMessage("requests.cardigann.cardigannIndexer.theSiteAnsweredTheDownloadWith"),
       );
     }
 
-    return { kind: 'magnet', url };
+    return { kind: "magnet", url };
   };
 
   const download = async (link: string): Promise<ReleaseFile> => {
-    if (link.startsWith('magnet:')) {
+    if (link.startsWith("magnet:")) {
       return magnetFile(link);
     }
 
@@ -600,16 +600,16 @@ const createCardigannIndexer = ({
     const address = new URL(link);
 
     Object.assign(variables, {
-      '.DownloadUri.AbsoluteUri': address.toString(),
-      '.DownloadUri.AbsolutePath': address.pathname,
-      '.DownloadUri.Scheme': address.protocol.replace(':', ''),
-      '.DownloadUri.Host': address.hostname,
-      '.DownloadUri.Port': address.port,
-      '.DownloadUri.PathAndQuery': address.pathname + address.search,
-      '.DownloadUri.Query': address.search,
+      ".DownloadUri.AbsoluteUri": address.toString(),
+      ".DownloadUri.AbsolutePath": address.pathname,
+      ".DownloadUri.Scheme": address.protocol.replace(":", ""),
+      ".DownloadUri.Host": address.hostname,
+      ".DownloadUri.Port": address.port,
+      ".DownloadUri.PathAndQuery": address.pathname + address.search,
+      ".DownloadUri.Query": address.search,
       ...Object.fromEntries(
         [...address.searchParams].map(([key, value]) => [
-          t('requests.cardigann.cardigannIndexer.downloadUriQueryKey', { key }),
+          t("requests.cardigann.cardigannIndexer.downloadUriQueryKey", { key }),
           value,
         ]),
       ),
@@ -617,22 +617,22 @@ const createCardigannIndexer = ({
 
     const block = definition.download;
     const headers = headersFor(variables, block?.headers ?? definition.search.headers);
-    const page = () => send({ url: link, method: 'GET', body: null, headers }, true, null);
+    const page = () => send({ url: link, method: "GET", body: null, headers }, true, null);
     let before: SiteResponse | null = null;
 
     if (block?.before !== undefined) {
       const path =
         block.before.pathselector === undefined
           ? block.before.path
-          : (pick(await page(), block.before.pathselector, variables) ?? '');
+          : (pick(await page(), block.before.pathselector, variables) ?? "");
       const pairs = Object.entries(block.before.inputs).map(([key, value]) => ({
         key,
         value: renderTemplate(value, variables),
         isEncoded: false,
       }));
-      const isPost = block.before.method === 'post';
+      const isPost = block.before.method === "post";
       const form = encodeForm(pairs, definition.encoding).replaceAll(
-        '&',
+        "&",
         block.before.queryseparator,
       );
       const target = at(
@@ -643,10 +643,10 @@ const createCardigannIndexer = ({
       before = await send(
         {
           url:
-            isPost || form === ''
+            isPost || form === ""
               ? target
-              : `${target}${target.includes('?') ? block.before.queryseparator : '?'}${form}`,
-          method: isPost ? 'POST' : 'GET',
+              : `${target}${target.includes("?") ? block.before.queryseparator : "?"}${form}`,
+          method: isPost ? "POST" : "GET",
           body: isPost ? form : null,
           headers,
         },
@@ -662,14 +662,14 @@ const createCardigannIndexer = ({
 
       if (hash === null || title === null) {
         throw new IndexerFailure(
-          toMessage('requests.cardigann.cardigannIndexer.theReleasesPageDidNotGive'),
+          toMessage("requests.cardigann.cardigannIndexer.theReleasesPageDidNotGive"),
         );
       }
 
       return magnetFile(buildMagnet(hash, title));
     }
 
-    const method = block?.method === 'post' ? 'POST' : 'GET';
+    const method = block?.method === "post" ? "POST" : "GET";
 
     for (const selector of block?.selectors ?? []) {
       const source = selector.usebeforeresponse && before !== null ? before : await page();
@@ -679,41 +679,41 @@ const createCardigannIndexer = ({
         continue;
       }
 
-      if (href.startsWith('magnet:')) {
+      if (href.startsWith("magnet:")) {
         return magnetFile(href);
       }
 
       const fetched = await send({ url: at(href, link), method, body: null, headers }, true, link);
 
       if (!definition.testlinktorrent || isTorrent(fetched.bytes)) {
-        return { kind: 'torrent', bytes: fetched.bytes };
+        return { kind: "torrent", bytes: fetched.bytes };
       }
     }
 
     if ((block?.selectors ?? []).length > 0) {
       throw new IndexerFailure(
-        toMessage('requests.cardigann.cardigannIndexer.noneOfTheDefinitionsDownloadLinks'),
+        toMessage("requests.cardigann.cardigannIndexer.noneOfTheDefinitionsDownloadLinks"),
       );
     }
 
     const fetched = await send({ url: link, method, body: null, headers }, false, null);
 
-    if (fetched.redirectedTo?.startsWith('magnet:') === true) {
+    if (fetched.redirectedTo?.startsWith("magnet:") === true) {
       return magnetFile(fetched.redirectedTo);
     }
 
     const final =
       fetched.redirectedTo === null
         ? fetched
-        : await send({ url: fetched.redirectedTo, method: 'GET', body: null, headers }, true, null);
+        : await send({ url: fetched.redirectedTo, method: "GET", body: null, headers }, true, null);
 
     if (!isTorrent(final.bytes)) {
       throw new IndexerFailure(
-        toMessage('requests.cardigann.cardigannIndexer.theSiteAnsweredTheDownloadWith'),
+        toMessage("requests.cardigann.cardigannIndexer.theSiteAnsweredTheDownloadWith"),
       );
     }
 
-    return { kind: 'torrent', bytes: final.bytes };
+    return { kind: "torrent", bytes: final.bytes };
   };
 
   return { search, login, captcha, download, categories };

@@ -1,13 +1,13 @@
-import { t } from '@ValenceI18n/t';
-import { buttonStyles } from '@ValenceUI/Button/buttonStyles';
-import { cn } from '@ValenceUI/cn';
-import { DocsGlyph } from '@ValenceUI/DocsGlyph';
-import { DownloadGlyph } from '@ValenceUI/DownloadGlyph';
-import { DotField } from '@ValenceUI/DotField';
-import { NavLink } from '@ValenceUI/SiteNav/NavLink';
-import type { SiteStartProps } from './SiteStart.types';
+import { t } from "@ValenceI18n/t";
+import { buttonStyles } from "@ValenceUI/Button/buttonStyles";
+import { cn } from "@ValenceUI/cn";
+import { DocsGlyph } from "@ValenceUI/DocsGlyph";
+import { DownloadGlyph } from "@ValenceUI/DownloadGlyph";
+import { DotField } from "@ValenceUI/DotField";
+import { NavLink } from "@ValenceUI/SiteNav/NavLink";
+import type { SiteStartProps } from "./SiteStart.types";
 
-const ACTION = 'group gap-2 no-underline';
+const ACTION = "group gap-2 no-underline";
 
 /**
  * A short closing call above the footer of Valence's sites: a large question on the left, and on
@@ -31,31 +31,31 @@ const SiteStart = ({ here, InSiteLink }: SiteStartProps) => (
         id="site-start"
         className="w-fit text-balance bg-gradient-to-br from-[color-mix(in_oklab,var(--color-accent)_70%,var(--home-ink))] to-[color-mix(in_oklab,var(--color-accent)_80%,white)] bg-clip-text pb-2 text-5xl font-semibold leading-[1.05] tracking-[-0.04em] text-transparent sm:text-6xl"
       >
-        {t('ui.siteStart.readyToGetStarted')}
+        {t("ui.siteStart.readyToGetStarted")}
       </h2>
 
       <div className="flex flex-col gap-6 lg:items-end lg:text-end">
         <p className="max-w-md text-pretty text-lg text-[color-mix(in_oklab,var(--home-ink)_70%,transparent)]">
-          {t('ui.siteStart.freeToRunYourself')}
+          {t("ui.siteStart.freeToRunYourself")}
         </p>
         <div className="flex flex-wrap gap-3 lg:justify-end [--color-text:var(--home-ink)] [--surface-active:color-mix(in_oklab,var(--home-ink)_14%,transparent)] [--surface-hover:color-mix(in_oklab,var(--home-ink)_7%,transparent)] [--surface-line:color-mix(in_oklab,var(--home-ink)_16%,transparent)]">
           <NavLink
-            target={{ site: 'landing', path: '/downloads' }}
+            target={{ site: "landing", path: "/downloads" }}
             here={here}
             InSiteLink={InSiteLink}
-            className={cn(buttonStyles({ variant: 'confirm', size: 'lg' }), ACTION)}
+            className={cn(buttonStyles({ variant: "confirm", size: "lg" }), ACTION)}
           >
             <DownloadGlyph />
-            {t('common.download')}
+            {t("common.download")}
           </NavLink>
           <NavLink
-            target={{ site: 'docs', path: '/' }}
+            target={{ site: "docs", path: "/" }}
             here={here}
             InSiteLink={InSiteLink}
-            className={cn(buttonStyles({ variant: 'secondary', size: 'lg' }), ACTION)}
+            className={cn(buttonStyles({ variant: "secondary", size: "lg" }), ACTION)}
           >
             <DocsGlyph />
-            {t('ui.siteFooter.docs')}
+            {t("ui.siteFooter.docs")}
           </NavLink>
         </div>
       </div>
@@ -63,6 +63,6 @@ const SiteStart = ({ here, InSiteLink }: SiteStartProps) => (
   </section>
 );
 
-SiteStart.displayName = 'SiteStart';
+SiteStart.displayName = "SiteStart";
 
 export { SiteStart };

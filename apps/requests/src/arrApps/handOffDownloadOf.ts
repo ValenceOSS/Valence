@@ -1,7 +1,7 @@
-import type { HandOffDownload } from '@ValenceContracts/schemas/ArrApp';
-import { problemOfQueueRecord } from '@ValenceRequests/arrApps/problemOfQueueRecord';
-import type { ArrQueueRecord } from '@ValenceRequests/arrApps/schemas/ArrQueuePageSchema';
-import { secondsOfTimeLeft } from '@ValenceRequests/arrApps/secondsOfTimeLeft';
+import type { HandOffDownload } from "@ValenceContracts/schemas/ArrApp";
+import { problemOfQueueRecord } from "@ValenceRequests/arrApps/problemOfQueueRecord";
+import type { ArrQueueRecord } from "@ValenceRequests/arrApps/schemas/ArrQueuePageSchema";
+import { secondsOfTimeLeft } from "@ValenceRequests/arrApps/secondsOfTimeLeft";
 
 /**
  * One download in a connected app's queue as a title's page shows it: what it is, which of the

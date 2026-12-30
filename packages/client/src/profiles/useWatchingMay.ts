@@ -1,6 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import type { ProfileControls } from '@ValenceContracts/schemas/ProfileControls';
+import { useQuery } from "@tanstack/react-query";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import type { ProfileControls } from "@ValenceContracts/schemas/ProfileControls";
 
 /**
  * Whether the profile watching on this device may do something the owner can keep from it —
@@ -10,7 +10,7 @@ import type { ProfileControls } from '@ValenceContracts/schemas/ProfileControls'
  * @returns Whether it may.
  */
 const useWatchingMay = (
-  control: 'mayRequest' | 'mayJoinParties' | 'mayChangeSettings',
+  control: "mayRequest" | "mayJoinParties" | "mayChangeSettings",
 ): ProfileControls[typeof control] => {
   const asked = useQuery(profileQueries.watching());
 

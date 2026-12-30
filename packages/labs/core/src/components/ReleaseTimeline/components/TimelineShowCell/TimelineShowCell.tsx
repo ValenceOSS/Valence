@@ -1,7 +1,7 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
-import type { TimelineShowCellProps } from '@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline.types';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/FramedPicture";
+import type { TimelineShowCellProps } from "@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline.types";
 
 /**
  * One show at the side of a release timeline, pressed to open it: its poster, its title, what is
@@ -16,7 +16,7 @@ const TimelineShowCell = ({ row, onPress }: TimelineShowCellProps) => (
       variant="plain"
       morph={false}
       tooltip={false}
-      aria-label={[row.title, row.detail, row.state?.label].filter(Boolean).join(', ')}
+      aria-label={[row.title, row.detail, row.state?.label].filter(Boolean).join(", ")}
       onClick={onPress}
       className="absolute inset-0 z-0 rounded-[calc(24px*var(--round))]"
     />
@@ -45,6 +45,6 @@ const TimelineShowCell = ({ row, onPress }: TimelineShowCellProps) => (
     )}
   </div>
 );
-TimelineShowCell.displayName = 'TimelineShowCell';
+TimelineShowCell.displayName = "TimelineShowCell";
 
 export { TimelineShowCell };

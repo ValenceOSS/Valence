@@ -1,4 +1,4 @@
-import type { Release } from '@ValenceContracts/schemas/Indexer';
+import type { Release } from "@ValenceContracts/schemas/Indexer";
 
 /**
  * Puts releases in the order somebody choosing one reads them: the most widely shared first, since

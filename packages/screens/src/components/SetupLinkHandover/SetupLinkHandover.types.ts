@@ -1,4 +1,4 @@
-import type { IssuedSetupLink } from '@ValenceContracts/schemas/SetupLink';
+import type { IssuedSetupLink } from "@ValenceContracts/schemas/SetupLink";
 
 type SetupLinkHandoverProps = {
   link: IssuedSetupLink;

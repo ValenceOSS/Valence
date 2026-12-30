@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import type { RemoveTitleDialogProps } from './RemoveTitleDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import type { RemoveTitleDialogProps } from "./RemoveTitleDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks before a title's request is removed, which stops whatever it is downloading, and whether
@@ -29,8 +29,8 @@ const RemoveTitleDialog = ({ title, isRemoving, onClose, onRemove }: RemoveTitle
 
   const heading =
     title === null
-      ? t('screens.adminArea.titlePage.removeTitleDialog.removeThisRequest')
-      : t('common.removeName', { name: title });
+      ? t("screens.adminArea.titlePage.removeTitleDialog.removeThisRequest")
+      : t("common.removeName", { name: title });
 
   return (
     <Dialog
@@ -43,20 +43,20 @@ const RemoveTitleDialog = ({ title, isRemoving, onClose, onRemove }: RemoveTitle
       }}
       className="sm:w-[min(28rem,92vw)]"
     >
-      <DialogHeader close closeLabel={t('common.close')}>
+      <DialogHeader close closeLabel={t("common.close")}>
         <DialogTitle>{heading}</DialogTitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-3">
           <p className="font-body text-sm text-muted">
-            {t('screens.adminArea.titlePage.removeTitleDialog.itStopsDownloadingAndNothing')}
+            {t("screens.adminArea.titlePage.removeTitleDialog.itStopsDownloadingAndNothing")}
           </p>
 
           <Checkbox
-            label={t('screens.adminArea.titlePage.removeTitleDialog.deleteTheFilesItAdded')}
+            label={t("screens.adminArea.titlePage.removeTitleDialog.deleteTheFilesItAdded")}
             description={t(
-              'screens.adminArea.titlePage.removeTitleDialog.onlyFilesValenceFiledFor',
+              "screens.adminArea.titlePage.removeTitleDialog.onlyFilesValenceFiledFor",
             )}
             checked={isDeletingFiles}
             onCheckedChange={setIsDeletingFiles}
@@ -65,9 +65,9 @@ const RemoveTitleDialog = ({ title, isRemoving, onClose, onRemove }: RemoveTitle
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
-          label: t('common.forget'),
+          label: t("common.forget"),
           destructive: true,
           loading: isRemoving,
           onChoose: () => {
@@ -79,6 +79,6 @@ const RemoveTitleDialog = ({ title, isRemoving, onClose, onRemove }: RemoveTitle
   );
 };
 
-RemoveTitleDialog.displayName = 'RemoveTitleDialog';
+RemoveTitleDialog.displayName = "RemoveTitleDialog";
 
 export { RemoveTitleDialog };

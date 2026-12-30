@@ -1,3 +1,3 @@
-const DIALECT = 'postgres';
+const DIALECT = "postgres";
 
 export { DIALECT };

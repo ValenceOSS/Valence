@@ -1,4 +1,4 @@
-import type { LinkedServer } from '@ValenceContracts/schemas/LinkedServer';
+import type { LinkedServer } from "@ValenceContracts/schemas/LinkedServer";
 
 type LinkedServerDetailProps = {
   server: LinkedServer;

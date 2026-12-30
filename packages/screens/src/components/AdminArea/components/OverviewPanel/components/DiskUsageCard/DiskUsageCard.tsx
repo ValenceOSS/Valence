@@ -1,23 +1,23 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   File as FileIcon,
   HardDrive as HardDriveIcon,
   Layers as LayersIcon,
-} from '@keyline-icons/react/fill';
-import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
-import { ShareBar } from '@ValenceLabs/core/components/ShareBar/ShareBar';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { driveKeyOf } from '@ValenceScreens/components/AdminArea/driveKeyOf';
-import { libraryDisks } from '@ValenceScreens/components/AdminArea/libraryDisks';
-import { libraryDrives } from '@ValenceScreens/components/AdminArea/libraryDrives';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { valenceOwnBytes } from '@ValenceScreens/components/AdminArea/valenceOwnBytes';
-import { t } from '@ValenceI18n/t';
-import { diskShares } from './diskShares';
+} from "@keyline-icons/react/fill";
+import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES";
+import { ShareBar } from "@ValenceLabs/core/components/ShareBar/ShareBar";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { driveKeyOf } from "@ValenceScreens/components/AdminArea/driveKeyOf";
+import { libraryDisks } from "@ValenceScreens/components/AdminArea/libraryDisks";
+import { libraryDrives } from "@ValenceScreens/components/AdminArea/libraryDrives";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { valenceOwnBytes } from "@ValenceScreens/components/AdminArea/valenceOwnBytes";
+import { t } from "@ValenceI18n/t";
+import { diskShares } from "./diskShares";
 
-import type { DiskShare } from './diskShares';
-import type { DiskUsageCardProps, UsedShare } from './DiskUsageCard.types';
+import type { DiskShare } from "./diskShares";
+import type { DiskUsageCardProps, UsedShare } from "./DiskUsageCard.types";
 
 const COLOURS = {
   movies: LIBRARY_KIND_NAMES.movies.colour,
@@ -26,8 +26,8 @@ const COLOURS = {
   music: LIBRARY_KIND_NAMES.music.colour,
   books: LIBRARY_KIND_NAMES.books.colour,
   audiobooks: LIBRARY_KIND_NAMES.audiobooks.colour,
-  valence: 'var(--color-text)',
-  else: 'var(--color-muted)',
+  valence: "var(--color-text)",
+  else: "var(--color-muted)",
 } as const;
 
 const ICONS = {
@@ -48,7 +48,7 @@ const ICONS = {
  * @returns Its key into the colours and icons.
  */
 const lookOf = (share: UsedShare): keyof typeof COLOURS =>
-  share.is === 'library' ? (share.libraryKind ?? 'movies') : share.is;
+  share.is === "library" ? (share.libraryKind ?? "movies") : share.is;
 
 /**
  * How a disk is used, drawn as a bar of dots divided between each library on it, the files Valence
@@ -91,7 +91,7 @@ const DiskUsageCard = ({
   if (disk === null) {
     return (
       <p className="py-8 text-center text-sm text-muted">
-        {t('screens.adminArea.overviewPanel.diskUsageCard.notMeasured')}
+        {t("screens.adminArea.overviewPanel.diskUsageCard.notMeasured")}
       </p>
     );
   }
@@ -117,12 +117,12 @@ const DiskUsageCard = ({
     onDisk,
     isValencesDrive ? valenceOwnBytes(cache, artwork, bookPages) : null,
     {
-      valence: t('screens.adminArea.overviewPanel.diskUsageCard.valencesFiles'),
-      else: t('screens.adminArea.overviewPanel.diskUsageCard.everythingElse'),
-      free: t('screens.adminArea.overviewPanel.diskUsageCard.free'),
+      valence: t("screens.adminArea.overviewPanel.diskUsageCard.valencesFiles"),
+      else: t("screens.adminArea.overviewPanel.diskUsageCard.everythingElse"),
+      free: t("screens.adminArea.overviewPanel.diskUsageCard.free"),
     },
   );
-  const percent = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 1 });
+  const percent = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
 
   /**
    * What to say about a share beside its name above the bar.
@@ -131,14 +131,14 @@ const DiskUsageCard = ({
    * @returns The sentence.
    */
   const aboutOf = (share: DiskShare): string => {
-    if (share.is === 'library') {
-      return t('screens.adminArea.overviewPanel.diskUsageCard.shareOfTheDisk', {
+    if (share.is === "library") {
+      return t("screens.adminArea.overviewPanel.diskUsageCard.shareOfTheDisk", {
         share: percent.format(share.bytes / disk.totalBytes),
       });
     }
 
-    if (share.is === 'valence') {
-      return t('screens.adminArea.overviewPanel.diskUsageCard.valenceKeeps', {
+    if (share.is === "valence") {
+      return t("screens.adminArea.overviewPanel.diskUsageCard.valenceKeeps", {
         previews: formatBytes(cache?.previews.bytes ?? 0),
         trickplay: formatBytes(cache?.trickplay.bytes ?? 0),
         sessions: formatBytes(cache?.sessions.bytes ?? 0),
@@ -146,16 +146,16 @@ const DiskUsageCard = ({
       });
     }
 
-    return share.is === 'else'
-      ? t('screens.adminArea.overviewPanel.diskUsageCard.elseIs')
-      : t('screens.adminArea.overviewPanel.diskUsageCard.roomLeft', { mount: disk.mountPoint });
+    return share.is === "else"
+      ? t("screens.adminArea.overviewPanel.diskUsageCard.elseIs")
+      : t("screens.adminArea.overviewPanel.diskUsageCard.roomLeft", { mount: disk.mountPoint });
   };
 
   return (
     <div className="flex flex-col gap-5">
       {drives.length < 2 ? null : (
         <ToggleGroup
-          label={t('screens.adminArea.overviewPanel.diskUsageCard.whichDrive')}
+          label={t("screens.adminArea.overviewPanel.diskUsageCard.whichDrive")}
           size="sm"
           value={driveKeyOf(disks, disk)}
           onValueChange={(key) => {
@@ -165,7 +165,7 @@ const DiskUsageCard = ({
         >
           {drives.map((drive) => (
             <Toggle key={driveKeyOf(disks, drive)} value={driveKeyOf(disks, drive)}>
-              {t('screens.adminArea.overviewPanel.diskUsageCard.driveFull', {
+              {t("screens.adminArea.overviewPanel.diskUsageCard.driveFull", {
                 mount: drive.mountPoint,
                 share: percent.format(
                   drive.totalBytes === 0
@@ -179,11 +179,11 @@ const DiskUsageCard = ({
       )}
 
       <ShareBar
-        label={t('screens.adminArea.overviewPanel.diskUsageCard.howTheDiskIsUsed', {
+        label={t("screens.adminArea.overviewPanel.diskUsageCard.howTheDiskIsUsed", {
           mount: disk.mountPoint,
         })}
         parts={shares
-          .filter((share): share is UsedShare => share.is !== 'free')
+          .filter((share): share is UsedShare => share.is !== "free")
           .map((share) => ({
             id: share.id,
             label: share.label,
@@ -191,7 +191,7 @@ const DiskUsageCard = ({
             colour: COLOURS[lookOf(share)],
             icon: ICONS[lookOf(share)],
             about: aboutOf(share),
-            ...(share.is === 'library' && onOpenLibrary !== undefined
+            ...(share.is === "library" && onOpenLibrary !== undefined
               ? {
                   onOpen: () => {
                     onOpenLibrary(share.id);
@@ -200,15 +200,15 @@ const DiskUsageCard = ({
               : {}),
           }))}
         total={disk.totalBytes}
-        restLabel={t('screens.adminArea.overviewPanel.diskUsageCard.free')}
+        restLabel={t("screens.adminArea.overviewPanel.diskUsageCard.free")}
         restIcon={HardDriveIcon}
-        restAbout={t('screens.adminArea.overviewPanel.diskUsageCard.roomLeft', {
+        restAbout={t("screens.adminArea.overviewPanel.diskUsageCard.roomLeft", {
           mount: disk.mountPoint,
         })}
         format={(amount) => formatBytes(amount)}
         headline={{
           value: formatBytes(disk.availableBytes),
-          caption: t('screens.adminArea.overviewPanel.diskUsageCard.freeOfTheDrive', {
+          caption: t("screens.adminArea.overviewPanel.diskUsageCard.freeOfTheDrive", {
             total: formatBytes(disk.totalBytes),
           }),
         }}
@@ -218,6 +218,6 @@ const DiskUsageCard = ({
   );
 };
 
-DiskUsageCard.displayName = 'DiskUsageCard';
+DiskUsageCard.displayName = "DiskUsageCard";
 
 export { DiskUsageCard };

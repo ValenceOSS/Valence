@@ -1,5 +1,5 @@
 ---
-title: 'Example: playlist import'
+title: "Example: playlist import"
 description: A walk through the official playlist import plugin, which brings Spotify and Apple Music playlists into Valence and can request the albums of the songs you do not have.
 order: 17
 ---
@@ -105,10 +105,10 @@ const readSpotify = async (
     const page = SpotifyItemsSchema.parse(JSON.parse(response.text));
 
     for (const { item } of page.items) {
-      if (item !== null && item.type === 'track') {
+      if (item !== null && item.type === "track") {
         songs.push({
           title: item.name,
-          artist: item.artists[0]?.name ?? '',
+          artist: item.artists[0]?.name ?? "",
           album: item.album?.name ?? null,
           isrc: item.external_ids?.isrc ?? null,
         });

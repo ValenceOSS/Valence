@@ -1,21 +1,21 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Earth as CountryIcon, Tag as GenreIcon } from '@keyline-icons/react';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { radioQueries } from '@ValenceClient/query/radioQueries';
-import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
-import { AskableMusicTile } from '@ValenceScreens/components/RequestsPage/components/AskableMusicTile/AskableMusicTile';
-import { GridSizeChooser } from '@ValenceScreens/components/GridSizeChooser/GridSizeChooser';
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { readGridSize, saveGridSize } from '@ValenceScreens/library/gridSizePreference';
-import { MUSIC_CHART_GENRES } from '@ValenceScreens/music/MUSIC_CHART_GENRES';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import type { MusicChartViewProps } from './MusicChartView.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Earth as CountryIcon, Tag as GenreIcon } from "@keyline-icons/react";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { radioQueries } from "@ValenceClient/query/radioQueries";
+import { useMusicPreferences } from "@ValenceClient/music/useMusicPreferences";
+import { AskableMusicTile } from "@ValenceScreens/components/RequestsPage/components/AskableMusicTile/AskableMusicTile";
+import { GridSizeChooser } from "@ValenceScreens/components/GridSizeChooser/GridSizeChooser";
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import { readGridSize, saveGridSize } from "@ValenceScreens/library/gridSizePreference";
+import { MUSIC_CHART_GENRES } from "@ValenceScreens/music/MUSIC_CHART_GENRES";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import type { MusicChartViewProps } from "./MusicChartView.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The whole of one chart of what people are listening to, albums or artists, as a grid to scroll
@@ -36,14 +36,14 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
   const countries = browse.data?.countries ?? [];
   const asked = useQuery(requestsQueries.musicChart(chart, genre, country));
   const heading =
-    chart === 'album'
-      ? t('server.catalogue.discoverShelves.popularAlbums')
-      : t('screens.musicPage.musicChartView.trendingArtists');
+    chart === "album"
+      ? t("server.catalogue.discoverShelves.popularAlbums")
+      : t("screens.musicPage.musicChartView.trendingArtists");
 
   const tools = (
     <div className="flex items-center gap-3">
       <Select
-        aria-label={t('common.chooseAGenre')}
+        aria-label={t("common.chooseAGenre")}
         icon={GenreIcon}
         value={genre.toString()}
         onValueChange={(id) => {
@@ -59,9 +59,9 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
 
       {countries.length === 0 ? null : (
         <Select
-          aria-label={t('screens.radio.chooseACountry')}
+          aria-label={t("screens.radio.chooseACountry")}
           icon={CountryIcon}
-          value={country ?? ''}
+          value={country ?? ""}
           onValueChange={setPicked}
         >
           {countries.map((one) => (
@@ -87,7 +87,7 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
     return (
       <div className="pt-6 pb-12">
         <ErrorState
-          title={t('screens.musicPage.musicChartView.thatChartCouldNotBeRead')}
+          title={t("screens.musicPage.musicChartView.thatChartCouldNotBeRead")}
           tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -98,7 +98,7 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
   }
 
   if (asked.data === undefined) {
-    return <Spinner center="page" label={t('screens.musicPage.musicChartView.readingTheChart')} />;
+    return <Spinner center="page" label={t("screens.musicPage.musicChartView.readingTheChart")} />;
   }
 
   return (
@@ -125,6 +125,6 @@ const MusicChartView = ({ chart }: MusicChartViewProps) => {
   );
 };
 
-MusicChartView.displayName = 'MusicChartView';
+MusicChartView.displayName = "MusicChartView";
 
 export { MusicChartView };

@@ -1,5 +1,5 @@
-import { showSlug } from '@ValenceCore/functions/showSlug';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { showSlug } from "@ValenceCore/functions/showSlug";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Valence's identifier for the programme an episode belongs to, worked out as the library works it
@@ -9,11 +9,11 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  * @returns The programme's identifier, or nothing for an item that is not an episode.
  */
 const showIdOfEpisode = (
-  episode: Pick<MediaSummary, 'seriesId' | 'seriesTitle'>,
+  episode: Pick<MediaSummary, "seriesId" | "seriesTitle">,
 ): string | null => {
-  const title = episode.seriesTitle ?? '';
+  const title = episode.seriesTitle ?? "";
 
-  if (title === '') {
+  if (title === "") {
     return null;
   }
 

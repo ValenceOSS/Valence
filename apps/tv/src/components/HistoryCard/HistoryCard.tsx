@@ -1,22 +1,22 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { describeWhen } from '@ValenceClient/history/describeWhen';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { HISTORY_CARD_WIDTH } from '@ValenceTv/components/HistoryCard/HISTORY_CARD_WIDTH';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
-import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { HistoryCardProps } from './HistoryCard.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { describeWhen } from "@ValenceClient/history/describeWhen";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { HISTORY_CARD_WIDTH } from "@ValenceTv/components/HistoryCard/HISTORY_CARD_WIDTH";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
+import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { HistoryCardProps } from "./HistoryCard.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const SHADOW_REACH = 12;
 
 const styles = StyleSheet.create({
   picture: {
     borderRadius: tokens.radii.lg,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
   },
   title: {
@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
     marginTop: tokens.space.sm,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   when: {
     fontFamily: FONT_FAMILIES.sans,
@@ -55,14 +55,14 @@ const HistoryCard = ({
 }: HistoryCardProps) => {
   const { latest } = watched;
   const height = Math.round((width * 9) / 16);
-  const what = latest.seriesTitle ?? latest.title ?? t('common.something');
+  const what = latest.seriesTitle ?? latest.title ?? t("common.something");
   const when = [
     latest.seriesTitle === null ? null : latest.title,
     describeWhen(new Date(latest.lastWatchedAt), new Date()),
-    latest.isFinished ? t('common.finished') : null,
+    latest.isFinished ? t("common.finished") : null,
   ]
     .filter((part) => part !== null)
-    .join(' · ');
+    .join(" · ");
 
   return (
     <Focusable
@@ -79,7 +79,7 @@ const HistoryCard = ({
       <View style={{ width }}>
         <View style={[styles.picture, { width, height }]}>
           <Artwork
-            path={artworkUrl(latest.mediaItemId, 'backdrop', { size: 'medium' })}
+            path={artworkUrl(latest.mediaItemId, "backdrop", { size: "medium" })}
             style={StyleSheet.absoluteFill}
           />
 
@@ -97,6 +97,6 @@ const HistoryCard = ({
   );
 };
 
-HistoryCard.displayName = 'HistoryCard';
+HistoryCard.displayName = "HistoryCard";
 
 export { HistoryCard };

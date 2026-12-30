@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Clock as ClockIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
-import { saveGuideOffset } from '@ValenceClient/live/saveGuideOffset';
-import { LIVE_GUIDE_OFFSET_SCOPES } from '@ValenceContracts/schemas/LiveGuideOffset';
-import type { LiveGuideOffsetScope } from '@ValenceContracts/schemas/LiveGuideOffset';
-import type { GuideOffsetMenuProps } from './GuideOffsetMenu.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Clock as ClockIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
+import { saveGuideOffset } from "@ValenceClient/live/saveGuideOffset";
+import { LIVE_GUIDE_OFFSET_SCOPES } from "@ValenceContracts/schemas/LiveGuideOffset";
+import type { LiveGuideOffsetScope } from "@ValenceContracts/schemas/LiveGuideOffset";
+import type { GuideOffsetMenuProps } from "./GuideOffsetMenu.types";
+import { t } from "@ValenceI18n/t";
 
 const STEPS = [-60, -30, 30, 60] as const;
 
@@ -25,13 +25,13 @@ const STEPS = [-60, -30, 30, 60] as const;
 const describeShift = (minutes: number): string => {
   const hours = Math.trunc(Math.abs(minutes) / 60);
   const rest = Math.abs(minutes) % 60;
-  const sign = minutes < 0 ? '−' : '+';
+  const sign = minutes < 0 ? "−" : "+";
 
   return hours === 0
-    ? t('screens.liveTvPage.guideShiftMinutes', { sign, minutes: rest })
+    ? t("screens.liveTvPage.guideShiftMinutes", { sign, minutes: rest })
     : rest === 0
-      ? t('screens.liveTvPage.guideShiftHours', { sign, hours })
-      : t('screens.liveTvPage.guideShiftHoursMinutes', { sign, hours, minutes: rest });
+      ? t("screens.liveTvPage.guideShiftHours", { sign, hours })
+      : t("screens.liveTvPage.guideShiftHoursMinutes", { sign, hours, minutes: rest });
 };
 
 /**
@@ -44,17 +44,17 @@ const describeShift = (minutes: number): string => {
  */
 const GuideOffsetMenu = ({ channel }: GuideOffsetMenuProps) => {
   const cache = useQueryClient();
-  const [scope, setScope] = useState<LiveGuideOffsetScope>('channel');
+  const [scope, setScope] = useState<LiveGuideOffsetScope>("channel");
   const now = channel.guideOffsetMinutes ?? 0;
   const scopeNames: Record<LiveGuideOffsetScope, string> = {
-    channel: t('screens.liveTvPage.thisChannelOnly'),
-    source: t('screens.liveTvPage.everyChannelFromThisSource'),
-    guide: t('screens.liveTvPage.everyChannelOnThisGuide'),
+    channel: t("screens.liveTvPage.thisChannelOnly"),
+    source: t("screens.liveTvPage.everyChannelFromThisSource"),
+    guide: t("screens.liveTvPage.everyChannelOnThisGuide"),
   };
 
   const move = (minutes: number) => {
     void saveGuideOffset(channel.id, scope, minutes).then(() =>
-      cache.invalidateQueries({ queryKey: ['live', 'guide'] }),
+      cache.invalidateQueries({ queryKey: ["live", "guide"] }),
     );
   };
 
@@ -64,14 +64,14 @@ const GuideOffsetMenu = ({ channel }: GuideOffsetMenuProps) => {
       size="lg"
       shape="pill"
       icon={ClockIcon}
-      label={t('screens.liveTvPage.guideIsWrong')}
+      label={t("screens.liveTvPage.guideIsWrong")}
     >
       <ButtonMenu>
         <DropdownGroup
           label={
             now === 0
-              ? t('screens.liveTvPage.moveTheGuide')
-              : t('screens.liveTvPage.guideMovedBy', { shift: describeShift(now) })
+              ? t("screens.liveTvPage.moveTheGuide")
+              : t("screens.liveTvPage.guideMovedBy", { shift: describeShift(now) })
           }
         >
           {STEPS.map((step) => (
@@ -90,16 +90,16 @@ const GuideOffsetMenu = ({ channel }: GuideOffsetMenuProps) => {
                 move(0);
               }}
             >
-              {t('screens.jobRunner.describeJobGroup.reset')}
+              {t("screens.jobRunner.describeJobGroup.reset")}
             </DropdownItem>
           )}
         </DropdownGroup>
         <Separator inset="menu" />
-        <DropdownGroup label={t('screens.liveTvPage.correct')}>
+        <DropdownGroup label={t("screens.liveTvPage.correct")}>
           <DropdownRadioGroup
             value={scope}
             onValueChange={(next: string) => {
-              setScope(LIVE_GUIDE_OFFSET_SCOPES.find((one) => one === next) ?? 'channel');
+              setScope(LIVE_GUIDE_OFFSET_SCOPES.find((one) => one === next) ?? "channel");
             }}
           >
             {LIVE_GUIDE_OFFSET_SCOPES.map((one) => (
@@ -114,6 +114,6 @@ const GuideOffsetMenu = ({ channel }: GuideOffsetMenuProps) => {
   );
 };
 
-GuideOffsetMenu.displayName = 'GuideOffsetMenu';
+GuideOffsetMenu.displayName = "GuideOffsetMenu";
 
 export { GuideOffsetMenu };

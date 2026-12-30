@@ -1,5 +1,5 @@
-import type { PlaylistOwner } from '@ValenceContracts/schemas/Playlist';
-import { t } from '@ValenceI18n/t';
+import type { PlaylistOwner } from "@ValenceContracts/schemas/Playlist";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What to call whoever a playlist belongs to where the name stands on its own, including when they
@@ -12,6 +12,6 @@ import { t } from '@ValenceI18n/t';
  * @returns What to write.
  */
 const nameOfOwner = (owner: PlaylistOwner | null): string =>
-  owner?.name ?? t('screens.music.nameOfOwner.removedProfile');
+  owner?.name ?? t("screens.music.nameOfOwner.removedProfile");
 
 export { nameOfOwner };

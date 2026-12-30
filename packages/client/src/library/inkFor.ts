@@ -5,11 +5,11 @@
  * @param hex - The colour behind the writing, as `#rrggbb`.
  * @returns A near-black for a light colour and a near-white for a dark one.
  */
-const inkFor = (hex: string): 'dark' | 'light' => {
-  const value = Number.parseInt(hex.replace('#', ''), 16);
+const inkFor = (hex: string): "dark" | "light" => {
+  const value = Number.parseInt(hex.replace("#", ""), 16);
 
   if (Number.isNaN(value)) {
-    return 'light';
+    return "light";
   }
 
   const linear = [(value >> 16) & 255, (value >> 8) & 255, value & 255].map((channel) => {
@@ -19,7 +19,7 @@ const inkFor = (hex: string): 'dark' | 'light' => {
   });
   const [red = 0, green = 0, blue = 0] = linear;
 
-  return 0.2126 * red + 0.7152 * green + 0.0722 * blue > 0.4 ? 'dark' : 'light';
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue > 0.4 ? "dark" : "light";
 };
 
 export { inkFor };

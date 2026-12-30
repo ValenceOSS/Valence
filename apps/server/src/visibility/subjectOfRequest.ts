@@ -1,10 +1,10 @@
-import { canonicalIdOf } from '@ValenceServer/visibility/canonicalIdOf';
+import { canonicalIdOf } from "@ValenceServer/visibility/canonicalIdOf";
 
 type Subject =
-  | { kind: 'item'; mediaId: string }
-  | { kind: 'series'; seriesId: string }
-  | { kind: 'library'; libraryId: string }
-  | { kind: 'none' };
+  | { kind: "item"; mediaId: string }
+  | { kind: "series"; seriesId: string }
+  | { kind: "library"; libraryId: string }
+  | { kind: "none" };
 
 const ITEM_ROUTES: readonly RegExp[] = [
   /^\/api\/media\/([^/]+)(\/.*)?$/,
@@ -45,7 +45,7 @@ const subjectOfRequest = (path: string): Subject => {
       const mediaId = canonicalIdOf(found[1]);
 
       if (mediaId !== null) {
-        return { kind: 'item', mediaId };
+        return { kind: "item", mediaId };
       }
     }
   }
@@ -57,7 +57,7 @@ const subjectOfRequest = (path: string): Subject => {
       const seriesId = canonicalIdOf(found[1]);
 
       if (seriesId !== null) {
-        return { kind: 'series', seriesId };
+        return { kind: "series", seriesId };
       }
     }
   }
@@ -65,7 +65,7 @@ const subjectOfRequest = (path: string): Subject => {
   const library = LIBRARY_ROUTE.exec(path)?.[1];
   const libraryId = library === undefined ? null : canonicalIdOf(library);
 
-  return libraryId === null ? { kind: 'none' } : { kind: 'library', libraryId };
+  return libraryId === null ? { kind: "none" } : { kind: "library", libraryId };
 };
 
 export type { Subject };

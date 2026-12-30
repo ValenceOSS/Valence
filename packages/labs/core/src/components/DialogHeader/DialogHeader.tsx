@@ -1,8 +1,8 @@
-import { dialogHeadStyles } from './dialogHeadStyles';
-import { Dialog as BaseDialog } from '@base-ui/react/dialog';
-import { X } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import type { DialogHeaderProps } from '@ValenceLabs/core/components/Dialog/Dialog.types';
+import { dialogHeadStyles } from "./dialogHeadStyles";
+import { Dialog as BaseDialog } from "@base-ui/react/dialog";
+import { X } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import type { DialogHeaderProps } from "@ValenceLabs/core/components/Dialog/Dialog.types";
 
 /** The head of a dialog, holding its DialogTitle and DialogSubtitle, actions such as help on the right, a close button, and anything that belongs below. */
 const DialogHeader = ({
@@ -11,7 +11,7 @@ const DialogHeader = ({
   compact = false,
   actions,
   close = false,
-  closeLabel = 'Close',
+  closeLabel = "Close",
 }: DialogHeaderProps) => (
   <header className={dialogHeadStyles()} data-compact={compact || undefined}>
     <div className="flex items-center justify-between gap-4 [.v-dialog[data-size=cover]_&]:w-full [.v-dialog[data-size=cover]_&]:min-w-0 [.v-dialog[data-size=cover]_&]:items-center [.v-dialog[data-size=cover]_&]:justify-center">
@@ -32,6 +32,6 @@ const DialogHeader = ({
     {below}
   </header>
 );
-DialogHeader.displayName = 'DialogHeader';
+DialogHeader.displayName = "DialogHeader";
 
 export { DialogHeader };

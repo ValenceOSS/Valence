@@ -1,1 +1,1 @@
-export { isNotDistinctFrom } from '#dialect/isNotDistinctFrom';
+export { isNotDistinctFrom } from "#dialect/isNotDistinctFrom";

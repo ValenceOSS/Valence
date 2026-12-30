@@ -1,8 +1,8 @@
-import type { CatalogueSearch } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { CatalogueSearch } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
-type SearchKind = 'everything' | 'films' | 'shows' | 'books' | 'audiobooks' | 'music' | 'people';
+type SearchKind = "everything" | "films" | "shows" | "books" | "audiobooks" | "music" | "people";
 
 type SearchAreaProps = {
   search: string;

@@ -1,8 +1,8 @@
-import { describeCeiling } from '@ValenceContracts/schemas/LibraryAccess';
-import { isAgeRated } from '@ValenceClient/profiles/isAgeRated';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
-import { t } from '@ValenceI18n/t';
+import { describeCeiling } from "@ValenceContracts/schemas/LibraryAccess";
+import { isAgeRated } from "@ValenceClient/profiles/isAgeRated";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { LibraryReach } from "@ValenceContracts/schemas/LibraryAccess";
+import { t } from "@ValenceI18n/t";
 
 /**
  * How far a profile may watch in a library, in a few words, as a library's menu or row says it.
@@ -13,11 +13,11 @@ import { t } from '@ValenceI18n/t';
  */
 const reachInWords = (shelf: LibraryReach & { kind?: LibraryKind | undefined }): string =>
   !shelf.mayView
-    ? t('screens.libraryReachList.noAccess')
+    ? t("screens.libraryReachList.noAccess")
     : !isAgeRated(shelf.kind) && shelf.maximumAge === null
-      ? t('common.allowed')
+      ? t("common.allowed")
       : shelf.maximumAge !== null && shelf.allowsUnrated
-        ? t('screens.libraryReachList.ceilingAndUnrated', {
+        ? t("screens.libraryReachList.ceilingAndUnrated", {
             ceiling: describeCeiling(shelf.maximumAge),
           })
         : describeCeiling(shelf.maximumAge);

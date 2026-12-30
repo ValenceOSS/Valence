@@ -1,21 +1,21 @@
-import { StyleSheet, View } from 'react-native';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ATitlePosterProps } from './ATitlePoster.types';
+import { StyleSheet, View } from "react-native";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ATitlePosterProps } from "./ATitlePoster.types";
 
 const WIDE = 40;
 
 const styles = StyleSheet.create({
   poster: {
-    borderCurve: 'continuous',
+    borderCurve: "continuous",
     borderRadius: 6,
     height: WIDE * 1.5,
-    overflow: 'hidden',
+    overflow: "hidden",
     width: WIDE,
   },
-  picture: { height: '100%', width: '100%' },
+  picture: { height: "100%", width: "100%" },
 });
 
 /**
@@ -33,13 +33,13 @@ const ATitlePoster = ({ mediaId, isOfTitle }: ATitlePosterProps) => {
       {mediaId === null ? null : (
         <ARemotePicture
           style={styles.picture}
-          uri={onThisServer(artworkUrl(mediaId, 'poster', { isOfTitle, size: 'small' }))}
+          uri={onThisServer(artworkUrl(mediaId, "poster", { isOfTitle, size: "small" }))}
         />
       )}
     </View>
   );
 };
 
-ATitlePoster.displayName = 'ATitlePoster';
+ATitlePoster.displayName = "ATitlePoster";
 
 export { ATitlePoster };

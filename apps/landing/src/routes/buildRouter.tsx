@@ -1,8 +1,8 @@
-import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
-import type { RouterHistory } from '@tanstack/react-router';
-import { LandingShell } from '@ValenceLanding/components/LandingShell/LandingShell';
-import { PageProblem } from '@ValenceLanding/components/PageProblem/PageProblem';
-import { preloadPage } from '@ValenceLanding/components/LandingShell/preloadPage';
+import { createRootRoute, createRoute, createRouter } from "@tanstack/react-router";
+import type { RouterHistory } from "@tanstack/react-router";
+import { LandingShell } from "@ValenceLanding/components/LandingShell/LandingShell";
+import { PageProblem } from "@ValenceLanding/components/PageProblem/PageProblem";
+import { preloadPage } from "@ValenceLanding/components/LandingShell/preloadPage";
 
 /**
  * Builds the router for getvalence.app: a handful of static pages behind one shell that carries the
@@ -21,27 +21,27 @@ const buildRouter = (history?: RouterHistory) => {
   const loader = ({ location }: { location: { pathname: string } }) =>
     preloadPage(location.pathname);
 
-  const home = createRoute({ getParentRoute: () => root, path: '/', loader });
+  const home = createRoute({ getParentRoute: () => root, path: "/", loader });
 
-  const changelog = createRoute({ getParentRoute: () => root, path: '/changelog', loader });
+  const changelog = createRoute({ getParentRoute: () => root, path: "/changelog", loader });
 
-  const release = createRoute({ getParentRoute: () => root, path: '/changelog/$slug', loader });
+  const release = createRoute({ getParentRoute: () => root, path: "/changelog/$slug", loader });
 
-  const features = createRoute({ getParentRoute: () => root, path: '/features', loader });
+  const features = createRoute({ getParentRoute: () => root, path: "/features", loader });
 
-  const downloads = createRoute({ getParentRoute: () => root, path: '/downloads', loader });
+  const downloads = createRoute({ getParentRoute: () => root, path: "/downloads", loader });
 
-  const brand = createRoute({ getParentRoute: () => root, path: '/brand', loader });
+  const brand = createRoute({ getParentRoute: () => root, path: "/brand", loader });
 
-  const plugins = createRoute({ getParentRoute: () => root, path: '/plugins', loader });
+  const plugins = createRoute({ getParentRoute: () => root, path: "/plugins", loader });
 
-  const privacy = createRoute({ getParentRoute: () => root, path: '/privacy', loader });
+  const privacy = createRoute({ getParentRoute: () => root, path: "/privacy", loader });
 
-  const terms = createRoute({ getParentRoute: () => root, path: '/terms', loader });
+  const terms = createRoute({ getParentRoute: () => root, path: "/terms", loader });
 
-  const ui = createRoute({ getParentRoute: () => root, path: '/ui', loader });
+  const ui = createRoute({ getParentRoute: () => root, path: "/ui", loader });
 
-  const uiComponent = createRoute({ getParentRoute: () => root, path: '/ui/$component', loader });
+  const uiComponent = createRoute({ getParentRoute: () => root, path: "/ui/$component", loader });
 
   return createRouter({
     routeTree: root.addChildren([
@@ -58,13 +58,13 @@ const buildRouter = (history?: RouterHistory) => {
       uiComponent,
     ]),
     defaultErrorComponent: PageProblem,
-    defaultPreload: 'intent',
+    defaultPreload: "intent",
     ...(history === undefined ? {} : { history }),
     scrollRestoration: true,
   });
 };
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface Register {
     router: ReturnType<typeof buildRouter>;
   }

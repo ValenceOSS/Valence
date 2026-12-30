@@ -1,21 +1,21 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Jellyfin's own stream kinds and codec names, which its server sends and no person reads */
-import { MediaDetailSchema } from '@ValenceContracts/schemas/Library';
-import { mediaSummaryOfJellyfinItem } from '@ValenceClient/jellyfin/mediaSummaryOfJellyfinItem';
-import type { MediaDetail } from '@ValenceContracts/schemas/Library';
-import type { JellyfinContext } from '@ValenceClient/jellyfin/JellyfinContext';
-import type { JellyfinItem } from '@ValenceClient/jellyfin/JellyfinSchemas';
+import { MediaDetailSchema } from "@ValenceContracts/schemas/Library";
+import { mediaSummaryOfJellyfinItem } from "@ValenceClient/jellyfin/mediaSummaryOfJellyfinItem";
+import type { MediaDetail } from "@ValenceContracts/schemas/Library";
+import type { JellyfinContext } from "@ValenceClient/jellyfin/JellyfinContext";
+import type { JellyfinItem } from "@ValenceClient/jellyfin/JellyfinSchemas";
 
 const SUBTITLE_FORMATS: Readonly<Record<string, string>> = {
-  subrip: 'srt',
-  srt: 'srt',
-  webvtt: 'webvtt',
-  vtt: 'webvtt',
-  ass: 'ass',
-  ssa: 'ssa',
-  pgssub: 'pgs',
-  dvd_subtitle: 'vobsub',
-  dvdsub: 'vobsub',
-  dvb_subtitle: 'dvbsub',
+  subrip: "srt",
+  srt: "srt",
+  webvtt: "webvtt",
+  vtt: "webvtt",
+  ass: "ass",
+  ssa: "ssa",
+  pgssub: "pgs",
+  dvd_subtitle: "vobsub",
+  dvdsub: "vobsub",
+  dvb_subtitle: "dvbsub",
 };
 
 const ATMOS = /atmos/iu;
@@ -33,16 +33,16 @@ const ATMOS = /atmos/iu;
 const mediaDetailOfJellyfinItem = (
   item: JellyfinItem,
   libraryId: string,
-  context: Pick<JellyfinContext, 'address' | 'book'>,
+  context: Pick<JellyfinContext, "address" | "book">,
 ): MediaDetail => {
   const summary = mediaSummaryOfJellyfinItem(item, libraryId, context);
   const source = item.MediaSources?.[0];
   const streams = source?.MediaStreams ?? [];
-  const video = streams.find((stream) => stream.Type === 'Video');
+  const video = streams.find((stream) => stream.Type === "Video");
 
   return MediaDetailSchema.parse({
     ...summary,
-    container: source?.Container?.split(',')[0] ?? item.Container ?? 'unknown',
+    container: source?.Container?.split(",")[0] ?? item.Container ?? "unknown",
     videoBitDepth: video?.BitDepth ?? 8,
     bitrateKbps: Math.max(1, Math.round((source?.Bitrate ?? video?.BitRate ?? 1000) / 1000)),
     videoLevel:
@@ -50,23 +50,23 @@ const mediaDetailOfJellyfinItem = (
     videoFrameRate: video?.AverageFrameRate ?? null,
     videoIsInterlaced: video?.IsInterlaced ?? false,
     audioStreams: streams
-      .filter((stream) => stream.Type === 'Audio')
+      .filter((stream) => stream.Type === "Audio")
       .map((stream) => ({
         index: stream.Index,
-        codec: stream.Codec ?? 'unknown',
+        codec: stream.Codec ?? "unknown",
         channels: Math.max(1, stream.Channels ?? 2),
         sampleRate: stream.SampleRate ?? null,
         profile: stream.Profile ?? null,
         language: stream.Language ?? null,
         title: stream.Title ?? stream.DisplayTitle ?? null,
         isDefault: stream.IsDefault ?? false,
-        isAtmos: ATMOS.test(stream.Profile ?? '') || ATMOS.test(stream.DisplayTitle ?? ''),
+        isAtmos: ATMOS.test(stream.Profile ?? "") || ATMOS.test(stream.DisplayTitle ?? ""),
       })),
     subtitleStreams: streams
-      .filter((stream) => stream.Type === 'Subtitle')
+      .filter((stream) => stream.Type === "Subtitle")
       .map((stream) => ({
         index: stream.Index,
-        format: SUBTITLE_FORMATS[(stream.Codec ?? '').toLowerCase()] ?? 'unknown',
+        format: SUBTITLE_FORMATS[(stream.Codec ?? "").toLowerCase()] ?? "unknown",
         language: stream.Language ?? null,
         title: stream.Title ?? stream.DisplayTitle ?? null,
         isForced: stream.IsForced ?? false,
@@ -87,11 +87,11 @@ const mediaDetailOfJellyfinItem = (
       externalId: summary.externalId ?? null,
       releaseDate: summary.releaseDate ?? null,
       cast: (item.People ?? [])
-        .filter((person) => person.Type === 'Actor')
+        .filter((person) => person.Type === "Actor")
         .map((person) => ({
           personId: null,
           name: person.Name,
-          role: person.Role ?? '',
+          role: person.Role ?? "",
           imageUrl: null,
         })),
     },

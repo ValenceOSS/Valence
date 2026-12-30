@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { pickMediaRelease } from '@ValenceClient/requests/fetchMediaRequests';
-import { releaseFromMagnet } from '@ValenceClient/requests/releaseFromMagnet';
-import type { SearchScope } from '@ValenceContracts/schemas/MediaRequest';
-import type { MagnetFormProps } from './MagnetForm.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { pickMediaRelease } from "@ValenceClient/requests/fetchMediaRequests";
+import { releaseFromMagnet } from "@ValenceClient/requests/releaseFromMagnet";
+import type { SearchScope } from "@ValenceContracts/schemas/MediaRequest";
+import type { MagnetFormProps } from "./MagnetForm.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What a magnet link for a title is named before anybody says otherwise: the season or episode it
@@ -23,11 +23,11 @@ const namedFor = (title: string, year: number | null, scope: SearchScope | null)
     return year === null ? title : `${title} ${year.toString()}`;
   }
 
-  const season = `S${scope.season.toString().padStart(2, '0')}`;
+  const season = `S${scope.season.toString().padStart(2, "0")}`;
 
   return scope.episode === null
     ? `${title} ${season}`
-    : `${title} ${season}E${scope.episode.toString().padStart(2, '0')}`;
+    : `${title} ${season}E${scope.episode.toString().padStart(2, "0")}`;
 };
 
 /**
@@ -42,15 +42,15 @@ const namedFor = (title: string, year: number | null, scope: SearchScope | null)
  */
 const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [magnet, setMagnet] = useState('');
+  const [magnet, setMagnet] = useState("");
   const [name, setName] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [isSending, setIsSending] = useState(false);
-  const carried = releaseFromMagnet(magnet, '')?.title ?? null;
+  const carried = releaseFromMagnet(magnet, "")?.title ?? null;
   const shown =
     name ??
     carried ??
-    namedFor(request.title, request.kind === 'film' ? request.year : null, scope);
+    namedFor(request.title, request.kind === "film" ? request.year : null, scope);
 
   if (!isOpen) {
     return (
@@ -62,7 +62,7 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
           setIsOpen(true);
         }}
       >
-        {t('screens.adminArea.titlePage.magnetForm.addAMagnetLink')}
+        {t("screens.adminArea.titlePage.magnetForm.addAMagnetLink")}
       </Button>
     );
   }
@@ -77,7 +77,7 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
         const release = releaseFromMagnet(magnet, shown);
 
         if (release === null) {
-          setProblem(t('screens.adminArea.titlePage.magnetForm.thatIsNotAMagnetLink'));
+          setProblem(t("screens.adminArea.titlePage.magnetForm.thatIsNotAMagnetLink"));
 
           return;
         }
@@ -89,13 +89,13 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
             if (value === null) {
               setProblem(
                 refusal?.message ??
-                  t('screens.requestDetailDialog.requestReleasesTab.thatReleaseCouldNotBeFetched'),
+                  t("screens.requestDetailDialog.requestReleasesTab.thatReleaseCouldNotBeFetched"),
               );
 
               return;
             }
 
-            worked(t('screens.adminArea.titlePage.magnetForm.downloadingTheMagnetLink'));
+            worked(t("screens.adminArea.titlePage.magnetForm.downloadingTheMagnetLink"));
             onPicked(value);
           })
           .finally(() => {
@@ -104,31 +104,31 @@ const MagnetForm = ({ request, scope, onPicked }: MagnetFormProps) => {
       }}
     >
       <Field
-        label={t('screens.adminArea.titlePage.magnetForm.magnetLink')}
+        label={t("screens.adminArea.titlePage.magnetForm.magnetLink")}
         {...(problem === null ? {} : { error: problem })}
       >
         <Input
           value={magnet}
           onValueChange={setMagnet}
-          placeholder={t('screens.adminArea.titlePage.magnetForm.aMagnetLinkLooksLike')}
+          placeholder={t("screens.adminArea.titlePage.magnetForm.aMagnetLinkLooksLike")}
           autoFocus
         />
       </Field>
 
       <Field
-        label={t('screens.adminArea.titlePage.magnetForm.whatItHolds')}
-        description={t('screens.adminArea.titlePage.magnetForm.itsNameSaysWhichEpisodes')}
+        label={t("screens.adminArea.titlePage.magnetForm.whatItHolds")}
+        description={t("screens.adminArea.titlePage.magnetForm.itsNameSaysWhichEpisodes")}
       >
         <Input value={shown} onValueChange={setName} />
       </Field>
 
       <Button type="submit" variant="secondary" size="sm" className="self-end" loading={isSending}>
-        {t('common.downloadIt')}
+        {t("common.downloadIt")}
       </Button>
     </form>
   );
 };
 
-MagnetForm.displayName = 'MagnetForm';
+MagnetForm.displayName = "MagnetForm";
 
 export { MagnetForm };

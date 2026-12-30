@@ -1,5 +1,5 @@
-import { chosenOffline } from '@ValenceClient/offline/chosenOffline';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { chosenOffline } from "@ValenceClient/offline/chosenOffline";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
 /**
  * Whether this client is offline at this moment, asked of the platform and the stored choice

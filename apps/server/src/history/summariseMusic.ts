@@ -1,6 +1,6 @@
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { MusicSummary } from '@ValenceContracts/schemas/HistorySummary';
-import type { PlayCount } from '@ValenceServer/music/mixes/MusicPlays';
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import type { MusicSummary } from "@ValenceContracts/schemas/HistorySummary";
+import type { PlayCount } from "@ValenceServer/music/mixes/MusicPlays";
 
 /**
  * Sums up a profile's music: how many plays, and how long it listened, counting each play as the

@@ -1,39 +1,39 @@
-import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { screen, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
-import { fetchProfileScreenTime } from '@ValenceClient/screenTime/fetchProfileScreenTime';
-import { t } from '@ValenceI18n/t';
-import type { ProfileScreenTime, ScreenTimeRules } from '@ValenceContracts/schemas/ScreenTime';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
-import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
-import { ProfileScreenTimeDialog } from './ProfileScreenTimeDialog';
+import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
+import { screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
+import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
+import { fetchProfileScreenTime } from "@ValenceClient/screenTime/fetchProfileScreenTime";
+import { t } from "@ValenceI18n/t";
+import type { ProfileScreenTime, ScreenTimeRules } from "@ValenceContracts/schemas/ScreenTime";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
+import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
+import { ProfileScreenTimeDialog } from "./ProfileScreenTimeDialog";
 
-vi.mock('@ValenceClient/profiles/changeProfiles', () => ({ changeProfiles: vi.fn() }));
+vi.mock("@ValenceClient/profiles/changeProfiles", () => ({ changeProfiles: vi.fn() }));
 
-vi.mock('@ValenceClient/screenTime/fetchProfileScreenTime', () => ({
+vi.mock("@ValenceClient/screenTime/fetchProfileScreenTime", () => ({
   fetchProfileScreenTime: vi.fn(),
 }));
 
 const notify = vi.hoisted(() => ({ failed: vi.fn(), worked: vi.fn() }));
 
-vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
+vi.mock("@ValenceLabs/core/components/Toast/failed", () => ({ failed: notify.failed }));
 
-vi.mock('@ValenceLabs/core/components/Toast/worked', () => ({ worked: notify.worked }));
+vi.mock("@ValenceLabs/core/components/Toast/worked", () => ({ worked: notify.worked }));
 
 const changed = vi.mocked(changeProfiles);
 
 const read = vi.mocked(fetchProfileScreenTime);
 
 const KID: ViewerProfile = {
-  id: '00000000-0000-4000-8000-000000000003',
-  name: 'Kid',
-  colour: '#3a8ee8',
-  avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+  id: "00000000-0000-4000-8000-000000000003",
+  name: "Kid",
+  colour: "#3a8ee8",
+  avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
   askStillWatchingAfter: 4,
   showsWhatIamWatching: false,
   discordPresence: DEFAULT_DISCORD_PRESENCE,
@@ -46,16 +46,16 @@ const KID: ViewerProfile = {
   hasPin: false,
   ...NO_PROFILE_CONTROLS,
   mayRequest: true,
-  createdAt: '2026-01-01T00:00:00.000Z',
-  updatedAt: '2026-01-01T00:00:00.000Z',
+  createdAt: "2026-01-01T00:00:00.000Z",
+  updatedAt: "2026-01-01T00:00:00.000Z",
 };
 
 const RULES: ScreenTimeRules = {
   weekdayMinutes: 60,
   weekendMinutes: 120,
   bedtime: null,
-  counts: 'everything',
-  whenTimeIsUp: 'finish',
+  counts: "everything",
+  whenTimeIsUp: "finish",
 };
 
 const aWeek = () =>
@@ -71,7 +71,7 @@ const aWeek = () =>
 const standing = (overrides: Partial<ProfileScreenTime> = {}): ProfileScreenTime => ({
   rules: RULES,
   today: {
-    state: 'counting',
+    state: "counting",
     allowanceSeconds: 3600,
     usedSeconds: 2100,
     leftSeconds: 1500,
@@ -100,7 +100,7 @@ const draw = (profile: ViewerProfile | null = KID, accountId?: string) => {
 
 const kept = (rules: Partial<ScreenTimeRules>) => ({
   path: `/${KID.id}/screen-time`,
-  method: 'PUT',
+  method: "PUT",
   body: { ...RULES, ...rules },
 });
 
@@ -111,30 +111,30 @@ beforeEach(() => {
   vi.mocked(notify.worked).mockReset();
 });
 
-describe('ProfileScreenTimeDialog', () => {
-  it('says whose screen time this is', async () => {
+describe("ProfileScreenTimeDialog", () => {
+  it("says whose screen time this is", async () => {
     draw();
 
-    const dialog = await screen.findByRole('dialog', { name: 'Screen time' });
+    const dialog = await screen.findByRole("dialog", { name: "Screen time" });
 
-    expect(within(dialog).getByRole('heading', { name: 'Screen time' })).toBeInTheDocument();
+    expect(within(dialog).getByRole("heading", { name: "Screen time" })).toBeInTheDocument();
     expect(
       within(dialog).getByText(
-        t('screens.householdProfiles.dailyLimitsAndBedtimeForName', { name: 'Kid' }),
+        t("screens.householdProfiles.dailyLimitsAndBedtimeForName", { name: "Kid" }),
       ),
     ).toBeInTheDocument();
     expect(read).toHaveBeenCalledWith(KID.id, undefined);
   });
 
-  it('turns screen time on with an hour on weekdays and two at weekends', async () => {
+  it("turns screen time on with an hour on weekdays and two at weekends", async () => {
     read.mockResolvedValue(standing({ rules: null }));
 
     const { actor } = draw();
 
-    const toggle = await screen.findByRole('switch', { name: 'Limit Kid’s screen time' });
+    const toggle = await screen.findByRole("switch", { name: "Limit Kid’s screen time" });
 
     expect(toggle).not.toBeChecked();
-    expect(screen.queryByRole('combobox', { name: 'Weekdays' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: "Weekdays" })).not.toBeInTheDocument();
 
     await actor.click(toggle);
 
@@ -143,156 +143,156 @@ describe('ProfileScreenTimeDialog', () => {
     });
   });
 
-  it('sets the allowance, bedtime and today apart in cards of their own', async () => {
+  it("sets the allowance, bedtime and today apart in cards of their own", async () => {
     draw();
 
-    expect(await screen.findByRole('heading', { name: 'Daily allowance' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Bedtime' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Today' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Last 7 days' })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Daily allowance" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Bedtime" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Today" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Last 7 days" })).toBeInTheDocument();
   });
 
-  it('turns screen time off', async () => {
+  it("turns screen time off", async () => {
     const { actor } = draw();
 
-    await actor.click(await screen.findByRole('switch', { name: 'Limit Kid’s screen time' }));
+    await actor.click(await screen.findByRole("switch", { name: "Limit Kid’s screen time" }));
 
     await waitFor(() => {
-      expect(changed).toHaveBeenCalledWith({ path: `/${KID.id}/screen-time`, method: 'DELETE' });
+      expect(changed).toHaveBeenCalledWith({ path: `/${KID.id}/screen-time`, method: "DELETE" });
     });
   });
 
-  it('shows the daily limits and changes the weekday one', async () => {
+  it("shows the daily limits and changes the weekday one", async () => {
     const { actor } = draw();
 
-    const weekdays = await screen.findByRole('combobox', { name: 'Weekdays' });
+    const weekdays = await screen.findByRole("combobox", { name: "Weekdays" });
 
-    expect(weekdays).toHaveTextContent('1 h');
-    expect(screen.getByRole('combobox', { name: 'Weekends' })).toHaveTextContent('2 h');
+    expect(weekdays).toHaveTextContent("1 h");
+    expect(screen.getByRole("combobox", { name: "Weekends" })).toHaveTextContent("2 h");
 
     await actor.click(weekdays);
-    await actor.click(await screen.findByRole('option', { name: '1 h 30 min' }));
+    await actor.click(await screen.findByRole("option", { name: "1 h 30 min" }));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith(kept({ weekdayMinutes: 90 }));
     });
   });
 
-  it('lets go of the weekend limit', async () => {
+  it("lets go of the weekend limit", async () => {
     const { actor } = draw();
 
-    await actor.click(await screen.findByRole('combobox', { name: 'Weekends' }));
-    await actor.click(await screen.findByRole('option', { name: 'No limit' }));
+    await actor.click(await screen.findByRole("combobox", { name: "Weekends" }));
+    await actor.click(await screen.findByRole("option", { name: "No limit" }));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith(kept({ weekendMinutes: null }));
     });
   });
 
-  it('shows a limit none of the usual ones names in hours and minutes of its own', async () => {
+  it("shows a limit none of the usual ones names in hours and minutes of its own", async () => {
     read.mockResolvedValue(standing({ rules: { ...RULES, weekdayMinutes: 45 } }));
 
     draw();
 
-    expect(await screen.findByRole('textbox', { name: 'Weekdays, hours' })).toHaveValue('0');
-    expect(screen.getByRole('textbox', { name: 'Weekdays, minutes' })).toHaveValue('45');
+    expect(await screen.findByRole("textbox", { name: "Weekdays, hours" })).toHaveValue("0");
+    expect(screen.getByRole("textbox", { name: "Weekdays, minutes" })).toHaveValue("45");
   });
 
-  it('sets a bedtime from eight in the evening until seven in the morning', async () => {
+  it("sets a bedtime from eight in the evening until seven in the morning", async () => {
     const { actor } = draw();
 
-    await actor.click(await screen.findByRole('switch', { name: 'Set a bedtime for Kid' }));
+    await actor.click(await screen.findByRole("switch", { name: "Set a bedtime for Kid" }));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith(kept({ bedtime: { from: 1200, until: 420 } }));
     });
   });
 
-  it('moves a bedtime', async () => {
+  it("moves a bedtime", async () => {
     read.mockResolvedValue(standing({ rules: { ...RULES, bedtime: { from: 1200, until: 420 } } }));
 
     const { actor } = draw();
 
-    expect(await screen.findByRole('combobox', { name: 'Bedtime starts' })).toBeInTheDocument();
-    expect(screen.getByRole('combobox', { name: 'Bedtime ends' })).toBeInTheDocument();
+    expect(await screen.findByRole("combobox", { name: "Bedtime starts" })).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Bedtime ends" })).toBeInTheDocument();
 
-    await actor.click(screen.getByRole('combobox', { name: 'Bedtime starts' }));
-    await actor.click(await screen.findByRole('option', { name: clockTimeOf(21 * 60 + 30) }));
+    await actor.click(screen.getByRole("combobox", { name: "Bedtime starts" }));
+    await actor.click(await screen.findByRole("option", { name: clockTimeOf(21 * 60 + 30) }));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith(kept({ bedtime: { from: 1290, until: 420 } }));
     });
   });
 
-  it('keeps no bedtime that starts and ends together, and says why', async () => {
+  it("keeps no bedtime that starts and ends together, and says why", async () => {
     read.mockResolvedValue(standing({ rules: { ...RULES, bedtime: { from: 1200, until: 420 } } }));
 
     const { actor } = draw();
 
-    await actor.click(await screen.findByRole('combobox', { name: 'Bedtime ends' }));
-    await actor.click(await screen.findByRole('option', { name: clockTimeOf(20 * 60) }));
+    await actor.click(await screen.findByRole("combobox", { name: "Bedtime ends" }));
+    await actor.click(await screen.findByRole("option", { name: clockTimeOf(20 * 60) }));
 
     expect(
-      await screen.findByText('Bedtime can’t start and end at the same time.'),
+      await screen.findByText("Bedtime can’t start and end at the same time."),
     ).toBeInTheDocument();
     expect(changed).not.toHaveBeenCalled();
   });
 
-  it('turns a bedtime off', async () => {
+  it("turns a bedtime off", async () => {
     read.mockResolvedValue(standing({ rules: { ...RULES, bedtime: { from: 1200, until: 420 } } }));
 
     const { actor } = draw();
 
-    await actor.click(await screen.findByRole('switch', { name: 'Set a bedtime for Kid' }));
+    await actor.click(await screen.findByRole("switch", { name: "Set a bedtime for Kid" }));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith(kept({ bedtime: null }));
     });
   });
 
-  it('counts only video', async () => {
+  it("counts only video", async () => {
     const { actor } = draw();
 
-    await actor.click(await screen.findByRole('button', { name: 'Only video' }));
+    await actor.click(await screen.findByRole("button", { name: "Only video" }));
 
     await waitFor(() => {
-      expect(changed).toHaveBeenCalledWith(kept({ counts: 'video' }));
+      expect(changed).toHaveBeenCalledWith(kept({ counts: "video" }));
     });
   });
 
-  it('offers one more episode, not a song, while only video counts', async () => {
-    read.mockResolvedValue(standing({ rules: { ...RULES, counts: 'video' } }));
+  it("offers one more episode, not a song, while only video counts", async () => {
+    read.mockResolvedValue(standing({ rules: { ...RULES, counts: "video" } }));
 
     const { actor } = draw();
 
-    await actor.click(await screen.findByRole('combobox', { name: 'When time is up' }));
+    await actor.click(await screen.findByRole("combobox", { name: "When time is up" }));
 
-    expect(await screen.findByRole('option', { name: 'One more episode' })).toBeInTheDocument();
+    expect(await screen.findByRole("option", { name: "One more episode" })).toBeInTheDocument();
     expect(
-      screen.queryByRole('option', { name: 'One more episode or song' }),
+      screen.queryByRole("option", { name: "One more episode or song" }),
     ).not.toBeInTheDocument();
   });
 
-  it('stops straight away when time is up', async () => {
+  it("stops straight away when time is up", async () => {
     const { actor } = draw();
 
-    const ending = await screen.findByRole('combobox', { name: 'When time is up' });
+    const ending = await screen.findByRole("combobox", { name: "When time is up" });
 
-    expect(ending).toHaveTextContent('Finish what’s playing');
+    expect(ending).toHaveTextContent("Finish what’s playing");
 
     await actor.click(ending);
-    await actor.click(await screen.findByRole('option', { name: 'Stop straight away' }));
+    await actor.click(await screen.findByRole("option", { name: "Stop straight away" }));
 
     await waitFor(() => {
-      expect(changed).toHaveBeenCalledWith(kept({ whenTimeIsUp: 'stop' }));
+      expect(changed).toHaveBeenCalledWith(kept({ whenTimeIsUp: "stop" }));
     });
   });
 
-  it('says when bedtime ends while it is bedtime, rather than time left', async () => {
+  it("says when bedtime ends while it is bedtime, rather than time left", async () => {
     read.mockResolvedValue(
       standing({
         today: {
-          state: 'bedtime',
+          state: "bedtime",
           allowanceSeconds: 3600,
           usedSeconds: 1200,
           leftSeconds: 2400,
@@ -308,20 +308,20 @@ describe('ProfileScreenTimeDialog', () => {
     expect(screen.queryByText(/min left/u)).not.toBeInTheDocument();
   });
 
-  it('says how much of today is used and left, and draws the last week', async () => {
+  it("says how much of today is used and left, and draws the last week", async () => {
     draw();
 
-    expect(await screen.findByText('35 min used · 25 min left')).toBeInTheDocument();
+    expect(await screen.findByText("35 min used · 25 min left")).toBeInTheDocument();
     expect(
-      screen.getByRole('img', { name: 'Screen time on each of the last seven days' }),
+      screen.getByRole("img", { name: "Screen time on each of the last seven days" }),
     ).toBeInTheDocument();
   });
 
-  it('says how much is used on a day with no limit', async () => {
+  it("says how much is used on a day with no limit", async () => {
     read.mockResolvedValue(
       standing({
         today: {
-          state: 'free',
+          state: "free",
           allowanceSeconds: null,
           usedSeconds: 600,
           leftSeconds: null,
@@ -334,95 +334,95 @@ describe('ProfileScreenTimeDialog', () => {
 
     draw();
 
-    expect(await screen.findByText('10 min used, no limit today')).toBeInTheDocument();
+    expect(await screen.findByText("10 min used, no limit today")).toBeInTheDocument();
   });
 
-  it('gives more time for today, each button named as it is written', async () => {
+  it("gives more time for today, each button named as it is written", async () => {
     const { actor } = draw();
 
-    const fifteen = await screen.findByRole('button', { name: 'Give 15 min more' });
+    const fifteen = await screen.findByRole("button", { name: "Give 15 min more" });
 
-    expect(fifteen).toHaveTextContent('15 min');
-    expect(screen.getByRole('button', { name: 'Give 1 h more' })).toHaveTextContent('1 h');
+    expect(fifteen).toHaveTextContent("15 min");
+    expect(screen.getByRole("button", { name: "Give 1 h more" })).toHaveTextContent("1 h");
 
     await actor.click(fifteen);
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith({
         path: `/${KID.id}/screen-time/more`,
-        method: 'POST',
+        method: "POST",
         body: { minutes: 15 },
       });
     });
-    expect(notify.worked).toHaveBeenCalledWith('Gave Kid 15 min more');
+    expect(notify.worked).toHaveBeenCalledWith("Gave Kid 15 min more");
   });
 
-  it('offers nothing to set until the owner’s profile has a PIN', async () => {
+  it("offers nothing to set until the owner’s profile has a PIN", async () => {
     read.mockResolvedValue(standing({ rules: null, ownerHasPin: false }));
 
     draw();
 
     expect(
       await screen.findByText(
-        'Set a PIN on the owner’s profile first, so nobody can get round screen time by switching to it.',
+        "Set a PIN on the owner’s profile first, so nobody can get round screen time by switching to it.",
       ),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Give .* more$/u })).not.toBeInTheDocument();
+    expect(screen.queryByRole("switch")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Give .* more$/u })).not.toBeInTheDocument();
   });
 
-  it('says why a change was refused', async () => {
-    changed.mockResolvedValue('Set a PIN first.');
+  it("says why a change was refused", async () => {
+    changed.mockResolvedValue("Set a PIN first.");
 
     const { actor } = draw();
 
-    await actor.click(await screen.findByRole('button', { name: 'Only video' }));
+    await actor.click(await screen.findByRole("button", { name: "Only video" }));
 
     await waitFor(() => {
-      expect(notify.failed).toHaveBeenCalledWith('Set a PIN first.');
+      expect(notify.failed).toHaveBeenCalledWith("Set a PIN first.");
     });
   });
 
-  it('says so where the screen time could not be read', async () => {
-    read.mockRejectedValue(new Error('down'));
+  it("says so where the screen time could not be read", async () => {
+    read.mockRejectedValue(new Error("down"));
 
     draw();
 
     expect(await screen.findByText(/Kid’s screen time couldn’t be read\./)).toBeInTheDocument();
   });
 
-  it('changes another account’s profile for an administrator', async () => {
-    const { actor } = draw(KID, 'account-7');
+  it("changes another account’s profile for an administrator", async () => {
+    const { actor } = draw(KID, "account-7");
 
-    await actor.click(await screen.findByRole('button', { name: 'Only video' }));
+    await actor.click(await screen.findByRole("button", { name: "Only video" }));
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith({
-        ...kept({ counts: 'video' }),
-        accountId: 'account-7',
+        ...kept({ counts: "video" }),
+        accountId: "account-7",
       });
     });
-    expect(read).toHaveBeenCalledWith(KID.id, 'account-7');
+    expect(read).toHaveBeenCalledWith(KID.id, "account-7");
   });
 
-  it('reads nothing and draws nothing while it is shut', () => {
+  it("reads nothing and draws nothing while it is shut", () => {
     draw(null);
 
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(read).not.toHaveBeenCalled();
   });
 
-  it('closes on Done', async () => {
+  it("closes on Done", async () => {
     const { onClose, actor } = draw();
 
-    const dialog = await screen.findByRole('dialog', { name: 'Screen time' });
+    const dialog = await screen.findByRole("dialog", { name: "Screen time" });
 
-    await actor.click(within(dialog).getByRole('button', { name: 'Done' }));
+    await actor.click(within(dialog).getByRole("button", { name: "Done" }));
 
     expect(onClose).toHaveBeenCalled();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(ProfileScreenTimeDialog.displayName).toBe('ProfileScreenTimeDialog');
+  it("sets a display name so devtools can identify it", () => {
+    expect(ProfileScreenTimeDialog.displayName).toBe("ProfileScreenTimeDialog");
   });
 });

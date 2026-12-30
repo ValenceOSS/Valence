@@ -1,8 +1,8 @@
-import { render } from '@testing-library/react-native';
-import { AVolumeRow } from './AVolumeRow';
+import { render } from "@testing-library/react-native";
+import { AVolumeRow } from "./AVolumeRow";
 
-describe('AVolumeRow', () => {
-  it('offers the volume as a slider from nothing to all the way up', async () => {
+describe("AVolumeRow", () => {
+  it("offers the volume as a slider from nothing to all the way up", async () => {
     const drawn = await render(
       <AVolumeRow
         level={1}
@@ -15,7 +15,7 @@ describe('AVolumeRow', () => {
     );
 
     expect(
-      drawn.getByRole('adjustable', { name: 'Volume', value: { now: 1, max: 1 } }),
+      drawn.getByRole("adjustable", { name: "Volume", value: { now: 1, max: 1 } }),
     ).toBeTruthy();
   });
 });

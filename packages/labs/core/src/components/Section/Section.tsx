@@ -1,7 +1,7 @@
-import { useId } from 'react';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import type { SectionProps } from './Section.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
+import { useId } from "react";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import type { SectionProps } from "./Section.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
 
 /** A part of a page with a heading, laid flat on the page with no box of its own, so it's never a card and can't end up as a card inside one. */
 const Section = ({
@@ -9,12 +9,12 @@ const Section = ({
   actions,
   tabs,
   children,
-  size = 'quiet',
+  size = "quiet",
   inset = false,
   className,
 }: SectionProps) => {
   const heading = useId();
-  const shelf = size === 'shelf';
+  const shelf = size === "shelf";
   const drawnActions = (
     <div className="flex flex-wrap items-center gap-2 [&_a]:inline-flex [&_a]:items-center [&_a]:gap-0.5 [&_a]:whitespace-nowrap">
       {actions}
@@ -24,28 +24,28 @@ const Section = ({
   return (
     <section
       aria-labelledby={heading}
-      className={cn('flex min-w-0 flex-col gap-3 font-sans text-text', shelf && 'gap-4', className)}
+      className={cn("flex min-w-0 flex-col gap-3 font-sans text-text", shelf && "gap-4", className)}
       data-size={size}
     >
       <header
         className={cn(
-          'grid gap-1 border-b border-b-border',
-          tabs !== undefined && 'gap-0.5',
-          shelf && 'border-b-0',
+          "grid gap-1 border-b border-b-border",
+          tabs !== undefined && "gap-0.5",
+          shelf && "border-b-0",
         )}
-        data-tabbed={tabs === undefined ? undefined : ''}
+        data-tabbed={tabs === undefined ? undefined : ""}
       >
         <div
           className={cn(
-            'flex min-h-8 flex-wrap items-center justify-between gap-2 pb-1.5',
-            (tabs !== undefined || shelf) && 'pb-0',
+            "flex min-h-8 flex-wrap items-center justify-between gap-2 pb-1.5",
+            (tabs !== undefined || shelf) && "pb-0",
           )}
         >
           <h2
             id={heading}
             className={cn(
-              'm-0 font-sans text-xs leading-4 font-medium tracking-normal text-muted',
-              shelf && 'text-[20px] leading-7 font-semibold tracking-[-0.01em] text-text',
+              "m-0 font-sans text-xs leading-4 font-medium tracking-normal text-muted",
+              shelf && "text-[20px] leading-7 font-semibold tracking-[-0.01em] text-text",
             )}
           >
             {title}
@@ -69,6 +69,6 @@ const Section = ({
     </section>
   );
 };
-Section.displayName = 'Section';
+Section.displayName = "Section";
 
 export { Section };

@@ -1,6 +1,6 @@
-import { StatusRing } from '@ValenceUI/StatusRing';
-import { cn } from '@ValenceUI/cn';
-import type { SpinnerProps, SpinnerSize } from './Spinner.types';
+import { StatusRing } from "@ValenceUI/StatusRing";
+import { cn } from "@ValenceUI/cn";
+import type { SpinnerProps, SpinnerSize } from "./Spinner.types";
 
 const SIZE_PIXELS: Record<SpinnerSize, number> = {
   xs: 12,
@@ -28,7 +28,7 @@ const SIZE_PIXELS: Record<SpinnerSize, number> = {
  * @param className - Extra classes for the caller's own layout.
  */
 const Spinner = ({
-  size = 'md',
+  size = "md",
   label,
   progress,
   isCentered = false,
@@ -41,7 +41,7 @@ const Spinner = ({
         role="status"
         aria-label={label}
         className={cn(
-          'inline-flex shrink-0 items-center justify-center self-center leading-none text-current',
+          "inline-flex shrink-0 items-center justify-center self-center leading-none text-current",
           className,
         )}
       >
@@ -55,7 +55,7 @@ const Spinner = ({
         aria-valuemax={100}
         aria-valuenow={Math.round(Math.min(Math.max(progress, 0), 1) * 100)}
         className={cn(
-          'inline-flex shrink-0 items-center justify-center self-center leading-none text-current',
+          "inline-flex shrink-0 items-center justify-center self-center leading-none text-current",
           className,
         )}
       >
@@ -78,6 +78,6 @@ const Spinner = ({
   );
 };
 
-Spinner.displayName = 'Spinner';
+Spinner.displayName = "Spinner";
 
 export { Spinner };

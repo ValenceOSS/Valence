@@ -1,11 +1,11 @@
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { FolderBrowser } from '@ValenceScreens/components/AdminArea/components/FolderBrowser/FolderBrowser';
-import type { MoveEntryDialogProps } from './MoveEntryDialog.types';
-import { t } from '@ValenceI18n/t';
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { FolderBrowser } from "@ValenceScreens/components/AdminArea/components/FolderBrowser/FolderBrowser";
+import type { MoveEntryDialogProps } from "./MoveEntryDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Chooses the folder to move a file or folder, or several, into, with the same folder browser a library's folder
@@ -19,7 +19,7 @@ import { t } from '@ValenceI18n/t';
  */
 const MoveEntryDialog = ({ name, start, onClose, onMove }: MoveEntryDialogProps) => (
   <Dialog
-    label={t('common.move')}
+    label={t("common.move")}
     open={name !== null}
     onOpenChange={(open) => {
       if (!open) {
@@ -27,14 +27,14 @@ const MoveEntryDialog = ({ name, start, onClose, onMove }: MoveEntryDialogProps)
       }
     }}
   >
-    <DialogHeader compact close closeLabel={t('common.close')}>
+    <DialogHeader compact close closeLabel={t("common.close")}>
       <DialogTitle>
         {name === null
-          ? t('screens.filesPanel.moveEntryDialog.moveThis')
-          : t('screens.filesPanel.moveEntryDialog.moveName', { name })}
+          ? t("screens.filesPanel.moveEntryDialog.moveThis")
+          : t("screens.filesPanel.moveEntryDialog.moveName", { name })}
       </DialogTitle>
       <DialogSubtitle>
-        {t('screens.filesPanel.moveEntryDialog.chooseTheFolderToPutIt')}
+        {t("screens.filesPanel.moveEntryDialog.chooseTheFolderToPutIt")}
       </DialogSubtitle>
     </DialogHeader>
 
@@ -44,6 +44,6 @@ const MoveEntryDialog = ({ name, start, onClose, onMove }: MoveEntryDialogProps)
   </Dialog>
 );
 
-MoveEntryDialog.displayName = 'MoveEntryDialog';
+MoveEntryDialog.displayName = "MoveEntryDialog";
 
 export { MoveEntryDialog };

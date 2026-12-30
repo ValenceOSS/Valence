@@ -1,20 +1,20 @@
-import { getTableConfig } from 'drizzle-orm/mysql-core';
-import { sql } from 'drizzle-orm';
-import { z } from 'zod';
-import { describe, expect, it } from 'vitest';
-import { PLAYGROUND } from './PLAYGROUND';
-import { aPlayground } from './aPlayground';
-import { readRows } from './readRows';
+import { getTableConfig } from "drizzle-orm/mysql-core";
+import { sql } from "drizzle-orm";
+import { z } from "zod";
+import { describe, expect, it } from "vitest";
+import { PLAYGROUND } from "./PLAYGROUND";
+import { aPlayground } from "./aPlayground";
+import { readRows } from "./readRows";
 
-describe('PLAYGROUND', () => {
-  it('keeps one row to a name', () => {
+describe("PLAYGROUND", () => {
+  it("keeps one row to a name", () => {
     const config = getTableConfig(PLAYGROUND);
 
-    expect(config.name).toBe('playground');
-    expect(config.indexes.map((index) => index.config.name)).toEqual(['playground_name_idx']);
+    expect(config.name).toBe("playground");
+    expect(config.indexes.map((index) => index.config.name)).toEqual(["playground_name_idx"]);
   });
 
-  it('describes the table the playground makes', async () => {
+  it("describes the table the playground makes", async () => {
     const db = await aPlayground();
     const made = await readRows(
       db,

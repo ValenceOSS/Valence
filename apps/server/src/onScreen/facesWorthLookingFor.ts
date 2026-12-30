@@ -1,5 +1,5 @@
-import { canOpenPerson } from '@ValenceContracts/schemas/Person';
-import type { CastMember } from '@ValenceContracts/schemas/Library';
+import { canOpenPerson } from "@ValenceContracts/schemas/Person";
+import type { CastMember } from "@ValenceContracts/schemas/Library";
 
 const ONLY_A_VOICE = /\(voice\)/iu;
 

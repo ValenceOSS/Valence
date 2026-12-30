@@ -1,8 +1,8 @@
-import { createGate } from '@ValenceRequests/solver/createGate';
-import { openInTurn } from '@ValenceRequests/solver/openInTurn';
-import type { Gate } from '@ValenceRequests/solver/createGate';
-import { toSitePage } from '@ValenceRequests/solver/toSitePage';
-import type { PageLike, SitePage } from '@ValenceRequests/solver/toSitePage';
+import { createGate } from "@ValenceRequests/solver/createGate";
+import { openInTurn } from "@ValenceRequests/solver/openInTurn";
+import type { Gate } from "@ValenceRequests/solver/createGate";
+import { toSitePage } from "@ValenceRequests/solver/toSitePage";
+import type { PageLike, SitePage } from "@ValenceRequests/solver/toSitePage";
 
 type Cookie = {
   name: string;
@@ -12,7 +12,7 @@ type Cookie = {
   expires: number;
   httpOnly: boolean;
   secure: boolean;
-  sameSite: 'Strict' | 'Lax' | 'None';
+  sameSite: "Strict" | "Lax" | "None";
 };
 
 type ContextLike<P extends PageLike> = {
@@ -20,7 +20,7 @@ type ContextLike<P extends PageLike> = {
   addCookies(cookies: { name: string; value: string; url: string }[]): Promise<void>;
   cookies(urls: string): Promise<Cookie[]>;
   close(): Promise<void>;
-  on(event: 'close', listener: () => void): object;
+  on(event: "close", listener: () => void): object;
 };
 
 /**
@@ -38,14 +38,14 @@ type ContextLike<P extends PageLike> = {
 const createSiteAgent = <P extends PageLike>(
   context: ContextLike<P>,
   pagesAtOnce: number,
-  opening: Pick<Gate, 'run'>,
+  opening: Pick<Gate, "run">,
 ) => {
   const gate = createGate(pagesAtOnce);
   const idle: SitePage[] = [];
   let isOpen = true;
   let userAgent: string | null = null;
 
-  context.on('close', () => {
+  context.on("close", () => {
     isOpen = false;
   });
 

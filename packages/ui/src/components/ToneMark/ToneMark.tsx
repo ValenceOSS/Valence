@@ -1,10 +1,10 @@
-import { Badge } from '@ValenceUI/Badge';
-import { cn } from '@ValenceUI/cn';
-import type { ToneMarkProps, ToneMarkSize } from './ToneMark.types';
+import { Badge } from "@ValenceUI/Badge";
+import { cn } from "@ValenceUI/cn";
+import type { ToneMarkProps, ToneMarkSize } from "./ToneMark.types";
 
 const SIZE_CLASSES: Record<ToneMarkSize, string> = {
-  sm: 'size-[1.125rem]',
-  md: 'size-5',
+  sm: "size-[1.125rem]",
+  md: "size-5",
 };
 
 /**
@@ -19,22 +19,22 @@ const SIZE_CLASSES: Record<ToneMarkSize, string> = {
  * @param size - Whether it sits inline with small text or stands alone.
  * @param className - Extra classes for the caller's own layout.
  */
-const ToneMark = ({ tone, icon, label, size = 'sm', className }: ToneMarkProps) => (
+const ToneMark = ({ tone, icon, label, size = "sm", className }: ToneMarkProps) => (
   <span
-    {...(label === undefined ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label })}
+    {...(label === undefined ? { "aria-hidden": true } : { role: "img", "aria-label": label })}
     className="inline-flex shrink-0"
   >
     <Badge
       size={size}
       tone={tone}
       {...(icon === undefined ? {} : { icon })}
-      className={cn('gap-0 rounded-full px-0', SIZE_CLASSES[size], className)}
+      className={cn("gap-0 rounded-full px-0", SIZE_CLASSES[size], className)}
     >
       {null}
     </Badge>
   </span>
 );
 
-ToneMark.displayName = 'ToneMark';
+ToneMark.displayName = "ToneMark";
 
 export { ToneMark };

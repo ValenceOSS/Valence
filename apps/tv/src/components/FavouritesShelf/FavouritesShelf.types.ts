@@ -1,5 +1,5 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 type FavouritesShelfProps = {
   viewerId: string | null;

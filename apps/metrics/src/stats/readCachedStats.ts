@@ -1,6 +1,6 @@
-import { openDatabase } from '@ValenceMetrics/db/openDatabase';
-import { readStats } from './readStats';
-import type { MetricsStats } from './MetricsStats';
+import { openDatabase } from "@ValenceMetrics/db/openDatabase";
+import { readStats } from "./readStats";
+import type { MetricsStats } from "./MetricsStats";
 
 const FRESH_FOR = 5 * 60 * 1000;
 

@@ -1,10 +1,10 @@
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { RailCardRest } from '@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest';
-import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
-import { describeCatalogueCard } from '@ValenceScreens/components/AskableDialog/describeCatalogueCard';
-import { askingOf } from '@ValenceScreens/requests/askingOf';
-import type { CatalogueBookRowProps } from './CatalogueBookRow.types';
-import { t } from '@ValenceI18n/t';
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { RailCardRest } from "@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest";
+import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
+import { describeCatalogueCard } from "@ValenceScreens/components/AskableDialog/describeCatalogueCard";
+import { askingOf } from "@ValenceScreens/requests/askingOf";
+import type { CatalogueBookRowProps } from "./CatalogueBookRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A row of books from a catalogue in a book's dialog, each saying whether it is in the library,
@@ -26,7 +26,7 @@ const CatalogueBookRow = ({
   onAsk,
 }: CatalogueBookRowProps) => {
   const shown =
-    onAsk === undefined ? titles.filter((title) => title.standing.status === 'library') : titles;
+    onAsk === undefined ? titles.filter((title) => title.standing.status === "library") : titles;
 
   if (shown.length === 0) {
     return null;
@@ -42,17 +42,17 @@ const CatalogueBookRow = ({
             shape="poster"
             subtitle={[isByOthers ? title.subtitle : null, title.year?.toString() ?? null]
               .filter((part) => part !== null)
-              .join(' · ')}
+              .join(" · ")}
             badges={
-              title.standing.status === 'askable'
-                ? [t('common.request')]
+              title.standing.status === "askable"
+                ? [t("common.request")]
                 : describeCatalogueCard(title).badges
             }
             {...(title.posterUrl === null ? {} : { imageUrl: title.posterUrl })}
             onSelect={() => {
               const { mediaId, status } = title.standing;
 
-              if (status === 'library' && mediaId !== null) {
+              if (status === "library" && mediaId !== null) {
                 onOpenBook(mediaId);
 
                 return;
@@ -67,6 +67,6 @@ const CatalogueBookRow = ({
   );
 };
 
-CatalogueBookRow.displayName = 'CatalogueBookRow';
+CatalogueBookRow.displayName = "CatalogueBookRow";
 
 export { CatalogueBookRow };

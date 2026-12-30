@@ -11,9 +11,9 @@
  */
 const indexerEndpoint = (address: string, parameters: Record<string, string>): string => {
   const url = new URL(address);
-  const path = url.pathname.replace(/\/+$/, '');
+  const path = url.pathname.replace(/\/+$/, "");
 
-  url.pathname = path.endsWith('/api') ? path : `${path}/api`;
+  url.pathname = path.endsWith("/api") ? path : `${path}/api`;
 
   for (const [name, value] of Object.entries(parameters)) {
     url.searchParams.set(name, value);

@@ -1,15 +1,15 @@
-import { useId, useLayoutEffect, useState, useSyncExternalStore } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { theAskingPlaces } from '@ValenceMobile/platform/theAskingPlaces';
-import { theSheetsAsked } from '@ValenceMobile/platform/theSheetsAsked';
+import { useId, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { StyleSheet, View } from "react-native";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { theAskingPlaces } from "@ValenceMobile/platform/theAskingPlaces";
+import { theSheetsAsked } from "@ValenceMobile/platform/theSheetsAsked";
 
 const styles = StyleSheet.create({
   quieter: { opacity: 0.45 },
-  row: { justifyContent: 'center', minHeight: 50, paddingHorizontal: 16, paddingVertical: 11 },
+  row: { justifyContent: "center", minHeight: 50, paddingHorizontal: 16, paddingVertical: 11 },
   said: { paddingBottom: 12 },
   whole: { paddingBottom: 8 },
 });
@@ -41,7 +41,7 @@ const TheAskingSheet = () => {
   return (
     <ASheet
       isOpen={sheet !== null}
-      title={shown?.title ?? ''}
+      title={shown?.title ?? ""}
       onClose={() => {
         asking.answer(null);
       }}
@@ -73,7 +73,7 @@ const TheAskingSheet = () => {
               >
                 <View style={[styles.row, isDisabled && styles.quieter]}>
                   <Words
-                    {...(index === shown.destructiveButtonIndex ? { tone: 'danger' as const } : {})}
+                    {...(index === shown.destructiveButtonIndex ? { tone: "danger" as const } : {})}
                   >
                     {option}
                   </Words>
@@ -87,6 +87,6 @@ const TheAskingSheet = () => {
   );
 };
 
-TheAskingSheet.displayName = 'TheAskingSheet';
+TheAskingSheet.displayName = "TheAskingSheet";
 
 export { TheAskingSheet };

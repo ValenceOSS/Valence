@@ -1,10 +1,10 @@
-import { NO_EMAIL_DOMAIN } from '@ValenceContracts/constants/NO_EMAIL_DOMAIN';
-import type { JellyfinIdBook } from '@ValenceClient/jellyfin/createJellyfinIdBook';
-import type { JellyfinUser } from '@ValenceClient/jellyfin/JellyfinSchemas';
+import { NO_EMAIL_DOMAIN } from "@ValenceContracts/constants/NO_EMAIL_DOMAIN";
+import type { JellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import type { JellyfinUser } from "@ValenceClient/jellyfin/JellyfinSchemas";
 
-const SOMETIME = '2026-01-01T00:00:00.000Z';
+const SOMETIME = "2026-01-01T00:00:00.000Z";
 
-const LONG_AFTER = '2100-01-01T00:00:00.000Z';
+const LONG_AFTER = "2100-01-01T00:00:00.000Z";
 
 /**
  * The session Valence's sign-in answers with, for somebody signed in to a Jellyfin server as one of
@@ -35,7 +35,7 @@ const sessionOfJellyfinUser = (user: JellyfinUser, book: JellyfinIdBook) => {
       displayUsername: user.Name,
       emailVerified: true,
       image: null,
-      role: user.Policy?.IsAdministrator === true ? 'admin' : 'user',
+      role: user.Policy?.IsAdministrator === true ? "admin" : "user",
       twoFactorEnabled: false,
       createdAt: SOMETIME,
       updatedAt: SOMETIME,

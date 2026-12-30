@@ -1,6 +1,6 @@
-import type { ChapterTitles, SaveChapterTitles } from '@ValenceContracts/schemas/ChapterTitles';
+import type { ChapterTitles, SaveChapterTitles } from "@ValenceContracts/schemas/ChapterTitles";
 
-type SavedChapterTitles = ChapterTitles | 'unknown' | 'outOfOrder';
+type SavedChapterTitles = ChapterTitles | "unknown" | "outOfOrder";
 
 type ChapterTitlesService = {
   ofBook: (bookId: string) => Promise<ChapterTitles | null>;

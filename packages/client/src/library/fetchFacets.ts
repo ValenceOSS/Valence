@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { LibraryFacetsSchema } from '@ValenceContracts/schemas/Library';
-import type { LibraryFacets } from '@ValenceContracts/schemas/Library';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { LibraryFacetsSchema } from "@ValenceContracts/schemas/Library";
+import type { LibraryFacets } from "@ValenceContracts/schemas/Library";
 
 /**
  * What the libraries actually hold that is worth filtering by — the genres present, the decades
@@ -8,7 +8,7 @@ import type { LibraryFacets } from '@ValenceContracts/schemas/Library';
  * would find something.
  */
 const fetchFacets = async (): Promise<LibraryFacets> => {
-  return readFromServer('/api/library-facets', LibraryFacetsSchema);
+  return readFromServer("/api/library-facets", LibraryFacetsSchema);
 };
 
 export { fetchFacets };

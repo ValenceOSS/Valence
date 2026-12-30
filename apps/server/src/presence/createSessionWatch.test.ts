@@ -1,27 +1,27 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createSessionWatch } from './createSessionWatch';
-import type { Schedule } from '@ValenceServer/realtime/createCoalescer';
-import type { PresenceSession } from './PresenceService';
+import { describe, expect, it, vi } from "vitest";
+import { createSessionWatch } from "./createSessionWatch";
+import type { Schedule } from "@ValenceServer/realtime/createCoalescer";
+import type { PresenceSession } from "./PresenceService";
 
 const LINGER_MS = 60_000;
 
 const aSession: PresenceSession = {
-  clientId: 'tab-1',
-  accountId: 'account-1',
-  profileId: 'profile-1',
-  profileName: 'Connie',
+  clientId: "tab-1",
+  accountId: "account-1",
+  profileId: "profile-1",
+  profileName: "Connie",
   guestOf: null,
   fromServer: null,
   viaShare: null,
   clientKind: null,
-  deviceLabel: 'A phone',
+  deviceLabel: "A phone",
   clientLabel: null,
   sessionId: null,
   deviceId: null,
   identity: null,
   renamed: null,
   userAgent: null,
-  address: '192.168.1.40',
+  address: "192.168.1.40",
 };
 
 const aFakeClock = () => {
@@ -73,8 +73,8 @@ const aWatch = () => {
   return { clock, onStarted, onEnded, watch };
 };
 
-describe('createSessionWatch', () => {
-  it('says somebody has opened Valence as soon as they connect', () => {
+describe("createSessionWatch", () => {
+  it("says somebody has opened Valence as soon as they connect", () => {
     const { onStarted, watch } = aWatch();
 
     watch.opened(aSession);
@@ -82,7 +82,7 @@ describe('createSessionWatch', () => {
     expect(onStarted).toHaveBeenCalledWith(aSession);
   });
 
-  it('waits before believing that a connection going means somebody left', () => {
+  it("waits before believing that a connection going means somebody left", () => {
     const { clock, onEnded, watch } = aWatch();
 
     watch.opened(aSession);
@@ -96,7 +96,7 @@ describe('createSessionWatch', () => {
     expect(onEnded).toHaveBeenCalledTimes(1);
   });
 
-  it('says nothing at all about a reload, which closes a connection and opens another', () => {
+  it("says nothing at all about a reload, which closes a connection and opens another", () => {
     const { clock, onStarted, onEnded, watch } = aWatch();
 
     watch.opened(aSession);
@@ -110,7 +110,7 @@ describe('createSessionWatch', () => {
     expect(onEnded).not.toHaveBeenCalled();
   });
 
-  it('counts a visit to when the connection went, not to when the wait was over', () => {
+  it("counts a visit to when the connection went, not to when the wait was over", () => {
     const { clock, onEnded, watch } = aWatch();
 
     watch.opened(aSession);
@@ -121,7 +121,7 @@ describe('createSessionWatch', () => {
     expect(onEnded).toHaveBeenCalledWith({ ...aSession, lastedSeconds: 30 });
   });
 
-  it('counts a visit from when it began, not from the reload in the middle of it', () => {
+  it("counts a visit from when it began, not from the reload in the middle of it", () => {
     const { clock, onEnded, watch } = aWatch();
 
     watch.opened(aSession);
@@ -136,21 +136,21 @@ describe('createSessionWatch', () => {
     expect(onEnded).toHaveBeenCalledWith({ ...aSession, lastedSeconds: 41 });
   });
 
-  it('carries whatever the session last said about itself into the leaving', () => {
+  it("carries whatever the session last said about itself into the leaving", () => {
     const { clock, onEnded, watch } = aWatch();
 
     watch.opened(aSession);
     watch.closed(aSession.clientId);
-    watch.opened({ ...aSession, profileName: 'Dan', profileId: 'profile-2' });
+    watch.opened({ ...aSession, profileName: "Dan", profileId: "profile-2" });
     watch.closed(aSession.clientId);
     clock.tick(LINGER_MS);
 
     expect(onEnded).toHaveBeenCalledWith(
-      expect.objectContaining({ profileName: 'Dan', profileId: 'profile-2' }),
+      expect.objectContaining({ profileName: "Dan", profileId: "profile-2" }),
     );
   });
 
-  it('does not announce a second arrival when another socket claims the same client', () => {
+  it("does not announce a second arrival when another socket claims the same client", () => {
     const { onStarted, onEnded, watch } = aWatch();
 
     watch.opened(aSession);
@@ -160,18 +160,18 @@ describe('createSessionWatch', () => {
     expect(onEnded).not.toHaveBeenCalled();
   });
 
-  it('treats another account on the same client as one person leaving and another arriving', () => {
+  it("treats another account on the same client as one person leaving and another arriving", () => {
     const { clock, onStarted, onEnded, watch } = aWatch();
 
     watch.opened(aSession);
     clock.tick(10_000);
-    watch.opened({ ...aSession, accountId: 'account-2', profileName: 'Dan' });
+    watch.opened({ ...aSession, accountId: "account-2", profileName: "Dan" });
 
     expect(onEnded).toHaveBeenCalledWith({ ...aSession, lastedSeconds: 10 });
-    expect(onStarted).toHaveBeenLastCalledWith(expect.objectContaining({ accountId: 'account-2' }));
+    expect(onStarted).toHaveBeenLastCalledWith(expect.objectContaining({ accountId: "account-2" }));
   });
 
-  it('keeps one wait per client, however many times a closing connection is reported', () => {
+  it("keeps one wait per client, however many times a closing connection is reported", () => {
     const { clock, onEnded, watch } = aWatch();
 
     watch.opened(aSession);
@@ -185,10 +185,10 @@ describe('createSessionWatch', () => {
     expect(onEnded).toHaveBeenCalledTimes(1);
   });
 
-  it('says nothing of somebody watching through a linked server, arriving or leaving', () => {
+  it("says nothing of somebody watching through a linked server, arriving or leaving", () => {
     const { clock, onStarted, onEnded, watch } = aWatch();
 
-    watch.opened({ ...aSession, accountId: null, fromServer: 'Kai’s Valence' });
+    watch.opened({ ...aSession, accountId: null, fromServer: "Kai’s Valence" });
     watch.closed(aSession.clientId);
     clock.tick(LINGER_MS);
 
@@ -196,18 +196,18 @@ describe('createSessionWatch', () => {
     expect(onEnded).not.toHaveBeenCalled();
   });
 
-  it('has nothing to say about a client it never saw arrive', () => {
+  it("has nothing to say about a client it never saw arrive", () => {
     const { clock, onEnded, watch } = aWatch();
 
-    watch.closed('a-tab-nobody-knows');
+    watch.closed("a-tab-nobody-knows");
     clock.tick(LINGER_MS);
 
     expect(onEnded).not.toHaveBeenCalled();
   });
 
-  it('holds each client apart, so one leaving is not another leaving', () => {
+  it("holds each client apart, so one leaving is not another leaving", () => {
     const { clock, onStarted, onEnded, watch } = aWatch();
-    const other = { ...aSession, clientId: 'tab-2', deviceLabel: 'A television' };
+    const other = { ...aSession, clientId: "tab-2", deviceLabel: "A television" };
 
     watch.opened(aSession);
     watch.opened(other);
@@ -216,6 +216,6 @@ describe('createSessionWatch', () => {
 
     expect(onStarted).toHaveBeenCalledTimes(2);
     expect(onEnded).toHaveBeenCalledTimes(1);
-    expect(onEnded).toHaveBeenCalledWith(expect.objectContaining({ clientId: 'tab-1' }));
+    expect(onEnded).toHaveBeenCalledWith(expect.objectContaining({ clientId: "tab-1" }));
   });
 });

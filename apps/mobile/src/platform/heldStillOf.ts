@@ -1,4 +1,4 @@
-import { documentDirectory } from 'expo-file-system/legacy';
+import { documentDirectory } from "expo-file-system/legacy";
 
 /**
  * Where a kept episode's still is, on this phone: a frame from the episode itself, kept beside it
@@ -8,6 +8,6 @@ import { documentDirectory } from 'expo-file-system/legacy';
  * @returns Its address, as an image reads a file.
  */
 const heldStillOf = (downloadId: string): string =>
-  `${documentDirectory ?? ''}held/${downloadId}.still.jpg`;
+  `${documentDirectory ?? ""}held/${downloadId}.still.jpg`;
 
 export { heldStillOf };

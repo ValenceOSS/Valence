@@ -1,19 +1,19 @@
-import { createAudiobookPlayer } from '@ValenceClient/books/createAudiobookPlayer';
-import { bookAudioUrl, saveListeningProgress } from '@ValenceClient/books/fetchListening';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { heardLast } from '@ValenceClient/books/heardLast';
-import { playersReplaced } from '@ValenceClient/players/playersReplaced';
-import { listeningKept } from '@ValenceClient/books/listeningKept';
-import { takeTurns } from '@ValenceClient/books/takeTurns';
-import { watchNowListening } from '@ValenceClient/books/watchNowListening';
+import { createAudiobookPlayer } from "@ValenceClient/books/createAudiobookPlayer";
+import { bookAudioUrl, saveListeningProgress } from "@ValenceClient/books/fetchListening";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { theKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { heardLast } from "@ValenceClient/books/heardLast";
+import { playersReplaced } from "@ValenceClient/players/playersReplaced";
+import { listeningKept } from "@ValenceClient/books/listeningKept";
+import { takeTurns } from "@ValenceClient/books/takeTurns";
+import { watchNowListening } from "@ValenceClient/books/watchNowListening";
 import {
   forgetListenedOffline,
   rememberListenedOffline,
-} from '@ValenceClient/offline/listenedOffline';
-import { reportNowListening } from '@ValenceClient/books/bookDevices';
-import type { AudiobookPlayer } from '@ValenceClient/books/createAudiobookPlayer';
+} from "@ValenceClient/offline/listenedOffline";
+import { reportNowListening } from "@ValenceClient/books/bookDevices";
+import type { AudiobookPlayer } from "@ValenceClient/books/createAudiobookPlayer";
 
 let made: AudiobookPlayer | null = null;
 let stopTakingTurns: (() => void) | null = null;
@@ -66,7 +66,7 @@ const theAudiobookPlayer = (): AudiobookPlayer => {
     now: () => Date.now(),
   });
   stopTakingTurns = takeTurns(made, theMusicPlayer(), (which) => {
-    heardLast.hear(which === 'one' ? 'book' : 'music');
+    heardLast.hear(which === "one" ? "book" : "music");
   });
   stopReporting = watchNowListening(
     made,

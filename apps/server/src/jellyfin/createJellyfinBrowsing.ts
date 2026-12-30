@@ -1,17 +1,17 @@
-import { isVideoLibrary } from '@ValenceServer/jellyfin/isVideoLibrary';
-import { jellyfinItemOfMedia } from '@ValenceServer/jellyfin/jellyfinItemOfMedia';
-import { jellyfinItemOfSeason } from '@ValenceServer/jellyfin/jellyfinItemOfSeason';
-import { jellyfinItemOfShow } from '@ValenceServer/jellyfin/jellyfinItemOfShow';
-import { jellyfinViewOf } from '@ValenceServer/jellyfin/jellyfinViewOf';
-import { showIdOfEpisode } from '@ValenceServer/jellyfin/showIdOfEpisode';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ShowDetail, ShowSummary } from '@ValenceContracts/schemas/Show';
-import type { JellyfinItem, JellyfinQueryResult } from '@ValenceServer/jellyfin/JellyfinDtos';
-import type { JellyfinBackend, JellyfinCaller } from '@ValenceServer/jellyfin/JellyfinBackend';
-import type { JellyfinIds } from '@ValenceServer/jellyfin/createJellyfinIds';
-import type { JellyfinViewing } from '@ValenceServer/jellyfin/JellyfinViewing';
-import type { ItemsQuery } from '@ValenceServer/jellyfin/JellyfinRequests';
-import { isKeptOnHome } from '@ValenceServer/home/isKeptOnHome';
+import { isVideoLibrary } from "@ValenceServer/jellyfin/isVideoLibrary";
+import { jellyfinItemOfMedia } from "@ValenceServer/jellyfin/jellyfinItemOfMedia";
+import { jellyfinItemOfSeason } from "@ValenceServer/jellyfin/jellyfinItemOfSeason";
+import { jellyfinItemOfShow } from "@ValenceServer/jellyfin/jellyfinItemOfShow";
+import { jellyfinViewOf } from "@ValenceServer/jellyfin/jellyfinViewOf";
+import { showIdOfEpisode } from "@ValenceServer/jellyfin/showIdOfEpisode";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ShowDetail, ShowSummary } from "@ValenceContracts/schemas/Show";
+import type { JellyfinItem, JellyfinQueryResult } from "@ValenceServer/jellyfin/JellyfinDtos";
+import type { JellyfinBackend, JellyfinCaller } from "@ValenceServer/jellyfin/JellyfinBackend";
+import type { JellyfinIds } from "@ValenceServer/jellyfin/createJellyfinIds";
+import type { JellyfinViewing } from "@ValenceServer/jellyfin/JellyfinViewing";
+import type { ItemsQuery } from "@ValenceServer/jellyfin/JellyfinRequests";
+import { isKeptOnHome } from "@ValenceServer/home/isKeptOnHome";
 
 const EVERYTHING = 100_000;
 
@@ -28,7 +28,7 @@ type Sorting = { by: string; isDescending: boolean };
  * @returns Each kind, and whether it is wanted.
  */
 const kindsOf = (
-  query: Pick<ItemsQuery, 'includeitemtypes' | 'excludeitemtypes'>,
+  query: Pick<ItemsQuery, "includeitemtypes" | "excludeitemtypes">,
 ): Kinds | null => {
   const named = query.includeitemtypes.map((one) => one.toLowerCase());
   const left = new Set(query.excludeitemtypes.map((one) => one.toLowerCase()));
@@ -40,10 +40,10 @@ const kindsOf = (
   const wants = (kind: string) => named.includes(kind) && !left.has(kind);
 
   return {
-    movies: wants('movie') || wants('video'),
-    series: wants('series'),
-    seasons: wants('season'),
-    episodes: wants('episode'),
+    movies: wants("movie") || wants("video"),
+    series: wants("series"),
+    seasons: wants("season"),
+    episodes: wants("episode"),
   };
 };
 
@@ -53,9 +53,9 @@ const kindsOf = (
  * @param query - The query.
  * @returns The ordering.
  */
-const sortingOf = (query: Pick<ItemsQuery, 'sortby' | 'sortorder'>): Sorting => ({
-  by: (query.sortby[0] ?? 'sortname').toLowerCase(),
-  isDescending: (query.sortorder[0] ?? 'ascending').toLowerCase() === 'descending',
+const sortingOf = (query: Pick<ItemsQuery, "sortby" | "sortorder">): Sorting => ({
+  by: (query.sortby[0] ?? "sortname").toLowerCase(),
+  isDescending: (query.sortorder[0] ?? "ascending").toLowerCase() === "descending",
 });
 
 /**
@@ -68,26 +68,26 @@ const sortingOf = (query: Pick<ItemsQuery, 'sortby' | 'sortorder'>): Sorting => 
 const sorted = (items: readonly JellyfinItem[], sorting: Sorting): JellyfinItem[] => {
   const keyOf = (item: JellyfinItem): string | number => {
     switch (sorting.by) {
-      case 'datecreated':
-        return item.DateCreated ?? '';
-      case 'premieredate':
-      case 'productionyear':
-        return item.PremiereDate ?? item.ProductionYear?.toString() ?? '';
-      case 'communityrating':
+      case "datecreated":
+        return item.DateCreated ?? "";
+      case "premieredate":
+      case "productionyear":
+        return item.PremiereDate ?? item.ProductionYear?.toString() ?? "";
+      case "communityrating":
         return item.CommunityRating ?? 0;
-      case 'dateplayed':
-        return item.UserData?.LastPlayedDate ?? '';
-      case 'runtime':
+      case "dateplayed":
+        return item.UserData?.LastPlayedDate ?? "";
+      case "runtime":
         return item.RunTimeTicks ?? 0;
-      case 'indexnumber':
-      case 'parentindexnumber':
+      case "indexnumber":
+      case "parentindexnumber":
         return (item.ParentIndexNumber ?? 0) * 100_000 + (item.IndexNumber ?? 0);
       default:
         return (item.SortName ?? item.Name).toLowerCase();
     }
   };
 
-  if (sorting.by === 'random') {
+  if (sorting.by === "random") {
     return [...items].sort(() => Math.random() - 0.5);
   }
 
@@ -108,14 +108,14 @@ const sorted = (items: readonly JellyfinItem[], sorting: Sorting): JellyfinItem[
  * @returns Whether to keep an item.
  */
 const filterOf =
-  (query: Pick<ItemsQuery, 'filters' | 'isfavorite' | 'isplayed'>) =>
+  (query: Pick<ItemsQuery, "filters" | "isfavorite" | "isplayed">) =>
   (item: JellyfinItem): boolean => {
     const filters = new Set(query.filters.map((one) => one.toLowerCase()));
     const data = item.UserData;
-    const isFavourite = query.isfavorite ?? (filters.has('isfavorite') ? true : undefined);
+    const isFavourite = query.isfavorite ?? (filters.has("isfavorite") ? true : undefined);
     const isPlayed =
       query.isplayed ??
-      (filters.has('isplayed') ? true : filters.has('isunplayed') ? false : undefined);
+      (filters.has("isplayed") ? true : filters.has("isunplayed") ? false : undefined);
 
     if (isFavourite !== undefined && (data?.IsFavorite ?? false) !== isFavourite) {
       return false;
@@ -125,7 +125,7 @@ const filterOf =
       return false;
     }
 
-    return !filters.has('isresumable') || (data?.PlaybackPositionTicks ?? 0) > 0;
+    return !filters.has("isresumable") || (data?.PlaybackPositionTicks ?? 0) > 0;
   };
 
 /**
@@ -168,7 +168,7 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
   const mediaIn = async (
     caller: JellyfinCaller,
     libraryIds: readonly string[],
-    options: { search?: string; ids?: string[]; kind?: 'films' | 'shows' } = {},
+    options: { search?: string; ids?: string[]; kind?: "films" | "shows" } = {},
   ): Promise<MediaSummary[]> =>
     libraryIds.length === 0
       ? []
@@ -176,7 +176,7 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
           await backend.listItems(caller, libraryIds, {
             limit: EVERYTHING,
             offset: 0,
-            order: 'newest',
+            order: "newest",
             ...options,
           })
         ).items.filter(standsAlone);
@@ -235,7 +235,7 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
     viewing: JellyfinViewing,
   ): Promise<JellyfinItem[]> => {
     const kinds = kindsOf(query);
-    const search = query.searchterm?.trim() === '' ? undefined : query.searchterm?.trim();
+    const search = query.searchterm?.trim() === "" ? undefined : query.searchterm?.trim();
 
     if (query.ids.length > 0) {
       const found = await Promise.all(query.ids.map((id) => itemFor(caller, id, viewing)));
@@ -250,14 +250,14 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
       return [];
     }
 
-    if (parent?.kind === 'season' || parent?.kind === 'show') {
+    if (parent?.kind === "season" || parent?.kind === "show") {
       const show = await showOf(caller, parent.libraryId, parent.showId);
 
       if (show === null) {
         return [];
       }
 
-      if (parent.kind === 'season') {
+      if (parent.kind === "season") {
         return episodesOf(show, viewing, parent.seasonNumber);
       }
 
@@ -266,13 +266,13 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
         : seasonsOf(show, viewing);
     }
 
-    if (parent !== null && parent.kind !== 'library') {
+    if (parent !== null && parent.kind !== "library") {
       return [];
     }
 
     const libraries = parent === null ? await videoLibraries(caller) : [parent.library];
-    const films = libraries.filter((one) => one.kind === 'movies').map((one) => one.id);
-    const programmes = libraries.filter((one) => one.kind !== 'movies').map((one) => one.id);
+    const films = libraries.filter((one) => one.kind === "movies").map((one) => one.id);
+    const programmes = libraries.filter((one) => one.kind !== "movies").map((one) => one.id);
     const wanted: Kinds = kinds ?? {
       movies: true,
       series: true,
@@ -312,15 +312,15 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
   ): Promise<JellyfinItem | null> => {
     const target = await ids.read(caller, id);
 
-    if (target === null || target.kind === 'person') {
+    if (target === null || target.kind === "person") {
       return null;
     }
 
-    if (target.kind === 'library') {
+    if (target.kind === "library") {
       return jellyfinViewOf(target.library, viewing.serverId);
     }
 
-    if (target.kind === 'media') {
+    if (target.kind === "media") {
       const [summary] = await mediaIn(
         caller,
         (await videoLibraries(caller)).map((one) => one.id),
@@ -337,7 +337,7 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
       return null;
     }
 
-    if (target.kind === 'show') {
+    if (target.kind === "show") {
       return jellyfinItemOfShow(show, viewing, show);
     }
 
@@ -382,10 +382,10 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
       const viewing = await viewingOf(caller);
       const parent = query.parentid === undefined ? null : await ids.read(caller, query.parentid);
       const libraries =
-        parent?.kind === 'library' ? [parent.library] : await videoLibraries(caller);
+        parent?.kind === "library" ? [parent.library] : await videoLibraries(caller);
       const kinds = kindsOf(query);
-      const films = libraries.filter((one) => one.kind === 'movies').map((one) => one.id);
-      const programmes = libraries.filter((one) => one.kind !== 'movies').map((one) => one.id);
+      const films = libraries.filter((one) => one.kind === "movies").map((one) => one.id);
+      const programmes = libraries.filter((one) => one.kind !== "movies").map((one) => one.id);
       const [movies, series] = await Promise.all([
         kinds === null || kinds.movies ? mediaIn(caller, films) : Promise.resolve([]),
         kinds === null || kinds.series || kinds.episodes
@@ -400,7 +400,7 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
           .map((show) => jellyfinItemOfShow(show, viewing)),
       ].filter((item) => item.UserData?.Played !== true);
 
-      return sorted(items, { by: 'datecreated', isDescending: true }).slice(
+      return sorted(items, { by: "datecreated", isDescending: true }).slice(
         0,
         query.limit ?? LATEST,
       );
@@ -435,7 +435,7 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
 
     nextUp: async (caller: JellyfinCaller, query: ItemsQuery): Promise<JellyfinQueryResult> => {
       const viewing = await viewingOf(caller);
-      const series = query.seriesid?.replaceAll('-', '').toLowerCase();
+      const series = query.seriesid?.replaceAll("-", "").toLowerCase();
       const items = (
         await backend.upNext(
           caller,
@@ -458,7 +458,7 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
     ): Promise<JellyfinQueryResult | null> => {
       const target = await ids.read(caller, showId);
 
-      if (target?.kind !== 'show') {
+      if (target?.kind !== "show") {
         return null;
       }
 
@@ -475,13 +475,13 @@ const createJellyfinBrowsing = (backend: JellyfinBackend, ids: JellyfinIds) => {
     ): Promise<JellyfinQueryResult | null> => {
       const target = await ids.read(caller, showId);
 
-      if (target?.kind !== 'show') {
+      if (target?.kind !== "show") {
         return null;
       }
 
       const show = await showOf(caller, target.libraryId, target.showId);
       const season = query.seasonid === undefined ? null : await ids.read(caller, query.seasonid);
-      const seasonNumber = season?.kind === 'season' ? season.seasonNumber : query.season;
+      const seasonNumber = season?.kind === "season" ? season.seasonNumber : query.season;
       const items = show === null ? [] : episodesOf(show, await viewingOf(caller), seasonNumber);
       const start = query.startindex ?? 0;
 

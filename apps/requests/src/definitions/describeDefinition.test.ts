@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { readDefinition } from '@ValenceRequests/cardigann/readDefinition';
-import { aDefinitionYaml } from './aDefinitionYaml';
-import { describeDefinition } from './describeDefinition';
+import { describe, expect, it } from "vitest";
+import { readDefinition } from "@ValenceRequests/cardigann/readDefinition";
+import { aDefinitionYaml } from "./aDefinitionYaml";
+import { describeDefinition } from "./describeDefinition";
 
 const SETTINGS = `settings:
   - name: username
@@ -45,88 +45,88 @@ login:
     selector: img
     input: code`;
 
-describe('describeDefinition', () => {
-  it('says what the add-indexer form needs to ask for', () => {
-    const definition = readDefinition(aDefinitionYaml('alpha', SETTINGS));
+describe("describeDefinition", () => {
+  it("says what the add-indexer form needs to ask for", () => {
+    const definition = readDefinition(aDefinitionYaml("alpha", SETTINGS));
     const detail = definition === null ? null : describeDefinition(definition);
 
     expect(detail).toMatchObject({
-      id: 'alpha',
-      links: ['https://alpha.example/', 'https://mirror.alpha.example/'],
+      id: "alpha",
+      links: ["https://alpha.example/", "https://mirror.alpha.example/"],
       hasCaptcha: true,
       isBehindCloudflare: true,
       standardCategories: [
-        { id: 2000, name: 'Movies', subcategories: [{ id: 2040, name: 'Movies/HD' }] },
-        { id: 5000, name: 'TV', subcategories: [] },
-        { id: 100_001, name: 'Films', subcategories: [] },
-        { id: 100_002, name: 'Series', subcategories: [] },
+        { id: 2000, name: "Movies", subcategories: [{ id: 2040, name: "Movies/HD" }] },
+        { id: 5000, name: "TV", subcategories: [] },
+        { id: 100_001, name: "Films", subcategories: [] },
+        { id: 100_002, name: "Series", subcategories: [] },
       ],
     });
     expect(detail?.settings.slice(0, 6)).toEqual([
       {
-        name: 'username',
-        kind: 'text',
-        label: 'Username',
+        name: "username",
+        kind: "text",
+        label: "Username",
         detail: null,
         default: null,
         options: [],
         isSecret: false,
       },
       {
-        name: 'password',
-        kind: 'password',
-        label: 'Password',
+        name: "password",
+        kind: "password",
+        label: "Password",
         detail: null,
         default: null,
         options: [],
         isSecret: true,
       },
       {
-        name: 'freeleech',
-        kind: 'checkbox',
-        label: 'Free only',
+        name: "freeleech",
+        kind: "checkbox",
+        label: "Free only",
         detail: null,
         default: true,
         options: [],
         isSecret: false,
       },
       {
-        name: 'sort',
-        kind: 'select',
-        label: 'Sort',
+        name: "sort",
+        kind: "select",
+        label: "Sort",
         detail: null,
-        default: 'size',
+        default: "size",
         options: [
-          { value: 'time', label: 'created' },
-          { value: 'size', label: 'size' },
+          { value: "time", label: "created" },
+          { value: "size", label: "size" },
         ],
         isSecret: false,
       },
       {
-        name: 'order',
-        kind: 'select',
-        label: 'Order',
+        name: "order",
+        kind: "select",
+        label: "Order",
         detail: null,
-        default: 'desc',
-        options: [{ value: 'desc', label: 'descending' }],
+        default: "desc",
+        options: [{ value: "desc", label: "descending" }],
         isSecret: false,
       },
       {
-        name: 'note',
-        kind: 'info',
-        label: 'About',
-        detail: 'Find your key at your profile.',
+        name: "note",
+        kind: "info",
+        label: "About",
+        detail: "Find your key at your profile.",
         default: null,
         options: [],
         isSecret: false,
       },
     ]);
-    expect(detail?.settings[6]?.detail).toContain('Cookie header');
-    expect(detail?.settings[7]?.detail).toContain('with its own browser');
+    expect(detail?.settings[6]?.detail).toContain("Cookie header");
+    expect(detail?.settings[7]?.detail).toContain("with its own browser");
     expect(detail?.settings[8]).toEqual({
-      name: 'quality',
-      kind: 'text',
-      label: 'quality',
+      name: "quality",
+      kind: "text",
+      label: "quality",
       detail: null,
       default: null,
       options: [],
@@ -134,23 +134,23 @@ describe('describeDefinition', () => {
     });
   });
 
-  it('asks for a username and password where a definition names no settings', () => {
-    const definition = readDefinition(aDefinitionYaml('beta'));
+  it("asks for a username and password where a definition names no settings", () => {
+    const definition = readDefinition(aDefinitionYaml("beta"));
 
     expect(
       definition === null
         ? []
         : describeDefinition(definition).settings.map((setting) => setting.name),
-    ).toEqual(['username', 'password']);
+    ).toEqual(["username", "password"]);
   });
 
-  it('shows an info setting with no text as having none', () => {
+  it("shows an info setting with no text as having none", () => {
     const definition = readDefinition(
-      aDefinitionYaml('gamma', 'settings:\n  - {name: x, type: info, label: X}'),
+      aDefinitionYaml("gamma", "settings:\n  - {name: x, type: info, label: X}"),
     );
 
     expect(definition === null ? null : describeDefinition(definition).settings[0]?.detail).toBe(
-      '',
+      "",
     );
   });
 });

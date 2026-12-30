@@ -1,8 +1,8 @@
-import { toMessage } from '@ValenceI18n/toMessage';
-import { SourceFailure } from './SourceFailure';
-import { findXmlElements } from './findXmlElements';
-import { readXmlElements } from './readXmlElements';
-import type { SourceCaller } from './createSourceCaller';
+import { toMessage } from "@ValenceI18n/toMessage";
+import { SourceFailure } from "./SourceFailure";
+import { findXmlElements } from "./findXmlElements";
+import { readXmlElements } from "./readXmlElements";
+import type { SourceCaller } from "./createSourceCaller";
 
 /**
  * Gets a member of the owner's Plex Home a token for this server, by switching to them on plex.tv
@@ -27,33 +27,33 @@ const resolvePlexHomeToken = async (
     .catch((error) => {
       if (error instanceof SourceFailure && error.status !== null && error.status < 500) {
         throw new SourceFailure(
-          toMessage('server.imports.resolvePlexHomeToken.thatPinWasNotRight'),
+          toMessage("server.imports.resolvePlexHomeToken.thatPinWasNotRight"),
         );
       }
 
       throw error;
     });
-  const user = findXmlElements(readXmlElements(switched), 'user')[0];
+  const user = findXmlElements(readXmlElements(switched), "user")[0];
   const accountToken = user?.attributes.authenticationToken ?? user?.attributes.authToken ?? null;
 
-  if (accountToken === null || accountToken === '') {
+  if (accountToken === null || accountToken === "") {
     throw new SourceFailure(
-      toMessage('server.imports.resolvePlexHomeToken.plexDidNotLetValenceIn'),
+      toMessage("server.imports.resolvePlexHomeToken.plexDidNotLetValenceIn"),
     );
   }
 
-  const resources = await plexTv.text('/api/v2/resources', {
-    query: { includeHttps: '1', includeRelay: '1' },
-    headers: { 'X-Plex-Token': accountToken },
+  const resources = await plexTv.text("/api/v2/resources", {
+    query: { includeHttps: "1", includeRelay: "1" },
+    headers: { "X-Plex-Token": accountToken },
   });
-  const server = findXmlElements(readXmlElements(resources), 'resource').find(
+  const server = findXmlElements(readXmlElements(resources), "resource").find(
     (resource) => resource.attributes.clientIdentifier === machineId,
   );
-  const token = server?.attributes.accessToken ?? '';
+  const token = server?.attributes.accessToken ?? "";
 
-  if (token === '') {
+  if (token === "") {
     throw new SourceFailure(
-      toMessage('server.imports.resolvePlexHomeToken.thisServerIsNotSharedWithThem'),
+      toMessage("server.imports.resolvePlexHomeToken.thisServerIsNotSharedWithThem"),
     );
   }
 

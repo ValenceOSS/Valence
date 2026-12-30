@@ -1,6 +1,6 @@
-import { Platform } from 'react-native';
-import { requireOptionalNativeModule } from 'expo';
-import type { TvKind } from '@ValenceTv/platform/TvKind';
+import { Platform } from "react-native";
+import { requireOptionalNativeModule } from "expo";
+import type { TvKind } from "@ValenceTv/platform/TvKind";
 
 type ValenceTvKind = { isFireTv: () => boolean };
 
@@ -16,13 +16,13 @@ type ValenceTvKind = { isFireTv: () => boolean };
  */
 const whichTv = (
   system: typeof Platform.OS = Platform.OS,
-  kinds: ValenceTvKind | null = requireOptionalNativeModule<ValenceTvKind>('ValenceTvKind'),
+  kinds: ValenceTvKind | null = requireOptionalNativeModule<ValenceTvKind>("ValenceTvKind"),
 ): TvKind => {
-  if (system !== 'android') {
-    return 'appleTv';
+  if (system !== "android") {
+    return "appleTv";
   }
 
-  return kinds?.isFireTv() === true ? 'fireTv' : 'androidTv';
+  return kinds?.isFireTv() === true ? "fireTv" : "androidTv";
 };
 
 export { whichTv };

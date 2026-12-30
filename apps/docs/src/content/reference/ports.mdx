@@ -30,7 +30,7 @@ Left of the colon in `compose.yaml` is the port on the host, and `VALENCE_PORT` 
 
 ```yaml
 ports:
-  - '${VALENCE_PORT:-8420}:8420'
+  - "${VALENCE_PORT:-8420}:8420"
 ```
 
 Set `VALENCE_PORT=9000` in your `.env` file, and point the proxy at port 9000 on the Docker host. Do not set `PORT` in the server's environment to change the published port: that moves the port inside the container, and the health check and your mapping would no longer agree.

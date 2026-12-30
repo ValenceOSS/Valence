@@ -1,5 +1,5 @@
 type AShuffleMarkProps = {
-  mode: 'off' | 'on' | 'smart';
+  mode: "off" | "on" | "smart";
   size: number;
 };
 

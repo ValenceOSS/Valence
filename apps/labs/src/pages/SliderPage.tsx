@@ -1,19 +1,19 @@
-import { useState } from 'react';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
-import { StepSlider } from '@ValenceLabs/core/components/StepSlider/StepSlider';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { useState } from "react";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
+import { StepSlider } from "@ValenceLabs/core/components/StepSlider/StepSlider";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
-const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 
 const CHAPTERS = [
-  { at: 0, name: 'Opening' },
-  { at: 610, name: 'The signal' },
-  { at: 1480, name: 'Heptapods' },
-  { at: 2150, name: 'Non-zero-sum' },
+  { at: 0, name: "Opening" },
+  { at: 610, name: "The signal" },
+  { at: 1480, name: "Heptapods" },
+  { at: 2150, name: "Non-zero-sum" },
 ];
-const chapterAt = (v: number) => [...CHAPTERS].reverse().find((c) => v >= c.at)?.name ?? '';
+const chapterAt = (v: number) => [...CHAPTERS].reverse().find((c) => v >= c.at)?.name ?? "";
 
 const SliderPage = () => {
   const [volume, setVolume] = useState(60);
@@ -40,7 +40,7 @@ const SliderPage = () => {
           <Field
             label="Subtitle delay"
             description={
-              committed === null ? 'Drag and let go.' : `Set to ${committed} ms when you let go.`
+              committed === null ? "Drag and let go." : `Set to ${committed} ms when you let go.`
             }
           >
             <Slider
@@ -50,7 +50,7 @@ const SliderPage = () => {
               step={50}
               defaultValue={0}
               notches={[0]}
-              valueLabel={(v) => `${v > 0 ? '+' : ''}${v} ms`}
+              valueLabel={(v) => `${v > 0 ? "+" : ""}${v} ms`}
               onValueCommit={setCommitted}
             />
           </Field>
@@ -65,7 +65,7 @@ const SliderPage = () => {
             <Slider
               range
               aria-label="Released between"
-              handleLabels={['From', 'To']}
+              handleLabels={["From", "To"]}
               min={1920}
               max={2026}
               value={years}
@@ -112,30 +112,30 @@ const SliderPage = () => {
               defaultValue="balanced"
               steps={[
                 {
-                  value: 'fastest',
-                  label: 'Fastest',
-                  detail: 'Starts playing straight away, at a lower picture quality.',
+                  value: "fastest",
+                  label: "Fastest",
+                  detail: "Starts playing straight away, at a lower picture quality.",
                 },
                 {
-                  value: 'fast',
-                  label: 'Fast',
-                  detail: 'Quick to start, with a little less detail in busy scenes.',
+                  value: "fast",
+                  label: "Fast",
+                  detail: "Quick to start, with a little less detail in busy scenes.",
                 },
                 {
-                  value: 'balanced',
-                  label: 'Balanced',
-                  detail: 'Good picture quality without keeping the graphics card busy.',
+                  value: "balanced",
+                  label: "Balanced",
+                  detail: "Good picture quality without keeping the graphics card busy.",
                 },
                 {
-                  value: 'quality',
-                  label: 'Quality',
+                  value: "quality",
+                  label: "Quality",
                   detail:
-                    'Sharper picture, but takes longer to start and works the graphics card harder.',
+                    "Sharper picture, but takes longer to start and works the graphics card harder.",
                 },
                 {
-                  value: 'best',
-                  label: 'Best',
-                  detail: 'The best picture it can make. Only for a powerful server.',
+                  value: "best",
+                  label: "Best",
+                  detail: "The best picture it can make. Only for a powerful server.",
                 },
               ]}
             />
@@ -145,6 +145,6 @@ const SliderPage = () => {
     </>
   );
 };
-SliderPage.displayName = 'SliderPage';
+SliderPage.displayName = "SliderPage";
 
 export { SliderPage };

@@ -1,10 +1,10 @@
-import { parseAssColour } from './parseAssColour';
-import { parseAssOverrides } from './parseAssOverrides';
-import { BOTTOM_CENTRE, readAssAlignment } from './readAssAlignment';
-import { readAssTimestamp } from './readAssTimestamp';
-import type { AssTextStyle } from './parseAssOverrides';
+import { parseAssColour } from "./parseAssColour";
+import { parseAssOverrides } from "./parseAssOverrides";
+import { BOTTOM_CENTRE, readAssAlignment } from "./readAssAlignment";
+import { readAssTimestamp } from "./readAssTimestamp";
+import type { AssTextStyle } from "./parseAssOverrides";
 
-type AssSpan = Omit<AssTextStyle, 'fontSize'> & {
+type AssSpan = Omit<AssTextStyle, "fontSize"> & {
   text: string;
   fontHeight: number | null;
 };
@@ -57,19 +57,19 @@ const PLAIN_STYLE: AssTextStyle = {
 const PLAIN_MARGINS: AssMargins = { left: 0, right: 0, vertical: 0 };
 
 const STANDARD_EVENT_COLUMNS = [
-  'layer',
-  'start',
-  'end',
-  'style',
-  'name',
-  'marginl',
-  'marginr',
-  'marginv',
-  'effect',
-  'text',
+  "layer",
+  "start",
+  "end",
+  "style",
+  "name",
+  "marginl",
+  "marginr",
+  "marginv",
+  "effect",
+  "text",
 ];
 
-const COLUMNS_A_LINE_NEEDS = ['start', 'end', 'text'];
+const COLUMNS_A_LINE_NEEDS = ["start", "end", "text"];
 
 const A_FORMAT_LINE = /^Format\s*:/;
 
@@ -86,7 +86,7 @@ const WIDE_HEIGHT = 1024;
  * @param name - The style's name as written.
  * @returns The name to look it up by.
  */
-const styleKey = (name: string): string => name.trim().replace(/^\*+/, '').toLowerCase();
+const styleKey = (name: string): string => name.trim().replace(/^\*+/, "").toLowerCase();
 
 /**
  * The resolution a script's positions, margins and sizes are written in. A script that declares one
@@ -126,8 +126,8 @@ const resolutionOf = (
  */
 const readFormat = (line: string): string[] =>
   line
-    .slice(line.indexOf(':') + 1)
-    .split(',')
+    .slice(line.indexOf(":") + 1)
+    .split(",")
     .map((column) => column.trim().toLowerCase());
 
 /**
@@ -141,7 +141,7 @@ const readFormat = (line: string): string[] =>
 const fieldOf = (fields: string[], columns: string[], name: string): string => {
   const at = columns.indexOf(name);
 
-  return at === -1 ? '' : (fields[at] ?? '').trim();
+  return at === -1 ? "" : (fields[at] ?? "").trim();
 };
 
 /**
@@ -154,9 +154,9 @@ const fieldOf = (fields: string[], columns: string[], name: string): string => {
  * @returns The style.
  */
 const readStyle = (fields: string[], columns: string[], isLegacy: boolean): NamedStyle => {
-  const primary = parseAssColour(fieldOf(fields, columns, 'primarycolour'));
-  const size = Number(fieldOf(fields, columns, 'fontsize'));
-  const font = fieldOf(fields, columns, 'fontname');
+  const primary = parseAssColour(fieldOf(fields, columns, "primarycolour"));
+  const size = Number(fieldOf(fields, columns, "fontsize"));
+  const font = fieldOf(fields, columns, "fontname");
 
   const flag = (name: string): boolean => {
     const value = Number(fieldOf(fields, columns, name));
@@ -172,20 +172,20 @@ const readStyle = (fields: string[], columns: string[], isLegacy: boolean): Name
 
   return {
     text: {
-      fontFamily: font === '' ? null : font,
+      fontFamily: font === "" ? null : font,
       fontSize: Number.isFinite(size) && size > 0 ? size : null,
       colour: primary?.colour ?? null,
       opacity: primary?.opacity ?? null,
-      isBold: flag('bold'),
-      isItalic: flag('italic'),
-      isUnderlined: flag('underline'),
-      isStruckThrough: flag('strikeout'),
+      isBold: flag("bold"),
+      isItalic: flag("italic"),
+      isUnderlined: flag("underline"),
+      isStruckThrough: flag("strikeout"),
     },
-    alignment: readAssAlignment(fieldOf(fields, columns, 'alignment'), isLegacy) ?? BOTTOM_CENTRE,
+    alignment: readAssAlignment(fieldOf(fields, columns, "alignment"), isLegacy) ?? BOTTOM_CENTRE,
     margins: {
-      left: margin('marginl'),
-      right: margin('marginr'),
-      vertical: margin('marginv'),
+      left: margin("marginl"),
+      right: margin("marginr"),
+      vertical: margin("marginv"),
     },
   };
 };
@@ -198,7 +198,7 @@ const readStyle = (fields: string[], columns: string[], isLegacy: boolean): Name
  * @returns The same run, as characters.
  */
 const readEscapes = (text: string): string =>
-  text.replaceAll(/\\N/g, '\n').replaceAll(/\\n/g, '\n').replaceAll(/\\h/g, ' ');
+  text.replaceAll(/\\N/g, "\n").replaceAll(/\\n/g, "\n").replaceAll(/\\h/g, " ");
 
 /**
  * Splits a line's text into runs of one appearance each, applying the override blocks as they are
@@ -241,7 +241,7 @@ const readSpans = (
   const take = (raw: string): void => {
     const said = readEscapes(raw);
 
-    if (said !== '' && !isDrawing && current.opacity !== 0) {
+    if (said !== "" && !isDrawing && current.opacity !== 0) {
       spans.push({ ...current, text: said });
     }
   };
@@ -249,11 +249,11 @@ const readSpans = (
   for (const match of text.matchAll(AN_OVERRIDE)) {
     take(text.slice(at, match.index));
 
-    const overrides = parseAssOverrides(match.groups?.['block'] ?? '');
+    const overrides = parseAssOverrides(match.groups?.["block"] ?? "");
     const startsFrom =
       overrides.reset === null
         ? current
-        : overrides.reset === ''
+        : overrides.reset === ""
           ? base
           : (styleNamed(overrides.reset) ?? base);
 
@@ -312,7 +312,7 @@ const parseAdvancedSubStation = (source: string): AssScript => {
   const styles = new Map<string, NamedStyle>();
   const cues: AssCue[] = [];
 
-  let section = '';
+  let section = "";
   let isLegacy = false;
   let styleColumns: string[] = [];
   let eventColumns = STANDARD_EVENT_COLUMNS;
@@ -324,20 +324,20 @@ const parseAdvancedSubStation = (source: string): AssScript => {
     const heading = A_SECTION.exec(line.trim());
 
     if (heading !== null) {
-      section = (heading.groups?.['name'] ?? '').toLowerCase();
-      isLegacy = section === 'v4 styles';
+      section = (heading.groups?.["name"] ?? "").toLowerCase();
+      isLegacy = section === "v4 styles";
 
       continue;
     }
 
-    if (section === 'script info') {
+    if (section === "script info") {
       const declared = /^playres([xy])\s*:\s*(\d+)/i.exec(line.trim());
 
       if (declared !== null) {
         const value = Number(declared[2]);
 
         if (value > 0) {
-          if ((declared[1] ?? '').toLowerCase() === 'x') {
+          if ((declared[1] ?? "").toLowerCase() === "x") {
             declaredWidth = value;
           } else {
             declaredHeight = value;
@@ -351,11 +351,11 @@ const parseAdvancedSubStation = (source: string): AssScript => {
     if (A_FORMAT_LINE.test(line)) {
       const columns = readFormat(line);
 
-      if (section.endsWith('styles')) {
+      if (section.endsWith("styles")) {
         styleColumns = columns;
       }
 
-      if (section === 'events') {
+      if (section === "events") {
         eventColumns = COLUMNS_A_LINE_NEEDS.every((name) => columns.includes(name))
           ? columns
           : STANDARD_EVENT_COLUMNS;
@@ -364,42 +364,42 @@ const parseAdvancedSubStation = (source: string): AssScript => {
       continue;
     }
 
-    if (line.startsWith('Style:') && styleColumns.length > 0) {
-      const fields = line.slice('Style:'.length).split(',');
-      const name = fieldOf(fields, styleColumns, 'name');
+    if (line.startsWith("Style:") && styleColumns.length > 0) {
+      const fields = line.slice("Style:".length).split(",");
+      const name = fieldOf(fields, styleColumns, "name");
 
-      if (name !== '') {
+      if (name !== "") {
         styles.set(styleKey(name), readStyle(fields, styleColumns, isLegacy));
       }
 
       continue;
     }
 
-    if (!line.startsWith('Dialogue:')) {
+    if (!line.startsWith("Dialogue:")) {
       continue;
     }
 
-    const fields = line.slice('Dialogue:'.length).split(',');
-    const from = readAssTimestamp(fieldOf(fields, eventColumns, 'start'));
-    const to = readAssTimestamp(fieldOf(fields, eventColumns, 'end'));
-    const textColumn = eventColumns.indexOf('text');
+    const fields = line.slice("Dialogue:".length).split(",");
+    const from = readAssTimestamp(fieldOf(fields, eventColumns, "start"));
+    const to = readAssTimestamp(fieldOf(fields, eventColumns, "end"));
+    const textColumn = eventColumns.indexOf("text");
 
     if (from === null || to === null || textColumn === -1) {
       continue;
     }
 
     const named =
-      styles.get(styleKey(fieldOf(fields, eventColumns, 'style'))) ?? styles.get('default');
+      styles.get(styleKey(fieldOf(fields, eventColumns, "style"))) ?? styles.get("default");
     const base = named?.text ?? PLAIN_STYLE;
 
     const said =
       textColumn === eventColumns.length - 1
-        ? fields.slice(textColumn).join(',')
-        : (fields[textColumn] ?? '');
+        ? fields.slice(textColumn).join(",")
+        : (fields[textColumn] ?? "");
 
     const read = readSpans(said, base, (name) => styles.get(styleKey(name))?.text);
 
-    if (read.spans.every((span) => span.text.trim() === '')) {
+    if (read.spans.every((span) => span.text.trim() === "")) {
       continue;
     }
 
@@ -437,9 +437,9 @@ const parseAdvancedSubStation = (source: string): AssScript => {
       alignment,
       position,
       margins: {
-        left: rowMargin('marginl', margins.left) / width,
-        right: rowMargin('marginr', margins.right) / width,
-        vertical: rowMargin('marginv', margins.vertical) / height,
+        left: rowMargin("marginl", margins.left) / width,
+        right: rowMargin("marginr", margins.right) / width,
+        vertical: rowMargin("marginv", margins.vertical) / height,
       },
       isSign: position !== null,
     });

@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { useCallback, useEffect, useState } from "react";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 import {
   chooseOffline,
   chosenOffline,
   followChosenOffline,
-} from '@ValenceClient/offline/chosenOffline';
+} from "@ValenceClient/offline/chosenOffline";
 
 type OfflineMode = {
   isOffline: boolean;

@@ -9,9 +9,9 @@ const LONGEST = 200;
  *   typed.
  */
 const readTypedQuery = (query: string | undefined): string | null => {
-  const typed = query?.replace(/\s+/gu, ' ').trim().slice(0, LONGEST) ?? '';
+  const typed = query?.replace(/\s+/gu, " ").trim().slice(0, LONGEST) ?? "";
 
-  return typed === '' ? null : typed;
+  return typed === "" ? null : typed;
 };
 
 export { readTypedQuery };

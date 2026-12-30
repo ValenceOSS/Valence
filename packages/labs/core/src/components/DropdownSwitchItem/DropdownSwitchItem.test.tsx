@@ -1,11 +1,11 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import type { ReactNode } from 'react';
-import { describe, expect, it, vi } from 'vitest';
-import { DropdownPopup } from '@ValenceLabs/core/components/DropdownPopup/DropdownPopup';
-import { DropdownRoot } from '@ValenceLabs/core/components/DropdownRoot/DropdownRoot';
-import { DropdownTrigger } from '@ValenceLabs/core/components/DropdownTrigger/DropdownTrigger';
-import { DropdownSwitchItem } from './DropdownSwitchItem';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import type { ReactNode } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";
+import { DropdownRoot } from "@ValenceLabs/core/components/DropdownRoot/DropdownRoot";
+import { DropdownTrigger } from "@ValenceLabs/core/components/DropdownTrigger/DropdownTrigger";
+import { DropdownSwitchItem } from "./DropdownSwitchItem";
 
 const Menu = ({ children }: { children: ReactNode }) => (
   <DropdownRoot>
@@ -13,12 +13,12 @@ const Menu = ({ children }: { children: ReactNode }) => (
     <DropdownPopup label="Options">{children}</DropdownPopup>
   </DropdownRoot>
 );
-Menu.displayName = 'Menu';
+Menu.displayName = "Menu";
 
-const open = () => userEvent.click(screen.getByRole('button', { name: 'Options' }));
+const open = () => userEvent.click(screen.getByRole("button", { name: "Options" }));
 
-describe('DropdownSwitchItem', () => {
-  it('switches on and off', async () => {
+describe("DropdownSwitchItem", () => {
+  it("switches on and off", async () => {
     const onCheckedChange = vi.fn();
     render(
       <Menu>
@@ -28,8 +28,8 @@ describe('DropdownSwitchItem', () => {
       </Menu>,
     );
     await open();
-    const item = await screen.findByRole('menuitemcheckbox', { name: 'Autoplay' });
-    expect(item).toHaveAttribute('aria-checked', 'true');
+    const item = await screen.findByRole("menuitemcheckbox", { name: "Autoplay" });
+    expect(item).toHaveAttribute("aria-checked", "true");
     await userEvent.click(item);
     expect(onCheckedChange).toHaveBeenCalledWith(false, expect.anything());
   });

@@ -1,7 +1,7 @@
-import type { InstalledPlugins } from '@ValenceContracts/schemas/Plugin';
+import type { InstalledPlugins } from "@ValenceContracts/schemas/Plugin";
 
 type TrustedKeysCardProps = {
-  keys: InstalledPlugins['trustedKeys'];
+  keys: InstalledPlugins["trustedKeys"];
   onSaved: () => void;
 };
 

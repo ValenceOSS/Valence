@@ -1,43 +1,43 @@
-import { asPersonLooking } from '@ValenceServer/plugins/broker/asPersonLooking';
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { t } from '@ValenceI18n/t';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { randomBytes, timingSafeEqual } from 'node:crypto';
-import { readPluginPackage } from '@ValenceSDK/package/readPluginPackage';
-import { sha256Of } from '@ValenceSDK/package/sha256Of';
-import { SurfaceSchema } from '@ValenceSDK/surface/SurfaceSchema';
-import { createPluginBroker } from '@ValenceServer/plugins/broker/createPluginBroker';
-import { createPluginFetch } from '@ValenceServer/plugins/network/createPluginFetch';
-import { createConnectTickets } from '@ValenceServer/plugins/accounts/createConnectTickets';
-import { createPluginOAuth } from '@ValenceServer/plugins/accounts/createPluginOAuth';
-import type { Lapse } from '@ValenceServer/plugins/accounts/createPluginOAuth';
-import { createPluginRuntime } from '@ValenceServer/plugins/runtime/createPluginRuntime';
-import { cleanSurface } from '@ValenceServer/plugins/surfaces/cleanSurface';
-import { serviceNotice } from '@ValenceServer/plugins/surfaces/serviceNotice';
-import { satisfiesApiRange } from '@ValenceServer/plugins/install/satisfiesApiRange';
-import { RESERVED_ACTIONS } from '@ValenceSDK/surface/RESERVED_ACTIONS';
-import { narrowPicture } from '@ValenceServer/images/narrowPicture';
-import { remoteImagesOf } from '@ValenceServer/plugins/surfaces/remoteImagesOf';
-import { createDrawnPictures } from './createDrawnPictures';
-import { isForThem } from './isForThem';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
-import { isSignedBy } from '@ValenceSDK/package/isSignedBy';
-import { readSignatureFile } from '@ValenceSDK/package/readSignatureFile';
-import { sealSecret } from '@ValenceServer/plugins/sealSecret';
-import { openSecret } from '@ValenceServer/plugins/openSecret';
-import { changeSettings } from './changeSettings';
-import { carrySettings } from './carrySettings';
-import { compareVersions } from '@ValenceSDK/package/compareVersions';
-import { newestRunnable } from '@ValenceServer/plugins/catalogue/newestRunnable';
-import { describeManifest } from './describeManifest';
-import { summaryOf } from './summaryOf';
-import { eventsFrom } from './eventsFrom';
-import { isAboutViewing } from './isAboutViewing';
-import { openSettings } from './openSettings';
-import { permissionsHashOf } from './permissionsHashOf';
-import { nodesHeldBy } from './nodesHeldBy';
-import { mayHearEvent } from '@ValenceSDK/manifest/mayHearEvent';
+import { asPersonLooking } from "@ValenceServer/plugins/broker/asPersonLooking";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { t } from "@ValenceI18n/t";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { randomBytes, timingSafeEqual } from "node:crypto";
+import { readPluginPackage } from "@ValenceSDK/package/readPluginPackage";
+import { sha256Of } from "@ValenceSDK/package/sha256Of";
+import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
+import { createPluginBroker } from "@ValenceServer/plugins/broker/createPluginBroker";
+import { createPluginFetch } from "@ValenceServer/plugins/network/createPluginFetch";
+import { createConnectTickets } from "@ValenceServer/plugins/accounts/createConnectTickets";
+import { createPluginOAuth } from "@ValenceServer/plugins/accounts/createPluginOAuth";
+import type { Lapse } from "@ValenceServer/plugins/accounts/createPluginOAuth";
+import { createPluginRuntime } from "@ValenceServer/plugins/runtime/createPluginRuntime";
+import { cleanSurface } from "@ValenceServer/plugins/surfaces/cleanSurface";
+import { serviceNotice } from "@ValenceServer/plugins/surfaces/serviceNotice";
+import { satisfiesApiRange } from "@ValenceServer/plugins/install/satisfiesApiRange";
+import { RESERVED_ACTIONS } from "@ValenceSDK/surface/RESERVED_ACTIONS";
+import { narrowPicture } from "@ValenceServer/images/narrowPicture";
+import { remoteImagesOf } from "@ValenceServer/plugins/surfaces/remoteImagesOf";
+import { createDrawnPictures } from "./createDrawnPictures";
+import { isForThem } from "./isForThem";
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
+import { isSignedBy } from "@ValenceSDK/package/isSignedBy";
+import { readSignatureFile } from "@ValenceSDK/package/readSignatureFile";
+import { sealSecret } from "@ValenceServer/plugins/sealSecret";
+import { openSecret } from "@ValenceServer/plugins/openSecret";
+import { changeSettings } from "./changeSettings";
+import { carrySettings } from "./carrySettings";
+import { compareVersions } from "@ValenceSDK/package/compareVersions";
+import { newestRunnable } from "@ValenceServer/plugins/catalogue/newestRunnable";
+import { describeManifest } from "./describeManifest";
+import { summaryOf } from "./summaryOf";
+import { eventsFrom } from "./eventsFrom";
+import { isAboutViewing } from "./isAboutViewing";
+import { openSettings } from "./openSettings";
+import { permissionsHashOf } from "./permissionsHashOf";
+import { nodesHeldBy } from "./nodesHeldBy";
+import { mayHearEvent } from "@ValenceSDK/manifest/mayHearEvent";
 import type {
   CatalogueListing,
   InstalledPlugin,
@@ -47,39 +47,39 @@ import type {
   PluginContributions,
   PluginRemoval,
   PluginTrust,
-} from '@ValenceContracts/schemas/Plugin';
-import type { Surface } from '@ValenceSDK/surface/SurfaceSchema';
-import type { SurfaceActRequest } from '@ValenceSDK/surface/SurfaceActRequestSchema';
-import type { PluginPackage } from '@ValenceSDK/package/PluginPackageSchema';
-import type { WebhookOccurrence } from '@ValenceServer/events/EventBus';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
-import type { PluginEvent } from '@ValenceSDK/host/PluginDefinition';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { CatalogueClient } from '@ValenceServer/plugins/catalogue/createCatalogueClient';
-import type { PluginHost, PluginPerson } from '@ValenceServer/plugins/broker/PluginHost';
-import type { BrokerScope } from '@ValenceServer/plugins/broker/BrokerScope';
+} from "@ValenceContracts/schemas/Plugin";
+import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
+import type { SurfaceActRequest } from "@ValenceSDK/surface/SurfaceActRequestSchema";
+import type { PluginPackage } from "@ValenceSDK/package/PluginPackageSchema";
+import type { WebhookOccurrence } from "@ValenceServer/events/EventBus";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
+import type { PluginEvent } from "@ValenceSDK/host/PluginDefinition";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { CatalogueClient } from "@ValenceServer/plugins/catalogue/createCatalogueClient";
+import type { PluginHost, PluginPerson } from "@ValenceServer/plugins/broker/PluginHost";
+import type { BrokerScope } from "@ValenceServer/plugins/broker/BrokerScope";
 import type {
   InstalledRecord,
   PluginSettingValues,
   PluginStore,
-} from '@ValenceServer/plugins/store/PluginStore';
-import type { CreatePluginRuntimeOptions } from '@ValenceServer/plugins/runtime/createPluginRuntime';
-import type { PluginViewer } from './PluginViewer';
-import type { TrustedKeys } from '@ValenceServer/plugins/keys/createTrustedKeys';
-import { accountPageAddress } from '@ValenceServer/plugins/service/accountPageAddress';
-import { createContributionCalls } from './createContributionCalls';
-import { createPluginRoutes } from '@ValenceServer/plugins/routes/createPluginRoutes';
-import { routesTakingAppPasswords } from '@ValenceServer/plugins/routes/routesTakingAppPasswords';
-import { PANEL_PLACES } from '@ValenceSDK/manifest/PANEL_PLACES';
-import { HomeRowAnswerSchema } from '@ValenceSDK/rows/HomeRowAnswerSchema';
-import { HOME_ROW_LIMITS } from '@ValenceSDK/rows/HOME_ROW_LIMITS';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import { homeRowKey } from './homeRowKey';
-import { asAChilds } from '@ValenceServer/plugins/children/asAChilds';
-import { mayServeChild } from '@ValenceServer/plugins/children/mayServeChild';
-import { personForPlugin } from '@ValenceServer/plugins/children/personForPlugin';
-import type { ProfilePlugin } from '@ValenceContracts/schemas/ProfilePlugins';
+} from "@ValenceServer/plugins/store/PluginStore";
+import type { CreatePluginRuntimeOptions } from "@ValenceServer/plugins/runtime/createPluginRuntime";
+import type { PluginViewer } from "./PluginViewer";
+import type { TrustedKeys } from "@ValenceServer/plugins/keys/createTrustedKeys";
+import { accountPageAddress } from "@ValenceServer/plugins/service/accountPageAddress";
+import { createContributionCalls } from "./createContributionCalls";
+import { createPluginRoutes } from "@ValenceServer/plugins/routes/createPluginRoutes";
+import { routesTakingAppPasswords } from "@ValenceServer/plugins/routes/routesTakingAppPasswords";
+import { PANEL_PLACES } from "@ValenceSDK/manifest/PANEL_PLACES";
+import { HomeRowAnswerSchema } from "@ValenceSDK/rows/HomeRowAnswerSchema";
+import { HOME_ROW_LIMITS } from "@ValenceSDK/rows/HOME_ROW_LIMITS";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import { homeRowKey } from "./homeRowKey";
+import { asAChilds } from "@ValenceServer/plugins/children/asAChilds";
+import { mayServeChild } from "@ValenceServer/plugins/children/mayServeChild";
+import { personForPlugin } from "@ValenceServer/plugins/children/personForPlugin";
+import type { ProfilePlugin } from "@ValenceContracts/schemas/ProfilePlugins";
 
 type FetchFor = (
   pluginId: string,
@@ -92,7 +92,7 @@ type CreatePluginServiceOptions = {
   host: PluginHost;
   catalogue: CatalogueClient;
   keys: Readonly<Record<string, string>>;
-  trustedKeys?: Pick<TrustedKeys, 'all' | 'list' | 'save'>;
+  trustedKeys?: Pick<TrustedKeys, "all" | "list" | "save">;
   sealingKey: Buffer;
   redirectUri: string;
   apiVersion: string;
@@ -104,10 +104,10 @@ type CreatePluginServiceOptions = {
     viewer: Viewer,
     ids: readonly string[],
   ) => Promise<ReadonlyMap<string, MediaSummary>>;
-  log: (level: 'info' | 'warn' | 'error', message: string) => void;
+  log: (level: "info" | "warn" | "error", message: string) => void;
   announce?: (change: PluginChange) => void;
   fetchFor?: FetchFor;
-  startSandbox?: CreatePluginRuntimeOptions['start'];
+  startSandbox?: CreatePluginRuntimeOptions["start"];
   segmentsOf?: (mediaId: string) => Promise<readonly MediaSegment[]>;
   onConnectionLapsed?: (lapse: {
     profileId: string;
@@ -128,20 +128,20 @@ type Pending = {
 };
 
 type Surroundings = {
-  kind: 'page' | 'panel';
+  kind: "page" | "panel";
   id: string;
   subject: { kind: string; id: string } | null;
 };
 
 const PENDING_FOR_MILLISECONDS = 15 * 60 * 1000;
 
-const NO_TRUSTED_KEYS: Pick<TrustedKeys, 'all' | 'list' | 'save'> = {
+const NO_TRUSTED_KEYS: Pick<TrustedKeys, "all" | "list" | "save"> = {
   all: () => Promise.resolve({}),
   list: () => Promise.resolve([]),
   save: () => Promise.resolve({ keys: [] }),
 };
 
-const IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/avif']);
+const IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/gif", "image/avif"]);
 
 const WEBHOOK_WINDOW_MILLISECONDS = 60_000;
 
@@ -156,9 +156,9 @@ const FIRST_ROW_WAIT_MILLISECONDS = 5000;
 const EVENT_RETRY_AFTER_MS = [10_000, 60_000];
 
 const ASSET_TYPES: Readonly<Record<string, string>> = {
-  png: 'image/png',
-  jpg: 'image/jpeg',
-  webp: 'image/webp',
+  png: "image/png",
+  jpg: "image/jpeg",
+  webp: "image/webp",
 };
 
 type KeptHomeRow = { items: string[]; at: number; isChild: boolean };
@@ -203,18 +203,18 @@ const createPluginService = ({
   const emitted = new Map<string, number[]>();
   const lookedUp = new Map<string, Map<string, number[]>>();
 
-  const hostsOf = (record: Pick<InstalledRecord, 'manifest'>): string[] =>
+  const hostsOf = (record: Pick<InstalledRecord, "manifest">): string[] =>
     record.manifest.permissions.flatMap((permission) =>
-      permission.kind === 'network' ? permission.hosts : [],
+      permission.kind === "network" ? permission.hosts : [],
     );
 
   const localOriginsOf = (
-    manifest: InstalledRecord['manifest'],
+    manifest: InstalledRecord["manifest"],
     settings: PluginSettingValues,
   ): string[] =>
     manifest.permissions.flatMap((permission) => {
-      const typed = permission.kind === 'local' ? settings[permission.setting] : undefined;
-      const address = typeof typed === 'string' && typed !== '' ? URL.parse(typed) : null;
+      const typed = permission.kind === "local" ? settings[permission.setting] : undefined;
+      const address = typeof typed === "string" && typed !== "" ? URL.parse(typed) : null;
 
       return address === null ? [] : [address.origin];
     });
@@ -226,7 +226,7 @@ const createPluginService = ({
       return known;
     }
 
-    const read = readPluginPackage(Buffer.from(record.packageBase64, 'base64'));
+    const read = readPluginPackage(Buffer.from(record.packageBase64, "base64"));
 
     if (!read.ok) {
       return null;
@@ -238,13 +238,13 @@ const createPluginService = ({
   };
 
   const creditsOf = async (occurrence: WebhookOccurrence): Promise<readonly MediaSegment[]> => {
-    if (occurrence.event !== 'playback.stopped') {
+    if (occurrence.event !== "playback.stopped") {
       return [];
     }
 
     const hearsFinishing = (await store.list()).some(
       (record) =>
-        record.isEnabled && record.manifest.contributes.events.includes('playback.finished'),
+        record.isEnabled && record.manifest.contributes.events.includes("playback.finished"),
     );
 
     return hearsFinishing ? segmentsOf(occurrence.data.item.itemId).catch(() => []) : [];
@@ -253,14 +253,14 @@ const createPluginService = ({
   let told: Promise<void> = Promise.resolve();
 
   const couldNotTell = (error: Error): void => {
-    log('warn', `plugins could not be told of an event: ${describeFailure(error)}`);
+    log("warn", `plugins could not be told of an event: ${describeFailure(error)}`);
   };
 
   const tickets = createConnectTickets({ now });
 
   const pictures = createDrawnPictures(now);
 
-  const personFor = (record: Pick<InstalledRecord, 'id' | 'manifest'>, profileId: string) =>
+  const personFor = (record: Pick<InstalledRecord, "id" | "manifest">, profileId: string) =>
     personForPlugin({ host, store }, record, profileId);
 
   const readGrownUp = async (profileId: string): Promise<PluginPerson | null> => {
@@ -270,9 +270,9 @@ const createPluginService = ({
   };
 
   const servesFor = async (
-    viewer: { isChild: false } | Pick<PluginViewer, 'isChild' | 'profileId'>,
-  ): Promise<(plugin: Pick<InstalledRecord, 'id' | 'manifest'>) => boolean> => {
-    if (!('profileId' in viewer) || !viewer.isChild) {
+    viewer: { isChild: false } | Pick<PluginViewer, "isChild" | "profileId">,
+  ): Promise<(plugin: Pick<InstalledRecord, "id" | "manifest">) => boolean> => {
+    if (!("profileId" in viewer) || !viewer.isChild) {
       return () => true;
     }
 
@@ -284,7 +284,7 @@ const createPluginService = ({
   const tellOfLapse = async ({ pluginId, profileId, provider }: Lapse) => {
     const record = await store.read(pluginId);
     const page = record?.manifest.contributes.pages.find(
-      (contributed) => contributed.placement === 'account',
+      (contributed) => contributed.placement === "account",
     );
 
     await onConnectionLapsed({
@@ -301,7 +301,7 @@ const createPluginService = ({
     onLapse: (lapse) => {
       void tellOfLapse(lapse).catch((error: Error) => {
         log(
-          'warn',
+          "warn",
           `plugin ${lapse.pluginId}: could not tell somebody their ${lapse.provider.name} connection lapsed: ${describeFailure(error)}`,
         );
       });
@@ -314,14 +314,14 @@ const createPluginService = ({
       const record = await store.read(pluginId);
 
       if (record === null) {
-        return { status: 404, text: '' };
+        return { status: 404, text: "" };
       }
 
       const answered = await fetchFor(pluginId, hostsOf(record)).fetch(address, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'content-type': 'application/x-www-form-urlencoded',
-          accept: 'application/json',
+          "content-type": "application/x-www-form-urlencoded",
+          accept: "application/json",
         },
         body: new URLSearchParams(form).toString(),
       });
@@ -333,10 +333,10 @@ const createPluginService = ({
 
   const credentialsFor = (record: InstalledRecord, providerId: string) => {
     const accounts = record.manifest.permissions.find(
-      (permission) => permission.kind === 'accounts',
+      (permission) => permission.kind === "accounts",
     );
     const provider =
-      accounts?.kind === 'accounts'
+      accounts?.kind === "accounts"
         ? accounts.providers.find((each) => each.id === providerId)
         : undefined;
 
@@ -354,8 +354,8 @@ const createPluginService = ({
     return {
       provider,
       credentials:
-        typeof clientId === 'string' && clientId !== ''
-          ? { clientId, clientSecret: typeof clientSecret === 'string' ? clientSecret : null }
+        typeof clientId === "string" && clientId !== ""
+          ? { clientId, clientSecret: typeof clientSecret === "string" ? clientSecret : null }
           : null,
     };
   };
@@ -431,7 +431,7 @@ const createPluginService = ({
       });
     },
     onProblem: (pluginId, problem) => {
-      log('warn', `plugin ${pluginId}: ${problem.message}`);
+      log("warn", `plugin ${pluginId}: ${problem.message}`);
       void store.change(pluginId, { problem });
     },
     onLog: (pluginId, level, message) => {
@@ -460,7 +460,7 @@ const createPluginService = ({
     runnable,
     invoke: (plugin, handler, args) =>
       runtime.invoke({ record: plugin.record, code: plugin.code }, handler, args, {
-        kind: 'background',
+        kind: "background",
         profileId: null,
       }),
   });
@@ -469,7 +469,7 @@ const createPluginService = ({
     runnable,
     store,
     invoke: (plugin, args, scope) =>
-      runtime.invoke({ record: plugin.record, code: plugin.code }, 'route', args, scope),
+      runtime.invoke({ record: plugin.record, code: plugin.code }, "route", args, scope),
     readProfile: readGrownUp,
     viewerOf: host.viewerOf,
     seal: (secret) => sealSecret(sealingKey, secret),
@@ -500,7 +500,7 @@ const createPluginService = ({
     const waiting = waitingEvents.get(pluginId) ?? 0;
 
     if (waiting >= MOST_WAITING_EVENTS) {
-      log('warn', `plugin ${pluginId}: ${event.topic} not told, too many events already waiting`);
+      log("warn", `plugin ${pluginId}: ${event.topic} not told, too many events already waiting`);
 
       return;
     }
@@ -517,7 +517,7 @@ const createPluginService = ({
           found === null ||
           topic === undefined ||
           !mayHearEvent(manifest?.permissions ?? [], topic) ||
-          (topic !== 'profile.removed' &&
+          (topic !== "profile.removed" &&
             event.profileId !== null &&
             (await personFor(found.record, event.profileId)) === null)
         ) {
@@ -525,26 +525,26 @@ const createPluginService = ({
         }
 
         const hearsEverybody = found.record.manifest.permissions.some(
-          (permission) => permission.kind === 'viewing' && permission.household === true,
+          (permission) => permission.kind === "viewing" && permission.household === true,
         );
 
         await runtime.invoke(
           { record: found.record, code: found.code },
-          'event',
+          "event",
           { event },
           {
-            kind: 'background',
-            profileId: event.topic === 'profile.removed' ? null : event.profileId,
+            kind: "background",
+            profileId: event.topic === "profile.removed" ? null : event.profileId,
             isHousehold: hearsEverybody && isAboutViewing(event.topic),
           },
         );
       })
       .catch((error) => {
-        const wait = event.topic === 'playback.progress' ? undefined : eventRetryAfterMs[attempt];
+        const wait = event.topic === "playback.progress" ? undefined : eventRetryAfterMs[attempt];
 
         log(
-          'warn',
-          `plugin ${pluginId}: ${event.topic} failed${wait === undefined ? '' : ', telling it again shortly'}: ${error instanceof Error ? error.message : 'failed'}`,
+          "warn",
+          `plugin ${pluginId}: ${event.topic} failed${wait === undefined ? "" : ", telling it again shortly"}: ${error instanceof Error ? error.message : "failed"}`,
         );
 
         if (wait !== undefined && !isStopped) {
@@ -594,7 +594,7 @@ const createPluginService = ({
     const named = [
       ...new Set(
         allEvents.flatMap((event) =>
-          event.topic === 'profile.removed' || event.profileId === null ? [] : [event.profileId],
+          event.topic === "profile.removed" || event.profileId === null ? [] : [event.profileId],
         ),
       ),
     ];
@@ -603,7 +603,7 @@ const createPluginService = ({
     );
     const events = allEvents.filter(
       (event) =>
-        event.topic === 'profile.removed' ||
+        event.topic === "profile.removed" ||
         event.profileId === null ||
         (people.get(event.profileId) ?? null) !== null,
     );
@@ -635,17 +635,17 @@ const createPluginService = ({
       );
 
       const hearsEverybody = record.manifest.permissions.some(
-        (permission) => permission.kind === 'viewing' && permission.household === true,
+        (permission) => permission.kind === "viewing" && permission.household === true,
       );
 
       for (const event of heard) {
         const isAChilds =
-          event.topic !== 'profile.removed' &&
+          event.topic !== "profile.removed" &&
           event.profileId !== null &&
           people.get(event.profileId)?.isChild === true;
 
         const asHeard =
-          event.topic === 'requests.available' && !isAChilds
+          event.topic === "requests.available" && !isAChilds
             ? { ...event, profileId: null }
             : event;
 
@@ -681,15 +681,15 @@ const createPluginService = ({
 
         await runtime.invoke(
           { record: found.record, code: found.code },
-          'settingsChanged',
+          "settingsChanged",
           { change: { changed } },
-          { kind: 'background', profileId: null },
+          { kind: "background", profileId: null },
         );
       })
       .catch((error) => {
         log(
-          'warn',
-          `plugin ${pluginId}: telling it its settings changed failed: ${error instanceof Error ? error.message : 'failed'}`,
+          "warn",
+          `plugin ${pluginId}: telling it its settings changed failed: ${error instanceof Error ? error.message : "failed"}`,
         );
       });
 
@@ -715,14 +715,14 @@ const createPluginService = ({
     const said = runtime
       .invoke(
         { record: found.record, code: found.code },
-        'uninstalling',
+        "uninstalling",
         {},
-        { kind: 'background', profileId: null },
+        { kind: "background", profileId: null },
       )
       .catch((error) => {
         log(
-          'warn',
-          `plugin ${pluginId}: tidying up before removal failed: ${error instanceof Error ? error.message : 'failed'}`,
+          "warn",
+          `plugin ${pluginId}: tidying up before removal failed: ${error instanceof Error ? error.message : "failed"}`,
         );
       });
     let timer: NodeJS.Timeout | undefined;
@@ -830,14 +830,14 @@ const createPluginService = ({
 
         const answer = await runtime.invoke(
           { record: found.record, code: found.code },
-          'row',
+          "row",
           { id: rowId, profileId, isChild },
-          { kind: 'background', profileId, isHomeRow: true },
+          { kind: "background", profileId, isHomeRow: true },
         );
         const read = HomeRowAnswerSchema.safeParse(JSON.parse(answer));
 
         if (!read.success) {
-          log('warn', `plugin ${pluginId}: its row ${rowId} answered with something it may not`);
+          log("warn", `plugin ${pluginId}: its row ${rowId} answered with something it may not`);
           keep([]);
 
           return;
@@ -847,8 +847,8 @@ const createPluginService = ({
       })
       .catch((error) => {
         log(
-          'warn',
-          `plugin ${pluginId}: its row ${rowId} failed: ${error instanceof Error ? error.message : 'failed'}`,
+          "warn",
+          `plugin ${pluginId}: its row ${rowId} failed: ${error instanceof Error ? error.message : "failed"}`,
         );
         keep([]);
       })
@@ -889,17 +889,17 @@ const createPluginService = ({
     try {
       await runtime.invoke(
         { record, code: plugin.code },
-        'upgraded',
+        "upgraded",
         { versions },
         {
-          kind: 'background',
+          kind: "background",
           profileId: null,
         },
       );
 
       return null;
     } catch (error) {
-      return error instanceof Error && error.message !== '' ? error.message : t('common.itFailed');
+      return error instanceof Error && error.message !== "" ? error.message : t("common.itFailed");
     }
   };
 
@@ -912,21 +912,21 @@ const createPluginService = ({
 
   const ensureHooks = async (record: InstalledRecord): Promise<void> => {
     const receives = record.manifest.permissions.some(
-      (permission) => permission.kind === 'webhooks',
+      (permission) => permission.kind === "webhooks",
     );
     const declared = receives ? record.manifest.contributes.webhooks.map((hook) => hook.id) : [];
     const kept = await store.readHooks(record.id);
 
     for (const hookId of declared) {
       if (kept[hookId] === undefined) {
-        await store.saveHook(record.id, hookId, randomBytes(24).toString('base64url'));
+        await store.saveHook(record.id, hookId, randomBytes(24).toString("base64url"));
       }
     }
 
     await store.forgetHooksExcept(record.id, declared);
   };
 
-  const addressesOf = async (record: InstalledRecord): Promise<InstalledPlugin['webhooks']> => {
+  const addressesOf = async (record: InstalledRecord): Promise<InstalledPlugin["webhooks"]> => {
     const kept = await store.readHooks(record.id);
 
     return record.manifest.contributes.webhooks.flatMap((hook) => {
@@ -947,7 +947,7 @@ const createPluginService = ({
   const summarise = async (record: InstalledRecord, updateAvailable: string | null) =>
     summaryOf(
       record,
-      upgrading.has(record.id) ? 'upgrading' : runtime.stateOf(record.id),
+      upgrading.has(record.id) ? "upgrading" : runtime.stateOf(record.id),
       updateAvailable,
       await addressesOf(record),
     );
@@ -995,7 +995,7 @@ const createPluginService = ({
 
     if (!satisfiesApiRange(manifest.apiVersion, apiVersion)) {
       return {
-        problem: toMessage('server.service.pluginService.nameWasWrittenForPluginAPI', {
+        problem: toMessage("server.service.pluginService.nameWasWrittenForPluginAPI", {
           plugin: manifest.name,
           wanted: manifest.apiVersion,
           offered: apiVersion,
@@ -1005,9 +1005,9 @@ const createPluginService = ({
 
     const existing = await store.read(manifest.id);
 
-    if (existing?.trust === 'official' && trust !== 'official') {
+    if (existing?.trust === "official" && trust !== "official") {
       return {
-        problem: toMessage('server.service.pluginService.anUnsignedPackageCannotReplaceOfficial', {
+        problem: toMessage("server.service.pluginService.anUnsignedPackageCannotReplaceOfficial", {
           plugin: existing.manifest.name,
         }),
       };
@@ -1026,7 +1026,7 @@ const createPluginService = ({
       ...extraWarnings,
       ...(existing !== null && compareVersions(manifest.version, existing.version) < 0
         ? [
-            t('server.service.pluginService.versionIsOlderThanTheInstalled', {
+            t("server.service.pluginService.versionIsOlderThanTheInstalled", {
               version: manifest.version,
               installed: existing.version,
             }),
@@ -1035,12 +1035,12 @@ const createPluginService = ({
       ...(widened.length === 0
         ? []
         : [
-            t('server.service.pluginService.thisVersionAsksForMoreThan', {
-              permissions: widened.map((each) => each.kind).join(', '),
+            t("server.service.pluginService.thisVersionAsksForMoreThan", {
+              permissions: widened.map((each) => each.kind).join(", "),
             }),
           ]),
     ];
-    const token = randomBytes(24).toString('base64url');
+    const token = randomBytes(24).toString("base64url");
     const permissionsHash = permissionsHashOf(manifest.permissions);
 
     for (const [key, entry] of pending) {
@@ -1072,7 +1072,7 @@ const createPluginService = ({
     subject: { kind: string; id: string },
     viewer: PluginViewer,
   ): Promise<boolean> => {
-    if (subject.kind === 'playlist') {
+    if (subject.kind === "playlist") {
       return (
         (await host.playlists
           .read(asPersonLooking(viewer, viewer.reads), subject.id)
@@ -1082,7 +1082,7 @@ const createPluginService = ({
 
     const place = PANEL_PLACES.find((each) => each === subject.kind);
 
-    if (place === undefined || place === 'playlist') {
+    if (place === undefined || place === "playlist") {
       return false;
     }
 
@@ -1102,10 +1102,10 @@ const createPluginService = ({
         ? null
         : {
             surface: serviceNotice(
-              t('server.service.pluginService.nameIsBeingUpdated', {
+              t("server.service.pluginService.nameIsBeingUpdated", {
                 name: record.manifest.name,
               }),
-              t('server.service.pluginService.tryAgainInAMoment'),
+              t("server.service.pluginService.tryAgainInAMoment"),
             ),
             navigate: null,
           };
@@ -1124,7 +1124,7 @@ const createPluginService = ({
     }
 
     const contributed =
-      at.kind === 'page'
+      at.kind === "page"
         ? record.manifest.contributes.pages.find((page) => page.id === at.id)
         : record.manifest.contributes.panels.find((panel) => panel.id === at.id);
 
@@ -1132,25 +1132,25 @@ const createPluginService = ({
 
     if (
       contributed === undefined ||
-      ('placement' in contributed && contributed.placement === 'admin' && !viewer.isAdmin) ||
+      ("placement" in contributed && contributed.placement === "admin" && !viewer.isAdmin) ||
       (contributed.requires !== undefined && !held.includes(contributed.requires))
     ) {
       return null;
     }
 
     if (
-      ('on' in contributed && at.subject?.kind !== contributed.on) ||
+      ("on" in contributed && at.subject?.kind !== contributed.on) ||
       (at.subject !== null && !(await mayBeShown(at.subject, viewer)))
     ) {
       return null;
     }
 
-    if (at.kind === 'page') {
+    if (at.kind === "page") {
       await store.rememberProfile(record.id, viewer.profileId);
     }
 
     const scope: BrokerScope = {
-      kind: 'viewer',
+      kind: "viewer",
       profileId: viewer.profileId,
       accountId: viewer.accountId,
       isAdmin: viewer.isAdmin,
@@ -1173,7 +1173,7 @@ const createPluginService = ({
       try {
         const answer = await runtime.invoke(
           { record, code },
-          at.kind === 'page' ? 'page.render' : 'panel.render',
+          at.kind === "page" ? "page.render" : "panel.render",
           args,
           scope,
         );
@@ -1181,7 +1181,7 @@ const createPluginService = ({
 
         if (cleaned.problem !== null) {
           log(
-            'warn',
+            "warn",
             `plugin ${record.id}: sent a ${at.kind} Valence would not draw: ${cleaned.problem.message}`,
           );
         }
@@ -1189,15 +1189,15 @@ const createPluginService = ({
         return cleaned.surface;
       } catch (error) {
         log(
-          'warn',
-          `plugin ${record.id}: ${error instanceof Error ? error.message : 'failed to draw'}`,
+          "warn",
+          `plugin ${record.id}: ${error instanceof Error ? error.message : "failed to draw"}`,
         );
 
         return serviceNotice(
-          t('server.service.pluginService.nameIsNotAnswering', {
+          t("server.service.pluginService.nameIsNotAnswering", {
             name: record.manifest.name,
           }),
-          t('server.service.pluginService.tryAgainInAMoment'),
+          t("server.service.pluginService.tryAgainInAMoment"),
         );
       }
     };
@@ -1206,7 +1206,7 @@ const createPluginService = ({
       return { surface: await render(), navigate: null };
     }
 
-    const provider = act.action.payload?.['provider'];
+    const provider = act.action.payload?.["provider"];
 
     if (
       viewer.isChild &&
@@ -1214,23 +1214,23 @@ const createPluginService = ({
     ) {
       return {
         surface: serviceNotice(
-          t('server.plugins.thatAccountWasNotConnected'),
-          t('server.service.pluginService.aChildCannotConnectAnAccount'),
+          t("server.plugins.thatAccountWasNotConnected"),
+          t("server.service.pluginService.aChildCannotConnectAnAccount"),
         ),
         navigate: null,
       };
     }
 
-    if (act.action.id === RESERVED_ACTIONS.connect && typeof provider === 'string') {
+    if (act.action.id === RESERVED_ACTIONS.connect && typeof provider === "string") {
       const ticket = tickets.issue({
         accountId: viewer.accountId,
         profileId: viewer.profileId,
         pluginId: record.id,
         provider,
         returnTo:
-          'placement' in contributed && contributed.placement === 'account'
+          "placement" in contributed && contributed.placement === "account"
             ? accountPageAddress(record.id, at.id)
-            : '/',
+            : "/",
       });
 
       return {
@@ -1239,7 +1239,7 @@ const createPluginService = ({
       };
     }
 
-    if (act.action.id === RESERVED_ACTIONS.disconnect && typeof provider === 'string') {
+    if (act.action.id === RESERVED_ACTIONS.disconnect && typeof provider === "string") {
       await store.forgetConnection(record.id, viewer.profileId, provider);
 
       return { surface: await render(), navigate: null };
@@ -1248,12 +1248,12 @@ const createPluginService = ({
     try {
       const answer = await runtime.invoke(
         { record, code },
-        at.kind === 'page' ? 'page.act' : 'panel.act',
+        at.kind === "page" ? "page.act" : "panel.act",
         { ...args, request: act },
         scope,
       );
 
-      if (answer === 'null') {
+      if (answer === "null") {
         return { surface: await render(), navigate: null };
       }
 
@@ -1261,7 +1261,7 @@ const createPluginService = ({
 
       if (cleaned.problem !== null) {
         log(
-          'warn',
+          "warn",
           `plugin ${record.id}: answered an action with something Valence would not draw: ${cleaned.problem.message}`,
         );
       }
@@ -1269,16 +1269,16 @@ const createPluginService = ({
       return { surface: cleaned.surface, navigate: null };
     } catch (error) {
       log(
-        'warn',
-        `plugin ${record.id}: ${error instanceof Error ? error.message : 'failed to act'}`,
+        "warn",
+        `plugin ${record.id}: ${error instanceof Error ? error.message : "failed to act"}`,
       );
 
       return {
         surface: serviceNotice(
-          t('server.service.pluginService.nameCouldNotDoThat', {
+          t("server.service.pluginService.nameCouldNotDoThat", {
             name: record.manifest.name,
           }),
-          t('server.service.pluginService.tryAgainInAMoment'),
+          t("server.service.pluginService.tryAgainInAMoment"),
         ),
         navigate: null,
       };
@@ -1288,13 +1288,13 @@ const createPluginService = ({
   return {
     redirectUri,
     listTrustedKeys: trustedKeys.list,
-    saveTrustedKeys: async (asked: Parameters<TrustedKeys['save']>[0]) => {
+    saveTrustedKeys: async (asked: Parameters<TrustedKeys["save"]>[0]) => {
       const saved = await trustedKeys.save(asked);
 
-      if ('keys' in saved) {
+      if ("keys" in saved) {
         log(
-          'info',
-          `trusted signing keys are now ${saved.keys.map((key) => key.id).join(', ') || 'none'}`,
+          "info",
+          `trusted signing keys are now ${saved.keys.map((key) => key.id).join(", ") || "none"}`,
         );
       }
 
@@ -1353,13 +1353,13 @@ const createPluginService = ({
       if (entry === undefined) {
         return {
           problem:
-            read.problem ?? toMessage('server.service.pluginService.theCatalogueHasNoPluginBy'),
+            read.problem ?? toMessage("server.service.pluginService.theCatalogueHasNoPluginBy"),
         };
       }
 
       const fetched = await catalogue.fetchPackage(entry);
 
-      if ('problem' in fetched) {
+      if ("problem" in fetched) {
         return fetched;
       }
 
@@ -1374,7 +1374,7 @@ const createPluginService = ({
         opened.plugin.manifest.version !== entry.version
       ) {
         return {
-          problem: toMessage('server.service.pluginService.nameIsNotThePluginThe', {
+          problem: toMessage("server.service.pluginService.nameIsNotThePluginThe", {
             name: entry.name,
           }),
         };
@@ -1400,10 +1400,10 @@ const createPluginService = ({
       return prepare(
         bytes,
         opened.plugin,
-        signedBy === null ? 'unsigned' : Object.hasOwn(keys, signedBy) ? 'official' : 'trusted',
+        signedBy === null ? "unsigned" : Object.hasOwn(keys, signedBy) ? "official" : "trusted",
         accountId,
         signature !== null && signedBy === null
-          ? [t('server.service.pluginService.theSignatureThatCameWithIt')]
+          ? [t("server.service.pluginService.theSignatureThatCameWithIt")]
           : [],
       );
     },
@@ -1415,19 +1415,19 @@ const createPluginService = ({
 
       if (waiting === undefined || waiting.expiresAt < now() || waiting.accountId !== accountId) {
         return {
-          refused: toMessage('server.service.pluginService.thatPreviewHasExpiredLookAt'),
+          refused: toMessage("server.service.pluginService.thatPreviewHasExpiredLookAt"),
         };
       }
 
       if (waiting.permissionsHash !== asked.permissionsHash) {
         return {
-          refused: toMessage('server.service.pluginService.thePermissionsAcceptedAreNotThe'),
+          refused: toMessage("server.service.pluginService.thePermissionsAcceptedAreNotThe"),
         };
       }
 
-      if (waiting.trust === 'unsigned' && !asked.acceptUnsigned) {
+      if (waiting.trust === "unsigned" && !asked.acceptUnsigned) {
         return {
-          refused: toMessage('server.service.pluginService.anUnsignedPluginIsOnlyInstalled'),
+          refused: toMessage("server.service.pluginService.anUnsignedPluginIsOnlyInstalled"),
         };
       }
 
@@ -1440,10 +1440,10 @@ const createPluginService = ({
         async (): Promise<{ saved: InstalledRecord } | { refused: Message }> => {
           const existing = await store.read(manifest.id);
 
-          if (existing?.trust === 'official' && waiting.trust !== 'official') {
+          if (existing?.trust === "official" && waiting.trust !== "official") {
             return {
               refused: toMessage(
-                'server.service.pluginService.anUnsignedPackageCannotReplaceOfficial',
+                "server.service.pluginService.anUnsignedPackageCannotReplaceOfficial",
                 {
                   plugin: existing.manifest.name,
                 },
@@ -1463,7 +1463,7 @@ const createPluginService = ({
             version: manifest.version,
             trust: waiting.trust,
             manifest,
-            packageBase64: Buffer.from(waiting.bytes).toString('base64'),
+            packageBase64: Buffer.from(waiting.bytes).toString("base64"),
             sha256: sha256Of(waiting.bytes),
             isEnabled: existing?.isEnabled ?? true,
             settings:
@@ -1490,36 +1490,36 @@ const createPluginService = ({
             }
 
             log(
-              'warn',
+              "warn",
               isBack
                 ? `plugin ${manifest.id}: ${manifest.version} could not bring its data up to date, so ${upgradesFrom} was put back: ${problem}`
                 : `plugin ${manifest.id}: ${manifest.version} could not bring its data up to date, and ${upgradesFrom} could not be put back, so it was turned off: ${problem}`,
             );
-            announce({ pluginId: manifest.id, change: isBack ? 'updated' : 'disabled' });
+            announce({ pluginId: manifest.id, change: isBack ? "updated" : "disabled" });
 
             return {
               refused: toMessage(
                 isBack
-                  ? 'server.service.pluginService.nameVersionCouldNotBringIts'
-                  : 'server.service.pluginService.nameVersionCouldNotBringItsAndWasTurnedOff',
+                  ? "server.service.pluginService.nameVersionCouldNotBringIts"
+                  : "server.service.pluginService.nameVersionCouldNotBringItsAndWasTurnedOff",
                 { name: manifest.name, version: manifest.version, upgradesFrom, problem },
               ),
             };
           }
 
-          if (existing !== null && existing.trust !== 'official' && waiting.trust === 'official') {
+          if (existing !== null && existing.trust !== "official" && waiting.trust === "official") {
             await store.forgetPrevious(manifest.id);
           }
 
           const saved = await store.read(manifest.id);
 
           if (saved === null) {
-            return { refused: toMessage('server.service.pluginService.thePluginCouldNotBeKept') };
+            return { refused: toMessage("server.service.pluginService.thePluginCouldNotBeKept") };
           }
 
-          log('info', `plugin ${manifest.id}: installed ${manifest.version} (${waiting.trust})`);
+          log("info", `plugin ${manifest.id}: installed ${manifest.version} (${waiting.trust})`);
           await scheduleAll(saved);
-          announce({ pluginId: manifest.id, change: existing === null ? 'installed' : 'updated' });
+          announce({ pluginId: manifest.id, change: existing === null ? "installed" : "updated" });
 
           await ensureHooks(saved);
 
@@ -1527,7 +1527,7 @@ const createPluginService = ({
         },
       );
 
-      return 'refused' in done ? done : summarise(done.saved, null);
+      return "refused" in done ? done : summarise(done.saved, null);
     },
     change: async (
       id: string,
@@ -1550,7 +1550,7 @@ const createPluginService = ({
               ? { settings: record.settings }
               : changeSettings(record.manifest, record.settings, changes.settings, sealingKey);
 
-          if ('problem' in settings) {
+          if ("problem" in settings) {
             return { refused: settings.problem };
           }
 
@@ -1577,8 +1577,8 @@ const createPluginService = ({
           }
 
           const changed = saved.manifest.settings.flatMap((setting) =>
-            setting.kind === 'secret'
-              ? typeof changes.settings?.[setting.id] === 'string'
+            setting.kind === "secret"
+              ? typeof changes.settings?.[setting.id] === "string"
                 ? [setting.id]
                 : []
               : saved.settings[setting.id] === record.settings[setting.id]
@@ -1594,10 +1594,10 @@ const createPluginService = ({
             pluginId: id,
             change:
               changes.isEnabled === undefined || changes.isEnabled === record.isEnabled
-                ? 'settings'
+                ? "settings"
                 : changes.isEnabled
-                  ? 'enabled'
-                  : 'disabled',
+                  ? "enabled"
+                  : "disabled",
           });
 
           await ensureHooks(saved);
@@ -1606,7 +1606,7 @@ const createPluginService = ({
         },
       );
 
-      return done === null || 'refused' in done ? done : summarise(done.saved, null);
+      return done === null || "refused" in done ? done : summarise(done.saved, null);
     },
     rollback: async (id: string): Promise<InstalledPlugin | { refused: Message } | null> => {
       const done = await exclusively(
@@ -1620,7 +1620,7 @@ const createPluginService = ({
 
           if (record.previousVersion === null) {
             return {
-              refused: toMessage('server.service.pluginService.noEarlierVersionOfThisPlugin'),
+              refused: toMessage("server.service.pluginService.noEarlierVersionOfThisPlugin"),
             };
           }
 
@@ -1628,7 +1628,7 @@ const createPluginService = ({
           forgetHomeRows(id);
 
           if (!(await store.restorePrevious(id))) {
-            return { refused: toMessage('common.theEarlierVersionCouldNotBe') };
+            return { refused: toMessage("common.theEarlierVersionCouldNotBe") };
           }
 
           const saved = await store.read(id);
@@ -1638,8 +1638,8 @@ const createPluginService = ({
           }
 
           await scheduleAll(saved);
-          log('info', `plugin ${id}: rolled back from ${record.version} to ${saved.version}`);
-          announce({ pluginId: id, change: 'updated' });
+          log("info", `plugin ${id}: rolled back from ${record.version} to ${saved.version}`);
+          announce({ pluginId: id, change: "updated" });
 
           await ensureHooks(saved);
 
@@ -1647,7 +1647,7 @@ const createPluginService = ({
         },
       );
 
-      return done === null || 'refused' in done ? done : summarise(done.saved, null);
+      return done === null || "refused" in done ? done : summarise(done.saved, null);
     },
     removal: async (id: string): Promise<PluginRemoval | null> => {
       const record = await store.read(id);
@@ -1658,7 +1658,7 @@ const createPluginService = ({
 
       const connections = await store.connectionsOf(id);
       const accounts = record.manifest.permissions.flatMap((permission) =>
-        permission.kind === 'accounts' ? permission.providers : [],
+        permission.kind === "accounts" ? permission.providers : [],
       );
 
       return {
@@ -1704,7 +1704,7 @@ const createPluginService = ({
 
         if (asked.length > 0) {
           log(
-            'info',
+            "info",
             `plugin ${id}: ${asked.filter(Boolean).length} of ${asked.length} connected accounts revoked`,
           );
         }
@@ -1719,15 +1719,15 @@ const createPluginService = ({
         await cancelJobs(id).catch(() => undefined);
 
         if (removed) {
-          log('info', `plugin ${id}: uninstalled`);
-          announce({ pluginId: id, change: 'removed' });
+          log("info", `plugin ${id}: uninstalled`);
+          announce({ pluginId: id, change: "removed" });
         }
 
         return removed;
       });
     },
-    homeRows: async (viewer: Pick<PluginViewer, 'reads' | 'isChild' | 'profileId'>) => {
-      if (viewer.reads.kind !== 'account' || viewer.reads.profileId === null) {
+    homeRows: async (viewer: Pick<PluginViewer, "reads" | "isChild" | "profileId">) => {
+      if (viewer.reads.kind !== "account" || viewer.reads.profileId === null) {
         return [];
       }
 
@@ -1790,8 +1790,8 @@ const createPluginService = ({
         return items.length === 0 ? [] : [{ ...row, items }];
       });
     },
-    homeRowChoices: async (viewer: Pick<PluginViewer, 'reads' | 'isChild'>) => {
-      if (viewer.isChild || viewer.reads.kind !== 'account' || viewer.reads.profileId === null) {
+    homeRowChoices: async (viewer: Pick<PluginViewer, "reads" | "isChild">) => {
+      if (viewer.isChild || viewer.reads.kind !== "account" || viewer.reads.profileId === null) {
         return [];
       }
 
@@ -1812,10 +1812,10 @@ const createPluginService = ({
     chooseHomeRow: async (
       pluginId: string,
       rowId: string,
-      viewer: Pick<PluginViewer, 'reads' | 'isChild'>,
+      viewer: Pick<PluginViewer, "reads" | "isChild">,
       isChosen: boolean,
     ): Promise<boolean> => {
-      if (viewer.isChild || viewer.reads.kind !== 'account' || viewer.reads.profileId === null) {
+      if (viewer.isChild || viewer.reads.kind !== "account" || viewer.reads.profileId === null) {
         return false;
       }
 
@@ -1861,8 +1861,8 @@ const createPluginService = ({
       return true;
     },
     contributions: async (
-      viewer: Pick<PluginViewer, 'isAdmin' | 'grants'> &
-        ({ isChild: false } | Pick<PluginViewer, 'isChild' | 'profileId'>),
+      viewer: Pick<PluginViewer, "isAdmin" | "grants"> &
+        ({ isChild: false } | Pick<PluginViewer, "isChild" | "profileId">),
     ): Promise<PluginContributions> => {
       const serves = await servesFor(viewer);
       const enabled = (await store.list()).filter((record) => record.isEnabled && serves(record));
@@ -1874,7 +1874,7 @@ const createPluginService = ({
       return {
         pages: enabled.flatMap((record) =>
           record.manifest.contributes.pages
-            .filter((page) => page.placement === 'account' || viewer.isAdmin)
+            .filter((page) => page.placement === "account" || viewer.isAdmin)
             .filter((page) => mayUse(record, page.requires))
             .map((page) => ({
               pluginId: record.id,
@@ -1982,12 +1982,12 @@ const createPluginService = ({
       const profile = await readGrownUp(profileId);
 
       if (profile === null) {
-        return 'unknown';
+        return "unknown";
       }
 
       const made = await pluginRoutes.makeCredential(pluginId, profile, label);
 
-      return typeof made === 'string'
+      return typeof made === "string"
         ? made
         : { address: routesAddressOf(pluginId), password: made.credential, secret: made.secret };
     },
@@ -2022,7 +2022,7 @@ const createPluginService = ({
     asset: async (
       pluginId: string,
       name: string,
-      viewer: Pick<PluginViewer, 'isChild' | 'profileId'>,
+      viewer: Pick<PluginViewer, "isChild" | "profileId">,
     ): Promise<{ body: Buffer; contentType: string } | null> => {
       const record = await store.read(pluginId);
 
@@ -2033,19 +2033,19 @@ const createPluginService = ({
       const plugin = unpack(record);
       const encoded =
         record.isEnabled || record.manifest.icon === name ? plugin?.assets[name] : undefined;
-      const extension = name.split('.').pop() ?? '';
+      const extension = name.split(".").pop() ?? "";
       const contentType = ASSET_TYPES[extension];
 
       return encoded === undefined || contentType === undefined
         ? null
-        : { body: Buffer.from(encoded, 'base64'), contentType };
+        : { body: Buffer.from(encoded, "base64"), contentType };
     },
     image: async (
       pluginId: string,
       url: string,
-      viewer: Pick<PluginViewer, 'isChild' | 'profileId'>,
+      viewer: Pick<PluginViewer, "isChild" | "profileId">,
       width?: number,
-    ): Promise<{ body: Buffer; contentType: string } | 'tooOften' | null> => {
+    ): Promise<{ body: Buffer; contentType: string } | "tooOften" | null> => {
       const record = await store.read(pluginId);
 
       if (
@@ -2058,25 +2058,25 @@ const createPluginService = ({
       }
 
       if (!pictures.mayFetch(pluginId, viewer.profileId)) {
-        return 'tooOften';
+        return "tooOften";
       }
 
       try {
         const answer = await fetchFor(record.id, hostsOf(record)).fetchBytes(url);
-        const contentType = (answer.headers['content-type'] ?? '').split(';')[0]?.trim() ?? '';
+        const contentType = (answer.headers["content-type"] ?? "").split(";")[0]?.trim() ?? "";
 
         if (answer.status !== 200 || !IMAGE_TYPES.has(contentType)) {
           return null;
         }
 
         const narrowed =
-          width === undefined || contentType === 'image/gif'
+          width === undefined || contentType === "image/gif"
             ? null
             : await narrowPicture(answer.body, width);
 
         return narrowed === null
           ? { body: answer.body, contentType }
-          : { body: narrowed, contentType: 'image/webp' };
+          : { body: narrowed, contentType: "image/webp" };
       } catch {
         return null;
       }
@@ -2093,26 +2093,26 @@ const createPluginService = ({
         (asked.ticket !== null && ticket === null) ||
         (ticket !== null && asked.viewer !== null && asked.viewer.accountId !== ticket.accountId)
       ) {
-        return { problem: toMessage('server.service.pluginService.thatLinkHasExpiredGoBack') };
+        return { problem: toMessage("server.service.pluginService.thatLinkHasExpiredGoBack") };
       }
 
       const profileId = ticket?.profileId ?? asked.viewer?.profileId ?? null;
 
       if (profileId === null) {
-        return { problem: toMessage('server.service.pluginService.signInToValenceFirst') };
+        return { problem: toMessage("server.service.pluginService.signInToValenceFirst") };
       }
 
       const record = await store.read(pluginId);
 
       if (record === null || !record.isEnabled || (await readGrownUp(profileId)) === null) {
-        return { problem: toMessage('server.service.pluginService.thereIsNoSuchPlugin') };
+        return { problem: toMessage("server.service.pluginService.thereIsNoSuchPlugin") };
       }
 
       const found = credentialsFor(record, providerId);
 
       if (found === null) {
         return {
-          problem: toMessage('server.service.pluginService.nameHasNoAccountCalledProviderId', {
+          problem: toMessage("server.service.pluginService.nameHasNoAccountCalledProviderId", {
             name: record.manifest.name,
             providerId,
           }),
@@ -2121,7 +2121,7 @@ const createPluginService = ({
 
       if (found.credentials === null) {
         return {
-          problem: toMessage('server.service.pluginService.anAdministratorHasNotGivenName', {
+          problem: toMessage("server.service.pluginService.anAdministratorHasNotGivenName", {
             plugin: record.manifest.name,
             service: found.provider.name,
           }),
@@ -2130,7 +2130,7 @@ const createPluginService = ({
 
       await store.rememberProfile(record.id, profileId);
 
-      const browser = randomBytes(24).toString('base64url');
+      const browser = randomBytes(24).toString("base64url");
       const returnTo =
         ticket === null
           ? asked.returnTo
@@ -2160,14 +2160,14 @@ const createPluginService = ({
             : runtime
                 .invoke(
                   { record: found.record, code: found.code },
-                  'accountConnected',
+                  "accountConnected",
                   { connection: { profileId: finished.profileId, provider: finished.provider } },
-                  { kind: 'background', profileId: finished.profileId },
+                  { kind: "background", profileId: finished.profileId },
                 )
                 .catch((error) => {
                   log(
-                    'warn',
-                    `plugin ${finished.pluginId}: ${error instanceof Error ? error.message : 'failed'}`,
+                    "warn",
+                    `plugin ${finished.pluginId}: ${error instanceof Error ? error.message : "failed"}`,
                   );
                 }),
         );
@@ -2190,14 +2190,14 @@ const createPluginService = ({
       try {
         await runtime.invoke(
           { record: found.record, code: found.code },
-          'schedule',
+          "schedule",
           { id: scheduleId },
-          { kind: 'background', profileId: null },
+          { kind: "background", profileId: null },
         );
       } catch (error) {
         log(
-          'warn',
-          `plugin ${pluginId}: ${schedule.label} failed: ${error instanceof Error ? error.message : 'failed'}`,
+          "warn",
+          `plugin ${pluginId}: ${schedule.label} failed: ${error instanceof Error ? error.message : "failed"}`,
         );
       } finally {
         await enqueueSchedule(pluginId, scheduleId, schedule.everyMinutes * 60);
@@ -2228,7 +2228,7 @@ const createPluginService = ({
 
         await runtime.invoke(
           { record: found.record, code: found.code },
-          'job',
+          "job",
           {
             job: {
               id: jobId,
@@ -2239,7 +2239,7 @@ const createPluginService = ({
             },
             payload: job.payload,
           },
-          { kind: 'background', profileId: job.profileId, jobId },
+          { kind: "background", profileId: job.profileId, jobId },
         );
       });
       const settled = run.then(
@@ -2279,7 +2279,7 @@ const createPluginService = ({
 
       void tell(
         profileIds.map((profileId) => ({
-          topic: 'profile.removed',
+          topic: "profile.removed",
           occurredAt: at,
           profileId,
           mediaId: null,
@@ -2293,7 +2293,7 @@ const createPluginService = ({
       hookId: string,
       secret: string,
       request: { headers: Record<string, string>; body: string },
-    ): Promise<'accepted' | 'unknown' | 'limited' | 'failed'> => {
+    ): Promise<"accepted" | "unknown" | "limited" | "failed"> => {
       const found = await runnable(pluginId);
       const kept = found === null ? undefined : (await store.readHooks(pluginId))[hookId];
 
@@ -2301,33 +2301,33 @@ const createPluginService = ({
         found === null ||
         kept === undefined ||
         !found.record.manifest.contributes.webhooks.some((hook) => hook.id === hookId) ||
-        !found.record.manifest.permissions.some((permission) => permission.kind === 'webhooks') ||
+        !found.record.manifest.permissions.some((permission) => permission.kind === "webhooks") ||
         kept.length !== secret.length ||
         !timingSafeEqual(Buffer.from(kept), Buffer.from(secret))
       ) {
-        return 'unknown';
+        return "unknown";
       }
 
       if (isTooOften(pluginId)) {
-        return 'limited';
+        return "limited";
       }
 
       try {
         await runtime.invoke(
           { record: found.record, code: found.code },
-          'webhook',
+          "webhook",
           { id: hookId, request: { ...request, receivedAt: new Date(now()).toISOString() } },
-          { kind: 'background', profileId: null },
+          { kind: "background", profileId: null },
         );
 
-        return 'accepted';
+        return "accepted";
       } catch (error) {
         log(
-          'warn',
-          `plugin ${pluginId}: webhook ${hookId} failed: ${error instanceof Error ? error.message : 'failed'}`,
+          "warn",
+          `plugin ${pluginId}: webhook ${hookId} failed: ${error instanceof Error ? error.message : "failed"}`,
         );
 
-        return 'failed';
+        return "failed";
       }
     },
     start: async (): Promise<void> => {

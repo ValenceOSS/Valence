@@ -1,4 +1,4 @@
-import type { WhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
+import type { WhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
 
 type MusicMiniPlayerProps = {
   shown: WhatIsPlaying;

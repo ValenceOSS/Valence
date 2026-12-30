@@ -1,33 +1,33 @@
-import { X as XIcon } from '@keyline-icons/react/fill';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { fetchWordRules } from '@ValenceClient/admin/fetchWordRules';
-import { saveWordRules } from '@ValenceClient/admin/saveWordRules';
-import type { WordRule } from '@ValenceContracts/schemas/WordRule';
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { editTitlesInParts } from '@ValenceClient/admin/editTitlesInParts';
-import { fetchTitleKeys } from '@ValenceClient/admin/fetchTitleKeys';
-import { undoTitlesInParts } from '@ValenceClient/admin/undoTitlesInParts';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { WordRow } from './components/WordRow/WordRow';
-import type { WordsManagerDialogProps } from './WordsManagerDialog.types';
-import { t } from '@ValenceI18n/t';
+import { X as XIcon } from "@keyline-icons/react/fill";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { fetchWordRules } from "@ValenceClient/admin/fetchWordRules";
+import { saveWordRules } from "@ValenceClient/admin/saveWordRules";
+import type { WordRule } from "@ValenceContracts/schemas/WordRule";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { editTitlesInParts } from "@ValenceClient/admin/editTitlesInParts";
+import { fetchTitleKeys } from "@ValenceClient/admin/fetchTitleKeys";
+import { undoTitlesInParts } from "@ValenceClient/admin/undoTitlesInParts";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { WordRow } from "./components/WordRow/WordRow";
+import type { WordsManagerDialogProps } from "./WordsManagerDialog.types";
+import { t } from "@ValenceI18n/t";
 
 const KINDS = [
-  { id: 'genres', label: t('common.genres'), filter: 'genre' },
-  { id: 'tags', label: t('screens.adminArea.titleDetails.tags'), filter: 'tag' },
+  { id: "genres", label: t("common.genres"), filter: "genre" },
+  { id: "tags", label: t("screens.adminArea.titleDetails.tags"), filter: "tag" },
 ] as const;
 
 /**
@@ -46,8 +46,8 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
   const [removing, setRemoving] = useState<{ word: string; count: number } | null>(null);
   const [isForLater, setIsForLater] = useState(true);
   const rules = useQuery({
-    queryKey: ['word-rules', libraryId],
-    queryFn: () => fetchWordRules(libraryId ?? ''),
+    queryKey: ["word-rules", libraryId],
+    queryFn: () => fetchWordRules(libraryId ?? ""),
     enabled: libraryId !== null,
   });
   const held = rules.data ?? [];
@@ -68,7 +68,7 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
       failed(problem.problem);
     }
 
-    await cache.invalidateQueries({ queryKey: ['word-rules', libraryId] });
+    await cache.invalidateQueries({ queryKey: ["word-rules", libraryId] });
   };
   const words = useQuery({
     ...adminQueries.titleValues(kind.id, libraryId ?? undefined),
@@ -91,35 +91,35 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
     try {
       const keys = await fetchTitleKeys({
         libraryId,
-        sort: 'title',
+        sort: "title",
         isDescending: false,
-        search: '',
-        show: 'all',
+        search: "",
+        show: "all",
         filters: [`${kind.filter}:${word}`],
       });
       const outcome = await editTitlesInParts(
-        keys.titles.map((title) => ({ mediaId: title.leadId, scope: 'title' as const })),
+        keys.titles.map((title) => ({ mediaId: title.leadId, scope: "title" as const })),
         { replace: { field: kind.id, find: word, with: next, matchCase: false } },
-        'titles',
+        "titles",
       );
-      const titles = t('common.count.titles', { count: outcome.changed.length });
+      const titles = t("common.count.titles", { count: outcome.changed.length });
 
-      if (kind.id === 'genres' && isForLater) {
+      if (kind.id === "genres" && isForLater) {
         await keepRules([
           ...held.filter((rule) => rule.find.toLocaleLowerCase() !== word.toLocaleLowerCase()),
-          { field: 'genres', find: word, replace: next },
+          { field: "genres", find: word, replace: next },
         ]);
       }
 
       await cache.invalidateQueries({ queryKey: adminQueries.key });
       worked(
-        next === ''
-          ? t('screens.adminArea.wordsManager.wordRemovedFromTitles', { word, titles })
-          : t('screens.adminArea.wordsManager.wordRenamedToNextOnTitles', { word, next, titles }),
+        next === ""
+          ? t("screens.adminArea.wordsManager.wordRemovedFromTitles", { word, titles })
+          : t("screens.adminArea.wordsManager.wordRenamedToNextOnTitles", { word, next, titles }),
         {
           id: `words-${outcome.changeSetId}`,
           action: {
-            label: t('common.undo'),
+            label: t("common.undo"),
             onPress: () => {
               void undoTitlesInParts(outcome.changeSetId, outcome.changed)
                 .then(async () => cache.invalidateQueries({ queryKey: adminQueries.key }))
@@ -141,7 +141,7 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
 
   return (
     <Dialog
-      label={t('screens.adminArea.wordsManager.genresAndTags')}
+      label={t("screens.adminArea.wordsManager.genresAndTags")}
       open={libraryId !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -152,10 +152,10 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
       <DialogHeader
         compact
         close
-        closeLabel={t('common.close')}
+        closeLabel={t("common.close")}
         below={
           <ToggleGroup
-            label={t('screens.adminArea.wordsManager.genresAndTags')}
+            label={t("screens.adminArea.wordsManager.genresAndTags")}
             size="sm"
             value={kind.id}
             onValueChange={(next) => {
@@ -170,26 +170,26 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
           </ToggleGroup>
         }
       >
-        <DialogTitle>{t('screens.adminArea.wordsManager.genresAndTags')}</DialogTitle>
+        <DialogTitle>{t("screens.adminArea.wordsManager.genresAndTags")}</DialogTitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-3">
           <p className="font-body text-sm text-muted">
-            {t('screens.adminArea.wordsManager.renameOrMergeAcrossTheLibrary')}
+            {t("screens.adminArea.wordsManager.renameOrMergeAcrossTheLibrary")}
           </p>
           {words.isPending ? (
-            <Spinner center="area" size="sm" label={t('common.loading')} />
+            <Spinner center="area" size="sm" label={t("common.loading")} />
           ) : values.length === 0 ? (
             <p className="font-body text-sm text-muted">
-              {t('screens.adminArea.wordsManager.noneInThisLibrary')}
+              {t("screens.adminArea.wordsManager.noneInThisLibrary")}
             </p>
           ) : (
             <ul className="flex flex-col divide-y divide-line">
-              {kind.id === 'genres' ? (
+              {kind.id === "genres" ? (
                 <li className="pb-2">
                   <Checkbox
-                    label={t('screens.adminArea.wordsManager.alsoForLaterScans')}
+                    label={t("screens.adminArea.wordsManager.alsoForLaterScans")}
                     checked={isForLater}
                     onCheckedChange={setIsForLater}
                     className="text-sm"
@@ -215,19 +215,19 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
         </div>
       </DialogContent>
 
-      {kind.id === 'genres' && held.length > 0 ? (
+      {kind.id === "genres" && held.length > 0 ? (
         <DialogContent>
           <div className="flex flex-col gap-2 border-t border-line">
             <h3 className="font-body text-sm font-medium text-text">
-              {t('screens.adminArea.wordsManager.rulesForLaterScans')}
+              {t("screens.adminArea.wordsManager.rulesForLaterScans")}
             </h3>
             <ul className="flex flex-col gap-1">
               {held.map((rule) => (
                 <li key={rule.find} className="flex items-center justify-between gap-2">
                   <span className="font-body text-sm text-muted">
-                    {rule.replace === ''
-                      ? t('screens.adminArea.wordsManager.findIsTakenOut', { find: rule.find })
-                      : t('screens.adminArea.wordsManager.findBecomesReplace', {
+                    {rule.replace === ""
+                      ? t("screens.adminArea.wordsManager.findIsTakenOut", { find: rule.find })
+                      : t("screens.adminArea.wordsManager.findBecomesReplace", {
                           find: rule.find,
                           replace: rule.replace,
                         })}
@@ -235,7 +235,7 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
                   <Button
                     variant="ghost"
                     size="sm"
-                    label={t('screens.adminArea.wordsManager.forgetTheRuleFor', {
+                    label={t("screens.adminArea.wordsManager.forgetTheRuleFor", {
                       find: rule.find,
                     })}
                     onClick={() => {
@@ -250,15 +250,15 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
         </DialogContent>
       ) : null}
 
-      <DialogFooter dismiss={{ label: t('common.cancel'), onChoose: onClose }} />
+      <DialogFooter dismiss={{ label: t("common.cancel"), onChoose: onClose }} />
 
       <AlertDialog
-        title={t('screens.adminArea.wordsManager.removeWordQuestion', {
-          word: removing?.word ?? '',
-          titles: t('common.count.titles', { count: removing?.count ?? 0 }),
+        title={t("screens.adminArea.wordsManager.removeWordQuestion", {
+          word: removing?.word ?? "",
+          titles: t("common.count.titles", { count: removing?.count ?? 0 }),
         })}
-        detail={t('screens.adminArea.wordsManager.itIsTakenOffEveryTitle')}
-        confirmLabel={t('screens.adminArea.wordsManager.remove')}
+        detail={t("screens.adminArea.wordsManager.itIsTakenOffEveryTitle")}
+        confirmLabel={t("screens.adminArea.wordsManager.remove")}
         destructive
         open={removing !== null}
         onOpenChange={(open) => {
@@ -268,7 +268,7 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
         }}
         onConfirm={() => {
           if (removing !== null) {
-            void change(removing.word, '');
+            void change(removing.word, "");
           }
 
           setRemoving(null);
@@ -278,6 +278,6 @@ const WordsManagerDialog = ({ libraryId, onClose }: WordsManagerDialogProps) => 
   );
 };
 
-WordsManagerDialog.displayName = 'WordsManagerDialog';
+WordsManagerDialog.displayName = "WordsManagerDialog";
 
 export { WordsManagerDialog };

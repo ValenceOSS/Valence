@@ -1,4 +1,4 @@
-import { createCipheriv, randomBytes } from 'node:crypto';
+import { createCipheriv, randomBytes } from "node:crypto";
 
 /**
  * Seals a secret before it is written down — an account's token, a plugin's client secret — so a
@@ -10,15 +10,15 @@ import { createCipheriv, randomBytes } from 'node:crypto';
  */
 const sealSecret = (key: Buffer, secret: string): string => {
   const iv = randomBytes(12);
-  const cipher = createCipheriv('aes-256-gcm', key, iv);
-  const sealed = Buffer.concat([cipher.update(secret, 'utf8'), cipher.final()]);
+  const cipher = createCipheriv("aes-256-gcm", key, iv);
+  const sealed = Buffer.concat([cipher.update(secret, "utf8"), cipher.final()]);
 
   return [
-    'v1',
-    iv.toString('base64'),
-    cipher.getAuthTag().toString('base64'),
-    sealed.toString('base64'),
-  ].join('.');
+    "v1",
+    iv.toString("base64"),
+    cipher.getAuthTag().toString("base64"),
+    sealed.toString("base64"),
+  ].join(".");
 };
 
 export { sealSecret };

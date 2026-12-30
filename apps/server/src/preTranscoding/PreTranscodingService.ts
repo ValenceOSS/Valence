@@ -1,15 +1,15 @@
 import type {
   PreTranscodingSettings,
   PreTranscodingStatus,
-} from '@ValenceContracts/schemas/PreTranscoding';
+} from "@ValenceContracts/schemas/PreTranscoding";
 
 type PreTranscodeTick =
-  | { kind: 'off' }
-  | { kind: 'paused' }
-  | { kind: 'outsideTheWindow'; cancelled: number }
-  | { kind: 'underWay' }
-  | { kind: 'queued'; mediaId: string }
-  | { kind: 'nothingLeft' };
+  | { kind: "off" }
+  | { kind: "paused" }
+  | { kind: "outsideTheWindow"; cancelled: number }
+  | { kind: "underWay" }
+  | { kind: "queued"; mediaId: string }
+  | { kind: "nothingLeft" };
 
 type PreTranscodingService = {
   status: () => Promise<PreTranscodingStatus>;

@@ -1,9 +1,9 @@
-import { searchMusicCatalogue } from '@ValenceServer/requests/musicBrainz/searchMusicCatalogue';
-import { findAppleAlbumCoverUrl } from './findAppleAlbumCoverUrl';
-import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicArtwork } from '@ValenceServer/music/scanMusicLibrary';
-import type { AlbumCorrectingStore } from './AlbumCorrectingStore';
-import type { MusicWeb } from './createMusicWeb';
+import { searchMusicCatalogue } from "@ValenceServer/requests/musicBrainz/searchMusicCatalogue";
+import { findAppleAlbumCoverUrl } from "./findAppleAlbumCoverUrl";
+import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicArtwork } from "@ValenceServer/music/scanMusicLibrary";
+import type { AlbumCorrectingStore } from "./AlbumCorrectingStore";
+import type { MusicWeb } from "./createMusicWeb";
 
 type AlbumCorrections = {
   search: (query: string) => Promise<MusicCatalogueHit[]>;
@@ -38,7 +38,7 @@ const createAlbumCorrections = ({
   web: MusicWeb;
   artwork: MusicArtwork;
 }): AlbumCorrections => ({
-  search: (query) => searchMusicCatalogue(web, query, 'album'),
+  search: (query) => searchMusicCatalogue(web, query, "album"),
 
   correct: async (albumId, chosen) => {
     const archived = await web.bytes(
@@ -49,7 +49,7 @@ const createAlbumCorrections = ({
         ? null
         : await findAppleAlbumCoverUrl(web, { title: chosen.title, artistName: chosen.artist });
     const cover = archived ?? (apple === null ? null : await web.bytes(apple));
-    const kept = cover === null ? null : await artwork.keep('album', albumId, { bytes: cover });
+    const kept = cover === null ? null : await artwork.keep("album", albumId, { bytes: cover });
 
     return store.correctAlbum(albumId, chosen.releaseGroupId, kept);
   },

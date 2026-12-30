@@ -1,8 +1,8 @@
-import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import type { BreadcrumbsProps } from './Breadcrumbs.types';
+import { ChevronRight as ChevronRightIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
+import type { BreadcrumbsProps } from "./Breadcrumbs.types";
 
 /**
  * The trail from the top of a tree down to where somebody is, each step one press back up to it,
@@ -16,7 +16,7 @@ import type { BreadcrumbsProps } from './Breadcrumbs.types';
 const Breadcrumbs = ({ label, crumbs, onChoose, className }: BreadcrumbsProps) => (
   <nav
     aria-label={label}
-    className={cn('valence-rail flex min-w-0 items-center gap-0.5 overflow-x-auto', className)}
+    className={cn("valence-rail flex min-w-0 items-center gap-0.5 overflow-x-auto", className)}
   >
     {crumbs.map((crumb, at) => (
       <span key={crumb.id} className="flex shrink-0 items-center gap-0.5">
@@ -25,7 +25,7 @@ const Breadcrumbs = ({ label, crumbs, onChoose, className }: BreadcrumbsProps) =
         <Button
           variant="ghost"
           size="xs"
-          {...(at === crumbs.length - 1 ? { 'aria-current': 'location' as const } : {})}
+          {...(at === crumbs.length - 1 ? { "aria-current": "location" as const } : {})}
           onClick={() => {
             onChoose(crumb.id);
           }}
@@ -37,6 +37,6 @@ const Breadcrumbs = ({ label, crumbs, onChoose, className }: BreadcrumbsProps) =
   </nav>
 );
 
-Breadcrumbs.displayName = 'Breadcrumbs';
+Breadcrumbs.displayName = "Breadcrumbs";
 
 export { Breadcrumbs };

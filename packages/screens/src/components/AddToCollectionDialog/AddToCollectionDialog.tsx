@@ -1,23 +1,23 @@
-import { useEffect, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { addToCollection } from '@ValenceClient/collections/fetchCollections';
-import { collectionQueries } from '@ValenceClient/query/collectionQueries';
-import { CollectionEditDialog } from '@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog';
-import type { CollectionSubject } from '@ValenceContracts/schemas/Collection';
-import type { AddToCollectionDialogProps } from './AddToCollectionDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { addToCollection } from "@ValenceClient/collections/fetchCollections";
+import { collectionQueries } from "@ValenceClient/query/collectionQueries";
+import { CollectionEditDialog } from "@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog";
+import type { CollectionSubject } from "@ValenceContracts/schemas/Collection";
+import type { AddToCollectionDialogProps } from "./AddToCollectionDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Puts a film or a programme into a collection: one already on the server, including those that
@@ -35,11 +35,11 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
   const [isMaking, setIsMaking] = useState(false);
   const isOpen = subject !== null;
   const subjects: readonly CollectionSubject[] =
-    subject === null ? [] : 'mediaItemId' in subject || 'seriesId' in subject ? [subject] : subject;
+    subject === null ? [] : "mediaItemId" in subject || "seriesId" in subject ? [subject] : subject;
   const [single] = subjects.length === 1 ? subjects : [];
   const every = useQuery({ ...collectionQueries.all(true), enabled: isOpen });
   const holding = useQuery({
-    ...collectionQueries.containing(single ?? { mediaItemId: '' }),
+    ...collectionQueries.containing(single ?? { mediaItemId: "" }),
     enabled: isOpen && single !== undefined,
   });
   const already = new Set((holding.data ?? []).map((one) => one.id));
@@ -67,15 +67,15 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
     void cache.invalidateQueries({ queryKey: collectionQueries.key });
 
     if (!isAdded) {
-      failed(t('screens.addToCollectionDialog.thatCouldNotBeAdded'), {
-        dismissLabel: t('common.dismiss'),
+      failed(t("screens.addToCollectionDialog.thatCouldNotBeAdded"), {
+        dismissLabel: t("common.dismiss"),
       });
 
       return;
     }
 
-    worked(t('screens.addToCollectionDialog.titleIsNowInName', { title, name: into.name }), {
-      dismissLabel: t('common.dismiss'),
+    worked(t("screens.addToCollectionDialog.titleIsNowInName", { title, name: into.name }), {
+      dismissLabel: t("common.dismiss"),
     });
     onClose();
   };
@@ -83,7 +83,7 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
   return (
     <>
       <Dialog
-        label={t('screens.addToCollectionDialog.addTitleToACollection', { title })}
+        label={t("screens.addToCollectionDialog.addTitleToACollection", { title })}
         open={isOpen && !isMaking}
         onOpenChange={(open) => {
           if (!open) {
@@ -93,20 +93,20 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
       >
         <DialogHeader>
           <DialogTitle>
-            {t('screens.addToCollectionDialog.addTitleToACollection', { title })}
+            {t("screens.addToCollectionDialog.addTitleToACollection", { title })}
           </DialogTitle>
         </DialogHeader>
 
         <DialogContent>
           {every.isPending ? (
-            <Spinner size="sm" label={t('screens.addToCollectionDialog.readingTheCollections')} />
+            <Spinner size="sm" label={t("screens.addToCollectionDialog.readingTheCollections")} />
           ) : collections.length === 0 ? (
             <p className="text-sm text-text-muted">
-              {t('screens.addToCollectionDialog.thereAreNoCollectionsYet')}
+              {t("screens.addToCollectionDialog.thereAreNoCollectionsYet")}
             </p>
           ) : (
             <RadioGroup
-              label={t('common.collections')}
+              label={t("common.collections")}
               hideLabel
               look="rows"
               value={chosen}
@@ -117,9 +117,9 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
                   key={collection.id}
                   value={collection.id}
                   label={collection.name}
-                  description={t('common.count.titles', { count: collection.entryCount })}
+                  description={t("common.count.titles", { count: collection.entryCount })}
                   {...(already.has(collection.id)
-                    ? { disabled: true, aside: t('screens.addToCollectionDialog.alreadyInIt') }
+                    ? { disabled: true, aside: t("screens.addToCollectionDialog.alreadyInIt") }
                     : {})}
                 />
               ))}
@@ -137,12 +137,12 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
                 setIsMaking(true);
               }}
             >
-              {t('common.newCollection')}
+              {t("common.newCollection")}
             </Button>
           }
-          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t("common.cancel"), onChoose: onClose }}
           confirm={{
-            label: t('common.add'),
+            label: t("common.add"),
             onChoose: () => {
               void add();
             },
@@ -159,8 +159,8 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
           setIsMaking(false);
         }}
         onSaved={() => {
-          worked(t('screens.addToCollectionDialog.titleIsInANewCollection', { title }), {
-            dismissLabel: t('common.dismiss'),
+          worked(t("screens.addToCollectionDialog.titleIsInANewCollection", { title }), {
+            dismissLabel: t("common.dismiss"),
           });
           onClose();
         }}
@@ -169,6 +169,6 @@ const AddToCollectionDialog = ({ subject, title, onClose }: AddToCollectionDialo
   );
 };
 
-AddToCollectionDialog.displayName = 'AddToCollectionDialog';
+AddToCollectionDialog.displayName = "AddToCollectionDialog";
 
 export { AddToCollectionDialog };

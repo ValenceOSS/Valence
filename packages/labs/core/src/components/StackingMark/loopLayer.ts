@@ -1,4 +1,4 @@
-import type { LayerAnimation } from './LayerAnimation';
+import type { LayerAnimation } from "./LayerAnimation";
 
 /**
  * Sets a layer that was brought to rest looping again, carrying on from where it stands. One still
@@ -10,11 +10,11 @@ import type { LayerAnimation } from './LayerAnimation';
 const loopLayer = (layer: LayerAnimation) => {
   const timing = layer.effect?.getComputedTiming();
 
-  if (typeof timing?.duration !== 'number') {
+  if (typeof timing?.duration !== "number") {
     return;
   }
 
-  const isStillDropping = layer.playState === 'running' && layer.playbackRate > 0;
+  const isStillDropping = layer.playState === "running" && layer.playbackRate > 0;
 
   layer.effect?.updateTiming({ iterationStart: 0, iterations: Infinity });
 

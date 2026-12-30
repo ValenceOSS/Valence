@@ -1,33 +1,33 @@
-import { judgeBookFormat } from '@ValenceRequests/profiles/judgeBookFormat';
-import { describeLanguage } from '@ValenceCore/functions/describeTrack';
-import { hasWord } from '@ValenceRequests/profiles/hasWord';
-import { QUALITY_LABELS } from '@ValenceRequests/profiles/QUALITY_LABELS';
-import { QUALITY_NAMES } from '@ValenceRequests/profiles/QUALITY_NAMES';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
-import { placeOfVideoQuality } from '@ValenceRequests/profiles/placeOfVideoQuality';
-import { formatScoreOf } from '@ValenceRequests/profiles/formatScoreOf';
-import { placeOfMusicQuality } from '@ValenceRequests/profiles/placeOfMusicQuality';
-import { videoQualityIdOf } from '@ValenceContracts/functions/videoQualityIdOf';
-import { nameVideoQuality } from '@ValenceRequests/profiles/nameVideoQuality';
-import type { MusicQuality, ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';
+import { judgeBookFormat } from "@ValenceRequests/profiles/judgeBookFormat";
+import { describeLanguage } from "@ValenceCore/functions/describeTrack";
+import { hasWord } from "@ValenceRequests/profiles/hasWord";
+import { QUALITY_LABELS } from "@ValenceRequests/profiles/QUALITY_LABELS";
+import { QUALITY_NAMES } from "@ValenceRequests/profiles/QUALITY_NAMES";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
+import { placeOfVideoQuality } from "@ValenceRequests/profiles/placeOfVideoQuality";
+import { formatScoreOf } from "@ValenceRequests/profiles/formatScoreOf";
+import { placeOfMusicQuality } from "@ValenceRequests/profiles/placeOfMusicQuality";
+import { videoQualityIdOf } from "@ValenceContracts/functions/videoQualityIdOf";
+import { nameVideoQuality } from "@ValenceRequests/profiles/nameVideoQuality";
+import type { MusicQuality, ParsedRelease } from "@ValenceContracts/schemas/ParsedRelease";
 import type {
   Judgement,
   QualityProfile,
   VideoQualityId,
-} from '@ValenceContracts/schemas/QualityProfile';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { isScarce } from '@ValenceRequests/profiles/isScarce';
-import type { StringKey } from '@ValenceI18n/StringKey';
+} from "@ValenceContracts/schemas/QualityProfile";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { isScarce } from "@ValenceRequests/profiles/isScarce";
+import type { StringKey } from "@ValenceI18n/StringKey";
 
 type Verdict = { score: number; quality?: number; rejections: Message[]; reasons: Message[] };
 
 const CHOICES: readonly StringKey[] = [
-  'requests.profiles.judgeRelease.firstChoice',
-  'requests.profiles.judgeRelease.secondChoice',
-  'requests.profiles.judgeRelease.thirdChoice',
-  'requests.profiles.judgeRelease.fourthChoice',
-  'requests.profiles.judgeRelease.fifthChoice',
+  "requests.profiles.judgeRelease.firstChoice",
+  "requests.profiles.judgeRelease.secondChoice",
+  "requests.profiles.judgeRelease.thirdChoice",
+  "requests.profiles.judgeRelease.fourthChoice",
+  "requests.profiles.judgeRelease.fifthChoice",
 ];
 
 const MEGABYTE = 1024 * 1024;
@@ -77,14 +77,14 @@ const judgeLanguage = (languages: readonly string[], wanted: string | null): Ver
         score: LANGUAGE,
         rejections: [],
         reasons: [
-          toMessage('requests.profiles.judgeRelease.inLanguage', { name, points: LANGUAGE }),
+          toMessage("requests.profiles.judgeRelease.inLanguage", { name, points: LANGUAGE }),
         ],
       }
     : {
         score: -LANGUAGE,
         rejections: [],
         reasons: [
-          toMessage('requests.profiles.judgeRelease.notInLanguage', { name, points: LANGUAGE }),
+          toMessage("requests.profiles.judgeRelease.notInLanguage", { name, points: LANGUAGE }),
         ],
       };
 };
@@ -100,7 +100,7 @@ const choiceOf = (quality: Message, place: number): Message => {
   const choice = CHOICES[place];
 
   return choice === undefined
-    ? toMessage('requests.profiles.judgeRelease.laterChoice', { quality, number: place + 1 })
+    ? toMessage("requests.profiles.judgeRelease.laterChoice", { quality, number: place + 1 })
     : toMessage(choice, { quality });
 };
 
@@ -115,7 +115,7 @@ const choiceOf = (quality: Message, place: number): Message => {
  * @returns The verdict.
  */
 const judgeVideoQuality = (
-  parsed: Pick<ParsedRelease, 'source' | 'resolution'>,
+  parsed: Pick<ParsedRelease, "source" | "resolution">,
   qualities: readonly VideoQualityId[],
 ): Verdict => {
   const id = videoQualityIdOf(parsed.source, parsed.resolution);
@@ -123,7 +123,7 @@ const judgeVideoQuality = (
   if (id === null && parsed.resolution === null) {
     return {
       score: 0,
-      rejections: [toMessage('requests.profiles.judgeRelease.itDoesNotSayItsResolution')],
+      rejections: [toMessage("requests.profiles.judgeRelease.itDoesNotSayItsResolution")],
       reasons: [],
     };
   }
@@ -135,8 +135,8 @@ const judgeVideoQuality = (
     return {
       score: 0,
       rejections: [
-        toMessage('requests.profiles.judgeRelease.notTaken', {
-          quality: id === null ? QUALITY_NAMES[parsed.resolution ?? '1080p'] : nameVideoQuality(id),
+        toMessage("requests.profiles.judgeRelease.notTaken", {
+          quality: id === null ? QUALITY_NAMES[parsed.resolution ?? "1080p"] : nameVideoQuality(id),
         }),
       ],
       reasons: [],
@@ -149,7 +149,7 @@ const judgeVideoQuality = (
     rejections: [],
     reasons: [
       id === null
-        ? toMessage('requests.profiles.judgeRelease.itDoesNotSayItsSource', {
+        ? toMessage("requests.profiles.judgeRelease.itDoesNotSayItsSource", {
             quality: nameVideoQuality(placed),
           })
         : choiceOf(nameVideoQuality(id), place),
@@ -172,7 +172,7 @@ const judgeMusicQuality = (
   if (value === null) {
     return {
       score: 0,
-      rejections: [toMessage('requests.profiles.judgeRelease.itDoesNotSayHowIt')],
+      rejections: [toMessage("requests.profiles.judgeRelease.itDoesNotSayHowIt")],
       reasons: [],
     };
   }
@@ -183,7 +183,7 @@ const judgeMusicQuality = (
   return place === null
     ? {
         score: 0,
-        rejections: [toMessage('requests.profiles.judgeRelease.notTaken', { quality })],
+        rejections: [toMessage("requests.profiles.judgeRelease.notTaken", { quality })],
         reasons: [],
       }
     : {
@@ -204,27 +204,27 @@ const judgeMusicQuality = (
  * @returns The verdict.
  */
 const judgeFormats = (
-  release: Pick<Release, 'title' | 'sizeBytes'>,
+  release: Pick<Release, "title" | "sizeBytes">,
   parsed: ParsedRelease,
-  profile: Pick<QualityProfile, 'formats' | 'minFormatScore'>,
+  profile: Pick<QualityProfile, "formats" | "minFormatScore">,
 ): Verdict => {
   const { score, matched } = formatScoreOf(release, parsed, profile.formats);
   const signed = (points: number) =>
-    `${points > 0 ? '+' : points < 0 ? '−' : ''}${Math.abs(points).toString()}`;
+    `${points > 0 ? "+" : points < 0 ? "−" : ""}${Math.abs(points).toString()}`;
 
   return {
     score,
     rejections:
       score < profile.minFormatScore
         ? [
-            toMessage('requests.profiles.judgeRelease.formatScoreUnderMinimum', {
+            toMessage("requests.profiles.judgeRelease.formatScoreUnderMinimum", {
               score: score.toString(),
               minimum: profile.minFormatScore.toString(),
             }),
           ]
         : [],
     reasons: matched.map((format) =>
-      toMessage('requests.profiles.judgeRelease.matchesFormat', {
+      toMessage("requests.profiles.judgeRelease.matchesFormat", {
         name: format.name,
         points: signed(format.score),
       }),
@@ -256,7 +256,7 @@ const judgeSize = (
   episodesHeld: number | undefined,
 ): Verdict => {
   const nothing: Verdict = { score: 0, rejections: [], reasons: [] };
-  const isVideo = profile.kind === 'video';
+  const isVideo = profile.kind === "video";
   const ownSize = isVideo
     ? profile.sizes.find(
         (size) => size.source === parsed.source && size.resolution === parsed.resolution,
@@ -274,7 +274,7 @@ const judgeSize = (
   if (isVideo && runtimeMinutes === undefined) {
     return {
       ...nothing,
-      reasons: [toMessage('requests.profiles.judgeRelease.itsSizeIsNotJudgedWithout2')],
+      reasons: [toMessage("requests.profiles.judgeRelease.itsSizeIsNotJudgedWithout2")],
     };
   }
 
@@ -284,21 +284,21 @@ const judgeSize = (
   if (isPack && held === 0) {
     return {
       ...nothing,
-      reasons: [toMessage('requests.profiles.judgeRelease.itsSizeIsNotJudgedWithout')],
+      reasons: [toMessage("requests.profiles.judgeRelease.itsSizeIsNotJudgedWithout")],
     };
   }
 
   const hours = ((runtimeMinutes ?? 60) * Math.max(held, 1)) / 60;
   const measured = isVideo ? megabytes / hours : megabytes;
-  const size = Math.round(measured).toLocaleString('en-GB');
+  const size = Math.round(measured).toLocaleString("en-GB");
   const outOfBounds = (limit: number, isLarger: boolean): Message => {
-    const values = { size, limit: limit.toLocaleString('en-GB') };
+    const values = { size, limit: limit.toLocaleString("en-GB") };
 
     if (!isVideo) {
       return toMessage(
         isLarger
-          ? 'requests.profiles.judgeRelease.larger'
-          : 'requests.profiles.judgeRelease.smaller',
+          ? "requests.profiles.judgeRelease.larger"
+          : "requests.profiles.judgeRelease.smaller",
         values,
       );
     }
@@ -306,14 +306,14 @@ const judgeSize = (
     return ownSize === undefined
       ? toMessage(
           isLarger
-            ? 'requests.profiles.judgeRelease.largerAnHour'
-            : 'requests.profiles.judgeRelease.smallerAnHour',
+            ? "requests.profiles.judgeRelease.largerAnHour"
+            : "requests.profiles.judgeRelease.smallerAnHour",
           values,
         )
       : toMessage(
           isLarger
-            ? 'requests.profiles.judgeRelease.largerAnHourFor'
-            : 'requests.profiles.judgeRelease.smallerAnHourFor',
+            ? "requests.profiles.judgeRelease.largerAnHourFor"
+            : "requests.profiles.judgeRelease.smallerAnHourFor",
           {
             ...values,
             resolution: QUALITY_LABELS[ownSize.resolution],
@@ -374,11 +374,11 @@ const judgeRelease = (
           rejections:
             parsed.resolution === null && parsed.codec === null
               ? []
-              : [toMessage('requests.profiles.judgeRelease.itIsAVideoNotA')],
+              : [toMessage("requests.profiles.judgeRelease.itIsAVideoNotA")],
           reasons: [],
         },
       ]
-    : profile.kind === 'video'
+    : profile.kind === "video"
       ? [judgeVideoQuality(parsed, profile.qualities)]
       : [
           {
@@ -386,7 +386,7 @@ const judgeRelease = (
             rejections:
               parsed.resolution === null && parsed.codec === null
                 ? []
-                : [toMessage('requests.profiles.judgeRelease.itIsAVideoNotMusic')],
+                : [toMessage("requests.profiles.judgeRelease.itIsAVideoNotMusic")],
             reasons: [],
           },
           judgeMusicQuality(parsed.musicQuality, profile.musicQualities),
@@ -402,23 +402,23 @@ const judgeRelease = (
       score: 0,
       rejections: [
         ...banned.map((word) =>
-          toMessage('requests.profiles.judgeRelease.itHasWordWhichIsBanned', { word }),
+          toMessage("requests.profiles.judgeRelease.itHasWordWhichIsBanned", { word }),
         ),
         ...(isMissingRequired
           ? [
-              toMessage('requests.profiles.judgeRelease.missingRequiredWords', {
-                words: profile.requiredWords.join(', '),
+              toMessage("requests.profiles.judgeRelease.missingRequiredWords", {
+                words: profile.requiredWords.join(", "),
               }),
             ]
           : []),
-        ...(release.protocol === 'torrent' && release.seeders === 0
-          ? [toMessage('requests.profiles.judgeRelease.nobodyIsSeedingIt')]
+        ...(release.protocol === "torrent" && release.seeders === 0
+          ? [toMessage("requests.profiles.judgeRelease.nobodyIsSeedingIt")]
           : []),
       ],
       reasons:
         isScarce(release) && release.seeders !== null && release.seeders > 0
           ? [
-              toMessage('requests.profiles.judgeRelease.count.onlyFewSeedingIt', {
+              toMessage("requests.profiles.judgeRelease.count.onlyFewSeedingIt", {
                 count: release.seeders,
               }),
             ]
@@ -428,7 +428,7 @@ const judgeRelease = (
       score: preferred.length * PREFERRED_WORD,
       rejections: [],
       reasons: preferred.map((word) =>
-        toMessage('requests.profiles.judgeRelease.hasPreferredWord', {
+        toMessage("requests.profiles.judgeRelease.hasPreferredWord", {
           word,
           points: PREFERRED_WORD,
         }),
@@ -438,9 +438,9 @@ const judgeRelease = (
       score: parsed.isProper || parsed.isRepack ? REVISION : 0,
       rejections: [],
       reasons: parsed.isProper
-        ? [toMessage('requests.profiles.judgeRelease.proper', { points: REVISION })]
+        ? [toMessage("requests.profiles.judgeRelease.proper", { points: REVISION })]
         : parsed.isRepack
-          ? [toMessage('requests.profiles.judgeRelease.repack', { points: REVISION })]
+          ? [toMessage("requests.profiles.judgeRelease.repack", { points: REVISION })]
           : [],
     },
     judgeLanguage(parsed.languages, profile.preferredLanguage),

@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
-import { PublishedReleaseSchema } from './PublishedRelease';
-import { DevBuildCheckSchema } from './DevBuildCheck';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { PublishedReleaseSchema } from "./PublishedRelease";
+import { DevBuildCheckSchema } from "./DevBuildCheck";
 
 const UpdateCheckSchema = z.object({
   current: z.string(),

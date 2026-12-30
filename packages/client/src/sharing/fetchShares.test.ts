@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   createShare,
   fetchEverybodysShares,
@@ -7,8 +7,8 @@ import {
   revokeAnybodysShare,
   revokeShare,
   shareAddress,
-} from './fetchShares';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+} from "./fetchShares";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type FetchLike = (
   input: string,
@@ -26,15 +26,15 @@ const said = (status: number, body: JsonValue) => ({
 });
 
 const MADE = {
-  id: '9c858901-8a57-4791-81fe-4c455b099bc9',
-  token: 'a-token',
-  kind: 'item' as const,
-  mediaId: '9c858901-8a57-4791-81fe-4c455b099bc9',
+  id: "9c858901-8a57-4791-81fe-4c455b099bc9",
+  token: "a-token",
+  kind: "item" as const,
+  mediaId: "9c858901-8a57-4791-81fe-4c455b099bc9",
   seriesId: null,
   bookId: null,
   artworkMediaId: null,
-  title: 'Arrival',
-  createdAt: '2026-08-16T00:00:00.000Z',
+  title: "Arrival",
+  createdAt: "2026-08-16T00:00:00.000Z",
   expiresAt: null,
   viewCap: null,
   views: 0,
@@ -45,211 +45,211 @@ const MADE = {
 
 beforeEach(() => {
   fetchMock.mockReset();
-  vi.stubGlobal('fetch', fetchMock);
+  vi.stubGlobal("fetch", fetchMock);
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('fetchShares', () => {
-  it('reads the links this account handed out', async () => {
+describe("fetchShares", () => {
+  it("reads the links this account handed out", async () => {
     fetchMock.mockResolvedValue(ok({ shares: [MADE] }));
 
     await expect(fetchShares()).resolves.toHaveLength(1);
   });
 
-  it('says so when the server cannot be reached', async () => {
-    fetchMock.mockRejectedValue(new Error('offline'));
+  it("says so when the server cannot be reached", async () => {
+    fetchMock.mockRejectedValue(new Error("offline"));
 
     await expect(fetchShares()).rejects.toThrow();
   });
 });
 
-describe('createShare', () => {
-  it('hands back the link, whose token comes back this once', async () => {
+describe("createShare", () => {
+  it("hands back the link, whose token comes back this once", async () => {
     fetchMock.mockResolvedValue(said(201, MADE));
 
-    await expect(createShare({ kind: 'item', mediaId: MADE.mediaId })).resolves.toEqual(MADE);
+    await expect(createShare({ kind: "item", mediaId: MADE.mediaId })).resolves.toEqual(MADE);
   });
 
-  it('answers with nothing where the server refused', async () => {
-    fetchMock.mockResolvedValue(said(403, { error: 'This account isn’t allowed to share.' }));
+  it("answers with nothing where the server refused", async () => {
+    fetchMock.mockResolvedValue(said(403, { error: "This account isn’t allowed to share." }));
 
-    await expect(createShare({ kind: 'item', mediaId: MADE.mediaId })).resolves.toBeNull();
+    await expect(createShare({ kind: "item", mediaId: MADE.mediaId })).resolves.toBeNull();
   });
 });
 
-describe('fetchEverybodysShares', () => {
-  it('reads every link, and who handed each one out', async () => {
+describe("fetchEverybodysShares", () => {
+  it("reads every link, and who handed each one out", async () => {
     const { token, ...withoutToken } = MADE;
 
     fetchMock.mockResolvedValue(
-      ok({ shares: [{ ...withoutToken, createdBy: 'ada', createdByName: 'Ada' }] }),
+      ok({ shares: [{ ...withoutToken, createdBy: "ada", createdByName: "Ada" }] }),
     );
 
     expect(token).toBeTruthy();
 
     const everybody = await fetchEverybodysShares();
 
-    expect(fetchMock).toHaveBeenCalledWith('/api/admin/shares', expect.anything());
-    expect(everybody[0]?.createdByName).toBe('Ada');
+    expect(fetchMock).toHaveBeenCalledWith("/api/admin/shares", expect.anything());
+    expect(everybody[0]?.createdByName).toBe("Ada");
   });
 
-  it('says so when the answer is not the shape it was promised', async () => {
-    fetchMock.mockResolvedValue(said(403, { error: 'no' }));
+  it("says so when the answer is not the shape it was promised", async () => {
+    fetchMock.mockResolvedValue(said(403, { error: "no" }));
 
     await expect(fetchEverybodysShares()).rejects.toThrow();
   });
 
-  it('says so when the answer is not the shape it was promised', async () => {
-    fetchMock.mockResolvedValue(ok({ shares: [{ nothing: 'recognisable' }] }));
+  it("says so when the answer is not the shape it was promised", async () => {
+    fetchMock.mockResolvedValue(ok({ shares: [{ nothing: "recognisable" }] }));
 
     await expect(fetchEverybodysShares()).rejects.toThrow();
   });
 });
 
-describe('revokeAnybodysShare', () => {
-  it('withdraws anybody’s link through the admin route', async () => {
+describe("revokeAnybodysShare", () => {
+  it("withdraws anybody’s link through the admin route", async () => {
     fetchMock.mockResolvedValue(said(204, null));
 
     await expect(revokeAnybodysShare(MADE.id)).resolves.toBe(true);
     expect(fetchMock).toHaveBeenCalledWith(
       `/api/admin/shares/${MADE.id}`,
-      expect.objectContaining({ method: 'DELETE' }),
+      expect.objectContaining({ method: "DELETE" }),
     );
   });
 
-  it('says it did not where the server refused', async () => {
-    fetchMock.mockResolvedValue(said(403, { error: 'no' }));
+  it("says it did not where the server refused", async () => {
+    fetchMock.mockResolvedValue(said(403, { error: "no" }));
 
     await expect(revokeAnybodysShare(MADE.id)).resolves.toBe(false);
   });
 });
 
-describe('revokeShare', () => {
-  it('withdraws a link', async () => {
+describe("revokeShare", () => {
+  it("withdraws a link", async () => {
     fetchMock.mockResolvedValue(said(204, {}));
 
     await expect(revokeShare(MADE.id)).resolves.toBe(true);
-    expect(fetchMock.mock.calls[0]?.[1]?.method).toBe('DELETE');
+    expect(fetchMock.mock.calls[0]?.[1]?.method).toBe("DELETE");
   });
 
-  it('says it did not work where the server refused', async () => {
+  it("says it did not work where the server refused", async () => {
     fetchMock.mockResolvedValue(said(404, {}));
 
     await expect(revokeShare(MADE.id)).resolves.toBe(false);
   });
 });
 
-describe('openShare', () => {
-  it('opens what was shared', async () => {
-    fetchMock.mockResolvedValue(ok({ kind: 'item', title: 'Arrival', items: [] }));
+describe("openShare", () => {
+  it("opens what was shared", async () => {
+    fetchMock.mockResolvedValue(ok({ kind: "item", title: "Arrival", items: [] }));
 
-    const outcome = await openShare('a-token');
+    const outcome = await openShare("a-token");
 
-    expect(outcome.kind).toBe('opened');
+    expect(outcome.kind).toBe("opened");
   });
 
-  it('opens a shared book, with the book itself', async () => {
+  it("opens a shared book, with the book itself", async () => {
     fetchMock.mockResolvedValue(
       ok({
-        kind: 'book',
-        title: 'Pride and Prejudice',
+        kind: "book",
+        title: "Pride and Prejudice",
         items: [],
         book: {
-          id: '6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0001',
-          libraryId: '2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f',
-          title: 'Pride and Prejudice',
-          layout: 'reflow',
-          direction: 'leftToRight',
+          id: "6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0001",
+          libraryId: "2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f",
+          title: "Pride and Prejudice",
+          layout: "reflow",
+          direction: "leftToRight",
           year: 1813,
           overview: null,
           genres: null,
-          authors: ['Jane Austen'],
+          authors: ["Jane Austen"],
           rating: null,
           hasCover: true,
           chapterCount: 1,
-          addedAt: '2026-09-18T00:00:00.000Z',
-          updatedAt: '2026-09-18T00:00:00.000Z',
+          addedAt: "2026-09-18T00:00:00.000Z",
+          updatedAt: "2026-09-18T00:00:00.000Z",
         },
       }),
     );
 
-    const outcome = await openShare('a-token');
+    const outcome = await openShare("a-token");
 
-    expect(outcome.kind === 'opened' ? outcome.share.book?.title : null).toBe(
-      'Pride and Prejudice',
+    expect(outcome.kind === "opened" ? outcome.share.book?.title : null).toBe(
+      "Pride and Prejudice",
     );
   });
 
-  it('falls back to withdrawn where the server names no ending it recognises', async () => {
-    fetchMock.mockResolvedValue(said(410, { error: 'This link no longer works.' }));
+  it("falls back to withdrawn where the server names no ending it recognises", async () => {
+    fetchMock.mockResolvedValue(said(410, { error: "This link no longer works." }));
 
-    const gone = await openShare('a-token');
+    const gone = await openShare("a-token");
 
     expect(gone).toEqual({
-      kind: 'gone',
-      reason: 'This link no longer works.',
-      ended: 'withdrawn',
+      kind: "gone",
+      reason: "This link no longer works.",
+      ended: "withdrawn",
     });
   });
 
-  it('tells a link that has run out apart from one that never existed', async () => {
+  it("tells a link that has run out apart from one that never existed", async () => {
     fetchMock.mockResolvedValue(
-      said(410, { error: 'This share link has expired.', ended: 'expired' }),
+      said(410, { error: "This share link has expired.", ended: "expired" }),
     );
 
-    const gone = await openShare('a-token');
+    const gone = await openShare("a-token");
 
     expect(gone).toEqual({
-      kind: 'gone',
-      reason: 'This share link has expired.',
-      ended: 'expired',
+      kind: "gone",
+      reason: "This share link has expired.",
+      ended: "expired",
     });
 
-    fetchMock.mockResolvedValue(said(404, { error: 'This link isn’t valid.' }));
+    fetchMock.mockResolvedValue(said(404, { error: "This link isn’t valid." }));
 
-    expect((await openShare('a-token')).kind).toBe('unknown');
+    expect((await openShare("a-token")).kind).toBe("unknown");
   });
 
-  it('escapes a token that needs it', async () => {
-    fetchMock.mockResolvedValue(ok({ kind: 'item', title: 'Arrival', items: [] }));
+  it("escapes a token that needs it", async () => {
+    fetchMock.mockResolvedValue(ok({ kind: "item", title: "Arrival", items: [] }));
 
-    await openShare('a/b');
+    await openShare("a/b");
 
-    expect(fetchMock.mock.calls[0]?.[0]).toBe('/api/share/a%2Fb');
-  });
-});
-
-describe('shareAddress', () => {
-  it('writes an address a friend can open', () => {
-    expect(shareAddress('a-token', 'https://valence.example')).toBe(
-      'https://valence.example/share/a-token',
-    );
-  });
-
-  it('escapes a token that needs it', () => {
-    expect(shareAddress('a/b', 'https://valence.example')).toBe(
-      'https://valence.example/share/a%2Fb',
-    );
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/share/a%2Fb");
   });
 });
 
-describe('when the server cannot be reached at all', () => {
+describe("shareAddress", () => {
+  it("writes an address a friend can open", () => {
+    expect(shareAddress("a-token", "https://valence.example")).toBe(
+      "https://valence.example/share/a-token",
+    );
+  });
+
+  it("escapes a token that needs it", () => {
+    expect(shareAddress("a/b", "https://valence.example")).toBe(
+      "https://valence.example/share/a%2Fb",
+    );
+  });
+});
+
+describe("when the server cannot be reached at all", () => {
   beforeEach(() => {
-    fetchMock.mockRejectedValue(new Error('offline'));
+    fetchMock.mockRejectedValue(new Error("offline"));
   });
 
-  it('makes no link, rather than throwing at whoever asked for one', async () => {
-    await expect(createShare({ kind: 'item', mediaId: MADE.mediaId })).resolves.toBeNull();
+  it("makes no link, rather than throwing at whoever asked for one", async () => {
+    await expect(createShare({ kind: "item", mediaId: MADE.mediaId })).resolves.toBeNull();
   });
 
-  it('reports a link as not withdrawn, rather than throwing', async () => {
+  it("reports a link as not withdrawn, rather than throwing", async () => {
     await expect(revokeShare(MADE.id)).resolves.toBe(false);
   });
 
-  it('reports somebody else\u2019s link as not withdrawn either', async () => {
+  it("reports somebody else\u2019s link as not withdrawn either", async () => {
     await expect(revokeAnybodysShare(MADE.id)).resolves.toBe(false);
   });
 });

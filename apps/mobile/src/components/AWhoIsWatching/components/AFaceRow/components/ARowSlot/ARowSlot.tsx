@@ -1,6 +1,6 @@
-import { StyleSheet, View } from 'react-native';
-import Animated, { Extrapolation, interpolate, useAnimatedStyle } from 'react-native-reanimated';
-import type { ARowSlotProps } from './ARowSlot.types';
+import { StyleSheet, View } from "react-native";
+import Animated, { Extrapolation, interpolate, useAnimatedStyle } from "react-native-reanimated";
+import type { ARowSlotProps } from "./ARowSlot.types";
 
 const AWAY_SCALE = 0.62;
 
@@ -9,7 +9,7 @@ const FAR_SCALE = 0.48;
 const AWAY_FADE = 0.55;
 
 const styles = StyleSheet.create({
-  slot: { alignItems: 'center', justifyContent: 'center' },
+  slot: { alignItems: "center", justifyContent: "center" },
 });
 
 /**
@@ -41,6 +41,6 @@ const ARowSlot = ({ at, scrolled, wide, side, children }: ARowSlotProps) => {
   );
 };
 
-ARowSlot.displayName = 'ARowSlot';
+ARowSlot.displayName = "ARowSlot";
 
 export { ARowSlot };

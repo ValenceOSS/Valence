@@ -1,10 +1,10 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { waitForArrivals } from './waitForArrivals';
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { waitForArrivals } from "./waitForArrivals";
 
-describe('waitForArrivals', () => {
-  it('waits until a card that rises in can be seen', async () => {
+describe("waitForArrivals", () => {
+  it("waits until a card that rises in can be seen", async () => {
     render(
       <PanelCard title="Storage">
         <p>Inside</p>
@@ -13,14 +13,14 @@ describe('waitForArrivals', () => {
 
     await waitForArrivals();
 
-    expect(screen.getByText('Inside')).toBeVisible();
+    expect(screen.getByText("Inside")).toBeVisible();
   });
 
-  it('carries straight on where there is no card to wait for', async () => {
+  it("carries straight on where there is no card to wait for", async () => {
     render(<p>Plain</p>);
 
     await waitForArrivals();
 
-    expect(screen.getByText('Plain')).toBeVisible();
+    expect(screen.getByText("Plain")).toBeVisible();
   });
 });

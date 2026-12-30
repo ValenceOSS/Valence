@@ -1,12 +1,12 @@
-import { screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderInAShell } from '@ValenceScreens/testing/renderInAShell';
-import { InboxPanel } from './InboxPanel';
+import { screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
+import { InboxPanel } from "./InboxPanel";
 
-describe('InboxPanel', () => {
+describe("InboxPanel", () => {
   beforeEach(() => {
     vi.stubGlobal(
-      'fetch',
+      "fetch",
       vi.fn(() =>
         Promise.resolve({
           ok: true,
@@ -20,13 +20,13 @@ describe('InboxPanel', () => {
     vi.unstubAllGlobals();
   });
 
-  it('shows the inbox the bell holds, with nothing waiting in it', async () => {
+  it("shows the inbox the bell holds, with nothing waiting in it", async () => {
     renderInAShell(<InboxPanel />);
 
     expect(await screen.findByText(/Nothing yet/u)).toBeInTheDocument();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(InboxPanel.displayName).toBe('InboxPanel');
+  it("sets a display name so devtools can identify it", () => {
+    expect(InboxPanel.displayName).toBe("InboxPanel");
   });
 });

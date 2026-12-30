@@ -1,4 +1,4 @@
-import type { CollectionSubject } from '@ValenceContracts/schemas/Collection';
+import type { CollectionSubject } from "@ValenceContracts/schemas/Collection";
 
 type TitleCollectionsProps = {
   subject: CollectionSubject;

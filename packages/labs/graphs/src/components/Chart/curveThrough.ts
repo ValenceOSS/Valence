@@ -1,10 +1,10 @@
-import { slopesOf } from './slopesOf';
-import type { Point } from './Chart.types';
+import { slopesOf } from "./slopesOf";
+import type { Point } from "./Chart.types";
 
 /** Draws a run as a smooth path through every point, monotone between them as recharts' and d3's monotone curves are. */
 const curveThrough = (run: readonly Point[]): string => {
   const first = run[0];
-  if (first === undefined) return '';
+  if (first === undefined) return "";
   if (run.length === 1) return `M${first.x},${first.y}`;
   const slopes = slopesOf(run);
   let d = `M${first.x},${first.y}`;

@@ -1,6 +1,6 @@
-import { mayServeChild } from './mayServeChild';
-import type { PluginHost, PluginPerson } from '@ValenceServer/plugins/broker/PluginHost';
-import type { InstalledRecord, PluginStore } from '@ValenceServer/plugins/store/PluginStore';
+import { mayServeChild } from "./mayServeChild";
+import type { PluginHost, PluginPerson } from "@ValenceServer/plugins/broker/PluginHost";
+import type { InstalledRecord, PluginStore } from "@ValenceServer/plugins/store/PluginStore";
 
 /**
  * The person behind a profile as one plugin may know them: nobody where there is no such profile,
@@ -14,10 +14,10 @@ import type { InstalledRecord, PluginStore } from '@ValenceServer/plugins/store/
  */
 const personForPlugin = async (
   from: {
-    host: Pick<PluginHost, 'profiles'>;
-    store: Pick<PluginStore, 'keptFromChild'>;
+    host: Pick<PluginHost, "profiles">;
+    store: Pick<PluginStore, "keptFromChild">;
   },
-  plugin: Pick<InstalledRecord, 'id' | 'manifest'>,
+  plugin: Pick<InstalledRecord, "id" | "manifest">,
   profileId: string,
 ): Promise<PluginPerson | null> => {
   const person = await from.host.profiles.read(profileId);

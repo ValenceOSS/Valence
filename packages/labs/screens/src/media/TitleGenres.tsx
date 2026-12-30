@@ -1,6 +1,6 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import type { Film } from '@ValenceLabs/screens/media/Film.types';
-import './media.css';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import type { Film } from "@ValenceLabs/screens/media/Film.types";
+import "./media.css";
 
 const TitleGenres = ({ film }: { film: Film }) => (
   <div className="mx-genres">
@@ -11,6 +11,6 @@ const TitleGenres = ({ film }: { film: Film }) => (
     ))}
   </div>
 );
-TitleGenres.displayName = 'TitleGenres';
+TitleGenres.displayName = "TitleGenres";
 
 export { TitleGenres };

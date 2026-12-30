@@ -1,8 +1,8 @@
-import { signedHeaders } from '@ValenceTv/platform/theSessionToken';
-import { theServersOrigin } from '@ValenceTv/platform/theServersOrigin';
-import type { Connect } from '@ValenceClient/realtime/createRealtimeClient';
+import { signedHeaders } from "@ValenceTv/platform/theSessionToken";
+import { theServersOrigin } from "@ValenceTv/platform/theServersOrigin";
+import type { Connect } from "@ValenceClient/realtime/createRealtimeClient";
 
-const PATH = '/api/realtime';
+const PATH = "/api/realtime";
 
 type HeaderedSocket = new (
   uri: string,
@@ -34,7 +34,7 @@ const theTvsSocket: Connect = (handlers) => {
   }
 
   const server = new URL(origin);
-  const scheme = server.protocol === 'https:' ? 'wss:' : 'ws:';
+  const scheme = server.protocol === "https:" ? "wss:" : "ws:";
   const socket = new Socket(`${scheme}//${server.host}${PATH}`, undefined, {
     headers: signedHeaders(),
   });
@@ -44,7 +44,7 @@ const theTvsSocket: Connect = (handlers) => {
   };
 
   socket.onmessage = (event) => {
-    if (typeof event.data === 'string') {
+    if (typeof event.data === "string") {
       handlers.onMessage(event.data);
     }
   };

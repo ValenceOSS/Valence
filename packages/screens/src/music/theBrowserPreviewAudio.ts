@@ -1,4 +1,4 @@
-import type { PreviewAudio } from '@ValenceClient/music/PreviewAudio';
+import type { PreviewAudio } from "@ValenceClient/music/PreviewAudio";
 
 let made: HTMLAudioElement | null = null;
 

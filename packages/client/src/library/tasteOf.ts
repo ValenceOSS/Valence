@@ -1,4 +1,4 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Reads which genres somebody leans towards from the things they have shown they like — kept,

@@ -1,29 +1,29 @@
-import { useRef, useState } from 'react';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { albumKeysOf } from '@ValenceClient/requests/albumKeysOf';
-import { askForEveryAlbum } from '@ValenceClient/requests/askForEveryAlbum';
-import { askForEverySong } from '@ValenceClient/requests/askForEverySong';
-import { toggledIn } from '@ValenceClient/requests/toggledIn';
-import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
-import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
-import { describeStanding } from '@ValenceClient/requests/describeStanding';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { MissingSongList } from './components/MissingSongList/MissingSongList';
-import type { RequestAlbumsDialogProps } from './RequestAlbumsDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useRef, useState } from "react";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { albumKeysOf } from "@ValenceClient/requests/albumKeysOf";
+import { askForEveryAlbum } from "@ValenceClient/requests/askForEveryAlbum";
+import { askForEverySong } from "@ValenceClient/requests/askForEverySong";
+import { toggledIn } from "@ValenceClient/requests/toggledIn";
+import { useMayRequestSongs } from "@ValenceClient/requests/useMayRequestSongs";
+import { useRereadAfterSongRequest } from "@ValenceClient/requests/useRereadAfterSongRequest";
+import { describeStanding } from "@ValenceClient/requests/describeStanding";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { MissingSongList } from "./components/MissingSongList/MissingSongList";
+import type { RequestAlbumsDialogProps } from "./RequestAlbumsDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Requests a set of albums all at once: each with its cover, its artist and how many of the songs
@@ -57,7 +57,7 @@ const RequestAlbumsDialog = ({
 }: RequestAlbumsDialogProps) => {
   const reread = useRereadAfterSongRequest();
   const maySongs = useMayRequestSongs() && songs.length > 0;
-  const [choice, setChoice] = useState<'songs' | 'albums'>('songs');
+  const [choice, setChoice] = useState<"songs" | "albums">("songs");
   const [flipped, setFlipped] = useState<ReadonlySet<string>>(new Set());
   const [wanted, setWanted] = useState<ReadonlySet<string> | null>(null);
   const [songsLeftOut, setSongsLeftOut] = useState<ReadonlySet<string>>(new Set());
@@ -66,14 +66,14 @@ const RequestAlbumsDialog = ({
   const [notAlone, setNotAlone] = useState(0);
   const opening = useRef(0);
   const isBusy = isAsking || songsDone !== null;
-  const isSongs = maySongs && choice === 'songs';
+  const isSongs = maySongs && choice === "songs";
   const songsTicked = songs.filter((one) => !songsLeftOut.has(one.key));
   const shown = albums ?? [];
   const isTicked = (key: string) => (wanted === null || wanted.has(key)) !== flipped.has(key);
   const ticked = [
     ...new Set(
       shown.flatMap((album) =>
-        album.found !== null && album.found.standing.status === 'askable' && isTicked(album.key)
+        album.found !== null && album.found.standing.status === "askable" && isTicked(album.key)
           ? [album.found.id]
           : [],
       ),
@@ -83,7 +83,7 @@ const RequestAlbumsDialog = ({
 
   const close = () => {
     opening.current += 1;
-    setChoice('songs');
+    setChoice("songs");
     setFlipped(new Set());
     setWanted(null);
     setSongsLeftOut(new Set());
@@ -101,11 +101,11 @@ const RequestAlbumsDialog = ({
       reread();
 
       if (asked > 0) {
-        worked(t('common.count.albumsRequested', { count: asked }));
+        worked(t("common.count.albumsRequested", { count: asked }));
       }
 
       if (refused > 0) {
-        failed(t('common.count.albumsCouldNotBeRequested', { count: refused }));
+        failed(t("common.count.albumsCouldNotBeRequested", { count: refused }));
       }
 
       if (asking === opening.current) {
@@ -127,11 +127,11 @@ const RequestAlbumsDialog = ({
       reread();
 
       if (outcome.asked > 0) {
-        worked(t('common.count.songsRequested', { count: outcome.asked }));
+        worked(t("common.count.songsRequested", { count: outcome.asked }));
       }
 
       if (outcome.refused > 0) {
-        failed(t('common.count.songsCouldNotBeRequested', { count: outcome.refused }));
+        failed(t("common.count.songsCouldNotBeRequested", { count: outcome.refused }));
       }
 
       if (asking !== opening.current) {
@@ -147,7 +147,7 @@ const RequestAlbumsDialog = ({
       setNotAlone(outcome.notAlone.length);
       setWanted(albumKeysOf(songsTicked, outcome.notAlone));
       setFlipped(new Set());
-      setChoice('albums');
+      setChoice("albums");
     });
   };
 
@@ -165,7 +165,7 @@ const RequestAlbumsDialog = ({
       <DialogHeader>
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
-          {isSongs ? t('common.requestsEachMissingSongOnItsOwn') : detail}
+          {isSongs ? t("common.requestsEachMissingSongOnItsOwn") : detail}
         </DialogSubtitle>
       </DialogHeader>
 
@@ -173,21 +173,21 @@ const RequestAlbumsDialog = ({
         <div className="flex flex-col gap-4">
           {maySongs ? (
             <ToggleGroup
-              label={t('common.songsOrWholeAlbums')}
+              label={t("common.songsOrWholeAlbums")}
               size="sm"
               value={choice}
               disabled={isBusy}
               onValueChange={(id) => {
-                setChoice(id === 'albums' ? 'albums' : 'songs');
+                setChoice(id === "albums" ? "albums" : "songs");
               }}
             >
-              <Toggle value="songs">{t('common.songs2')}</Toggle>
-              <Toggle value="albums">{t('client.music.levellingChoices.wholeAlbums')}</Toggle>
+              <Toggle value="songs">{t("common.songs2")}</Toggle>
+              <Toggle value="albums">{t("client.music.levellingChoices.wholeAlbums")}</Toggle>
             </ToggleGroup>
           ) : null}
 
           {!isSongs && notAlone > 0 ? (
-            <Alert title={t('common.count.songsNotFoundOnTheirOwn', { count: notAlone })} />
+            <Alert title={t("common.count.songsNotFoundOnTheirOwn", { count: notAlone })} />
           ) : null}
 
           {isSongs ? (
@@ -208,7 +208,7 @@ const RequestAlbumsDialog = ({
           ) : albums === undefined ? (
             <Spinner
               size="sm"
-              label={t('screens.missingSongDialog.lookingForItsAlbum')}
+              label={t("screens.missingSongDialog.lookingForItsAlbum")}
               center="area"
             />
           ) : (
@@ -233,25 +233,25 @@ const RequestAlbumsDialog = ({
                       <span className="truncate text-[0.8125rem] text-muted">
                         {[
                           found?.subtitle ?? album.artist,
-                          t('common.count.songs', { count: album.songCount }),
-                        ].join(' · ')}
+                          t("common.count.songs", { count: album.songCount }),
+                        ].join(" · ")}
                       </span>
                     </span>
 
                     {!album.isMatched ? (
                       <Spinner
                         size="sm"
-                        label={t('screens.missingSongDialog.lookingForItsAlbum')}
+                        label={t("screens.missingSongDialog.lookingForItsAlbum")}
                       />
                     ) : found === null ? (
                       <span className="shrink-0 text-[0.8125rem] text-muted">
-                        {t('common.notFound')}
+                        {t("common.notFound")}
                       </span>
                     ) : standing !== null ? (
                       <span className="shrink-0 text-[0.8125rem] text-muted">{standing.label}</span>
                     ) : (
                       <Switch
-                        label={t('common.requestTitle', { title: named })}
+                        label={t("common.requestTitle", { title: named })}
                         hideLabel
                         checked={isTicked(album.key)}
                         disabled={isBusy}
@@ -273,14 +273,14 @@ const RequestAlbumsDialog = ({
           note={
             songsDone === null
               ? undefined
-              : t('common.requestingSongCurrentOfTotal', {
+              : t("common.requestingSongCurrentOfTotal", {
                   current: Math.min(songsDone + 1, songsTicked.length),
                   total: songsTicked.length,
                 })
           }
-          dismiss={{ label: t('common.cancel'), onChoose: close }}
+          dismiss={{ label: t("common.cancel"), onChoose: close }}
           confirm={{
-            label: t('common.count.requestSongs', { count: songsTicked.length }),
+            label: t("common.count.requestSongs", { count: songsTicked.length }),
             disabled: songsTicked.length === 0,
             loading: songsDone !== null,
             onChoose: sendSongs,
@@ -289,11 +289,11 @@ const RequestAlbumsDialog = ({
       ) : (
         <DialogFooter
           note={
-            looking === 0 ? undefined : t('common.count.stillLookingForAlbums', { count: looking })
+            looking === 0 ? undefined : t("common.count.stillLookingForAlbums", { count: looking })
           }
-          dismiss={{ label: t('common.cancel'), onChoose: close }}
+          dismiss={{ label: t("common.cancel"), onChoose: close }}
           confirm={{
-            label: t('common.count.requestAlbums', { count: ticked.length }),
+            label: t("common.count.requestAlbums", { count: ticked.length }),
             disabled: isMatching || ticked.length === 0 || songsDone !== null,
             loading: isAsking,
             onChoose: send,
@@ -304,6 +304,6 @@ const RequestAlbumsDialog = ({
   );
 };
 
-RequestAlbumsDialog.displayName = 'RequestAlbumsDialog';
+RequestAlbumsDialog.displayName = "RequestAlbumsDialog";
 
 export { RequestAlbumsDialog };

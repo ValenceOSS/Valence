@@ -4,12 +4,12 @@ import {
   forgetTitleRoute,
   forgetHistoryRoute,
   summariseHistoryRoute,
-} from '@ValenceServer/routes/HistoryRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
-import { summarySince } from '@ValenceServer/history/summarySince';
-import { summariseHistory } from '@ValenceServer/history/summariseHistory';
+} from "@ValenceServer/routes/HistoryRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
+import { summarySince } from "@ValenceServer/history/summarySince";
+import { summariseHistory } from "@ValenceServer/history/summariseHistory";
 
 /**
  * Registers the history endpoints.
@@ -26,10 +26,10 @@ const serveHistory = (app: OpenAPIHono, context: AppContext): void => {
     const viewer = await viewerOf(context.req.raw.headers);
 
     if (profileId === null || viewer === null || history === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const { limit, offset } = context.req.valid('query');
+    const { limit, offset } = context.req.valid("query");
 
     return context.json(
       {
@@ -48,10 +48,10 @@ const serveHistory = (app: OpenAPIHono, context: AppContext): void => {
     const viewer = await viewerOf(context.req.raw.headers);
 
     if (profileId === null || viewer === null || history === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const { range } = context.req.valid('query');
+    const { range } = context.req.valid("query");
 
     return context.json(
       await summariseHistory(
@@ -68,11 +68,11 @@ const serveHistory = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null || history === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    if (!(await history.forget(profileId, context.req.valid('param').id))) {
-      return context.json(refuse('error.history.noSuchViewingForThisProfile'), 404);
+    if (!(await history.forget(profileId, context.req.valid("param").id))) {
+      return context.json(refuse("error.history.noSuchViewingForThisProfile"), 404);
     }
 
     return context.body(null, 204);
@@ -82,11 +82,11 @@ const serveHistory = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null || history === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     return context.json(
-      { forgotten: await history.forgetTitle(profileId, context.req.valid('param').mediaId) },
+      { forgotten: await history.forgetTitle(profileId, context.req.valid("param").mediaId) },
       200,
     );
   });
@@ -95,7 +95,7 @@ const serveHistory = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null || history === undefined) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     return context.json({ forgotten: await history.forgetAll(profileId) }, 200);

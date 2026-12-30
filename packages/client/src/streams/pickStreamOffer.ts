@@ -1,35 +1,35 @@
-import { RESOLUTIONS } from '@ValenceContracts/schemas/ParsedRelease';
-import type { StreamOffer } from '@ValenceContracts/schemas/StreamOffer';
-import { isLowerQuality } from './isLowerQuality';
+import { RESOLUTIONS } from "@ValenceContracts/schemas/ParsedRelease";
+import type { StreamOffer } from "@ValenceContracts/schemas/StreamOffer";
+import { isLowerQuality } from "./isLowerQuality";
 
 type Screen = {
   maxHeight: number;
   showsHdr: boolean;
-  playsCodec: (codec: NonNullable<StreamOffer['codec']>) => boolean;
+  playsCodec: (codec: NonNullable<StreamOffer["codec"]>) => boolean;
   runtimeMinutes: number | null;
 };
 
-const HEIGHTS: Readonly<Record<NonNullable<StreamOffer['resolution']>, number>> = {
-  '2160p': 2160,
-  '1080p': 1080,
-  '720p': 720,
-  '576p': 576,
-  '480p': 480,
+const HEIGHTS: Readonly<Record<NonNullable<StreamOffer["resolution"]>, number>> = {
+  "2160p": 2160,
+  "1080p": 1080,
+  "720p": 720,
+  "576p": 576,
+  "480p": 480,
 };
 
-const SOURCES: readonly StreamOffer['source'][] = [
-  'remux',
-  'bluray',
-  'webdl',
-  'webrip',
-  'hdtv',
-  'dvd',
+const SOURCES: readonly StreamOffer["source"][] = [
+  "remux",
+  "bluray",
+  "webdl",
+  "webrip",
+  "hdtv",
+  "dvd",
   null,
 ];
 
-const GOOD_BYTES_PER_HOUR: Readonly<Record<'2160p' | '1080p', [number, number]>> = {
-  '2160p': [8e9, 25e9],
-  '1080p': [3e9, 6e9],
+const GOOD_BYTES_PER_HOUR: Readonly<Record<"2160p" | "1080p", [number, number]>> = {
+  "2160p": [8e9, 25e9],
+  "1080p": [3e9, 6e9],
 };
 
 /**
@@ -42,7 +42,7 @@ const GOOD_BYTES_PER_HOUR: Readonly<Record<'2160p' | '1080p', [number, number]>>
  */
 const offSizeOf = (offer: StreamOffer, runtimeMinutes: number | null): number => {
   const span =
-    offer.resolution === '2160p' || offer.resolution === '1080p'
+    offer.resolution === "2160p" || offer.resolution === "1080p"
       ? GOOD_BYTES_PER_HOUR[offer.resolution]
       : null;
 

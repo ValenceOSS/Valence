@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Jellyfin's own field values and kinds, which its apps match on and no person reads */
-import { jellyfinIdOf } from '@ValenceServer/jellyfin/jellyfinIdOf';
-import type { JellyfinUser } from '@ValenceServer/jellyfin/JellyfinDtos';
-import type { JellyfinCaller } from '@ValenceServer/jellyfin/JellyfinBackend';
+import { jellyfinIdOf } from "@ValenceServer/jellyfin/jellyfinIdOf";
+import type { JellyfinUser } from "@ValenceServer/jellyfin/JellyfinDtos";
+import type { JellyfinCaller } from "@ValenceServer/jellyfin/JellyfinBackend";
 
 /**
  * The profile a Jellyfin app signed in as, described as a Jellyfin user. Each profile is a user of
@@ -13,7 +13,7 @@ import type { JellyfinCaller } from '@ValenceServer/jellyfin/JellyfinBackend';
  * @returns The user.
  */
 const jellyfinUserOf = (
-  caller: Pick<JellyfinCaller, 'profile'>,
+  caller: Pick<JellyfinCaller, "profile">,
   serverId: string,
 ): JellyfinUser => {
   const id = jellyfinIdOf(caller.profile.id);
@@ -29,10 +29,10 @@ const jellyfinUserOf = (
     EnableAutoLogin: false,
     Configuration: {
       PlayDefaultAudioTrack: true,
-      SubtitleLanguagePreference: '',
+      SubtitleLanguagePreference: "",
       DisplayMissingEpisodes: false,
       GroupedFolders: [],
-      SubtitleMode: 'Default',
+      SubtitleMode: "Default",
       DisplayCollectionsView: false,
       EnableLocalPassword: false,
       OrderedViews: [],
@@ -65,9 +65,9 @@ const jellyfinUserOf = (
       EnableAllChannels: false,
       EnableAllFolders: true,
       EnablePublicSharing: false,
-      AuthenticationProviderId: 'Valence',
-      PasswordResetProviderId: 'Valence',
-      SyncPlayAccess: 'None',
+      AuthenticationProviderId: "Valence",
+      PasswordResetProviderId: "Valence",
+      SyncPlayAccess: "None",
     },
   };
 };

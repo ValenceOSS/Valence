@@ -1,4 +1,4 @@
-import type { MatchPreview, TitleField } from '@ValenceContracts/schemas/TitleEdit';
+import type { MatchPreview, TitleField } from "@ValenceContracts/schemas/TitleEdit";
 
 type MatchCompareProps = {
   mediaId: string;

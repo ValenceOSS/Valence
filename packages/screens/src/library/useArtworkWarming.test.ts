@@ -1,19 +1,19 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { useArtworkWarming } from './useArtworkWarming';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { useArtworkWarming } from "./useArtworkWarming";
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('useArtworkWarming', () => {
-  it('asks for every picture given, skipping the ones it does not have', () => {
+describe("useArtworkWarming", () => {
+  it("asks for every picture given, skipping the ones it does not have", () => {
     const asked: string[] = [];
 
     vi.stubGlobal(
-      'Image',
+      "Image",
       class {
-        decoding = '';
+        decoding = "";
 
         set src(url: string) {
           asked.push(url);
@@ -26,20 +26,20 @@ describe('useArtworkWarming', () => {
     );
 
     renderHook(() => {
-      useArtworkWarming(['/one.webp', undefined, '/two.webp']);
+      useArtworkWarming(["/one.webp", undefined, "/two.webp"]);
     });
 
-    expect(asked).toEqual(['/one.webp', '/two.webp']);
+    expect(asked).toEqual(["/one.webp", "/two.webp"]);
   });
 
-  it('keeps to six at once however often the list changes while they are on their way', async () => {
+  it("keeps to six at once however often the list changes while they are on their way", async () => {
     const asked: string[] = [];
     const settles: (() => void)[] = [];
 
     vi.stubGlobal(
-      'Image',
+      "Image",
       class {
-        decoding = '';
+        decoding = "";
 
         set src(url: string) {
           asked.push(url);
@@ -74,7 +74,7 @@ describe('useArtworkWarming', () => {
     });
 
     expect(asked).toHaveLength(7);
-    expect(asked.at(-1)).toBe('/second-0.webp');
+    expect(asked.at(-1)).toBe("/second-0.webp");
 
     await act(async () => {
       while (settles.length > 0) {

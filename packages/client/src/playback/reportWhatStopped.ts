@@ -1,10 +1,10 @@
-import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
-import { describeProblemDetails } from '@ValenceClient/playback/describeProblemDetails';
-import type { ProblemFacts } from '@ValenceClient/playback/describeProblemDetails';
-import { reportPlaybackProblem } from '@ValenceClient/playback/reportPlaybackProblem';
-import { PLAYBACK_PROBLEMS } from '@ValenceContracts/schemas/PlaybackProblem';
+import { theBuildInfo } from "@ValenceClient/about/theBuildInfo";
+import { describeProblemDetails } from "@ValenceClient/playback/describeProblemDetails";
+import type { ProblemFacts } from "@ValenceClient/playback/describeProblemDetails";
+import { reportPlaybackProblem } from "@ValenceClient/playback/reportPlaybackProblem";
+import { PLAYBACK_PROBLEMS } from "@ValenceContracts/schemas/PlaybackProblem";
 
-type WhatStopped = Omit<ProblemFacts, 'build'> & { mediaId: string; clientId: string };
+type WhatStopped = Omit<ProblemFacts, "build"> & { mediaId: string; clientId: string };
 
 /**
  * Tells the server's admin what stopped something playing, with the same details the viewer can

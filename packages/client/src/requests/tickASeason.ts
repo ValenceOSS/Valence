@@ -1,6 +1,6 @@
-import { isSeasonHeld } from '@ValenceClient/requests/isSeasonHeld';
-import { theSeasonsTicked } from '@ValenceClient/requests/theSeasonsTicked';
-import type { CatalogueSeason } from '@ValenceContracts/schemas/MediaRequest';
+import { isSeasonHeld } from "@ValenceClient/requests/isSeasonHeld";
+import { theSeasonsTicked } from "@ValenceClient/requests/theSeasonsTicked";
+import type { CatalogueSeason } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Ticks or unticks one season, going back to every season, null, once every regular season the

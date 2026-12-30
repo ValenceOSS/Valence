@@ -1,11 +1,11 @@
-import { join, resolve, sep } from 'node:path';
-import { isUploadableTo } from '@ValenceContracts/functions/isUploadableTo';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import { join, resolve, sep } from "node:path";
+import { isUploadableTo } from "@ValenceContracts/functions/isUploadableTo";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 type UploadPlan =
-  | { kind: 'planned'; destination: string }
-  | { kind: 'badPath' }
-  | { kind: 'refused' };
+  | { kind: "planned"; destination: string }
+  | { kind: "badPath" }
+  | { kind: "refused" };
 
 const LONGEST_NAME = 255;
 
@@ -20,9 +20,9 @@ const MOST_SEGMENTS = 12;
  * @returns Whether it is a plain name.
  */
 const isPlainName = (segment: string): boolean =>
-  segment !== '' &&
+  segment !== "" &&
   segment.length <= LONGEST_NAME &&
-  !segment.startsWith('.') &&
+  !segment.startsWith(".") &&
   !/[\\\0]/.test(segment);
 
 /**
@@ -41,22 +41,22 @@ const isPlainName = (segment: string): boolean =>
  * @returns Where to put it, or why not.
  */
 const planUpload = (root: string, relativePath: string, kind: LibraryKind): UploadPlan => {
-  const segments = relativePath.split('/');
+  const segments = relativePath.split("/");
 
   if (segments.length > MOST_SEGMENTS || !segments.every(isPlainName)) {
-    return { kind: 'badPath' };
+    return { kind: "badPath" };
   }
 
   const inside = resolve(root);
   const destination = resolve(join(inside, ...segments));
 
   if (!destination.startsWith(`${inside}${sep}`)) {
-    return { kind: 'badPath' };
+    return { kind: "badPath" };
   }
 
   return isUploadableTo(kind, relativePath)
-    ? { kind: 'planned', destination }
-    : { kind: 'refused' };
+    ? { kind: "planned", destination }
+    : { kind: "refused" };
 };
 
 export type { UploadPlan };

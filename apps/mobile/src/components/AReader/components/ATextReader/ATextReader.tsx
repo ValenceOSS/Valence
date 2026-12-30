@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   Animated,
   Linking,
@@ -8,57 +8,57 @@ import {
   StyleSheet,
   View,
   useWindowDimensions,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { captureRef } from 'react-native-view-shot';
-import { AMatteCurl } from '@ValenceMobile/components/AMatteCurl/AMatteCurl';
-import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useBookText } from '@ValenceMobile/books/useBookText';
-import { placeOfPage } from '@ValenceClient/books/placeOfPage';
-import { nameOfPart } from '@ValenceCore/books/nameOfPart';
-import { firstToShow } from '@ValenceClient/books/firstToShow';
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { READING_THEMES } from '@ValenceCore/tokens/READING_THEMES';
-import { readingThemeOf } from '@ValenceClient/books/readingThemeOf';
-import { READING_SERIF } from '@ValenceMobile/theme/READING_SERIF';
-import { AReadingLook } from '@ValenceMobile/components/AReader/components/ATextReader/components/AReadingLook/AReadingLook';
-import { PAGE_TURN } from '@ValenceCore/tokens/PAGE_TURN';
-import { isPageSwipe } from '@ValenceCore/functions/isPageSwipe';
-import { turnOfPageSwipe } from '@ValenceCore/functions/turnOfPageSwipe';
-import { bookPlaceIn } from '@ValenceContracts/schemas/Book';
-import { TEXT_LOOK } from '@ValenceClient/books/TEXT_LOOK';
-import { contentsEntryAt } from '@ValenceClient/books/contentsEntryAt';
-import { fractionOfBook } from '@ValenceClient/books/fractionOfBook';
-import { placeInBook } from '@ValenceClient/books/placeInBook';
-import { readBookDocument } from '@ValenceCore/books/readBookDocument';
-import { bookmarkPreviewOf } from '@ValenceClient/books/bookmarkPreviewOf';
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { captureRef } from "react-native-view-shot";
+import { AMatteCurl } from "@ValenceMobile/components/AMatteCurl/AMatteCurl";
+import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useBookText } from "@ValenceMobile/books/useBookText";
+import { placeOfPage } from "@ValenceClient/books/placeOfPage";
+import { nameOfPart } from "@ValenceCore/books/nameOfPart";
+import { firstToShow } from "@ValenceClient/books/firstToShow";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { READING_THEMES } from "@ValenceCore/tokens/READING_THEMES";
+import { readingThemeOf } from "@ValenceClient/books/readingThemeOf";
+import { READING_SERIF } from "@ValenceMobile/theme/READING_SERIF";
+import { AReadingLook } from "@ValenceMobile/components/AReader/components/ATextReader/components/AReadingLook/AReadingLook";
+import { PAGE_TURN } from "@ValenceCore/tokens/PAGE_TURN";
+import { isPageSwipe } from "@ValenceCore/functions/isPageSwipe";
+import { turnOfPageSwipe } from "@ValenceCore/functions/turnOfPageSwipe";
+import { bookPlaceIn } from "@ValenceContracts/schemas/Book";
+import { TEXT_LOOK } from "@ValenceClient/books/TEXT_LOOK";
+import { contentsEntryAt } from "@ValenceClient/books/contentsEntryAt";
+import { fractionOfBook } from "@ValenceClient/books/fractionOfBook";
+import { placeInBook } from "@ValenceClient/books/placeInBook";
+import { readBookDocument } from "@ValenceCore/books/readBookDocument";
+import { bookmarkPreviewOf } from "@ValenceClient/books/bookmarkPreviewOf";
 import {
   TEXT_MARGINS,
   TEXT_SIZES,
   TEXT_SPACINGS,
   readTextPreferences,
   writeTextPreferences,
-} from '@ValenceClient/books/textPreferences';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { AReaderChrome } from '@ValenceMobile/components/AReader/components/AReaderChrome/AReaderChrome';
-import { AReaderSheet } from '@ValenceMobile/components/AReader/components/AReaderSheet/AReaderSheet';
-import { ATextSettings } from '@ValenceMobile/components/AReader/components/ATextReader/components/ATextSettings/ATextSettings';
-import { ATextLook } from '@ValenceMobile/components/AReader/components/ATextReader/components/ATextLook/ATextLook';
-import { TheBookText } from '@ValenceMobile/components/AReader/components/ATextReader/components/TheBookText/TheBookText';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { readableTitle } from '@ValenceCore/books/readableTitle';
-import { Slider } from '@ValenceMobile/components/Slider/Slider';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { readerBarLook } from '@ValenceMobile/components/AReader/readerBarLook';
-import type { ComponentRef } from 'react';
-import type { TextPreferences } from '@ValenceClient/books/textPreferences';
-import type { ATextReaderProps } from './ATextReader.types';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+} from "@ValenceClient/books/textPreferences";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { AReaderChrome } from "@ValenceMobile/components/AReader/components/AReaderChrome/AReaderChrome";
+import { AReaderSheet } from "@ValenceMobile/components/AReader/components/AReaderSheet/AReaderSheet";
+import { ATextSettings } from "@ValenceMobile/components/AReader/components/ATextReader/components/ATextSettings/ATextSettings";
+import { ATextLook } from "@ValenceMobile/components/AReader/components/ATextReader/components/ATextLook/ATextLook";
+import { TheBookText } from "@ValenceMobile/components/AReader/components/ATextReader/components/TheBookText/TheBookText";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { readableTitle } from "@ValenceCore/books/readableTitle";
+import { Slider } from "@ValenceMobile/components/Slider/Slider";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { readerBarLook } from "@ValenceMobile/components/AReader/readerBarLook";
+import type { ComponentRef } from "react";
+import type { TextPreferences } from "@ValenceClient/books/textPreferences";
+import type { ATextReaderProps } from "./ATextReader.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const SLIDER_STEPS = 1000;
 
@@ -115,22 +115,22 @@ const drawn = (): Promise<void> =>
   });
 
 const NAMES: Readonly<Record<string, string>> = {
-  small: t('common.small'),
-  medium: t('common.medium'),
-  large: t('common.large'),
-  larger: t('common.larger'),
-  tight: t('common.tight'),
-  normal: t('common.normal'),
-  loose: t('common.loose'),
-  narrow: t('common.narrow'),
-  wide: t('common.wide'),
-  light: t('common.light'),
-  sepia: t('common.sepia'),
-  dark: t('common.dark'),
+  small: t("common.small"),
+  medium: t("common.medium"),
+  large: t("common.large"),
+  larger: t("common.larger"),
+  tight: t("common.tight"),
+  normal: t("common.normal"),
+  loose: t("common.loose"),
+  narrow: t("common.narrow"),
+  wide: t("common.wide"),
+  light: t("common.light"),
+  sepia: t("common.sepia"),
+  dark: t("common.dark"),
 };
 
 const styles = StyleSheet.create({
-  band: { left: 0, position: 'absolute', right: 0 },
+  band: { left: 0, position: "absolute", right: 0 },
   foot: {
     borderRadius: 20,
     gap: 8,
@@ -138,15 +138,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 10,
   },
-  marker: { justifyContent: 'center', left: 0, position: 'absolute', right: 0 },
-  readings: { flexDirection: 'row', justifyContent: 'space-between' },
+  marker: { justifyContent: "center", left: 0, position: "absolute", right: 0 },
+  readings: { flexDirection: "row", justifyContent: "space-between" },
   leaf: { shadowOffset: { height: 0, width: 4 }, shadowRadius: 12 },
   waiting: {
-    alignItems: 'center',
+    alignItems: "center",
     bottom: 0,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
@@ -230,8 +230,8 @@ const ATextReader = ({
     key: string;
     part: number;
     pictures: readonly string[];
-  }>({ key: '', part: -1, pictures: [] });
-  const captured = useRef<{ key: string; pictures: string[] }>({ key: '', pictures: [] });
+  }>({ key: "", part: -1, pictures: [] });
+  const captured = useRef<{ key: string; pictures: string[] }>({ key: "", pictures: [] });
   const [drawing, setDrawing] = useState<number | null>(null);
   const capturing = useRef({ page: 0, step: 0, pages: 0 });
   const lastTouched = useRef(0);
@@ -349,7 +349,7 @@ const ATextReader = ({
   }
 
   useEffect(() => {
-    void theCookiesThisPhoneHolds(onThisServer('/')).then(setCookie);
+    void theCookiesThisPhoneHolds(onThisServer("/")).then(setCookie);
   }, []);
 
   const document = useQuery({
@@ -405,34 +405,34 @@ const ATextReader = ({
     ? placeName
     : isNative
       ? laid === null
-        ? ''
+        ? ""
         : laid.isFinal
-          ? t('phone.aReader.aPageReader.pageValueOfCount', {
+          ? t("phone.aReader.aPageReader.pageValueOfCount", {
               value: (page + 1).toString(),
               count: laid.count.toString(),
             })
-          : t('common.pageValue', { value: (page + 1).toString() })
+          : t("common.pageValue", { value: (page + 1).toString() })
       : isLaidOut
-        ? t('phone.aReader.aPageReader.pageValueOfCount', {
+        ? t("phone.aReader.aPageReader.pageValueOfCount", {
             value: ((drawing ?? page) + 1).toString(),
             count: pages.toString(),
           })
-        : '';
+        : "";
 
   useEffect(() => {
     if (landing === null || tall === 0 || shown === 0 || nodes.length === 0) {
       return;
     }
 
-    const anchorAt = 'anchor' in landing ? anchors.get(landing.anchor) : undefined;
+    const anchorAt = "anchor" in landing ? anchors.get(landing.anchor) : undefined;
 
-    if ('anchor' in landing && anchorAt === undefined) {
+    if ("anchor" in landing && anchorAt === undefined) {
       return;
     }
 
     const to =
       anchorAt === undefined
-        ? Math.min(Math.floor(('within' in landing ? landing.within : 0) * pages), pages - 1)
+        ? Math.min(Math.floor(("within" in landing ? landing.within : 0) * pages), pages - 1)
         : Math.min(Math.floor(anchorAt / step), pages - 1);
 
     scrolling.current?.scrollTo({ y: to * step, animated: false });
@@ -448,14 +448,14 @@ const ATextReader = ({
     const at = shownParts.find((one) => one >= aim.part) ?? shownParts.at(-1) ?? 0;
     const box = longLaid.get(at);
     const anchored =
-      'anchor' in aim.at
+      "anchor" in aim.at
         ? longAnchors.current.get(`${aim.part.toString()}#${aim.at.anchor}`)
         : undefined;
     const y =
       box === undefined
         ? 0
         : box.top +
-          (anchored ?? ('within' in aim.at && at === aim.part ? aim.at.within * box.height : 0));
+          (anchored ?? ("within" in aim.at && at === aim.part ? aim.at.within * box.height : 0));
 
     long.current?.scrollTo({ y, animated: false });
     longYNow.current = y;
@@ -471,10 +471,10 @@ const ATextReader = ({
     const start = laid.starts[aim.part] ?? 0;
     const inPart = Math.max((laid.starts[aim.part + 1] ?? laid.count) - start, 1);
     const anchored =
-      'anchor' in aim.at ? laid.anchors[`${aim.part.toString()}#${aim.at.anchor}`] : undefined;
+      "anchor" in aim.at ? laid.anchors[`${aim.part.toString()}#${aim.at.anchor}`] : undefined;
     const to =
       anchored ??
-      start + Math.min(Math.floor(('within' in aim.at ? aim.at.within : 0) * inPart), inPart - 1);
+      start + Math.min(Math.floor(("within" in aim.at ? aim.at.within : 0) * inPart), inPart - 1);
 
     setPage(Math.min(Math.max(to, 0), Math.max(laid.count - 1, 0)));
     setAim(null);
@@ -496,7 +496,7 @@ const ATextReader = ({
     width,
     shown,
     pages,
-  ].join(':');
+  ].join(":");
 
   useLayoutEffect(() => {
     capturing.current = { page, step, pages };
@@ -512,12 +512,12 @@ const ATextReader = ({
     const { page: from, step: by, pages: count } = capturing.current;
 
     if (captured.current.key !== leafKey) {
-      captured.current = { key: leafKey, pictures: Array.from({ length: count }, () => '') };
+      captured.current = { key: leafKey, pictures: Array.from({ length: count }, () => "") };
     }
 
     const kept = captured.current;
     const wanted = Array.from({ length: AHEAD + BEHIND + 1 }, (_, at) => from - BEHIND + at)
-      .filter((at) => at >= 0 && at < count && (kept.pictures[at] ?? '') === '')
+      .filter((at) => at >= 0 && at < count && (kept.pictures[at] ?? "") === "")
       .sort((one, other) => Math.abs(one - from) - Math.abs(other - from));
 
     if (wanted.length === 0) {
@@ -548,12 +548,12 @@ const ATextReader = ({
         }
 
         kept.pictures[at] = await captureRef(pageArea, {
-          format: 'jpg',
+          format: "jpg",
           quality: 0.9,
-          result: 'tmpfile',
+          result: "tmpfile",
         })
-          .then((address) => (address.startsWith('file:') ? address : `file://${address}`))
-          .catch(() => '');
+          .then((address) => (address.startsWith("file:") ? address : `file://${address}`))
+          .catch(() => "");
 
         if (isGone()) {
           return;
@@ -572,7 +572,7 @@ const ATextReader = ({
     };
   }, [isNative, isLong, isLaidOut, leafKey, page, part]);
 
-  const curls = !isStill && leaves.part === part && (leaves.pictures[page] ?? '') !== '';
+  const curls = !isStill && leaves.part === part && (leaves.pictures[page] ?? "") !== "";
   const shownFrom = opened === null ? null : firstToShow(whole.parts, opened);
   const typeset = useMemo(() => {
     if (cookie === undefined || opened === null || (!isWholeRead && shownFrom === null)) {
@@ -616,9 +616,9 @@ const ATextReader = ({
     italic: colours.isBold ? READING_SERIF.boldItalic : READING_SERIF.italic,
     boldItalic: READING_SERIF.boldItalic,
     chrome: FONTS.sans.medium,
-    footer: t('phone.aReader.aPageReader.pageValueOfCount', {
-      value: '{value}',
-      count: '{count}',
+    footer: t("phone.aReader.aPageReader.pageValueOfCount", {
+      value: "{value}",
+      count: "{count}",
     }),
     isJustified: true,
   };
@@ -722,10 +722,10 @@ const ATextReader = ({
     });
   };
 
-  const [latest] = useState(() => new Map<'turn', (by: 1 | -1) => void>());
+  const [latest] = useState(() => new Map<"turn", (by: 1 | -1) => void>());
 
   useLayoutEffect(() => {
-    latest.set('turn', turn);
+    latest.set("turn", turn);
   });
 
   const [swiping] = useState(() =>
@@ -735,7 +735,7 @@ const ATextReader = ({
         const swiped = turnOfPageSwipe(gesture.dx, gesture.vx);
 
         if (swiped !== 0) {
-          latest.get('turn')?.(swiped < 0 ? 1 : -1);
+          latest.get("turn")?.(swiped < 0 ? 1 : -1);
         }
       },
     }),
@@ -759,15 +759,15 @@ const ATextReader = ({
     }
   };
 
-  const [links] = useState(() => new Map<'follow', (href: string) => void>());
+  const [links] = useState(() => new Map<"follow", (href: string) => void>());
 
   useLayoutEffect(() => {
-    links.set('follow', follow);
+    links.set("follow", follow);
   });
 
   const followLink = useCallback(
     (href: string) => {
-      links.get('follow')?.(href);
+      links.get("follow")?.(href);
     },
     [links],
   );
@@ -833,7 +833,7 @@ const ATextReader = ({
                 }
 
                 const within = isWhole ? (startHere?.within ?? 0) : through;
-                const source = isWhole ? (wholeBlocks[part] ?? []) : (document.data ?? '');
+                const source = isWhole ? (wholeBlocks[part] ?? []) : (document.data ?? "");
 
                 marks.onMark({
                   pageNumber: null,
@@ -852,7 +852,7 @@ const ATextReader = ({
       footer={
         <View style={[styles.foot, readerBarLook(colours.paper, colours.ink, colours.isDark)]}>
           <Slider
-            label={t('phone.aReader.aTextReader.goToAPlaceInThe')}
+            label={t("phone.aReader.aTextReader.goToAPlaceInThe")}
             value={
               isNative && laid?.isFinal === true
                 ? Math.round((page / Math.max(laid.count - 1, 1)) * SLIDER_STEPS)
@@ -879,7 +879,7 @@ const ATextReader = ({
               {pageOfPages}
             </Words>
             <Words size="small" colour={withAlpha(colours.ink, 0.6)}>
-              {t('common.percentRead', { percent: Math.round(fraction * 100).toString() })}
+              {t("common.percentRead", { percent: Math.round(fraction * 100).toString() })}
             </Words>
           </View>
         </View>
@@ -887,7 +887,7 @@ const ATextReader = ({
     >
       {contents.isError || document.isError || whole.isFailed ? (
         <View style={[styles.whole, { padding: 24, paddingTop: topRoom }]}>
-          <Words colour={colours.ink}>{t('common.thatBookCouldNotBeRead')}</Words>
+          <Words colour={colours.ink}>{t("common.thatBookCouldNotBeRead")}</Words>
         </View>
       ) : isLong ? (
         <ScrollView
@@ -945,7 +945,7 @@ const ATextReader = ({
                   tone="bare"
                   holdsStill
                   label={
-                    isShowingChrome ? t('common.hideTheControls') : t('common.showTheControls')
+                    isShowingChrome ? t("common.hideTheControls") : t("common.showTheControls")
                   }
                   onPress={() => {
                     setIsShowingChrome((was) => !was);
@@ -975,7 +975,7 @@ const ATextReader = ({
                 onChapter(next.id);
               }}
             >
-              {t('phone.aReader.aTextReader.onToTitle', { title: next.title })}
+              {t("phone.aReader.aTextReader.onToTitle", { title: next.title })}
             </Button>
           ) : null}
         </ScrollView>
@@ -1090,7 +1090,7 @@ const ATextReader = ({
                     tone="bare"
                     holdsStill
                     label={
-                      isShowingChrome ? t('common.hideTheControls') : t('common.showTheControls')
+                      isShowingChrome ? t("common.hideTheControls") : t("common.showTheControls")
                     }
                     onPress={({ x }) => {
                       const across =
@@ -1124,7 +1124,7 @@ const ATextReader = ({
                       onChapter(next.id);
                     }}
                   >
-                    {t('phone.aReader.aTextReader.onToTitle', { title: next.title })}
+                    {t("phone.aReader.aTextReader.onToTitle", { title: next.title })}
                   </Button>
                 ) : null}
               </ScrollView>
@@ -1265,7 +1265,7 @@ const ATextReader = ({
             }}
           />
         }
-        placesAre={t('common.contents')}
+        placesAre={t("common.contents")}
         places={entries.map((entry, at) => ({
           id: at.toString(),
           label: entry.title,
@@ -1293,6 +1293,6 @@ const ATextReader = ({
   );
 };
 
-ATextReader.displayName = 'ATextReader';
+ATextReader.displayName = "ATextReader";
 
 export { ATextReader };

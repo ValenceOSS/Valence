@@ -5,6 +5,6 @@
  * @param id - A UUID.
  * @returns The identifier as Jellyfin writes one.
  */
-const jellyfinIdOf = (id: string): string => id.replaceAll('-', '').toLowerCase();
+const jellyfinIdOf = (id: string): string => id.replaceAll("-", "").toLowerCase();
 
 export { jellyfinIdOf };

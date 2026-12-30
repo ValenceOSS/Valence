@@ -1,4 +1,4 @@
-import { getFreeDiskStorageAsync, getTotalDiskCapacityAsync } from 'expo-file-system/legacy';
+import { getFreeDiskStorageAsync, getTotalDiskCapacityAsync } from "expo-file-system/legacy";
 
 /**
  * How big this phone's storage is and how much of it is free.

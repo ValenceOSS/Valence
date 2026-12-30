@@ -1,5 +1,5 @@
-import { OpenAPIHono } from '@hono/zod-openapi';
-import { describe, expect, it } from 'vitest';
+import { OpenAPIHono } from "@hono/zod-openapi";
+import { describe, expect, it } from "vitest";
 import {
   addPlaylistEntriesRoute,
   castTrackRoute,
@@ -30,7 +30,7 @@ import {
   streamTrackRoute,
   unfollowArtistRoute,
   updatePlaylistRoute,
-} from './MusicRoute';
+} from "./MusicRoute";
 
 const MUSIC_ROUTES = [
   addPlaylistEntriesRoute,
@@ -64,8 +64,8 @@ const MUSIC_ROUTES = [
   updatePlaylistRoute,
 ];
 
-describe('MusicRoute', () => {
-  it('describes every music route in the API reference, which is built from them all', () => {
+describe("MusicRoute", () => {
+  it("describes every music route in the API reference, which is built from them all", () => {
     const app = new OpenAPIHono();
 
     for (const route of MUSIC_ROUTES) {
@@ -73,12 +73,12 @@ describe('MusicRoute', () => {
     }
 
     const document = app.getOpenAPI31Document({
-      openapi: '3.1.0',
-      info: { title: 'Valence API', version: '1' },
+      openapi: "3.1.0",
+      info: { title: "Valence API", version: "1" },
     });
 
-    expect(Object.keys(document.paths ?? {})).toContain('/api/music/devices');
-    expect(Object.keys(document.paths ?? {})).toContain('/api/music/cast/{ticket}');
-    expect(JSON.stringify(document.components?.schemas?.MusicDeviceList)).toContain('phone');
+    expect(Object.keys(document.paths ?? {})).toContain("/api/music/devices");
+    expect(Object.keys(document.paths ?? {})).toContain("/api/music/cast/{ticket}");
+    expect(JSON.stringify(document.components?.schemas?.MusicDeviceList)).toContain("phone");
   });
 });

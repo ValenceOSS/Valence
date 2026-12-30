@@ -1,4 +1,4 @@
-import type { ButtonVariant } from '@ValenceLabs/core/components/Button/Button.types';
+import type { ButtonVariant } from "@ValenceLabs/core/components/Button/Button.types";
 
 type FilterOption = {
   id: string;
@@ -20,9 +20,9 @@ type FilterMenuProps = {
   clearLabel?: string | undefined;
   countLabel?: ((count: number) => string) | undefined;
   showsWords?: boolean | undefined;
-  size?: 'xs' | 'sm' | 'md' | undefined;
+  size?: "xs" | "sm" | "md" | undefined;
   variant?: ButtonVariant | undefined;
-  shape?: 'rounded' | 'pill' | undefined;
+  shape?: "rounded" | "pill" | undefined;
 };
 
 export type { FilterGroup, FilterMenuProps, FilterOption };

@@ -1,10 +1,10 @@
-const ICON = 'assets/valence-icon.icon';
+const ICON = "assets/valence-icon.icon";
 
-const DEV_ICON = 'assets/valence-icon-dev.icon';
+const DEV_ICON = "assets/valence-icon-dev.icon";
 
-const LOGO = 'assets/valence-logo.svg';
+const LOGO = "assets/valence-logo.svg";
 
-const LAYERS = ['top', 'middle', 'base'] as const;
+const LAYERS = ["top", "middle", "base"] as const;
 
 const MAC_ICON_MARGIN = 100;
 
@@ -16,22 +16,22 @@ const ANDROID_ICON_LOGO_SHARE = 0.4;
 
 const ANDROID_FOREGROUND_LOGO_SHARE = 0.31;
 
-type BannerLayers = 'both' | 'logo' | 'background';
+type BannerLayers = "both" | "logo" | "background";
 
 type BrandOutput =
-  | { kind: 'copy'; from: string; to: string }
-  | { kind: 'mark'; from: string; to: string; width: number; height: number }
+  | { kind: "copy"; from: string; to: string }
+  | { kind: "mark"; from: string; to: string; width: number; height: number }
   | {
-      kind: 'icon';
+      kind: "icon";
       from: string;
       to: string;
       pixels: number;
       margin: number;
-      rendition?: 'Default' | 'Dark';
+      rendition?: "Default" | "Dark";
     }
-  | { kind: 'roundIcon'; from: string; to: string; pixels: number; rendition: 'Default' | 'Dark' }
+  | { kind: "roundIcon"; from: string; to: string; pixels: number; rendition: "Default" | "Dark" }
   | {
-      kind: 'banner';
+      kind: "banner";
       from: string;
       to: string;
       width: number;
@@ -64,12 +64,12 @@ const planBrandOutputs = (): BrandOutput[] => {
     width: number,
     height: number,
     logoShare: number,
-    layers: BannerLayers = 'both',
-  ): BrandOutput => ({ kind: 'banner', from: ICON, to, width, height, logoShare, layers });
+    layers: BannerLayers = "both",
+  ): BrandOutput => ({ kind: "banner", from: ICON, to, width, height, logoShare, layers });
   const tv = (name: string, width: number, height: number, logoShare: number): BrandOutput =>
     banner(`apps/tv/assets/tv-icons/${name}.png`, width, height, logoShare);
   const mark = (to: string, width: number, height: number): BrandOutput => ({
-    kind: 'mark',
+    kind: "mark",
     from: LOGO,
     to,
     width,
@@ -77,134 +77,134 @@ const planBrandOutputs = (): BrandOutput[] => {
   });
 
   return [
-    ...['web', 'desktop', 'docs', 'landing', 'metrics'].map((app): BrandOutput => ({
-      kind: 'copy',
+    ...["web", "desktop", "docs", "landing", "metrics"].map((app): BrandOutput => ({
+      kind: "copy",
       from: LOGO,
       to: `apps/${app}/public/valence-logo.svg`,
     })),
-    { kind: 'copy', from: LOGO, to: 'packages/ui/src/assets/brands/valence.svg' },
-    ...['web', 'docs', 'landing', 'metrics'].map((app): BrandOutput => ({
-      kind: 'icon',
+    { kind: "copy", from: LOGO, to: "packages/ui/src/assets/brands/valence.svg" },
+    ...["web", "docs", "landing", "metrics"].map((app): BrandOutput => ({
+      kind: "icon",
       from: ICON,
       to: `apps/${app}/public/icon.png`,
       pixels: 256,
       margin: 0,
     })),
-    { kind: 'icon', from: ICON, to: 'apps/web/public/icon-192.png', pixels: 192, margin: 0 },
+    { kind: "icon", from: ICON, to: "apps/web/public/icon-192.png", pixels: 192, margin: 0 },
     {
-      kind: 'icon',
+      kind: "icon",
       from: ICON,
-      to: 'apps/landing/public/valence-icon.png',
+      to: "apps/landing/public/valence-icon.png",
       pixels: 256,
       margin: 0,
     },
-    { kind: 'icon', from: ICON, to: 'assets/valence-icon.png', pixels: 256, margin: 0 },
+    { kind: "icon", from: ICON, to: "assets/valence-icon.png", pixels: 256, margin: 0 },
     {
-      kind: 'icon',
+      kind: "icon",
       from: ICON,
-      to: 'packages/ui/src/assets/discord/valence-desktop.png',
+      to: "packages/ui/src/assets/discord/valence-desktop.png",
       pixels: 512,
       margin: 0,
     },
     {
-      kind: 'icon',
+      kind: "icon",
       from: ICON,
-      to: 'packages/ui/src/assets/discord/valence-desktop-dark.png',
+      to: "packages/ui/src/assets/discord/valence-desktop-dark.png",
       pixels: 512,
       margin: 0,
-      rendition: 'Dark',
+      rendition: "Dark",
     },
     {
-      kind: 'icon',
+      kind: "icon",
       from: DEV_ICON,
-      to: 'packages/ui/src/assets/discord/valence-desktop-dev.png',
+      to: "packages/ui/src/assets/discord/valence-desktop-dev.png",
       pixels: 512,
       margin: 0,
     },
     {
-      kind: 'icon',
+      kind: "icon",
       from: DEV_ICON,
-      to: 'packages/ui/src/assets/discord/valence-desktop-dev-dark.png',
+      to: "packages/ui/src/assets/discord/valence-desktop-dev-dark.png",
       pixels: 512,
       margin: 0,
-      rendition: 'Dark',
+      rendition: "Dark",
     },
-    { kind: 'copy', from: ICON, to: 'apps/desktop/build/icon.icon' },
-    { kind: 'icon', from: ICON, to: 'apps/desktop/build/icon.png', pixels: 1024, margin: 0 },
+    { kind: "copy", from: ICON, to: "apps/desktop/build/icon.icon" },
+    { kind: "icon", from: ICON, to: "apps/desktop/build/icon.png", pixels: 1024, margin: 0 },
     {
-      kind: 'roundIcon',
+      kind: "roundIcon",
       from: ICON,
-      to: 'apps/desktop/build/icon-win.png',
+      to: "apps/desktop/build/icon-win.png",
       pixels: 1024,
-      rendition: 'Default',
+      rendition: "Default",
     },
     {
-      kind: 'roundIcon',
+      kind: "roundIcon",
       from: ICON,
-      to: 'apps/desktop/build/icon-win-dark.png',
+      to: "apps/desktop/build/icon-win-dark.png",
       pixels: 1024,
-      rendition: 'Dark',
+      rendition: "Dark",
     },
     {
-      kind: 'icon',
+      kind: "icon",
       from: DEV_ICON,
-      to: 'apps/desktop/build/icon-dev.png',
+      to: "apps/desktop/build/icon-dev.png",
       pixels: 1024,
       margin: MAC_ICON_MARGIN,
     },
-    mark('apps/mobile/src/assets/valence-mark.png', 30, 28),
-    mark('apps/mobile/src/assets/valence-mark@2x.png', 59, 56),
-    mark('apps/mobile/src/assets/valence-mark@3x.png', 89, 84),
-    mark('apps/tv/src/assets/valence-mark.png', 972, 916),
-    mark('apps/tv/assets/launch/launch-mark.png', 57, 54),
-    mark('apps/tv/assets/launch/launch-mark@2x.png', 114, 108),
+    mark("apps/mobile/src/assets/valence-mark.png", 30, 28),
+    mark("apps/mobile/src/assets/valence-mark@2x.png", 59, 56),
+    mark("apps/mobile/src/assets/valence-mark@3x.png", 89, 84),
+    mark("apps/tv/src/assets/valence-mark.png", 972, 916),
+    mark("apps/tv/assets/launch/launch-mark.png", 57, 54),
+    mark("apps/tv/assets/launch/launch-mark@2x.png", 114, 108),
     ...LAYERS.flatMap((layer): BrandOutput[] => [
-      ...['web', 'desktop', 'docs', 'landing', 'metrics'].map((app): BrandOutput => ({
-        kind: 'copy',
+      ...["web", "desktop", "docs", "landing", "metrics"].map((app): BrandOutput => ({
+        kind: "copy",
         from: `assets/valence-layers-${layer}.svg`,
         to: `apps/${app}/public/valence-layers-${layer}.svg`,
       })),
       {
-        kind: 'mark',
+        kind: "mark",
         from: `assets/valence-layers-${layer}.svg`,
         to: `apps/mobile/src/assets/valence-layer-${layer}.png`,
         width: 318,
         height: 300,
       },
       {
-        kind: 'mark',
+        kind: "mark",
         from: `assets/valence-layers-${layer}.svg`,
         to: `apps/tv/src/assets/valence-layer-${layer}.png`,
         width: 972,
         height: 916,
       },
     ]),
-    tv('icon', 1280, 768, APP_ICON_LOGO_SHARE),
-    tv('iconSmall', 400, 240, APP_ICON_LOGO_SHARE),
-    tv('iconSmall2x', 800, 480, APP_ICON_LOGO_SHARE),
-    tv('topShelf', 1920, 720, TOP_SHELF_LOGO_SHARE),
-    tv('topShelf2x', 3840, 1440, TOP_SHELF_LOGO_SHARE),
-    tv('topShelfWide', 2320, 720, TOP_SHELF_LOGO_SHARE),
-    tv('topShelfWide2x', 4640, 1440, TOP_SHELF_LOGO_SHARE),
-    banner('apps/tv/assets/android-tv/banner.png', 640, 360, APP_ICON_LOGO_SHARE),
+    tv("icon", 1280, 768, APP_ICON_LOGO_SHARE),
+    tv("iconSmall", 400, 240, APP_ICON_LOGO_SHARE),
+    tv("iconSmall2x", 800, 480, APP_ICON_LOGO_SHARE),
+    tv("topShelf", 1920, 720, TOP_SHELF_LOGO_SHARE),
+    tv("topShelf2x", 3840, 1440, TOP_SHELF_LOGO_SHARE),
+    tv("topShelfWide", 2320, 720, TOP_SHELF_LOGO_SHARE),
+    tv("topShelfWide2x", 4640, 1440, TOP_SHELF_LOGO_SHARE),
+    banner("apps/tv/assets/android-tv/banner.png", 640, 360, APP_ICON_LOGO_SHARE),
     {
-      kind: 'icon',
+      kind: "icon",
       from: ICON,
-      to: 'apps/kodi/plugin.video.valence/resources/icon.png',
+      to: "apps/kodi/plugin.video.valence/resources/icon.png",
       pixels: 512,
       margin: 0,
     },
-    banner('apps/kodi/plugin.video.valence/resources/fanart.png', 1920, 1080, TOP_SHELF_LOGO_SHARE),
-    banner('apps/tv/assets/android-tv/icon.png', 512, 512, ANDROID_ICON_LOGO_SHARE),
-    banner('apps/mobile/assets/icon/android-icon.png', 1024, 1024, ANDROID_ICON_LOGO_SHARE),
+    banner("apps/kodi/plugin.video.valence/resources/fanart.png", 1920, 1080, TOP_SHELF_LOGO_SHARE),
+    banner("apps/tv/assets/android-tv/icon.png", 512, 512, ANDROID_ICON_LOGO_SHARE),
+    banner("apps/mobile/assets/icon/android-icon.png", 1024, 1024, ANDROID_ICON_LOGO_SHARE),
     banner(
-      'apps/mobile/assets/icon/android-icon-foreground.png',
+      "apps/mobile/assets/icon/android-icon-foreground.png",
       1024,
       1024,
       ANDROID_FOREGROUND_LOGO_SHARE,
-      'logo',
+      "logo",
     ),
-    banner('apps/mobile/assets/icon/android-icon-background.png', 1024, 1024, 0, 'background'),
+    banner("apps/mobile/assets/icon/android-icon-background.png", 1024, 1024, 0, "background"),
   ];
 };
 

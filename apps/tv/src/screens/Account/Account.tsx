@@ -1,5 +1,5 @@
-import { memo, useEffect, useRef, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { memo, useEffect, useRef, useState } from "react";
+import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
 import {
   CalendarDays,
   ChartBar,
@@ -12,61 +12,61 @@ import {
   Play,
   Server,
   Users,
-} from '@keyline-icons/react-native';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useSettled } from '@ValenceClient/timing/useSettled';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { changeLanguage } from '@ValenceClient/language/changeLanguage';
-import { chosenLanguageHere } from '@ValenceClient/language/chosenLanguageHere';
-import { SAME_AS_THE_DEVICE } from '@ValenceClient/language/SAME_AS_THE_DEVICE';
-import { useHomePageChoices } from '@ValenceClient/home/useHomePageChoices';
-import { usePluginThemeChoice } from '@ValenceClient/plugins/usePluginThemeChoice';
-import { switchProfile } from '@ValenceClient/profiles/switchProfile';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { requestsOfMine } from '@ValenceClient/requests/requestsOfMine';
-import { useMe } from '@ValenceClient/requests/useMe';
-import { forgetWhatWasRead } from '@ValenceClient/session/forgetWhatWasRead';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { describeThisBuild } from '@ValenceTv/about/describeThisBuild';
-import { EdgeFade } from '@ValenceTv/components/EdgeFade/EdgeFade';
-import { Face } from '@ValenceTv/components/Face/Face';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { SettingGroup } from '@ValenceTv/components/SettingGroup/SettingGroup';
-import { SettingRow } from '@ValenceTv/components/SettingRow/SettingRow';
-import { WayInBackdrop } from '@ValenceTv/components/WayInBackdrop/WayInBackdrop';
-import { giveFocusTo } from '@ValenceTv/navigation/giveFocusTo';
-import { useHandOff } from '@ValenceTv/navigation/useHandOff';
-import { canChangeServer } from '@ValenceTv/platform/canChangeServer';
-import { toTheDesktopLayout } from '@ValenceTv/platform/toTheDesktopLayout';
-import { useMayRequest } from '@ValenceTv/requests/useMayRequest';
-import { CoversTheBar } from '@ValenceTv/screens/Account/CoversTheBar';
-import { HoldsThePane } from '@ValenceTv/screens/Account/HoldsThePane';
-import { ShowsThePane } from '@ValenceTv/screens/Account/ShowsThePane';
-import { ActionPreview } from '@ValenceTv/screens/Account/components/ActionPreview/ActionPreview';
-import type { ActionPreviewProps } from '@ValenceTv/screens/Account/components/ActionPreview/ActionPreview.types';
-import { ACCOUNT_LAYOUT } from '@ValenceTv/screens/Account/ACCOUNT_LAYOUT';
-import type { AccountPageId } from '@ValenceTv/screens/Account/AccountPageId';
-import { CalendarPage } from '@ValenceTv/screens/Account/components/CalendarPage/CalendarPage';
-import { AppearancePage } from '@ValenceTv/screens/Account/components/AppearancePage/AppearancePage';
-import { ClosesOnMenu } from '@ValenceTv/screens/Account/components/ClosesOnMenu/ClosesOnMenu';
-import { HistoryPage } from '@ValenceTv/screens/Account/components/HistoryPage/HistoryPage';
-import { HomeChoicesPage } from '@ValenceTv/screens/Account/components/HomeChoicesPage/HomeChoicesPage';
-import { PlaybackPage } from '@ValenceTv/screens/Account/components/PlaybackPage/PlaybackPage';
-import { RequestsPage } from '@ValenceTv/screens/Account/components/RequestsPage/RequestsPage';
-import { StatisticsPage } from '@ValenceTv/screens/Account/components/StatisticsPage/StatisticsPage';
-import { signOutHere } from '@ValenceTv/session/signOutHere';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { UNDER_THE_BAR } from '@ValenceTv/theme/UNDER_THE_BAR';
-import { layOutFor } from '@ValenceNative/language/layOutFor';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
-import type { AccountProps } from './Account.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react-native";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useSettled } from "@ValenceClient/timing/useSettled";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { changeLanguage } from "@ValenceClient/language/changeLanguage";
+import { chosenLanguageHere } from "@ValenceClient/language/chosenLanguageHere";
+import { SAME_AS_THE_DEVICE } from "@ValenceClient/language/SAME_AS_THE_DEVICE";
+import { useHomePageChoices } from "@ValenceClient/home/useHomePageChoices";
+import { usePluginThemeChoice } from "@ValenceClient/plugins/usePluginThemeChoice";
+import { switchProfile } from "@ValenceClient/profiles/switchProfile";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
+import { aboutQueries } from "@ValenceClient/query/aboutQueries";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { requestsOfMine } from "@ValenceClient/requests/requestsOfMine";
+import { useMe } from "@ValenceClient/requests/useMe";
+import { forgetWhatWasRead } from "@ValenceClient/session/forgetWhatWasRead";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { describeThisBuild } from "@ValenceTv/about/describeThisBuild";
+import { EdgeFade } from "@ValenceTv/components/EdgeFade/EdgeFade";
+import { Face } from "@ValenceTv/components/Face/Face";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { SettingGroup } from "@ValenceTv/components/SettingGroup/SettingGroup";
+import { SettingRow } from "@ValenceTv/components/SettingRow/SettingRow";
+import { WayInBackdrop } from "@ValenceTv/components/WayInBackdrop/WayInBackdrop";
+import { giveFocusTo } from "@ValenceTv/navigation/giveFocusTo";
+import { useHandOff } from "@ValenceTv/navigation/useHandOff";
+import { canChangeServer } from "@ValenceTv/platform/canChangeServer";
+import { toTheDesktopLayout } from "@ValenceTv/platform/toTheDesktopLayout";
+import { useMayRequest } from "@ValenceTv/requests/useMayRequest";
+import { CoversTheBar } from "@ValenceTv/screens/Account/CoversTheBar";
+import { HoldsThePane } from "@ValenceTv/screens/Account/HoldsThePane";
+import { ShowsThePane } from "@ValenceTv/screens/Account/ShowsThePane";
+import { ActionPreview } from "@ValenceTv/screens/Account/components/ActionPreview/ActionPreview";
+import type { ActionPreviewProps } from "@ValenceTv/screens/Account/components/ActionPreview/ActionPreview.types";
+import { ACCOUNT_LAYOUT } from "@ValenceTv/screens/Account/ACCOUNT_LAYOUT";
+import type { AccountPageId } from "@ValenceTv/screens/Account/AccountPageId";
+import { CalendarPage } from "@ValenceTv/screens/Account/components/CalendarPage/CalendarPage";
+import { AppearancePage } from "@ValenceTv/screens/Account/components/AppearancePage/AppearancePage";
+import { ClosesOnMenu } from "@ValenceTv/screens/Account/components/ClosesOnMenu/ClosesOnMenu";
+import { HistoryPage } from "@ValenceTv/screens/Account/components/HistoryPage/HistoryPage";
+import { HomeChoicesPage } from "@ValenceTv/screens/Account/components/HomeChoicesPage/HomeChoicesPage";
+import { PlaybackPage } from "@ValenceTv/screens/Account/components/PlaybackPage/PlaybackPage";
+import { RequestsPage } from "@ValenceTv/screens/Account/components/RequestsPage/RequestsPage";
+import { StatisticsPage } from "@ValenceTv/screens/Account/components/StatisticsPage/StatisticsPage";
+import { signOutHere } from "@ValenceTv/session/signOutHere";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { UNDER_THE_BAR } from "@ValenceTv/theme/UNDER_THE_BAR";
+import { layOutFor } from "@ValenceNative/language/layOutFor";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
+import type { AccountProps } from "./Account.types";
+import { t } from "@ValenceI18n/t";
 
 const FACE = 200;
 
@@ -117,18 +117,18 @@ const AccountPage = ({
   onCoverTheBar,
   isShown,
 }: AccountProps) => {
-  const upToBar = useHandOff('up', upTo);
+  const upToBar = useHandOff("up", upTo);
   const cache = useQueryClient();
   const profile = useQuery(profileQueries.watching()).data ?? null;
   const server = useQuery(aboutQueries.server());
   const mayRequest = useMayRequest();
-  const mayChangeSettings = useWatchingMay('mayChangeSettings');
+  const mayChangeSettings = useWatchingMay("mayChangeSettings");
   const isKids = useIsWatchingKids();
   const { isDemo } = useWhatIMayDo();
   const toDesktop = toTheDesktopLayout();
   const household = useQuery(profileQueries.list());
   const canSwitch =
-    useServerHas('profiles.chosenPerSession') === true &&
+    useServerHas("profiles.chosenPerSession") === true &&
     (household.data?.profiles.length ?? 0) > 1;
   const me = useMe();
   const requests = useQuery({ ...requestsQueries.mediaRequests(), enabled: mayRequest && isShown });
@@ -137,7 +137,7 @@ const AccountPage = ({
   const [themeOpenedIn] = useState(choice);
   const [language, setLanguage] = useState(() => chosenLanguageHere() ?? SAME_AS_THE_DEVICE);
   const [isTurningNextTime, setIsTurningNextTime] = useState(false);
-  const [chosen, setChosen] = useState<AccountPageId | 'nothing' | null>(null);
+  const [chosen, setChosen] = useState<AccountPageId | "nothing" | null>(null);
   const [isInPage, setIsInPage] = useState(false);
   const [built, setBuilt] = useState<AccountPageId[]>([]);
   const [action, setAction] = useState<ActionPreviewProps | null>(null);
@@ -146,23 +146,23 @@ const AccountPage = ({
   const panes = useRef(new Map<AccountPageId, View>());
   const focusedAt = useRef(0);
   const home = useHomePageChoices();
-  const hasSeasonalRows = useServerHas('library.seasonalFilms') === true;
+  const hasSeasonalRows = useServerHas("library.seasonalFilms") === true;
   const hasHomePage =
     home.isUnreadable ||
     (home.preferences !== null && (home.libraries.length > 0 || home.genres.length > 0)) ||
     (hasSeasonalRows && profile !== null);
 
   const listed: AccountPageId[] = [
-    ...(mayRequest ? ['requests' as const] : []),
-    ...(mayRequest && !isKids ? ['calendar' as const] : []),
-    'history',
-    'statistics',
-    ...(mayChangeSettings ? (['appearance', 'playback'] as const) : []),
-    ...(mayChangeSettings && hasHomePage ? ['homePage' as const] : []),
+    ...(mayRequest ? ["requests" as const] : []),
+    ...(mayRequest && !isKids ? ["calendar" as const] : []),
+    "history",
+    "statistics",
+    ...(mayChangeSettings ? (["appearance", "playback"] as const) : []),
+    ...(mayChangeSettings && hasHomePage ? ["homePage" as const] : []),
   ];
-  const first = listed[0] ?? 'history';
+  const first = listed[0] ?? "history";
   const showing =
-    chosen === 'nothing' ? null : chosen !== null && listed.includes(chosen) ? chosen : first;
+    chosen === "nothing" ? null : chosen !== null && listed.includes(chosen) ? chosen : first;
   const landsOn = showing ?? first;
 
   useEffect(() => {
@@ -170,7 +170,7 @@ const AccountPage = ({
   }, [landsOn, onLanding]);
 
   const leaveThePages = (to: ActionPreviewProps) => {
-    setChosen('nothing');
+    setChosen("nothing");
     setAction(to);
     upToBar.leave();
   };
@@ -217,7 +217,7 @@ const AccountPage = ({
 
   const settled = useSettled(showing, SETTLES_AFTER_MS);
 
-  if (chosen !== null && chosen !== 'nothing' && !listed.includes(chosen)) {
+  if (chosen !== null && chosen !== "nothing" && !listed.includes(chosen)) {
     setChosen(null);
     setIsInPage(false);
   }
@@ -235,21 +235,21 @@ const AccountPage = ({
   }
 
   const pageOf = (id: AccountPageId) =>
-    id === 'requests' ? (
+    id === "requests" ? (
       <RequestsPage
         onOpen={onOpenRequest}
         onTop={upToBar.arrive}
         onBelow={upToBar.leave}
         isReady={ready.includes(id)}
       />
-    ) : id === 'calendar' ? (
+    ) : id === "calendar" ? (
       <CalendarPage
         onOpen={onOpenCalendarEntry}
         onTop={upToBar.arrive}
         onBelow={upToBar.leave}
         isReady={ready.includes(id)}
       />
-    ) : id === 'history' ? (
+    ) : id === "history" ? (
       <HistoryPage
         onOpen={onOpenNamed}
         onHistory={onHistory}
@@ -257,9 +257,9 @@ const AccountPage = ({
         onBelow={upToBar.leave}
         isReady={ready.includes(id)}
       />
-    ) : id === 'statistics' ? (
+    ) : id === "statistics" ? (
       <StatisticsPage onTop={upToBar.arrive} />
-    ) : id === 'appearance' ? (
+    ) : id === "appearance" ? (
       <AppearancePage
         language={language}
         onLanguage={(id) => {
@@ -273,7 +273,7 @@ const AccountPage = ({
         onTop={upToBar.arrive}
         onBelow={upToBar.leave}
       />
-    ) : id === 'playback' ? (
+    ) : id === "playback" ? (
       <PlaybackPage onTop={upToBar.arrive} onBelow={upToBar.leave} />
     ) : (
       <HomeChoicesPage onTop={upToBar.arrive} onBelow={upToBar.leave} />
@@ -311,33 +311,33 @@ const AccountPage = ({
                 <SettingGroup>
                   {mayRequest ? (
                     <SettingRow
-                      label={t('common.requests')}
+                      label={t("common.requests")}
                       icon={ClipboardList}
                       count={coming}
-                      {...pageRow('requests')}
+                      {...pageRow("requests")}
                     />
                   ) : null}
                   {mayRequest && !isKids ? (
                     <SettingRow
-                      label={t('common.calendar')}
+                      label={t("common.calendar")}
                       icon={CalendarDays}
-                      {...pageRow('calendar')}
+                      {...pageRow("calendar")}
                     />
                   ) : null}
-                  <SettingRow label={t('common.history')} icon={History} {...pageRow('history')} />
+                  <SettingRow label={t("common.history")} icon={History} {...pageRow("history")} />
                   <SettingRow
-                    label={t('common.statistics')}
+                    label={t("common.statistics")}
                     icon={ChartBar}
-                    {...pageRow('statistics')}
+                    {...pageRow("statistics")}
                   />
                   {canSwitch ? (
                     <SettingRow
-                      label={t('screens.appShell.switchProfile')}
+                      label={t("screens.appShell.switchProfile")}
                       icon={Users}
                       onFocus={() => {
                         leaveThePages({
                           icon: Users,
-                          label: t('screens.appShell.switchProfile'),
+                          label: t("screens.appShell.switchProfile"),
                         });
                       }}
                       onPress={() => {
@@ -348,63 +348,63 @@ const AccountPage = ({
                 </SettingGroup>
 
                 {mayChangeSettings ? (
-                  <SettingGroup title={t('common.preferences')}>
+                  <SettingGroup title={t("common.preferences")}>
                     <SettingRow
-                      label={t('common.appearance')}
+                      label={t("common.appearance")}
                       icon={Palette}
-                      {...pageRow('appearance')}
+                      {...pageRow("appearance")}
                     />
-                    <SettingRow label={t('common.playback')} icon={Play} {...pageRow('playback')} />
+                    <SettingRow label={t("common.playback")} icon={Play} {...pageRow("playback")} />
                     {hasHomePage ? (
                       <SettingRow
-                        label={t('common.homePage')}
+                        label={t("common.homePage")}
                         icon={Home}
-                        {...pageRow('homePage')}
+                        {...pageRow("homePage")}
                       />
                     ) : null}
                   </SettingGroup>
                 ) : null}
 
-                <SettingGroup title={t('common.server')}>
+                <SettingGroup title={t("common.server")}>
                   {canChangeServer() ? (
                     <SettingRow
-                      label={t('common.changeServerButton')}
+                      label={t("common.changeServerButton")}
                       icon={Server}
                       opensAList
                       onFocus={() => {
-                        leaveThePages({ icon: Server, label: t('common.changeServerButton') });
+                        leaveThePages({ icon: Server, label: t("common.changeServerButton") });
                       }}
                       onPress={onChangeServer}
                     />
                   ) : null}
                   {toDesktop === null ? null : (
                     <SettingRow
-                      label={t('tv.account.useTheDesktopLayout')}
+                      label={t("tv.account.useTheDesktopLayout")}
                       icon={Monitor}
                       onFocus={() => {
                         leaveThePages({
                           icon: Monitor,
-                          label: t('tv.account.useTheDesktopLayout'),
+                          label: t("tv.account.useTheDesktopLayout"),
                         });
                       }}
                       onPress={() => {
                         Alert.alert(
-                          t('tv.account.switchToTheDesktopLayout'),
-                          t('tv.account.madeForComputersSomeTvs'),
+                          t("tv.account.switchToTheDesktopLayout"),
+                          t("tv.account.madeForComputersSomeTvs"),
                           [
-                            { text: t('tv.account.stayOnTheTvLayout'), style: 'cancel' },
-                            { text: t('tv.account.useTheDesktopLayout'), onPress: toDesktop },
+                            { text: t("tv.account.stayOnTheTvLayout"), style: "cancel" },
+                            { text: t("tv.account.useTheDesktopLayout"), onPress: toDesktop },
                           ],
                         );
                       }}
                     />
                   )}
                   <SettingRow
-                    label={t('common.signOut')}
+                    label={t("common.signOut")}
                     icon={LogOut}
                     isDanger
                     onFocus={() => {
-                      leaveThePages({ icon: LogOut, label: t('common.signOut'), isDanger: true });
+                      leaveThePages({ icon: LogOut, label: t("common.signOut"), isDanger: true });
                     }}
                     onPress={() => {
                       void signOutHere().finally(() => {
@@ -416,7 +416,7 @@ const AccountPage = ({
 
                 <View style={styles.about}>
                   {isDemo ? (
-                    <Text style={styles.build}>{t('common.thisIsASharedDemoAccount')}</Text>
+                    <Text style={styles.build}>{t("common.thisIsASharedDemoAccount")}</Text>
                   ) : null}
                   <Text style={styles.build}>{describeThisBuild(server.data ?? null)}</Text>
                 </View>
@@ -474,21 +474,21 @@ const AccountPage = ({
 
 const Account = memo(AccountPage);
 
-Account.displayName = 'Account';
+Account.displayName = "Account";
 
 const styles = StyleSheet.create({
-  put: { display: 'none' },
+  put: { display: "none" },
   page: { flex: 1 },
   fill: { flex: 1 },
   lights: {
-    position: 'absolute',
+    position: "absolute",
     top: -UNDER_THE_BAR,
     right: 0,
     bottom: 0,
     left: 0,
   },
   side: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     bottom: 0,
     left: tokens.space.edge - tokens.space.md,
@@ -500,22 +500,22 @@ const styles = StyleSheet.create({
     paddingBottom: tokens.space.xl,
     paddingHorizontal: tokens.space.md,
   },
-  you: { alignItems: 'center', gap: tokens.space.xs, marginBottom: tokens.space.sm },
+  you: { alignItems: "center", gap: tokens.space.xs, marginBottom: tokens.space.sm },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
     lineHeight: lineFor(tokens.type.heading),
-    fontWeight: '700',
+    fontWeight: "700",
     marginTop: tokens.space.xs,
   },
-  about: { alignItems: 'center', gap: tokens.space.xs },
+  about: { alignItems: "center", gap: tokens.space.xs },
   build: {
     ...OVER_THE_LIGHTS,
     fontFamily: FONT_FAMILIES.sans,
     fontSize: tokens.type.small - 4,
     lineHeight: lineFor(tokens.type.small - 4),
-    textAlign: 'center',
+    textAlign: "center",
   },
 });
 

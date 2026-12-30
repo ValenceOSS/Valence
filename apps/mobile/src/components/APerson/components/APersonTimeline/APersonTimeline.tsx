@@ -1,18 +1,18 @@
-import { useContext, useState } from 'react';
-import { Check, ChevronDown } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { describeCredit } from '@ValenceClient/people/describeCredit';
-import { opensFromTheTimeline } from '@ValenceClient/people/opensFromTheTimeline';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { GROUND } from '@ValenceMobile/theme/GROUND';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { APersonTimelineProps } from './APersonTimeline.types';
-import { t } from '@ValenceI18n/t';
+import { useContext, useState } from "react";
+import { Check, ChevronDown } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { describeCredit } from "@ValenceClient/people/describeCredit";
+import { opensFromTheTimeline } from "@ValenceClient/people/opensFromTheTimeline";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { GROUND } from "@ValenceMobile/theme/GROUND";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { APersonTimelineProps } from "./APersonTimeline.types";
+import { t } from "@ValenceI18n/t";
 
 const SHOWN_AT_FIRST = 6;
 
@@ -22,25 +22,25 @@ const MARK_ROOM = 24;
 
 const LINE_CLEAR = 4;
 
-const SUCCESS = '#3f9a4f';
+const SUCCESS = "#3f9a4f";
 
-const BRIGHT_SUCCESS = '#5fd27a';
+const BRIGHT_SUCCESS = "#5fd27a";
 
 const styles = StyleSheet.create({
-  credit: { alignItems: 'center', flexDirection: 'row', gap: 16, minHeight: 56 },
+  credit: { alignItems: "center", flexDirection: "row", gap: 16, minHeight: 56 },
   line: { flex: 1, width: 1 },
   mark: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: MARK / 2,
     borderWidth: 1.5,
     height: MARK,
-    justifyContent: 'center',
+    justifyContent: "center",
     marginVertical: LINE_CLEAR + (MARK_ROOM - MARK) / 2,
     width: MARK,
   },
-  more: { alignItems: 'center', flexDirection: 'row', gap: 16, minHeight: 44 },
-  moreMark: { alignItems: 'center', justifyContent: 'center', width: MARK_ROOM },
-  rail: { alignItems: 'center', alignSelf: 'stretch', width: MARK_ROOM },
+  more: { alignItems: "center", flexDirection: "row", gap: 16, minHeight: 44 },
+  moreMark: { alignItems: "center", justifyContent: "center", width: MARK_ROOM },
+  rail: { alignItems: "center", alignSelf: "stretch", width: MARK_ROOM },
   whole: { gap: 14 },
   words: { flex: 1, gap: 2, paddingVertical: 6 },
 });
@@ -76,20 +76,20 @@ const APersonTimeline = ({ credits, onAsk }: APersonTimelineProps) => {
   return (
     <View style={styles.whole}>
       <Words size="lead" isStrong>
-        {t('common.timeline')}
+        {t("common.timeline")}
       </Words>
       <View>
         {shown.map((credit, at) => {
           const detail = describeCredit(credit);
-          const isHere = credit.standing.status === 'library';
-          const wasHere = shown[at - 1]?.standing.status === 'library';
+          const isHere = credit.standing.status === "library";
+          const wasHere = shown[at - 1]?.standing.status === "library";
           const row = (
             <View style={styles.credit}>
               <View style={styles.rail}>
                 <View
                   style={[
                     styles.line,
-                    { backgroundColor: at === 0 ? 'transparent' : wasHere ? done : line },
+                    { backgroundColor: at === 0 ? "transparent" : wasHere ? done : line },
                   ]}
                 />
                 <View
@@ -97,7 +97,7 @@ const APersonTimeline = ({ credits, onAsk }: APersonTimelineProps) => {
                     styles.mark,
                     isHere
                       ? { backgroundColor: withAlpha(success, 0.06), borderColor: success }
-                      : { borderColor: colours.textMuted, borderStyle: 'dashed', opacity: 0.55 },
+                      : { borderColor: colours.textMuted, borderStyle: "dashed", opacity: 0.55 },
                   ]}
                 >
                   {isHere ? <Icon of={Check} size={12} colour={success} /> : null}
@@ -107,7 +107,7 @@ const APersonTimeline = ({ credits, onAsk }: APersonTimelineProps) => {
                     styles.line,
                     {
                       backgroundColor:
-                        at === shown.length - 1 ? 'transparent' : isHere ? done : line,
+                        at === shown.length - 1 ? "transparent" : isHere ? done : line,
                     },
                   ]}
                 />
@@ -145,7 +145,7 @@ const APersonTimeline = ({ credits, onAsk }: APersonTimelineProps) => {
         {isAll || credits.length <= SHOWN_AT_FIRST ? null : (
           <Button
             tone="bare"
-            label={t('common.showMore')}
+            label={t("common.showMore")}
             onPress={() => {
               setIsAll(true);
             }}
@@ -154,7 +154,7 @@ const APersonTimeline = ({ credits, onAsk }: APersonTimelineProps) => {
               <View style={styles.moreMark}>
                 <Icon of={ChevronDown} size={16} colour={colours.textMuted} />
               </View>
-              <Words tone="muted">{t('common.showMore')}</Words>
+              <Words tone="muted">{t("common.showMore")}</Words>
             </View>
           </Button>
         )}
@@ -163,6 +163,6 @@ const APersonTimeline = ({ credits, onAsk }: APersonTimelineProps) => {
   );
 };
 
-APersonTimeline.displayName = 'APersonTimeline';
+APersonTimeline.displayName = "APersonTimeline";
 
 export { APersonTimeline };

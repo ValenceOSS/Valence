@@ -1,4 +1,4 @@
-import type { PresenceEntry } from '@ValenceServer/presence/PresenceService';
+import type { PresenceEntry } from "@ValenceServer/presence/PresenceService";
 
 const REWOUND_BELOW_SECONDS = 2;
 

@@ -1,6 +1,6 @@
-import { openSecret } from '@ValenceServer/plugins/openSecret';
-import type { PluginManifest } from '@ValenceSDK/manifest/PluginManifestSchema';
-import type { PluginSettingValues } from '@ValenceServer/plugins/store/PluginStore';
+import { openSecret } from "@ValenceServer/plugins/openSecret";
+import type { PluginManifest } from "@ValenceSDK/manifest/PluginManifestSchema";
+import type { PluginSettingValues } from "@ValenceServer/plugins/store/PluginStore";
 
 /**
  * A plugin's settings as the plugin reads them, with its secret ones opened. Anything the manifest
@@ -24,8 +24,8 @@ const openSettings = (
         return [];
       }
 
-      if (setting.kind === 'secret') {
-        const opened = typeof value === 'string' ? openSecret(key, value) : null;
+      if (setting.kind === "secret") {
+        const opened = typeof value === "string" ? openSecret(key, value) : null;
 
         return opened === null ? [] : [[setting.id, opened]];
       }

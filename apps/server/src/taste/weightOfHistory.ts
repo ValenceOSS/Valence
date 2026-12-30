@@ -1,4 +1,4 @@
-import type { TitleHistory } from './TitleHistory';
+import type { TitleHistory } from "./TitleHistory";
 
 const HALF_LIFE_DAYS = 120;
 

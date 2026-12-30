@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
-import { QualityStepIdSchema } from '@ValenceContracts/schemas/QualityStep';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { QualityStepIdSchema } from "@ValenceContracts/schemas/QualityStep";
 
-const DOWNLOAD_STATES = ['queued', 'preparing', 'paused', 'ready', 'failed'] as const;
+const DOWNLOAD_STATES = ["queued", "preparing", "paused", "ready", "failed"] as const;
 
 const DownloadStateSchema = z.enum(DOWNLOAD_STATES);
 
-const DownloadQualitySchema = z.union([z.literal('original'), QualityStepIdSchema]);
+const DownloadQualitySchema = z.union([z.literal("original"), QualityStepIdSchema]);
 
 const DownloadSchema = z.object({
   id: z.string().uuid(),

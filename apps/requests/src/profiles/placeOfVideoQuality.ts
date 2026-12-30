@@ -1,7 +1,7 @@
-import { partsOfVideoQuality } from '@ValenceContracts/functions/partsOfVideoQuality';
-import { videoQualityIdOf } from '@ValenceContracts/functions/videoQualityIdOf';
-import type { ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';
-import type { VideoQualityId } from '@ValenceContracts/schemas/QualityProfile';
+import { partsOfVideoQuality } from "@ValenceContracts/functions/partsOfVideoQuality";
+import { videoQualityIdOf } from "@ValenceContracts/functions/videoQualityIdOf";
+import type { ParsedRelease } from "@ValenceContracts/schemas/ParsedRelease";
+import type { VideoQualityId } from "@ValenceContracts/schemas/QualityProfile";
 
 /**
  * Where a video comes in a profile's list of qualities, best first: the place of the quality its
@@ -13,7 +13,7 @@ import type { VideoQualityId } from '@ValenceContracts/schemas/QualityProfile';
  * @returns Its place, from nought, or null.
  */
 const placeOfVideoQuality = (
-  parsed: Pick<ParsedRelease, 'source' | 'resolution'>,
+  parsed: Pick<ParsedRelease, "source" | "resolution">,
   qualities: readonly VideoQualityId[],
 ): number | null => {
   const id = videoQualityIdOf(parsed.source, parsed.resolution);

@@ -1,6 +1,6 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { pluginPath } from '@ValenceClient/plugins/pluginPath';
-import type { ImageRef } from '@ValenceSDK/surface/ImageRefSchema';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { pluginPath } from "@ValenceClient/plugins/pluginPath";
+import type { ImageRef } from "@ValenceSDK/surface/ImageRefSchema";
 
 /**
  * Where a picture a plugin named is actually loaded from, which is always this server: a picture it
@@ -13,23 +13,23 @@ import type { ImageRef } from '@ValenceSDK/surface/ImageRefSchema';
  * @returns The address on this server.
  */
 const pluginImageUrl = (pluginId: string, image: ImageRef): string => {
-  if (image.kind === 'asset') {
-    return pluginPath(pluginId, 'assets', image.name);
+  if (image.kind === "asset") {
+    return pluginPath(pluginId, "assets", image.name);
   }
 
-  if (image.kind === 'remote') {
+  if (image.kind === "remote") {
     const query = new URLSearchParams({ url: image.url });
 
     if (image.size !== undefined) {
-      query.set('size', image.size);
+      query.set("size", image.size);
     }
 
-    return `${pluginPath(pluginId, 'image')}?${query.toString()}`;
+    return `${pluginPath(pluginId, "image")}?${query.toString()}`;
   }
 
   return artworkUrl(
     image.mediaId,
-    image.art === 'backdrop' ? 'backdrop' : 'poster',
+    image.art === "backdrop" ? "backdrop" : "poster",
     image.size === undefined ? {} : { size: image.size },
   );
 };

@@ -1,12 +1,12 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type ToggleGroupLook = {
   label: string;
-  look?: 'segmented' | 'tools' | undefined;
-  size?: 'xs' | 'sm' | 'md' | undefined;
+  look?: "segmented" | "tools" | undefined;
+  size?: "xs" | "sm" | "md" | undefined;
   fill?: boolean | undefined;
-  tone?: 'card' | undefined;
-  shape?: 'rounded' | 'pill' | undefined;
+  tone?: "card" | undefined;
+  shape?: "rounded" | "pill" | undefined;
   disabled?: boolean | undefined;
   className?: string | undefined;
   children: ReactNode;
@@ -28,7 +28,7 @@ type MultipleToggleGroupProps = ToggleGroupLook & {
 
 type ToggleGroupProps = SingleToggleGroupProps | MultipleToggleGroupProps;
 
-type ToggleGroupSetting = { look: 'segmented' | 'tools'; size: 'xs' | 'sm' | 'md' };
+type ToggleGroupSetting = { look: "segmented" | "tools"; size: "xs" | "sm" | "md" };
 
 export type {
   MultipleToggleGroupProps,

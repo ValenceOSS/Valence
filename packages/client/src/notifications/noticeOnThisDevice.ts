@@ -1,6 +1,6 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { areDeviceNoticesOn } from '@ValenceClient/notifications/deviceNotices';
-import type { LocalNotice } from '@ValenceClient/platform/Platform.types';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { areDeviceNoticesOn } from "@ValenceClient/notifications/deviceNotices";
+import type { LocalNotice } from "@ValenceClient/platform/Platform.types";
 
 /**
  * Puts a notice up on this device's own screen, where somebody has turned that on.

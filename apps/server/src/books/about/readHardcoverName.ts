@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Hardcover's own query language, read by Hardcover rather than by people */
-import { z } from 'zod';
-import { askHardcover } from '@ValenceServer/books/discover/askHardcover';
-import type { NamedBook } from './createBookIdResolver';
+import { z } from "zod";
+import { askHardcover } from "@ValenceServer/books/discover/askHardcover";
+import type { NamedBook } from "./createBookIdResolver";
 
 const NameSchema = z.object({
   data: z.object({
@@ -53,7 +53,7 @@ const readHardcoverName = async (
         author:
           book.contributions.find(
             (one) =>
-              (one.contribution ?? null) === null || one.contribution?.toLowerCase() === 'author',
+              (one.contribution ?? null) === null || one.contribution?.toLowerCase() === "author",
           )?.author?.name ?? null,
       };
 };

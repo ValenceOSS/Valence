@@ -1,11 +1,11 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { hasSomethingStillThere } from '@ValenceServer/visibility/hasSomethingStillThere';
-import { randomUUID } from 'node:crypto';
-import { forgetPicture } from '@ValenceServer/pictures/forgetPicture';
-import { keepPicture } from '@ValenceServer/pictures/keepPicture';
-import { CROPS } from '@ValenceServer/pictures/CROPS';
-import { readPicture } from '@ValenceServer/pictures/readPicture';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { hasSomethingStillThere } from "@ValenceServer/visibility/hasSomethingStillThere";
+import { randomUUID } from "node:crypto";
+import { forgetPicture } from "@ValenceServer/pictures/forgetPicture";
+import { keepPicture } from "@ValenceServer/pictures/keepPicture";
+import { CROPS } from "@ValenceServer/pictures/CROPS";
+import { readPicture } from "@ValenceServer/pictures/readPicture";
 import {
   and,
   asc,
@@ -19,9 +19,9 @@ import {
   min,
   or,
   sql,
-} from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { countAffected } from '@ValenceDatabase/countAffected';
+} from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { countAffected } from "@ValenceDatabase/countAffected";
 import {
   collection,
   collectionEntry,
@@ -29,35 +29,35 @@ import {
   mediaItem,
   series,
   viewerProfile,
-} from '#dialect/Schema';
-import { COLLECTION_ENTRY_KINDS } from '@ValenceContracts/schemas/Collection';
-import { TitleRulesSchema } from '@ValenceContracts/schemas/SmartRules';
-import { rememberFor } from '@ValenceServer/smart/rememberFor';
-import { smartEntryId } from '@ValenceServer/smart/smartEntryId';
-import { titlesMatching } from '@ValenceServer/smart/titlesMatching';
-import { isNotATrack } from '@ValenceServer/music/isNotATrack';
-import { librariesVisibleToViewer } from '@ValenceServer/visibility/librariesVisibleToViewer';
-import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
-import { STEP, positionBetween } from '@ValenceServer/playlists/positionBetween';
-import { ARTWORK_LIMITS } from '@ValenceServer/playlists/ARTWORK_LIMITS';
+} from "#dialect/Schema";
+import { COLLECTION_ENTRY_KINDS } from "@ValenceContracts/schemas/Collection";
+import { TitleRulesSchema } from "@ValenceContracts/schemas/SmartRules";
+import { rememberFor } from "@ValenceServer/smart/rememberFor";
+import { smartEntryId } from "@ValenceServer/smart/smartEntryId";
+import { titlesMatching } from "@ValenceServer/smart/titlesMatching";
+import { isNotATrack } from "@ValenceServer/music/isNotATrack";
+import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";
+import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
+import { STEP, positionBetween } from "@ValenceServer/playlists/positionBetween";
+import { ARTWORK_LIMITS } from "@ValenceServer/playlists/ARTWORK_LIMITS";
 import {
   extensionFor,
   whatIsWrongWithThePicture,
-} from '@ValenceServer/profiles/whatIsWrongWithThePicture';
-import { subjectKeyOf } from './subjectKeyOf';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+} from "@ValenceServer/profiles/whatIsWrongWithThePicture";
+import { subjectKeyOf } from "./subjectKeyOf";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type {
   Collection,
   CollectionEntry,
   CollectionSubject,
-} from '@ValenceContracts/schemas/Collection';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { TitleRules } from '@ValenceContracts/schemas/SmartRules';
-import type { SmartTitle } from '@ValenceServer/smart/titlesMatching';
-import type { LibraryService } from '@ValenceServer/library/LibraryService';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { CollectionService } from './CollectionService';
+} from "@ValenceContracts/schemas/Collection";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { TitleRules } from "@ValenceContracts/schemas/SmartRules";
+import type { SmartTitle } from "@ValenceServer/smart/titlesMatching";
+import type { LibraryService } from "@ValenceServer/library/LibraryService";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { CollectionService } from "./CollectionService";
 
 const COVER_TILES = 4;
 
@@ -75,10 +75,10 @@ const FILMS_AT_ONCE = 1000;
  */
 const holdsOf = (
   rules: TitleRules | null,
-  inside: readonly { kind: CollectionEntry['kind'] }[],
-): CollectionEntry['kind'][] => {
+  inside: readonly { kind: CollectionEntry["kind"] }[],
+): CollectionEntry["kind"][] => {
   if (rules !== null) {
-    return rules.holds === 'films' ? ['film'] : ['series'];
+    return rules.holds === "films" ? ["film"] : ["series"];
   }
 
   const kinds = COLLECTION_ENTRY_KINDS.filter((kind) =>
@@ -93,13 +93,13 @@ type VisibleEntry = {
   collectionId: string;
   position: number;
   addedAt: Date;
-  kind: CollectionEntry['kind'];
+  kind: CollectionEntry["kind"];
   subjectId: string;
 };
 
 type CollectionServiceOptions = {
   db: AnyValenceDatabase;
-  library: Pick<LibraryService, 'listItems'>;
+  library: Pick<LibraryService, "listItems">;
   artworkDirectory: string;
   onChanged?: () => void;
   now?: () => number;
@@ -204,8 +204,8 @@ const createDatabaseCollectionService = ({
     ]);
 
     return [
-      ...films.map((row) => ({ ...row, kind: 'film' as const })),
-      ...programmes.map((row) => ({ ...row, kind: 'series' as const })),
+      ...films.map((row) => ({ ...row, kind: "film" as const })),
+      ...programmes.map((row) => ({ ...row, kind: "series" as const })),
     ].sort((left, right) => left.position - right.position);
   };
 
@@ -239,10 +239,10 @@ const createDatabaseCollectionService = ({
   };
 
   const profileOf = (viewer: Viewer): string | null =>
-    viewer.kind === 'account' ? viewer.profileId : null;
+    viewer.kind === "account" ? viewer.profileId : null;
 
   const readable = (viewer: Viewer): SQL | undefined => {
-    if (viewer.kind === 'server') {
+    if (viewer.kind === "server") {
       return undefined;
     }
 
@@ -321,7 +321,7 @@ const createDatabaseCollectionService = ({
     const entries = [...kept, ...filled.flat()];
 
     const filmIds = [
-      ...new Set(entries.flatMap((entry) => (entry.kind === 'film' ? [entry.subjectId] : []))),
+      ...new Set(entries.flatMap((entry) => (entry.kind === "film" ? [entry.subjectId] : []))),
     ];
     const posteredFilms = new Set<string>();
 
@@ -343,7 +343,7 @@ const createDatabaseCollectionService = ({
 
     const seriesCovers = await coversOf(
       viewer,
-      [...new Set(entries.flatMap((entry) => (entry.kind === 'series' ? [entry.subjectId] : [])))],
+      [...new Set(entries.flatMap((entry) => (entry.kind === "series" ? [entry.subjectId] : [])))],
       true,
     );
 
@@ -362,14 +362,14 @@ const createDatabaseCollectionService = ({
       if (
         inside.length === 0 &&
         !isMine &&
-        !(withEmpty && (row.profileId === null || viewer.kind === 'server'))
+        !(withEmpty && (row.profileId === null || viewer.kind === "server"))
       ) {
         return [];
       }
 
       const covers = inside
         .flatMap((entry) => {
-          if (entry.kind === 'film') {
+          if (entry.kind === "film") {
             return posteredFilms.has(entry.subjectId) ? [entry.subjectId] : [];
           }
 
@@ -443,10 +443,10 @@ const createDatabaseCollectionService = ({
 
   const settle = async (subjects: readonly CollectionSubject[]): Promise<CollectionSubject[]> => {
     const mediaIds = subjects.flatMap((subject) =>
-      'mediaItemId' in subject ? [subject.mediaItemId] : [],
+      "mediaItemId" in subject ? [subject.mediaItemId] : [],
     );
     const seriesIds = subjects.flatMap((subject) =>
-      'seriesId' in subject ? [subject.seriesId] : [],
+      "seriesId" in subject ? [subject.seriesId] : [],
     );
 
     const [items, programmes] = await Promise.all([
@@ -469,7 +469,7 @@ const createDatabaseCollectionService = ({
     const seen = new Set<string>();
 
     const settleOne = (subject: CollectionSubject): CollectionSubject | null => {
-      if ('seriesId' in subject) {
+      if ("seriesId" in subject) {
         return knownSeries.has(subject.seriesId) ? subject : null;
       }
 
@@ -503,8 +503,8 @@ const createDatabaseCollectionService = ({
     subjects.map((subject, at) => ({
       id: randomUUID(),
       collectionId,
-      mediaItemId: 'mediaItemId' in subject ? subject.mediaItemId : null,
-      seriesId: 'seriesId' in subject ? subject.seriesId : null,
+      mediaItemId: "mediaItemId" in subject ? subject.mediaItemId : null,
+      seriesId: "seriesId" in subject ? subject.seriesId : null,
       position: from + STEP * (at + 1),
     }));
 
@@ -564,7 +564,7 @@ const createDatabaseCollectionService = ({
               .where(
                 and(
                   eq(collectionEntry.collectionId, collection.id),
-                  'mediaItemId' in settled
+                  "mediaItemId" in settled
                     ? eq(collectionEntry.mediaItemId, settled.mediaItemId)
                     : eq(collectionEntry.seriesId, settled.seriesId),
                 ),
@@ -591,7 +591,7 @@ const createDatabaseCollectionService = ({
 
       const entries = held.get(collectionId) ?? [];
       const seriesIds = entries.flatMap((entry) =>
-        entry.kind === 'series' ? [entry.subjectId] : [],
+        entry.kind === "series" ? [entry.subjectId] : [],
       );
       const [postered, anyEpisode] = await Promise.all([
         coversOf(viewer, seriesIds, true),
@@ -601,7 +601,7 @@ const createDatabaseCollectionService = ({
       const cardOf = new Map(
         entries.flatMap((entry) => {
           const mediaId =
-            entry.kind === 'film'
+            entry.kind === "film"
               ? entry.subjectId
               : (postered.get(entry.subjectId) ?? anyEpisode.get(entry.subjectId));
 
@@ -637,7 +637,7 @@ const createDatabaseCollectionService = ({
       return {
         collection: summary,
         entries: entries.flatMap((entry): CollectionEntry[] => {
-          const media = cards.get(cardOf.get(entry.id) ?? '');
+          const media = cards.get(cardOf.get(entry.id) ?? "");
 
           return media === undefined
             ? []
@@ -890,7 +890,7 @@ const createDatabaseCollectionService = ({
       const was = await artworkPathOf(collectionId);
 
       if (was === undefined) {
-        return 'missing';
+        return "missing";
       }
 
       const wrong = await whatIsWrongWithThePicture(artwork, ARTWORK_LIMITS);
@@ -899,7 +899,7 @@ const createDatabaseCollectionService = ({
         return wrong;
       }
 
-      const name = `${collectionId}-${Date.now().toString()}${extensionFor(artwork.contentType) ?? '.png'}`;
+      const name = `${collectionId}-${Date.now().toString()}${extensionFor(artwork.contentType) ?? ".png"}`;
 
       const unkept = await keepPicture(artworkDirectory, name, artwork.body, {
         crop: CROPS.poster,

@@ -1,8 +1,8 @@
-import { eq, sql } from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
-import { accountActivity } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { SignInStore } from './recordSignIn';
+import { eq, sql } from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
+import { accountActivity } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { SignInStore } from "./recordSignIn";
 
 /**
  * Records when each account signs in, which is what the admin pages read to show who has been

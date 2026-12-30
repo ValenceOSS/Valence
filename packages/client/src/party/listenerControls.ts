@@ -1,5 +1,5 @@
-import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
-import type { ListeningParty } from '@ValenceClient/party/listeningParty';
+import type { MusicPlayer } from "@ValenceClient/music/createMusicPlayer";
+import type { ListeningParty } from "@ValenceClient/party/listeningParty";
 
 type Heard = {
   isPlaying: boolean;
@@ -30,7 +30,7 @@ type ListenerControls = {
 const listenerControls = (
   listening: ListeningParty | null,
   heard: Heard,
-  player: Pick<MusicPlayer, 'pause' | 'resume' | 'seek'>,
+  player: Pick<MusicPlayer, "pause" | "resume" | "seek">,
 ): ListenerControls => {
   const isFollowing = listening !== null && !listening.mayChoose;
   const mayJoinIn = isFollowing && !heard.isPlaying && listening.party.isPlaying;
@@ -42,7 +42,7 @@ const listenerControls = (
     playPause: () => {
       if (isFollowing && !mayJoinIn) {
         listening.send({
-          kind: heard.isPlaying ? 'pause' : 'play',
+          kind: heard.isPlaying ? "pause" : "play",
           atSeconds: heard.positionSeconds,
         });
 
@@ -57,7 +57,7 @@ const listenerControls = (
     },
     seek: (seconds) => {
       if (isFollowing) {
-        listening.send({ kind: 'seek', atSeconds: seconds });
+        listening.send({ kind: "seek", atSeconds: seconds });
 
         return;
       }

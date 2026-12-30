@@ -1,7 +1,7 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { DashboardRegionProps } from './DashboardRegion.types';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { DashboardRegionProps } from "./DashboardRegion.types";
 
 /**
  * One region of the dashboard: a heading, an optional action in its corner, and whatever the region
@@ -36,8 +36,8 @@ const DashboardRegion = ({
 }: DashboardRegionProps) => (
   <Card
     title={title}
-    {...(isFlush ? { padding: 'none' as const } : {})}
-    className={cn('h-full min-w-0', className)}
+    {...(isFlush ? { padding: "none" as const } : {})}
+    className={cn("h-full min-w-0", className)}
     {...(actions !== undefined
       ? { actions }
       : action === undefined || onAction === undefined
@@ -67,6 +67,6 @@ const DashboardRegion = ({
   </Card>
 );
 
-DashboardRegion.displayName = 'DashboardRegion';
+DashboardRegion.displayName = "DashboardRegion";
 
 export { DashboardRegion };

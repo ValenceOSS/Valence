@@ -1,5 +1,5 @@
-import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import { isEpisodicKind } from "@ValenceContracts/functions/isEpisodicKind";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 type FollowUps = {
   fetchLogos: (libraryId: string) => Promise<object | null | undefined>;
@@ -25,7 +25,7 @@ const followUpReading = async (
   libraryId: string,
   kind: LibraryKind | undefined,
 ): Promise<void> => {
-  if (kind === 'music') {
+  if (kind === "music") {
     return;
   }
 
@@ -33,7 +33,7 @@ const followUpReading = async (
 
   if (kind !== undefined && isEpisodicKind(kind)) {
     await work.detectSegments(libraryId);
-  } else if (kind === 'movies') {
+  } else if (kind === "movies") {
     await work.detectSegments(libraryId, true);
   }
 

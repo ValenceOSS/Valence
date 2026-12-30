@@ -1,4 +1,4 @@
-import type { Theme } from '@ValenceClient/shell/theme';
+import type { Theme } from "@ValenceClient/shell/theme";
 
 /**
  * Which of the two themes to draw in, given what somebody asked for and what the phone says about
@@ -14,12 +14,12 @@ import type { Theme } from '@ValenceClient/shell/theme';
  * @param scheme - What the phone said about itself, where it said anything.
  * @returns The theme to draw in.
  */
-const theThemeToDrawIn = (chosen: Theme, scheme: string | null | undefined): 'light' | 'dark' => {
-  if (chosen === 'light' || chosen === 'dark') {
+const theThemeToDrawIn = (chosen: Theme, scheme: string | null | undefined): "light" | "dark" => {
+  if (chosen === "light" || chosen === "dark") {
     return chosen;
   }
 
-  return scheme === 'light' ? 'light' : 'dark';
+  return scheme === "light" ? "light" : "dark";
 };
 
 export { theThemeToDrawIn };

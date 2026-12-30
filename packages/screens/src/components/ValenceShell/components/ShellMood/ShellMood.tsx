@@ -1,6 +1,6 @@
-import { MoodBackground } from '@ValenceLabs/core/components/MoodBackground/MoodBackground';
-import { useHomeLights } from '@ValenceScreens/library/homeLights';
-import type { ShellMoodProps } from './ShellMood.types';
+import { MoodBackground } from "@ValenceLabs/core/components/MoodBackground/MoodBackground";
+import { useHomeLights } from "@ValenceScreens/library/homeLights";
+import type { ShellMoodProps } from "./ShellMood.types";
 
 /**
  * The lights behind the shell, in the colours of the film at the front of the home page, and the
@@ -16,17 +16,17 @@ const ShellMood = ({ section }: ShellMoodProps) => {
   const homeLights = useHomeLights();
 
   if (
-    section === 'music' ||
-    section === 'live' ||
-    section === 'calendar' ||
-    section === 'requests'
+    section === "music" ||
+    section === "live" ||
+    section === "calendar" ||
+    section === "requests"
   ) {
     return null;
   }
 
-  return <MoodBackground lights={section === 'home' ? [...homeLights] : []} />;
+  return <MoodBackground lights={section === "home" ? [...homeLights] : []} />;
 };
 
-ShellMood.displayName = 'ShellMood';
+ShellMood.displayName = "ShellMood";
 
 export { ShellMood };

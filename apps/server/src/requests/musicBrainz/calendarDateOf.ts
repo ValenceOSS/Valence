@@ -6,7 +6,7 @@
  * @returns The day, or null where it gives none.
  */
 const calendarDateOf = (date: string): string | null => {
-  const [year, month = '01', day = '01'] = date.split('-');
+  const [year, month = "01", day = "01"] = date.split("-");
 
   return year === undefined || !/^\d{4}$/.test(year) ? null : `${year}-${month}-${day}`;
 };

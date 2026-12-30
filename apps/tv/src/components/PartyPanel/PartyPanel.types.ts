@@ -1,6 +1,6 @@
-import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
-import type { Askable } from '@ValenceClient/party/whoCanBeAsked';
-import type { PartyKind } from '@ValenceContracts/schemas/WatchParty';
+import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
+import type { Askable } from "@ValenceClient/party/whoCanBeAsked";
+import type { PartyKind } from "@ValenceContracts/schemas/WatchParty";
 
 type PartyPanelProps = {
   kind: PartyKind;

@@ -1,8 +1,8 @@
-import { sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { PgDialect } from 'drizzle-orm/pg-core';
-import { describe, expect, it } from 'vitest';
-import { searchCopyWith } from './searchCopyWith';
+import { sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { PgDialect } from "drizzle-orm/pg-core";
+import { describe, expect, it } from "vitest";
+import { searchCopyWith } from "./searchCopyWith";
 
 /**
  * Writes the copy of some text with stand-ins for what each database writes its own way.
@@ -19,8 +19,8 @@ const written = (...texts: SQL[]) =>
     }),
   );
 
-describe('searchCopyWith', () => {
-  it('writes everything out, since a generated column takes no parameters', () => {
+describe("searchCopyWith", () => {
+  it("writes everything out, since a generated column takes no parameters", () => {
     const copy = written(sql`title`);
 
     expect(copy.params).toEqual([]);
@@ -29,7 +29,7 @@ describe('searchCopyWith', () => {
     );
   });
 
-  it('keeps several texts apart, and reads a missing one as empty', () => {
+  it("keeps several texts apart, and reads a missing one as empty", () => {
     expect(written(sql`a`, sql`b`).sql).toContain(
       "lower(join(coalesce(a, ''), '\ue000', coalesce(b, ''), '\ue000'))",
     );

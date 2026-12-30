@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import type { KeyboardEvent, PointerEvent } from 'react';
-import { cn } from '@ValenceUI/cn';
-import type { HeightGripProps } from './HeightGrip.types';
+import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
+import { cn } from "@ValenceUI/cn";
+import type { HeightGripProps } from "./HeightGrip.types";
 
 const STEP = 16;
 
@@ -68,13 +68,13 @@ const HeightGrip = ({
   const press = (event: KeyboardEvent<HTMLDivElement>) => {
     const now = measure();
     const next =
-      event.key === 'ArrowDown'
+      event.key === "ArrowDown"
         ? now + STEP
-        : event.key === 'ArrowUp'
+        : event.key === "ArrowUp"
           ? now - STEP
-          : event.key === 'Home'
+          : event.key === "Home"
             ? min
-            : event.key === 'End'
+            : event.key === "End"
               ? max
               : null;
 
@@ -89,7 +89,7 @@ const HeightGrip = ({
       role="separator"
       aria-orientation="horizontal"
       aria-label={label}
-      {...(shown === null ? {} : { 'aria-valuenow': shown })}
+      {...(shown === null ? {} : { "aria-valuenow": shown })}
       aria-valuemin={min}
       aria-valuemax={max}
       tabIndex={disabled ? -1 : 0}
@@ -101,9 +101,9 @@ const HeightGrip = ({
       onKeyDown={press}
       onFocus={() => setStanding(fit(measure()))}
       className={cn(
-        'group absolute end-0 bottom-0 z-10 flex size-5 cursor-ns-resize touch-none items-end justify-end rounded-ee-md p-1 outline-none select-none',
-        'text-[var(--surface-divider)] hover:text-text-muted active:text-text focus-visible:text-text focus-visible:focus-ring-inset',
-        'transition-colors duration-[var(--duration-instant)] ease-[var(--ease-out)] motion-reduce:transition-none',
+        "group absolute end-0 bottom-0 z-10 flex size-5 cursor-ns-resize touch-none items-end justify-end rounded-ee-md p-1 outline-none select-none",
+        "text-[var(--surface-divider)] hover:text-text-muted active:text-text focus-visible:text-text focus-visible:focus-ring-inset",
+        "transition-colors duration-[var(--duration-instant)] ease-[var(--ease-out)] motion-reduce:transition-none",
       )}
     >
       <span aria-hidden className="relative block size-2.5">
@@ -114,6 +114,6 @@ const HeightGrip = ({
   );
 };
 
-HeightGrip.displayName = 'HeightGrip';
+HeightGrip.displayName = "HeightGrip";
 
 export { HeightGrip };

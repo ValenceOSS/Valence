@@ -1,9 +1,9 @@
-import { render, screen } from '@testing-library/react-native';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { TheFrameAt } from './TheFrameAt';
+import { render, screen } from "@testing-library/react-native";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { TheFrameAt } from "./TheFrameAt";
 
-const SHEET = '/api/media/arrival/trickplay/0.jpg';
+const SHEET = "/api/media/arrival/trickplay/0.jpg";
 
 const TRICKPLAY = {
   width: 320,
@@ -14,16 +14,16 @@ const TRICKPLAY = {
   ],
 };
 
-describe('TheFrameAt', () => {
-  it('shows the frame at a moment, as wide as asked and as tall as its shape', async () => {
-    installPlatform(aFakePlatform({ serverAddress: () => 'http://one.local:8420' }));
+describe("TheFrameAt", () => {
+  it("shows the frame at a moment, as wide as asked and as tall as its shape", async () => {
+    installPlatform(aFakePlatform({ serverAddress: () => "http://one.local:8420" }));
 
     await render(<TheFrameAt trickplay={TRICKPLAY} seconds={12} wide={160} />);
 
     expect(screen.root).toHaveStyle({ height: 90, width: 160 });
   });
 
-  it('shows nothing where there are no frames', async () => {
+  it("shows nothing where there are no frames", async () => {
     const drawn = await render(
       <TheFrameAt trickplay={{ width: 0, height: 0, thumbnails: [] }} seconds={12} wide={160} />,
     );

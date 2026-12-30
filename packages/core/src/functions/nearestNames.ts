@@ -1,5 +1,5 @@
-import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
-import { slipsFrom } from '@ValenceCore/functions/slipsFrom';
+import { searchFormsOf } from "@ValenceCore/functions/searchFormsOf";
+import { slipsFrom } from "@ValenceCore/functions/slipsFrom";
 
 const MOST_NAMES = 20;
 

@@ -1,4 +1,4 @@
-import type { HowClose } from '@ValenceMobile/components/Watching/howBigToDrawIt';
+import type { HowClose } from "@ValenceMobile/components/Watching/howBigToDrawIt";
 
 /**
  * Which of the two ways a film should be drawn, given the way they pinched.
@@ -9,6 +9,6 @@ import type { HowClose } from '@ValenceMobile/components/Watching/howBigToDrawIt
  * @param way - Whether the fingers went apart or together.
  * @returns How it should be drawn.
  */
-const theNextWayIn = (way: 'apart' | 'together'): HowClose => (way === 'apart' ? 'fill' : 'fit');
+const theNextWayIn = (way: "apart" | "together"): HowClose => (way === "apart" ? "fill" : "fit");
 
 export { theNextWayIn };

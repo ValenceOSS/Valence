@@ -1,17 +1,17 @@
-import { useEffect } from 'react';
-import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { SessionMessageFormSchema } from './SessionMessageFormSchema';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { SESSION_MESSAGE_MAX_LENGTH } from '@ValenceContracts/schemas/SessionMessage';
-import type { SessionMessageDialogProps } from './SessionMessageDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect } from "react";
+import { useZodForm } from "@ValenceClient/forms/useZodForm";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { SessionMessageFormSchema } from "./SessionMessageFormSchema";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { SESSION_MESSAGE_MAX_LENGTH } from "@ValenceContracts/schemas/SessionMessage";
+import type { SessionMessageDialogProps } from "./SessionMessageDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Where an operator types the line a viewer will read.
@@ -27,7 +27,7 @@ import { t } from '@ValenceI18n/t';
  * @returns The dialog.
  */
 const SessionMessageDialog = ({ watcher, isOpen, onSend, onClose }: SessionMessageDialogProps) => {
-  const form = useZodForm(SessionMessageFormSchema, { text: '' }, async (answers) => {
+  const form = useZodForm(SessionMessageFormSchema, { text: "" }, async (answers) => {
     await onSend(answers.text);
     onClose();
 
@@ -38,17 +38,17 @@ const SessionMessageDialog = ({ watcher, isOpen, onSend, onClose }: SessionMessa
 
   useEffect(() => {
     if (isOpen) {
-      reset({ text: '' });
+      reset({ text: "" });
     }
   }, [isOpen, reset]);
 
   const trimmed = form.values.text.trim();
 
-  const { error, ...text } = form.text('text');
+  const { error, ...text } = form.text("text");
 
   return (
     <Dialog
-      label={t('screens.adminArea.sessionMessageDialog.sendAMessage')}
+      label={t("screens.adminArea.sessionMessageDialog.sendAMessage")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -56,23 +56,23 @@ const SessionMessageDialog = ({ watcher, isOpen, onSend, onClose }: SessionMessa
         }
       }}
     >
-      <DialogHeader close closeLabel={t('common.close')}>
+      <DialogHeader close closeLabel={t("common.close")}>
         <DialogTitle>
-          {t('screens.adminArea.sessionMessageDialog.messageWatcher', { watcher })}
+          {t("screens.adminArea.sessionMessageDialog.messageWatcher", { watcher })}
         </DialogTitle>
       </DialogHeader>
 
       <Form
-        aria-label={t('screens.adminArea.sessionMessageDialog.sendAMessage')}
+        aria-label={t("screens.adminArea.sessionMessageDialog.sendAMessage")}
         noValidate
         className="contents"
         onSubmit={form.submit}
       >
         <DialogContent>
           <Field
-            label={t('screens.adminArea.sessionCard.message')}
+            label={t("screens.adminArea.sessionCard.message")}
             description={t(
-              'screens.adminArea.sessionMessageDialog.lengthOfSESSIONMESSAGEMAXLENGTH',
+              "screens.adminArea.sessionMessageDialog.lengthOfSESSIONMESSAGEMAXLENGTH",
               {
                 length: trimmed.length.toString(),
                 SESSION_MESSAGE_MAX_LENGTH: SESSION_MESSAGE_MAX_LENGTH.toString(),
@@ -82,16 +82,16 @@ const SessionMessageDialog = ({ watcher, isOpen, onSend, onClose }: SessionMessa
           >
             <Input
               {...text}
-              placeholder={t('screens.adminArea.sessionMessageDialog.restartingInFiveMinutes')}
+              placeholder={t("screens.adminArea.sessionMessageDialog.restartingInFiveMinutes")}
               autoFocus
             />
           </Field>
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t("common.cancel"), onChoose: onClose }}
           confirm={{
-            label: t('screens.adminArea.sessionMessageDialog.send'),
+            label: t("screens.adminArea.sessionMessageDialog.send"),
             submit: true,
             loading: form.isSubmitting,
           }}
@@ -101,6 +101,6 @@ const SessionMessageDialog = ({ watcher, isOpen, onSend, onClose }: SessionMessa
   );
 };
 
-SessionMessageDialog.displayName = 'SessionMessageDialog';
+SessionMessageDialog.displayName = "SessionMessageDialog";
 
 export { SessionMessageDialog };

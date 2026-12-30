@@ -4,59 +4,59 @@ import {
   MoreHorizontal as MoreHorizontalIcon,
   UserPlus as UserPlusIcon,
   UserX as UserXIcon,
-} from '@keyline-icons/react';
+} from "@keyline-icons/react";
 import {
   CircleCheck as CircleCheckFilledIcon,
   Copy as CopyFilledIcon,
   DoorOpen as DoorOpenFilledIcon,
-} from '@keyline-icons/react/fill';
-import { useEffect, useId, useRef, useState } from 'react';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { scrollingParent } from '@ValenceLabs/core/functions/scrollingParent';
-import { AvatarTimeline } from '@ValenceLabs/core/components/AvatarTimeline/AvatarTimeline';
-import type { AvatarSize } from '@ValenceLabs/core/components/Avatar/Avatar.types';
-import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
-import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
-import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
-import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useCopied } from '@ValenceLabs/core/functions/useCopied';
-import { PartyChat } from '@ValenceScreens/components/PartyChat/PartyChat';
-import { whereTheRoomIs } from '@ValenceCore/functions/whereTheRoomIs';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { TOGETHER_WITHIN_SECONDS } from '@ValenceCore/functions/whoIsHoldingUp';
-import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import { pictureOfProfile } from '@ValenceScreens/profiles/pictureOfProfile';
-import { describeDrift } from '@ValenceClient/party/describeDrift';
-import { ROLE_NAMES } from '@ValenceClient/party/ROLE_NAMES';
-import { PARTY_WORDS } from '@ValenceClient/party/PARTY_WORDS';
-import { secondsBehind } from '@ValenceClient/party/secondsBehind';
-import { whoCanBeAsked } from '@ValenceClient/party/whoCanBeAsked';
-import { memberActivity } from '@ValenceClient/party/memberActivity';
-import { sayActivity } from '@ValenceClient/party/sayActivity';
-import { askableGroups } from '@ValenceClient/party/askableGroups';
-import type { Askable } from '@ValenceClient/party/whoCanBeAsked';
-import type { PartyMember } from '@ValenceContracts/schemas/WatchParty';
-import type { PartyPanelProps } from './PartyPanel.types';
-import { t } from '@ValenceI18n/t';
-import { formatList } from '@ValenceI18n/formatList';
+} from "@keyline-icons/react/fill";
+import { useEffect, useId, useRef, useState } from "react";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { scrollingParent } from "@ValenceLabs/core/functions/scrollingParent";
+import { AvatarTimeline } from "@ValenceLabs/core/components/AvatarTimeline/AvatarTimeline";
+import type { AvatarSize } from "@ValenceLabs/core/components/Avatar/Avatar.types";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { TabPanel } from "@ValenceLabs/core/components/TabPanel/TabPanel";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useCopied } from "@ValenceLabs/core/functions/useCopied";
+import { PartyChat } from "@ValenceScreens/components/PartyChat/PartyChat";
+import { whereTheRoomIs } from "@ValenceCore/functions/whereTheRoomIs";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { TOGETHER_WITHIN_SECONDS } from "@ValenceCore/functions/whoIsHoldingUp";
+import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import { pictureOfProfile } from "@ValenceScreens/profiles/pictureOfProfile";
+import { describeDrift } from "@ValenceClient/party/describeDrift";
+import { ROLE_NAMES } from "@ValenceClient/party/ROLE_NAMES";
+import { PARTY_WORDS } from "@ValenceClient/party/PARTY_WORDS";
+import { secondsBehind } from "@ValenceClient/party/secondsBehind";
+import { whoCanBeAsked } from "@ValenceClient/party/whoCanBeAsked";
+import { memberActivity } from "@ValenceClient/party/memberActivity";
+import { sayActivity } from "@ValenceClient/party/sayActivity";
+import { askableGroups } from "@ValenceClient/party/askableGroups";
+import type { Askable } from "@ValenceClient/party/whoCanBeAsked";
+import type { PartyMember } from "@ValenceContracts/schemas/WatchParty";
+import type { PartyPanelProps } from "./PartyPanel.types";
+import { t } from "@ValenceI18n/t";
+import { formatList } from "@ValenceI18n/formatList";
 
 const ACTIVITY_TONES = {
-  doing: 'success',
-  paused: 'quiet',
-  notDoing: 'warning',
+  doing: "success",
+  paused: "quiet",
+  notDoing: "warning",
 } as const;
 
 const TICK_MS = 1000;
@@ -67,7 +67,7 @@ const FOLD_MS = 350;
 
 const FOLD_MARGIN_PX = 16;
 
-const HERE = 'here';
+const HERE = "here";
 
 /**
  * Whether the party is together, and if not who is out of step: the badge over its timeline.
@@ -90,12 +90,12 @@ const describeTogetherness = (
   const [only] = apart;
 
   if (only === undefined) {
-    return { text: t('common.inSync'), isTogether: true };
+    return { text: t("common.inSync"), isTogether: true };
   }
 
   if (apart.length > 1) {
     return {
-      text: t('screens.partyPanel.countOutOfStep', { count: apart.length }),
+      text: t("screens.partyPanel.countOutOfStep", { count: apart.length }),
       isTogether: false,
     };
   }
@@ -106,8 +106,8 @@ const describeTogetherness = (
   return {
     text:
       behind > 0
-        ? t('screens.partyPanel.nameIsSecondsBehind', { name: only.name, seconds })
-        : t('screens.partyPanel.nameIsSecondsAhead', { name: only.name, seconds }),
+        ? t("screens.partyPanel.nameIsSecondsBehind", { name: only.name, seconds })
+        : t("screens.partyPanel.nameIsSecondsAhead", { name: only.name, seconds }),
     isTogether: false,
   };
 };
@@ -128,7 +128,7 @@ const describeTogetherness = (
  * @param size - How big to draw it.
  * @returns The avatar.
  */
-const faceOf = (name: string, person: Askable | undefined, size: AvatarSize = 'sm') => (
+const faceOf = (name: string, person: Askable | undefined, size: AvatarSize = "sm") => (
   <Avatar
     name={name}
     size={size}
@@ -225,7 +225,7 @@ const PartyPanel = ({
   onCopyInvitation,
 }: PartyPanelProps) => {
   const { copied: hasCopied, markCopied } = useCopied();
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [isLeaving, setIsLeaving] = useState(false);
   const [isAllMembers, setIsAllMembers] = useState(false);
   const foldId = useId();
@@ -269,7 +269,7 @@ const PartyPanel = ({
   const me = party.members.find((member) => member.connectionId === meConnectionId);
   const timekeeper = party.members.find((member) => member.connectionId === party.timekeeperId);
   const words = PARTY_WORDS[party.kind];
-  const mayAsk = me?.role === 'host' || me?.role === 'coHost';
+  const mayAsk = me?.role === "host" || me?.role === "coHost";
   const atMs = usePartyClock(party.members, party.isPlaying);
   const together =
     timekeeper === undefined ? null : describeTogetherness(party.members, timekeeper);
@@ -281,22 +281,22 @@ const PartyPanel = ({
   const [nextHost] = others;
   const afterLeaving =
     nextHost === undefined
-      ? t('common.partyPanel.youAreTheOnlyOneHere')
-      : me?.role === 'host'
-        ? t('common.partyPanel.nameBecomesTheHost', { name: nextHost.name })
+      ? t("common.partyPanel.youAreTheOnlyOneHere")
+      : me?.role === "host"
+        ? t("common.partyPanel.nameBecomesTheHost", { name: nextHost.name })
         : words.othersCarryOn;
-  const isHost = me?.role === 'host';
+  const isHost = me?.role === "host";
   const mayInvite = mayAsk && onAsk !== undefined && elsewhere.length > 0;
   const memberRow = (member: PartyMember) => {
     const drift = timekeeper === undefined ? null : describeDrift(member, timekeeper);
     const activity = memberActivity(member, party);
     const about = [
       ROLE_NAMES[member.role],
-      member.connectionId === party.timekeeperId ? t('common.partyPanel.keepingTime') : null,
+      member.connectionId === party.timekeeperId ? t("common.partyPanel.keepingTime") : null,
       drift,
     ]
       .filter((part) => part !== null)
-      .join(' · ');
+      .join(" · ");
 
     return (
       <ListRow
@@ -308,7 +308,7 @@ const PartyPanel = ({
         )}
         title={
           member.connectionId === meConnectionId
-            ? t('common.partyPanel.nameYou', { name: member.name })
+            ? t("common.partyPanel.nameYou", { name: member.name })
             : member.name
         }
         description={about}
@@ -323,19 +323,19 @@ const PartyPanel = ({
             variant="subtle"
             size="xs"
             icon={MoreHorizontalIcon}
-            label={t('common.actionsForName', { name: member.name })}
+            label={t("common.actionsForName", { name: member.name })}
             morph={false}
           >
             <ButtonMenu>
               <DropdownItem
                 icon={CrownIcon}
                 onClick={() => {
-                  onSetRole?.(member.connectionId, member.role === 'coHost' ? 'guest' : 'coHost');
+                  onSetRole?.(member.connectionId, member.role === "coHost" ? "guest" : "coHost");
                 }}
               >
-                {member.role === 'coHost'
-                  ? t('common.partyPanel.makeAGuest')
-                  : t('common.partyPanel.makeACoHost')}
+                {member.role === "coHost"
+                  ? t("common.partyPanel.makeAGuest")
+                  : t("common.partyPanel.makeACoHost")}
               </DropdownItem>
               {onRemove === undefined ? null : (
                 <DropdownItem
@@ -345,7 +345,7 @@ const PartyPanel = ({
                     onRemove(member.connectionId);
                   }}
                 >
-                  {t('common.partyPanel.removeNameFromTheParty', {
+                  {t("common.partyPanel.removeNameFromTheParty", {
                     name: member.name,
                   })}
                 </DropdownItem>
@@ -367,7 +367,7 @@ const PartyPanel = ({
           <h2 className="m-0 text-[15px] font-semibold tracking-[-0.01em]">{words.title}</h2>
           <p className="m-0 flex min-w-0 items-center gap-1.5 text-xs text-muted">
             <span className="shrink-0">
-              {t('common.partyPanel.countInTheParty', { count: party.members.length })}
+              {t("common.partyPanel.countInTheParty", { count: party.members.length })}
             </span>
             {together === null ? null : (
               <>
@@ -375,11 +375,11 @@ const PartyPanel = ({
                 <span
                   aria-hidden
                   className={cn(
-                    'size-1.5 shrink-0 rounded-full [corner-shape:round] [transition:background-color_0.2s_ease]',
-                    together.isTogether ? 'bg-success' : 'bg-warning',
+                    "size-1.5 shrink-0 rounded-full [corner-shape:round] [transition:background-color_0.2s_ease]",
+                    together.isTogether ? "bg-success" : "bg-warning",
                   )}
                 />
-                <span className={cn('truncate', !together.isTogether && 'text-warning-ink')}>
+                <span className={cn("truncate", !together.isTogether && "text-warning-ink")}>
                   {together.text}
                 </span>
               </>
@@ -397,7 +397,7 @@ const PartyPanel = ({
               setIsLeaving(true);
             }}
           >
-            {t('common.partyPanel.leave')}
+            {t("common.partyPanel.leave")}
           </Button>
         )}
 
@@ -407,8 +407,8 @@ const PartyPanel = ({
             onOpenChange={setIsLeaving}
             title={words.leaveQuestion}
             detail={afterLeaving}
-            confirmLabel={t('common.partyPanel.leave')}
-            dismissLabel={t('common.cancel')}
+            confirmLabel={t("common.partyPanel.leave")}
+            dismissLabel={t("common.cancel")}
             destructive
             onConfirm={() => {
               setIsLeaving(false);
@@ -420,12 +420,12 @@ const PartyPanel = ({
 
       {timekeeper === undefined || durationSeconds === undefined || durationSeconds <= 0 ? null : (
         <AvatarTimeline
-          label={t('screens.partyPanel.whereEverybodyIs')}
+          label={t("screens.partyPanel.whereEverybodyIs")}
           durationSeconds={durationSeconds}
           filledSeconds={whereTheRoomIs(timekeeper, atMs)}
           elapsed={formatDuration(Math.min(whereTheRoomIs(timekeeper, atMs), durationSeconds))}
           total={formatDuration(durationSeconds)}
-          alsoHereLabel={(names) => t('ui.sharedTimeline.alsoHere', { names: formatList(names) })}
+          alsoHereLabel={(names) => t("ui.sharedTimeline.alsoHere", { names: formatList(names) })}
           groupLabel={formatList}
           people={party.members.map((member) => {
             const position = formatDuration(
@@ -442,8 +442,8 @@ const PartyPanel = ({
               colour: person?.colour ?? PROFILE_COLOURS[0],
               label:
                 drift === null
-                  ? t('screens.partyPanel.nameAtPosition', { name: member.name, position })
-                  : t('screens.partyPanel.nameAtPositionDrift', {
+                  ? t("screens.partyPanel.nameAtPosition", { name: member.name, position })
+                  : t("screens.partyPanel.nameAtPositionDrift", {
                       name: member.name,
                       position,
                       drift,
@@ -459,8 +459,8 @@ const PartyPanel = ({
           icon={ClockIcon}
           title={
             waitingFor.length === 1
-              ? t('common.partyPanel.waitingForNameToCatchUp', { name: waitingFor[0] ?? '' })
-              : t('common.partyPanel.waitingForPeopleToCatchUp', { count: waitingFor.length })
+              ? t("common.partyPanel.waitingForNameToCatchUp", { name: waitingFor[0] ?? "" })
+              : t("common.partyPanel.waitingForPeopleToCatchUp", { count: waitingFor.length })
           }
         />
       )}
@@ -468,9 +468,9 @@ const PartyPanel = ({
       <Tabs defaultValue="people" className="flex min-h-0 flex-col gap-3">
         {!hasChat && !isHost ? null : (
           <TabList label={words.title} look="segmented" size="sm" fill>
-            <Tab value="people">{t('common.people')}</Tab>
-            {hasChat ? <Tab value="chat">{t('common.partyChat.chat')}</Tab> : null}
-            {isHost ? <Tab value="settings">{t('common.settings')}</Tab> : null}
+            <Tab value="people">{t("common.people")}</Tab>
+            {hasChat ? <Tab value="chat">{t("common.partyChat.chat")}</Tab> : null}
+            {isHost ? <Tab value="settings">{t("common.settings")}</Tab> : null}
           </TabList>
         )}
 
@@ -481,7 +481,7 @@ const PartyPanel = ({
             <div ref={foldArea} className="-mt-3 flex flex-col">
               <div
                 id={foldId}
-                data-open={isAllMembers ? '' : undefined}
+                data-open={isAllMembers ? "" : undefined}
                 inert={!isAllMembers}
                 className="grid grid-rows-[0fr] opacity-0 [transition:grid-template-rows_0.3s_var(--ease-out),opacity_0.2s_ease-out] data-open:grid-rows-[1fr] data-open:opacity-100 motion-reduce:transition-none"
               >
@@ -502,7 +502,7 @@ const PartyPanel = ({
                   setIsAllMembers(!isAllMembers);
                 }}
               >
-                {isAllMembers ? t('common.showFewer') : t('common.showAll')}
+                {isAllMembers ? t("common.showFewer") : t("common.showAll")}
                 {isAllMembers ? null : (
                   <span className="text-muted tabular-nums">{party.members.length}</span>
                 )}
@@ -511,7 +511,7 @@ const PartyPanel = ({
           )}
 
           {invitation === undefined ? null : (
-            <Field label={t('common.partyPanel.shareTheInvitation')} description={words.invitation}>
+            <Field label={t("common.partyPanel.shareTheInvitation")} description={words.invitation}>
               <Input
                 value={invitation}
                 readOnly
@@ -522,7 +522,7 @@ const PartyPanel = ({
                 }}
                 end={
                   <Button
-                    variant={hasCopied ? 'subtle' : 'primary'}
+                    variant={hasCopied ? "subtle" : "primary"}
                     size="xs"
                     icon={hasCopied ? CircleCheckFilledIcon : CopyFilledIcon}
                     morph={false}
@@ -530,7 +530,7 @@ const PartyPanel = ({
                       void onCopyInvitation?.(invitation).then(markCopied);
                     }}
                   >
-                    {hasCopied ? t('common.copied') : t('common.copy')}
+                    {hasCopied ? t("common.copied") : t("common.copy")}
                   </Button>
                 }
               />
@@ -538,16 +538,16 @@ const PartyPanel = ({
           )}
 
           {!mayInvite ? null : (
-            <Section title={t('common.partyPanel.askAlong')}>
+            <Section title={t("common.partyPanel.askAlong")}>
               <p className="m-0 text-xs text-muted">
-                {t('common.partyPanel.askSomebodyAlongTheyAreTold')}
+                {t("common.partyPanel.askSomebodyAlongTheyAreTold")}
               </p>
 
               {askableGroups(elsewhere).map((group) => (
                 <div key={group.server?.id ?? HERE} className="flex flex-col">
                   {group.server === null ? null : (
                     <p className="m-0 pt-2 pb-1 text-xs font-medium text-muted">
-                      {t('common.partyPanel.membersFromServer', { server: group.server.name })}
+                      {t("common.partyPanel.membersFromServer", { server: group.server.name })}
                     </p>
                   )}
 
@@ -560,20 +560,20 @@ const PartyPanel = ({
                         title={person.ownName ?? person.name}
                       >
                         <Button
-                          variant={asked.includes(person.id) ? 'subtle' : 'secondary'}
+                          variant={asked.includes(person.id) ? "subtle" : "secondary"}
                           size="xs"
                           icon={asked.includes(person.id) ? CircleCheckFilledIcon : UserPlusIcon}
                           morph={false}
                           disabled={asked.includes(person.id)}
-                          aria-label={t('common.partyPanel.askNameAlong', { name: person.name })}
+                          aria-label={t("common.partyPanel.askNameAlong", { name: person.name })}
                           onClick={() => {
                             setAsked((already) => [...already, person.id]);
                             onAsk(person.id);
                           }}
                         >
                           {asked.includes(person.id)
-                            ? t('common.partyPanel.asked')
-                            : t('common.partyPanel.ask')}
+                            ? t("common.partyPanel.asked")
+                            : t("common.partyPanel.ask")}
                         </Button>
                       </ListRow>
                     ))}
@@ -595,16 +595,16 @@ const PartyPanel = ({
             <List>
               {[
                 {
-                  id: 'playPause',
-                  label: t('common.partyPanel.everyoneCanPlayPause'),
+                  id: "playPause",
+                  label: t("common.partyPanel.everyoneCanPlayPause"),
                   isOn: party.everyoneMayPlayPause,
                   toggle: () => {
                     onLoosen?.({ everyoneMayPlayPause: !party.everyoneMayPlayPause });
                   },
                 },
                 {
-                  id: 'scrub',
-                  label: t('common.partyPanel.everyoneCanScrub'),
+                  id: "scrub",
+                  label: t("common.partyPanel.everyoneCanScrub"),
                   isOn: party.everyoneMaySeek,
                   toggle: () => {
                     onLoosen?.({ everyoneMaySeek: !party.everyoneMaySeek });
@@ -614,8 +614,8 @@ const PartyPanel = ({
                   ? []
                   : [
                       {
-                        id: 'chat',
-                        label: t('common.partyChat.everyoneCanChat'),
+                        id: "chat",
+                        label: t("common.partyChat.everyoneCanChat"),
                         isOn: party.chatIsOn,
                         toggle: () => {
                           onLoosen?.({ chatIsOn: !party.chatIsOn });
@@ -642,16 +642,16 @@ const PartyPanel = ({
 
                   if (password.length > 0) {
                     onSetPassword(password);
-                    setPassword('');
+                    setPassword("");
                   }
                 }}
               >
                 <Field
-                  label={t('common.password')}
+                  label={t("common.password")}
                   description={
                     party.hasPassword
-                      ? t('common.partyPanel.thisPartyHasAPasswordAnybody')
-                      : t('common.partyPanel.aPasswordAsksAnybodyOpeningThe')
+                      ? t("common.partyPanel.thisPartyHasAPasswordAnybody")
+                      : t("common.partyPanel.aPasswordAsksAnybodyOpeningThe")
                   }
                 >
                   <Input
@@ -660,8 +660,8 @@ const PartyPanel = ({
                     value={password}
                     placeholder={
                       party.hasPassword
-                        ? t('common.partyPanel.setANewOne')
-                        : t('common.partyPanel.noPassword')
+                        ? t("common.partyPanel.setANewOne")
+                        : t("common.partyPanel.noPassword")
                     }
                     autoComplete="off"
                     onValueChange={setPassword}
@@ -673,10 +673,10 @@ const PartyPanel = ({
                             size="xs"
                             onClick={() => {
                               onSetPassword(null);
-                              setPassword('');
+                              setPassword("");
                             }}
                           >
-                            {t('common.clear')}
+                            {t("common.clear")}
                           </Button>
                         )}
                         <Button
@@ -685,7 +685,7 @@ const PartyPanel = ({
                           size="xs"
                           disabled={password.length === 0}
                         >
-                          {t('common.partyPanel.set')}
+                          {t("common.partyPanel.set")}
                         </Button>
                       </span>
                     }
@@ -700,6 +700,6 @@ const PartyPanel = ({
   );
 };
 
-PartyPanel.displayName = 'PartyPanel';
+PartyPanel.displayName = "PartyPanel";
 
 export { PartyPanel };

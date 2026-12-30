@@ -1,4 +1,4 @@
-type SkeletonShape = 'card' | 'soft' | 'round' | 'text';
+type SkeletonShape = "card" | "soft" | "round" | "text";
 
 type SkeletonProps = {
   label?: string | undefined;

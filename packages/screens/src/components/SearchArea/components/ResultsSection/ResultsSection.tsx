@@ -1,7 +1,7 @@
-import { useId } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { t } from '@ValenceI18n/t';
-import type { ResultsSectionProps } from './ResultsSection.types';
+import { useId } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { t } from "@ValenceI18n/t";
+import type { ResultsSectionProps } from "./ResultsSection.types";
 
 /**
  * One kind of search result under its own heading, with a way to see only that kind.
@@ -22,7 +22,7 @@ const ResultsSection = ({ title, onSeeAll, children }: ResultsSectionProps) => {
 
         {onSeeAll === undefined ? null : (
           <Button variant="link" size="sm" tooltip={false} onClick={onSeeAll}>
-            {t('common.seeAll')}
+            {t("common.seeAll")}
           </Button>
         )}
       </header>
@@ -32,6 +32,6 @@ const ResultsSection = ({ title, onSeeAll, children }: ResultsSectionProps) => {
   );
 };
 
-ResultsSection.displayName = 'ResultsSection';
+ResultsSection.displayName = "ResultsSection";
 
 export { ResultsSection };

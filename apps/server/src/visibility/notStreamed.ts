@@ -1,8 +1,8 @@
-import { eq, not } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { library } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { isStreamedItem } from '@ValenceServer/visibility/isStreamedItem';
+import { eq, not } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { library } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { isStreamedItem } from "@ValenceServer/visibility/isStreamedItem";
 
 /**
  * Leaves out the hidden library streamed films are kept in, and the films in it. They are in
@@ -13,7 +13,7 @@ import { isStreamedItem } from '@ValenceServer/visibility/isStreamedItem';
  * @param of - Whether the rows being narrowed are libraries or titles.
  * @returns The condition.
  */
-const notStreamed = (db: AnyValenceDatabase, of: 'library' | 'item'): SQL =>
-  of === 'library' ? eq(library.isStreamed, false) : not(isStreamedItem(db));
+const notStreamed = (db: AnyValenceDatabase, of: "library" | "item"): SQL =>
+  of === "library" ? eq(library.isStreamed, false) : not(isStreamedItem(db));
 
 export { notStreamed };

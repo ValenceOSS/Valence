@@ -1,4 +1,4 @@
-import type { PlaylistTreeFolder } from '@ValenceClient/music/PlaylistTree';
+import type { PlaylistTreeFolder } from "@ValenceClient/music/PlaylistTree";
 
 /**
  * Finds a folder anywhere among a profile's playlist folders, however deep it sits.

@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { MediaPoster } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaPoster/MediaPoster';
-import type { MediaTitleHeroProps } from './MediaTitleHero.types';
+import { useState } from "react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { MediaPoster } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaPoster/MediaPoster";
+import type { MediaTitleHeroProps } from "./MediaTitleHero.types";
 
 /**
  * A title's page in Media, or one season or episode of it. Its backdrop runs across the top of the
@@ -52,9 +52,9 @@ const MediaTitleHero = ({
                 src={banner}
                 alt=""
                 className={cn(
-                  'absolute inset-0 size-full object-cover object-[center_25%]',
-                  'transition-opacity duration-[var(--duration-base)] ease-[var(--ease-out)]',
-                  loaded === banner ? 'opacity-100' : 'opacity-0',
+                  "absolute inset-0 size-full object-cover object-[center_25%]",
+                  "transition-opacity duration-[var(--duration-base)] ease-[var(--ease-out)]",
+                  loaded === banner ? "opacity-100" : "opacity-0",
                 )}
                 onLoad={() => {
                   setLoaded(banner);
@@ -75,16 +75,16 @@ const MediaTitleHero = ({
               <MediaPoster
                 src={posterUrl}
                 className={cn(
-                  'relative w-28 shrink-0 self-start shadow-[var(--shadow-raise)] @xl:w-36',
-                  hasBanner ? '-mt-16 @xl:-mt-24' : 'mt-5 @xl:mt-7',
+                  "relative w-28 shrink-0 self-start shadow-[var(--shadow-raise)] @xl:w-36",
+                  hasBanner ? "-mt-16 @xl:-mt-24" : "mt-5 @xl:mt-7",
                 )}
               />
             ) : null}
 
             <div
               className={cn(
-                'flex min-w-0 flex-1 flex-col gap-4 @3xl:flex-row @3xl:items-end @3xl:justify-between',
-                hasPoster ? '' : 'pt-5 @xl:pt-7',
+                "flex min-w-0 flex-1 flex-col gap-4 @3xl:flex-row @3xl:items-end @3xl:justify-between",
+                hasPoster ? "" : "pt-5 @xl:pt-7",
               )}
             >
               <div className="flex min-w-0 flex-col gap-3">
@@ -133,6 +133,6 @@ const MediaTitleHero = ({
   );
 };
 
-MediaTitleHero.displayName = 'MediaTitleHero';
+MediaTitleHero.displayName = "MediaTitleHero";
 
 export { MediaTitleHero };

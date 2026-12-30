@@ -1,4 +1,4 @@
-import type { ListFactProps } from '@ValenceLabs/core/components/List/List.types';
+import type { ListFactProps } from "@ValenceLabs/core/components/List/List.types";
 
 /** One fact in an information card: what it is, quietly at the start, and its value at the far end. */
 const ListFact = ({ label, swatch, children }: ListFactProps) => (
@@ -9,7 +9,7 @@ const ListFact = ({ label, swatch, children }: ListFactProps) => (
           className="h-[3px] w-2.5 rounded-[999px] bg-(--swatch) [corner-shape:round]"
           aria-hidden="true"
           ref={(el) => {
-            if (el !== null) el.style.setProperty('--swatch', swatch);
+            if (el !== null) el.style.setProperty("--swatch", swatch);
           }}
         />
       )}
@@ -20,6 +20,6 @@ const ListFact = ({ label, swatch, children }: ListFactProps) => (
     </span>
   </div>
 );
-ListFact.displayName = 'ListFact';
+ListFact.displayName = "ListFact";
 
 export { ListFact };

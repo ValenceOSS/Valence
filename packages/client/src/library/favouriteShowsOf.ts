@@ -1,7 +1,7 @@
-import { showIdOf } from '@ValenceClient/library/showIdOf';
-import { STARTED_AFTER_SECONDS } from '@ValenceContracts/schemas/WatchProgress';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import { showIdOf } from "@ValenceClient/library/showIdOf";
+import { STARTED_AFTER_SECONDS } from "@ValenceContracts/schemas/WatchProgress";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 type FavouriteShow = {
   libraryId: string;
@@ -40,7 +40,7 @@ const favouriteShowsOf = (
     }
 
     const atMs = Date.parse(seen.updatedAt) || 0;
-    const key = [media.libraryId, showId].join(' ');
+    const key = [media.libraryId, showId].join(" ");
     const tally = tallies.get(key);
 
     if (tally === undefined) {

@@ -1,11 +1,11 @@
-import type { Resolution } from '@ValenceContracts/schemas/ParsedRelease';
+import type { Resolution } from "@ValenceContracts/schemas/ParsedRelease";
 
 const BY_HEIGHT: readonly [number, Resolution][] = [
-  [2160, '2160p'],
-  [1080, '1080p'],
-  [720, '720p'],
-  [576, '576p'],
-  [480, '480p'],
+  [2160, "2160p"],
+  [1080, "1080p"],
+  [720, "720p"],
+  [576, "576p"],
+  [480, "480p"],
 ];
 
 /**
@@ -26,14 +26,14 @@ const readResolution = (spaced: string): Resolution | null => {
   }
 
   if (/\b(4k|uhd)\b/i.test(spaced)) {
-    return '2160p';
+    return "2160p";
   }
 
   if (/\bfhd\b/i.test(spaced)) {
-    return '1080p';
+    return "1080p";
   }
 
-  return /\bsd\b/i.test(spaced) ? '480p' : null;
+  return /\bsd\b/i.test(spaced) ? "480p" : null;
 };
 
 export { readResolution };

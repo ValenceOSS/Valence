@@ -1,9 +1,9 @@
-import type { QueryClient } from '@tanstack/react-query';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { chooseProfile } from './chooseProfile';
-import { letGoOfTheProfile } from './letGoOfTheProfile';
-import { switchProfile } from './switchProfile';
+import type { QueryClient } from "@tanstack/react-query";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { chooseProfile } from "./chooseProfile";
+import { letGoOfTheProfile } from "./letGoOfTheProfile";
+import { switchProfile } from "./switchProfile";
 
 /**
  * Moves this device to another profile on the account: at once where it has no PIN, and otherwise
@@ -23,7 +23,7 @@ const switchToProfile = async (cache: QueryClient, profile: ViewerProfile): Prom
 
   const choice = await chooseProfile(profile.id);
 
-  if (choice.kind === 'chosen') {
+  if (choice.kind === "chosen") {
     await cache.invalidateQueries({ queryKey: profileQueries.key });
 
     return;

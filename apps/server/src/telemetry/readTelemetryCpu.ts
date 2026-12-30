@@ -1,4 +1,4 @@
-import type { TelemetryReport } from '@ValenceContracts/schemas/TelemetryReport';
+import type { TelemetryReport } from "@ValenceContracts/schemas/TelemetryReport";
 
 const MODEL_LENGTH = 120;
 
@@ -11,8 +11,8 @@ const MOST_CORES = 1024;
  * @param cores - What `node:os` says of each core.
  * @returns The processor, for the report.
  */
-const readTelemetryCpu = (cores: readonly { model: string }[]): TelemetryReport['cpu'] => ({
-  model: (cores[0]?.model ?? '').replace(/\s+/gu, ' ').trim().slice(0, MODEL_LENGTH),
+const readTelemetryCpu = (cores: readonly { model: string }[]): TelemetryReport["cpu"] => ({
+  model: (cores[0]?.model ?? "").replace(/\s+/gu, " ").trim().slice(0, MODEL_LENGTH),
   cores: Math.min(Math.max(cores.length, 1), MOST_CORES),
 });
 

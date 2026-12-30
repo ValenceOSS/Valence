@@ -2,14 +2,14 @@ import {
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
   ChevronsUpDown as ChevronsUpDownIcon,
-} from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import type { ReaderPickerProps } from './ReaderPicker.types';
+} from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import type { ReaderPickerProps } from "./ReaderPicker.types";
 
 /**
  * One place in a book to jump to — a page, a chapter, an entry in the contents — with a step either
@@ -96,6 +96,6 @@ const ReaderPicker = ({
   </div>
 );
 
-ReaderPicker.displayName = 'ReaderPicker';
+ReaderPicker.displayName = "ReaderPicker";
 
 export { ReaderPicker };

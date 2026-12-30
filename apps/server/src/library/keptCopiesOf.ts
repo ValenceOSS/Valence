@@ -1,7 +1,7 @@
-import { eq } from 'drizzle-orm';
-import { mediaItem, mediaRendition } from '#dialect/Schema';
-import type { SQL } from 'drizzle-orm';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { eq } from "drizzle-orm";
+import { mediaItem, mediaRendition } from "#dialect/Schema";
+import type { SQL } from "drizzle-orm";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 /**
  * The files of every copy kept alongside the items that match, read before those items go, since

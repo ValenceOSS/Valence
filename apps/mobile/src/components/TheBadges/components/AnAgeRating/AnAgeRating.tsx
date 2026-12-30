@@ -1,9 +1,9 @@
-import { Image, StyleSheet, View } from 'react-native';
-import { ageRatingOf } from '@ValenceCore/functions/ageRatingOf';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { RATING_PICTURES } from '@ValenceNative/library/RATING_PICTURES';
-import type { AnAgeRatingProps } from './AnAgeRating.types';
+import { Image, StyleSheet, View } from "react-native";
+import { ageRatingOf } from "@ValenceCore/functions/ageRatingOf";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { RATING_PICTURES } from "@ValenceNative/library/RATING_PICTURES";
+import type { AnAgeRatingProps } from "./AnAgeRating.types";
 
 const HEIGHT = 20;
 
@@ -53,8 +53,8 @@ const AnAgeRating = ({
         accessibilityLabel={rating.label}
       >
         <Words
-          size={isLarge ? 'body' : 'small'}
-          tone={isOnArtwork ? 'onArtwork' : 'muted'}
+          size={isLarge ? "body" : "small"}
+          tone={isOnArtwork ? "onArtwork" : "muted"}
           isStrong
           {...(isSolid ? { colour: colours.surface } : {})}
         >
@@ -82,6 +82,6 @@ const AnAgeRating = ({
   );
 };
 
-AnAgeRating.displayName = 'AnAgeRating';
+AnAgeRating.displayName = "AnAgeRating";
 
 export { AnAgeRating };

@@ -7,7 +7,7 @@
  */
 const profilesAddress = (accountId?: string): string =>
   accountId === undefined
-    ? '/api/profiles'
+    ? "/api/profiles"
     : `/api/admin/accounts/${encodeURIComponent(accountId)}/profiles`;
 
 export { profilesAddress };

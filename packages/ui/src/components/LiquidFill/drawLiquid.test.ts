@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
-import type { LiquidState } from './LiquidFill.types';
-import { drawLiquid } from './drawLiquid';
+import { describe, expect, it, vi } from "vitest";
+import type { LiquidState } from "./LiquidFill.types";
+import { drawLiquid } from "./drawLiquid";
 
 const state = (level: number): LiquidState => ({
   level,
@@ -27,36 +27,36 @@ const recorder = () => ({
   closePath: vi.fn(),
   fill: vi.fn(),
   stroke: vi.fn(),
-  fillStyle: '',
-  strokeStyle: '',
+  fillStyle: "",
+  strokeStyle: "",
   globalAlpha: 1,
   lineWidth: 1,
 });
 
-describe('drawLiquid', () => {
-  it('draws a body behind, a body in front and a line along the surface', () => {
+describe("drawLiquid", () => {
+  it("draws a body behind, a body in front and a line along the surface", () => {
     const context = recorder();
 
-    drawLiquid(context, state(0.5), 'green', 40, 40);
+    drawLiquid(context, state(0.5), "green", 40, 40);
 
     expect(context.fill).toHaveBeenCalledTimes(2);
     expect(context.stroke).toHaveBeenCalledTimes(1);
-    expect(context.fillStyle).toBe('green');
+    expect(context.fillStyle).toBe("green");
   });
 
-  it('draws nothing once the liquid has drained', () => {
+  it("draws nothing once the liquid has drained", () => {
     const context = recorder();
 
-    drawLiquid(context, state(0), 'green', 40, 40);
+    drawLiquid(context, state(0), "green", 40, 40);
 
     expect(context.clearRect).toHaveBeenCalled();
     expect(context.fill).not.toHaveBeenCalled();
   });
 
-  it('puts the surface as far up the canvas as the liquid is full', () => {
+  it("puts the surface as far up the canvas as the liquid is full", () => {
     const context = recorder();
 
-    drawLiquid(context, state(0.25), 'green', 40, 40);
+    drawLiquid(context, state(0.25), "green", 40, 40);
 
     expect(context.lineTo).toHaveBeenCalledWith(0, 30);
   });

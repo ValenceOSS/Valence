@@ -1,8 +1,8 @@
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { durationWheels } from '@ValenceClient/screenTime/durationWheels';
-import type { DurationMenusProps } from './DurationMenus.types';
-import { t } from '@ValenceI18n/t';
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { durationWheels } from "@ValenceClient/screenTime/durationWheels";
+import type { DurationMenusProps } from "./DurationMenus.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A length of time chosen on two menus side by side, hours and minutes in fives, as the phone
@@ -44,23 +44,23 @@ const DurationMenus = ({ minutes, mostHours, onChange }: DurationMenusProps) => 
   return (
     <div className="flex gap-3">
       {menu(
-        t('screens.adminArea.addTriggerDialog.hours'),
+        t("screens.adminArea.addTriggerDialog.hours"),
         hours,
         hourChoices,
-        (each) => t('common.count.hoursShort', { count: each }),
+        (each) => t("common.count.hoursShort", { count: each }),
         (each) => each * 60 + over,
       )}
       {menu(
-        t('screens.adminArea.addTriggerDialog.minutes'),
+        t("screens.adminArea.addTriggerDialog.minutes"),
         over,
         minuteChoices,
-        (each) => t('common.count.minutesShort', { count: each }),
+        (each) => t("common.count.minutesShort", { count: each }),
         (each) => hours * 60 + each,
       )}
     </div>
   );
 };
 
-DurationMenus.displayName = 'DurationMenus';
+DurationMenus.displayName = "DurationMenus";
 
 export { DurationMenus };

@@ -1,25 +1,25 @@
-import { act, renderHook, waitFor } from '@testing-library/react-native';
-import { getPermissionsAsync, requestPermissionsAsync } from 'expo-notifications';
-import { installPlatform, platformInUse } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { fetchNotificationSettings } from '@ValenceClient/notifications/fetchNotifications';
-import { registerThisPhone } from '@ValenceClient/notifications/registerThisPhone';
-import { useWakingThisPhone } from './useWakingThisPhone';
-import { WAKES_THIS_PHONE } from './WAKES_THIS_PHONE';
-import { NOTIFICATIONS_ALLOWED } from '@ValenceMobile/testing/NOTIFICATIONS_ALLOWED';
+import { act, renderHook, waitFor } from "@testing-library/react-native";
+import { getPermissionsAsync, requestPermissionsAsync } from "expo-notifications";
+import { installPlatform, platformInUse } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { fetchNotificationSettings } from "@ValenceClient/notifications/fetchNotifications";
+import { registerThisPhone } from "@ValenceClient/notifications/registerThisPhone";
+import { useWakingThisPhone } from "./useWakingThisPhone";
+import { WAKES_THIS_PHONE } from "./WAKES_THIS_PHONE";
+import { NOTIFICATIONS_ALLOWED } from "@ValenceMobile/testing/NOTIFICATIONS_ALLOWED";
 
-jest.mock('@ValenceClient/notifications/fetchNotifications', () => ({
+jest.mock("@ValenceClient/notifications/fetchNotifications", () => ({
   fetchNotificationSettings: jest.fn(),
 }));
 
-jest.mock('@ValenceClient/notifications/registerThisPhone', () => ({
+jest.mock("@ValenceClient/notifications/registerThisPhone", () => ({
   registerThisPhone: jest.fn(() => Promise.resolve(true)),
 }));
 
-jest.mock('./shareTheSignIn', () => ({ shareTheSignIn: jest.fn(() => Promise.resolve(true)) }));
+jest.mock("./shareTheSignIn", () => ({ shareTheSignIn: jest.fn(() => Promise.resolve(true)) }));
 
-jest.mock('./stopWakingThisPhone', () => ({
+jest.mock("./stopWakingThisPhone", () => ({
   stopWakingThisPhone: jest.fn(() => Promise.resolve()),
 }));
 
@@ -31,7 +31,7 @@ jest.mock('./stopWakingThisPhone', () => ({
 const theServerOffers = (wakesPhones: boolean) => {
   jest.mocked(fetchNotificationSettings).mockResolvedValue({
     preferences: [],
-    pushPublicKey: '',
+    pushPublicKey: "",
     wakesPhones,
   });
 };
@@ -41,8 +41,8 @@ beforeEach(() => {
   jest.mocked(registerThisPhone).mockClear();
 });
 
-describe('useWakingThisPhone', () => {
-  it('registers the phone as the app starts, where the server offers and notifications are allowed', async () => {
+describe("useWakingThisPhone", () => {
+  it("registers the phone as the app starts, where the server offers and notifications are allowed", async () => {
     theServerOffers(true);
     jest.mocked(getPermissionsAsync).mockResolvedValue(NOTIFICATIONS_ALLOWED);
 
@@ -50,17 +50,17 @@ describe('useWakingThisPhone', () => {
 
     await waitFor(() => {
       expect(registerThisPhone).toHaveBeenCalledWith({
-        platform: 'apple',
-        token: 'a'.repeat(64),
-        environment: 'sandbox',
+        platform: "apple",
+        token: "a".repeat(64),
+        environment: "sandbox",
       });
     });
   });
 
-  it('leaves the phone alone where it was turned off here', async () => {
+  it("leaves the phone alone where it was turned off here", async () => {
     theServerOffers(true);
     jest.mocked(getPermissionsAsync).mockResolvedValue(NOTIFICATIONS_ALLOWED);
-    platformInUse().store.write(WAKES_THIS_PHONE, 'no');
+    platformInUse().store.write(WAKES_THIS_PHONE, "no");
 
     const { result } = await renderHook(() => useWakingThisPhone({ keepsUp: true }), {
       wrapper: CacheScope,
@@ -72,7 +72,7 @@ describe('useWakingThisPhone', () => {
     expect(registerThisPhone).not.toHaveBeenCalled();
   });
 
-  it('asks for permission when turned on, and registers once it is given', async () => {
+  it("asks for permission when turned on, and registers once it is given", async () => {
     theServerOffers(true);
     jest.mocked(getPermissionsAsync).mockResolvedValue(NOTIFICATIONS_ALLOWED);
     jest.mocked(requestPermissionsAsync).mockResolvedValueOnce(NOTIFICATIONS_ALLOWED);
@@ -87,7 +87,7 @@ describe('useWakingThisPhone', () => {
     expect(result.current.isOn).toBe(true);
   });
 
-  it('offers nothing where the server does not wake phones', async () => {
+  it("offers nothing where the server does not wake phones", async () => {
     theServerOffers(false);
 
     const { result } = await renderHook(() => useWakingThisPhone({ keepsUp: true }), {

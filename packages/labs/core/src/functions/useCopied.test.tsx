@@ -1,13 +1,13 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { useCopied } from './useCopied';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { useCopied } from "./useCopied";
 
 afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('useCopied', () => {
-  it('says it was copied, then lets it go after a couple of seconds', () => {
+describe("useCopied", () => {
+  it("says it was copied, then lets it go after a couple of seconds", () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useCopied());
 
@@ -26,7 +26,7 @@ describe('useCopied', () => {
     expect(result.current.copied).toBe(false);
   });
 
-  it('starts the wait again when copied a second time', () => {
+  it("starts the wait again when copied a second time", () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useCopied(1000));
 
@@ -49,9 +49,9 @@ describe('useCopied', () => {
     expect(result.current.copied).toBe(false);
   });
 
-  it('stops waiting once it is gone', () => {
+  it("stops waiting once it is gone", () => {
     vi.useFakeTimers();
-    const clearing = vi.spyOn(window, 'clearTimeout');
+    const clearing = vi.spyOn(window, "clearTimeout");
     const { result, unmount } = renderHook(() => useCopied());
 
     act(() => {
@@ -63,8 +63,8 @@ describe('useCopied', () => {
     clearing.mockRestore();
   });
 
-  it('has nothing to stop when it was never copied', () => {
-    const clearing = vi.spyOn(window, 'clearTimeout');
+  it("has nothing to stop when it was never copied", () => {
+    const clearing = vi.spyOn(window, "clearTimeout");
     const { unmount } = renderHook(() => useCopied());
 
     unmount();

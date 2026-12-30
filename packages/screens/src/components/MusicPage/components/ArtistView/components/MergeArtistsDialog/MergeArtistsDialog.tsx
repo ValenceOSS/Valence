@@ -1,30 +1,30 @@
-import { useId, useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Search as SearchIcon } from '@keyline-icons/react';
-import { Check as CheckFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { mergeArtists } from '@ValenceClient/admin/mergeArtists';
-import { separateArtistAlias } from '@ValenceClient/admin/separateArtistAlias';
-import { albumArtworkUrl, artistImageUrl } from '@ValenceClient/music/fetchMusic';
-import { likelyDuplicatesOf } from '@ValenceClient/music/likelyDuplicatesOf';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { watchJob } from '@ValenceScreens/components/AdminArea/scanCoordinator';
-import type { MusicArtist } from '@ValenceContracts/schemas/Music';
-import type { MergeArtistsDialogProps } from './MergeArtistsDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useId, useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Search as SearchIcon } from "@keyline-icons/react";
+import { Check as CheckFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { mergeArtists } from "@ValenceClient/admin/mergeArtists";
+import { separateArtistAlias } from "@ValenceClient/admin/separateArtistAlias";
+import { albumArtworkUrl, artistImageUrl } from "@ValenceClient/music/fetchMusic";
+import { likelyDuplicatesOf } from "@ValenceClient/music/likelyDuplicatesOf";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { watchJob } from "@ValenceScreens/components/AdminArea/scanCoordinator";
+import type { MusicArtist } from "@ValenceContracts/schemas/Music";
+import type { MergeArtistsDialogProps } from "./MergeArtistsDialog.types";
+import { t } from "@ValenceI18n/t";
 
 const MOST_FOUND = 50;
 
@@ -36,11 +36,11 @@ const MOST_FOUND = 50;
  */
 const wordsOf = (text: string): string[] =>
   text
-    .normalize('NFKD')
-    .replace(/\p{Diacritic}/gu, '')
+    .normalize("NFKD")
+    .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
     .split(/[^\p{L}\p{N}]+/u)
-    .filter((word) => word !== '');
+    .filter((word) => word !== "");
 
 /**
  * The picture an artist is drawn with: their own, or the cover of one of their albums.
@@ -69,10 +69,10 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
   const cache = useQueryClient();
   const artists = useQuery({ ...musicQueries.artists(false), enabled: artist !== null });
   const aliases = useQuery({
-    ...adminQueries.artistAliases(artist?.id ?? ''),
+    ...adminQueries.artistAliases(artist?.id ?? ""),
     enabled: artist !== null,
   });
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const [isMerging, setIsMerging] = useState(false);
   const [separating, setSeparating] = useState<string | null>(null);
@@ -92,7 +92,7 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
     const typed = wordsOf(search);
 
     return typed.length === 0
-      ? likelyDuplicatesOf(artist?.name ?? '', others, (one) => one.name)
+      ? likelyDuplicatesOf(artist?.name ?? "", others, (one) => one.name)
       : others
           .filter((one) => {
             const words = wordsOf(one.name);
@@ -104,14 +104,14 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
 
   const close = () => {
     setChosen(new Set());
-    setSearch('');
+    setSearch("");
     onClose();
   };
 
   const refresh = () => {
     void cache.invalidateQueries({ queryKey: musicQueries.key });
     void cache.invalidateQueries({
-      queryKey: adminQueries.artistAliases(artist?.id ?? '').queryKey,
+      queryKey: adminQueries.artistAliases(artist?.id ?? "").queryKey,
     });
   };
 
@@ -132,7 +132,7 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
       return;
     }
 
-    worked(t('screens.adminArea.mergeTitles.mergedIntoName', { name: artist.name }));
+    worked(t("screens.adminArea.mergeTitles.mergedIntoName", { name: artist.name }));
     refresh();
     close();
   };
@@ -148,17 +148,17 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
 
     setSeparating(null);
 
-    if ('problem' in answer) {
+    if ("problem" in answer) {
       failed(answer.problem);
 
       return;
     }
 
-    worked(t('screens.musicPage.mergeArtistsDialog.nameIsSeparated', { name }));
+    worked(t("screens.musicPage.mergeArtistsDialog.nameIsSeparated", { name }));
     refresh();
 
     if (answer.jobId !== null) {
-      void watchJob(artist.libraryId, 'library.readAgain', answer.jobId).then(refresh);
+      void watchJob(artist.libraryId, "library.readAgain", answer.jobId).then(refresh);
     }
   };
 
@@ -177,8 +177,8 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
   };
 
   const merged = aliases.data ?? [];
-  const title = t('screens.musicPage.mergeArtistsDialog.mergeIntoName', {
-    name: artist?.name ?? '',
+  const title = t("screens.musicPage.mergeArtistsDialog.mergeIntoName", {
+    name: artist?.name ?? "",
   });
 
   return (
@@ -195,15 +195,15 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
       <DialogHeader compact>
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
-          {t('screens.musicPage.mergeArtistsDialog.theirAlbumsSongsAndFollowersMove')}
+          {t("screens.musicPage.mergeArtistsDialog.theirAlbumsSongsAndFollowersMove")}
         </DialogSubtitle>
       </DialogHeader>
       <DialogContent>
         <div className="flex flex-col gap-3">
-          <Field label={t('screens.musicPage.mergeArtistsDialog.searchArtists')} hideLabel>
+          <Field label={t("screens.musicPage.mergeArtistsDialog.searchArtists")} hideLabel>
             <Input
               type="search"
-              placeholder={t('screens.musicPage.mergeArtistsDialog.searchArtists')}
+              placeholder={t("screens.musicPage.mergeArtistsDialog.searchArtists")}
               icon={SearchIcon}
               autoFocus
               value={search}
@@ -215,12 +215,12 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
             {shown.length === 0 ? (
               <p className="flex h-full items-center justify-center px-1 text-center text-sm text-muted">
                 {!isSearching
-                  ? t('screens.musicPage.mergeArtistsDialog.searchForTheOtherArtist')
-                  : t('screens.musicPage.mergeArtistsDialog.noArtistsMatch')}
+                  ? t("screens.musicPage.mergeArtistsDialog.searchForTheOtherArtist")
+                  : t("screens.musicPage.mergeArtistsDialog.noArtistsMatch")}
               </p>
             ) : (
               <ul
-                aria-label={t('screens.musicPage.mergeArtistsDialog.searchArtists')}
+                aria-label={t("screens.musicPage.mergeArtistsDialog.searchArtists")}
                 className="-mx-1 flex h-full flex-col gap-0.5 overflow-y-auto"
               >
                 {shown.map((other) => {
@@ -250,9 +250,9 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
                           </span>
                           <span className="truncate text-xs text-muted">
                             {[
-                              t('common.count.albums', { count: other.albumCount }),
-                              t('common.count.songs', { count: other.trackCount }),
-                            ].join(' · ')}
+                              t("common.count.albums", { count: other.albumCount }),
+                              t("common.count.songs", { count: other.trackCount }),
+                            ].join(" · ")}
                           </span>
                         </span>
                         {isChosen ? (
@@ -272,7 +272,7 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
               className="flex flex-col gap-1 border-t border-line pt-3"
             >
               <h3 id={headingId} className="px-1 text-xs font-medium text-muted">
-                {t('screens.musicPage.mergeArtistsDialog.alsoCreditedAs')}
+                {t("screens.musicPage.mergeArtistsDialog.alsoCreditedAs")}
               </h3>
               <ul className="flex flex-col">
                 {merged.map((name) => (
@@ -283,14 +283,14 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
                       size="xs"
                       loading={separating === name}
                       disabled={separating !== null}
-                      aria-label={t('screens.musicPage.mergeArtistsDialog.separateName', {
+                      aria-label={t("screens.musicPage.mergeArtistsDialog.separateName", {
                         name,
                       })}
                       onClick={() => {
                         void separate(name);
                       }}
                     >
-                      {t('screens.musicPage.mergeArtistsDialog.separate')}
+                      {t("screens.musicPage.mergeArtistsDialog.separate")}
                     </Button>
                   </li>
                 ))}
@@ -300,9 +300,9 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
         </div>
       </DialogContent>
       <DialogFooter
-        dismiss={{ label: t('common.cancel'), onChoose: close }}
+        dismiss={{ label: t("common.cancel"), onChoose: close }}
         confirm={{
-          label: t('screens.musicPage.mergeArtistsDialog.merge'),
+          label: t("screens.musicPage.mergeArtistsDialog.merge"),
           disabled: chosen.size === 0,
           loading: isMerging,
           onChoose: () => {
@@ -314,6 +314,6 @@ const MergeArtistsDialog = ({ artist, onClose }: MergeArtistsDialogProps) => {
   );
 };
 
-MergeArtistsDialog.displayName = 'MergeArtistsDialog';
+MergeArtistsDialog.displayName = "MergeArtistsDialog";
 
 export { MergeArtistsDialog };

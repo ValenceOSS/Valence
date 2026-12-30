@@ -1,6 +1,6 @@
-import { clipText } from './clipText';
-import { fitEscaped } from './fitEscaped';
-import type { NoticeDetail, NoticeSection, NoticeWords, WebhookNotice } from './webhookNoticeFor';
+import { clipText } from "./clipText";
+import { fitEscaped } from "./fitEscaped";
+import type { NoticeDetail, NoticeSection, NoticeWords, WebhookNotice } from "./webhookNoticeFor";
 
 const HEADER_LIMIT = 150;
 
@@ -18,15 +18,15 @@ const LIST_LINE_LIMIT = 200;
 
 const BLOCK_LIMIT = 50;
 
-type SlackText = { type: 'plain_text' | 'mrkdwn'; text: string };
+type SlackText = { type: "plain_text" | "mrkdwn"; text: string };
 
-type SlackImage = { type: 'image'; image_url: string; alt_text: string };
+type SlackImage = { type: "image"; image_url: string; alt_text: string };
 
-type SlackSection = { type: 'section'; text: SlackText; accessory?: SlackImage };
+type SlackSection = { type: "section"; text: SlackText; accessory?: SlackImage };
 
-type SlackContext = { type: 'context'; elements: SlackText[] };
+type SlackContext = { type: "context"; elements: SlackText[] };
 
-type SlackBlock = { type: 'header'; text: SlackText } | SlackSection | SlackContext;
+type SlackBlock = { type: "header"; text: SlackText } | SlackSection | SlackContext;
 
 type SlackMessage = {
   text: string;
@@ -40,7 +40,7 @@ type SlackMessage = {
  * @returns It, escaped.
  */
 const escapeSlack = (text: string): string =>
-  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 /**
  * A block of Slack's markup, cut to fit.
@@ -50,7 +50,7 @@ const escapeSlack = (text: string): string =>
  * @returns The text.
  */
 const mrkdwn = (text: string, limit: number): SlackText => ({
-  type: 'mrkdwn',
+  type: "mrkdwn",
   text: clipText(text, limit),
 });
 
@@ -62,8 +62,8 @@ const mrkdwn = (text: string, limit: number): SlackText => ({
  */
 const sentenceOf = (words: NoticeWords): string =>
   words
-    .map((part) => (typeof part === 'string' ? escapeSlack(part) : `*${escapeSlack(part.strong)}*`))
-    .join('');
+    .map((part) => (typeof part === "string" ? escapeSlack(part) : `*${escapeSlack(part.strong)}*`))
+    .join("");
 
 /**
  * A detail under its label, quoted or set as code.
@@ -74,12 +74,12 @@ const sentenceOf = (words: NoticeWords): string =>
 const detailOf = (detail: NoticeDetail): string => {
   const text = clipText(detail.text, DETAIL_LIMIT);
   const written =
-    detail.look === 'code'
-      ? `\`${escapeSlack(text.replaceAll('`', 'ˋ'))}\``
+    detail.look === "code"
+      ? `\`${escapeSlack(text.replaceAll("`", "ˋ"))}\``
       : text
-          .split('\n')
+          .split("\n")
           .map((line) => `>${escapeSlack(line)}`)
-          .join('\n');
+          .join("\n");
 
   return detail.label === null ? written : `*${escapeSlack(detail.label)}*\n${written}`;
 };
@@ -100,14 +100,14 @@ const listOf = (section: NoticeSection): string => {
     const written = `• ${escapeSlack(clipText(line, LIST_LINE_LIMIT))}`;
 
     if (used + 1 + written.length + 2 > SECTION_TEXT_LIMIT) {
-      return [heading, ...kept, '…'].join('\n');
+      return [heading, ...kept, "…"].join("\n");
     }
 
     kept.push(written);
     used += 1 + written.length;
   }
 
-  return [heading, ...kept].join('\n');
+  return [heading, ...kept].join("\n");
 };
 
 /**
@@ -121,8 +121,8 @@ const contextOf = (parts: string[]): SlackContext[] =>
     ? []
     : [
         {
-          type: 'context',
-          elements: [mrkdwn(escapeSlack(parts.join(' · ')), CONTEXT_TEXT_LIMIT)],
+          type: "context",
+          elements: [mrkdwn(escapeSlack(parts.join(" · ")), CONTEXT_TEXT_LIMIT)],
         },
       ];
 
@@ -138,7 +138,7 @@ const slackMessageFor = (notice: WebhookNotice, sentence: string): SlackMessage 
     notice.posterUrl === null
       ? null
       : {
-          type: 'image',
+          type: "image",
           image_url: notice.posterUrl,
           alt_text: clipText(notice.title, ALT_TEXT_LIMIT),
         };
@@ -148,32 +148,32 @@ const slackMessageFor = (notice: WebhookNotice, sentence: string): SlackMessage 
   const fixed = [
     lead,
     fitEscaped(notice.body, SECTION_TEXT_LIMIT, escapeSlack),
-    notice.tags.map((one) => `\`${escapeSlack(one.replaceAll('`', 'ˋ'))}\``).join(' | '),
+    notice.tags.map((one) => `\`${escapeSlack(one.replaceAll("`", "ˋ"))}\``).join(" | "),
     ...notice.details.map(detailOf),
-  ].filter((one) => one !== '');
+  ].filter((one) => one !== "");
   const link =
     notice.link === null ? [] : [`<${notice.link.url}|${escapeSlack(notice.link.label)}>`];
   const roomForLists =
     BLOCK_LIMIT - 1 - context.length - footer.length - fixed.length - link.length;
   const lists = notice.sections.map(listOf);
   const listsThatFit =
-    lists.length <= roomForLists ? lists : [...lists.slice(0, Math.max(roomForLists - 1, 0)), '…'];
+    lists.length <= roomForLists ? lists : [...lists.slice(0, Math.max(roomForLists - 1, 0)), "…"];
   const sections: SlackSection[] = [...fixed, ...listsThatFit, ...link].map((text) => ({
-    type: 'section' as const,
+    type: "section" as const,
     text: mrkdwn(text, SECTION_TEXT_LIMIT),
   }));
   const [first, ...rest] = sections;
   const withPoster =
     first === undefined || poster === null ? sections : [{ ...first, accessory: poster }, ...rest];
   const [leading, ...following] = withPoster;
-  const isLeadFirst = lead !== '' && leading !== undefined;
+  const isLeadFirst = lead !== "" && leading !== undefined;
 
   return {
     text: fitEscaped(sentence, FALLBACK_LIMIT, escapeSlack),
     blocks: [
       {
-        type: 'header',
-        text: { type: 'plain_text', text: clipText(notice.title, HEADER_LIMIT) },
+        type: "header",
+        text: { type: "plain_text", text: clipText(notice.title, HEADER_LIMIT) },
       },
       ...(isLeadFirst ? [leading, ...context, ...following] : [...context, ...withPoster]),
       ...footer,

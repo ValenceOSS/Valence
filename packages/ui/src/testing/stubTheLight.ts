@@ -1,7 +1,7 @@
-import { createElement } from 'react';
-import { vi } from 'vitest';
+import { createElement } from "react";
+import { vi } from "vitest";
 
-vi.mock('@ValenceUI/FoldGradient', () => ({
+vi.mock("@ValenceUI/FoldGradient", () => ({
   FoldGradient: ({ className }: { className?: string }) =>
-    createElement('div', { 'data-testid': 'shader-mount', className }),
+    createElement("div", { "data-testid": "shader-mount", className }),
 }));

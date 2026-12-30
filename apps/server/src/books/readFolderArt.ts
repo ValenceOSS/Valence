@@ -1,17 +1,17 @@
-import { lstat, readdir, readFile, realpath, stat } from 'node:fs/promises';
-import { dirname, extname, join } from 'node:path';
-import { isUnderAny } from '@ValenceServer/library/isUnderAny';
-import type { BookPageBytes } from './BookFile';
+import { lstat, readdir, readFile, realpath, stat } from "node:fs/promises";
+import { dirname, extname, join } from "node:path";
+import { isUnderAny } from "@ValenceServer/library/isUnderAny";
+import type { BookPageBytes } from "./BookFile";
 
 const FOLDER_ART = /^(cover|folder|front|poster)\.(jpe?g|png|webp)$/i;
 
 const MOST_ART_BYTES = 32 * 1024 * 1024;
 
 const CONTENT_TYPES: Readonly<Record<string, string>> = {
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.png': 'image/png',
-  '.webp': 'image/webp',
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
 };
 
 /**
@@ -77,7 +77,7 @@ const readFolderArt = async (
     ? null
     : {
         bytes: new Uint8Array(bytes),
-        contentType: CONTENT_TYPES[extname(found).toLowerCase()] ?? 'image/jpeg',
+        contentType: CONTENT_TYPES[extname(found).toLowerCase()] ?? "image/jpeg",
       };
 };
 

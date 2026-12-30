@@ -1,33 +1,33 @@
-import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
-import { useQuery } from '@tanstack/react-query';
-import { Info } from '@keyline-icons/react-native';
-import { Play } from '@keyline-icons/react-native/fill';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { showIdOf } from '@ValenceClient/library/showIdOf';
-import { qualityBadges } from '@ValenceClient/library/qualityBadges';
-import { GenreChips } from '@ValenceTv/components/GenreChips/GenreChips';
-import { ratingOf } from '@ValenceTv/library/ratingOf';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { Badges } from '@ValenceTv/components/Badges/Badges';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { EdgeFade } from '@ValenceTv/components/EdgeFade/EdgeFade';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { PageDots } from '@ValenceTv/components/PageDots/PageDots';
-import { PreviewBackdrop } from '@ValenceTv/components/PreviewBackdrop/PreviewBackdrop';
-import { TitleLockup } from '@ValenceTv/components/TitleLockup/TitleLockup';
-import { joinFacts } from '@ValenceTv/library/joinFacts';
-import { useHandOff } from '@ValenceTv/navigation/useHandOff';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { HeroProps } from './Hero.types';
-import { t } from '@ValenceI18n/t';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { Shade } from '@ValenceTv/components/Shade/Shade';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useEffect, useRef, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { useQuery } from "@tanstack/react-query";
+import { Info } from "@keyline-icons/react-native";
+import { Play } from "@keyline-icons/react-native/fill";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { showIdOf } from "@ValenceClient/library/showIdOf";
+import { qualityBadges } from "@ValenceClient/library/qualityBadges";
+import { GenreChips } from "@ValenceTv/components/GenreChips/GenreChips";
+import { ratingOf } from "@ValenceTv/library/ratingOf";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { Badges } from "@ValenceTv/components/Badges/Badges";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { EdgeFade } from "@ValenceTv/components/EdgeFade/EdgeFade";
+import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
+import { PageDots } from "@ValenceTv/components/PageDots/PageDots";
+import { PreviewBackdrop } from "@ValenceTv/components/PreviewBackdrop/PreviewBackdrop";
+import { TitleLockup } from "@ValenceTv/components/TitleLockup/TitleLockup";
+import { joinFacts } from "@ValenceTv/library/joinFacts";
+import { useHandOff } from "@ValenceTv/navigation/useHandOff";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { HeroProps } from "./Hero.types";
+import { t } from "@ValenceI18n/t";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { Shade } from "@ValenceTv/components/Shade/Shade";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const TAKES_TURNS_MS = 20_000;
 
@@ -91,7 +91,7 @@ const Hero = ({
     featuring.current = onFeature;
   });
 
-  const upToBar = useHandOff('up', upTo);
+  const upToBar = useHandOff("up", upTo);
 
   useEffect(() => {
     if (media !== null) {
@@ -104,7 +104,7 @@ const Hero = ({
   }
 
   const resume = resumeFor(progress, media.id);
-  const isSeries = typeof media.seriesTitle === 'string';
+  const isSeries = typeof media.seriesTitle === "string";
   const overview = isSeries
     ? (show.data?.overview ?? null)
     : (detail.data?.metadata.overview ?? null);
@@ -116,7 +116,7 @@ const Hero = ({
           <EdgeFade edge="bottom" reach={0.5} style={StyleSheet.absoluteFill}>
             <PreviewBackdrop
               mediaId={media.id}
-              stillPath={media.hasBackdrop ? artworkUrl(media.id, 'backdrop') : null}
+              stillPath={media.hasBackdrop ? artworkUrl(media.id, "backdrop") : null}
               isPlaying={!isCovered}
               style={StyleSheet.absoluteFill}
             />
@@ -144,9 +144,9 @@ const Hero = ({
             <View style={styles.factsRow}>
               <Text style={styles.facts}>
                 {joinFacts([
-                  typeof media.rating === 'number' ? `★ ${media.rating.toFixed(1)}` : null,
+                  typeof media.rating === "number" ? `★ ${media.rating.toFixed(1)}` : null,
                   media.year?.toString(),
-                  isSeries ? t('common.series') : formatDuration(media.durationSeconds),
+                  isSeries ? t("common.series") : formatDuration(media.durationSeconds),
                 ])}
               </Text>
 
@@ -183,8 +183,8 @@ const Hero = ({
             ref={playRef}
             label={
               resume === null
-                ? t('common.play')
-                : t('tv.hero.resumeResume', { resume: formatDuration(resume) })
+                ? t("common.play")
+                : t("tv.hero.resumeResume", { resume: formatDuration(resume) })
             }
             icon={Play}
             variant="confirm"
@@ -204,7 +204,7 @@ const Hero = ({
             }}
           />
           <Button
-            label={t('common.moreInfo')}
+            label={t("common.moreInfo")}
             icon={Info}
             variant="glass"
             size="play"
@@ -241,23 +241,23 @@ const Hero = ({
   );
 };
 
-Hero.displayName = 'Hero';
+Hero.displayName = "Hero";
 
 const styles = StyleSheet.create({
   words: {
-    position: 'absolute',
+    position: "absolute",
     left: tokens.space.edge,
     bottom: tokens.space.xl + tokens.space.lg,
     width: 1000,
     gap: tokens.space.sm,
   },
   about: { gap: tokens.space.sm },
-  factsRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: tokens.space.sm },
+  factsRow: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: tokens.space.sm },
   facts: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   overview: {
     fontFamily: FONT_FAMILIES.sans,
@@ -266,9 +266,9 @@ const styles = StyleSheet.create({
     lineHeight: 34,
     maxWidth: 900,
   },
-  actions: { flexDirection: 'row', gap: tokens.space.md, marginTop: tokens.space.sm },
+  actions: { flexDirection: "row", gap: tokens.space.md, marginTop: tokens.space.sm },
   dots: {
-    position: 'absolute',
+    position: "absolute",
     right: tokens.space.edge,
     bottom: tokens.space.xl + tokens.space.lg,
   },

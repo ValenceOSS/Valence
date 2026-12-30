@@ -1,34 +1,34 @@
-import { codeTokenStyles } from './codeTokenStyles';
-import { useCopied } from '@ValenceLabs/core/functions/useCopied';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { Check, Copy } from '@keyline-icons/react';
-import { useMemo } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { linesOf } from './linesOf';
-import { tokensOf } from './tokensOf';
-import type { CodeBlockProps } from './CodeBlock.types';
+import { codeTokenStyles } from "./codeTokenStyles";
+import { useCopied } from "@ValenceLabs/core/functions/useCopied";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Check, Copy } from "@keyline-icons/react";
+import { useMemo } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { linesOf } from "./linesOf";
+import { tokensOf } from "./tokensOf";
+import type { CodeBlockProps } from "./CodeBlock.types";
 
-const isMarked = (line: number, marked: CodeBlockProps['marked']) =>
-  marked?.some((m) => (typeof m === 'number' ? m === line : line >= m[0] && line <= m[1])) ?? false;
+const isMarked = (line: number, marked: CodeBlockProps["marked"]) =>
+  marked?.some((m) => (typeof m === "number" ? m === line : line >= m[0] && line <= m[1])) ?? false;
 
 /** A block of code, coloured by what each piece is, with its lines numbered, chosen lines marked with a band, a button to copy it all, and room to fold it down to its first few lines. */
 const CodeBlock = ({
   code,
-  language = 'tsx',
+  language = "tsx",
   label,
   numbers,
   marked,
   copy = true,
-  copyLabel = 'Copy code',
-  copiedLabel = 'Copied',
+  copyLabel = "Copy code",
+  copiedLabel = "Copied",
   wrap = false,
   foldAt,
   open = false,
-  look = 'panel',
+  look = "panel",
   className,
 }: CodeBlockProps) => {
   const lines = useMemo(
-    () => linesOf(language === 'tsx' ? tokensOf(code) : [{ kind: 'plain', text: code }]),
+    () => linesOf(language === "tsx" ? tokensOf(code) : [{ kind: "plain", text: code }]),
     [code, language],
   );
   const { copied, markCopied } = useCopied();
@@ -40,13 +40,13 @@ const CodeBlock = ({
   return (
     <div
       className={cn(
-        'v-code [--code-bg:light-dark(var(--color-mist),var(--color-void))] [--code-line:1.7em] relative min-w-0 bg-(--code-bg) text-text [font:13px/1.7_var(--mono,ui-monospace,monospace)] [text-align:left] [tab-size:2] data-[look=panel]:overflow-hidden data-[look=panel]:[border:1px_solid_var(--color-border)] data-[look=panel]:rounded-[calc(40px*var(--round))] data-[look=flush]:[border-block-start:1px_solid_var(--color-border)]',
+        "v-code [--code-bg:light-dark(var(--color-mist),var(--color-void))] [--code-line:1.7em] relative min-w-0 bg-(--code-bg) text-text [font:13px/1.7_var(--mono,ui-monospace,monospace)] [text-align:left] [tab-size:2] data-[look=panel]:overflow-hidden data-[look=panel]:[border:1px_solid_var(--color-border)] data-[look=panel]:rounded-[calc(40px*var(--round))] data-[look=flush]:[border-block-start:1px_solid_var(--color-border)]",
         className,
       )}
       data-look={look}
       data-wrap={wrap || undefined}
       data-folded={folded || undefined}
-      ref={(el) => el?.style.setProperty('--fold', String(foldAt ?? 0))}
+      ref={(el) => el?.style.setProperty("--fold", String(foldAt ?? 0))}
     >
       <pre
         className="m-0 overflow-x-auto [padding:16px_0_18px] [outline:0] [scrollbar-width:thin] focus-visible:[box-shadow:inset_0_0_0_2px_var(--color-ring)] [.v-code[data-folded]_&]:max-h-[calc(var(--fold)*var(--code-line)+34px)] [.v-code[data-folded]_&]:overflow-y-hidden [.v-code[data-folded]_&]:[mask-image:linear-gradient(var(--color-black)_65%,transparent)]"
@@ -71,9 +71,9 @@ const CodeBlock = ({
               ) : null}
               <span className="flex-1 whitespace-pre [.v-code[data-wrap]_&]:wrap-anywhere [.v-code[data-wrap]_&]:whitespace-pre-wrap">
                 {line.length === 0
-                  ? '\n'
+                  ? "\n"
                   : line.map((t, i) =>
-                      t.kind === 'plain' ? (
+                      t.kind === "plain" ? (
                         t.text
                       ) : (
                         <span key={i} className={codeTokenStyles({ kind: t.kind })}>
@@ -99,6 +99,6 @@ const CodeBlock = ({
     </div>
   );
 };
-CodeBlock.displayName = 'CodeBlock';
+CodeBlock.displayName = "CodeBlock";
 
 export { CodeBlock };

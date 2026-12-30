@@ -1,6 +1,6 @@
-import { MediaPlayerState } from 'react-native-google-cast';
-import type { MediaLoadRequest, MediaStatus } from 'react-native-google-cast';
-import type { CastClient } from '@ValenceMobile/music/castAudio.types';
+import { MediaPlayerState } from "react-native-google-cast";
+import type { MediaLoadRequest, MediaStatus } from "react-native-google-cast";
+import type { CastClient } from "@ValenceMobile/music/castAudio.types";
 
 /**
  * A Chromecast's media client for a test, which remembers what it was asked and says whatever

@@ -1,5 +1,5 @@
-import { Link } from '@tanstack/react-router';
-import type { InSiteLinkProps } from '@ValenceUI/SiteFooter.types';
+import { Link } from "@tanstack/react-router";
+import type { InSiteLinkProps } from "@ValenceUI/SiteFooter.types";
 
 /**
  * Links the shared bar, closing call and footer to one of the documentation's own pages without reloading it.
@@ -12,6 +12,6 @@ const DocsLink = ({ to, className, children, ...handlers }: InSiteLinkProps) => 
   </Link>
 );
 
-DocsLink.displayName = 'DocsLink';
+DocsLink.displayName = "DocsLink";
 
 export { DocsLink };

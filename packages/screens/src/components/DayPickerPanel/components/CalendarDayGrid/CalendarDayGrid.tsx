@@ -1,11 +1,11 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { monthGridOf } from '@ValenceCore/functions/monthGridOf';
-import { nameTheDay } from '@ValenceClient/calendar/nameTheDay';
-import { nameTheWeekday } from '@ValenceClient/calendar/nameTheWeekday';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { calendarDayArrival } from '@ValenceScreens/calendar/calendarDayArrival';
-import type { CalendarDayGridProps } from './CalendarDayGrid.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { monthGridOf } from "@ValenceCore/functions/monthGridOf";
+import { nameTheDay } from "@ValenceClient/calendar/nameTheDay";
+import { nameTheWeekday } from "@ValenceClient/calendar/nameTheWeekday";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { calendarDayArrival } from "@ValenceScreens/calendar/calendarDayArrival";
+import type { CalendarDayGridProps } from "./CalendarDayGrid.types";
 
 const DOTS_A_DAY = 3;
 
@@ -72,11 +72,11 @@ const CalendarDayGrid = ({
             >
               <span
                 className={cn(
-                  'valence-hoverable relative flex size-10 items-center justify-center rounded-full text-sm tabular-nums',
-                  isPicked ? 'bg-primary font-semibold text-primary-foreground' : '',
-                  !isPicked && isToday ? 'font-semibold text-text' : '',
-                  !isPicked && !isToday && isThisMonth ? 'text-text' : '',
-                  !isPicked && !isToday && !isThisMonth ? 'text-muted opacity-50' : '',
+                  "valence-hoverable relative flex size-10 items-center justify-center rounded-full text-sm tabular-nums",
+                  isPicked ? "bg-primary font-semibold text-primary-foreground" : "",
+                  !isPicked && isToday ? "font-semibold text-text" : "",
+                  !isPicked && !isToday && isThisMonth ? "text-text" : "",
+                  !isPicked && !isToday && !isThisMonth ? "text-muted opacity-50" : "",
                 )}
               >
                 {Number(date.slice(8, 10))}
@@ -85,8 +85,8 @@ const CalendarDayGrid = ({
                     <span
                       key={dot}
                       className={cn(
-                        'size-1 rounded-full',
-                        isPicked ? 'bg-primary-foreground' : 'bg-text-muted',
+                        "size-1 rounded-full",
+                        isPicked ? "bg-primary-foreground" : "bg-text-muted",
                       )}
                     />
                   ))}
@@ -100,6 +100,6 @@ const CalendarDayGrid = ({
   );
 };
 
-CalendarDayGrid.displayName = 'CalendarDayGrid';
+CalendarDayGrid.displayName = "CalendarDayGrid";
 
 export { CalendarDayGrid };

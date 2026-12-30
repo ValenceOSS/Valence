@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { keepTheSessionToken } from '@ValenceTv/platform/theSessionToken';
+import { z } from "zod";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { keepTheSessionToken } from "@ValenceTv/platform/theSessionToken";
 
 const SessionSchema = z.object({ session: z.object({ token: z.string().min(1) }) }).nullable();
 
@@ -21,7 +21,7 @@ const holdTheSession = async (token?: string): Promise<boolean> => {
     return true;
   }
 
-  const read = await readFromServer('/api/auth/get-session', SessionSchema).catch(() => null);
+  const read = await readFromServer("/api/auth/get-session", SessionSchema).catch(() => null);
 
   if (read === null) {
     return false;

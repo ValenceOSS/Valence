@@ -1,6 +1,6 @@
-import { describeCalendarEntry } from '@ValenceClient/calendar/describeCalendarEntry';
-import { t } from '@ValenceI18n/t';
-import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
+import { describeCalendarEntry } from "@ValenceClient/calendar/describeCalendarEntry";
+import { t } from "@ValenceI18n/t";
+import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 /**
  * The line beside a show's or a film's name on the calendar's timeline: the one release where
@@ -14,7 +14,7 @@ const describeCalendarRun = (entries: readonly CalendarEntry[]): string => {
   const last = entries[entries.length - 1];
 
   if (first === undefined || last === undefined) {
-    return '';
+    return "";
   }
 
   if (first === last || first.episode === null || last.episode === null) {
@@ -22,14 +22,14 @@ const describeCalendarRun = (entries: readonly CalendarEntry[]): string => {
   }
 
   if (first.episode.seasonNumber === last.episode.seasonNumber) {
-    return t('client.calendar.describeCalendarRun.episodesInSeason', {
+    return t("client.calendar.describeCalendarRun.episodesInSeason", {
       seasonNumber: first.episode.seasonNumber.toString(),
       firstEpisode: first.episode.episodeNumber.toString(),
       lastEpisode: last.episode.episodeNumber.toString(),
     });
   }
 
-  return t('client.calendar.describeCalendarRun.episodesAcrossSeasons', {
+  return t("client.calendar.describeCalendarRun.episodesAcrossSeasons", {
     firstSeason: first.episode.seasonNumber.toString(),
     firstEpisode: first.episode.episodeNumber.toString(),
     lastSeason: last.episode.seasonNumber.toString(),

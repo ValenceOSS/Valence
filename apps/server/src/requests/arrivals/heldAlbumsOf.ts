@@ -1,5 +1,5 @@
-import type { CatalogueAlbum, HeldInLibrary } from '@ValenceContracts/schemas/MediaRequest';
-import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/CatalogueLookup';
+import type { CatalogueAlbum, HeldInLibrary } from "@ValenceContracts/schemas/MediaRequest";
+import type { CatalogueLookup } from "@ValenceServer/requests/catalogue/CatalogueLookup";
 
 /**
  * What the libraries already hold of an artist's or an album's records, as a request for them is
@@ -11,8 +11,8 @@ import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/Catalogu
  * @returns What they hold.
  */
 const heldAlbumsOf = async (
-  lookup: Pick<CatalogueLookup, 'albumQualities'>,
-  albums: readonly Pick<CatalogueAlbum, 'id'>[],
+  lookup: Pick<CatalogueLookup, "albumQualities">,
+  albums: readonly Pick<CatalogueAlbum, "id">[],
 ): Promise<HeldInLibrary> => ({
   mediaId: null,
   episodes: [],

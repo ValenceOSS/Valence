@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import { z } from 'zod';
-import { thePhonesVolume } from '@ValenceMobile/platform/thePhonesVolume';
+import { useEffect, useRef } from "react";
+import { z } from "zod";
+import { thePhonesVolume } from "@ValenceMobile/platform/thePhonesVolume";
 
 const VolumeSchema = z.object({ volume: z.number() });
 
@@ -56,7 +56,7 @@ const useVolumeButtons = (isOn: boolean, onTurn: (by: number) => void): void => 
       putInTheMiddle();
     }
 
-    const listening = volume.addListener('onVolume', (change) => {
+    const listening = volume.addListener("onVolume", (change) => {
       const read = VolumeSchema.safeParse(change);
 
       if (!read.success) {

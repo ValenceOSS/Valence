@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadCastSender, castStateOf, castStream, SENDER_URL, RECEIVER } from './castSender';
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { loadCastSender, castStateOf, castStream, SENDER_URL, RECEIVER } from "./castSender";
 import type {
   CastCarrier,
   CastConnectionState,
@@ -8,14 +8,14 @@ import type {
   CastMediaInfo,
   CastSession,
   ScriptHost,
-} from './castSender.types';
+} from "./castSender.types";
 
 /**
  * The library as it presents itself once it has loaded: a global it installs, and a callback it
  * expects to find waiting.
  */
 const installed = (
-  state: CastConnectionState = 'NOT_CONNECTED',
+  state: CastConnectionState = "NOT_CONNECTED",
   session: CastSession | null = null,
 ) => {
   const context: CastContext = {
@@ -31,13 +31,13 @@ const installed = (
     cast: {
       framework: {
         CastContext: { getInstance: () => context },
-        CastContextEventType: { CAST_STATE_CHANGED: 'caststatechanged' },
+        CastContextEventType: { CAST_STATE_CHANGED: "caststatechanged" },
       },
     },
     chrome: {
       cast: {
         media: {
-          DEFAULT_MEDIA_RECEIVER_APP_ID: 'CC1AD845',
+          DEFAULT_MEDIA_RECEIVER_APP_ID: "CC1AD845",
           MediaInfo: class {
             metadata?: { title?: string };
 
@@ -56,7 +56,7 @@ const installed = (
             title?: string;
           },
         },
-        AutoJoinPolicy: { ORIGIN_SCOPED: 'origin_scoped' },
+        AutoJoinPolicy: { ORIGIN_SCOPED: "origin_scoped" },
       },
     },
   };
@@ -71,7 +71,7 @@ const page = () => {
   const added: HTMLScriptElement[] = [];
 
   const host: ScriptHost = {
-    createElement: () => document.createElement('script'),
+    createElement: () => document.createElement("script"),
     head: {
       append: (script: HTMLScriptElement) => {
         added.push(script);
@@ -86,8 +86,8 @@ beforeEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('loadCastSender', () => {
-  it('fetches the sender from where Google serves it', async () => {
+describe("loadCastSender", () => {
+  it("fetches the sender from where Google serves it", async () => {
     const { added, host } = page();
     const { carrier } = installed();
     const loading = loadCastSender(host, carrier);
@@ -98,7 +98,7 @@ describe('loadCastSender', () => {
     await loading;
   });
 
-  it('sets up the receiver that needs no registration', async () => {
+  it("sets up the receiver that needs no registration", async () => {
     const { host } = page();
     const { carrier, context } = installed();
     const loading = loadCastSender(host, carrier);
@@ -111,7 +111,7 @@ describe('loadCastSender', () => {
     );
   });
 
-  it('answers with nothing where the library said it is not available', async () => {
+  it("answers with nothing where the library said it is not available", async () => {
     const { host } = page();
     const { carrier } = installed();
     const loading = loadCastSender(host, carrier);
@@ -121,41 +121,41 @@ describe('loadCastSender', () => {
     await expect(loading).resolves.toBeNull();
   });
 
-  it('answers with nothing where the request never arrived', async () => {
+  it("answers with nothing where the request never arrived", async () => {
     const { added, host } = page();
     const { carrier } = installed();
     const loading = loadCastSender(host, carrier);
 
-    added[0]?.dispatchEvent(new Event('error'));
+    added[0]?.dispatchEvent(new Event("error"));
 
     await expect(loading).resolves.toBeNull();
   });
 });
 
-describe('castStateOf', () => {
-  it('says what the library says', () => {
-    const { context } = installed('CONNECTED');
+describe("castStateOf", () => {
+  it("says what the library says", () => {
+    const { context } = installed("CONNECTED");
 
-    expect(castStateOf(context)).toBe('CONNECTED');
+    expect(castStateOf(context)).toBe("CONNECTED");
   });
 
-  it('says there is nothing where there is no library', () => {
-    expect(castStateOf(null)).toBe('NO_DEVICES_AVAILABLE');
+  it("says there is nothing where there is no library", () => {
+    expect(castStateOf(null)).toBe("NO_DEVICES_AVAILABLE");
   });
 });
 
-describe('castStream', () => {
-  it('sends an address and a position rather than any pixels', async () => {
+describe("castStream", () => {
+  it("sends an address and a position rather than any pixels", async () => {
     const loadMedia = vi.fn<(request: CastLoadRequest) => Promise<void>>(() => Promise.resolve());
     const session = { loadMedia, endSession: vi.fn(), getCastDevice: () => null };
-    const { context, carrier } = installed('CONNECTED', session);
+    const { context, carrier } = installed("CONNECTED", session);
 
-    vi.stubGlobal('chrome', carrier.chrome);
+    vi.stubGlobal("chrome", carrier.chrome);
 
     await expect(
       castStream(context, {
-        url: 'https://valence.local:5173/api/playback/session/abc/index.m3u8',
-        title: 'Arrival',
+        url: "https://valence.local:5173/api/playback/session/abc/index.m3u8",
+        title: "Arrival",
         startSeconds: 812,
       }),
     ).resolves.toBe(true);
@@ -164,27 +164,27 @@ describe('castStream', () => {
 
     expect(request?.currentTime).toBe(812);
     expect(request?.media.contentId).toBe(
-      'https://valence.local:5173/api/playback/session/abc/index.m3u8',
+      "https://valence.local:5173/api/playback/session/abc/index.m3u8",
     );
-    expect(request?.media.metadata?.title).toBe('Arrival');
+    expect(request?.media.metadata?.title).toBe("Arrival");
 
     vi.unstubAllGlobals();
   });
 
-  it('says so when the receiver would not take it', async () => {
+  it("says so when the receiver would not take it", async () => {
     const session = {
-      loadMedia: vi.fn(() => Promise.reject(new Error('unsupported'))),
+      loadMedia: vi.fn(() => Promise.reject(new Error("unsupported"))),
       endSession: vi.fn(),
       getCastDevice: () => null,
     };
-    const { context, carrier } = installed('CONNECTED', session);
+    const { context, carrier } = installed("CONNECTED", session);
 
-    vi.stubGlobal('chrome', carrier.chrome);
+    vi.stubGlobal("chrome", carrier.chrome);
 
     await expect(
       castStream(context, {
-        url: 'https://valence.local/a.m3u8',
-        title: 'Arrival',
+        url: "https://valence.local/a.m3u8",
+        title: "Arrival",
         startSeconds: 0,
       }),
     ).resolves.toBe(false);
@@ -192,15 +192,15 @@ describe('castStream', () => {
     vi.unstubAllGlobals();
   });
 
-  it('says so when nothing is connected to send to', async () => {
-    const { context, carrier } = installed('NOT_CONNECTED', null);
+  it("says so when nothing is connected to send to", async () => {
+    const { context, carrier } = installed("NOT_CONNECTED", null);
 
-    vi.stubGlobal('chrome', carrier.chrome);
+    vi.stubGlobal("chrome", carrier.chrome);
 
     await expect(
       castStream(context, {
-        url: 'https://valence.local/a.m3u8',
-        title: 'Arrival',
+        url: "https://valence.local/a.m3u8",
+        title: "Arrival",
         startSeconds: 0,
       }),
     ).resolves.toBe(false);

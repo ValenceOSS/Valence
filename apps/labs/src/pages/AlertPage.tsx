@@ -1,7 +1,7 @@
-import { HardDrive } from '@keyline-icons/react/fill';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { HardDrive } from "@keyline-icons/react/fill";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
 
 const AlertPage = () => (
   <Section
@@ -32,7 +32,7 @@ const AlertPage = () => (
         <Alert
           tone="warning"
           title="Transcoding is slow"
-          action={{ label: 'Turn on acceleration', onPress: () => undefined }}
+          action={{ label: "Turn on acceleration", onPress: () => undefined }}
         >
           Hardware acceleration is off, so 4K files may stutter.
         </Alert>
@@ -40,21 +40,21 @@ const AlertPage = () => (
           tone="error"
           icon={HardDrive}
           title="The Films drive isn’t connected"
-          action={{ label: 'Try again', onPress: () => undefined }}
+          action={{ label: "Try again", onPress: () => undefined }}
         />
         <Alert
           tone="info"
           title="A newer version of Valence is ready"
-          action={{ label: 'Restart', onPress: () => undefined }}
+          action={{ label: "Restart", onPress: () => undefined }}
         />
         <Alert
           title="Changes apply on the next play"
-          action={{ label: 'Play again', onPress: () => undefined }}
+          action={{ label: "Play again", onPress: () => undefined }}
         />
       </div>
     </Demo>
   </Section>
 );
-AlertPage.displayName = 'AlertPage';
+AlertPage.displayName = "AlertPage";
 
 export { AlertPage };

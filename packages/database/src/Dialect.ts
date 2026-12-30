@@ -1,3 +1,3 @@
-type Dialect = 'postgres' | 'mysql';
+type Dialect = "postgres" | "mysql";
 
 export type { Dialect };

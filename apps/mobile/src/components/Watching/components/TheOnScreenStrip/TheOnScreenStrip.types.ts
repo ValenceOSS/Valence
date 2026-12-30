@@ -1,4 +1,4 @@
-import type { OnScreen } from '@ValenceContracts/schemas/OnScreen';
+import type { OnScreen } from "@ValenceContracts/schemas/OnScreen";
 
 type TheOnScreenStripProps = {
   onScreen: OnScreen;

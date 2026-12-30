@@ -1,5 +1,5 @@
-import { LOOK_COLOURS } from '@ValenceClient/profiles/LOOK_COLOURS';
-import { PROFILE_GRADIENTS } from '@ValenceClient/profiles/PROFILE_GRADIENTS';
+import { LOOK_COLOURS } from "@ValenceClient/profiles/LOOK_COLOURS";
+import { PROFILE_GRADIENTS } from "@ValenceClient/profiles/PROFILE_GRADIENTS";
 
 /**
  * Finds the colour a theme starting from a profile's own colour should end in: the far end of the

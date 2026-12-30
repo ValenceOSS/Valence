@@ -1,4 +1,4 @@
-import { downloadFile } from '@ValenceScreens/admin/downloadFile';
+import { downloadFile } from "@ValenceScreens/admin/downloadFile";
 
 /**
  * Hands the reader a text file.
@@ -11,7 +11,7 @@ import { downloadFile } from '@ValenceScreens/admin/downloadFile';
  * @param text - What goes in it.
  */
 const downloadText = (name: string, text: string): void => {
-  downloadFile(name, new Blob([text], { type: 'text/plain;charset=utf-8' }));
+  downloadFile(name, new Blob([text], { type: "text/plain;charset=utf-8" }));
 };
 
 export { downloadText };

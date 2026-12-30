@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import type { CatalogueBrowse, CatalogueFilters } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
-import { t } from '@ValenceI18n/t';
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import type { CatalogueBrowse, CatalogueFilters } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { FilterGroup } from "@ValenceUI/FilterMenu.types";
+import { t } from "@ValenceI18n/t";
 
 const DECADES = [2020, 2010, 2000, 1990, 1980, 1970, 1960, 1950] as const;
 
@@ -24,7 +24,7 @@ const DECADE = 10;
  * @returns The choices, what is chosen, how to change or clear it, and it as a question.
  */
 const useCatalogueFilters = (
-  kind: CatalogueBrowse['kind'],
+  kind: CatalogueBrowse["kind"],
 ): {
   groups: FilterGroup[];
   selected: ReadonlySet<string>;
@@ -40,20 +40,20 @@ const useCatalogueFilters = (
 
   const groups: FilterGroup[] = [
     {
-      name: t('common.genre'),
+      name: t("common.genre"),
       isSingle: true,
       options: genres.map((entry) => ({ id: `genre:${entry.id}`, label: entry.name })),
     },
     {
-      name: t('common.decade'),
+      name: t("common.decade"),
       isSingle: true,
       options: DECADES.map((start) => ({
         id: `decade:${start.toString()}`,
-        label: t('screens.requests.useCatalogueFilters.startS', { start: start.toString() }),
+        label: t("screens.requests.useCatalogueFilters.startS", { start: start.toString() }),
       })),
     },
     {
-      name: t('common.rating'),
+      name: t("common.rating"),
       isSingle: true,
       options: RATING_FLOORS.map((floor) => ({
         id: `rating:${floor.toString()}`,
@@ -74,9 +74,9 @@ const useCatalogueFilters = (
     const pick = (prefix: string): string | null =>
       [...next].find((id) => id.startsWith(prefix))?.slice(prefix.length) ?? null;
 
-    setGenre(pick('genre:'));
-    setDecade(pick('decade:'));
-    setMinRating(pick('rating:'));
+    setGenre(pick("genre:"));
+    setDecade(pick("decade:"));
+    setMinRating(pick("rating:"));
   };
 
   const clear = () => {

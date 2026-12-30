@@ -1,8 +1,8 @@
-import { and, eq, exists, or, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { hidden, mediaItem } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { and, eq, exists, or, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { hidden, mediaItem } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**
  * Whether the person watching has put this item out of their own sight.
@@ -30,7 +30,7 @@ import type { Viewer } from '@ValenceServer/visibility/Viewer';
  * @returns The condition, or nothing where none applies.
  */
 const hiddenByViewer = (db: AnyValenceDatabase, viewer: Viewer): SQL | undefined => {
-  if (viewer.kind !== 'account' || viewer.profileId === null) {
+  if (viewer.kind !== "account" || viewer.profileId === null) {
     return undefined;
   }
 

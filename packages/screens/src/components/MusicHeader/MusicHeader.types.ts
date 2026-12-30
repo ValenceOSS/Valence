@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { BackdropLook } from '@ValenceScreens/components/MusicBackdrop/MusicBackdrop.types';
+import type { ReactNode } from "react";
+import type { BackdropLook } from "@ValenceScreens/components/MusicBackdrop/MusicBackdrop.types";
 
 type MusicHeaderFace = {
   src: string | null;

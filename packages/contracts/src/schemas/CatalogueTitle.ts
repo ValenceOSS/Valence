@@ -1,13 +1,13 @@
-import { z } from 'zod';
-import { QueuedDownloadStateSchema } from './DownloadQueue';
+import { z } from "zod";
+import { QueuedDownloadStateSchema } from "./DownloadQueue";
 import {
   CatalogueAlbumSchema,
   MediaRequestKindSchema,
   MediaRequestStateSchema,
   RequesterSchema,
-} from './MediaRequest';
+} from "./MediaRequest";
 
-const CATALOGUE_STANDINGS = ['library', 'linked', 'requested', 'askable'] as const;
+const CATALOGUE_STANDINGS = ["library", "linked", "requested", "askable"] as const;
 
 const CatalogueStandingSchema = z.object({
   status: z.enum(CATALOGUE_STANDINGS),
@@ -30,11 +30,11 @@ const CatalogueTitleSchema = z.object({
   standing: CatalogueStandingSchema,
 });
 
-const CATALOGUE_LISTS = ['trending', 'popular', 'upcoming'] as const;
+const CATALOGUE_LISTS = ["trending", "popular", "upcoming"] as const;
 
 const CatalogueListSchema = z.enum(CATALOGUE_LISTS);
 
-const CATALOGUE_BROWSE_KINDS = ['film', 'series'] as const;
+const CATALOGUE_BROWSE_KINDS = ["film", "series"] as const;
 
 const CatalogueBrowseKindSchema = z.enum(CATALOGUE_BROWSE_KINDS);
 
@@ -117,7 +117,7 @@ const AlbumFactsSchema = z.object({
   genres: z.array(z.string()),
 });
 
-const EPISODE_ON_THE_WAY_STATES = ['awaitingApproval', 'requested', 'downloading'] as const;
+const EPISODE_ON_THE_WAY_STATES = ["awaitingApproval", "requested", "downloading"] as const;
 
 const EpisodeOnTheWaySchema = z.object({
   season: z.number().int().nonnegative(),
@@ -149,7 +149,7 @@ const CatalogueTitleDetailSchema = CatalogueTitleSchema.extend({
   isStillReading: z.boolean().default(false),
 });
 
-const CATALOGUE_SEARCH_KINDS = ['film', 'series', 'artist', 'album', 'book'] as const;
+const CATALOGUE_SEARCH_KINDS = ["film", "series", "artist", "album", "book"] as const;
 
 const RequestProgressSchema = z.object({
   downloadId: z.string().uuid(),

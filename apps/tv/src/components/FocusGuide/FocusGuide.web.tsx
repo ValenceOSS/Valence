@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
-import { View } from 'react-native';
-import { guideRules } from '@ValenceTv/focus/guideRules';
-import { useDrawnElement } from '@ValenceTv/web/useDrawnElement';
-import type { Direction } from '@ValenceTv/focus/Direction';
-import type { FocusGuideProps } from './FocusGuide.types';
+import { useEffect } from "react";
+import { View } from "react-native";
+import { guideRules } from "@ValenceTv/focus/guideRules";
+import { useDrawnElement } from "@ValenceTv/web/useDrawnElement";
+import type { Direction } from "@ValenceTv/focus/Direction";
+import type { FocusGuideProps } from "./FocusGuide.types";
 
 /**
  * A part of the screen that shapes where the remote goes inside it, for a television's browser:
@@ -38,19 +38,19 @@ const FocusGuide = ({
     const trapped = new Set<Direction>();
 
     if (trapsUp) {
-      trapped.add('up');
+      trapped.add("up");
     }
 
     if (trapsDown) {
-      trapped.add('down');
+      trapped.add("down");
     }
 
     if (trapsLeft) {
-      trapped.add('left');
+      trapped.add("left");
     }
 
     if (trapsRight) {
-      trapped.add('right');
+      trapped.add("right");
     }
 
     guideRules.set(element, {
@@ -70,10 +70,10 @@ const FocusGuide = ({
       onFocusInside();
     };
 
-    element.addEventListener('focusin', told);
+    element.addEventListener("focusin", told);
 
     return () => {
-      element.removeEventListener('focusin', told);
+      element.removeEventListener("focusin", told);
     };
   }, [element, onFocusInside]);
 
@@ -84,6 +84,6 @@ const FocusGuide = ({
   );
 };
 
-FocusGuide.displayName = 'FocusGuide';
+FocusGuide.displayName = "FocusGuide";
 
 export { FocusGuide };

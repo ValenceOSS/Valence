@@ -1,4 +1,4 @@
-import { TIMELINE_SIZES } from './TIMELINE_SIZES';
+import { TIMELINE_SIZES } from "./TIMELINE_SIZES";
 
 /**
  * Which of a timeline's rows to draw: those in view and a few either side.

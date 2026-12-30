@@ -18,19 +18,19 @@ const rewritePlaylist = (
   base: string,
   addressOf: (url: string, isPlaylist: boolean) => string,
 ): string => {
-  const isMaster = text.includes('#EXT-X-STREAM-INF');
+  const isMaster = text.includes("#EXT-X-STREAM-INF");
   const kept: string[] = [];
   let isSkippingNext = false;
   let isNextAPlaylist = false;
 
-  for (const line of text.split('\n')) {
+  for (const line of text.split("\n")) {
     const trimmed = line.trim();
 
-    if (trimmed === '') {
+    if (trimmed === "") {
       continue;
     }
 
-    if (!trimmed.startsWith('#')) {
+    if (!trimmed.startsWith("#")) {
       if (isSkippingNext) {
         isSkippingNext = false;
 
@@ -43,18 +43,18 @@ const rewritePlaylist = (
       continue;
     }
 
-    if (isMaster && trimmed.startsWith('#EXT-X-MEDIA:') && trimmed.includes('TYPE=SUBTITLES')) {
+    if (isMaster && trimmed.startsWith("#EXT-X-MEDIA:") && trimmed.includes("TYPE=SUBTITLES")) {
       continue;
     }
 
-    if (isMaster && trimmed.startsWith('#EXT-X-STREAM-INF:')) {
+    if (isMaster && trimmed.startsWith("#EXT-X-STREAM-INF:")) {
       if (!/CODECS="avc1/u.test(trimmed)) {
         isSkippingNext = true;
 
         continue;
       }
 
-      kept.push(trimmed.replace(SUBTITLES, ''));
+      kept.push(trimmed.replace(SUBTITLES, ""));
       isNextAPlaylist = true;
 
       continue;
@@ -69,7 +69,7 @@ const rewritePlaylist = (
     );
   }
 
-  return `${kept.join('\n')}\n`;
+  return `${kept.join("\n")}\n`;
 };
 
 export { rewritePlaylist };

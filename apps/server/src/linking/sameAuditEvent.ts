@@ -1,4 +1,4 @@
-import type { AuditEntry } from './LinkSharingStore';
+import type { AuditEntry } from "./LinkSharingStore";
 
 /**
  * What makes two entries of the audit the same thing happening again: the same server, the same
@@ -12,10 +12,10 @@ import type { AuditEntry } from './LinkSharingStore';
 const sameAuditEvent = (entry: AuditEntry): string =>
   [
     entry.linkedServerId,
-    entry.remotePersonId ?? '-',
+    entry.remotePersonId ?? "-",
     entry.action,
-    entry.mediaId ?? '-',
+    entry.mediaId ?? "-",
     entry.outcome,
-  ].join(':');
+  ].join(":");
 
 export { sameAuditEvent };

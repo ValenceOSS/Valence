@@ -1,138 +1,138 @@
-import type { SongAsked } from '@ValenceServer/requests/musicBrainz/describeSongForRequest';
-import type { EpisodesHeard } from '@ValenceServer/screenTime/createEpisodesHeard';
-import type { BookStandingStore } from '@ValenceServer/books/standings/BookStandingStore';
-import type { AudiobookCatalogue } from '@ValenceServer/books/matching/AudiobookCatalogue';
-import type { BookAboutFound } from '@ValenceServer/books/about/BookAboutFound';
-import type { BookDetailsAsk } from '@ValenceServer/books/about/BookDetailsAsk';
-import type { AudiobookDiscoveryService } from '@ValenceServer/books/discover/AudiobookDiscoveryService';
-import type { Podcasts } from '@ValenceServer/podcasts/createPodcasts';
-import type { RadioOptions } from '@ValenceServer/radio/RadioOptions';
-import type { ArtworkNames } from '@ValenceServer/images/createArtworkNames';
-import type { CataloguePerson } from '@ValenceContracts/schemas/CataloguePeople';
-import type { Candidates } from '@ValenceServer/metadata/findCandidates';
-import type { CatalogueSearching, CatalogueMatch } from '@ValenceServer/library/MetadataProvider';
-import type { TitleListService } from '@ValenceServer/metadata/createTitleListService';
-import type { BulkTitleEditor } from '@ValenceServer/metadata/createBulkTitleEditor';
-import type { OrphanedEditsService } from '@ValenceServer/metadata/createOrphanedEdits';
-import type { TitleMetadataService } from '@ValenceServer/metadata/createTitleMetadataService';
-import type { StreamService } from '@ValenceServer/streamSources/createStreamService';
-import type { DeviceNotes } from '@ValenceServer/devices/DeviceNotes';
-import type { AskingDevices } from '@ValenceServer/devices/createAskingDevices';
-import type { ProfileLimits } from '@ValenceServer/profiles/limits/ProfileLimits';
-import type { ScreenTimeNeeds } from '@ValenceServer/profiles/management/createProfileManagement';
-import type { ChosenProfiles } from '@ValenceServer/profiles/ChosenProfiles';
-import type { Hardware } from '@ValenceContracts/schemas/Hardware';
-import type { BucketMounts } from '@ValenceServer/buckets/BucketMounts';
-import type { PictureStore } from '@ValenceServer/pictures/PictureStore';
-import type { HardwareTestReport } from '@ValenceContracts/schemas/HardwareTestReport';
-import type { TranscodeDevice } from '@ValenceContracts/schemas/TranscodeDevice';
-import type { SubtitleFinder } from '@ValenceServer/subtitles/finding/SubtitleFinder';
-import type { Context } from 'hono';
-import type { CalendarFeedService } from '@ValenceServer/calendarFeed/CalendarFeedService';
-import type { PasswordResetAsk } from '@ValenceContracts/schemas/PasswordResetRequest';
-import type { ImportService } from '@ValenceServer/imports/createImportService';
-import type { ImportedAccount } from '@ValenceServer/arrImport/ImportedAccount';
-import type { PreTranscodingService } from '@ValenceServer/preTranscoding/PreTranscodingService';
-import type { SetupLinkService } from '@ValenceServer/accounts/setupLinks/SetupLinkService';
-import type { LinkStore } from '@ValenceServer/linking/LinkStore';
-import type { LinkService } from '@ValenceServer/linking/LinkService';
-import type { PartyBinding } from '@ValenceServer/parties/handlePartyMessage';
-import type { PartyRelayHub } from '@ValenceServer/linking/parties/createPartyRelayHub';
-import type { AskedAlong, LinkSharing } from '@ValenceContracts/schemas/LinkSharing';
-import type { PersonScope } from '@ValenceServer/linking/content/createPersonScope';
-import type { ServerPictures } from '@ValenceServer/linking/createServerPictures';
-import type { LinkedChange } from '@ValenceServer/linking/createChangeTeller';
-import type { SyncOutcome } from '@ValenceServer/linking/catalogue/createCatalogueSync';
-import type { LinkSharingStore } from '@ValenceServer/linking/LinkSharingStore';
-import type { PeerClient } from '@ValenceServer/linking/createPeerClient';
-import type { PeerItem } from '@ValenceServer/linking/PeerItem';
-import type { PeerSubject } from '@ValenceServer/linking/FederationReach';
-import type { CataloguePage } from '@ValenceServer/linking/catalogue/CataloguePageSchema';
+import type { SongAsked } from "@ValenceServer/requests/musicBrainz/describeSongForRequest";
+import type { EpisodesHeard } from "@ValenceServer/screenTime/createEpisodesHeard";
+import type { BookStandingStore } from "@ValenceServer/books/standings/BookStandingStore";
+import type { AudiobookCatalogue } from "@ValenceServer/books/matching/AudiobookCatalogue";
+import type { BookAboutFound } from "@ValenceServer/books/about/BookAboutFound";
+import type { BookDetailsAsk } from "@ValenceServer/books/about/BookDetailsAsk";
+import type { AudiobookDiscoveryService } from "@ValenceServer/books/discover/AudiobookDiscoveryService";
+import type { Podcasts } from "@ValenceServer/podcasts/createPodcasts";
+import type { RadioOptions } from "@ValenceServer/radio/RadioOptions";
+import type { ArtworkNames } from "@ValenceServer/images/createArtworkNames";
+import type { CataloguePerson } from "@ValenceContracts/schemas/CataloguePeople";
+import type { Candidates } from "@ValenceServer/metadata/findCandidates";
+import type { CatalogueSearching, CatalogueMatch } from "@ValenceServer/library/MetadataProvider";
+import type { TitleListService } from "@ValenceServer/metadata/createTitleListService";
+import type { BulkTitleEditor } from "@ValenceServer/metadata/createBulkTitleEditor";
+import type { OrphanedEditsService } from "@ValenceServer/metadata/createOrphanedEdits";
+import type { TitleMetadataService } from "@ValenceServer/metadata/createTitleMetadataService";
+import type { StreamService } from "@ValenceServer/streamSources/createStreamService";
+import type { DeviceNotes } from "@ValenceServer/devices/DeviceNotes";
+import type { AskingDevices } from "@ValenceServer/devices/createAskingDevices";
+import type { ProfileLimits } from "@ValenceServer/profiles/limits/ProfileLimits";
+import type { ScreenTimeNeeds } from "@ValenceServer/profiles/management/createProfileManagement";
+import type { ChosenProfiles } from "@ValenceServer/profiles/ChosenProfiles";
+import type { Hardware } from "@ValenceContracts/schemas/Hardware";
+import type { BucketMounts } from "@ValenceServer/buckets/BucketMounts";
+import type { PictureStore } from "@ValenceServer/pictures/PictureStore";
+import type { HardwareTestReport } from "@ValenceContracts/schemas/HardwareTestReport";
+import type { TranscodeDevice } from "@ValenceContracts/schemas/TranscodeDevice";
+import type { SubtitleFinder } from "@ValenceServer/subtitles/finding/SubtitleFinder";
+import type { Context } from "hono";
+import type { CalendarFeedService } from "@ValenceServer/calendarFeed/CalendarFeedService";
+import type { PasswordResetAsk } from "@ValenceContracts/schemas/PasswordResetRequest";
+import type { ImportService } from "@ValenceServer/imports/createImportService";
+import type { ImportedAccount } from "@ValenceServer/arrImport/ImportedAccount";
+import type { PreTranscodingService } from "@ValenceServer/preTranscoding/PreTranscodingService";
+import type { SetupLinkService } from "@ValenceServer/accounts/setupLinks/SetupLinkService";
+import type { LinkStore } from "@ValenceServer/linking/LinkStore";
+import type { LinkService } from "@ValenceServer/linking/LinkService";
+import type { PartyBinding } from "@ValenceServer/parties/handlePartyMessage";
+import type { PartyRelayHub } from "@ValenceServer/linking/parties/createPartyRelayHub";
+import type { AskedAlong, LinkSharing } from "@ValenceContracts/schemas/LinkSharing";
+import type { PersonScope } from "@ValenceServer/linking/content/createPersonScope";
+import type { ServerPictures } from "@ValenceServer/linking/createServerPictures";
+import type { LinkedChange } from "@ValenceServer/linking/createChangeTeller";
+import type { SyncOutcome } from "@ValenceServer/linking/catalogue/createCatalogueSync";
+import type { LinkSharingStore } from "@ValenceServer/linking/LinkSharingStore";
+import type { PeerClient } from "@ValenceServer/linking/createPeerClient";
+import type { PeerItem } from "@ValenceServer/linking/PeerItem";
+import type { PeerSubject } from "@ValenceServer/linking/FederationReach";
+import type { CataloguePage } from "@ValenceServer/linking/catalogue/CataloguePageSchema";
 import type {
   AccountWithoutPasswordOutcome,
   AccountWithoutPasswordRequest,
-} from '@ValenceServer/accounts/createAccountWithoutPassword';
-import type { Message } from '@ValenceI18n/MessageSchema';
+} from "@ValenceServer/accounts/createAccountWithoutPassword";
+import type { Message } from "@ValenceI18n/MessageSchema";
 import type {
   FolderReach,
   QueueControl,
   TranscoderStreamedFile,
-} from '@ValenceServer/transcoder/TranscoderClient';
-import type { RunningJob } from '@ValenceServer/jobs/JobQueue';
-import type { ValenceAuth } from '@ValenceServer/auth/Auth';
-import type { SettingsStore } from '@ValenceServer/settings/ServerSettings';
-import type { LibraryService } from '@ValenceServer/library/LibraryService';
-import type { SubtitleService } from '@ValenceServer/subtitles/SubtitleService';
-import type { ChapterTitlesService } from '@ValenceServer/chapters/ChapterTitlesService';
-import type { SegmentService } from '@ValenceServer/segments/SegmentService';
-import type { WatchProgressService } from '@ValenceServer/progress/WatchProgressService';
-import type { DownloadService } from '@ValenceServer/downloads/DownloadService';
-import type { LiveTvOptions } from '@ValenceServer/live/LiveTvOptions';
-import type { FavouriteService } from '@ValenceServer/favourites/FavouriteService';
-import type { HiddenService } from '@ValenceServer/hiding/HiddenService';
-import type { HomePreferenceStore } from '@ValenceServer/home/HomePreferenceStore';
-import type { RatingService } from '@ValenceServer/ratings/RatingService';
-import type { ShareService } from '@ValenceServer/sharing/ShareService';
-import type { ShareSessions } from '@ValenceServer/sharing/createShareSessions';
-import type { PlaybackSessions } from '@ValenceServer/playback/createPlaybackSessions';
-import type { PlaybackService } from '@ValenceServer/playback/PlaybackService';
-import type { PresenceService } from '@ValenceServer/presence/PresenceService';
-import type { UploadSessions } from '@ValenceServer/uploads/UploadSession';
-import type { UploadDisk } from '@ValenceServer/uploads/UploadDisk';
-import type { FolderDisk } from '@ValenceServer/folders/FolderDisk';
-import type { HouseholdService } from '@ValenceServer/household/HouseholdService';
-import type { SplashscreenStore } from '@ValenceServer/splashscreen/SplashscreenStore';
-import type { JobDefinition } from '@ValenceServer/jobs/jobDefinitions';
-import type { RequestsClient } from '@ValenceServer/requests/createRequestsClient';
-import type { MediaOriginStore } from '@ValenceServer/origins/MediaOriginStore';
-import type { RequestsMonitor } from '@ValenceServer/requests/createRequestsMonitor';
-import type { MaintenanceService } from '@ValenceServer/maintenance/MaintenanceService';
-import type { JobScheduleService } from '@ValenceServer/jobs/JobScheduleService';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { JobStall } from '@ValenceServer/jobs/createJobHealthWatch';
-import type { ProfileService } from '@ValenceServer/profiles/ProfileService';
-import type { BookService } from '@ValenceServer/books/createDatabaseBookService';
-import type { BookDevices } from '@ValenceServer/books/createBookDevices';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { NotificationStore } from '@ValenceServer/notifications/NotificationStore';
-import type { PushDeliveries } from '@ValenceServer/notifications/createPushDeliveries';
-import type { PermissionService } from '@ValenceServer/auth/PermissionService';
-import type { ApiKeyService } from '@ValenceServer/auth/ApiKeyService';
-import type { WebhookStore } from '@ValenceServer/webhooks/WebhookStore';
-import type { RealtimePublisher } from '@ValenceServer/realtime/RealtimePublisher';
-import type { EventBus } from '@ValenceServer/events/EventBus';
+} from "@ValenceServer/transcoder/TranscoderClient";
+import type { RunningJob } from "@ValenceServer/jobs/JobQueue";
+import type { ValenceAuth } from "@ValenceServer/auth/Auth";
+import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
+import type { LibraryService } from "@ValenceServer/library/LibraryService";
+import type { SubtitleService } from "@ValenceServer/subtitles/SubtitleService";
+import type { ChapterTitlesService } from "@ValenceServer/chapters/ChapterTitlesService";
+import type { SegmentService } from "@ValenceServer/segments/SegmentService";
+import type { WatchProgressService } from "@ValenceServer/progress/WatchProgressService";
+import type { DownloadService } from "@ValenceServer/downloads/DownloadService";
+import type { LiveTvOptions } from "@ValenceServer/live/LiveTvOptions";
+import type { FavouriteService } from "@ValenceServer/favourites/FavouriteService";
+import type { HiddenService } from "@ValenceServer/hiding/HiddenService";
+import type { HomePreferenceStore } from "@ValenceServer/home/HomePreferenceStore";
+import type { RatingService } from "@ValenceServer/ratings/RatingService";
+import type { ShareService } from "@ValenceServer/sharing/ShareService";
+import type { ShareSessions } from "@ValenceServer/sharing/createShareSessions";
+import type { PlaybackSessions } from "@ValenceServer/playback/createPlaybackSessions";
+import type { PlaybackService } from "@ValenceServer/playback/PlaybackService";
+import type { PresenceService } from "@ValenceServer/presence/PresenceService";
+import type { UploadSessions } from "@ValenceServer/uploads/UploadSession";
+import type { UploadDisk } from "@ValenceServer/uploads/UploadDisk";
+import type { FolderDisk } from "@ValenceServer/folders/FolderDisk";
+import type { HouseholdService } from "@ValenceServer/household/HouseholdService";
+import type { SplashscreenStore } from "@ValenceServer/splashscreen/SplashscreenStore";
+import type { JobDefinition } from "@ValenceServer/jobs/jobDefinitions";
+import type { RequestsClient } from "@ValenceServer/requests/createRequestsClient";
+import type { MediaOriginStore } from "@ValenceServer/origins/MediaOriginStore";
+import type { RequestsMonitor } from "@ValenceServer/requests/createRequestsMonitor";
+import type { MaintenanceService } from "@ValenceServer/maintenance/MaintenanceService";
+import type { JobScheduleService } from "@ValenceServer/jobs/JobScheduleService";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { JobStall } from "@ValenceServer/jobs/createJobHealthWatch";
+import type { ProfileService } from "@ValenceServer/profiles/ProfileService";
+import type { BookService } from "@ValenceServer/books/createDatabaseBookService";
+import type { BookDevices } from "@ValenceServer/books/createBookDevices";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { NotificationStore } from "@ValenceServer/notifications/NotificationStore";
+import type { PushDeliveries } from "@ValenceServer/notifications/createPushDeliveries";
+import type { PermissionService } from "@ValenceServer/auth/PermissionService";
+import type { ApiKeyService } from "@ValenceServer/auth/ApiKeyService";
+import type { WebhookStore } from "@ValenceServer/webhooks/WebhookStore";
+import type { RealtimePublisher } from "@ValenceServer/realtime/RealtimePublisher";
+import type { EventBus } from "@ValenceServer/events/EventBus";
 import type {
   MusicCatalogueHit,
   MusicCatalogueKind,
   RequestCatalogue,
   VideoRequestKind,
-} from '@ValenceContracts/schemas/MediaRequest';
-import type { MissingAlbumMatcher } from '@ValenceServer/requests/missingAlbums/MissingAlbumMatcher';
-import type { Discovery } from '@ValenceServer/requests/catalogue/Discovery';
-import type { DiscoveredShelves } from '@ValenceServer/requests/catalogue/createDiscoveredShelves';
-import type { Logger, LogStore } from '@ValenceServer/logging/Logger';
-import type { JobHistoryStore } from '@ValenceServer/jobs/createJobHistoryStore';
-import type { ResourceHistoryStore } from '@ValenceServer/logging/createResourceHistoryStore';
-import type { HistoryService } from '@ValenceServer/history/HistoryService';
-import type { OnScreenService } from '@ValenceServer/onScreen/createOnScreenService';
-import type { LikenessService } from '@ValenceServer/likeness/createLikenessService';
-import type { StatisticsService } from '@ValenceServer/statistics/StatisticsService';
-import type { AuditService } from '@ValenceServer/audit/AuditService';
-import type { BackupService } from '@ValenceServer/backups/BackupService';
-import type { LibraryHealthReader } from '@ValenceServer/health/LibraryHealthReader';
-import type { UpdateChecker } from '@ValenceServer/updates/UpdateChecker';
-import type { VideoDevices } from '@ValenceServer/video/createVideoDevices';
-import type { MusicServices } from '@ValenceServer/music/MusicServices';
-import type { EndedSignIns } from '@ValenceServer/realtime/createSignedInSockets';
-import type { CollectionService } from '@ValenceServer/collections/CollectionService';
-import type { ReencodeService } from '@ValenceServer/reencode/ReencodeService';
-import type { PluginService } from '@ValenceServer/plugins/service/createPluginService';
-import type { PluginHost } from '@ValenceServer/plugins/broker/PluginHost';
-import type { EmailService } from '@ValenceServer/email/EmailService';
-import type { TelemetryService } from '@ValenceServer/telemetry/TelemetryService';
-import type { ToneMapping } from '@ValenceContracts/schemas/ToneMapping';
-import type { TrailerAddresses } from '@ValenceServer/requests/trailers/TrailerAddresses';
-import type { StreamMeter } from '@ValenceServer/monitor/createStreamMeter';
+} from "@ValenceContracts/schemas/MediaRequest";
+import type { MissingAlbumMatcher } from "@ValenceServer/requests/missingAlbums/MissingAlbumMatcher";
+import type { Discovery } from "@ValenceServer/requests/catalogue/Discovery";
+import type { DiscoveredShelves } from "@ValenceServer/requests/catalogue/createDiscoveredShelves";
+import type { Logger, LogStore } from "@ValenceServer/logging/Logger";
+import type { JobHistoryStore } from "@ValenceServer/jobs/createJobHistoryStore";
+import type { ResourceHistoryStore } from "@ValenceServer/logging/createResourceHistoryStore";
+import type { HistoryService } from "@ValenceServer/history/HistoryService";
+import type { OnScreenService } from "@ValenceServer/onScreen/createOnScreenService";
+import type { LikenessService } from "@ValenceServer/likeness/createLikenessService";
+import type { StatisticsService } from "@ValenceServer/statistics/StatisticsService";
+import type { AuditService } from "@ValenceServer/audit/AuditService";
+import type { BackupService } from "@ValenceServer/backups/BackupService";
+import type { LibraryHealthReader } from "@ValenceServer/health/LibraryHealthReader";
+import type { UpdateChecker } from "@ValenceServer/updates/UpdateChecker";
+import type { VideoDevices } from "@ValenceServer/video/createVideoDevices";
+import type { MusicServices } from "@ValenceServer/music/MusicServices";
+import type { EndedSignIns } from "@ValenceServer/realtime/createSignedInSockets";
+import type { CollectionService } from "@ValenceServer/collections/CollectionService";
+import type { ReencodeService } from "@ValenceServer/reencode/ReencodeService";
+import type { PluginService } from "@ValenceServer/plugins/service/createPluginService";
+import type { PluginHost } from "@ValenceServer/plugins/broker/PluginHost";
+import type { EmailService } from "@ValenceServer/email/EmailService";
+import type { TelemetryService } from "@ValenceServer/telemetry/TelemetryService";
+import type { ToneMapping } from "@ValenceContracts/schemas/ToneMapping";
+import type { TrailerAddresses } from "@ValenceServer/requests/trailers/TrailerAddresses";
+import type { StreamMeter } from "@ValenceServer/monitor/createStreamMeter";
 
 type ArtefactCount = { count: number; bytes: number };
 
@@ -186,7 +186,7 @@ type CreateAppOptions = {
   editAccount?: (
     userId: string,
     changes: { name?: string; email?: string | null; username?: string; discordId?: string | null },
-  ) => Promise<'changed' | 'missing' | 'taken' | 'usernameTaken'>;
+  ) => Promise<"changed" | "missing" | "taken" | "usernameTaken">;
   setupLinks?: SetupLinkService;
   linking?: {
     service?: LinkService;
@@ -289,10 +289,10 @@ type CreateAppOptions = {
     email: string;
     password: string;
   }) => Promise<
-    | { kind: 'promoted'; profile: ViewerProfile }
-    | { kind: 'taken' }
-    | { kind: 'missing' }
-    | { kind: 'failed' }
+    | { kind: "promoted"; profile: ViewerProfile }
+    | { kind: "taken" }
+    | { kind: "missing" }
+    | { kind: "failed" }
   >;
   discordIdOf?: (userId: string) => Promise<string | null>;
   listUsers?: () => Promise<
@@ -317,7 +317,7 @@ type CreateAppOptions = {
     hardwareToneMaps?: string[];
     chains?: {
       accel: string;
-      shape: 'preview' | 'sheet' | 'transcode';
+      shape: "preview" | "sheet" | "transcode";
       bitDepth: number;
       works: boolean;
       reason: string | null;
@@ -365,7 +365,7 @@ type CreateAppOptions = {
     isPaused: (jobId: string) => boolean;
   } | null;
   controlQueue?: QueueControl | null;
-  searchCatalogue?: (query: string, kind: 'tv' | 'movie') => Promise<CatalogueMatch[]>;
+  searchCatalogue?: (query: string, kind: "tv" | "movie") => Promise<CatalogueMatch[]>;
   describeForRequest?: (tmdbId: number, kind: VideoRequestKind) => Promise<RequestCatalogue | null>;
   seriesOfTvdbId?: (tvdbId: number) => Promise<number | null>;
   importedAccounts?: () => Promise<ImportedAccount[]>;
@@ -390,7 +390,7 @@ type CreateAppOptions = {
   resourceHistory?: ResourceHistoryStore;
   streamMeter?: StreamMeter;
   events?: EventBus;
-  plugins?: (requests: PluginHost['requests']) => PluginService;
+  plugins?: (requests: PluginHost["requests"]) => PluginService;
   imports?: ImportService;
   email?: EmailService;
   telemetry?: TelemetryService;

@@ -1,4 +1,4 @@
-import { CLEAN_STRINGS } from './CLEAN_STRINGS';
+import { CLEAN_STRINGS } from "./CLEAN_STRINGS";
 
 /**
  * Cuts the release noise off a name the way Jellyfin does: everything from the first resolution,

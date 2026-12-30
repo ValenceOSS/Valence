@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { QualityStepIdSchema } from '@ValenceContracts/schemas/QualityStep';
+import { z } from "zod";
+import { QualityStepIdSchema } from "@ValenceContracts/schemas/QualityStep";
 
 const StreamLimitSchema = z.object({
   maxBitrateKbps: z.number().int().min(250).max(500_000).nullable().default(null),

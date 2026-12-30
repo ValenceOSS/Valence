@@ -1,12 +1,12 @@
-import { StyleSheet, View } from 'react-native';
-import { AGlass } from '@ValenceMobile/components/AGlass/AGlass';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { hasLiquidGlass } from '@ValenceMobile/platform/hasLiquidGlass';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AGlassCircleProps } from './AGlassCircle.types';
-import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
+import { StyleSheet, View } from "react-native";
+import { AGlass } from "@ValenceMobile/components/AGlass/AGlass";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AGlassCircleProps } from "./AGlassCircle.types";
+import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 
 const ROUND = 40;
 
@@ -14,14 +14,14 @@ const ICON = 24;
 
 const styles = StyleSheet.create({
   circle: {
-    alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.4)',
+    alignItems: "center",
+    backgroundColor: "rgba(0,0,0,0.4)",
     borderRadius: ROUND / 2,
     height: ROUND,
-    justifyContent: 'center',
+    justifyContent: "center",
     width: ROUND,
   },
-  glass: { alignItems: 'center', height: ROUND, justifyContent: 'center', width: ROUND },
+  glass: { alignItems: "center", height: ROUND, justifyContent: "center", width: ROUND },
 });
 
 /**
@@ -56,7 +56,7 @@ const AGlassCircle = ({ of, label, onPress, ink, isBusy = false }: AGlassCircleP
   return onPress === undefined ? (
     <View
       accessible
-      accessibilityRole={isBusy ? 'progressbar' : 'image'}
+      accessibilityRole={isBusy ? "progressbar" : "image"}
       accessibilityLabel={label}
     >
       {inside}
@@ -68,6 +68,6 @@ const AGlassCircle = ({ of, label, onPress, ink, isBusy = false }: AGlassCircleP
   );
 };
 
-AGlassCircle.displayName = 'AGlassCircle';
+AGlassCircle.displayName = "AGlassCircle";
 
 export { AGlassCircle };

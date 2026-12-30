@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from "react";
 
 /**
  * Subscribes to the page entering or leaving fullscreen, so anything portalled can be told to move.
@@ -7,10 +7,10 @@ import { useSyncExternalStore } from 'react';
  * @returns The function that stops watching.
  */
 const subscribe = (onChange: () => void): (() => void) => {
-  document.addEventListener('fullscreenchange', onChange);
+  document.addEventListener("fullscreenchange", onChange);
 
   return () => {
-    document.removeEventListener('fullscreenchange', onChange);
+    document.removeEventListener("fullscreenchange", onChange);
   };
 };
 

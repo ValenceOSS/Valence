@@ -1,38 +1,38 @@
-import { rememberImportedFiles } from '@ValenceServer/imports/rememberImportedFiles';
-import { createDatabaseMediaOriginStore } from '@ValenceServer/origins/createDatabaseMediaOriginStore';
-import { isVideoKind } from '@ValenceContracts/functions/isVideoKind';
-import { eq } from 'drizzle-orm';
-import { MOST_COLLECTION_ENTRIES } from '@ValenceContracts/schemas/Collection';
-import type { CollectionSubject } from '@ValenceContracts/schemas/Collection';
-import type { MediaImportCounts, MediaImportReport } from '@ValenceContracts/schemas/MediaImport';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { collection, favouriteArtist } from '#dialect/Schema';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import { IMPORT_PHASES } from './ImportRecords';
+import { rememberImportedFiles } from "@ValenceServer/imports/rememberImportedFiles";
+import { createDatabaseMediaOriginStore } from "@ValenceServer/origins/createDatabaseMediaOriginStore";
+import { isVideoKind } from "@ValenceContracts/functions/isVideoKind";
+import { eq } from "drizzle-orm";
+import { MOST_COLLECTION_ENTRIES } from "@ValenceContracts/schemas/Collection";
+import type { CollectionSubject } from "@ValenceContracts/schemas/Collection";
+import type { MediaImportCounts, MediaImportReport } from "@ValenceContracts/schemas/MediaImport";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { collection, favouriteArtist } from "#dialect/Schema";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import { IMPORT_PHASES } from "./ImportRecords";
 import type {
   ImportCursor,
   ImportPhase,
   StoredImportRun,
   StoredImportSource,
-} from './ImportRecords';
-import { bringPersonAcross } from './bringPersonAcross';
-import { locateSourceLibraries } from './locateSourceLibraries';
-import { mergeImportedSegments } from './mergeImportedSegments';
-import { noCounts } from './noCounts';
-import { readSourceCatalogue } from './readSourceCatalogue';
-import type { SourceCatalogue } from './readSourceCatalogue';
-import { readValenceIndex } from './readValenceIndex';
-import type { ValenceIndex } from './readValenceIndex';
-import { readerOfSource } from './readerOfSource';
-import { skipReasonOf } from './skipReasonOf';
-import { viewingOf } from './viewingOf';
-import { writeImportedPlays } from './writeImportedPlays';
-import { writeImportedProgress } from './writeImportedProgress';
-import type { ImportServices } from './ImportServices';
-import type { SourceReader, SourceUser } from './SourceReader';
+} from "./ImportRecords";
+import { bringPersonAcross } from "./bringPersonAcross";
+import { locateSourceLibraries } from "./locateSourceLibraries";
+import { mergeImportedSegments } from "./mergeImportedSegments";
+import { noCounts } from "./noCounts";
+import { readSourceCatalogue } from "./readSourceCatalogue";
+import type { SourceCatalogue } from "./readSourceCatalogue";
+import { readValenceIndex } from "./readValenceIndex";
+import type { ValenceIndex } from "./readValenceIndex";
+import { readerOfSource } from "./readerOfSource";
+import { skipReasonOf } from "./skipReasonOf";
+import { viewingOf } from "./viewingOf";
+import { writeImportedPlays } from "./writeImportedPlays";
+import { writeImportedProgress } from "./writeImportedProgress";
+import type { ImportServices } from "./ImportServices";
+import type { SourceReader, SourceUser } from "./SourceReader";
 
 type Person = {
   user: SourceUser;
@@ -50,9 +50,9 @@ type RunState = {
   written: MediaImportCounts;
 };
 
-const COLLECTION_LINK = 'collection';
+const COLLECTION_LINK = "collection";
 
-const PLAYLIST_LINK = 'playlist';
+const PLAYLIST_LINK = "playlist";
 
 const MOST_AT_ONCE = 500;
 
@@ -100,7 +100,7 @@ const remember = async (state: RunState, cursor: ImportCursor): Promise<void> =>
 const bringAccounts = async (state: RunState, users: readonly SourceUser[]): Promise<void> => {
   const { services, run, source, reader, jobId, report } = state;
 
-  for (let index = startOf('accounts', run.cursor); index < users.length; index += 1) {
+  for (let index = startOf("accounts", run.cursor); index < users.length; index += 1) {
     const user = users[index];
 
     if (user === undefined || services.jobs.isCancelled(jobId)) {
@@ -109,7 +109,7 @@ const bringAccounts = async (state: RunState, users: readonly SourceUser[]): Pro
 
     services.jobs.reportProgress(
       jobId,
-      toMessage('server.imports.progress.bringingTheAccountsAcross'),
+      toMessage("server.imports.progress.bringingTheAccountsAcross"),
       index,
       users.length,
       user.name,
@@ -132,11 +132,11 @@ const bringAccounts = async (state: RunState, users: readonly SourceUser[]): Pro
       );
 
       person.userId = brought?.userId ?? null;
-      person.outcome = brought?.outcome ?? 'failed';
+      person.outcome = brought?.outcome ?? "failed";
       state.written.people += brought === null ? 0 : 1;
     }
 
-    await remember(state, { phase: 'accounts', index: index + 1 });
+    await remember(state, { phase: "accounts", index: index + 1 });
   }
 };
 
@@ -184,13 +184,13 @@ const setAccess = async (
     catalogue.libraries,
     source.details.pathMappings,
     libraries,
-    await services.store.links(source.id, 'library'),
+    await services.store.links(source.id, "library"),
   );
 
   for (const [index, person] of people.entries()) {
     services.jobs.reportProgress(
       jobId,
-      toMessage('server.imports.progress.settingWhatEachPersonMaySee'),
+      toMessage("server.imports.progress.settingWhatEachPersonMaySee"),
       index,
       people.length,
       person.user.name,
@@ -202,7 +202,7 @@ const setAccess = async (
 
     const access = person.user.libraryAccess;
     const isAllowed = (sourceLibraryId: string) =>
-      access.kind === 'all' || access.libraryIds.includes(sourceLibraryId);
+      access.kind === "all" || access.libraryIds.includes(sourceLibraryId);
     const reachedFrom = (allowed: boolean) =>
       new Set(
         located
@@ -213,7 +213,7 @@ const setAccess = async (
     const refused = reachedFrom(false);
     const allowed = [...reachedFrom(true)].filter((libraryId) => !refused.has(libraryId));
     const refusing =
-      access.kind === 'all'
+      access.kind === "all"
         ? [...refused]
         : libraries.map((library) => library.id).filter((id) => !allowed.includes(id));
 
@@ -254,7 +254,7 @@ const bringViewing = async (
 ): Promise<void> => {
   const { services, run, source, reader, jobId, written } = state;
 
-  for (let at = startOf('viewing', run.cursor); at < people.length; at += 1) {
+  for (let at = startOf("viewing", run.cursor); at < people.length; at += 1) {
     const person = people[at];
 
     if (person === undefined || services.jobs.isCancelled(jobId)) {
@@ -263,7 +263,7 @@ const bringViewing = async (
 
     services.jobs.reportProgress(
       jobId,
-      toMessage('server.imports.progress.bringingEachPersonsWatchingAcross'),
+      toMessage("server.imports.progress.bringingEachPersonsWatchingAcross"),
       at,
       people.length,
       person.user.name,
@@ -341,7 +341,7 @@ const bringViewing = async (
       written.favourites += 1;
     }
 
-    await remember(state, { phase: 'viewing', index: at + 1 });
+    await remember(state, { phase: "viewing", index: at + 1 });
   }
 };
 
@@ -370,7 +370,7 @@ const bringCollections = async (state: RunState, catalogue: SourceCatalogue): Pr
 
     services.jobs.reportProgress(
       jobId,
-      toMessage('server.imports.progress.buildingTheCollections'),
+      toMessage("server.imports.progress.buildingTheCollections"),
       index,
       found.length,
       one.name,
@@ -382,9 +382,9 @@ const bringCollections = async (state: RunState, catalogue: SourceCatalogue): Pr
     for (const itemId of one.itemIds) {
       const match = catalogue.matches.get(itemId);
       const subject: CollectionSubject | null =
-        match?.kind === 'item'
+        match?.kind === "item"
           ? { mediaItemId: match.mediaItemId }
-          : match?.kind === 'series'
+          : match?.kind === "series"
             ? { seriesId: match.seriesId }
             : null;
       const key = subject === null ? null : JSON.stringify(subject);
@@ -457,14 +457,14 @@ const bringPlaylists = async (
 
     services.jobs.reportProgress(
       jobId,
-      toMessage('server.imports.progress.bringingThePlaylistsAcross'),
+      toMessage("server.imports.progress.bringingThePlaylistsAcross"),
       index,
       people.length,
       person.user.name,
     );
 
     const viewer: Viewer = {
-      kind: 'account',
+      kind: "account",
       accountId: person.userId,
       profileId: person.profileId,
       isAdministrator: false,
@@ -474,7 +474,7 @@ const bringPlaylists = async (
       const mediaItemIds = list.itemIds.flatMap((itemId) => {
         const match = catalogue.matches.get(itemId);
 
-        return match?.kind === 'item' ? [match.mediaItemId] : [];
+        return match?.kind === "item" ? [match.mediaItemId] : [];
       });
       const key = `${person.user.id}:${list.id}`;
       const remembered = links.get(key);
@@ -493,7 +493,7 @@ const bringPlaylists = async (
         });
 
         if (made === null) {
-          services.recordIssue(jobId, list.name, toMessage('common.thatPlaylistCouldNotBeMade'));
+          services.recordIssue(jobId, list.name, toMessage("common.thatPlaylistCouldNotBeMade"));
 
           continue;
         }
@@ -530,21 +530,21 @@ const bringMarkers = async (state: RunState, catalogue: SourceCatalogue): Promis
   const { services, reader, jobId, run } = state;
   const items = catalogue.items.filter(
     (item) =>
-      (item.kind === 'movie' || item.kind === 'episode') &&
-      catalogue.matches.get(item.id)?.kind === 'item',
+      (item.kind === "movie" || item.kind === "episode") &&
+      catalogue.matches.get(item.id)?.kind === "item",
   );
 
-  for (let index = startOf('markers', run.cursor); index < items.length; index += 1) {
+  for (let index = startOf("markers", run.cursor); index < items.length; index += 1) {
     const item = items[index];
     const match = item === undefined ? undefined : catalogue.matches.get(item.id);
 
-    if (item === undefined || match?.kind !== 'item' || services.jobs.isCancelled(jobId)) {
+    if (item === undefined || match?.kind !== "item" || services.jobs.isCancelled(jobId)) {
       return;
     }
 
     services.jobs.reportProgress(
       jobId,
-      toMessage('server.imports.progress.bringingIntroAndCreditsMarkersAcross'),
+      toMessage("server.imports.progress.bringingIntroAndCreditsMarkersAcross"),
       index,
       items.length,
       item.title,
@@ -565,12 +565,12 @@ const bringMarkers = async (state: RunState, catalogue: SourceCatalogue): Promis
       services.recordIssue(
         jobId,
         item.title,
-        toMessage('server.imports.runImport.itsMarkersCouldNotBeRead'),
+        toMessage("server.imports.runImport.itsMarkersCouldNotBeRead"),
       );
     }
 
     if (index % 25 === 24) {
-      await remember(state, { phase: 'markers', index: index + 1 });
+      await remember(state, { phase: "markers", index: index + 1 });
     }
   }
 };
@@ -589,12 +589,12 @@ const runImport = async (
   services: ImportServices,
   runId: string,
   jobId: string,
-): Promise<'completed' | 'cancelled' | 'missing'> => {
+): Promise<"completed" | "cancelled" | "missing"> => {
   const run = await services.store.findRun(runId);
   const source = run === null ? null : await services.store.findSource(run.sourceId);
 
   if (run === null || source === null || run.report === null) {
-    return 'missing';
+    return "missing";
   }
 
   const reader = readerOfSource(services, source, await services.regions());
@@ -607,25 +607,25 @@ const runImport = async (
     report: run.report,
     written: run.report.written ?? noCounts(),
   };
-  const cancelled = async (): Promise<'cancelled'> => {
+  const cancelled = async (): Promise<"cancelled"> => {
     await services.store.changeRun(runId, {
-      state: 'cancelled',
+      state: "cancelled",
       finishedAt: new Date(),
       report: { ...state.report, written: state.written },
     });
 
-    return 'cancelled';
+    return "cancelled";
   };
 
   await services.store.changeRun(runId, {
-    state: 'importing',
+    state: "importing",
     startedAt: run.startedAt ?? new Date(),
     jobId,
   });
 
   const users = await reader.users();
 
-  if (!isBehind('accounts', run.cursor)) {
+  if (!isBehind("accounts", run.cursor)) {
     await bringAccounts(state, users);
   }
 
@@ -635,7 +635,7 @@ const runImport = async (
 
   services.jobs.reportProgress(
     jobId,
-    toMessage('server.imports.progress.matchingWhatIsOnSource', {
+    toMessage("server.imports.progress.matchingWhatIsOnSource", {
       source: state.report.source.name,
     }),
     0,
@@ -651,7 +651,7 @@ const runImport = async (
     onLibrary: (done, total, name) => {
       services.jobs.reportProgress(
         jobId,
-        toMessage('server.imports.progress.matchingWhatIsOnSource', {
+        toMessage("server.imports.progress.matchingWhatIsOnSource", {
           source: state.report.source.name,
         }),
         done,
@@ -669,12 +669,12 @@ const runImport = async (
 
   const people = await peopleOf(state, users);
 
-  if (!isBehind('access', run.cursor)) {
+  if (!isBehind("access", run.cursor)) {
     await setAccess(state, people, catalogue);
-    await remember(state, { phase: 'viewing', index: startOf('viewing', run.cursor) });
+    await remember(state, { phase: "viewing", index: startOf("viewing", run.cursor) });
   }
 
-  if (!isBehind('viewing', run.cursor)) {
+  if (!isBehind("viewing", run.cursor)) {
     await bringViewing(state, people, catalogue, index);
   }
 
@@ -682,13 +682,13 @@ const runImport = async (
     return cancelled();
   }
 
-  if (!isBehind('collections', run.cursor)) {
-    await remember(state, { phase: 'collections', index: 0 });
+  if (!isBehind("collections", run.cursor)) {
+    await remember(state, { phase: "collections", index: 0 });
     await bringCollections(state, catalogue);
   }
 
-  if (!isBehind('playlists', run.cursor)) {
-    await remember(state, { phase: 'playlists', index: 0 });
+  if (!isBehind("playlists", run.cursor)) {
+    await remember(state, { phase: "playlists", index: 0 });
     await bringPlaylists(state, people, catalogue);
   }
 
@@ -696,8 +696,8 @@ const runImport = async (
     return cancelled();
   }
 
-  if (!isBehind('markers', run.cursor)) {
-    await remember(state, { phase: 'markers', index: startOf('markers', run.cursor) });
+  if (!isBehind("markers", run.cursor)) {
+    await remember(state, { phase: "markers", index: startOf("markers", run.cursor) });
     await bringMarkers(state, catalogue);
   }
 
@@ -706,13 +706,13 @@ const runImport = async (
   }
 
   await services.store.changeRun(runId, {
-    state: 'completed',
-    cursor: { phase: 'done', index: 0 },
+    state: "completed",
+    cursor: { phase: "done", index: 0 },
     finishedAt: new Date(),
     report: { ...state.report, written: state.written },
   });
 
-  return 'completed';
+  return "completed";
 };
 
 export { runImport };

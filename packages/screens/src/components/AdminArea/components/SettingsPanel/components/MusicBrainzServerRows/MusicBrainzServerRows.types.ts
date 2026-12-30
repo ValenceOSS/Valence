@@ -1,4 +1,4 @@
-import type { MusicBrainzServer } from '@ValenceContracts/schemas/MusicBrainzServer';
+import type { MusicBrainzServer } from "@ValenceContracts/schemas/MusicBrainzServer";
 
 type MusicBrainzServerRowsProps = {
   server: MusicBrainzServer;

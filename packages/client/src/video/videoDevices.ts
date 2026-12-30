@@ -1,11 +1,11 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { VideoDeviceListSchema } from '@ValenceContracts/schemas/VideoRemote';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { VideoDeviceListSchema } from "@ValenceContracts/schemas/VideoRemote";
 import type {
   VideoCommand,
   VideoDevice,
   VideoNowWatching,
-} from '@ValenceContracts/schemas/VideoRemote';
+} from "@ValenceContracts/schemas/VideoRemote";
 
 /**
  * Every copy of Valence this profile has open, what kind of device each is, and what each says it
@@ -14,7 +14,7 @@ import type {
  * @returns The devices.
  */
 const fetchVideoDevices = async (): Promise<VideoDevice[]> =>
-  (await readFromServer('/api/video/devices', VideoDeviceListSchema)).devices;
+  (await readFromServer("/api/video/devices", VideoDeviceListSchema)).devices;
 
 /**
  * Says what this device is watching, or that it has stopped, so this person's other devices can
@@ -24,10 +24,10 @@ const fetchVideoDevices = async (): Promise<VideoDevice[]> =>
  * @returns Whether the server heard it.
  */
 const reportNowWatching = async (nowWatching: VideoNowWatching | null): Promise<boolean> => {
-  const response = await fetch('/api/video/devices/now-watching', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/video/devices/now-watching", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ clientId: platformInUse().thisClientId(), nowWatching }),
   }).catch(() => null);
 
@@ -44,9 +44,9 @@ const reportNowWatching = async (nowWatching: VideoNowWatching | null): Promise<
  */
 const sendVideoCommand = async (clientId: string, command: VideoCommand): Promise<boolean> => {
   const response = await fetch(`/api/video/devices/${encodeURIComponent(clientId)}/command`, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ fromClientId: platformInUse().thisClientId(), command }),
   }).catch(() => null);
 

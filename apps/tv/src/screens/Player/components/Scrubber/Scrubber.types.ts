@@ -1,6 +1,6 @@
-import type { Trickplay } from '@ValenceClient/playback/fetchTrickplay';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
+import type { Trickplay } from "@ValenceClient/playback/fetchTrickplay";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
 
 type ScrubberProps = {
   position: number;

@@ -1,4 +1,4 @@
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 
 /**
  * The one quality profile music is fetched at, since nobody is asked which quality they want for
@@ -9,7 +9,7 @@ import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
  * @returns The music profile, or nothing where there is none.
  */
 const musicProfileOf = (profiles: readonly QualityProfile[]): QualityProfile | null => {
-  const music = profiles.filter((profile) => profile.kind === 'music');
+  const music = profiles.filter((profile) => profile.kind === "music");
 
   return (
     music.find((profile) => profile.isDefault) ??

@@ -1,12 +1,12 @@
-import { readAv1PeakNits } from './av1/readAv1PeakNits';
-import { unlabelAv1Obus } from './av1/unlabelAv1Obus';
-import { decoderColourOf } from './decoderColourOf';
-import { nalsOfPacket } from './hevc/nalsOfPacket';
-import { nalsOfRecord } from './hevc/nalsOfRecord';
-import { readHevcPeakNits } from './hevc/readHevcPeakNits';
-import { unlabelHevcConfig } from './hevc/unlabelHevcConfig';
-import { unlabelHevcPacket } from './hevc/unlabelHevcPacket';
-import type { HdrSignal } from './HdrSignal';
+import { readAv1PeakNits } from "./av1/readAv1PeakNits";
+import { unlabelAv1Obus } from "./av1/unlabelAv1Obus";
+import { decoderColourOf } from "./decoderColourOf";
+import { nalsOfPacket } from "./hevc/nalsOfPacket";
+import { nalsOfRecord } from "./hevc/nalsOfRecord";
+import { readHevcPeakNits } from "./hevc/readHevcPeakNits";
+import { unlabelHevcConfig } from "./hevc/unlabelHevcConfig";
+import { unlabelHevcPacket } from "./hevc/unlabelHevcPacket";
+import type { HdrSignal } from "./HdrSignal";
 
 const PQ = 16;
 
@@ -49,10 +49,10 @@ const bytesOfDescription = (description: AllowSharedBufferSource | undefined): U
  * @returns The signal, or nothing for anything else.
  */
 const signalOf = (transfer: number | string | null | undefined): HdrSignal | null =>
-  transfer === PQ || transfer === 'pq'
-    ? 'pq'
-    : transfer === HLG || transfer === 'hlg'
-      ? 'hlg'
+  transfer === PQ || transfer === "pq"
+    ? "pq"
+    : transfer === HLG || transfer === "hlg"
+      ? "hlg"
       : null;
 
 /**
@@ -86,10 +86,10 @@ const prepareHdrDecoding = ({
   firstKey: Uint8Array | null;
 }): HdrDecoding | null => {
   const description = bytesOfDescription(config.description);
-  const isContainerWide = containerColour.primaries === 'bt2020';
-  const isContainerBt2020 = containerColour.matrix === 'bt2020-ncl';
+  const isContainerWide = containerColour.primaries === "bt2020";
+  const isContainerBt2020 = containerColour.matrix === "bt2020-ncl";
 
-  if (codec === 'hevc') {
+  if (codec === "hevc") {
     const unlabelled = description === null ? null : unlabelHevcConfig(description);
     const signal = signalOf(unlabelled?.colour.transfer) ?? signalOf(containerColour.transfer);
 
@@ -118,7 +118,7 @@ const prepareHdrDecoding = ({
     };
   }
 
-  if (codec === 'av1') {
+  if (codec === "av1") {
     const fromRecord = description === null ? null : unlabelAv1Obus(description.subarray(4));
     const colour =
       fromRecord?.colour ?? (firstKey === null ? null : unlabelAv1Obus(firstKey).colour);
@@ -150,7 +150,7 @@ const prepareHdrDecoding = ({
     };
   }
 
-  const signal = codec === 'vp9' ? signalOf(containerColour.transfer) : null;
+  const signal = codec === "vp9" ? signalOf(containerColour.transfer) : null;
 
   if (signal === null) {
     return null;

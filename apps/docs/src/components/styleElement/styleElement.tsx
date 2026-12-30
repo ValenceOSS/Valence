@@ -1,6 +1,6 @@
-import { createElement } from 'react';
-import { cn } from '@ValenceUI/cn';
-import type { HTMLAttributes, ReactElement } from 'react';
+import { createElement } from "react";
+import { cn } from "@ValenceUI/cn";
+import type { HTMLAttributes, ReactElement } from "react";
 
 /**
  * Makes a component that renders one HTML element with the site's classes.

@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
-import { onPresenceEvent } from '@ValenceClient/presence/presenceEvents';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import type { AudiobookPlayer } from '@ValenceClient/books/createAudiobookPlayer';
+import { useEffect } from "react";
+import { onPresenceEvent } from "@ValenceClient/presence/presenceEvents";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import type { AudiobookPlayer } from "@ValenceClient/books/createAudiobookPlayer";
 
 /**
  * Lets an administrator pause, resume or stop the audiobook this device is playing, as they can a
@@ -13,13 +13,13 @@ const useAudiobookRemote = (player: AudiobookPlayer = theAudiobookPlayer()): voi
   useEffect(
     () =>
       onPresenceEvent((event) => {
-        if (event.kind !== 'book') {
+        if (event.kind !== "book") {
           return;
         }
 
-        if (event.command === 'pause') {
+        if (event.command === "pause") {
           player.pause();
-        } else if (event.command === 'resume') {
+        } else if (event.command === "resume") {
           player.play();
         } else {
           player.close();

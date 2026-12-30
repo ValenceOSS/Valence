@@ -1,7 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { countHealthProblems } from './countHealthProblems';
+import { useQuery } from "@tanstack/react-query";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { countHealthProblems } from "./countHealthProblems";
 
 type AdminAttention = {
   requests: number;

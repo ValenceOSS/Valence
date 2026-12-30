@@ -20,7 +20,7 @@ const claims: Held[] = [];
  * @returns The media session, or nothing.
  */
 const theSystemsControls = (): MediaSession | null =>
-  typeof navigator.mediaSession === 'object' && typeof MediaMetadata === 'function'
+  typeof navigator.mediaSession === "object" && typeof MediaMetadata === "function"
     ? navigator.mediaSession
     : null;
 
@@ -63,7 +63,7 @@ const place = (session: MediaSession, position: MediaPositionState | null): void
  */
 const show = (session: MediaSession, held: Held): void => {
   session.metadata = new MediaMetadata(held.controls.metadata);
-  session.playbackState = held.isPlaying ? 'playing' : 'paused';
+  session.playbackState = held.isPlaying ? "playing" : "paused";
   place(session, held.position);
   wire(session, held, true);
 };
@@ -105,7 +105,7 @@ const claimTheSystemsControls = (controls: SystemsControls): Claim => {
 
       if (on === held) {
         if (session !== null) {
-          session.playbackState = isPlaying ? 'playing' : 'paused';
+          session.playbackState = isPlaying ? "playing" : "paused";
         }
 
         return;
@@ -168,7 +168,7 @@ const claimTheSystemsControls = (controls: SystemsControls): Claim => {
 
       if (beneath === undefined) {
         session.metadata = null;
-        session.playbackState = 'none';
+        session.playbackState = "none";
         place(session, null);
       } else {
         show(session, beneath);

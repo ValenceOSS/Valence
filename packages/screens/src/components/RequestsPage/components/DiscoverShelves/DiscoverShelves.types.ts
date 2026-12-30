@@ -1,4 +1,4 @@
-import type { CatalogueBrowse } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { CatalogueBrowse } from "@ValenceContracts/schemas/CatalogueTitle";
 
 type DiscoverShelvesProps = {
   onAsk: (asking: string) => void;

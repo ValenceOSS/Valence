@@ -1,4 +1,4 @@
-import type { RailOpens } from '@ValenceClient/library/groupIntoRails';
+import type { RailOpens } from "@ValenceClient/library/groupIntoRails";
 
 /**
  * Where a home page row drawn from a genre, a decade or both leads: the search page narrowed the
@@ -21,7 +21,7 @@ const railOpensOf = ({
     ...(decade === null ? [] : [`decade:${decade.toString()}`]),
   ];
 
-  return filters.length === 0 ? null : { section: 'search', filters: filters.join(',') };
+  return filters.length === 0 ? null : { section: "search", filters: filters.join(",") };
 };
 
 export { railOpensOf };

@@ -1,17 +1,17 @@
-import { AlertDialog as BaseAlertDialog } from '@base-ui/react/alert-dialog';
-import { useRef } from 'react';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import type { AlertDialogProps } from './AlertDialog.types';
-import '@ValenceLabs/core/components/Dialog/dialog.css';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { dialogBackdropStyles } from '@ValenceLabs/core/components/Dialog/dialogBackdropStyles';
-import { dialogFaceStyles } from '@ValenceLabs/core/components/Dialog/dialogFaceStyles';
-import { dialogStyles } from '@ValenceLabs/core/components/Dialog/dialogStyles';
-import { dialogViewportStyles } from '@ValenceLabs/core/components/Dialog/dialogViewportStyles';
-import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
+import { AlertDialog as BaseAlertDialog } from "@base-ui/react/alert-dialog";
+import { useRef } from "react";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import type { AlertDialogProps } from "./AlertDialog.types";
+import "@ValenceLabs/core/components/Dialog/dialog.css";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { dialogBackdropStyles } from "@ValenceLabs/core/components/Dialog/dialogBackdropStyles";
+import { dialogFaceStyles } from "@ValenceLabs/core/components/Dialog/dialogFaceStyles";
+import { dialogStyles } from "@ValenceLabs/core/components/Dialog/dialogStyles";
+import { dialogViewportStyles } from "@ValenceLabs/core/components/Dialog/dialogViewportStyles";
+import { usePortalContainer } from "@ValenceLabs/core/functions/usePortalContainer";
 
 /** Asks before something that can't be undone, saying plainly what will happen, and stays open and busy while the work runs so nothing is confirmed twice. */
 const AlertDialog = ({
@@ -20,7 +20,7 @@ const AlertDialog = ({
   title,
   detail,
   confirmLabel,
-  dismissLabel = 'Cancel',
+  dismissLabel = "Cancel",
   destructive = false,
   busy = false,
   onConfirm,
@@ -28,7 +28,7 @@ const AlertDialog = ({
 }: AlertDialogProps) => {
   const home = usePortalContainer();
   const popup = useRef<HTMLDivElement>(null);
-  const wayOut = () => popup.current?.querySelector<HTMLElement>('.v-dialog-foot .v-btn') ?? true;
+  const wayOut = () => popup.current?.querySelector<HTMLElement>(".v-dialog-foot .v-btn") ?? true;
   return (
     <BaseAlertDialog.Root
       open={open}
@@ -45,14 +45,14 @@ const AlertDialog = ({
             initialFocus={wayOut}
             className={cn(
               dialogStyles(),
-              'v-alert-dialog [&&]:w-[min(28rem,92vw)] [@media(max-width:639px)]:[&&]:w-auto [@media(max-width:639px)]:[&&]:h-auto [@media(max-width:639px)]:[&&]:max-h-none [@media(max-width:639px)]:[&&]:[margin:auto_12px_12px] [@media(max-width:639px)]:[&&]:p-1 [@media(max-width:639px)]:[&&]:[border:1px_solid_var(--color-border)] [@media(max-width:639px)]:[&&]:rounded-[calc(var(--r)+5px)]',
+              "v-alert-dialog [&&]:w-[min(28rem,92vw)] [@media(max-width:639px)]:[&&]:w-auto [@media(max-width:639px)]:[&&]:h-auto [@media(max-width:639px)]:[&&]:max-h-none [@media(max-width:639px)]:[&&]:[margin:auto_12px_12px] [@media(max-width:639px)]:[&&]:p-1 [@media(max-width:639px)]:[&&]:[border:1px_solid_var(--color-border)] [@media(max-width:639px)]:[&&]:rounded-[calc(var(--r)+5px)]",
             )}
             data-busy={busy || undefined}
           >
             <div
               className={cn(
                 dialogFaceStyles(),
-                '[&&]:[--band:64px] [@media(max-width:639px)]:[&&]:rounded-(--r)',
+                "[&&]:[--band:64px] [@media(max-width:639px)]:[&&]:rounded-(--r)",
               )}
             >
               <DialogHeader compact>
@@ -79,6 +79,6 @@ const AlertDialog = ({
     </BaseAlertDialog.Root>
   );
 };
-AlertDialog.displayName = 'AlertDialog';
+AlertDialog.displayName = "AlertDialog";
 
 export { AlertDialog };

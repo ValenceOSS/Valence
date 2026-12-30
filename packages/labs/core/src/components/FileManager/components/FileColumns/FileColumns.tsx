@@ -1,17 +1,17 @@
-import { useLayoutEffect, useRef } from 'react';
-import { ChevronRight } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { joinedCorners } from '@ValenceLabs/core/components/FileManager/joinedCorners';
-import { FileGlyph } from '@ValenceLabs/core/components/FileManager/components/FileGlyph/FileGlyph';
-import { TruncatedText } from '@ValenceLabs/core/components/TruncatedText/TruncatedText';
-import type { FileEntry } from '@ValenceLabs/core/components/FileManager/FileManager.types';
-import type { FileEntryProps } from '@ValenceLabs/core/components/FileManager/FileView.types';
-import type { FileColumnsProps } from './FileColumns.types';
+import { useLayoutEffect, useRef } from "react";
+import { ChevronRight } from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { joinedCorners } from "@ValenceLabs/core/components/FileManager/joinedCorners";
+import { FileGlyph } from "@ValenceLabs/core/components/FileManager/components/FileGlyph/FileGlyph";
+import { TruncatedText } from "@ValenceLabs/core/components/TruncatedText/TruncatedText";
+import type { FileEntry } from "@ValenceLabs/core/components/FileManager/FileManager.types";
+import type { FileEntryProps } from "@ValenceLabs/core/components/FileManager/FileView.types";
+import type { FileColumnsProps } from "./FileColumns.types";
 
-const COLUMN = 'flex w-60 shrink-0 flex-col gap-px overflow-y-auto border-e border-border p-1.5';
+const COLUMN = "flex w-60 shrink-0 flex-col gap-px overflow-y-auto border-e border-border p-1.5";
 
 /**
  * One line of a column: the entry's picture and name, and a chevron where it is a folder to go into.
@@ -34,7 +34,7 @@ const lineOf = (
     tooltip={false}
     morph={false}
     className={cn(
-      'h-8 w-full shrink-0 justify-start gap-2.5 px-2.5 font-normal [&>.v-btn-text]:contents data-drop:outline-2 data-drop:-outline-offset-2 data-drop:outline-accent active:[transform:none]!',
+      "h-8 w-full shrink-0 justify-start gap-2.5 px-2.5 font-normal [&>.v-btn-text]:contents data-drop:outline-2 data-drop:-outline-offset-2 data-drop:outline-accent active:[transform:none]!",
       className,
     )}
     {...props}
@@ -46,7 +46,7 @@ const lineOf = (
         <span className="flex min-w-0 shrink items-center">{entry.note}</span>
       )}
     </span>
-    {entry.kind === 'folder' ? (
+    {entry.kind === "folder" ? (
       <Icon of={ChevronRight} size={12} tone="faint" className="shrink-0 rtl:[scale:-1_1]" />
     ) : null}
   </Button>
@@ -67,7 +67,7 @@ const FileColumns = ({
     const el = row.current;
 
     if (el !== null) {
-      el.scrollLeft = getComputedStyle(el).direction === 'rtl' ? -el.scrollWidth : el.scrollWidth;
+      el.scrollLeft = getComputedStyle(el).direction === "rtl" ? -el.scrollWidth : el.scrollWidth;
     }
   }, [current, above.length]);
 
@@ -87,7 +87,7 @@ const FileColumns = ({
                   disabled: entry.disabled,
                   tabIndex: -1,
                   onClick: () => {
-                    if (entry.kind === 'folder') onNavigate(entry.id);
+                    if (entry.kind === "folder") onNavigate(entry.id);
                   },
                 }),
               )
@@ -108,6 +108,6 @@ const FileColumns = ({
   );
 };
 
-FileColumns.displayName = 'FileColumns';
+FileColumns.displayName = "FileColumns";
 
 export { FileColumns };

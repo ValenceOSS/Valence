@@ -1,7 +1,7 @@
-import { useColorScheme } from 'react-native';
-import { StatusBar } from 'expo-status-bar';
-import { useTheme } from '@ValenceClient/shell/useTheme';
-import { theThemeToDrawIn } from '@ValenceMobile/theme/theThemeToDrawIn';
+import { useColorScheme } from "react-native";
+import { StatusBar } from "expo-status-bar";
+import { useTheme } from "@ValenceClient/shell/useTheme";
+import { theThemeToDrawIn } from "@ValenceMobile/theme/theThemeToDrawIn";
 
 /**
  * The clock, signal and battery along the top, drawn to read against the theme chosen in Valence
@@ -15,10 +15,10 @@ const TheStatusBar = () => {
   const scheme = theThemeToDrawIn(useTheme().theme, useColorScheme());
 
   return (
-    <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} verticalBarBehaviorIOS="disabled" />
+    <StatusBar style={scheme === "dark" ? "light" : "dark"} verticalBarBehaviorIOS="disabled" />
   );
 };
 
-TheStatusBar.displayName = 'TheStatusBar';
+TheStatusBar.displayName = "TheStatusBar";
 
 export { TheStatusBar };

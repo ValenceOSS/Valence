@@ -1,4 +1,4 @@
-const DRAWING = 'image/svg+xml';
+const DRAWING = "image/svg+xml";
 
 const DRAWING_POLICY = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
 
@@ -13,19 +13,19 @@ const DRAWING_POLICY = "default-src 'none'; style-src 'unsafe-inline'; sandbox";
  * @param headers - The answer's headers, changed in place.
  */
 const shieldTheAnswer = (headers: Headers): void => {
-  headers.set('Referrer-Policy', 'no-referrer');
-  headers.set('X-Robots-Tag', 'noindex, nofollow');
-  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set("Referrer-Policy", "no-referrer");
+  headers.set("X-Robots-Tag", "noindex, nofollow");
+  headers.set("X-Content-Type-Options", "nosniff");
 
-  if (!headers.has('X-Frame-Options')) {
-    headers.set('X-Frame-Options', 'SAMEORIGIN');
+  if (!headers.has("X-Frame-Options")) {
+    headers.set("X-Frame-Options", "SAMEORIGIN");
   }
 
   if (
-    (headers.get('content-type') ?? '').startsWith(DRAWING) &&
-    !headers.has('Content-Security-Policy')
+    (headers.get("content-type") ?? "").startsWith(DRAWING) &&
+    !headers.has("Content-Security-Policy")
   ) {
-    headers.set('Content-Security-Policy', DRAWING_POLICY);
+    headers.set("Content-Security-Policy", DRAWING_POLICY);
   }
 };
 

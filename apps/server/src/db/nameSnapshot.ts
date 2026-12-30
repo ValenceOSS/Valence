@@ -9,6 +9,6 @@
  * @returns The file name.
  */
 const nameSnapshot = (at: Date, lastTag: string): string =>
-  `valence-${at.toISOString().replace(/[:.]/g, '-')}-before-${lastTag}.dump`;
+  `valence-${at.toISOString().replace(/[:.]/g, "-")}-before-${lastTag}.dump`;
 
 export { nameSnapshot };

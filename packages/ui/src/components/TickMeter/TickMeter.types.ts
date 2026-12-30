@@ -1,4 +1,4 @@
-type TickMeterTone = 'primary' | 'warning' | 'danger';
+type TickMeterTone = "primary" | "warning" | "danger";
 
 type TickMeterProps = {
   fraction: number;

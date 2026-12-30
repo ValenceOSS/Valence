@@ -1,8 +1,8 @@
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { extname, join } from 'node:path';
-import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
+import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { extname, join } from "node:path";
+import { brotliCompressSync, constants, gzipSync } from "node:zlib";
 
-const COMPRESSIBLE = new Set(['.js', '.css', '.html', '.json', '.svg', '.map']);
+const COMPRESSIBLE = new Set([".js", ".css", ".html", ".json", ".svg", ".map"]);
 
 const SMALLEST = 1024;
 

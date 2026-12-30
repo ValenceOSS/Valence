@@ -1,5 +1,5 @@
-import type { DownloadClientPlugin } from '@ValenceContracts/schemas/DownloadClient';
-import type { PluginContributions } from '@ValenceContracts/schemas/Plugin';
+import type { DownloadClientPlugin } from "@ValenceContracts/schemas/DownloadClient";
+import type { PluginContributions } from "@ValenceContracts/schemas/Plugin";
 
 type NamesAPlugin = { plugin?: DownloadClientPlugin | null | undefined };
 
@@ -14,7 +14,7 @@ type NamesAPlugin = { plugin?: DownloadClientPlugin | null | undefined };
  */
 const withOfferedProtocol = <Body extends NamesAPlugin>(
   body: Body,
-  offered: PluginContributions['downloadClients'],
+  offered: PluginContributions["downloadClients"],
 ): Body | null => {
   const named = body.plugin;
 

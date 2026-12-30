@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { useMotionValue, useMotionValueEvent } from 'motion/react';
-import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
-import type { HeroDotsProps } from './HeroDots.types';
+import { useState } from "react";
+import { useMotionValue, useMotionValueEvent } from "motion/react";
+import { Pagination } from "@ValenceLabs/core/components/Pagination/Pagination";
+import type { HeroDotsProps } from "./HeroDots.types";
 
 /**
  * The hero's dots, one per featured title, the current one filling as the hero waits to turn, so only the dots
@@ -12,7 +12,7 @@ import type { HeroDotsProps } from './HeroDots.types';
 const HeroDots = ({ count, page, names, label, onPageChange, turn }: HeroDotsProps) => {
   const still = useMotionValue(0);
   const [progress, setProgress] = useState(turn?.get() ?? 0);
-  useMotionValueEvent(turn ?? still, 'change', setProgress);
+  useMotionValueEvent(turn ?? still, "change", setProgress);
 
   return (
     <Pagination
@@ -28,6 +28,6 @@ const HeroDots = ({ count, page, names, label, onPageChange, turn }: HeroDotsPro
   );
 };
 
-HeroDots.displayName = 'HeroDots';
+HeroDots.displayName = "HeroDots";
 
 export { HeroDots };

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 type Connection = {
   query: (statement: string, values?: string[]) => Promise<[object, object?]>;
@@ -16,8 +16,8 @@ const NamesSchema = z.array(z.object({ name: z.string() }));
  */
 const dropScratchDatabases = async (connection: Connection, prefix: string): Promise<string[]> => {
   const [rows] = await connection.query(
-    'select schema_name as name from information_schema.schemata where schema_name like ?',
-    [`${prefix.replaceAll('_', '\\_')}%`],
+    "select schema_name as name from information_schema.schemata where schema_name like ?",
+    [`${prefix.replaceAll("_", "\\_")}%`],
   );
   const names = NamesSchema.parse(rows).map((row) => row.name);
 

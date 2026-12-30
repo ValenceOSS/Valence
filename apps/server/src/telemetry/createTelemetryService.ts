@@ -1,22 +1,22 @@
-import { randomUUID } from 'node:crypto';
-import { answerInTime } from '@ValenceServer/api/answerInTime';
-import type { TelemetryHeldOffReason } from '@ValenceContracts/schemas/TelemetryPreview';
-import type { TelemetryReport } from '@ValenceContracts/schemas/TelemetryReport';
-import type { TranscodeDevice } from '@ValenceContracts/schemas/TranscodeDevice';
-import type { SettingsStore } from '@ValenceServer/settings/ServerSettings';
-import { buildTelemetryReport } from './buildTelemetryReport';
-import { createPlaybackTally } from './createPlaybackTally';
-import { sendTelemetryReport } from './sendTelemetryReport';
-import type { LibraryCounts } from './countTelemetryLibrary';
-import type { PlaybackTally } from './createPlaybackTally';
-import type { TelemetryService } from './TelemetryService';
+import { randomUUID } from "node:crypto";
+import { answerInTime } from "@ValenceServer/api/answerInTime";
+import type { TelemetryHeldOffReason } from "@ValenceContracts/schemas/TelemetryPreview";
+import type { TelemetryReport } from "@ValenceContracts/schemas/TelemetryReport";
+import type { TranscodeDevice } from "@ValenceContracts/schemas/TranscodeDevice";
+import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
+import { buildTelemetryReport } from "./buildTelemetryReport";
+import { createPlaybackTally } from "./createPlaybackTally";
+import { sendTelemetryReport } from "./sendTelemetryReport";
+import type { LibraryCounts } from "./countTelemetryLibrary";
+import type { PlaybackTally } from "./createPlaybackTally";
+import type { TelemetryService } from "./TelemetryService";
 
 const MEDIA_SERVICE_PATIENCE_MS = 5000;
 
 const NO_LIBRARY: LibraryCounts = { films: 0, episodes: 0, tracks: 0, books: 0 };
 
 type TelemetryHost = {
-  installMethod: () => TelemetryReport['installMethod'];
+  installMethod: () => TelemetryReport["installMethod"];
   os: () => { platform: string; release: string; arch: string };
   cores: () => readonly { model: string }[];
   totalMemoryBytes: () => number;
@@ -30,7 +30,7 @@ type CreateTelemetryServiceOptions = {
   host: TelemetryHost;
   listDevices: () => Promise<readonly TranscodeDevice[]>;
   provedAccels: () => Promise<readonly string[]>;
-  database: () => Promise<TelemetryReport['database']>;
+  database: () => Promise<TelemetryReport["database"]>;
   library: () => Promise<LibraryCounts>;
   tally?: PlaybackTally;
   send?: typeof sendTelemetryReport;
@@ -69,7 +69,7 @@ const createTelemetryService = ({
 
   const installId = (): Promise<string> => {
     making ??= settings.read().then(async (saved) => {
-      if (saved.telemetryInstallId !== '') {
+      if (saved.telemetryInstallId !== "") {
         return saved.telemetryInstallId;
       }
 
@@ -91,16 +91,16 @@ const createTelemetryService = ({
 
   const heldOffBy = async (): Promise<TelemetryHeldOffReason | null> => {
     if (isHeldOffByEnvironment) {
-      return 'environment';
+      return "environment";
     }
 
     const saved = await settings.read();
 
     if (!saved.telemetryEnabled) {
-      return 'setting';
+      return "setting";
     }
 
-    return saved.setupCompletedAt === null ? 'setup' : null;
+    return saved.setupCompletedAt === null ? "setup" : null;
   };
 
   const build = async (): Promise<TelemetryReport> => {
@@ -143,7 +143,7 @@ const createTelemetryService = ({
         tally.clear();
         log(`telemetry: nothing sent, held off by the ${reason}`);
 
-        return 'heldOff';
+        return "heldOff";
       }
 
       let report: TelemetryReport;
@@ -152,10 +152,10 @@ const createTelemetryService = ({
         report = await build();
       } catch (error) {
         log(
-          `telemetry: the daily report could not be put together (${error instanceof Error ? error.message : 'unreadable'})`,
+          `telemetry: the daily report could not be put together (${error instanceof Error ? error.message : "unreadable"})`,
         );
 
-        return 'failed';
+        return "failed";
       } finally {
         tally.clear();
       }
@@ -163,16 +163,16 @@ const createTelemetryService = ({
       const outcome = await send({ address, report, version });
 
       if (outcome.isSent) {
-        log('telemetry: sent the daily anonymous report');
+        log("telemetry: sent the daily anonymous report");
 
-        return 'sent';
+        return "sent";
       }
 
       log(
         `telemetry: the daily report could not be sent (${outcome.problem}), trying again tomorrow`,
       );
 
-      return 'failed';
+      return "failed";
     },
 
     resetInstallId: async () => {

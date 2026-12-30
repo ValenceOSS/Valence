@@ -1,6 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Finds every episode of the programme an episode belongs to, across all its seasons. Asks the

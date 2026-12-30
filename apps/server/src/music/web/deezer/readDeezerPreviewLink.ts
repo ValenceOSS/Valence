@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { isDeezerPreview } from './isDeezerPreview';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { isDeezerPreview } from "./isDeezerPreview";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
-const TrackSchema = z.object({ preview: z.string().catch('') });
+const TrackSchema = z.object({ preview: z.string().catch("") });
 
 /**
  * Asks Deezer for a fresh link to a track's short preview, since the links it lists expire.

@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
-import { traceJobs } from './traceJobs';
-import { createLogScope } from './createLogScope';
-import type { LogContext } from '@ValenceContracts/schemas/Log';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { describe, expect, it } from "vitest";
+import { traceJobs } from "./traceJobs";
+import { createLogScope } from "./createLogScope";
+import type { LogContext } from "@ValenceContracts/schemas/Log";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
-describe('traceJobs', () => {
-  it('says which job a line deep inside a handler belongs to', async () => {
+describe("traceJobs", () => {
+  it("says which job a line deep inside a handler belongs to", async () => {
     const scope = createLogScope();
     let seen: Partial<LogContext> = {};
 
@@ -20,12 +20,12 @@ describe('traceJobs', () => {
       scope,
     );
 
-    await traced.scan?.('job-1', {}, { attempt: 1 });
+    await traced.scan?.("job-1", {}, { attempt: 1 });
 
-    expect(seen).toStrictEqual({ jobId: 'job-1', jobKind: 'scan' });
+    expect(seen).toStrictEqual({ jobId: "job-1", jobKind: "scan" });
   });
 
-  it('says which library a job was enqueued for, where it was for one', async () => {
+  it("says which library a job was enqueued for, where it was for one", async () => {
     const scope = createLogScope();
     let seen: Partial<LogContext> = {};
 
@@ -40,12 +40,12 @@ describe('traceJobs', () => {
       scope,
     );
 
-    await traced.scan?.('job-1', { libraryId: 'library-1' }, { attempt: 1 });
+    await traced.scan?.("job-1", { libraryId: "library-1" }, { attempt: 1 });
 
-    expect(seen).toStrictEqual({ jobId: 'job-1', jobKind: 'scan', libraryId: 'library-1' });
+    expect(seen).toStrictEqual({ jobId: "job-1", jobKind: "scan", libraryId: "library-1" });
   });
 
-  it('does not say a library where the payload names none that is text', async () => {
+  it("does not say a library where the payload names none that is text", async () => {
     const scope = createLogScope();
     let seen: Partial<LogContext> = {};
 
@@ -60,24 +60,24 @@ describe('traceJobs', () => {
       scope,
     );
 
-    await traced.scan?.('job-1', { libraryId: 7 }, { attempt: 1 });
+    await traced.scan?.("job-1", { libraryId: 7 }, { attempt: 1 });
 
-    expect(seen).toStrictEqual({ jobId: 'job-1', jobKind: 'scan' });
+    expect(seen).toStrictEqual({ jobId: "job-1", jobKind: "scan" });
   });
 
-  it('wraps every handler, not only the first', async () => {
+  it("wraps every handler, not only the first", async () => {
     const scope = createLogScope();
     const seen: string[] = [];
 
     const traced = traceJobs(
       {
         scan: () => {
-          seen.push(scope.current().jobKind ?? 'none');
+          seen.push(scope.current().jobKind ?? "none");
 
           return Promise.resolve();
         },
         prune: () => {
-          seen.push(scope.current().jobKind ?? 'none');
+          seen.push(scope.current().jobKind ?? "none");
 
           return Promise.resolve();
         },
@@ -85,13 +85,13 @@ describe('traceJobs', () => {
       scope,
     );
 
-    await traced.scan?.('job-1', {}, { attempt: 1 });
-    await traced.prune?.('job-2', {}, { attempt: 1 });
+    await traced.scan?.("job-1", {}, { attempt: 1 });
+    await traced.prune?.("job-2", {}, { attempt: 1 });
 
-    expect(seen).toStrictEqual(['scan', 'prune']);
+    expect(seen).toStrictEqual(["scan", "prune"]);
   });
 
-  it('passes the job and its payload through unchanged', async () => {
+  it("passes the job and its payload through unchanged", async () => {
     const scope = createLogScope();
     let given: { jobId: string; payload: { [key: string]: JsonValue } } | null = null;
 
@@ -106,33 +106,33 @@ describe('traceJobs', () => {
       scope,
     );
 
-    await traced.scan?.('job-1', { libraryId: 'library-1' }, { attempt: 1 });
+    await traced.scan?.("job-1", { libraryId: "library-1" }, { attempt: 1 });
 
-    expect(given).toStrictEqual({ jobId: 'job-1', payload: { libraryId: 'library-1' } });
+    expect(given).toStrictEqual({ jobId: "job-1", payload: { libraryId: "library-1" } });
   });
 
-  it('keeps the same set of kinds', () => {
+  it("keeps the same set of kinds", () => {
     const scope = createLogScope();
     const traced = traceJobs(
       { scan: () => Promise.resolve(), prune: () => Promise.resolve() },
       scope,
     );
 
-    expect(Object.keys(traced).sort()).toStrictEqual(['prune', 'scan']);
+    expect(Object.keys(traced).sort()).toStrictEqual(["prune", "scan"]);
   });
 
-  it('lets a failure through rather than swallowing it', async () => {
+  it("lets a failure through rather than swallowing it", async () => {
     const scope = createLogScope();
-    const traced = traceJobs({ scan: () => Promise.reject(new Error('failed')) }, scope);
+    const traced = traceJobs({ scan: () => Promise.reject(new Error("failed")) }, scope);
 
-    await expect(traced.scan?.('job-1', {}, { attempt: 1 })).rejects.toThrow('failed');
+    await expect(traced.scan?.("job-1", {}, { attempt: 1 })).rejects.toThrow("failed");
   });
 
-  it('forgets the job once it has finished', async () => {
+  it("forgets the job once it has finished", async () => {
     const scope = createLogScope();
     const traced = traceJobs({ scan: () => Promise.resolve() }, scope);
 
-    await traced.scan?.('job-1', {}, { attempt: 1 });
+    await traced.scan?.("job-1", {}, { attempt: 1 });
 
     expect(scope.current()).toStrictEqual({});
   });

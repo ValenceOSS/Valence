@@ -1,10 +1,10 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { ArtworkTile } from './ArtworkTile';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { ArtworkTile } from "./ArtworkTile";
 
-describe('ArtworkTile', () => {
-  it('draws the picture, noting its language, and says when it is chosen', () => {
+describe("ArtworkTile", () => {
+  it("draws the picture, noting its language, and says when it is chosen", () => {
     const { rerender } = render(
       <ArtworkTile
         kind="poster"
@@ -17,7 +17,7 @@ describe('ArtworkTile', () => {
       />,
     );
 
-    expect(screen.getByText('English')).toBeInTheDocument();
+    expect(screen.getByText("English")).toBeInTheDocument();
 
     rerender(
       <ArtworkTile
@@ -31,14 +31,14 @@ describe('ArtworkTile', () => {
       />,
     );
 
-    expect(screen.getByText('Chosen')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Use poster 1, English' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
+    expect(screen.getByText("Chosen")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Use poster 1, English" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
     );
   });
 
-  it('stands for the catalogue’s own pick when it has no picture', () => {
+  it("stands for the catalogue’s own pick when it has no picture", () => {
     render(
       <ArtworkTile
         kind="logo"
@@ -51,10 +51,10 @@ describe('ArtworkTile', () => {
       />,
     );
 
-    expect(screen.getByText('Catalogue default')).toBeInTheDocument();
+    expect(screen.getByText("Catalogue default")).toBeInTheDocument();
   });
 
-  it('is told when it is chosen, and shows it is working', async () => {
+  it("is told when it is chosen, and shows it is working", async () => {
     const onChoose = vi.fn();
 
     render(
@@ -69,9 +69,9 @@ describe('ArtworkTile', () => {
       />,
     );
 
-    await userEvent.click(screen.getByRole('button', { name: 'Use backdrop 1, No text' }));
+    await userEvent.click(screen.getByRole("button", { name: "Use backdrop 1, No text" }));
 
     expect(onChoose).toHaveBeenCalled();
-    expect(screen.getByRole('status', { name: 'Saving this artwork' })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Saving this artwork" })).toBeInTheDocument();
   });
 });

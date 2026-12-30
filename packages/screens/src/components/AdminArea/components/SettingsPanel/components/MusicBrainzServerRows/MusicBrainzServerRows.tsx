@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { TextField } from '@ValenceUI/TextField';
-import { saveMusicBrainzServer } from '@ValenceClient/admin/saveMusicBrainzServer';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Badge } from "@ValenceUI/Badge";
+import { Button } from "@ValenceUI/Button";
+import { SettingRow } from "@ValenceUI/SettingRow";
+import { Switch } from "@ValenceUI/Switch";
+import { TextField } from "@ValenceUI/TextField";
+import { saveMusicBrainzServer } from "@ValenceClient/admin/saveMusicBrainzServer";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { t } from "@ValenceI18n/t";
 import type {
   MusicBrainzServer,
   MusicBrainzServerChange,
-} from '@ValenceContracts/schemas/MusicBrainzServer';
-import type { MusicBrainzServerRowsProps } from './MusicBrainzServerRows.types';
+} from "@ValenceContracts/schemas/MusicBrainzServer";
+import type { MusicBrainzServerRowsProps } from "./MusicBrainzServerRows.types";
 
 /**
  * Which MusicBrainz server music is looked up on: musicbrainz.org, or a copy of the admin's own,
@@ -37,9 +37,9 @@ const MusicBrainzServerRows = ({ server, onSaved }: MusicBrainzServerRowsProps) 
   }
 
   const current = kept ?? server;
-  const title = t('screens.adminArea.musicBrainzServerRows.musicBrainzServer');
-  const fallbackTitle = t('screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDown');
-  const isOwn = current.address !== '';
+  const title = t("screens.adminArea.musicBrainzServerRows.musicBrainzServer");
+  const fallbackTitle = t("screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDown");
+  const isOwn = current.address !== "";
 
   const save = (change: MusicBrainzServerChange, onKept: () => void = () => undefined) => {
     setIsSaving(true);
@@ -49,7 +49,7 @@ const MusicBrainzServerRows = ({ server, onSaved }: MusicBrainzServerRowsProps) 
 
       if (
         tellOutcome(
-          t('screens.adminArea.musicBrainzServerRows.musicBrainzServerSaved'),
+          t("screens.adminArea.musicBrainzServerRows.musicBrainzServerSaved"),
           refusal?.message ?? null,
         )
       ) {
@@ -70,34 +70,34 @@ const MusicBrainzServerRows = ({ server, onSaved }: MusicBrainzServerRowsProps) 
         title={title}
         info={
           <PanelCardInfo
-            label={t('screens.adminArea.statStrip.aboutLabel', { label: title })}
-            detail={t('screens.adminArea.musicBrainzServerRows.musicBrainzServerAbout')}
+            label={t("screens.adminArea.statStrip.aboutLabel", { label: title })}
+            detail={t("screens.adminArea.musicBrainzServerRows.musicBrainzServerAbout")}
             align="start"
           />
         }
         description={
           isOwn
-            ? t('screens.adminArea.musicBrainzServerRows.asksYourOwn', {
+            ? t("screens.adminArea.musicBrainzServerRows.asksYourOwn", {
                 address: current.address,
               })
-            : t('screens.adminArea.musicBrainzServerRows.asksMusicBrainzOrg')
+            : t("screens.adminArea.musicBrainzServerRows.asksMusicBrainzOrg")
         }
       >
         {isEditing ? (
           <>
             <TextField
-              label={t('screens.adminArea.musicBrainzServerRows.serverAddress')}
+              label={t("screens.adminArea.musicBrainzServerRows.serverAddress")}
               isLabelHidden
               type="url"
               size="sm"
               autoComplete="off"
               value={address}
               onValueChange={setAddress}
-              placeholder={t('screens.adminArea.musicBrainzServerRows.addressExample')}
+              placeholder={t("screens.adminArea.musicBrainzServerRows.addressExample")}
               className="w-56 max-w-full"
             />
             <Button variant="ghost" size="sm" disabled={isSaving} onClick={stopEditing}>
-              {t('common.cancel')}
+              {t("common.cancel")}
             </Button>
             <Button
               variant="confirm"
@@ -107,7 +107,7 @@ const MusicBrainzServerRows = ({ server, onSaved }: MusicBrainzServerRowsProps) 
                 save({ address: address.trim(), fallsBack: current.fallsBack }, stopEditing);
               }}
             >
-              {t('common.save')}
+              {t("common.save")}
             </Button>
           </>
         ) : (
@@ -118,14 +118,14 @@ const MusicBrainzServerRows = ({ server, onSaved }: MusicBrainzServerRowsProps) 
                 size="sm"
                 isLoading={isSaving}
                 onClick={() => {
-                  save({ address: '', fallsBack: current.fallsBack });
+                  save({ address: "", fallsBack: current.fallsBack });
                 }}
               >
-                {t('screens.adminArea.musicBrainzServerRows.useMusicBrainzOrg')}
+                {t("screens.adminArea.musicBrainzServerRows.useMusicBrainzOrg")}
               </Button>
             ) : (
               <Badge tone="quiet">
-                {t('screens.adminArea.musicBrainzServerRows.musicBrainzOrg')}
+                {t("screens.adminArea.musicBrainzServerRows.musicBrainzOrg")}
               </Badge>
             )}
             <Button
@@ -138,7 +138,7 @@ const MusicBrainzServerRows = ({ server, onSaved }: MusicBrainzServerRowsProps) 
                 setIsEditing(true);
               }}
             >
-              {isOwn ? t('common.change') : t('screens.adminArea.musicBrainzServerRows.useYourOwn')}
+              {isOwn ? t("common.change") : t("screens.adminArea.musicBrainzServerRows.useYourOwn")}
             </Button>
           </>
         )}
@@ -149,12 +149,12 @@ const MusicBrainzServerRows = ({ server, onSaved }: MusicBrainzServerRowsProps) 
           title={fallbackTitle}
           info={
             <PanelCardInfo
-              label={t('screens.adminArea.statStrip.aboutLabel', { label: fallbackTitle })}
-              detail={t('screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDownAbout')}
+              label={t("screens.adminArea.statStrip.aboutLabel", { label: fallbackTitle })}
+              detail={t("screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDownAbout")}
               align="start"
             />
           }
-          description={t('screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDownDetail')}
+          description={t("screens.adminArea.musicBrainzServerRows.useMusicBrainzOrgWhenDownDetail")}
         >
           <Switch
             label={fallbackTitle}
@@ -171,6 +171,6 @@ const MusicBrainzServerRows = ({ server, onSaved }: MusicBrainzServerRowsProps) 
   );
 };
 
-MusicBrainzServerRows.displayName = 'MusicBrainzServerRows';
+MusicBrainzServerRows.displayName = "MusicBrainzServerRows";
 
 export { MusicBrainzServerRows };

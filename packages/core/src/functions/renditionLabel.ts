@@ -1,14 +1,14 @@
-import { qualityStepOf } from '@ValenceCore/functions/qualityStepOf';
+import { qualityStepOf } from "@ValenceCore/functions/qualityStepOf";
 
 const CODEC_NAMES: Record<string, string> = {
-  h264: 'H.264',
-  hevc: 'HEVC',
-  av1: 'AV1',
-  vp9: 'VP9',
-  vp8: 'VP8',
-  mpeg2: 'MPEG-2',
-  mpeg4: 'MPEG-4',
-  vc1: 'VC-1',
+  h264: "H.264",
+  hevc: "HEVC",
+  av1: "AV1",
+  vp9: "VP9",
+  vp8: "VP8",
+  mpeg2: "MPEG-2",
+  mpeg4: "MPEG-4",
+  vc1: "VC-1",
 };
 
 /**

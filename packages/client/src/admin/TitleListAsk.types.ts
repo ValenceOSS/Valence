@@ -1,4 +1,4 @@
-import type { TitleShow, TitleSort } from '@ValenceContracts/schemas/TitleList';
+import type { TitleShow, TitleSort } from "@ValenceContracts/schemas/TitleList";
 
 type TitleListAsk = {
   libraryId: string;

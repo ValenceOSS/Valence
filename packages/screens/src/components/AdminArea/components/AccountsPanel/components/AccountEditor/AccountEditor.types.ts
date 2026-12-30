@@ -1,15 +1,15 @@
-import type { Account } from '@ValenceContracts/schemas/Account';
-import type { Role } from '@ValenceContracts/schemas/Permission';
-import type { IssuedSetupLink } from '@ValenceContracts/schemas/SetupLink';
+import type { Account } from "@ValenceContracts/schemas/Account";
+import type { Role } from "@ValenceContracts/schemas/Permission";
+import type { IssuedSetupLink } from "@ValenceContracts/schemas/SetupLink";
 
 type AccountEditorPage =
-  | 'profile'
-  | 'profiles'
-  | 'signIn'
-  | 'devices'
-  | 'streaming'
-  | 'roles'
-  | 'libraries';
+  | "profile"
+  | "profiles"
+  | "signIn"
+  | "devices"
+  | "streaming"
+  | "roles"
+  | "libraries";
 
 type AccountEditorProps = {
   account: Account | null;

@@ -1,16 +1,16 @@
-import { describe, expect, it, vi } from 'vitest';
-import type { AudiobookCatalogue } from './AudiobookCatalogue';
-import type { AudiobookFound } from './AudiobookFound';
-import type { BookMatchSubject } from './BookMatchSubject';
-import { chaptersForRecording } from './chaptersForRecording';
+import { describe, expect, it, vi } from "vitest";
+import type { AudiobookCatalogue } from "./AudiobookCatalogue";
+import type { AudiobookFound } from "./AudiobookFound";
+import type { BookMatchSubject } from "./BookMatchSubject";
+import { chaptersForRecording } from "./chaptersForRecording";
 
-const CHAPTERS = [{ title: 'Dawn', startSeconds: 0, endSeconds: 200 }];
+const CHAPTERS = [{ title: "Dawn", startSeconds: 0, endSeconds: 200 }];
 
 const FOUND: AudiobookFound = {
-  source: 'audible',
-  id: 'B000000001',
-  asin: 'B000000001',
-  title: 'Harbour Lights',
+  source: "audible",
+  id: "B000000001",
+  asin: "B000000001",
+  title: "Harbour Lights",
   subtitle: null,
   authors: [],
   narrators: [],
@@ -27,14 +27,14 @@ const FOUND: AudiobookFound = {
 
 const subject = (
   seconds: number | null,
-  chapters: BookMatchSubject['chapters'] = [],
+  chapters: BookMatchSubject["chapters"] = [],
 ): BookMatchSubject => ({
   book: {
-    id: '6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0002',
-    libraryId: '2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f',
-    title: 'Harbour Lights',
-    layout: 'audio',
-    direction: 'leftToRight',
+    id: "6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0002",
+    libraryId: "2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f",
+    title: "Harbour Lights",
+    layout: "audio",
+    direction: "leftToRight",
     year: null,
     overview: null,
     genres: null,
@@ -42,8 +42,8 @@ const subject = (
     rating: null,
     hasCover: false,
     chapterCount: 1,
-    addedAt: '2026-09-18T00:00:00.000Z',
-    updatedAt: '2026-09-18T00:00:00.000Z',
+    addedAt: "2026-09-18T00:00:00.000Z",
+    updatedAt: "2026-09-18T00:00:00.000Z",
   },
   seconds,
   files: [],
@@ -76,47 +76,47 @@ const selling = (
   chapters: () => Promise.resolve({ runtimeSeconds: null, chapters, introSeconds, outroSeconds }),
 });
 
-describe('chaptersForRecording', () => {
-  it('gives the chapters only of a recording that lasts as long as the files', async () => {
+describe("chaptersForRecording", () => {
+  it("gives the chapters only of a recording that lasts as long as the files", async () => {
     await expect(chaptersForRecording(catalogue, subject(202), FOUND)).resolves.toEqual([
-      { title: 'Dawn', startSeconds: 0, endSeconds: 202 },
+      { title: "Dawn", startSeconds: 0, endSeconds: 202 },
     ]);
     await expect(chaptersForRecording(catalogue, subject(300), FOUND)).resolves.toBeNull();
   });
 
-  it('keeps the files’ own times where they mark the same chapters', async () => {
-    const own = [chapter('Chapter 1', 0, 3700), chapter('Chapter 2', 3700, 10_100)];
+  it("keeps the files’ own times where they mark the same chapters", async () => {
+    const own = [chapter("Chapter 1", 0, 3700), chapter("Chapter 2", 3700, 10_100)];
 
     await expect(
       chaptersForRecording(
-        selling([chapter('Dawn', 0, 3680), chapter('Dusk', 3680, 10_000)]),
+        selling([chapter("Dawn", 0, 3680), chapter("Dusk", 3680, 10_000)]),
         subject(10_100, own),
         FOUND,
       ),
-    ).resolves.toEqual([chapter('Dawn', 0, 3700), chapter('Dusk', 3700, 10_100)]);
+    ).resolves.toEqual([chapter("Dawn", 0, 3700), chapter("Dusk", 3700, 10_100)]);
   });
 
-  it('takes no times from a recording that lasts a little longer or shorter', async () => {
+  it("takes no times from a recording that lasts a little longer or shorter", async () => {
     await expect(
       chaptersForRecording(
-        selling([chapter('Dawn', 0, 3680), chapter('Dusk', 3680, 10_000)]),
-        subject(10_100, [chapter('Book', 0, 10_100)]),
+        selling([chapter("Dawn", 0, 3680), chapter("Dusk", 3680, 10_000)]),
+        subject(10_100, [chapter("Book", 0, 10_100)]),
         FOUND,
       ),
     ).resolves.toBeNull();
   });
 
-  it('leaves out Audible’s own words where the files do without them', async () => {
+  it("leaves out Audible’s own words where the files do without them", async () => {
     await expect(
       chaptersForRecording(
-        selling([chapter('Dawn', 0, 104), chapter('Dusk', 104, 1009)], 4, 5),
+        selling([chapter("Dawn", 0, 104), chapter("Dusk", 104, 1009)], 4, 5),
         subject(1000),
         FOUND,
       ),
-    ).resolves.toEqual([chapter('Dawn', 0, 100), chapter('Dusk', 100, 1000)]);
+    ).resolves.toEqual([chapter("Dawn", 0, 100), chapter("Dusk", 100, 1000)]);
   });
 
-  it('asks for none where the length or the ASIN is not known', async () => {
+  it("asks for none where the length or the ASIN is not known", async () => {
     vi.mocked(catalogue.chapters).mockClear();
 
     await expect(chaptersForRecording(catalogue, subject(null), FOUND)).resolves.toBeNull();

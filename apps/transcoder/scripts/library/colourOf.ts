@@ -35,9 +35,9 @@ const colourOf = (name: string): string => {
     .map((channel) =>
       Math.round((channel + base) * 255)
         .toString(16)
-        .padStart(2, '0'),
+        .padStart(2, "0"),
     )
-    .join('');
+    .join("");
 };
 
 export { colourOf };

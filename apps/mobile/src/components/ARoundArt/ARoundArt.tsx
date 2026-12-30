@@ -1,31 +1,31 @@
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { ROUND_ART_WIDTH } from '@ValenceMobile/components/ARoundArt/ROUND_ART_WIDTH';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ARoundArtProps } from './ARoundArt.types';
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { ROUND_ART_WIDTH } from "@ValenceMobile/components/ARoundArt/ROUND_ART_WIDTH";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ARoundArtProps } from "./ARoundArt.types";
 
 const styles = StyleSheet.create({
-  fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
-  logo: { bottom: '14%', height: '28%', left: '18%', position: 'absolute', width: '64%' },
+  fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
+  logo: { bottom: "14%", height: "28%", left: "18%", position: "absolute", width: "64%" },
   name: {
-    bottom: '16%',
-    color: '#ffffff',
+    bottom: "16%",
+    color: "#ffffff",
     fontSize: 15,
-    fontWeight: '800',
-    left: '14%',
-    position: 'absolute',
-    right: '14%',
-    textAlign: 'center',
-    textShadowColor: withAlpha('#000000', 0.6),
+    fontWeight: "800",
+    left: "14%",
+    position: "absolute",
+    right: "14%",
+    textAlign: "center",
+    textShadowColor: withAlpha("#000000", 0.6),
     textShadowOffset: { height: 1, width: 0 },
     textShadowRadius: 6,
   },
-  picture: { height: '100%', width: '100%' },
-  standIn: { alignItems: 'center', justifyContent: 'center', padding: 12 },
-  tile: { overflow: 'hidden' },
+  picture: { height: "100%", width: "100%" },
+  standIn: { alignItems: "center", justifyContent: "center", padding: 12 },
+  tile: { overflow: "hidden" },
 });
 
 /**
@@ -66,7 +66,7 @@ const ARoundArt = ({ title, artwork, logo, wide = ROUND_ART_WIDTH }: ARoundArtPr
             }}
           />
           <View
-            style={[styles.fills, { backgroundColor: withAlpha('#000000', 0.22) }]}
+            style={[styles.fills, { backgroundColor: withAlpha("#000000", 0.22) }]}
             pointerEvents="none"
           />
         </>
@@ -96,6 +96,6 @@ const ARoundArt = ({ title, artwork, logo, wide = ROUND_ART_WIDTH }: ARoundArtPr
   );
 };
 
-ARoundArt.displayName = 'ARoundArt';
+ARoundArt.displayName = "ARoundArt";
 
 export { ARoundArt };

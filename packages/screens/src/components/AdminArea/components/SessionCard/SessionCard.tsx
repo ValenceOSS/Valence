@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { TruncatedText } from '@ValenceLabs/core/components/TruncatedText/TruncatedText';
+import { useState } from "react";
+import { TruncatedText } from "@ValenceLabs/core/components/TruncatedText/TruncatedText";
 import {
   Info as InfoIcon,
   LogOut as LogOutFilledIcon,
@@ -7,24 +7,24 @@ import {
   Pause as PauseFilledIcon,
   Play as PlayFilledIcon,
   Stop as StopIcon,
-} from '@keyline-icons/react/fill';
-import { Cast as CastIcon } from '@keyline-icons/react';
-import { describeStreamLimit } from '@ValenceClient/admin/describeStreamLimit';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { namesOfSession } from '@ValenceScreens/devices/namesOfSession';
-import { DeviceLabel } from '@ValenceScreens/components/DeviceLabel/DeviceLabel';
-import { SessionStatsDialog } from '@ValenceScreens/components/AdminArea/components/SessionStatsDialog/SessionStatsDialog';
-import { SessionArtwork } from '@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionArtwork/SessionArtwork';
-import { SessionTime } from '@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionTime/SessionTime';
-import type { SessionCardProps } from './SessionCard.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { Cast as CastIcon } from "@keyline-icons/react";
+import { describeStreamLimit } from "@ValenceClient/admin/describeStreamLimit";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { namesOfSession } from "@ValenceScreens/devices/namesOfSession";
+import { DeviceLabel } from "@ValenceScreens/components/DeviceLabel/DeviceLabel";
+import { SessionStatsDialog } from "@ValenceScreens/components/AdminArea/components/SessionStatsDialog/SessionStatsDialog";
+import { SessionArtwork } from "@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionArtwork/SessionArtwork";
+import { SessionTime } from "@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionTime/SessionTime";
+import type { SessionCardProps } from "./SessionCard.types";
+import { t } from "@ValenceI18n/t";
 
-const ACTION = 'size-8 text-muted hover:text-text';
+const ACTION = "size-8 text-muted hover:text-text";
 
-const DANGER = 'size-8 text-error hover:bg-error/12 hover:text-error';
+const DANGER = "size-8 text-error hover:bg-error/12 hover:text-error";
 
 /**
  * One open session as a card: what it is playing over its own artwork, how far through it is and on
@@ -79,10 +79,10 @@ const SessionCard = ({
             <TruncatedText
               text={
                 session.remoteFor === null
-                  ? t('screens.adminArea.sessionCard.controlledFromLabel', {
-                      label: session.controlledFrom?.label ?? '',
+                  ? t("screens.adminArea.sessionCard.controlledFromLabel", {
+                      label: session.controlledFrom?.label ?? "",
                     })
-                  : t('screens.videoRemote.remoteForLabel', { label: session.remoteFor.label })
+                  : t("screens.videoRemote.remoteForLabel", { label: session.remoteFor.label })
               }
             />
           </span>
@@ -95,7 +95,7 @@ const SessionCard = ({
         <div className="mt-auto flex items-center border-t border-line px-3 py-1.5">
           <span className="flex h-8 items-center">
             <Badge size="sm" tone="accent">
-              {t('common.thisDevice')}
+              {t("common.thisDevice")}
             </Badge>
           </span>
         </div>
@@ -107,8 +107,8 @@ const SessionCard = ({
               size="sm"
               label={
                 isActive
-                  ? t('common.pause')
-                  : t('screens.adminArea.sessionCard.nothingIsPlayingToPause')
+                  ? t("common.pause")
+                  : t("screens.adminArea.sessionCard.nothingIsPlayingToPause")
               }
               disabled={isBusy || !isActive}
               onClick={onPause}
@@ -119,7 +119,7 @@ const SessionCard = ({
             <Button
               variant="ghost"
               size="sm"
-              label={t('common.play')}
+              label={t("common.play")}
               disabled={isBusy}
               onClick={onResume}
               className={ACTION}
@@ -131,13 +131,13 @@ const SessionCard = ({
             variant="ghost"
             size="sm"
             label={
-              session.clientKind === 'tv'
-                ? t('screens.adminArea.sessionCard.theTvAppCannotShowMessages')
+              session.clientKind === "tv"
+                ? t("screens.adminArea.sessionCard.theTvAppCannotShowMessages")
                 : playback === null
-                  ? t('screens.adminArea.sessionCard.messagesShowOnlyWhileWatching')
-                  : t('screens.adminArea.sessionCard.message')
+                  ? t("screens.adminArea.sessionCard.messagesShowOnlyWhileWatching")
+                  : t("screens.adminArea.sessionCard.message")
             }
-            disabled={isBusy || session.clientKind === 'tv' || playback === null}
+            disabled={isBusy || session.clientKind === "tv" || playback === null}
             onClick={onMessage}
             className={ACTION}
             icon={MessageSquareIcon}
@@ -148,8 +148,8 @@ const SessionCard = ({
             size="sm"
             label={
               playback === null
-                ? t('screens.adminArea.sessionCard.streamStatsShowOnlyForVideos')
-                : t('common.streamStats')
+                ? t("screens.adminArea.sessionCard.streamStatsShowOnlyForVideos")
+                : t("common.streamStats")
             }
             disabled={playback === null}
             onClick={() => {
@@ -165,8 +165,8 @@ const SessionCard = ({
               size="sm"
               label={
                 isActive
-                  ? t('common.stop')
-                  : t('screens.adminArea.sessionCard.nothingIsPlayingToStop')
+                  ? t("common.stop")
+                  : t("screens.adminArea.sessionCard.nothingIsPlayingToStop")
               }
               disabled={isBusy || !isActive}
               onClick={onStop}
@@ -178,7 +178,7 @@ const SessionCard = ({
               <Button
                 variant="ghost"
                 size="sm"
-                label={t('common.signThisOut')}
+                label={t("common.signThisOut")}
                 disabled={isBusy}
                 onClick={onSignOut}
                 className={DANGER}
@@ -200,6 +200,6 @@ const SessionCard = ({
   );
 };
 
-SessionCard.displayName = 'SessionCard';
+SessionCard.displayName = "SessionCard";
 
 export { SessionCard };

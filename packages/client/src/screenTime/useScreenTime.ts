@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { screenTimeQueries } from '@ValenceClient/query/screenTimeQueries';
-import type { ScreenTimeStanding } from '@ValenceContracts/schemas/ScreenTime';
-import { isLockedOut } from './isLockedOut';
+import { useEffect, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { screenTimeQueries } from "@ValenceClient/query/screenTimeQueries";
+import type { ScreenTimeStanding } from "@ValenceContracts/schemas/ScreenTime";
+import { isLockedOut } from "./isLockedOut";
 
 const RUNS_LOW_AT_SECONDS = 300;
 
@@ -22,7 +22,7 @@ const useScreenTime = (isWanted: boolean, onRunningLow?: () => void) => {
   const asked = useQuery({ ...screenTimeQueries.mine(), enabled: isWanted, retry: false });
   const standing: ScreenTimeStanding | null = isWanted ? (asked.data ?? null) : null;
   const left =
-    standing?.state === 'counting' && standing.leftSeconds !== null ? standing.leftSeconds : null;
+    standing?.state === "counting" && standing.leftSeconds !== null ? standing.leftSeconds : null;
   const isRunningLow = left !== null && left <= RUNS_LOW_AT_SECONDS;
   const wasRunningLow = useRef(true);
 

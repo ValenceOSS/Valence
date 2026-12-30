@@ -1,28 +1,28 @@
-import { AsyncLocalStorage } from 'node:async_hooks';
-import { isPublicAddress } from '@ValenceCore/network/isPublicAddress';
-import { readBodyUpTo } from '@ValenceCore/network/readBodyUpTo';
-import { createPinnedFetch } from '@ValenceServer/web/createPinnedFetch';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { nameOfSource } from '@ValenceServer/sources/nameOfSource';
-import { isPublicWebAddress } from '@ValenceServer/live/isPublicWebAddress';
-import { reportStatus } from '@ValenceServer/sources/reportStatus';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
-import { deezerTroubleOf } from '@ValenceServer/music/web/deezer/deezerTroubleOf';
-import type { Resolve } from '@ValenceServer/live/isPublicWebAddress';
-import type { TroubleReason } from '@ValenceServer/sources/SourceTrouble';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { Watched } from '@ValenceServer/sources/createTroubleWatch';
-import type { MusicBrainzServer } from '@ValenceContracts/schemas/MusicBrainzServer';
-import { mirroredMusicBrainzAddress } from './mirroredMusicBrainzAddress';
+import { AsyncLocalStorage } from "node:async_hooks";
+import { isPublicAddress } from "@ValenceCore/network/isPublicAddress";
+import { readBodyUpTo } from "@ValenceCore/network/readBodyUpTo";
+import { createPinnedFetch } from "@ValenceServer/web/createPinnedFetch";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { nameOfSource } from "@ValenceServer/sources/nameOfSource";
+import { isPublicWebAddress } from "@ValenceServer/live/isPublicWebAddress";
+import { reportStatus } from "@ValenceServer/sources/reportStatus";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import { deezerTroubleOf } from "@ValenceServer/music/web/deezer/deezerTroubleOf";
+import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
+import type { TroubleReason } from "@ValenceServer/sources/SourceTrouble";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { Watched } from "@ValenceServer/sources/createTroubleWatch";
+import type { MusicBrainzServer } from "@ValenceContracts/schemas/MusicBrainzServer";
+import { mirroredMusicBrainzAddress } from "./mirroredMusicBrainzAddress";
 
 type WebFetch = (
   url: string,
   init: {
     headers: Record<string, string>;
     signal: AbortSignal;
-    method?: 'POST';
+    method?: "POST";
     body?: string;
-    redirect?: 'manual';
+    redirect?: "manual";
   },
 ) => Promise<Response>;
 
@@ -38,7 +38,7 @@ type MusicWeb = {
   idle?: MusicWeb;
 };
 
-type Level = 'urgent' | 'soon' | 'background' | 'idle';
+type Level = "urgent" | "soon" | "background" | "idle";
 
 const RANKS: Readonly<Record<Level, number>> = { urgent: 3, soon: 2, background: 1, idle: 0 };
 
@@ -81,9 +81,9 @@ const BACKOFF_MS = 2000;
 
 const LONGEST_RETRY_WAIT_MS = 15_000;
 
-const MUSICBRAINZ_HOST = 'musicbrainz.org';
+const MUSICBRAINZ_HOST = "musicbrainz.org";
 
-const MUSICBRAINZ_SERVICE = '/ws/2/';
+const MUSICBRAINZ_SERVICE = "/ws/2/";
 
 const MIRROR_RESTS_FOR_MS = 60_000;
 
@@ -97,21 +97,21 @@ const MIRROR_RESTS_FOR_MS = 60_000;
  * @returns How long to wait, or nothing where it did not say.
  */
 const retryAfterMs = (answer: Response, now: number): number => {
-  const said = answer.headers.get('retry-after')?.trim() ?? '';
+  const said = answer.headers.get("retry-after")?.trim() ?? "";
   const seconds = Number(said);
   const asked =
-    said === '' ? 0 : Number.isFinite(seconds) ? seconds * 1000 : Date.parse(said) - now;
+    said === "" ? 0 : Number.isFinite(seconds) ? seconds * 1000 : Date.parse(said) - now;
 
   return Number.isFinite(asked) ? Math.min(Math.max(asked, 0), LONGEST_RETRY_WAIT_MS) : 0;
 };
 
-const DEEZER_API = 'api.deezer.com';
+const DEEZER_API = "api.deezer.com";
 
-const LIMITS_WITH_503 = new Set(['musicbrainz.org']);
+const LIMITS_WITH_503 = new Set(["musicbrainz.org"]);
 
 const WHILE_BUSY_EVERYWHERE_RETRIES = 4;
 
-const BUSY_FOR_EVERYBODY = new Set(['global', 'search']);
+const BUSY_FOR_EVERYBODY = new Set(["global", "search"]);
 
 /**
  * Whether a site turned a request away because it is too busy for everybody — all of MusicBrainz, or
@@ -122,7 +122,7 @@ const BUSY_FOR_EVERYBODY = new Set(['global', 'search']);
  * @returns Whether it is busy for everybody.
  */
 const isBusyEverywhere = (answer: Response): boolean =>
-  BUSY_FOR_EVERYBODY.has(answer.headers.get('x-ratelimit-zone')?.trim().toLowerCase() ?? '');
+  BUSY_FOR_EVERYBODY.has(answer.headers.get("x-ratelimit-zone")?.trim().toLowerCase() ?? "");
 
 /**
  * The server's way out to the services music is described by, made to be a good guest on each.
@@ -194,7 +194,7 @@ const createMusicWeb = ({
     fetchImpl ??
     createPinnedFetch(
       isPublicAddress,
-      () => new TypeError('that address is not on the public internet'),
+      () => new TypeError("that address is not on the public internet"),
     );
   const nextAllowed = new Map<string, number>();
   const waiting = new Map<
@@ -238,7 +238,7 @@ const createMusicWeb = ({
     }
 
     const starved = line.findIndex(
-      (one) => one.priority.level === 'urgent' && now() - one.queuedAt >= STARVED_AFTER_MS,
+      (one) => one.priority.level === "urgent" && now() - one.queuedAt >= STARVED_AFTER_MS,
     );
     const newestAt = (level: Level) =>
       line.reduce(
@@ -249,9 +249,9 @@ const createMusicWeb = ({
             : newest,
         -1,
       );
-    const urgent = starved === -1 ? newestAt('urgent') : starved;
-    const soon = newestAt('soon');
-    const background = line.findIndex((one) => one.priority.level === 'background');
+    const urgent = starved === -1 ? newestAt("urgent") : starved;
+    const soon = newestAt("soon");
+    const background = line.findIndex((one) => one.priority.level === "background");
     const [next] = line.splice(
       urgent !== -1 ? urgent : soon !== -1 ? soon : Math.max(background, 0),
       1,
@@ -260,7 +260,7 @@ const createMusicWeb = ({
     if (next !== undefined) {
       const waitedMs = now() - next.queuedAt;
 
-      if (waitedMs >= (next.priority.level === 'urgent' ? LONG_URGENT_WAIT_MS : LONG_WAIT_MS)) {
+      if (waitedMs >= (next.priority.level === "urgent" ? LONG_URGENT_WAIT_MS : LONG_WAIT_MS)) {
         onLongWait?.(host, waitedMs, next.ahead, next.priority.level);
       }
 
@@ -309,8 +309,8 @@ const createMusicWeb = ({
         return null;
       }
 
-      const answer = await pinned(at, { ...init, redirect: 'manual' });
-      const location = answer.headers.get('location');
+      const answer = await pinned(at, { ...init, redirect: "manual" });
+      const location = answer.headers.get("location");
 
       if (answer.status < 300 || answer.status >= 400 || location === null) {
         return answer;
@@ -349,11 +349,11 @@ const createMusicWeb = ({
     for (let attempt = 0; attempt <= retries; attempt += 1) {
       const init = {
         headers: {
-          'user-agent': userAgent,
+          "user-agent": userAgent,
           accept,
-          ...(body === null ? {} : { 'content-type': 'application/json' }),
+          ...(body === null ? {} : { "content-type": "application/json" }),
         },
-        ...(body === null ? {} : { method: 'POST' as const, body: JSON.stringify(body) }),
+        ...(body === null ? {} : { method: "POST" as const, body: JSON.stringify(body) }),
       };
       const answer = await inTurn(
         host,
@@ -367,14 +367,14 @@ const createMusicWeb = ({
       );
 
       if (answer === null) {
-        return failing('unreachable');
+        return failing("unreachable");
       }
 
       ({ status } = answer);
 
       if (status !== 429 && status !== 503) {
         if (status >= 500) {
-          return failing('faulty');
+          return failing("faulty");
         }
 
         reportStatus(reported.refusals, status);
@@ -402,7 +402,7 @@ const createMusicWeb = ({
     }
 
     return failing(
-      status === 429 || (status === 503 && LIMITS_WITH_503.has(host)) ? 'rateLimited' : 'faulty',
+      status === 429 || (status === 503 && LIMITS_WITH_503.has(host)) ? "rateLimited" : "faulty",
     );
   };
 
@@ -411,7 +411,7 @@ const createMusicWeb = ({
     accept: string,
     body: JsonValue | null = null,
     isChecked = false,
-    priority: Priority = priorityOf('background'),
+    priority: Priority = priorityOf("background"),
   ): Promise<Response | null | undefined> => {
     followed(priority);
 
@@ -464,7 +464,7 @@ const createMusicWeb = ({
     accept: string,
     body: JsonValue | null = null,
     isChecked = false,
-    level: Level = 'background',
+    level: Level = "background",
   ): Promise<Response | null> => {
     const answer = await reach(url, accept, body, isChecked, priorityOf(level));
 
@@ -473,7 +473,7 @@ const createMusicWeb = ({
 
   const unreadable = (url: string): null => {
     failed += 1;
-    troubleWatch.report({ source: nameOfSource(url), reason: 'faulty' });
+    troubleWatch.report({ source: nameOfSource(url), reason: "faulty" });
 
     return null;
   };
@@ -504,7 +504,7 @@ const createMusicWeb = ({
   const share = (url: string, priority: Priority) => {
     const answer = troubleWatch
       .contain(async () =>
-        readJson(url, (await reach(url, 'application/json', null, false, priority)) ?? null),
+        readJson(url, (await reach(url, "application/json", null, false, priority)) ?? null),
       )
       .finally(() => {
         sharing.delete(url);
@@ -518,8 +518,8 @@ const createMusicWeb = ({
 
   const hurried = (priority: Priority) => {
     if (RANKS[priority.level] <= RANKS.soon) {
-      priority.level = 'soon';
-      priority.askedAt = priorityOf('soon').askedAt;
+      priority.level = "soon";
+      priority.askedAt = priorityOf("soon").askedAt;
     }
   };
 
@@ -535,7 +535,7 @@ const createMusicWeb = ({
     }
   };
 
-  const tracked: NonNullable<MusicWeb['tracked']> = (work) => {
+  const tracked: NonNullable<MusicWeb["tracked"]> = (work) => {
     const following = { priorities: new Set<Priority>(), isHurried: false };
 
     return {
@@ -557,7 +557,7 @@ const createMusicWeb = ({
       followed(shared.priority);
 
       if (
-        (level === 'urgent' || level === 'soon') &&
+        (level === "urgent" || level === "soon") &&
         RANKS[level] >= RANKS[shared.priority.level]
       ) {
         shared.priority.level = level;
@@ -576,23 +576,23 @@ const createMusicWeb = ({
     },
 
     reachJson: async (url) => {
-      const answer = await reach(url, 'application/json', null, false, priorityOf(level));
+      const answer = await reach(url, "application/json", null, false, priorityOf(level));
 
       return answer === undefined ? undefined : readJson(url, answer);
     },
 
     post: async (url, body) =>
-      readJson(url, await ask(url, 'application/json', body, false, level)),
+      readJson(url, await ask(url, "application/json", body, false, level)),
 
     bytes: async (url) => {
-      const answer = await ask(url, 'image/*', null, true, level);
+      const answer = await ask(url, "image/*", null, true, level);
       const read = answer === null ? null : await readBodyUpTo(answer, MOST_BODY_BYTES);
 
       return read === null || read.byteLength === 0 ? null : read;
     },
 
     text: async (url) => {
-      const answer = await ask(url, 'text/html', null, true, level);
+      const answer = await ask(url, "text/html", null, true, level);
       const read = answer === null ? null : await readBodyUpTo(answer, MOST_BODY_BYTES);
 
       return read === null ? null : new TextDecoder().decode(read);
@@ -600,10 +600,10 @@ const createMusicWeb = ({
   });
 
   return {
-    ...facing('background'),
-    urgent: facing('urgent'),
-    soon: facing('soon'),
-    idle: facing('idle'),
+    ...facing("background"),
+    urgent: facing("urgent"),
+    soon: facing("soon"),
+    idle: facing("idle"),
   };
 };
 

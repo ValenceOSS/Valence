@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { t } from '@ValenceI18n/t';
+import { z } from "zod";
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { t } from "@ValenceI18n/t";
 
 const DeletedSeriesSchema = z.object({ files: z.number().int().nonnegative() });
 
@@ -16,8 +16,8 @@ const deleteSeries = async (seriesId: string): Promise<number> =>
   DeletedSeriesSchema.parse(
     await changeOnServer(
       `/api/series/${seriesId}`,
-      { method: 'DELETE' },
-      t('client.library.deleteSeries.theSeriesCouldNotBeDeleted'),
+      { method: "DELETE" },
+      t("client.library.deleteSeries.theSeriesCouldNotBeDeleted"),
     ),
   ).files;
 

@@ -1,31 +1,31 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { settleTween } from '@ValenceScreens/components/StepTrail/settleTween';
-import { StepTrailLines } from './components/StepTrailLines/StepTrailLines';
-import { StepTrailMark } from './components/StepTrailMark/StepTrailMark';
-import { StepTrailWords } from './components/StepTrailWords/StepTrailWords';
-import type { StepTrailAside, StepTrailProps, StepTrailStep } from './StepTrail.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { ChevronDown as ChevronDownIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { settleTween } from "@ValenceScreens/components/StepTrail/settleTween";
+import { StepTrailLines } from "./components/StepTrailLines/StepTrailLines";
+import { StepTrailMark } from "./components/StepTrailMark/StepTrailMark";
+import { StepTrailWords } from "./components/StepTrailWords/StepTrailWords";
+import type { StepTrailAside, StepTrailProps, StepTrailStep } from "./StepTrail.types";
+import { t } from "@ValenceI18n/t";
 
 const SHOWN_AT_FIRST = 6;
 
 const STATE_TONES = {
-  accent: 'text-accent',
-  warning: 'text-highlight',
-  danger: 'text-error',
+  accent: "text-accent",
+  warning: "text-highlight",
+  danger: "text-error",
 } as const;
 
 const LABELS = {
-  done: 'text-text/80',
-  current: 'text-text',
-  failed: 'text-text',
-  waiting: 'text-muted',
-  locked: 'text-text',
+  done: "text-text/80",
+  current: "text-text",
+  failed: "text-text",
+  waiting: "text-muted",
+  locked: "text-text",
 } as const;
 
 /**
@@ -36,7 +36,7 @@ const LABELS = {
  * @returns The aside, or nothing.
  */
 const asideOf = (aside: StepTrailAside | undefined) => {
-  if (aside?.kind === 'badge') {
+  if (aside?.kind === "badge") {
     return (
       <Badge tone={aside.tone} size="md">
         {aside.text}
@@ -47,13 +47,13 @@ const asideOf = (aside: StepTrailAside | undefined) => {
   return (
     <span
       className={cn(
-        'shrink-0 text-sm tabular-nums transition-colors duration-300',
-        aside === undefined || aside.kind === 'note'
-          ? 'text-muted'
-          : cn('font-medium', STATE_TONES[aside.tone]),
+        "shrink-0 text-sm tabular-nums transition-colors duration-300",
+        aside === undefined || aside.kind === "note"
+          ? "text-muted"
+          : cn("font-medium", STATE_TONES[aside.tone]),
       )}
     >
-      <StepTrailWords>{aside?.text ?? ''}</StepTrailWords>
+      <StepTrailWords>{aside?.text ?? ""}</StepTrailWords>
     </span>
   );
 };
@@ -65,7 +65,7 @@ const asideOf = (aside: StepTrailAside | undefined) => {
  * @param step - The step the line leaves.
  * @returns Whether it is lit.
  */
-const isLit = (step: StepTrailStep) => step.mark === 'done';
+const isLit = (step: StepTrailStep) => step.mark === "done";
 
 /**
  * A run of steps down a single trail, each with a round status mark: done, failed, turning for the
@@ -123,19 +123,19 @@ const StepTrail = ({ label, steps, isNewestFirst = false, className }: StepTrail
         setIsAll(true);
       }}
       className={cn(
-        'flex items-center gap-4 rounded-lg py-1 text-sm',
-        isNewestFirst ? 'mt-1 justify-start' : 'mb-1',
+        "flex items-center gap-4 rounded-lg py-1 text-sm",
+        isNewestFirst ? "mt-1 justify-start" : "mb-1",
       )}
     >
       <span aria-hidden className="flex w-6 justify-center">
-        <Icon of={ChevronDownIcon} size={14} className={isNewestFirst ? '' : 'rotate-180'} />
+        <Icon of={ChevronDownIcon} size={14} className={isNewestFirst ? "" : "rotate-180"} />
       </span>
-      {isNewestFirst ? t('common.showMore') : t('ui.stepTrail.showEarlierSteps', { count: hidden })}
+      {isNewestFirst ? t("common.showMore") : t("ui.stepTrail.showEarlierSteps", { count: hidden })}
     </Button>
   );
 
   return (
-    <div className={cn('flex flex-col', className)}>
+    <div className={cn("flex flex-col", className)}>
       {hidden === 0 || isNewestFirst ? null : showEarlier}
 
       <ol aria-label={label} className="flex flex-col">
@@ -151,12 +151,12 @@ const StepTrail = ({ label, steps, isNewestFirst = false, className }: StepTrail
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span
                     className={cn(
-                      'flex min-w-0 text-[0.9375rem] font-medium transition-colors duration-300',
+                      "flex min-w-0 text-[0.9375rem] font-medium transition-colors duration-300",
                       LABELS[step.mark],
                     )}
                   >
                     <StepTrailWords
-                      className={step.mark === 'current' ? 'valence-shimmer-text' : undefined}
+                      className={step.mark === "current" ? "valence-shimmer-text" : undefined}
                     >
                       {step.label}
                     </StepTrailWords>
@@ -174,11 +174,11 @@ const StepTrail = ({ label, steps, isNewestFirst = false, className }: StepTrail
               <motion.li
                 key={step.id}
                 layout="position"
-                initial={{ height: 0, opacity: 0, overflow: 'hidden' }}
-                animate={{ height: 'auto', opacity: 1, transitionEnd: { overflow: 'visible' } }}
-                exit={{ height: 0, opacity: 0, overflow: 'hidden' }}
+                initial={{ height: 0, opacity: 0, overflow: "hidden" }}
+                animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
+                exit={{ height: 0, opacity: 0, overflow: "hidden" }}
                 transition={motionOf}
-                aria-current={step.mark === 'current' ? 'step' : undefined}
+                aria-current={step.mark === "current" ? "step" : undefined}
                 className="relative flex flex-col"
               >
                 <AnimatePresence initial={false}>
@@ -191,8 +191,8 @@ const StepTrail = ({ label, steps, isNewestFirst = false, className }: StepTrail
                       exit={{ opacity: 0, transition: { duration: 0.1 } }}
                       transition={motionOf}
                       className={cn(
-                        'absolute start-[11.5px] h-[calc(100%-1.5rem)] w-px overflow-hidden bg-line',
-                        step.detail === undefined ? 'top-8' : 'top-10',
+                        "absolute start-[11.5px] h-[calc(100%-1.5rem)] w-px overflow-hidden bg-line",
+                        step.detail === undefined ? "top-8" : "top-10",
                       )}
                     >
                       <motion.span
@@ -212,7 +212,7 @@ const StepTrail = ({ label, steps, isNewestFirst = false, className }: StepTrail
                     variant="plain"
                     morph={false}
                     tooltip={false}
-                    {...(hasLines ? { 'aria-expanded': isOpen } : {})}
+                    {...(hasLines ? { "aria-expanded": isOpen } : {})}
                     onClick={() => {
                       if (step.onSelect !== undefined) {
                         step.onSelect();
@@ -223,8 +223,8 @@ const StepTrail = ({ label, steps, isNewestFirst = false, className }: StepTrail
                       toggle(step.id);
                     }}
                     className={cn(
-                      'flex w-full items-center gap-4 text-start',
-                      step.detail === undefined ? 'min-h-10' : 'min-h-14',
+                      "flex w-full items-center gap-4 text-start",
+                      step.detail === undefined ? "min-h-10" : "min-h-14",
                     )}
                   >
                     {row}
@@ -232,8 +232,8 @@ const StepTrail = ({ label, steps, isNewestFirst = false, className }: StepTrail
                 ) : (
                   <div
                     className={cn(
-                      'flex items-center gap-4',
-                      step.detail === undefined ? 'min-h-10' : 'min-h-14',
+                      "flex items-center gap-4",
+                      step.detail === undefined ? "min-h-10" : "min-h-14",
                     )}
                   >
                     {row}
@@ -244,13 +244,13 @@ const StepTrail = ({ label, steps, isNewestFirst = false, className }: StepTrail
                   {isOpen ? (
                     <motion.div
                       key="lines"
-                      initial={{ height: 0, opacity: 0, overflow: 'hidden' }}
+                      initial={{ height: 0, opacity: 0, overflow: "hidden" }}
                       animate={{
-                        height: 'auto',
+                        height: "auto",
                         opacity: 1,
-                        transitionEnd: { overflow: 'visible' },
+                        transitionEnd: { overflow: "visible" },
                       }}
-                      exit={{ height: 0, opacity: 0, overflow: 'hidden' }}
+                      exit={{ height: 0, opacity: 0, overflow: "hidden" }}
                       transition={motionOf}
                     >
                       <StepTrailLines lines={lines} hasNext={hasNext} isSettled={isSettled} />
@@ -268,6 +268,6 @@ const StepTrail = ({ label, steps, isNewestFirst = false, className }: StepTrail
   );
 };
 
-StepTrail.displayName = 'StepTrail';
+StepTrail.displayName = "StepTrail";
 
 export { StepTrail };

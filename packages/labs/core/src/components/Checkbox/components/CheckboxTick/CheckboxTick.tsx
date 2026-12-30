@@ -13,6 +13,6 @@ const CheckboxTick = () => (
     />
   </svg>
 );
-CheckboxTick.displayName = 'CheckboxTick';
+CheckboxTick.displayName = "CheckboxTick";
 
 export { CheckboxTick };

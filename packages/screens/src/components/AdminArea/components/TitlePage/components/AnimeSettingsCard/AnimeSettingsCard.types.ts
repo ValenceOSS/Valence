@@ -1,5 +1,5 @@
-import type { AnimeAudioPolicy } from '@ValenceContracts/schemas/AnimeAudioPolicy';
-import type { AnimeFacts, CourOrder } from '@ValenceContracts/schemas/Anime';
+import type { AnimeAudioPolicy } from "@ValenceContracts/schemas/AnimeAudioPolicy";
+import type { AnimeFacts, CourOrder } from "@ValenceContracts/schemas/Anime";
 
 type AnimeFilmLink = { title: string; year: number | null; titleKey: string | null };
 

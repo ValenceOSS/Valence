@@ -1,7 +1,7 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
 
-type RailCardShape = 'poster' | 'wide';
+type RailCardShape = "poster" | "wide";
 
 type RailCardBadge = { label: string; tone: BadgeTone; hint?: string | undefined };
 
@@ -20,7 +20,7 @@ type RailCardProps = {
   onDismiss?: (media: MediaSummary) => void;
   isSeries?: boolean;
   shape?: RailCardShape;
-  look?: 'card' | 'art';
+  look?: "card" | "art";
   drawsLarge?: boolean;
   growsOnHover?: boolean;
   isLazy?: boolean;

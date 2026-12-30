@@ -1,23 +1,23 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { chooseDeviceNotices } from '@ValenceClient/notifications/deviceNotices';
-import { useDeviceNotifications } from './useDeviceNotifications';
-import type { LocalNotice } from '@ValenceClient/platform/Platform.types';
-import type { Notification } from '@ValenceClient/notifications/fetchNotifications';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { renderHook } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { chooseDeviceNotices } from "@ValenceClient/notifications/deviceNotices";
+import { useDeviceNotifications } from "./useDeviceNotifications";
+import type { LocalNotice } from "@ValenceClient/platform/Platform.types";
+import type { Notification } from "@ValenceClient/notifications/fetchNotifications";
 
 const NOTHING_YET: Notification[] = [];
 
 const aNotice = (overrides: Partial<Notification> = {}): Notification => ({
-  id: 'a-notice',
-  event: 'media.added',
-  title: verbatimMessage('Arrival'),
-  body: verbatimMessage('Added to Films'),
+  id: "a-notice",
+  event: "media.added",
+  title: verbatimMessage("Arrival"),
+  body: verbatimMessage("Added to Films"),
   link: null,
   picture: null,
-  createdAt: '2026-08-10T00:00:00.000Z',
+  createdAt: "2026-08-10T00:00:00.000Z",
   readAt: null,
   ...overrides,
 });
@@ -37,8 +37,8 @@ const installANoticingPlatform = (notifyLocally: (notice: LocalNotice) => void, 
   chooseDeviceNotices(areOn);
 };
 
-describe('useDeviceNotifications', () => {
-  it('keeps the badge count on the platform up to date', () => {
+describe("useDeviceNotifications", () => {
+  it("keeps the badge count on the platform up to date", () => {
     const setUnreadBadge = vi.fn();
 
     installPlatform(aFakePlatform({ setUnreadBadge }));
@@ -50,7 +50,7 @@ describe('useDeviceNotifications', () => {
     expect(setUnreadBadge).toHaveBeenCalledWith(3);
   });
 
-  it('says nothing about the inbox it found already there, which is not news', () => {
+  it("says nothing about the inbox it found already there, which is not news", () => {
     const notifyLocally = vi.fn();
 
     installANoticingPlatform(notifyLocally);
@@ -67,7 +67,7 @@ describe('useDeviceNotifications', () => {
     expect(notifyLocally).not.toHaveBeenCalled();
   });
 
-  it('says nothing about what was waiting when the inbox arrives after an empty first look', () => {
+  it("says nothing about what was waiting when the inbox arrives after an empty first look", () => {
     const notifyLocally = vi.fn();
 
     installANoticingPlatform(notifyLocally);
@@ -87,12 +87,12 @@ describe('useDeviceNotifications', () => {
 
     expect(notifyLocally).not.toHaveBeenCalled();
 
-    rerender({ isKnown: true, notifications: [aNotice(), aNotice({ id: 'another' })] });
+    rerender({ isKnown: true, notifications: [aNotice(), aNotice({ id: "another" })] });
 
     expect(notifyLocally).toHaveBeenCalledTimes(1);
   });
 
-  it('puts nothing up while this device has its notices off', () => {
+  it("puts nothing up while this device has its notices off", () => {
     const notifyLocally = vi.fn();
 
     installANoticingPlatform(notifyLocally, false);
@@ -113,7 +113,7 @@ describe('useDeviceNotifications', () => {
     expect(notifyLocally).not.toHaveBeenCalled();
   });
 
-  it('notifies for a notice that arrives after the first look', () => {
+  it("notifies for a notice that arrives after the first look", () => {
     const notifyLocally = vi.fn();
 
     installANoticingPlatform(notifyLocally);
@@ -132,11 +132,11 @@ describe('useDeviceNotifications', () => {
     rerender([aNotice()]);
 
     expect(notifyLocally).toHaveBeenCalledWith(
-      expect.objectContaining({ title: 'Arrival', body: 'Added to Films' }),
+      expect.objectContaining({ title: "Arrival", body: "Added to Films" }),
     );
   });
 
-  it('says nothing for a notice that arrived already read, from another device', () => {
+  it("says nothing for a notice that arrived already read, from another device", () => {
     const notifyLocally = vi.fn();
 
     installANoticingPlatform(notifyLocally);
@@ -147,12 +147,12 @@ describe('useDeviceNotifications', () => {
       { initialProps: NOTHING_YET },
     );
 
-    rerender([aNotice({ readAt: '2026-08-10T00:01:00.000Z' })]);
+    rerender([aNotice({ readAt: "2026-08-10T00:01:00.000Z" })]);
 
     expect(notifyLocally).not.toHaveBeenCalled();
   });
 
-  it('says nothing twice for the same notice arriving again unchanged', () => {
+  it("says nothing twice for the same notice arriving again unchanged", () => {
     const notifyLocally = vi.fn();
 
     installANoticingPlatform(notifyLocally);
@@ -176,7 +176,7 @@ describe('useDeviceNotifications', () => {
     expect(notifyLocally).toHaveBeenCalledOnce();
   });
 
-  it('hands over the notice that was pressed, to be opened and taken off the bell', () => {
+  it("hands over the notice that was pressed, to be opened and taken off the bell", () => {
     const onOpen = vi.fn<(notification: Notification) => void>();
     let opened: (() => void) | undefined;
 
@@ -195,10 +195,10 @@ describe('useDeviceNotifications', () => {
       { initialProps: NOTHING_YET },
     );
 
-    rerender([aNotice({ link: '/films/a-film' })]);
+    rerender([aNotice({ link: "/films/a-film" })]);
 
     opened?.();
 
-    expect(onOpen.mock.calls[0]?.[0]?.link).toBe('/films/a-film');
+    expect(onOpen.mock.calls[0]?.[0]?.link).toBe("/films/a-film");
   });
 });

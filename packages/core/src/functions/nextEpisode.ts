@@ -1,6 +1,6 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { findSiblings } from '@ValenceCore/functions/findSiblings';
-import { isSameSeries } from '@ValenceCore/functions/isSameSeries';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { findSiblings } from "@ValenceCore/functions/findSiblings";
+import { isSameSeries } from "@ValenceCore/functions/isSameSeries";
 
 /**
  * Finds the episode that follows one, for playing on at the end: the next in its season, or, after

@@ -1,36 +1,36 @@
-import { Download, Heart, Play, Share } from '@keyline-icons/react';
-import { ActionBar } from '@ValenceUI/ActionBar';
-import { Button } from '@ValenceUI/Button';
-import { HistoryArrows } from '@ValenceUI/HistoryArrows';
-import { SidebarToggle } from '@ValenceUI/SidebarToggle';
-import { FilePicker } from '@ValenceUI/FilePicker';
-import { Icon } from '@ValenceUI/Icon';
-import { Link } from '@ValenceUI/Link';
-import { SplitButton } from '@ValenceUI/SplitButton';
-import type { UiExample } from './UiExample.types';
+import { Download, Heart, Play, Share } from "@keyline-icons/react";
+import { ActionBar } from "@ValenceUI/ActionBar";
+import { Button } from "@ValenceUI/Button";
+import { HistoryArrows } from "@ValenceUI/HistoryArrows";
+import { SidebarToggle } from "@ValenceUI/SidebarToggle";
+import { FilePicker } from "@ValenceUI/FilePicker";
+import { Icon } from "@ValenceUI/Icon";
+import { Link } from "@ValenceUI/Link";
+import { SplitButton } from "@ValenceUI/SplitButton";
+import type { UiExample } from "./UiExample.types";
 
 const VARIANTS = [
-  'confirm',
-  'secondary',
-  'glossy',
-  'raised',
-  'soft',
-  'ghost',
-  'danger',
-  'overlay',
-  'subtle',
-  'link',
-  'discord',
+  "confirm",
+  "secondary",
+  "glossy",
+  "raised",
+  "soft",
+  "ghost",
+  "danger",
+  "overlay",
+  "subtle",
+  "link",
+  "discord",
 ] as const;
 
-const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 
 const nothing = () => undefined;
 
 const BUTTON_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   Button: [
     {
-      title: 'Variants',
+      title: "Variants",
       render: () => (
         <div className="flex flex-wrap items-center gap-3">
           {VARIANTS.map((variant) => (
@@ -42,7 +42,7 @@ const BUTTON_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
       ),
     },
     {
-      title: 'Sizes',
+      title: "Sizes",
       render: () => (
         <div className="flex flex-wrap items-end gap-3">
           {SIZES.map((size) => (
@@ -54,7 +54,7 @@ const BUTTON_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
       ),
     },
     {
-      title: 'States',
+      title: "States",
       render: () => (
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="confirm">
@@ -77,7 +77,7 @@ const BUTTON_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
       ),
     },
     {
-      title: 'Icon only',
+      title: "Icon only",
       render: () => (
         <div className="flex flex-wrap items-center gap-3">
           <Button variant="secondary" isIconOnly label="Share">
@@ -95,15 +95,15 @@ const BUTTON_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   SplitButton: [
     {
-      title: 'With a choice',
+      title: "With a choice",
       render: () => (
         <SplitButton
           onClick={nothing}
           choiceLabel="Choose the quality"
           choiceName="Quality"
           options={[
-            { id: 'original', label: 'Original' },
-            { id: 'high', label: 'High' },
+            { id: "original", label: "Original" },
+            { id: "high", label: "High" },
           ]}
           selectedId="original"
           onSelect={nothing}
@@ -115,7 +115,7 @@ const BUTTON_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   ActionBar: [
     {
-      title: 'Primary with actions',
+      title: "Primary with actions",
       render: () => (
         <ActionBar
           label="What to do with this film"
@@ -125,8 +125,8 @@ const BUTTON_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
             </Button>
           }
           actions={[
-            { id: 'trailer', label: 'Watch the trailer', onChoose: nothing },
-            { id: 'share', label: 'Share', icon: <Icon of={Share} size={16} />, onChoose: nothing },
+            { id: "trailer", label: "Watch the trailer", onChoose: nothing },
+            { id: "share", label: "Share", icon: <Icon of={Share} size={16} />, onChoose: nothing },
           ]}
         />
       ),
@@ -134,7 +134,7 @@ const BUTTON_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   Link: [
     {
-      title: 'Inline',
+      title: "Inline",
       render: () => (
         <p className="text-sm text-text-muted">
           Read the <Link href="https://docs.getvalence.app">documentation</Link> to set it up.
@@ -144,7 +144,7 @@ const BUTTON_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   FilePicker: [
     {
-      title: 'Pick a file',
+      title: "Pick a file",
       render: () => (
         <FilePicker label="Upload a poster" accept="image/*" onPick={nothing} variant="secondary">
           Upload a poster
@@ -154,7 +154,7 @@ const BUTTON_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   ],
   HistoryArrows: [
     {
-      title: 'Back and forward, each with its keys',
+      title: "Back and forward, each with its keys",
       render: () => (
         <HistoryArrows
           canGoBack
@@ -163,15 +163,15 @@ const BUTTON_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
           onForward={nothing}
           backLabel="Back"
           forwardLabel="Forward"
-          backKeys={['⌘', '[']}
-          forwardKeys={['⌘', ']']}
+          backKeys={["⌘", "["]}
+          forwardKeys={["⌘", "]"]}
         />
       ),
     },
   ],
   SidebarToggle: [
     {
-      title: 'Open and closed',
+      title: "Open and closed",
       render: () => (
         <div className="flex items-center gap-3">
           <SidebarToggle isOpen label="Close the sidebar" onToggle={nothing} />

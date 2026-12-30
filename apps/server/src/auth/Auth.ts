@@ -1,15 +1,15 @@
-import type { PasswordHashing } from './PasswordHashing';
-import { betterAuth } from 'better-auth';
-import { createAuthMiddleware, APIError } from 'better-auth/api';
-import { z } from 'zod';
-import type { DBAdapter, DBAdapterInstance } from 'better-auth';
-import type { SignInAttempt } from '@ValenceServer/auth/describeSignInAttempt';
-import { deviceOfRequest } from '@ValenceServer/devices/deviceOfRequest';
-import { CALLER_HEADER } from '@ValenceServer/web/CALLER_HEADER';
-import { setSessionCookie } from 'better-auth/cookies';
-import { bearerWithoutACookie } from '@ValenceServer/auth/bearerWithoutACookie';
-import { confirmItIsYou } from '@ValenceServer/auth/confirmItIsYou';
-import { finishSetup } from '@ValenceServer/auth/finishSetup';
+import type { PasswordHashing } from "./PasswordHashing";
+import { betterAuth } from "better-auth";
+import { createAuthMiddleware, APIError } from "better-auth/api";
+import { z } from "zod";
+import type { DBAdapter, DBAdapterInstance } from "better-auth";
+import type { SignInAttempt } from "@ValenceServer/auth/describeSignInAttempt";
+import { deviceOfRequest } from "@ValenceServer/devices/deviceOfRequest";
+import { CALLER_HEADER } from "@ValenceServer/web/CALLER_HEADER";
+import { setSessionCookie } from "better-auth/cookies";
+import { bearerWithoutACookie } from "@ValenceServer/auth/bearerWithoutACookie";
+import { confirmItIsYou } from "@ValenceServer/auth/confirmItIsYou";
+import { finishSetup } from "@ValenceServer/auth/finishSetup";
 import {
   admin,
   deviceAuthorization,
@@ -20,19 +20,19 @@ import {
   twoFactor,
   multiSession,
   username,
-} from 'better-auth/plugins';
-import { apiKey } from '@better-auth/api-key';
-import { passkey } from '@better-auth/passkey';
-import { trustedOriginsFor } from '@ValenceServer/auth/trustedOriginsFor';
-import type { Env } from '@ValenceServer/env/Env';
-import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
-import { PASSWORD_RESET_LIFETIME_SECONDS } from '@ValenceServer/auth/PASSWORD_RESET_LIFETIME_SECONDS';
-import { MINIMUM_USERNAME_LENGTH } from '@ValenceContracts/constants/MINIMUM_USERNAME_LENGTH';
-import { MAXIMUM_USERNAME_LENGTH } from '@ValenceContracts/constants/MAXIMUM_USERNAME_LENGTH';
-import { LONGEST_IDENTIFIER } from '@ValenceServer/auth/LONGEST_IDENTIFIER';
-import { signInTheDemo } from '@ValenceServer/auth/signInTheDemo';
-import { checkThePassword } from '@ValenceServer/auth/checkThePassword';
-import type { SettingsStore } from '@ValenceServer/settings/ServerSettings';
+} from "better-auth/plugins";
+import { apiKey } from "@better-auth/api-key";
+import { passkey } from "@better-auth/passkey";
+import { trustedOriginsFor } from "@ValenceServer/auth/trustedOriginsFor";
+import type { Env } from "@ValenceServer/env/Env";
+import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
+import { PASSWORD_RESET_LIFETIME_SECONDS } from "@ValenceServer/auth/PASSWORD_RESET_LIFETIME_SECONDS";
+import { MINIMUM_USERNAME_LENGTH } from "@ValenceContracts/constants/MINIMUM_USERNAME_LENGTH";
+import { MAXIMUM_USERNAME_LENGTH } from "@ValenceContracts/constants/MAXIMUM_USERNAME_LENGTH";
+import { LONGEST_IDENTIFIER } from "@ValenceServer/auth/LONGEST_IDENTIFIER";
+import { signInTheDemo } from "@ValenceServer/auth/signInTheDemo";
+import { checkThePassword } from "@ValenceServer/auth/checkThePassword";
+import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
 
 type AuthDatabase = DBAdapter | DBAdapterInstance;
 
@@ -65,15 +65,15 @@ const IdentifierSchema = z
 const RefusalSchema = z.instanceof(APIError);
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- the product's name
-const VALENCE_APP_NAME = 'Valence';
+const VALENCE_APP_NAME = "Valence";
 
-const DEVICE_TOKEN_PATH = '/device/token';
+const DEVICE_TOKEN_PATH = "/device/token";
 
-const DEVICE_CODE_PATH = '/device/code';
+const DEVICE_CODE_PATH = "/device/code";
 
 const IssuedCodeSchema = z.object({ user_code: z.string().min(1).max(64) });
 
-const SIGN_OUT_PATH = '/sign-out';
+const SIGN_OUT_PATH = "/sign-out";
 
 /**
  * Builds the authentication layer: accounts, sessions, cookies, password resets and API keys, wired
@@ -130,7 +130,7 @@ const createAuth = ({
       useSecureCookies: cookieSecure,
       ipAddress: { ipAddressHeaders: [CALLER_HEADER] },
       defaultCookieAttributes: {
-        sameSite: 'lax',
+        sameSite: "lax",
         secure: cookieSecure,
         httpOnly: true,
       },
@@ -167,7 +167,7 @@ const createAuth = ({
               await onSignedOut?.({
                 userId: ended.userId,
                 address: context.headers?.get(CALLER_HEADER) ?? ended.ipAddress ?? null,
-                userAgent: context.headers?.get('user-agent') ?? ended.userAgent ?? null,
+                userAgent: context.headers?.get("user-agent") ?? ended.userAgent ?? null,
               });
             }
           },
@@ -207,7 +207,7 @@ const createAuth = ({
             ? ((identifier.data.email ?? identifier.data.username)?.slice(0, LONGEST_IDENTIFIER) ??
               null)
             : null,
-          userAgent: context.headers?.get('user-agent') ?? null,
+          userAgent: context.headers?.get("user-agent") ?? null,
           device: deviceOfRequest(context.headers),
           address: context.headers?.get(CALLER_HEADER) ?? null,
         });
@@ -227,10 +227,10 @@ const createAuth = ({
       finishSetup(),
       signInTheDemo(),
       checkThePassword(),
-      deviceAuthorization({ expiresIn: '10m', interval: '5s' }),
+      deviceAuthorization({ expiresIn: "10m", interval: "5s" }),
       bearerWithoutACookie(),
       jwt(),
-      oneTimeToken({ disableClientRequest: true, storeToken: 'hashed', expiresIn: 3 }),
+      oneTimeToken({ disableClientRequest: true, storeToken: "hashed", expiresIn: 3 }),
       apiKey({ enableSessionForAPIKeys: true }),
       admin(),
       multiSession({ maximumSessions: MOST_ACCOUNTS_ON_A_DEVICE }),

@@ -1,8 +1,8 @@
-import type { ModeCounts, Statistics, StatisticsRange } from '@ValenceContracts/schemas/Statistics';
-import { ReasonCodeSchema } from '@ValenceContracts/schemas/PlaybackPlan';
-import { localTime } from './localTime';
-import { RANGE_DAYS } from './RANGE_DAYS';
-import type { PlayRow, ViewingRow } from './StatisticsInputs';
+import type { ModeCounts, Statistics, StatisticsRange } from "@ValenceContracts/schemas/Statistics";
+import { ReasonCodeSchema } from "@ValenceContracts/schemas/PlaybackPlan";
+import { localTime } from "./localTime";
+import { RANGE_DAYS } from "./RANGE_DAYS";
+import type { PlayRow, ViewingRow } from "./StatisticsInputs";
 
 type SummariseStatisticsOptions = {
   range: StatisticsRange;
@@ -89,7 +89,7 @@ const summariseStatistics = ({
     };
     const watched = viewing.seriesTitle ?? viewing.title;
 
-    if (viewing.profileName !== null && viewing.profileName !== '') {
+    if (viewing.profileName !== null && viewing.profileName !== "") {
       cell.viewers.add(viewing.profileName);
     }
 
@@ -114,7 +114,7 @@ const summariseStatistics = ({
     });
 
     const viewer = viewers.get(viewing.profileId) ?? {
-      name: viewing.profileName ?? '',
+      name: viewing.profileName ?? "",
       plays: 0,
       seconds: 0,
     };
@@ -137,10 +137,10 @@ const summariseStatistics = ({
       reasons.set(reason, (reasons.get(reason) ?? 0) + 1);
     }
 
-    const client = clients.get(play.client ?? '') ?? { modes: noModes(), plays: 0 };
+    const client = clients.get(play.client ?? "") ?? { modes: noModes(), plays: 0 };
 
     client.modes[play.mode] += 1;
-    clients.set(play.client ?? '', { modes: client.modes, plays: client.plays + 1 });
+    clients.set(play.client ?? "", { modes: client.modes, plays: client.plays + 1 });
   }
 
   const weeks = new Map<string, number>();
@@ -173,7 +173,7 @@ const summariseStatistics = ({
       .map(([day, tally]) => ({ day, plays: tally.plays, hours: hoursOf(tally.seconds) })),
     busyHours,
     busyDetail: [...busyCells.entries()].map(([cellKey, cell]) => {
-      const [weekday = 0, hour = 0] = cellKey.split(':').map(Number);
+      const [weekday = 0, hour = 0] = cellKey.split(":").map(Number);
 
       return {
         weekday,
@@ -209,7 +209,7 @@ const summariseStatistics = ({
       .flatMap(([code, count]) => {
         const known = ReasonCodeSchema.safeParse(code);
 
-        return known.success && known.data !== 'ClientSupportsSource'
+        return known.success && known.data !== "ClientSupportsSource"
           ? [{ code: known.data, plays: count }]
           : [];
       })

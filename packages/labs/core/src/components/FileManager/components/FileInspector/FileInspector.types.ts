@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 import type {
   FileEntry,
   FileManagerLabels,
-} from '@ValenceLabs/core/components/FileManager/FileManager.types';
+} from "@ValenceLabs/core/components/FileManager/FileManager.types";
 
 type FileInspectorProps = {
   chosen: readonly FileEntry[];

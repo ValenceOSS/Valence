@@ -1,7 +1,7 @@
 type RefreshTitleDialogProps = {
   mediaId: string;
   name: string;
-  kind: 'film' | 'show';
+  kind: "film" | "show";
   isMatched: boolean;
   isOpen: boolean;
   onClose: () => void;

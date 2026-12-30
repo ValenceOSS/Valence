@@ -1,5 +1,5 @@
-import { BOOK_CARD_SIZES } from '@ValenceScreens/components/BookLibrary/BOOK_CARD_SIZES';
-import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
+import { BOOK_CARD_SIZES } from "@ValenceScreens/components/BookLibrary/BOOK_CARD_SIZES";
+import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
 
 const COVER_TO_WIDTH = 1.5;
 
@@ -15,8 +15,8 @@ const UNDER_A_CARD = 72;
  * @param shape - Whether the covers stand as a book's do or are square.
  * @returns The row's height, in pixels.
  */
-const bookGridRowHeight = (size: MediaGridSize, shape: 'square' | 'poster'): number =>
-  BOOK_CARD_SIZES[size].width * (shape === 'square' ? SQUARE_COVER_TO_WIDTH : COVER_TO_WIDTH) +
+const bookGridRowHeight = (size: MediaGridSize, shape: "square" | "poster"): number =>
+  BOOK_CARD_SIZES[size].width * (shape === "square" ? SQUARE_COVER_TO_WIDTH : COVER_TO_WIDTH) +
   UNDER_A_CARD;
 
 export { bookGridRowHeight };

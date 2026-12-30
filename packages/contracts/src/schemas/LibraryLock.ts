@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const LibraryLockRequestSchema = z.object({
   secret: z.string().min(4).max(200).nullable(),

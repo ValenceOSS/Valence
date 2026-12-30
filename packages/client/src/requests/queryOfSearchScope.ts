@@ -1,4 +1,4 @@
-import type { SearchScope } from '@ValenceContracts/schemas/MediaRequest';
+import type { SearchScope } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * The query that narrows a search to one season of a request or one episode of it, or nothing for
@@ -9,7 +9,7 @@ import type { SearchScope } from '@ValenceContracts/schemas/MediaRequest';
  */
 const queryOfSearchScope = (scope: SearchScope | null): string =>
   scope === null
-    ? ''
+    ? ""
     : scope.episode === null
       ? `?season=${scope.season.toString()}`
       : `?season=${scope.season.toString()}&episode=${scope.episode.toString()}`;

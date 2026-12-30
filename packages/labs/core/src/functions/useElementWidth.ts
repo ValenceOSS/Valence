@@ -1,5 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import type { RefObject } from 'react';
+import { useLayoutEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 
 /**
  * Follows how wide an element's own box is as it is laid out and resized, measured before it is
@@ -17,7 +17,7 @@ const useElementWidth = <Element extends HTMLElement>(): {
   useLayoutEffect(() => {
     const element = ref.current;
 
-    if (element === null || typeof ResizeObserver === 'undefined') {
+    if (element === null || typeof ResizeObserver === "undefined") {
       return;
     }
 

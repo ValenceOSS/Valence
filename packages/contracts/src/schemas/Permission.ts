@@ -1,108 +1,108 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const PERMISSIONS = [
-  'administrator',
+  "administrator",
 
-  'download.media',
-  'media.subtitles',
-  'sources.play',
+  "download.media",
+  "media.subtitles",
+  "sources.play",
 
-  'sharing.link',
-  'sharing.party',
+  "sharing.link",
+  "sharing.party",
 
-  'requests.ask',
-  'requests.askMusic',
-  'requests.viewAll',
-  'requests.autoApprove',
+  "requests.ask",
+  "requests.askMusic",
+  "requests.viewAll",
+  "requests.autoApprove",
 
-  'account.keys',
+  "account.keys",
 
-  'requests.approve',
-  'requests.manage',
+  "requests.approve",
+  "requests.manage",
 
-  'sharing.manage',
+  "sharing.manage",
 
-  'streaming.view',
-  'streaming.control',
+  "streaming.view",
+  "streaming.control",
 
-  'media.override',
-  'media.reencode',
-  'media.delete',
+  "media.override",
+  "media.reencode",
+  "media.delete",
 
-  'library.edit',
-  'library.delete',
+  "library.edit",
+  "library.delete",
 
-  'jobs.run',
-  'jobs.runDestructive',
+  "jobs.run",
+  "jobs.runDestructive",
 
-  'account.invite',
-  'account.manage',
-  'account.roles',
+  "account.invite",
+  "account.manage",
+  "account.roles",
 
-  'server.monitor',
-  'server.settings',
-  'server.plugins',
-  'server.links',
-  'server.backup',
+  "server.monitor",
+  "server.settings",
+  "server.plugins",
+  "server.links",
+  "server.backup",
 ] as const;
 
 const PermissionSchema = z.enum(PERMISSIONS);
 
-const ADMINISTRATOR: Permission = 'administrator';
+const ADMINISTRATOR: Permission = "administrator";
 
 const PluginNodeSchema = z.templateLiteral([
-  'plugin.',
+  "plugin.",
   z.string().regex(/^[a-z][a-z0-9-]{2,63}$/),
-  '.',
+  ".",
   z.string().regex(/^[a-z][a-z0-9-]{0,39}$/),
 ]);
 
 const GrantedPermissionSchema = z.union([PermissionSchema, PluginNodeSchema]);
 
 const RETIRED_PERMISSION_NAMES = [
-  'library.create',
-  'jobs.schedule',
-  'media.rescan',
-  'media.artwork',
-  'media.hide',
-  'streaming.stop',
-  'streaming.pause',
-  'streaming.message',
-  'account.ban',
-  'account.security',
-  'account.profiles',
-  'server.logs',
-  'server.webhooks',
+  "library.create",
+  "jobs.schedule",
+  "media.rescan",
+  "media.artwork",
+  "media.hide",
+  "streaming.stop",
+  "streaming.pause",
+  "streaming.message",
+  "account.ban",
+  "account.security",
+  "account.profiles",
+  "server.logs",
+  "server.webhooks",
 ] as const;
 
 const RETIRED_PERMISSIONS: Readonly<
   Record<(typeof RETIRED_PERMISSION_NAMES)[number], (typeof PERMISSIONS)[number]>
 > = {
-  'library.create': 'library.edit',
-  'jobs.schedule': 'jobs.run',
-  'media.rescan': 'media.override',
-  'media.artwork': 'media.override',
-  'media.hide': 'media.override',
-  'streaming.stop': 'streaming.control',
-  'streaming.pause': 'streaming.control',
-  'streaming.message': 'streaming.control',
-  'account.ban': 'account.manage',
-  'account.security': 'account.manage',
-  'account.profiles': 'account.manage',
-  'server.logs': 'server.monitor',
-  'server.webhooks': 'server.settings',
+  "library.create": "library.edit",
+  "jobs.schedule": "jobs.run",
+  "media.rescan": "media.override",
+  "media.artwork": "media.override",
+  "media.hide": "media.override",
+  "streaming.stop": "streaming.control",
+  "streaming.pause": "streaming.control",
+  "streaming.message": "streaming.control",
+  "account.ban": "account.manage",
+  "account.security": "account.manage",
+  "account.profiles": "account.manage",
+  "server.logs": "server.monitor",
+  "server.webhooks": "server.settings",
 };
 
 const CARRIED_OVER_PERMISSION_NAMES = [
-  'library.create',
-  'jobs.schedule',
-  'media.rescan',
-  'media.artwork',
-  'media.hide',
-  'streaming.stop',
-  'streaming.pause',
-  'streaming.message',
-  'server.logs',
+  "library.create",
+  "jobs.schedule",
+  "media.rescan",
+  "media.artwork",
+  "media.hide",
+  "streaming.stop",
+  "streaming.pause",
+  "streaming.message",
+  "server.logs",
 ] as const satisfies readonly (typeof RETIRED_PERMISSION_NAMES)[number][];
 
 const RetiredPermissionSchema = z
@@ -139,7 +139,7 @@ const GrantedPermissionsReadSchema = z.array(z.string()).transform((names) => [
 
 const PermissionGrantSchema = z.object({
   permission: PermissionSchema,
-  effect: z.enum(['allow', 'deny']),
+  effect: z.enum(["allow", "deny"]),
 });
 
 const RoleSchema = z.object({
@@ -183,9 +183,9 @@ const MyPermissionsReadSchema = z
 type Permission = (typeof PERMISSIONS)[number];
 
 const SEES_EVERY_REQUEST: readonly Permission[] = [
-  'requests.viewAll',
-  'requests.approve',
-  'requests.manage',
+  "requests.viewAll",
+  "requests.approve",
+  "requests.manage",
 ];
 type PermissionGrant = z.infer<typeof PermissionGrantSchema>;
 type PluginNode = z.infer<typeof PluginNodeSchema>;

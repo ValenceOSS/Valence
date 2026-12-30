@@ -1,7 +1,7 @@
-import { hasWatchedToTheEnd } from '@ValenceContracts/schemas/WatchProgress';
-import type { WebhookOccurrence } from '@ValenceServer/events/EventBus';
-import type { PluginEvent } from '@ValenceSDK/host/PluginDefinition';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
+import { hasWatchedToTheEnd } from "@ValenceContracts/schemas/WatchProgress";
+import type { WebhookOccurrence } from "@ValenceServer/events/EventBus";
+import type { PluginEvent } from "@ValenceSDK/host/PluginDefinition";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 
 /**
  * What plugins are told about something that happened on the server, in the plain shape plugins
@@ -22,10 +22,10 @@ const eventsFrom = (
   segments: readonly MediaSegment[] = [],
 ): PluginEvent[] => {
   switch (occurrence.event) {
-    case 'playback.started':
+    case "playback.started":
       return [
         {
-          topic: 'playback.started',
+          topic: "playback.started",
           occurredAt: at,
           accountId: occurrence.data.accountId,
           profileId: occurrence.data.profileId,
@@ -35,10 +35,10 @@ const eventsFrom = (
           client: { kind: null, label: occurrence.data.deviceLabel },
         },
       ];
-    case 'playback.stopped': {
+    case "playback.stopped": {
       const { positionSeconds, durationSeconds } = occurrence.data;
       const stopped: PluginEvent = {
-        topic: 'playback.stopped',
+        topic: "playback.stopped",
         occurredAt: at,
         accountId: occurrence.data.accountId,
         profileId: occurrence.data.profileId,
@@ -56,10 +56,10 @@ const eventsFrom = (
         runs !== null &&
         hasWatchedToTheEnd(positionSeconds, runs, segments);
 
-      return finished ? [stopped, { ...stopped, topic: 'playback.finished' }] : [stopped];
+      return finished ? [stopped, { ...stopped, topic: "playback.finished" }] : [stopped];
     }
-    case 'media.added':
-    case 'media.removed':
+    case "media.added":
+    case "media.removed":
       return [
         {
           topic: occurrence.event,
@@ -70,10 +70,10 @@ const eventsFrom = (
           durationSeconds: null,
         },
       ];
-    case 'library.scanned':
+    case "library.scanned":
       return [
         {
-          topic: 'library.scanned',
+          topic: "library.scanned",
           occurredAt: at,
           profileId: null,
           mediaId: null,
@@ -81,8 +81,8 @@ const eventsFrom = (
           durationSeconds: null,
         },
       ];
-    case 'session.started':
-    case 'session.ended':
+    case "session.started":
+    case "session.ended":
       return [
         {
           topic: occurrence.event,
@@ -92,14 +92,14 @@ const eventsFrom = (
           mediaId: null,
           positionSeconds: null,
           durationSeconds:
-            occurrence.event === 'session.ended' ? occurrence.data.lastedSeconds : null,
+            occurrence.event === "session.ended" ? occurrence.data.lastedSeconds : null,
           client: { kind: null, label: occurrence.data.deviceLabel },
         },
       ];
-    case 'requests.made':
+    case "requests.made":
       return [
         {
-          topic: 'requests.made',
+          topic: "requests.made",
           occurredAt: at,
           accountId: occurrence.data.accountId,
           profileId: occurrence.data.profileId,
@@ -109,8 +109,8 @@ const eventsFrom = (
           requestId: occurrence.data.request?.id ?? null,
         },
       ];
-    case 'requests.approved':
-    case 'requests.refused':
+    case "requests.approved":
+    case "requests.refused":
       return occurrence.data.request === null
         ? []
         : [
@@ -125,10 +125,10 @@ const eventsFrom = (
               requestId: occurrence.data.request.id,
             },
           ];
-    case 'requests.available':
+    case "requests.available":
       return [
         {
-          topic: 'requests.available',
+          topic: "requests.available",
           occurredAt: at,
           accountId: occurrence.data.accountId,
           profileId: occurrence.data.profileId,
@@ -138,35 +138,35 @@ const eventsFrom = (
           requestId: occurrence.data.request?.id ?? null,
         },
       ];
-    case 'webhook.test':
-    case 'job.completed':
-    case 'job.failed':
-    case 'job.stalled':
-    case 'job.working':
-    case 'catalogue.unreachable':
-    case 'catalogue.reachable':
-    case 'transcoder.unreachable':
-    case 'transcoder.reachable':
-    case 'requests.unreachable':
-    case 'requests.reachable':
-    case 'requests.vpnDown':
-    case 'requests.vpnUp':
-    case 'requests.indexerFailing':
-    case 'requests.indexerWorking':
-    case 'requests.downloadStarted':
-    case 'requests.downloadFailed':
-    case 'requests.chosen':
-    case 'requests.filed':
-    case 'disk.low':
-    case 'disk.recovered':
-    case 'auth.succeeded':
-    case 'auth.failed':
-    case 'profile.chosen':
-    case 'account.created':
-    case 'account.deleted':
-    case 'account.roleChanged':
-    case 'plugin.event':
-    case 'audiobooks.seriesNews':
+    case "webhook.test":
+    case "job.completed":
+    case "job.failed":
+    case "job.stalled":
+    case "job.working":
+    case "catalogue.unreachable":
+    case "catalogue.reachable":
+    case "transcoder.unreachable":
+    case "transcoder.reachable":
+    case "requests.unreachable":
+    case "requests.reachable":
+    case "requests.vpnDown":
+    case "requests.vpnUp":
+    case "requests.indexerFailing":
+    case "requests.indexerWorking":
+    case "requests.downloadStarted":
+    case "requests.downloadFailed":
+    case "requests.chosen":
+    case "requests.filed":
+    case "disk.low":
+    case "disk.recovered":
+    case "auth.succeeded":
+    case "auth.failed":
+    case "profile.chosen":
+    case "account.created":
+    case "account.deleted":
+    case "account.roleChanged":
+    case "plugin.event":
+    case "audiobooks.seriesNews":
       return [];
   }
 };

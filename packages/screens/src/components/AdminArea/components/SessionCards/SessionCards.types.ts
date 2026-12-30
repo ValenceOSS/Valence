@@ -1,5 +1,5 @@
-import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
-import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
+import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
+import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
 
 type SessionCardsProps = {
   sessions: ActiveSession[];

@@ -1,8 +1,8 @@
-import { useLayoutEffect, useRef } from 'react';
-import { GripVertical as GripVerticalIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import type { ReorderGripProps } from './ReorderGrip.types';
+import { useLayoutEffect, useRef } from "react";
+import { GripVertical as GripVerticalIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import type { ReorderGripProps } from "./ReorderGrip.types";
 
 /**
  * The handle a row of a reorderable table is moved by: dragged with the row around it, or focused
@@ -29,15 +29,15 @@ const ReorderGrip = ({ label, onMove }: ReorderGripProps) => {
       variant="bare"
       size="none"
       label={label}
-      shortcut={['↑', '↓']}
-      aria-keyshortcuts={['ArrowUp', 'ArrowDown'].join(' ')}
+      shortcut={["↑", "↓"]}
+      aria-keyshortcuts={["ArrowUp", "ArrowDown"].join(" ")}
       data-reorder-grip=""
       className="flex cursor-grab items-center rounded-sm active:cursor-grabbing"
       onClick={(event) => {
         event.stopPropagation();
       }}
       onKeyDown={(event) => {
-        const by = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : null;
+        const by = event.key === "ArrowUp" ? -1 : event.key === "ArrowDown" ? 1 : null;
 
         if (by !== null) {
           event.preventDefault();
@@ -50,6 +50,6 @@ const ReorderGrip = ({ label, onMove }: ReorderGripProps) => {
   );
 };
 
-ReorderGrip.displayName = 'ReorderGrip';
+ReorderGrip.displayName = "ReorderGrip";
 
 export { ReorderGrip };

@@ -1,5 +1,5 @@
-import type { Account } from '@ValenceClient/admin/fetchAccounts';
-import type { Role } from '@ValenceContracts/schemas/Permission';
+import type { Account } from "@ValenceClient/admin/fetchAccounts";
+import type { Role } from "@ValenceContracts/schemas/Permission";
 
 type RoleMembersProps = {
   accounts: Account[];

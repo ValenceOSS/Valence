@@ -1,4 +1,4 @@
-import type { LinkInvite, LinkedServer } from '@ValenceContracts/schemas/LinkedServer';
+import type { LinkInvite, LinkedServer } from "@ValenceContracts/schemas/LinkedServer";
 
 type LinkedServerListProps = {
   servers: readonly LinkedServer[];

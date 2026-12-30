@@ -1,8 +1,8 @@
-import { mkdir, readdir, rename, stat } from 'node:fs/promises';
-import { basename, dirname, extname, join, relative, sep } from 'node:path';
-import { and, count, eq, gt, inArray, isNotNull, isNull, like, sql } from 'drizzle-orm';
-import { concatenated } from '@ValenceDatabase/concatenated';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
+import { mkdir, readdir, rename, stat } from "node:fs/promises";
+import { basename, dirname, extname, join, relative, sep } from "node:path";
+import { and, count, eq, gt, inArray, isNotNull, isNull, like, sql } from "drizzle-orm";
+import { concatenated } from "@ValenceDatabase/concatenated";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
 import {
   episodePin,
   extraChoice,
@@ -13,22 +13,22 @@ import {
   mediaPart,
   mediaPreviewOverride,
   versionChoice,
-} from '#dialect/Schema';
-import { moveFile } from '@ValenceServer/files/moveFile';
-import { isSidecarOf } from '@ValenceServer/library/isSidecarOf';
-import { removeEmptyFoldersUpTo } from '@ValenceServer/library/removeEmptyFoldersUpTo';
-import { idTagOf } from '@ValenceServer/rename/idTagOf';
-import { patternPathOf } from '@ValenceServer/rename/patternPathOf';
-import { tailAfterYearOf } from '@ValenceServer/rename/tailAfterYearOf';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+} from "#dialect/Schema";
+import { moveFile } from "@ValenceServer/files/moveFile";
+import { isSidecarOf } from "@ValenceServer/library/isSidecarOf";
+import { removeEmptyFoldersUpTo } from "@ValenceServer/library/removeEmptyFoldersUpTo";
+import { idTagOf } from "@ValenceServer/rename/idTagOf";
+import { patternPathOf } from "@ValenceServer/rename/patternPathOf";
+import { tailAfterYearOf } from "@ValenceServer/rename/tailAfterYearOf";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type {
   PatternRenamePlan,
   PatternRenameResult,
   PatternRenameState,
-} from '@ValenceContracts/schemas/PatternRename';
-import type { SQLWrapper } from 'drizzle-orm';
+} from "@ValenceContracts/schemas/PatternRename";
+import type { SQLWrapper } from "drizzle-orm";
 
-type PlannedFile = PatternRenamePlan['files'][number] & { libraryId: string; root: string };
+type PlannedFile = PatternRenamePlan["files"][number] & { libraryId: string; root: string };
 
 type PatternRenameDependencies = {
   db: AnyValenceDatabase;
@@ -283,7 +283,7 @@ const createPatternRenames = ({ db, queueReadAgain }: PatternRenameDependencies)
               ? tail.text
               : null,
         quality: isEpisode || isVersioned || tail === null || tail.isDashed ? null : tail.text,
-        idTag: folders.length > 1 ? idTagOf(folders[0] ?? '') : null,
+        idTag: folders.length > 1 ? idTagOf(folders[0] ?? "") : null,
         series:
           isEpisode && row.seasonNumber !== null && row.episodeNumber !== null
             ? {
@@ -297,28 +297,28 @@ const createPatternRenames = ({ db, queueReadAgain }: PatternRenameDependencies)
       });
       const state: PatternRenameState =
         row.extraKind !== null
-          ? 'extra'
+          ? "extra"
           : row.externalId === null
-            ? 'unmatched'
+            ? "unmatched"
             : isInParts.has(row.id)
-              ? 'parts'
+              ? "parts"
               : to === row.path
-                ? 'same'
+                ? "same"
                 : claimed.has(to.toLowerCase()) || (await isTakenBesides(row.path, to))
-                  ? 'taken'
-                  : 'ready';
+                  ? "taken"
+                  : "ready";
       const folder = dirname(row.path);
       const beside = besides.get(folder) ?? readdir(folder).catch((): string[] => []);
       const stem = basename(row.path, extname(row.path));
 
       besides.set(folder, beside);
-      claimed.add((state === 'ready' || state === 'same' ? to : row.path).toLowerCase());
+      claimed.add((state === "ready" || state === "same" ? to : row.path).toLowerCase());
       planned.push({
         mediaId: row.id,
         libraryId: row.libraryId,
         root,
         from: row.path,
-        to: state === 'ready' || state === 'taken' ? to : row.path,
+        to: state === "ready" || state === "taken" ? to : row.path,
         sidecars: (await beside).filter((name) => isSidecarOf(name, stem)).length,
         state,
       });
@@ -467,18 +467,18 @@ const createPatternRenames = ({ db, queueReadAgain }: PatternRenameDependencies)
    */
   const apply = async (
     mediaIds: readonly string[],
-    whenTaken: 'skip' | 'number',
+    whenTaken: "skip" | "number",
   ): Promise<PatternRenameResult> => {
     const planned = await planFiles(mediaIds);
     const claimed = new Set(
-      planned.filter((one) => one.state === 'ready').map((one) => one.to.toLowerCase()),
+      planned.filter((one) => one.state === "ready").map((one) => one.to.toLowerCase()),
     );
     const going: PlannedFile[] = [];
 
     for (const one of planned) {
-      if (one.state === 'ready') {
+      if (one.state === "ready") {
         going.push(one);
-      } else if (one.state === 'taken' && whenTaken === 'number') {
+      } else if (one.state === "taken" && whenTaken === "number") {
         const to = await numberedPathOf(one.to, claimed);
 
         claimed.add(to.toLowerCase());
@@ -491,7 +491,7 @@ const createPatternRenames = ({ db, queueReadAgain }: PatternRenameDependencies)
 
     for (const libraryId of new Set(going.map((one) => one.libraryId))) {
       const here = going.filter((one) => one.libraryId === libraryId);
-      const root = here[0]?.root ?? '';
+      const root = here[0]?.root ?? "";
       const moving = new Map(here.map((one) => [one.mediaId, { now: one.from, to: one.to }]));
       const folders = [
         ...(await renameFolders(libraryId, root, 1, moving)),

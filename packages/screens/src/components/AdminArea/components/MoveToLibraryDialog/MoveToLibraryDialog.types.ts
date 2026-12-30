@@ -1,4 +1,4 @@
-import type { Library, MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { Library, MediaSummary } from "@ValenceContracts/schemas/Library";
 
 type MoveTarget = {
   items: readonly MediaSummary[];

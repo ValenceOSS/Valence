@@ -1,17 +1,17 @@
-import type { ListGroupProps } from '@ValenceLabs/core/components/List/List.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { listDescriptionStyles } from '@ValenceLabs/core/components/ListRow/listDescriptionStyles';
-import { listRowStyles } from '@ValenceLabs/core/components/ListRow/listRowStyles';
-import { listTitleStyles } from '@ValenceLabs/core/components/ListRow/listTitleStyles';
-import { listWordsStyles } from '@ValenceLabs/core/components/ListRow/listWordsStyles';
+import type { ListGroupProps } from "@ValenceLabs/core/components/List/List.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { listDescriptionStyles } from "@ValenceLabs/core/components/ListRow/listDescriptionStyles";
+import { listRowStyles } from "@ValenceLabs/core/components/ListRow/listRowStyles";
+import { listTitleStyles } from "@ValenceLabs/core/components/ListRow/listTitleStyles";
+import { listWordsStyles } from "@ValenceLabs/core/components/ListRow/listWordsStyles";
 
 /** A setting answered in several fields rather than one control, with the fields side by side beneath it where there's room. */
 const ListGroup = ({ title, description, children, className }: ListGroupProps) => (
-  <fieldset className={cn(listRowStyles(), 'flex-wrap items-start', className)}>
+  <fieldset className={cn(listRowStyles(), "flex-wrap items-start", className)}>
     <legend className="absolute size-px overflow-hidden [clip-path:inset(50%)] whitespace-nowrap">
       {title}
     </legend>
-    <div className={cn(listWordsStyles(), 'flex-[1_1_100%]')}>
+    <div className={cn(listWordsStyles(), "flex-[1_1_100%]")}>
       <p className={listTitleStyles()} aria-hidden="true">
         {title}
       </p>
@@ -22,6 +22,6 @@ const ListGroup = ({ title, description, children, className }: ListGroupProps) 
     </div>
   </fieldset>
 );
-ListGroup.displayName = 'ListGroup';
+ListGroup.displayName = "ListGroup";
 
 export { ListGroup };

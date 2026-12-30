@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import type { VersionChoiceRequest } from '@ValenceContracts/schemas/VersionChoice';
-import { t } from '@ValenceI18n/t';
+import { z } from "zod";
+import type { VersionChoiceRequest } from "@ValenceContracts/schemas/VersionChoice";
+import { t } from "@ValenceI18n/t";
 
 const RefusalSchema = z.object({ error: z.string() });
 
@@ -17,14 +17,14 @@ const chooseVersion = async (
   choice: VersionChoiceRequest,
 ): Promise<{ problem: string } | null> => {
   const response = await fetch(`/api/media/${mediaId}/version`, {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(choice),
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: t('common.theServerCouldNotBeReached') };
+    return { problem: t("common.theServerCouldNotBeReached") };
   }
 
   if (response.ok) {
@@ -36,7 +36,7 @@ const chooseVersion = async (
   return {
     problem: refused.success
       ? refused.data.error
-      : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
+      : t("common.theServerAnsweredStatus", { status: response.status.toString() }),
   };
 };
 

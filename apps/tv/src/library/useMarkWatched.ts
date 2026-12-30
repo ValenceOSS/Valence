@@ -1,6 +1,6 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { markWatchedInPlace } from '@ValenceClient/playback/markWatchedInPlace';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { useQueryClient } from "@tanstack/react-query";
+import { markWatchedInPlace } from "@ValenceClient/playback/markWatchedInPlace";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Marks films or episodes watched, or unwatched again, showing it at once, so the cards and the

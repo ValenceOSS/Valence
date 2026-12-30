@@ -1,10 +1,10 @@
-import { StyleSheet } from 'react-native';
-import Animated, { Extrapolation, interpolate, useAnimatedStyle } from 'react-native-reanimated';
-import { Screen } from 'react-native-screens';
-import { AGrabber } from '@ValenceMobile/components/APageStack/components/AGrabber/AGrabber';
-import { IS_ON_TOP } from '@ValenceMobile/components/APageStack/IS_ON_TOP';
-import { PLACE } from '@ValenceMobile/components/APageStack/PLACE';
-import type { AStackLayerProps } from './AStackLayer.types';
+import { StyleSheet } from "react-native";
+import Animated, { Extrapolation, interpolate, useAnimatedStyle } from "react-native-reanimated";
+import { Screen } from "react-native-screens";
+import { AGrabber } from "@ValenceMobile/components/APageStack/components/AGrabber/AGrabber";
+import { IS_ON_TOP } from "@ValenceMobile/components/APageStack/IS_ON_TOP";
+import { PLACE } from "@ValenceMobile/components/APageStack/PLACE";
+import type { AStackLayerProps } from "./AStackLayer.types";
 
 const UNDER_SHIFT = 0.3;
 
@@ -20,10 +20,10 @@ const styles = StyleSheet.create({
   card: {
     borderTopLeftRadius: CARD_CORNER,
     borderTopRightRadius: CARD_CORNER,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
-  dim: { backgroundColor: '#000000' },
-  underACard: { borderRadius: CARD_CORNER, overflow: 'hidden' },
+  dim: { backgroundColor: "#000000" },
+  underACard: { borderRadius: CARD_CORNER, overflow: "hidden" },
 });
 
 /**
@@ -146,9 +146,9 @@ const AStackLayer = ({
             moving,
           ]}
           renderToHardwareTextureAndroid={!isTop || isMoving}
-          pointerEvents={isTop ? 'auto' : 'none'}
+          pointerEvents={isTop ? "auto" : "none"}
           accessibilityElementsHidden={!isTop}
-          importantForAccessibility={isTop ? 'auto' : 'no-hide-descendants'}
+          importantForAccessibility={isTop ? "auto" : "no-hide-descendants"}
         >
           {children}
 
@@ -166,6 +166,6 @@ const AStackLayer = ({
   );
 };
 
-AStackLayer.displayName = 'AStackLayer';
+AStackLayer.displayName = "AStackLayer";
 
 export { AStackLayer };

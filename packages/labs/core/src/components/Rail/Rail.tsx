@@ -1,13 +1,13 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { ChevronLeft, ChevronRight } from '@keyline-icons/react';
-import { Children, useEffect, useLayoutEffect, useRef, useState, type UIEvent } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
-import { BOUNCE } from './BOUNCE';
-import type { RailProps } from './Rail.types';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { ChevronLeft, ChevronRight } from "@keyline-icons/react";
+import { Children, useEffect, useLayoutEffect, useRef, useState, type UIEvent } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { Pagination } from "@ValenceLabs/core/components/Pagination/Pagination";
+import { BOUNCE } from "./BOUNCE";
+import type { RailProps } from "./Rail.types";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
 
 const BATCH = 24;
 const LEAD_SCREENS = 2;
@@ -16,7 +16,7 @@ const POP = 0.92;
 const STAGGER_STEP = 45;
 const STAGGER_CEILING = 420;
 const HEADING_LEAD = 60;
-const STILL = { duration: 180, easing: 'ease-out' };
+const STILL = { duration: 180, easing: "ease-out" };
 const SCROLL_FRACTION = 0.85;
 
 /** How far one turn moves the row: as many whole cards as fit, so every page lands on whole cards and the front of the next one shows past the edge. */
@@ -34,17 +34,17 @@ const stepOf = (track: HTMLElement): number => {
 const arrive = (el: HTMLElement, index: number, heading: boolean) => {
   const delay = Math.min(index * STAGGER_STEP, STAGGER_CEILING);
   if (reduced()) {
-    el.animate([{ opacity: 0 }, { opacity: 1 }], { ...STILL, delay, fill: 'backwards' });
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { ...STILL, delay, fill: "backwards" });
     return;
   }
   const from = heading
     ? { opacity: 0, transform: `translateY(${RISE}px)` }
     : { opacity: 0, transform: `translateY(${RISE}px) scale(${POP})` };
-  el.animate([from, { opacity: 1, transform: 'none' }], {
+  el.animate([from, { opacity: 1, transform: "none" }], {
     duration: BOUNCE.duration,
     easing: BOUNCE.easing,
     delay: heading ? 0 : HEADING_LEAD + delay,
-    fill: 'backwards',
+    fill: "backwards",
   });
 };
 
@@ -58,9 +58,9 @@ const Rail = ({
   action,
   href,
   onOpen,
-  cards = 'wide',
-  turns = 'arrows',
-  look = 'title',
+  cards = "wide",
+  turns = "arrows",
+  look = "title",
   titleHidden = false,
   turnLabels,
   className,
@@ -92,10 +92,10 @@ const Rail = ({
   const scrollTo = (page: number) => {
     const track = trackRef.current;
     if (track === null) return;
-    const sign = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
+    const sign = getComputedStyle(track).direction === "rtl" ? -1 : 1;
     track.scrollTo({
       left: sign * Math.max(0, page * stepOf(track)),
-      behavior: reduced() ? 'auto' : 'smooth',
+      behavior: reduced() ? "auto" : "smooth",
     });
   };
 
@@ -182,7 +182,7 @@ const Rail = ({
     <section
       aria-label={title}
       className={cn(
-        'v-rail @container flex min-w-0 flex-col gap-3 [--rail-gap:16px] [--rail-lane:0px] [--rail-per:5] data-[cards=wide]:[--rail-per:2] data-[cards=poster]:[--rail-per:3] data-[cards=square]:[--rail-per:2] data-[cards=person]:[--rail-per:4] data-[cards=banner]:[--rail-per:1]',
+        "v-rail @container flex min-w-0 flex-col gap-3 [--rail-gap:16px] [--rail-lane:0px] [--rail-per:5] data-[cards=wide]:[--rail-per:2] data-[cards=poster]:[--rail-per:3] data-[cards=square]:[--rail-per:2] data-[cards=person]:[--rail-per:4] data-[cards=banner]:[--rail-per:1]",
         className,
       )}
       data-cards={cards}
@@ -216,7 +216,7 @@ const Rail = ({
         </div>
         <div className="flex shrink-0 items-center gap-2 [&:dir(rtl)_.v-btn_svg]:[scale:-1_1]">
           {action}
-          {!many || turns === 'dots' ? null : (
+          {!many || turns === "dots" ? null : (
             <ButtonGroup label={turnLabels?.group ?? `Turn ${title}`} variant="glass">
               <Button
                 variant="glass"
@@ -249,7 +249,7 @@ const Rail = ({
           <li key={i}>{card}</li>
         ))}
       </ul>
-      {!many || turns !== 'dots' ? null : (
+      {!many || turns !== "dots" ? null : (
         <div className="flex justify-center">
           <Pagination label={title} count={pages.count} page={pages.at} onPageChange={scrollTo} />
         </div>
@@ -257,6 +257,6 @@ const Rail = ({
     </section>
   );
 };
-Rail.displayName = 'Rail';
+Rail.displayName = "Rail";
 
 export { Rail };

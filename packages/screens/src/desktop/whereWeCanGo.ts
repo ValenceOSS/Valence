@@ -15,19 +15,19 @@ type WentWhere = { type: string; index?: number };
  * @returns How many are ahead now.
  */
 const whereWeCanGo = (ahead: number, went: WentWhere): number => {
-  if (went.type === 'PUSH') {
+  if (went.type === "PUSH") {
     return 0;
   }
 
-  if (went.type === 'BACK') {
+  if (went.type === "BACK") {
     return ahead + 1;
   }
 
-  if (went.type === 'FORWARD') {
+  if (went.type === "FORWARD") {
     return Math.max(ahead - 1, 0);
   }
 
-  if (went.type === 'GO' && typeof went.index === 'number') {
+  if (went.type === "GO" && typeof went.index === "number") {
     return Math.max(ahead - went.index, 0);
   }
 

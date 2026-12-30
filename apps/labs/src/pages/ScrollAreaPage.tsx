@@ -1,70 +1,70 @@
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
 
 const EPISODES = Array.from({ length: 16 }, (_, at) => ({
   number: at + 1,
   title:
     [
-      'Pilot',
-      'The Glass Hour',
-      'Northbound',
-      'A Quiet Room',
-      'Static',
-      'Crossings',
-      'Low Tide',
-      'The Long Way',
-      'Ember',
-      'Undertow',
-      'Paper Moons',
-      'Signal',
-      'Harbour',
-      'Lanterns',
-      'Last Light',
-      'Afterwards',
-    ][at] ?? 'Episode',
+      "Pilot",
+      "The Glass Hour",
+      "Northbound",
+      "A Quiet Room",
+      "Static",
+      "Crossings",
+      "Low Tide",
+      "The Long Way",
+      "Ember",
+      "Undertow",
+      "Paper Moons",
+      "Signal",
+      "Harbour",
+      "Lanterns",
+      "Last Light",
+      "Afterwards",
+    ][at] ?? "Episode",
   minutes: 42 + ((at * 7) % 19),
 }));
 
 const FILMS = [
-  'Dune: Part Two',
-  'Arrival',
-  'Blade Runner 2049',
-  'The Prestige',
-  'Sicario',
-  'Prisoners',
-  'Enemy',
-  'Incendies',
-  'Interstellar',
-  'Memento',
+  "Dune: Part Two",
+  "Arrival",
+  "Blade Runner 2049",
+  "The Prestige",
+  "Sicario",
+  "Prisoners",
+  "Enemy",
+  "Incendies",
+  "Interstellar",
+  "Memento",
 ];
 const TINTS = [
-  '#c98a4b',
-  '#8fa3b5',
-  '#e07b39',
-  '#9b8c6f',
-  '#c2a36b',
-  '#6f8b9b',
-  '#b38a5a',
-  '#8b6f9b',
-  '#5a7fb3',
-  '#9b6f6f',
+  "#c98a4b",
+  "#8fa3b5",
+  "#e07b39",
+  "#9b8c6f",
+  "#c2a36b",
+  "#6f8b9b",
+  "#b38a5a",
+  "#8b6f9b",
+  "#5a7fb3",
+  "#9b6f6f",
 ];
 const CHIPS = [
-  'All',
-  'Films',
-  'Shows',
-  'Music',
-  'Audiobooks',
-  'Podcasts',
-  'Home videos',
-  'Live TV',
-  'Recordings',
-  'Photos',
-  'Collections',
+  "All",
+  "Films",
+  "Shows",
+  "Music",
+  "Audiobooks",
+  "Podcasts",
+  "Home videos",
+  "Live TV",
+  "Recordings",
+  "Photos",
+  "Collections",
 ];
 
 const ScrollAreaPage = () => (
@@ -108,7 +108,7 @@ const ScrollAreaPage = () => (
           {FILMS.map((film, at) => (
             <div key={film} className="sa-poster">
               <span
-                style={{ background: `linear-gradient(160deg,${TINTS[at] ?? '#888'},#141414)` }}
+                style={{ background: `linear-gradient(160deg,${TINTS[at] ?? "#888"},#141414)` }}
               />
               <p>{film}</p>
             </div>
@@ -136,6 +136,6 @@ const ScrollAreaPage = () => (
     </Demo>
   </Section>
 );
-ScrollAreaPage.displayName = 'ScrollAreaPage';
+ScrollAreaPage.displayName = "ScrollAreaPage";
 
 export { ScrollAreaPage };

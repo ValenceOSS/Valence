@@ -1,22 +1,22 @@
-import { Heart } from '@keyline-icons/react-native';
-import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
-import { useQuery } from '@tanstack/react-query';
+import { Heart } from "@keyline-icons/react-native";
+import { useThePhonesMusicPlayer } from "@ValenceMobile/hooks/useThePhonesMusicPlayer";
+import { useQuery } from "@tanstack/react-query";
 
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { AMusicHead } from '@ValenceMobile/components/AMusicHead/AMusicHead';
-import { AMusicScreen } from '@ValenceMobile/components/AMusicScreen/AMusicScreen';
-import { ATrackList } from '@ValenceMobile/components/ATrackList/ATrackList';
-import { ADownloadToListen } from '@ValenceMobile/components/ADownloadToListen/ADownloadToListen';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import { coverAlbumsOf } from '@ValenceClient/music/coverAlbumsOf';
-import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
-import type { TheLikedSongsProps } from './TheLikedSongs.types';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { AMusicHead } from "@ValenceMobile/components/AMusicHead/AMusicHead";
+import { AMusicScreen } from "@ValenceMobile/components/AMusicScreen/AMusicScreen";
+import { ATrackList } from "@ValenceMobile/components/ATrackList/ATrackList";
+import { ADownloadToListen } from "@ValenceMobile/components/ADownloadToListen/ADownloadToListen";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
+import { coverAlbumsOf } from "@ValenceClient/music/coverAlbumsOf";
+import type { ScreenRows } from "@ValenceMobile/components/Screen/Screen.types";
+import type { TheLikedSongsProps } from "./TheLikedSongs.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
-const SOURCE = { kind: 'liked' as const, id: null, name: t('common.likedSongs') };
+const SOURCE = { kind: "liked" as const, id: null, name: t("common.likedSongs") };
 
 /**
  * Every song this profile has liked, newest first, as the web's liked songs page draws them, with a
@@ -51,7 +51,7 @@ const TheLikedSongs = ({ onAlbum, onArtist, onPlaylist, onBack }: TheLikedSongsP
       {...(onPlaylist === undefined ? {} : { onPlaylist })}
       drawnIn={(rows: ScreenRows) => (
         <AMusicScreen
-          title={t('common.likedSongs')}
+          title={t("common.likedSongs")}
           artwork={null}
           albumIds={covers}
           standIn={Heart}
@@ -59,8 +59,8 @@ const TheLikedSongs = ({ onAlbum, onArtist, onPlaylist, onBack }: TheLikedSongsP
           rows={rows}
         >
           <AMusicHead
-            kind={t('common.playlist')}
-            detail={t('common.count.songs', { count: tracks.length })}
+            kind={t("common.playlist")}
+            detail={t("common.count.songs", { count: tracks.length })}
             canPlay={tracks.length > 0}
             onPlay={() => {
               player.play(tracks, 0, { source: SOURCE });
@@ -77,9 +77,9 @@ const TheLikedSongs = ({ onAlbum, onArtist, onPlaylist, onBack }: TheLikedSongsP
                 isRound
                 kind="liked"
                 id="liked"
-                title={t('common.likedSongs')}
+                title={t("common.likedSongs")}
                 tracks={tracks}
-                toKeep={(quality) => ({ kind: 'liked', tracks, quality })}
+                toKeep={(quality) => ({ kind: "liked", tracks, quality })}
               />
             )}
           </AMusicHead>
@@ -87,8 +87,8 @@ const TheLikedSongs = ({ onAlbum, onArtist, onPlaylist, onBack }: TheLikedSongsP
           {tracks.length === 0 ? (
             <ANothingHere
               of={Heart}
-              title={t('phone.theLikedSongs.noLikedSongsYet')}
-              detail={t('phone.theLikedSongs.songsYouLikeWillBeHere')}
+              title={t("phone.theLikedSongs.noLikedSongsYet")}
+              detail={t("phone.theLikedSongs.songsYouLikeWillBeHere")}
             />
           ) : null}
         </AMusicScreen>
@@ -97,6 +97,6 @@ const TheLikedSongs = ({ onAlbum, onArtist, onPlaylist, onBack }: TheLikedSongsP
   );
 };
 
-TheLikedSongs.displayName = 'TheLikedSongs';
+TheLikedSongs.displayName = "TheLikedSongs";
 
 export { TheLikedSongs };

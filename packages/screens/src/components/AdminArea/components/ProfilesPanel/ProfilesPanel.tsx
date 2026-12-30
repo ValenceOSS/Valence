@@ -1,10 +1,10 @@
-import { groupedMenuColumn } from '@ValenceScreens/components/GroupedMenu/groupedMenuColumn';
-import { musicProfileOf } from '@ValenceContracts/functions/musicProfileOf';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { useCallback, useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { groupedMenuColumn } from "@ValenceScreens/components/GroupedMenu/groupedMenuColumn";
+import { musicProfileOf } from "@ValenceContracts/functions/musicProfileOf";
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
+import { useCallback, useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowDown as ArrowDownFilledIcon,
   ArrowUp as ArrowUpFilledIcon,
@@ -12,46 +12,46 @@ import {
   Pen as PenFilledIcon,
   Plus as PlusFilledIcon,
   SearchList as SearchListFilledIcon,
-} from '@keyline-icons/react/fill';
-import { ReleaseSearchDialog } from '@ValenceScreens/components/AdminArea/components/ReleaseSearchDialog/ReleaseSearchDialog';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
-import { PanelCardChoice } from '@ValenceScreens/components/PanelCardChoice/PanelCardChoice';
-import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-import { isEveryLibraryHandedOff } from '@ValenceClient/requests/isEveryLibraryHandedOff';
-import { removeProfile, reorderProfiles } from '@ValenceClient/requests/fetchProfiles';
-import { TableSection } from '@ValenceScreens/components/AdminArea/components/TableSection/TableSection';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { ProfileEditor } from '@ValenceScreens/components/AdminArea/components/ProfileEditor/ProfileEditor';
-import { describeAskers } from './describeAskers';
-import { describeProfile } from './describeProfile';
-import { moveProfile } from './moveProfile';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import type { ProfileKind, QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
-import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { ReleaseSearchDialog } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchDialog/ReleaseSearchDialog";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { TabPanel } from "@ValenceLabs/core/components/TabPanel/TabPanel";
+import { PanelCardChoice } from "@ValenceScreens/components/PanelCardChoice/PanelCardChoice";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
+import { isEveryLibraryHandedOff } from "@ValenceClient/requests/isEveryLibraryHandedOff";
+import { removeProfile, reorderProfiles } from "@ValenceClient/requests/fetchProfiles";
+import { TableSection } from "@ValenceScreens/components/AdminArea/components/TableSection/TableSection";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { ProfileEditor } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/ProfileEditor";
+import { describeAskers } from "./describeAskers";
+import { describeProfile } from "./describeProfile";
+import { moveProfile } from "./moveProfile";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { ProfileKind, QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
+import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";
+import { t } from "@ValenceI18n/t";
 
-const KINDS: readonly { id: ProfileKind | 'all'; label: string; empty: string }[] = [
+const KINDS: readonly { id: ProfileKind | "all"; label: string; empty: string }[] = [
   {
-    id: 'all',
-    label: t('common.all'),
-    empty: t('screens.adminArea.profilesPanel.noProfilesYet'),
+    id: "all",
+    label: t("common.all"),
+    empty: t("screens.adminArea.profilesPanel.noProfilesYet"),
   },
   {
-    id: 'video',
-    label: t('common.filmsAndSeries'),
-    empty: t('screens.adminArea.profilesPanel.noProfilesForFilmsOrSeries'),
+    id: "video",
+    label: t("common.filmsAndSeries"),
+    empty: t("screens.adminArea.profilesPanel.noProfilesForFilmsOrSeries"),
   },
   {
-    id: 'music',
-    label: t('common.music'),
-    empty: t('screens.adminArea.profilesPanel.noProfilesForMusicYet'),
+    id: "music",
+    label: t("common.music"),
+    empty: t("screens.adminArea.profilesPanel.noProfilesForMusicYet"),
   },
 ];
 
@@ -61,7 +61,7 @@ const KINDS: readonly { id: ProfileKind | 'all'; label: string; empty: string }[
  * @param value - What the tabs said.
  * @returns Whether it names what to show.
  */
-const isProfileKind = (value: string): value is ProfileKind | 'all' =>
+const isProfileKind = (value: string): value is ProfileKind | "all" =>
   KINDS.some((kind) => kind.id === value);
 
 /**
@@ -76,9 +76,9 @@ const ProfilesPanel = () => {
   const isKnown = useQuery(requestsQueries.availability()).data !== undefined;
   const isUnused = (kind: ProfileKind) =>
     isKnown &&
-    (kind === 'video'
-      ? !requestable.has('film') && !requestable.has('series')
-      : !requestable.has('artist') && !requestable.has('album'));
+    (kind === "video"
+      ? !requestable.has("film") && !requestable.has("series")
+      : !requestable.has("artist") && !requestable.has("album"));
 
   const cache = useQueryClient();
   const profiles = useQuery(requestsQueries.profiles());
@@ -87,10 +87,10 @@ const ProfilesPanel = () => {
   const [trying, setTrying] = useState<QualityProfile | null>(null);
   const [isAdding, setIsAdding] = useState(false);
 
-  useAdminCommand('addProfile', () => {
+  useAdminCommand("addProfile", () => {
     setIsAdding(true);
   });
-  const [shown, setShown] = useState<ProfileKind | 'all'>('all');
+  const [shown, setShown] = useState<ProfileKind | "all">("all");
   const [removing, setRemoving] = useState<QualityProfile | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
 
@@ -120,7 +120,7 @@ const ProfilesPanel = () => {
 
     const { refusal } = await reorderProfiles(ids);
 
-    tellOutcome(t('screens.adminArea.profilesPanel.profilesPutInOrder'), failureOfRefusal(refusal));
+    tellOutcome(t("screens.adminArea.profilesPanel.profilesPutInOrder"), failureOfRefusal(refusal));
     void cache.invalidateQueries({ queryKey: requestsQueries.profiles().queryKey });
   };
 
@@ -154,9 +154,9 @@ const ProfilesPanel = () => {
   const columns = useMemo<DataTableColumn<QualityProfile>[]>(
     () => [
       {
-        id: 'name',
+        id: "name",
         meta: { fills: true },
-        header: t('common.profile'),
+        header: t("common.profile"),
         accessorFn: (profile) => profile.name,
         cell: ({ row }) => (
           <span className="flex min-w-0 max-w-xl flex-col gap-0.5">
@@ -169,44 +169,44 @@ const ProfilesPanel = () => {
               {describeProfile(row.original).takes}
             </span>
 
-            {row.original.kind === 'video' && row.original.isFallback && !row.original.isDefault ? (
+            {row.original.kind === "video" && row.original.isFallback && !row.original.isDefault ? (
               <span className="truncate text-xs font-medium text-muted">
-                {t('screens.adminArea.profilesPanel.usedWhenNoQualityIsChosen')}
+                {t("screens.adminArea.profilesPanel.usedWhenNoQualityIsChosen")}
               </span>
             ) : null}
           </span>
         ),
       },
       {
-        id: 'upgrades',
-        meta: { hidesOnPhones: true, width: 'w-36 min-w-36' },
-        header: t('common.upgrades'),
+        id: "upgrades",
+        meta: { hidesOnPhones: true, width: "w-36 min-w-36" },
+        header: t("common.upgrades"),
         accessorFn: (profile) => describeProfile(profile).upgrades,
         cell: ({ row }) => (
           <span className="text-xs text-muted">{describeProfile(row.original).upgrades}</span>
         ),
       },
       {
-        id: 'askers',
-        meta: { hidesOnPhones: true, width: 'w-48 min-w-48' },
-        header: t('common.whoCanUseIt'),
+        id: "askers",
+        meta: { hidesOnPhones: true, width: "w-48 min-w-48" },
+        header: t("common.whoCanUseIt"),
         accessorFn: (profile) => describeAskers(profile),
         cell: ({ row }) => (
           <span className="text-xs text-muted">{describeAskers(row.original)}</span>
         ),
       },
       {
-        id: 'libraries',
-        meta: { hidesOnPhones: true, width: 'w-48 min-w-48' },
-        header: t('common.usedFor'),
+        id: "libraries",
+        meta: { hidesOnPhones: true, width: "w-48 min-w-48" },
+        header: t("common.usedFor"),
         accessorFn: (profile) => profile.libraryIds.length,
         cell: ({ row }) => (
           <span className="text-xs text-muted">
             {row.original.libraryIds.length === 0
-              ? t('common.everyLibrary2')
+              ? t("common.everyLibrary2")
               : row.original.libraryIds
-                  .map((id) => named.get(id) ?? t('common.aLibraryThatHasGone'))
-                  .join(', ')}
+                  .map((id) => named.get(id) ?? t("common.aLibraryThatHasGone"))
+                  .join(", ")}
           </span>
         ),
       },
@@ -216,31 +216,31 @@ const ProfilesPanel = () => {
           {
             items: [
               {
-                id: 'change',
-                label: t('common.change'),
+                id: "change",
+                label: t("common.change"),
                 icon: PenFilledIcon,
                 onChoose: () => {
                   setEditing(item);
                 },
               },
-              ...(item.kind === 'music' || moveProfile(profiles.data ?? [], item.id, -1) === null
+              ...(item.kind === "music" || moveProfile(profiles.data ?? [], item.id, -1) === null
                 ? []
                 : [
                     {
-                      id: 'up',
-                      label: t('common.moveUp'),
+                      id: "up",
+                      label: t("common.moveUp"),
                       icon: ArrowUpFilledIcon,
                       onChoose: () => {
                         move(item, -1);
                       },
                     },
                   ]),
-              ...(item.kind === 'music' || moveProfile(profiles.data ?? [], item.id, 1) === null
+              ...(item.kind === "music" || moveProfile(profiles.data ?? [], item.id, 1) === null
                 ? []
                 : [
                     {
-                      id: 'down',
-                      label: t('common.moveDown'),
+                      id: "down",
+                      label: t("common.moveDown"),
                       icon: ArrowDownFilledIcon,
                       onChoose: () => {
                         move(item, 1);
@@ -248,9 +248,9 @@ const ProfilesPanel = () => {
                     },
                   ]),
               {
-                id: 'try',
-                label: t('screens.adminArea.profilesPanel.tryIt'),
-                detail: t('screens.adminArea.profilesPanel.searchesTheIndexersAndShows'),
+                id: "try",
+                label: t("screens.adminArea.profilesPanel.tryIt"),
+                detail: t("screens.adminArea.profilesPanel.searchesTheIndexersAndShows"),
                 icon: SearchListFilledIcon,
                 onChoose: () => {
                   setTrying(item);
@@ -258,14 +258,14 @@ const ProfilesPanel = () => {
               },
             ],
           },
-          ...(item.kind === 'music'
+          ...(item.kind === "music"
             ? []
             : [
                 {
                   items: [
                     {
-                      id: 'remove',
-                      label: t('common.forget'),
+                      id: "remove",
+                      label: t("common.forget"),
                       icon: BinFilledIcon,
                       isDestructive: true,
                       onChoose: () => {
@@ -281,14 +281,14 @@ const ProfilesPanel = () => {
     [named, profiles.data, move],
   );
   const musicColumns = columns.filter(
-    (column) => column.id !== 'askers' && column.id !== 'libraries',
+    (column) => column.id !== "askers" && column.id !== "libraries",
   );
   const music = musicProfileOf(profiles.data ?? []);
-  const rowsOf = (kind: ProfileKind | 'all') =>
+  const rowsOf = (kind: ProfileKind | "all") =>
     (profiles.data ?? []).filter(
       (profile) =>
-        (kind === 'all' || profile.kind === kind) &&
-        (profile.kind === 'video' || profile.id === music?.id),
+        (kind === "all" || profile.kind === kind) &&
+        (profile.kind === "video" || profile.id === music?.id),
     );
 
   return (
@@ -301,12 +301,12 @@ const ProfilesPanel = () => {
       }}
     >
       <Card
-        title={t('screens.importWizard.arrImportStep.qualityProfiles')}
+        title={t("screens.importWizard.arrImportStep.qualityProfiles")}
         padding="none"
         actions={
           <>
             <PanelCardChoice
-              label={t('screens.adminArea.profilesPanel.whichProfilesToShow')}
+              label={t("screens.adminArea.profilesPanel.whichProfilesToShow")}
               options={KINDS.map(({ id, label }) => ({ id, label }))}
               value={shown}
               onSelect={(next) => {
@@ -321,7 +321,7 @@ const ProfilesPanel = () => {
                 setIsAdding(true);
               }}
             >
-              {t('screens.adminArea.profilesPanel.addQualityProfile')}
+              {t("screens.adminArea.profilesPanel.addQualityProfile")}
             </PanelCardAction>
           </>
         }
@@ -330,9 +330,9 @@ const ProfilesPanel = () => {
           title={
             trying === null
               ? null
-              : t('screens.adminArea.profilesPanel.tryName', { name: trying.name })
+              : t("screens.adminArea.profilesPanel.tryName", { name: trying.name })
           }
-          detail={t('screens.adminArea.profilesPanel.searchesTheIndexersAndShows')}
+          detail={t("screens.adminArea.profilesPanel.searchesTheIndexersAndShows")}
           profileId={trying?.id ?? null}
           onClose={() => {
             setTrying(null);
@@ -354,11 +354,11 @@ const ProfilesPanel = () => {
         <AlertDialog
           title={
             removing === null
-              ? t('screens.adminArea.profilesPanel.removeThisProfile')
-              : t('common.removeName', { name: removing.name })
+              ? t("screens.adminArea.profilesPanel.removeThisProfile")
+              : t("common.removeName", { name: removing.name })
           }
-          detail={t('screens.adminArea.profilesPanel.searchesCanNoLongerBeJudged')}
-          confirmLabel={t('common.forget')}
+          detail={t("screens.adminArea.profilesPanel.searchesCanNoLongerBeJudged")}
+          confirmLabel={t("common.forget")}
           destructive
           open={removing !== null}
           onOpenChange={(open) => {
@@ -375,7 +375,7 @@ const ProfilesPanel = () => {
               void removeProfile(gone.id)
                 .then((refusal) => {
                   tellOutcome(
-                    t('common.removedName', { name: gone.name }),
+                    t("common.removedName", { name: gone.name }),
                     failureOfRefusal(refusal),
                   );
                   setProblem(refusal?.message ?? null);
@@ -393,56 +393,56 @@ const ProfilesPanel = () => {
 
         {profiles.isError ? (
           <ErrorState
-            title={t('screens.adminArea.profilesPanel.theProfilesCouldNotBeRead')}
+            title={t("screens.adminArea.profilesPanel.theProfilesCouldNotBeRead")}
             tryingAgain={profiles.isFetching}
-            tryAgainLabel={t('common.tryAgain')}
+            tryAgainLabel={t("common.tryAgain")}
             size="compact"
             onTryAgain={() => {
               void profiles.refetch();
             }}
           />
         ) : profiles.isPending ? (
-          <Spinner center="area" label={t('screens.profileGate.readingWhoIsHere')} size="sm" />
+          <Spinner center="area" label={t("screens.profileGate.readingWhoIsHere")} size="sm" />
         ) : (
           KINDS.map((kind) => (
             <TabPanel key={kind.id} value={kind.id}>
               {isEveryLibraryHandedOff(
                 libraries.data ?? [],
-                kind.id === 'video'
-                  ? ['movies', 'shows', 'anime']
-                  : kind.id === 'music'
-                    ? ['music']
-                    : ['movies', 'shows', 'anime', 'music'],
+                kind.id === "video"
+                  ? ["movies", "shows", "anime"]
+                  : kind.id === "music"
+                    ? ["music"]
+                    : ["movies", "shows", "anime", "music"],
               ) ? (
                 <p className="px-4 pt-3 text-sm text-muted">
-                  {t('screens.adminArea.profilesPanel.everyLibraryHandsOff')}
+                  {t("screens.adminArea.profilesPanel.everyLibraryHandsOff")}
                 </p>
               ) : null}
 
-              {kind.id !== 'all' && isUnused(kind.id) ? (
+              {kind.id !== "all" && isUnused(kind.id) ? (
                 <p className="px-4 pt-3 text-sm text-muted">
-                  {kind.id === 'video'
-                    ? t('screens.adminArea.profilesPanel.noVideoLibraryTakesRequests')
-                    : t('screens.adminArea.profilesPanel.noMusicLibraryTakesRequests')}
+                  {kind.id === "video"
+                    ? t("screens.adminArea.profilesPanel.noVideoLibraryTakesRequests")
+                    : t("screens.adminArea.profilesPanel.noMusicLibraryTakesRequests")}
                 </p>
               ) : null}
 
-              {kind.id === 'all' && profiles.data.length > 0 ? (
+              {kind.id === "all" && profiles.data.length > 0 ? (
                 <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto pb-2">
                   {KINDS.filter(
                     (group) =>
-                      group.id !== 'all' &&
+                      group.id !== "all" &&
                       profiles.data.some((profile) => profile.kind === group.id),
                   ).map((group) => (
                     <TableSection key={group.id} title={group.label}>
                       <DataTable
                         height="compact"
                         label={group.label}
-                        columns={group.id === 'music' ? musicColumns : columns}
+                        columns={group.id === "music" ? musicColumns : columns}
                         rows={rowsOf(group.id)}
                         getRowId={(profile) => profile.id}
                         getRowName={(profile) => profile.name}
-                        {...(group.id === 'music'
+                        {...(group.id === "music"
                           ? {}
                           : {
                               onReorder: (ids: readonly string[]) => {
@@ -457,11 +457,11 @@ const ProfilesPanel = () => {
                 <DataTable
                   height="fill"
                   label={kind.label}
-                  columns={kind.id === 'music' ? musicColumns : columns}
+                  columns={kind.id === "music" ? musicColumns : columns}
                   rows={rowsOf(kind.id)}
                   getRowId={(profile) => profile.id}
                   getRowName={(profile) => profile.name}
-                  {...(kind.id === 'music'
+                  {...(kind.id === "music"
                     ? {}
                     : {
                         onReorder: (ids: readonly string[]) => {
@@ -479,6 +479,6 @@ const ProfilesPanel = () => {
   );
 };
 
-ProfilesPanel.displayName = 'ProfilesPanel';
+ProfilesPanel.displayName = "ProfilesPanel";
 
 export { ProfilesPanel };

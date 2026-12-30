@@ -1,9 +1,9 @@
-import { unzipSync } from 'fflate';
-import { extname } from 'node:path';
-import { TEXT_SUBTITLE_EXTENSIONS } from '@ValenceContracts/constants/TEXT_SUBTITLE_EXTENSIONS';
-import { parseEpisodePath } from '@ValenceServer/library/naming/parseEpisodePath';
-import type { DownloadedSubtitle } from './DownloadedSubtitle';
-import { readBodyUpTo } from '@ValenceCore/network/readBodyUpTo';
+import { unzipSync } from "fflate";
+import { extname } from "node:path";
+import { TEXT_SUBTITLE_EXTENSIONS } from "@ValenceContracts/constants/TEXT_SUBTITLE_EXTENSIONS";
+import { parseEpisodePath } from "@ValenceServer/library/naming/parseEpisodePath";
+import type { DownloadedSubtitle } from "./DownloadedSubtitle";
+import { readBodyUpTo } from "@ValenceCore/network/readBodyUpTo";
 
 const MOST_ZIP_BYTES = 5 * 1024 * 1024;
 
@@ -41,7 +41,7 @@ const fetchSubdlSubtitle = async (
   episode: { season: number; episode: number } | null,
   fetchImpl: typeof fetch = fetch,
 ): Promise<DownloadedSubtitle | null> => {
-  if (!path.startsWith('/')) {
+  if (!path.startsWith("/")) {
     return null;
   }
 
@@ -94,10 +94,10 @@ const fetchSubdlSubtitle = async (
     const extension = name === undefined ? null : subtitleKindOf(name);
 
     if (bytes === undefined || extension === null) {
-      return subtitles.length > 0 ? { kind: 'otherEpisode' } : null;
+      return subtitles.length > 0 ? { kind: "otherEpisode" } : null;
     }
 
-    return { kind: 'downloaded', bytes, extension };
+    return { kind: "downloaded", bytes, extension };
   } catch {
     return null;
   }

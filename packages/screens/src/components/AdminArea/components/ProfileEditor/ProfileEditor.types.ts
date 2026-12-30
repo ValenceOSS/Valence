@@ -1,4 +1,4 @@
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 
 type ProfileEditorProps = {
   isOpen: boolean;

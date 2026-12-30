@@ -1,6 +1,6 @@
-import { useCallback, useLayoutEffect, useRef, type Ref } from 'react';
-import { assignRef } from '@ValenceLabs/core/functions/assignRef';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
+import { useCallback, useLayoutEffect, useRef, type Ref } from "react";
+import { assignRef } from "@ValenceLabs/core/functions/assignRef";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
 
 /** An element's laid-out width, ignoring any transform such as the shrink of a press. */
 const widthOf = (el: HTMLElement) =>
@@ -20,7 +20,7 @@ const useWidthMorph = <T extends HTMLElement>(outer?: Ref<T>, on = true) => {
   useLayoutEffect(() => {
     const el = node.current;
     if (el === null || !on) return;
-    const running = el.getAnimations().find((a) => a.id === 'v-width');
+    const running = el.getAnimations().find((a) => a.id === "v-width");
     const from = running ? widthOf(el) : last.current;
     running?.cancel();
     const to = widthOf(el);
@@ -28,12 +28,12 @@ const useWidthMorph = <T extends HTMLElement>(outer?: Ref<T>, on = true) => {
     if (from === null || Math.abs(from - to) < 0.5 || reduced()) return;
     const anim = el.animate(
       [
-        { width: `${from}px`, overflow: 'hidden' },
-        { width: `${to}px`, overflow: 'hidden' },
+        { width: `${from}px`, overflow: "hidden" },
+        { width: `${to}px`, overflow: "hidden" },
       ],
-      { duration: 220, easing: 'cubic-bezier(.23,1,.32,1)' },
+      { duration: 220, easing: "cubic-bezier(.23,1,.32,1)" },
     );
-    anim.id = 'v-width';
+    anim.id = "v-width";
   });
   return ref;
 };

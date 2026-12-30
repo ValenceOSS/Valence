@@ -1,6 +1,6 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { WordRevealProps } from './WordReveal.types';
-import './wordReveal.css';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { WordRevealProps } from "./WordReveal.types";
+import "./wordReveal.css";
 
 const LETTER_STEP = 0.035;
 
@@ -26,24 +26,24 @@ const WordReveal = ({
     aria-hidden
     data-shown={isShown || undefined}
     className={cn(
-      'grid grid-cols-[0fr] data-shown:grid-cols-[1fr]',
+      "grid grid-cols-[0fr] data-shown:grid-cols-[1fr]",
       !hasArrived &&
-        'motion-safe:transition-[grid-template-columns] motion-safe:duration-[0.45s] motion-safe:ease-(--ease-out)',
+        "motion-safe:transition-[grid-template-columns] motion-safe:duration-[0.45s] motion-safe:ease-(--ease-out)",
       className,
     )}
   >
     <span className="flex min-w-0 overflow-hidden">
-      <span className={cn('flex whitespace-pre font-sans font-medium text-text', wordClassName)}>
+      <span className={cn("flex whitespace-pre font-sans font-medium text-text", wordClassName)}>
         {[...word].map((letter, at) => (
           <span
             key={`${letter}-${at.toString()}`}
             style={{ animationDelay: `${(0.08 + at * LETTER_STEP).toString()}s` }}
             className={cn(
-              'inline-block',
-              !isShown && 'opacity-0',
+              "inline-block",
+              !isShown && "opacity-0",
               isShown &&
                 !hasArrived &&
-                'motion-safe:animate-[v-letter-rise_0.45s_var(--ease-bounce)_both]',
+                "motion-safe:animate-[v-letter-rise_0.45s_var(--ease-bounce)_both]",
             )}
           >
             {letter}
@@ -54,6 +54,6 @@ const WordReveal = ({
   </span>
 );
 
-WordReveal.displayName = 'WordReveal';
+WordReveal.displayName = "WordReveal";
 
 export { WordReveal };

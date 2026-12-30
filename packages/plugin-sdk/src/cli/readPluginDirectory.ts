@@ -1,7 +1,7 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import type { PluginPackage } from '@ValenceSDK/package/PluginPackageSchema';
-import { PluginManifestSchema } from '@ValenceSDK/manifest/PluginManifestSchema';
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { PluginPackage } from "@ValenceSDK/package/PluginPackageSchema";
+import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
 
 const ASSET_NAME = /^[a-z0-9-]+\.(png|jpg|webp)$/;
 
@@ -14,15 +14,15 @@ const ASSET_NAME = /^[a-z0-9-]+\.(png|jpg|webp)$/;
  */
 const readPluginDirectory = (directory: string): PluginPackage => {
   const manifest = PluginManifestSchema.parse(
-    JSON.parse(readFileSync(join(directory, 'manifest.json'), 'utf8')),
+    JSON.parse(readFileSync(join(directory, "manifest.json"), "utf8")),
   );
-  const assetsFolder = join(directory, 'assets');
+  const assetsFolder = join(directory, "assets");
   const assets = existsSync(assetsFolder)
     ? Object.fromEntries(
         readdirSync(assetsFolder)
           .filter((name) => ASSET_NAME.test(name))
           .sort()
-          .map((name) => [name, readFileSync(join(assetsFolder, name)).toString('base64')]),
+          .map((name) => [name, readFileSync(join(assetsFolder, name)).toString("base64")]),
       )
     : {};
 
@@ -31,7 +31,7 @@ const readPluginDirectory = (directory: string): PluginPackage => {
     manifest,
     ...(manifest.entry === undefined
       ? {}
-      : { code: readFileSync(join(directory, manifest.entry), 'utf8') }),
+      : { code: readFileSync(join(directory, manifest.entry), "utf8") }),
     assets,
   };
 };

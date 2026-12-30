@@ -1,4 +1,4 @@
-import type { Acceleration } from '@ValenceScreens/components/AdminArea/describeAcceleration';
+import type { Acceleration } from "@ValenceScreens/components/AdminArea/describeAcceleration";
 
 type AdminStatusFooterProps = {
   version: string | null;

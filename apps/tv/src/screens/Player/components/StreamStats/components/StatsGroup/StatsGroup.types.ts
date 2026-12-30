@@ -1,4 +1,4 @@
-import type { StreamStatsGroup } from '@ValenceClient/playback/describeStreamStats';
+import type { StreamStatsGroup } from "@ValenceClient/playback/describeStreamStats";
 
 type StatsGroupProps = StreamStatsGroup;
 

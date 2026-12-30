@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'valence.adminNavPlace';
+const STORAGE_KEY = "valence.adminNavPlace";
 
 /**
  * Where the admin area's sections were last put on this device: down a sidebar, or across a bar at
@@ -6,11 +6,11 @@ const STORAGE_KEY = 'valence.adminNavPlace';
  *
  * @returns Where to put them, the sidebar where nothing has been chosen or it cannot be read.
  */
-const readAdminNavPlace = (): 'side' | 'top' => {
+const readAdminNavPlace = (): "side" | "top" => {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'top' ? 'top' : 'side';
+    return window.localStorage.getItem(STORAGE_KEY) === "top" ? "top" : "side";
   } catch {
-    return 'side';
+    return "side";
   }
 };
 
@@ -19,7 +19,7 @@ const readAdminNavPlace = (): 'side' | 'top' => {
  *
  * @param place - Down a sidebar, or across a bar at the top.
  */
-const saveAdminNavPlace = (place: 'side' | 'top'): void => {
+const saveAdminNavPlace = (place: "side" | "top"): void => {
   try {
     window.localStorage.setItem(STORAGE_KEY, place);
   } catch {}

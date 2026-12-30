@@ -1,12 +1,12 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { SpanPicker } from './SpanPicker';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { SpanPicker } from "./SpanPicker";
 
 const VALUES = Array.from({ length: 101 }, (_, at) => at % 50);
 
-describe('SpanPicker', () => {
-  it('names the window for anybody who cannot see it', () => {
+describe("SpanPicker", () => {
+  it("names the window for anybody who cannot see it", () => {
     render(
       <SpanPicker
         values={VALUES}
@@ -18,11 +18,11 @@ describe('SpanPicker', () => {
     );
 
     expect(
-      screen.getByRole('slider', { name: 'Which part of the week the chart shows' }),
+      screen.getByRole("slider", { name: "Which part of the week the chart shows" }),
     ).toBeInTheDocument();
   });
 
-  it('moves the window a tenth of its width with the arrow keys, keeping it inside the strip', async () => {
+  it("moves the window a tenth of its width with the arrow keys, keeping it inside the strip", async () => {
     const onSpanChange = vi.fn();
 
     render(
@@ -35,14 +35,14 @@ describe('SpanPicker', () => {
       />,
     );
 
-    screen.getByRole('slider').focus();
-    await userEvent.keyboard('{ArrowLeft}');
-    await userEvent.keyboard('{ArrowRight}');
+    screen.getByRole("slider").focus();
+    await userEvent.keyboard("{ArrowLeft}");
+    await userEvent.keyboard("{ArrowRight}");
 
     expect(onSpanChange.mock.calls).toEqual([[{ start: 68, end: 88 }], [{ start: 72, end: 92 }]]);
   });
 
-  it('writes the marks beneath the strip', () => {
+  it("writes the marks beneath the strip", () => {
     render(
       <SpanPicker
         values={VALUES}
@@ -54,11 +54,11 @@ describe('SpanPicker', () => {
       />,
     );
 
-    expect(screen.getByText('T0')).toBeInTheDocument();
-    expect(screen.getByText('T100')).toBeInTheDocument();
+    expect(screen.getByText("T0")).toBeInTheDocument();
+    expect(screen.getByText("T100")).toBeInTheDocument();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(SpanPicker.displayName).toBe('SpanPicker');
+  it("sets a display name so devtools can identify it", () => {
+    expect(SpanPicker.displayName).toBe("SpanPicker");
   });
 });

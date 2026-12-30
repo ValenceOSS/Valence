@@ -1,6 +1,6 @@
-import { isSeasonHeld } from '@ValenceClient/requests/isSeasonHeld';
-import { theSeasonsTicked } from '@ValenceClient/requests/theSeasonsTicked';
-import type { CatalogueSeason } from '@ValenceContracts/schemas/MediaRequest';
+import { isSeasonHeld } from "@ValenceClient/requests/isSeasonHeld";
+import { theSeasonsTicked } from "@ValenceClient/requests/theSeasonsTicked";
+import type { CatalogueSeason } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Ticks or unticks every regular season at once, leaving Specials as they were.

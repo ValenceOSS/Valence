@@ -1,4 +1,4 @@
-import type { Spot } from '@ValenceTv/components/Flight/Flight.types';
+import type { Spot } from "@ValenceTv/components/Flight/Flight.types";
 
 /**
  * Where a view will be drawn once something around it is grown from its own middle, as focus lifts

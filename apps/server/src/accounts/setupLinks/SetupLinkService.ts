@@ -1,4 +1,4 @@
-import type { SetupLinkLifetime, SetupState } from '@ValenceContracts/schemas/SetupLink';
+import type { SetupLinkLifetime, SetupState } from "@ValenceContracts/schemas/SetupLink";
 
 type IssueOptions = {
   lifetimeDays: SetupLinkLifetime;
@@ -23,10 +23,10 @@ type LinkedAccount = {
 type SetupChanges = { username?: string; email?: string };
 
 type Redemption =
-  | { kind: 'redeemed'; userId: string; username: string }
-  | { kind: 'gone' }
-  | { kind: 'needsUsername' }
-  | { kind: 'taken'; field: 'username' | 'email' };
+  | { kind: "redeemed"; userId: string; username: string }
+  | { kind: "gone" }
+  | { kind: "needsUsername" }
+  | { kind: "taken"; field: "username" | "email" };
 
 type SetupLinkService = {
   issue: (userId: string, options: IssueOptions) => Promise<IssuedLink>;

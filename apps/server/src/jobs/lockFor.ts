@@ -2,7 +2,7 @@ import {
   READ_AGAIN_JOB,
   SCAN_LIBRARY_JOB,
   SCAN_REQUEST_FOLDER_JOB,
-} from '@ValenceServer/jobs/JobQueue';
+} from "@ValenceServer/jobs/JobQueue";
 
 /**
  * Names the lock a piece of work takes out on a library.

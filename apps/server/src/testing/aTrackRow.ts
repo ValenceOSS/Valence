@@ -1,4 +1,4 @@
-import type { TrackRow } from '@ValenceServer/music/scanMusicLibrary';
+import type { TrackRow } from "@ValenceServer/music/scanMusicLibrary";
 
 /**
  * A song as a music scan hands it to its store, with whatever a test cares about changed.
@@ -7,17 +7,17 @@ import type { TrackRow } from '@ValenceServer/music/scanMusicLibrary';
  * @returns The song.
  */
 const aTrackRow = (
-  changes: Partial<TrackRow> & Pick<TrackRow, 'albumId' | 'artistIds' | 'path'>,
+  changes: Partial<TrackRow> & Pick<TrackRow, "albumId" | "artistIds" | "path">,
 ): TrackRow => ({
-  libraryId: 'music',
+  libraryId: "music",
   sizeBytes: 4_000_000,
   modifiedAtMs: 0,
-  title: 'A Song',
+  title: "A Song",
   year: null,
   genres: [],
   durationSeconds: 240,
-  container: 'flac',
-  codec: 'flac',
+  container: "flac",
+  codec: "flac",
   isLossless: true,
   isExplicit: false,
   bitDepth: 16,

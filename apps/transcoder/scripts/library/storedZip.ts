@@ -1,4 +1,4 @@
-import { crc32 } from 'node:zlib';
+import { crc32 } from "node:zlib";
 
 type ZipEntry = { name: string; data: Uint8Array };
 
@@ -19,7 +19,7 @@ const storedZip = (entries: readonly ZipEntry[]): Buffer => {
   let offset = 0;
 
   for (const entry of entries) {
-    const name = Buffer.from(entry.name, 'utf8');
+    const name = Buffer.from(entry.name, "utf8");
     const data = Buffer.from(entry.data);
     const checksum = crc32(data);
     const local = Buffer.alloc(30);

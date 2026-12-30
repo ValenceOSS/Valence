@@ -1,11 +1,11 @@
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { describePicture } from '@ValenceClient/library/describePicture';
-import { theVersionsOf } from '@ValenceClient/library/theVersionsOf';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { describePicture } from "@ValenceClient/library/describePicture";
+import { theVersionsOf } from "@ValenceClient/library/theVersionsOf";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 type Edition = Pick<
   MediaSummary,
-  'id' | 'width' | 'height' | 'videoRange' | 'durationSeconds' | 'versionLabel'
+  "id" | "width" | "height" | "videoRange" | "durationSeconds" | "versionLabel"
 >;
 
 /**
@@ -30,7 +30,7 @@ const editionOptionsOf = (
       label: edition.label,
       detail: [describePicture(file), formatDuration(file.durationSeconds)]
         .filter((part) => part !== null)
-        .join(' · '),
+        .join(" · "),
     };
   });
 

@@ -1,62 +1,62 @@
-import { memo, useRef } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { ALinedParagraph } from '@ValenceMobile/components/AReader/components/ATextReader/components/TheBookText/components/ALinedParagraph/ALinedParagraph';
-import { ABookPicture } from '@ValenceMobile/components/AReader/components/ATextReader/components/TheBookText/components/ABookPicture/ABookPicture';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import type { BookNode } from '@ValenceCore/books/readBookDocument.types';
-import type { ReactNode } from 'react';
-import type { TextStyle } from 'react-native';
-import type { TheBookTextProps } from './TheBookText.types';
-import { t } from '@ValenceI18n/t';
+import { memo, useRef } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { ALinedParagraph } from "@ValenceMobile/components/AReader/components/ATextReader/components/TheBookText/components/ALinedParagraph/ALinedParagraph";
+import { ABookPicture } from "@ValenceMobile/components/AReader/components/ATextReader/components/TheBookText/components/ABookPicture/ABookPicture";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import type { BookNode } from "@ValenceCore/books/readBookDocument.types";
+import type { ReactNode } from "react";
+import type { TextStyle } from "react-native";
+import type { TheBookTextProps } from "./TheBookText.types";
+import { t } from "@ValenceI18n/t";
 
 const BLOCKS: ReadonlySet<string> = new Set([
-  'p',
-  'div',
-  'h1',
-  'h2',
-  'h3',
-  'h4',
-  'h5',
-  'h6',
-  'blockquote',
-  'pre',
-  'ul',
-  'ol',
-  'li',
-  'dl',
-  'dt',
-  'dd',
-  'table',
-  'thead',
-  'tbody',
-  'tfoot',
-  'tr',
-  'th',
-  'td',
-  'caption',
-  'figure',
-  'figcaption',
-  'section',
-  'article',
-  'aside',
-  'header',
-  'footer',
-  'hr',
-  'img',
+  "p",
+  "div",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "blockquote",
+  "pre",
+  "ul",
+  "ol",
+  "li",
+  "dl",
+  "dt",
+  "dd",
+  "table",
+  "thead",
+  "tbody",
+  "tfoot",
+  "tr",
+  "th",
+  "td",
+  "caption",
+  "figure",
+  "figcaption",
+  "section",
+  "article",
+  "aside",
+  "header",
+  "footer",
+  "hr",
+  "img",
 ]);
 
 const INLINE: Readonly<Record<string, TextStyle>> = {
-  em: { fontStyle: 'italic' },
-  i: { fontStyle: 'italic' },
-  cite: { fontStyle: 'italic' },
+  em: { fontStyle: "italic" },
+  i: { fontStyle: "italic" },
+  cite: { fontStyle: "italic" },
   strong: { fontFamily: FONTS.body.bold },
   b: { fontFamily: FONTS.body.bold },
-  u: { textDecorationLine: 'underline' },
-  a: { textDecorationLine: 'underline' },
-  s: { textDecorationLine: 'line-through' },
-  code: { fontFamily: 'Menlo' },
+  u: { textDecorationLine: "underline" },
+  a: { textDecorationLine: "underline" },
+  s: { textDecorationLine: "line-through" },
+  code: { fontFamily: "Menlo" },
 };
 
 const SMALLER: Readonly<Record<string, number>> = { small: 0.85, sub: 0.75, sup: 0.75, code: 0.9 };
@@ -73,8 +73,8 @@ const HEADINGS: Readonly<Record<string, { family: string; scale: number }>> = {
 const styles = StyleSheet.create({
   body: { fontFamily: FONTS.body.regular },
   indented: { paddingLeft: 18 },
-  link: { textDecorationLine: 'underline' },
-  rule: { alignSelf: 'center', height: StyleSheet.hairlineWidth, width: '40%' },
+  link: { textDecorationLine: "underline" },
+  rule: { alignSelf: "center", height: StyleSheet.hairlineWidth, width: "40%" },
 });
 
 /**
@@ -84,10 +84,10 @@ const styles = StyleSheet.create({
  * @returns Every name.
  */
 const namesIn = (node: BookNode): string[] =>
-  node.kind === 'text'
+  node.kind === "text"
     ? []
     : [
-        ...(node.attributes['id'] === undefined ? [] : [node.attributes['id']]),
+        ...(node.attributes["id"] === undefined ? [] : [node.attributes["id"]]),
         ...node.children.flatMap(namesIn),
       ];
 
@@ -98,7 +98,7 @@ const namesIn = (node: BookNode): string[] =>
  * @returns Its words.
  */
 const textOf = (node: BookNode): string =>
-  node.kind === 'text' ? node.text.trim() : node.children.map(textOf).join(' ').trim();
+  node.kind === "text" ? node.text.trim() : node.children.map(textOf).join(" ").trim();
 
 /**
  * Whether a node draws as a block of its own rather than running on in a line of text.
@@ -106,7 +106,7 @@ const textOf = (node: BookNode): string =>
  * @param node - The node.
  * @returns Whether it is a block.
  */
-const isABlock = (node: BookNode) => node.kind === 'element' && BLOCKS.has(node.tag);
+const isABlock = (node: BookNode) => node.kind === "element" && BLOCKS.has(node.tag);
 
 /**
  * A part of a book's text, drawn from the tree the server's HTML was read into, as the web draws it
@@ -143,7 +143,7 @@ const TheBookTextDrawn = ({
       ? styles.body
       : {
           fontFamily: face.regular,
-          ...(face.isJustified ? { textAlign: 'justify' } : {}),
+          ...(face.isJustified ? { textAlign: "justify" } : {}),
         };
   const heavy: TextStyle | null = face === undefined ? null : { fontFamily: face.bold };
   const block = { gap: line };
@@ -179,7 +179,7 @@ const TheBookTextDrawn = ({
       : {
           fontFamily: face?.bold ?? heading.family,
           fontSize: size * heading.scale,
-          ...(face === undefined ? {} : { textAlign: 'left' }),
+          ...(face === undefined ? {} : { textAlign: "left" }),
           lineHeight: Math.ceil((size * heading.scale * 1.25) / line) * line,
         };
   };
@@ -193,26 +193,26 @@ const TheBookTextDrawn = ({
    * @returns It, as text.
    */
   const drawRun = (node: BookNode, key: number, isKept: boolean): ReactNode => {
-    if (node.kind === 'text') {
-      return isKept ? node.text : node.text.replace(/\s+/g, ' ');
+    if (node.kind === "text") {
+      return isKept ? node.text : node.text.replace(/\s+/g, " ");
     }
 
-    if (node.tag === 'br') {
-      return '\n';
+    if (node.tag === "br") {
+      return "\n";
     }
 
     const smaller = SMALLER[node.tag];
-    const href = node.attributes['href'];
+    const href = node.attributes["href"];
 
-    if (node.tag === 'a' && href !== undefined) {
+    if (node.tag === "a" && href !== undefined) {
       return (
         <Button
           key={key}
           tone="bare"
           label={
-            textOf(node) === ''
-              ? t('phone.aTextReader.theBookText.followTheLink')
-              : t('phone.aTextReader.theBookText.followTheLinkToValue', { value: textOf(node) })
+            textOf(node) === ""
+              ? t("phone.aTextReader.theBookText.followTheLink")
+              : t("phone.aTextReader.theBookText.followTheLinkToValue", { value: textOf(node) })
           }
           onPress={() => {
             onLink(href);
@@ -230,7 +230,7 @@ const TheBookTextDrawn = ({
         key={key}
         style={[
           INLINE[node.tag],
-          node.tag === 'strong' || node.tag === 'b' ? heavy : null,
+          node.tag === "strong" || node.tag === "b" ? heavy : null,
           smaller === undefined ? null : { fontSize: size * smaller },
         ]}
       >
@@ -254,7 +254,7 @@ const TheBookTextDrawn = ({
     look: TextStyle | undefined,
     isKept: boolean,
   ): ReactNode =>
-    run.every((node) => node.kind === 'text' && node.text.trim() === '') ? null : (
+    run.every((node) => node.kind === "text" && node.text.trim() === "") ? null : (
       <ALinedParagraph key={key} line={line}>
         <Text key={key} style={[body, { color: ink, fontSize: size, lineHeight: line }, look]}>
           {run.map((node, at) => drawRun(node, at, isKept))}
@@ -299,11 +299,11 @@ const TheBookTextDrawn = ({
    * @returns It, drawn.
    */
   const drawBlock = (node: BookNode, key: number): ReactNode => {
-    if (node.kind === 'text') {
+    if (node.kind === "text") {
       return null;
     }
 
-    if (node.tag === 'hr') {
+    if (node.tag === "hr") {
       return (
         <View
           key={key}
@@ -318,27 +318,27 @@ const TheBookTextDrawn = ({
       );
     }
 
-    if (node.tag === 'img') {
-      const address = node.attributes['src'];
-      const wide = Number(node.attributes['width']);
-      const tall = Number(node.attributes['height']);
+    if (node.tag === "img") {
+      const address = node.attributes["src"];
+      const wide = Number(node.attributes["width"]);
+      const tall = Number(node.attributes["height"]);
 
       return address === undefined ? null : (
         <ABookPicture
           key={key}
           address={onThisServer(address)}
-          label={node.attributes['alt'] ?? null}
+          label={node.attributes["alt"] ?? null}
           ratio={wide > 0 && tall > 0 ? wide / tall : null}
           line={line}
         />
       );
     }
 
-    const isIndented = node.tag === 'blockquote' || node.tag === 'ul' || node.tag === 'ol';
+    const isIndented = node.tag === "blockquote" || node.tag === "ul" || node.tag === "ol";
 
     return (
       <View key={key} style={isIndented ? [block, styles.indented] : block}>
-        {drawAll(node.children, headingLook(node.tag), node.tag === 'pre')}
+        {drawAll(node.children, headingLook(node.tag), node.tag === "pre")}
       </View>
     );
   };
@@ -363,6 +363,6 @@ const TheBookTextDrawn = ({
 
 const TheBookText = memo(TheBookTextDrawn);
 
-TheBookText.displayName = 'TheBookText';
+TheBookText.displayName = "TheBookText";
 
 export { TheBookText };

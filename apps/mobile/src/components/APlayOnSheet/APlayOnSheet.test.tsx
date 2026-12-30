@@ -1,19 +1,19 @@
-import { render, userEvent } from '@testing-library/react-native';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { sendVideoCommand } from '@ValenceClient/video/videoDevices';
-import { useVideoDevices } from '@ValenceClient/video/useVideoDevices';
-import { saveSubtitleLanguage } from '@ValenceClient/playback/languagePreference';
-import { APlayOnSheet } from './APlayOnSheet';
+import { render, userEvent } from "@testing-library/react-native";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { sendVideoCommand } from "@ValenceClient/video/videoDevices";
+import { useVideoDevices } from "@ValenceClient/video/useVideoDevices";
+import { saveSubtitleLanguage } from "@ValenceClient/playback/languagePreference";
+import { APlayOnSheet } from "./APlayOnSheet";
 
-jest.mock('@ValenceClient/video/useVideoDevices', () => ({ useVideoDevices: jest.fn() }));
-jest.mock('@ValenceClient/video/videoDevices', () => ({
-  ...jest.requireActual<object>('@ValenceClient/video/videoDevices'),
+jest.mock("@ValenceClient/video/useVideoDevices", () => ({ useVideoDevices: jest.fn() }));
+jest.mock("@ValenceClient/video/videoDevices", () => ({
+  ...jest.requireActual<object>("@ValenceClient/video/videoDevices"),
   sendVideoCommand: jest.fn(() => Promise.resolve()),
 }));
 
-const FILM = { id: '3f2504e0-4f89-41d3-9a0c-0305e82c3301', title: 'A Film' };
+const FILM = { id: "3f2504e0-4f89-41d3-9a0c-0305e82c3301", title: "A Film" };
 
 beforeEach(() => {
   installPlatform(aFakePlatform());
@@ -21,12 +21,12 @@ beforeEach(() => {
   jest
     .mocked(useVideoDevices)
     .mockReturnValue([
-      { clientId: 'living-room', label: 'Living room', kind: 'tv', nowWatching: null },
+      { clientId: "living-room", label: "Living room", kind: "tv", nowWatching: null },
     ]);
 });
 
-describe('APlayOnSheet', () => {
-  it('starts the title on the television chosen, from the whole second it had got to, and brings up its remote', async () => {
+describe("APlayOnSheet", () => {
+  it("starts the title on the television chosen, from the whole second it had got to, and brings up its remote", async () => {
     const onClose = jest.fn();
     const onSent = jest.fn();
     const drawn = await render(
@@ -36,10 +36,10 @@ describe('APlayOnSheet', () => {
       },
     );
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Play on Living room' }));
+    await userEvent.press(drawn.getByRole("button", { name: "Play on Living room" }));
 
-    expect(sendVideoCommand).toHaveBeenCalledWith('living-room', {
-      kind: 'play',
+    expect(sendVideoCommand).toHaveBeenCalledWith("living-room", {
+      kind: "play",
       mediaId: FILM.id,
       startSeconds: 754,
       subtitleLanguage: null,
@@ -49,8 +49,8 @@ describe('APlayOnSheet', () => {
     expect(onSent).toHaveBeenCalled();
   });
 
-  it('asks the television for the subtitles this phone last chose', async () => {
-    saveSubtitleLanguage('fr');
+  it("asks the television for the subtitles this phone last chose", async () => {
+    saveSubtitleLanguage("fr");
 
     const drawn = await render(
       <APlayOnSheet media={FILM} startSeconds={0} onClose={jest.fn()} onSent={jest.fn()} />,
@@ -59,11 +59,11 @@ describe('APlayOnSheet', () => {
       },
     );
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Play on Living room' }));
+    await userEvent.press(drawn.getByRole("button", { name: "Play on Living room" }));
 
     expect(sendVideoCommand).toHaveBeenCalledWith(
-      'living-room',
-      expect.objectContaining({ subtitleLanguage: 'fr' }),
+      "living-room",
+      expect.objectContaining({ subtitleLanguage: "fr" }),
     );
   });
 });

@@ -1,11 +1,11 @@
 import type {
   IndexerDefinitionSummary,
   IndexerPrivacy,
-} from '@ValenceContracts/schemas/IndexerDefinition';
+} from "@ValenceContracts/schemas/IndexerDefinition";
 
 type CatalogueFilter = {
   words: string;
-  privacy: IndexerPrivacy | 'any';
+  privacy: IndexerPrivacy | "any";
   category: string;
   language: string;
 };
@@ -29,9 +29,9 @@ const filterCatalogue = (
       terms.every((term) =>
         `${definition.name} ${definition.description}`.toLowerCase().includes(term),
       ) &&
-      (privacy === 'any' || definition.privacy === privacy) &&
-      (category === '' || definition.categories.includes(category)) &&
-      (language === '' || definition.language === language),
+      (privacy === "any" || definition.privacy === privacy) &&
+      (category === "" || definition.categories.includes(category)) &&
+      (language === "" || definition.language === language),
   );
 };
 

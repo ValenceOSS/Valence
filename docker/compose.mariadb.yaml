@@ -20,7 +20,7 @@ services:
     volumes: !override
       - db-data-mariadb:/var/lib/mysql
     healthcheck:
-      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
 
   valence:
     environment:

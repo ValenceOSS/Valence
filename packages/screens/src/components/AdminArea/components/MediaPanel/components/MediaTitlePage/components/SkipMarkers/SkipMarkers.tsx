@@ -1,20 +1,20 @@
-import { useState } from 'react';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { clearSegmentMarker } from '@ValenceClient/admin/clearSegmentMarker';
-import { markSegment } from '@ValenceClient/admin/markSegment';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { playbackQueries } from '@ValenceClient/query/playbackQueries';
-import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
-import type { SegmentMarkerList } from '@ValenceContracts/schemas/SegmentMarker';
-import { SkipMarkerRow } from './components/SkipMarkerRow/SkipMarkerRow';
-import type { SkipMarkersProps } from './SkipMarkers.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { clearSegmentMarker } from "@ValenceClient/admin/clearSegmentMarker";
+import { markSegment } from "@ValenceClient/admin/markSegment";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { playbackQueries } from "@ValenceClient/query/playbackQueries";
+import type { SegmentKind } from "@ValenceContracts/schemas/MediaSegment";
+import type { SegmentMarkerList } from "@ValenceContracts/schemas/SegmentMarker";
+import { SkipMarkerRow } from "./components/SkipMarkerRow/SkipMarkerRow";
+import type { SkipMarkersProps } from "./SkipMarkers.types";
+import { t } from "@ValenceI18n/t";
 
-const SHOWN: readonly SegmentKind[] = ['intro', 'credits', 'recap', 'preview'];
+const SHOWN: readonly SegmentKind[] = ["intro", "credits", "recap", "preview"];
 
 /**
  * A file's skip markers on its Files tab: for its intro, credits, recap and preview, what detection
@@ -24,7 +24,7 @@ const SHOWN: readonly SegmentKind[] = ['intro', 'credits', 'recap', 'preview'];
  * @param isEpisode - Whether the file is an episode, whose season can be marked alike.
  */
 const SkipMarkers = ({ mediaId, isEpisode = false }: SkipMarkersProps) => {
-  const canMark = useServerHas('segments.setByHand') === true;
+  const canMark = useServerHas("segments.setByHand") === true;
   const cache = useQueryClient();
   const markers = useQuery({ ...adminQueries.segmentMarkers(mediaId), enabled: canMark });
   const chapters = useQuery({ ...playbackQueries.chapters(mediaId), enabled: canMark });
@@ -42,19 +42,19 @@ const SkipMarkers = ({ mediaId, isEpisode = false }: SkipMarkersProps) => {
       const answer = await asking();
 
       cache.setQueryData(adminQueries.segmentMarkers(mediaId).queryKey, answer.markers);
-      void cache.invalidateQueries({ queryKey: [...adminQueries.key, 'segmentMarkers'] });
-      void cache.invalidateQueries({ queryKey: [...playbackQueries.key, 'segments'] });
+      void cache.invalidateQueries({ queryKey: [...adminQueries.key, "segmentMarkers"] });
+      void cache.invalidateQueries({ queryKey: [...playbackQueries.key, "segments"] });
       setEditing(null);
       worked(
         answer.files > 1
-          ? t('screens.adminArea.skipMarkers.savedOnEpisodes', { count: answer.files })
-          : t('screens.adminArea.skipMarkers.markersSaved'),
+          ? t("screens.adminArea.skipMarkers.savedOnEpisodes", { count: answer.files })
+          : t("screens.adminArea.skipMarkers.markersSaved"),
       );
     } catch (error) {
       failed(
         error instanceof Error
           ? error.message
-          : t('client.admin.markSegment.theMarkerCouldNotBeSaved'),
+          : t("client.admin.markSegment.theMarkerCouldNotBeSaved"),
       );
     } finally {
       setBusy(null);
@@ -62,10 +62,10 @@ const SkipMarkers = ({ mediaId, isEpisode = false }: SkipMarkersProps) => {
   };
 
   return (
-    <Card title={t('screens.adminArea.skipMarkers.skipMarkers')}>
+    <Card title={t("screens.adminArea.skipMarkers.skipMarkers")}>
       <div className="flex flex-col gap-3">
         <p className="font-body text-xs text-muted">
-          {t('screens.adminArea.skipMarkers.whereThePlayerOffersToSkip')}
+          {t("screens.adminArea.skipMarkers.whereThePlayerOffersToSkip")}
         </p>
         <ul className="flex flex-col gap-2">
           {SHOWN.flatMap((kind) => {
@@ -102,6 +102,6 @@ const SkipMarkers = ({ mediaId, isEpisode = false }: SkipMarkersProps) => {
   );
 };
 
-SkipMarkers.displayName = 'SkipMarkers';
+SkipMarkers.displayName = "SkipMarkers";
 
 export { SkipMarkers };

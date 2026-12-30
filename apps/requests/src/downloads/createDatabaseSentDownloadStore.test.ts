@@ -1,16 +1,16 @@
-import { DEFAULT_DOWNLOAD_CATEGORIES } from '@ValenceContracts/schemas/DownloadClient';
-import { describe, expect, it } from 'vitest';
-import { aScratchDatabase } from '#dialect/aScratchDatabase';
-import { createDatabaseDownloadClientStore } from './createDatabaseDownloadClientStore';
-import { createDatabaseSentDownloadStore } from './createDatabaseSentDownloadStore';
-import type { SentDownloadRecord } from './SentDownloadRecord';
+import { DEFAULT_DOWNLOAD_CATEGORIES } from "@ValenceContracts/schemas/DownloadClient";
+import { describe, expect, it } from "vitest";
+import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { createDatabaseDownloadClientStore } from "./createDatabaseDownloadClientStore";
+import { createDatabaseSentDownloadStore } from "./createDatabaseSentDownloadStore";
+import type { SentDownloadRecord } from "./SentDownloadRecord";
 
-const CLIENT_ID = '0f8fad5b-d9cb-469f-a165-70867728950e';
+const CLIENT_ID = "0f8fad5b-d9cb-469f-a165-70867728950e";
 
 const DUNE: SentDownloadRecord = {
-  id: '7c9e6679-7425-40de-944b-e07fc1f90ae7',
+  id: "7c9e6679-7425-40de-944b-e07fc1f90ae7",
   clientId: CLIENT_ID,
-  remoteId: 'c12fe1c06bba254a9dc9f519b335aa7c1367a88a',
+  remoteId: "c12fe1c06bba254a9dc9f519b335aa7c1367a88a",
   contentPath: null,
   libraryId: null,
   libraryPath: null,
@@ -20,26 +20,26 @@ const DUNE: SentDownloadRecord = {
   filingAttempts: 0,
   filesChecked: false,
   requestId: null,
-  indexerId: '9b2d3f4e-5a6b-4c7d-8e9f-0a1b2c3d4e5f',
+  indexerId: "9b2d3f4e-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
   isUnneeded: false,
   removesWhenDone: false,
   wasPaused: false,
   startedAt: null,
   seedSeconds: null,
   seedRatio: null,
-  protocol: 'torrent',
-  libraryKind: 'movies',
-  title: 'Dune',
-  indexerName: 'Jackett',
-  state: 'queued',
+  protocol: "torrent",
+  libraryKind: "movies",
+  title: "Dune",
+  indexerName: "Jackett",
+  state: "queued",
   problem: null,
   problemCode: null,
   progress: 0,
   sizeBytes: 8_000_000_000,
   doneBytes: null,
-  sentAt: '2026-09-19T00:00:00.000Z',
+  sentAt: "2026-09-19T00:00:00.000Z",
   finishedAt: null,
-  updatedAt: '2026-09-19T00:00:00.000Z',
+  updatedAt: "2026-09-19T00:00:00.000Z",
 };
 
 /**
@@ -50,28 +50,28 @@ const withAClient = async () => {
 
   await createDatabaseDownloadClientStore(db).insert({
     id: CLIENT_ID,
-    name: 'qBittorrent',
-    kind: 'qbittorrent',
+    name: "qBittorrent",
+    kind: "qbittorrent",
     plugin: null,
-    url: 'http://qbittorrent:8080',
-    username: '',
-    password: '',
-    apiKey: '',
+    url: "http://qbittorrent:8080",
+    username: "",
+    password: "",
+    apiKey: "",
     categories: DEFAULT_DOWNLOAD_CATEGORIES,
-    remotePath: '',
-    localPath: '',
+    remotePath: "",
+    localPath: "",
     priority: 25,
     isEnabled: true,
     giveUpRules: {},
-    createdAt: '2026-09-19T00:00:00.000Z',
-    updatedAt: '2026-09-19T00:00:00.000Z',
+    createdAt: "2026-09-19T00:00:00.000Z",
+    updatedAt: "2026-09-19T00:00:00.000Z",
   });
 
   return db;
 };
 
-describe('createDatabaseSentDownloadStore', () => {
-  it('keeps a download, and reads it back as it was given', async () => {
+describe("createDatabaseSentDownloadStore", () => {
+  it("keeps a download, and reads it back as it was given", async () => {
     const store = createDatabaseSentDownloadStore(await withAClient());
 
     expect(await store.insert(DUNE)).toEqual(DUNE);
@@ -80,34 +80,34 @@ describe('createDatabaseSentDownloadStore', () => {
     expect(await store.find(CLIENT_ID)).toBeNull();
   });
 
-  it('keeps when it finished, and when it was sent', async () => {
+  it("keeps when it finished, and when it was sent", async () => {
     const store = createDatabaseSentDownloadStore(await withAClient());
 
-    await store.insert({ ...DUNE, finishedAt: '2026-09-19T01:00:00.000Z' });
+    await store.insert({ ...DUNE, finishedAt: "2026-09-19T01:00:00.000Z" });
 
     expect(
       await store.update(DUNE.id, {
-        state: 'done',
+        state: "done",
         progress: 1,
-        sentAt: '2026-09-18T00:00:00.000Z',
+        sentAt: "2026-09-18T00:00:00.000Z",
         finishedAt: null,
-        updatedAt: '2026-09-19T02:00:00.000Z',
+        updatedAt: "2026-09-19T02:00:00.000Z",
       }),
     ).toEqual({
       ...DUNE,
-      state: 'done',
+      state: "done",
       progress: 1,
-      sentAt: '2026-09-18T00:00:00.000Z',
+      sentAt: "2026-09-18T00:00:00.000Z",
       finishedAt: null,
-      updatedAt: '2026-09-19T02:00:00.000Z',
+      updatedAt: "2026-09-19T02:00:00.000Z",
     });
-    expect(await store.update(DUNE.id, { finishedAt: '2026-09-19T03:00:00.000Z' })).toMatchObject({
-      finishedAt: '2026-09-19T03:00:00.000Z',
+    expect(await store.update(DUNE.id, { finishedAt: "2026-09-19T03:00:00.000Z" })).toMatchObject({
+      finishedAt: "2026-09-19T03:00:00.000Z",
     });
-    expect(await store.update(CLIENT_ID, { state: 'done' })).toBeNull();
+    expect(await store.update(CLIENT_ID, { state: "done" })).toBeNull();
   });
 
-  it('forgets a download, and says whether there was one', async () => {
+  it("forgets a download, and says whether there was one", async () => {
     const store = createDatabaseSentDownloadStore(await withAClient());
 
     await store.insert(DUNE);
@@ -116,7 +116,7 @@ describe('createDatabaseSentDownloadStore', () => {
     expect(await store.remove(DUNE.id)).toBe(false);
   });
 
-  it('forgets a client’s downloads along with the client', async () => {
+  it("forgets a client’s downloads along with the client", async () => {
     const db = await withAClient();
     const store = createDatabaseSentDownloadStore(db);
 

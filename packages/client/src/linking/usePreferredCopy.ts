@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
-import { bestCopyOf } from '@ValenceClient/linking/bestCopyOf';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { useQuery } from "@tanstack/react-query";
+import { bestCopyOf } from "@ValenceClient/linking/bestCopyOf";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * The copy of a title to play for somebody who would rather have the best one: a linked server's
@@ -14,8 +14,8 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  * @returns The id of the copy to play instead, or nothing.
  */
 const usePreferredCopy = (
-  title: Pick<MediaSummary, 'height'> | null | undefined,
-  copies: readonly Pick<MediaSummary, 'id' | 'height' | 'libraryId'>[],
+  title: Pick<MediaSummary, "height"> | null | undefined,
+  copies: readonly Pick<MediaSummary, "id" | "height" | "libraryId">[],
 ): string | null => {
   const originOf = useOriginOf();
   const watchingNow = useQuery(profileQueries.watching());

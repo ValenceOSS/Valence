@@ -1,4 +1,4 @@
-import type { ChapterDraft } from '@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/ChapterDraft.types';
+import type { ChapterDraft } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/ChapterDraft.types";
 
 type ChapterRowProps = {
   chapter: ChapterDraft;

@@ -1,5 +1,5 @@
-import type { AudiobookTrack } from '@ValenceClient/books/createAudiobookPlayer';
-import type { Book, ListeningProgress } from '@ValenceContracts/schemas/Book';
+import type { AudiobookTrack } from "@ValenceClient/books/createAudiobookPlayer";
+import type { Book, ListeningProgress } from "@ValenceContracts/schemas/Book";
 
 type TheChaptersToHearProps = {
   book: Book;

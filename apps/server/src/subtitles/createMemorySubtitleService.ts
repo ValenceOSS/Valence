@@ -1,8 +1,8 @@
-import { cuesOfScript } from './cuesOfScript';
-import { toWebVtt } from '@ValenceCore/functions/toWebVtt';
-import { isStyledSubtitle } from '@ValenceContracts/functions/isStyledSubtitle';
-import { trackId } from './SubtitleService';
-import type { SubtitleService, SubtitleTrack } from './SubtitleService';
+import { cuesOfScript } from "./cuesOfScript";
+import { toWebVtt } from "@ValenceCore/functions/toWebVtt";
+import { isStyledSubtitle } from "@ValenceContracts/functions/isStyledSubtitle";
+import { trackId } from "./SubtitleService";
+import type { SubtitleService, SubtitleTrack } from "./SubtitleService";
 
 type MemorySubtitle = {
   path: string;
@@ -12,7 +12,7 @@ type MemorySubtitle = {
   contents: string;
   isForced?: boolean;
   isHearingImpaired?: boolean;
-  delivery?: 'text' | 'burnIn';
+  delivery?: "text" | "burnIn";
   streamIndex?: number | null;
 };
 
@@ -39,7 +39,7 @@ const createMemorySubtitleService = (state: MemoryState = {}): SubtitleService =
       format: track.format,
       isForced: track.isForced ?? false,
       isHearingImpaired: track.isHearingImpaired ?? false,
-      delivery: track.delivery ?? 'text',
+      delivery: track.delivery ?? "text",
       streamIndex: track.streamIndex ?? null,
     }));
   };

@@ -1,7 +1,7 @@
-import type { ReleaseParts } from './ReleaseParts';
+import type { ReleaseParts } from "./ReleaseParts";
 
 type SubtitleVideo = {
-  kind: 'movie' | 'episode';
+  kind: "movie" | "episode";
   parts: ReleaseParts;
   season: number | null;
   episode: number | null;

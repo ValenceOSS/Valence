@@ -1,4 +1,4 @@
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 const SHORT_TITLE_WORDS = 2;
 
@@ -13,10 +13,10 @@ const VOLUME_NUMBER = /^\d{1,3}$/;
  */
 const wordsOf = (name: string): string =>
   ` ${name
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()} `;
 
 /**
@@ -31,7 +31,7 @@ const wordsOf = (name: string): string =>
  */
 const isNamedAsVolume = (named: string, wanted: string, volume: number): boolean => {
   for (let at = named.indexOf(wanted); at !== -1; at = named.indexOf(wanted, at + 1)) {
-    const next = named.slice(at + wanted.length).split(' ')[0] ?? '';
+    const next = named.slice(at + wanted.length).split(" ")[0] ?? "";
 
     if (!VOLUME_NUMBER.test(next) || Number(next) === volume) {
       return true;
@@ -55,13 +55,13 @@ const isNamedAsVolume = (named: string, wanted: string, volume: number): boolean
  * @returns Whether it is for that book.
  */
 const matchBook = (
-  request: Pick<MediaRequestRecord, 'title' | 'aliases' | 'artistName'> &
-    Partial<Pick<MediaRequestRecord, 'narrations'>>,
+  request: Pick<MediaRequestRecord, "title" | "aliases" | "artistName"> &
+    Partial<Pick<MediaRequestRecord, "narrations">>,
   releaseTitle: string,
   { checksVolume = true }: { checksVolume?: boolean } = {},
 ): boolean => {
   const named = wordsOf(releaseTitle);
-  const surname = (request.artistName ?? '').trim().split(/\s+/).at(-1) ?? '';
+  const surname = (request.artistName ?? "").trim().split(/\s+/).at(-1) ?? "";
   const position = Number(
     (request.narrations ?? []).find((narration) => (narration.seriesPosition ?? null) !== null)
       ?.seriesPosition ?? 1,
@@ -71,7 +71,7 @@ const matchBook = (
   return [request.title, ...request.aliases].some((title) => {
     const wanted = wordsOf(title);
 
-    if (wanted.trim() === '' || !named.includes(wanted)) {
+    if (wanted.trim() === "" || !named.includes(wanted)) {
       return false;
     }
 
@@ -80,8 +80,8 @@ const matchBook = (
     }
 
     return (
-      wanted.trim().split(' ').length > SHORT_TITLE_WORDS ||
-      (surname !== '' && named.includes(wordsOf(surname)))
+      wanted.trim().split(" ").length > SHORT_TITLE_WORDS ||
+      (surname !== "" && named.includes(wordsOf(surname)))
     );
   });
 };

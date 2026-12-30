@@ -1,8 +1,8 @@
 const SOCKETS = 10;
 
-const FLATPAK = 'app/com.discordapp.Discord';
+const FLATPAK = "app/com.discordapp.Discord";
 
-const SNAP = 'snap.discord';
+const SNAP = "snap.discord";
 
 /**
  * Every place the Discord client might be listening, in the order worth trying.
@@ -32,18 +32,18 @@ const whereDiscordListens = (
 ): string[] => {
   const numbered = Array.from({ length: SOCKETS }, (_, at) => at);
 
-  if (platform === 'win32') {
+  if (platform === "win32") {
     return numbered.map((at) => `\\\\?\\pipe\\discord-ipc-${at.toString()}`);
   }
 
   const base =
-    environment['XDG_RUNTIME_DIR'] ??
-    environment['TMPDIR'] ??
-    environment['TMP'] ??
-    environment['TEMP'] ??
+    environment["XDG_RUNTIME_DIR"] ??
+    environment["TMPDIR"] ??
+    environment["TMP"] ??
+    environment["TEMP"] ??
     temporary;
 
-  const trimmed = base.replace(/\/+$/, '');
+  const trimmed = base.replace(/\/+$/, "");
 
   return [trimmed, `${trimmed}/${FLATPAK}`, `${trimmed}/${SNAP}`].flatMap((directory) =>
     numbered.map((at) => `${directory}/discord-ipc-${at.toString()}`),

@@ -5,12 +5,12 @@ import {
   readSubtitleFontRoute,
   readSubtitleRoute,
   readSubtitleScriptRoute,
-} from '@ValenceServer/routes/SubtitleRoute';
-import { shiftSubtitleCues } from '@ValenceCore/functions/shiftSubtitleCues';
-import { shiftWebVtt } from '@ValenceCore/functions/shiftWebVtt';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/SubtitleRoute";
+import { shiftSubtitleCues } from "@ValenceCore/functions/shiftSubtitleCues";
+import { shiftWebVtt } from "@ValenceCore/functions/shiftWebVtt";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Registers the subtitle endpoints, the scripts styled tracks are drawn from and the fonts they
@@ -38,91 +38,91 @@ const serveSubtitle = (app: OpenAPIHono, context: AppContext): void => {
   };
 
   app.openapi(listSubtitlesRoute, async (context) => {
-    const tracks = await subtitles.list(context.req.valid('param').mediaId);
+    const tracks = await subtitles.list(context.req.valid("param").mediaId);
 
     if (tracks === null) {
-      return context.json(refuse('error.common.noSuchMediaItem'), 404);
+      return context.json(refuse("error.common.noSuchMediaItem"), 404);
     }
 
     return context.json({ tracks }, 200);
   });
 
   app.openapi(readSubtitleRoute, async (context) => {
-    const { mediaId, trackId } = context.req.valid('param');
-    const { from } = context.req.valid('query');
+    const { mediaId, trackId } = context.req.valid("param");
+    const { from } = context.req.valid("query");
 
     const attempted = await attempt(() => subtitles.read(mediaId, trackId));
 
-    if ('failure' in attempted) {
-      return context.json(refuse('error.subtitle.couldNotBeReadJustNow'), 503);
+    if ("failure" in attempted) {
+      return context.json(refuse("error.subtitle.couldNotBeReadJustNow"), 503);
     }
 
     const track = attempted.read;
 
     if (track === null) {
-      return context.json(refuse('error.common.noSuchTrack'), 404);
+      return context.json(refuse("error.common.noSuchTrack"), 404);
     }
 
     return context.body(shiftWebVtt(track, from), 200, {
-      'content-type': 'text/vtt; charset=utf-8',
+      "content-type": "text/vtt; charset=utf-8",
     });
   });
 
   app.openapi(readSubtitleCuesRoute, async (context) => {
-    const { mediaId, trackId } = context.req.valid('param');
-    const { from } = context.req.valid('query');
+    const { mediaId, trackId } = context.req.valid("param");
+    const { from } = context.req.valid("query");
 
     const attempted = await attempt(() => subtitles.readCues(mediaId, trackId));
 
-    if ('failure' in attempted) {
-      return context.json(refuse('error.subtitle.couldNotBeReadJustNow'), 503);
+    if ("failure" in attempted) {
+      return context.json(refuse("error.subtitle.couldNotBeReadJustNow"), 503);
     }
 
     const cues = attempted.read;
 
     if (cues === null) {
-      return context.json(refuse('error.subtitle.thatTrackCarriesNoStylingOf'), 404);
+      return context.json(refuse("error.subtitle.thatTrackCarriesNoStylingOf"), 404);
     }
 
     return context.json({ cues: shiftSubtitleCues(cues, from) }, 200);
   });
 
   app.openapi(readSubtitleScriptRoute, async (context) => {
-    const { mediaId, trackId } = context.req.valid('param');
+    const { mediaId, trackId } = context.req.valid("param");
 
     const attempted = await attempt(() => subtitles.readScript(mediaId, trackId));
 
-    if ('failure' in attempted) {
-      return context.json(refuse('error.subtitle.couldNotBeReadJustNow'), 503);
+    if ("failure" in attempted) {
+      return context.json(refuse("error.subtitle.couldNotBeReadJustNow"), 503);
     }
 
     const script = attempted.read;
 
     if (script === null) {
-      return context.json(refuse('error.subtitle.thatTrackCarriesNoStylingOf'), 404);
+      return context.json(refuse("error.subtitle.thatTrackCarriesNoStylingOf"), 404);
     }
 
-    return context.body(script, 200, { 'content-type': 'text/plain; charset=utf-8' });
+    return context.body(script, 200, { "content-type": "text/plain; charset=utf-8" });
   });
 
   app.openapi(listSubtitleFontsRoute, async (context) => {
-    const { mediaId } = context.req.valid('param');
+    const { mediaId } = context.req.valid("param");
 
     return context.json({ fonts: (await subtitleFonts?.list(mediaId).catch(() => [])) ?? [] }, 200);
   });
 
   app.openapi(readSubtitleFontRoute, async (context) => {
-    const { mediaId, name } = context.req.valid('param');
+    const { mediaId, name } = context.req.valid("param");
 
     const font = (await subtitleFonts?.read(mediaId, name).catch(() => null)) ?? null;
 
     if (font === null) {
-      return context.json(refuse('error.subtitle.noSuchFont'), 404);
+      return context.json(refuse("error.subtitle.noSuchFont"), 404);
     }
 
     return context.body(font, 200, {
-      'content-type': 'application/octet-stream',
-      'cache-control': 'private, max-age=86400',
+      "content-type": "application/octet-stream",
+      "cache-control": "private, max-age=86400",
     });
   });
 };

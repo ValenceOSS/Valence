@@ -1,9 +1,9 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Audible's own query terms, read by Audible rather than by people */
-import { z } from 'zod';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import { readAudibleBooks } from './readAudibleBooks';
-import type { AudibleBook } from './AudibleBook';
-import type { AudibleMarket } from './audibleMarketOf';
+import { z } from "zod";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import { readAudibleBooks } from "./readAudibleBooks";
+import type { AudibleBook } from "./AudibleBook";
+import type { AudibleMarket } from "./audibleMarketOf";
 
 const MOST_SIMILAR = 25;
 
@@ -27,7 +27,7 @@ const readAudibleSimilar = async (
   const read = SimilarSchema.safeParse(
     await web.json(
       `https://${market.host}/1.0/catalog/products/${encodeURIComponent(asin)}/sims?${new URLSearchParams(
-        { similarity_type: 'RawSimilarities', num_results: MOST_SIMILAR.toString() },
+        { similarity_type: "RawSimilarities", num_results: MOST_SIMILAR.toString() },
       ).toString()}`,
     ),
   );

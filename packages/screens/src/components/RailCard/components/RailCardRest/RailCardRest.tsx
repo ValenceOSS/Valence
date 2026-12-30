@@ -1,16 +1,16 @@
-import { Check as CheckIcon, Clapperboard as ClapperboardIcon } from '@keyline-icons/react';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { AvatarCount } from '@ValenceLabs/core/components/AvatarCount/AvatarCount';
-import { AvatarGroup } from '@ValenceLabs/core/components/AvatarGroup/AvatarGroup';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { RailCardPress } from '@ValenceScreens/components/RailCard/components/RailCardPress/RailCardPress';
-import { t } from '@ValenceI18n/t';
-import { useState } from 'react';
-import type { RailCardRestProps } from './RailCardRest.types';
+import { Check as CheckIcon, Clapperboard as ClapperboardIcon } from "@keyline-icons/react";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { AvatarCount } from "@ValenceLabs/core/components/AvatarCount/AvatarCount";
+import { AvatarGroup } from "@ValenceLabs/core/components/AvatarGroup/AvatarGroup";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { RailCardPress } from "@ValenceScreens/components/RailCard/components/RailCardPress/RailCardPress";
+import { t } from "@ValenceI18n/t";
+import { useState } from "react";
+import type { RailCardRestProps } from "./RailCardRest.types";
 
 const MOST_MARKS = 3;
 
@@ -59,27 +59,27 @@ const RailCardRest = ({
       <span
         data-rest=""
         className={cn(
-          'relative block overflow-hidden rounded-md bg-raised ring-1 ring-line [box-shadow:var(--rail-card-picture-shadow)]',
-          shape === 'poster'
-            ? 'aspect-[2/3]'
-            : shape === 'square'
-              ? 'aspect-square'
-              : 'aspect-video',
+          "relative block overflow-hidden rounded-md bg-raised ring-1 ring-line [box-shadow:var(--rail-card-picture-shadow)]",
+          shape === "poster"
+            ? "aspect-[2/3]"
+            : shape === "square"
+              ? "aspect-square"
+              : "aspect-video",
         )}
       >
         {shows ? (
           <img
             src={imageUrl}
             alt=""
-            {...(isLazy ? { loading: 'lazy' } : {})}
+            {...(isLazy ? { loading: "lazy" } : {})}
             decoding="async"
             draggable={false}
             onError={() => {
               setMissing(imageUrl);
             }}
             className={cn(
-              'size-full transition-transform duration-300 ease-(--ease-out) motion-reduce:transition-none pointer-fine:group-hover/card:scale-[1.04]',
-              fitsWhole ? 'object-contain' : 'object-cover',
+              "size-full transition-transform duration-300 ease-(--ease-out) motion-reduce:transition-none pointer-fine:group-hover/card:scale-[1.04]",
+              fitsWhole ? "object-contain" : "object-cover",
             )}
           />
         ) : (
@@ -93,7 +93,7 @@ const RailCardRest = ({
         {badges.length === 0 ? null : (
           <span className="absolute start-3 top-3 flex flex-wrap gap-1.5">
             {badges.map((badge) =>
-              typeof badge === 'string' ? (
+              typeof badge === "string" ? (
                 <Badge key={badge} tone="contrast" size="sm">
                   {badge}
                 </Badge>
@@ -122,7 +122,7 @@ const RailCardRest = ({
                 aria-label={countLabel ?? count.toString()}
                 className="flex items-center justify-center rounded-es-lg bg-mist px-3 py-1 text-xs font-bold text-void tabular-nums"
               >
-                {count > 99 ? '99+' : count.toString()}
+                {count > 99 ? "99+" : count.toString()}
               </span>
             </Tooltip>
           </span>
@@ -130,7 +130,7 @@ const RailCardRest = ({
 
         {marks.length === 0 ? null : (
           <span className="absolute bottom-3 start-3 flex">
-            <AvatarGroup label={t('screens.railCard.serversThatHaveIt')} size="xs">
+            <AvatarGroup label={t("screens.railCard.serversThatHaveIt")} size="xs">
               {drawn.map((mark) => (
                 <Avatar
                   key={mark.label}
@@ -144,7 +144,7 @@ const RailCardRest = ({
               {leftOut === 0 ? null : (
                 <AvatarCount
                   count={leftOut}
-                  label={t('ui.mediaCard.countMoreServersHaveIt', { count: leftOut })}
+                  label={t("ui.mediaCard.countMoreServersHaveIt", { count: leftOut })}
                   size="xs"
                 />
               )}
@@ -154,10 +154,10 @@ const RailCardRest = ({
 
         {watchedFraction === undefined || watchedFraction < 1 ? null : (
           <span className="absolute bottom-3 end-3">
-            <Tooltip label={t('common.watched')}>
+            <Tooltip label={t("common.watched")}>
               <span
                 role="img"
-                aria-label={t('common.watched')}
+                aria-label={t("common.watched")}
                 className="flex size-6 items-center justify-center rounded-full bg-success text-mist"
               >
                 <Icon of={CheckIcon} size={14} />
@@ -169,7 +169,7 @@ const RailCardRest = ({
 
       {watchedFraction === undefined || watchedFraction <= 0 || watchedFraction >= 1 ? null : (
         <Progress
-          label={t('common.watched')}
+          label={t("common.watched")}
           value={Math.round(watchedFraction * 100)}
           thin
           full
@@ -188,6 +188,6 @@ const RailCardRest = ({
   );
 };
 
-RailCardRest.displayName = 'RailCardRest';
+RailCardRest.displayName = "RailCardRest";
 
 export { RailCardRest };

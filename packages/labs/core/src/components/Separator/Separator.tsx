@@ -1,21 +1,21 @@
-import { Separator as BaseSeparator } from '@base-ui/react/separator';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { SeparatorProps } from './Separator.types';
-import { separatorLineStyles } from './separatorLineStyles';
-import { separatorStyles } from './separatorStyles';
+import { Separator as BaseSeparator } from "@base-ui/react/separator";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { SeparatorProps } from "./Separator.types";
+import { separatorLineStyles } from "./separatorLineStyles";
+import { separatorStyles } from "./separatorStyles";
 
 /** A hairline between things that belong apart: across a menu, a list or a page, or upright between tools in a bar, with a word such as "or" set into its middle when it is given one. */
 const Separator = ({
-  orientation = 'horizontal',
-  look = 'line',
-  inset = 'none',
+  orientation = "horizontal",
+  look = "line",
+  inset = "none",
   label,
   className,
 }: SeparatorProps) => {
-  if (label !== undefined && orientation === 'horizontal') {
+  if (label !== undefined && orientation === "horizontal") {
     return (
       <div
-        className={cn(separatorStyles({ orientation: 'labelled', look, inset }), className)}
+        className={cn(separatorStyles({ orientation: "labelled", look, inset }), className)}
         data-labelled=""
         data-look={look}
         data-inset={inset}
@@ -35,6 +35,6 @@ const Separator = ({
     />
   );
 };
-Separator.displayName = 'Separator';
+Separator.displayName = "Separator";
 
 export { Separator };

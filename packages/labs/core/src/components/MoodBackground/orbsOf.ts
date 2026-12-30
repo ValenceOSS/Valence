@@ -1,6 +1,6 @@
-import { channelsOf } from '@ValenceCore/functions/channelsOf';
-import { HOUSE_LIGHTS } from './HOUSE_LIGHTS';
-import type { MoodLight, Orbs } from './MoodBackground.types';
+import { channelsOf } from "@ValenceCore/functions/channelsOf";
+import { HOUSE_LIGHTS } from "./HOUSE_LIGHTS";
+import type { MoodLight, Orbs } from "./MoodBackground.types";
 
 const ACROSS = 6;
 const DOWN = 4;
@@ -14,12 +14,12 @@ const BLOOMS = Array.from({ length: ACROSS * DOWN }, (_, at) => ({
 
 /** The twenty-four orbs of light a set of colours makes: where each sits, how strongly it glows and its colour, falling back to the house lights when none are given. */
 const orbsOf = (lights: readonly MoodLight[]): Orbs => {
-  const given = lights.filter((one) => one.color !== '');
+  const given = lights.filter((one) => one.color !== "");
   const lit = given.length === 0 ? HOUSE_LIGHTS : given;
   return BLOOMS.map((bloom, at) => {
     const one = lit.length >= BLOOMS.length ? lit[at] : lit[at % lit.length];
     if (one === undefined) return [0, 0, 0, 0, 0, 0];
-    const [across = '50%', down = '45%'] = (at < lit.length ? (one.at ?? bloom.at) : bloom.at)
+    const [across = "50%", down = "45%"] = (at < lit.length ? (one.at ?? bloom.at) : bloom.at)
       .trim()
       .split(/\s+/u);
     const [red = 0, green = 0, blue = 0] = channelsOf(one.color) ?? [];

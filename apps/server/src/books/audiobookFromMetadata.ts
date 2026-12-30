@@ -1,8 +1,8 @@
-import { audiobookTitleOf } from '@ValenceContracts/functions/audiobookTitleOf';
-import type { IAudioMetadata, IChapter } from 'music-metadata';
-import type { ChapterMark } from '@ValenceContracts/schemas/Book';
-import { chapterTitleOf } from './chapterTitleOf';
-import type { ListenBook } from './BookFile';
+import { audiobookTitleOf } from "@ValenceContracts/functions/audiobookTitleOf";
+import type { IAudioMetadata, IChapter } from "music-metadata";
+import type { ChapterMark } from "@ValenceContracts/schemas/Book";
+import { chapterTitleOf } from "./chapterTitleOf";
+import type { ListenBook } from "./BookFile";
 
 /**
  * Where a chapter mark falls, in seconds: its own timescale where the file gives one, and otherwise
@@ -64,11 +64,11 @@ const audiobookFromMetadata = (meta: IAudioMetadata): ListenBook | null => {
   const author = common.albumArtist ?? common.artist ?? null;
   const description = common.description?.[0] ?? common.comments?.[0]?.text ?? null;
   const picture =
-    common.picture?.find((each) => each.type?.toLowerCase().includes('front') === true) ??
+    common.picture?.find((each) => each.type?.toLowerCase().includes("front") === true) ??
     common.picture?.[0];
 
   return {
-    layout: 'audio',
+    layout: "audio",
     durationSeconds,
     marks: marksOf(meta.format.chapters ?? [], durationSeconds),
     track: common.trackNumber ?? null,

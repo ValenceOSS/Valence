@@ -1,5 +1,5 @@
-import { headersFor } from './headersFor';
-import type { LiveHealth } from '@ValenceContracts/schemas/LiveTv';
+import { headersFor } from "./headersFor";
+import type { LiveHealth } from "@ValenceContracts/schemas/LiveTv";
 
 const WAITS_MS = 12_000;
 
@@ -16,18 +16,18 @@ type Asking = { userAgent: string | null; referrer: string | null };
  */
 const healthOfStatus = (status: number | null): LiveHealth => {
   if (status === null) {
-    return 'unreachable';
+    return "unreachable";
   }
 
   if (status === 200 || status === 206) {
-    return 'onAir';
+    return "onAir";
   }
 
   if (status === 404 || status === 410) {
-    return 'offAir';
+    return "offAir";
   }
 
-  return status === 401 || status === 403 || status === 451 ? 'refused' : 'unreachable';
+  return status === 401 || status === 403 || status === 451 ? "refused" : "unreachable";
 };
 
 /**
@@ -76,7 +76,7 @@ const ask = async (
   isWhole: boolean,
 ): Promise<{ status: number; text: string; at: string } | null> => {
   const response = await fetcher(address, {
-    headers: { ...headersFor(asking), ...(isWhole ? {} : { range: 'bytes=0-1023' }) },
+    headers: { ...headersFor(asking), ...(isWhole ? {} : { range: "bytes=0-1023" }) },
     signal: AbortSignal.timeout(WAITS_MS),
   }).catch(() => null);
 
@@ -84,14 +84,14 @@ const ask = async (
     return null;
   }
 
-  const text = isWhole && response.ok ? await readUpTo(response, MOST_BYTES) : '';
+  const text = isWhole && response.ok ? await readUpTo(response, MOST_BYTES) : "";
 
   void response.body?.cancel().catch(() => undefined);
 
   return {
     status: response.status,
     text,
-    at: response.headers.get('x-valence-final-address') ?? (response.url || address),
+    at: response.headers.get("x-valence-final-address") ?? (response.url || address),
   };
 };
 
@@ -106,7 +106,7 @@ const newestSegmentOf = (playlist: string, base: string): string | null => {
   const listed = playlist
     .split(/\r?\n/u)
     .map((line) => line.trim())
-    .filter((line) => line !== '' && !line.startsWith('#'));
+    .filter((line) => line !== "" && !line.startsWith("#"));
   const newest = listed.at(-1);
 
   return newest === undefined ? null : new URL(newest, base).toString();
@@ -123,7 +123,7 @@ const newestSegmentOf = (playlist: string, base: string): string | null => {
  */
 const currentDashSegmentOf = (manifest: string, base: string, now: number): string | null => {
   const begun = /availabilityStartTime="([^"]+)"/u.exec(manifest)?.[1];
-  const template = /<SegmentTemplate\b([^>]*)>/u.exec(manifest)?.[1] ?? '';
+  const template = /<SegmentTemplate\b([^>]*)>/u.exec(manifest)?.[1] ?? "";
   const media = /\bmedia="([^"]*\$Number\$[^"]*)"/u.exec(template)?.[1];
   const duration = Number(/\bduration="(\d+)"/u.exec(template)?.[1] ?? 0);
   const timescale = Number(/\btimescale="(\d+)"/u.exec(template)?.[1] ?? 1);
@@ -137,7 +137,7 @@ const currentDashSegmentOf = (manifest: string, base: string, now: number): stri
   const number = first + Math.max(Math.floor(seconds / (duration / timescale)) - 3, 0);
 
   return new URL(
-    media.replace(/\$RepresentationID\$/gu, '').replace(/\$Number(%0\d+d)?\$/gu, number.toString()),
+    media.replace(/\$RepresentationID\$/gu, "").replace(/\$Number(%0\d+d)?\$/gu, number.toString()),
     base,
   ).toString();
 };
@@ -161,7 +161,7 @@ const checkChannel = async (
   now: number = Date.now(),
 ): Promise<LiveHealth> => {
   if (!/^https?:\/\//iu.test(streamUrl)) {
-    return 'unsure';
+    return "unsure";
   }
 
   const top = await ask(streamUrl, asking, fetcher, true);
@@ -170,7 +170,7 @@ const checkChannel = async (
     return healthOfStatus(top?.status ?? null);
   }
 
-  if (top.text.trimStart().startsWith('#EXTM3U')) {
+  if (top.text.trimStart().startsWith("#EXTM3U")) {
     const variant = /#EXT-X-STREAM-INF[^\n]*\n\s*([^#\s][^\n]*)/u.exec(top.text)?.[1]?.trim();
     const media =
       variant === undefined
@@ -184,7 +184,7 @@ const checkChannel = async (
     const segment = newestSegmentOf(media.text, media.at);
 
     return segment === null
-      ? 'offAir'
+      ? "offAir"
       : healthOfStatus((await ask(segment, asking, fetcher, false))?.status ?? null);
   }
 
@@ -192,11 +192,11 @@ const checkChannel = async (
     const segment = currentDashSegmentOf(top.text, top.at, now);
 
     return segment === null
-      ? 'onAir'
+      ? "onAir"
       : healthOfStatus((await ask(segment, asking, fetcher, false))?.status ?? null);
   }
 
-  return /^\s*</u.test(top.text) ? 'notAStream' : 'onAir';
+  return /^\s*</u.test(top.text) ? "notAStream" : "onAir";
 };
 
 export { checkChannel };

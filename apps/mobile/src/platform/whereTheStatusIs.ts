@@ -1,4 +1,4 @@
-import { requireOptionalNativeModule } from 'expo';
+import { requireOptionalNativeModule } from "expo";
 
 type AStatusFrame = { x: number; y: number; width: number; height: number };
 
@@ -13,7 +13,7 @@ type NativeSideStrip = {
  * @returns Its frame, or nothing where the status is hidden or this phone cannot say.
  */
 const whereTheStatusIs = async (): Promise<AStatusFrame | null> => {
-  const strip = requireOptionalNativeModule<NativeSideStrip>('ValenceSideStrip');
+  const strip = requireOptionalNativeModule<NativeSideStrip>("ValenceSideStrip");
 
   return strip === null ? null : strip.statusFrame();
 };

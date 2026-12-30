@@ -1,10 +1,10 @@
-import { mkdtemp } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { eq } from 'drizzle-orm';
-import sharp from 'sharp';
-import { describe, expect, it, vi } from 'vitest';
-import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
+import { mkdtemp } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { eq } from "drizzle-orm";
+import sharp from "sharp";
+import { describe, expect, it, vi } from "vitest";
+import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import {
   ageCeiling,
   collection,
@@ -16,53 +16,53 @@ import {
   user,
   viewerProfile,
   watchProgress,
-} from '#dialect/Schema';
-import { aMediaItemRow } from '@ValenceServer/testing/aMediaItemRow';
-import { createDatabaseCollectionService } from './createDatabaseCollectionService';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { TitleRules } from '@ValenceContracts/schemas/SmartRules';
-import type { LibraryService } from '@ValenceServer/library/LibraryService';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+} from "#dialect/Schema";
+import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
+import { createDatabaseCollectionService } from "./createDatabaseCollectionService";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { TitleRules } from "@ValenceContracts/schemas/SmartRules";
+import type { LibraryService } from "@ValenceServer/library/LibraryService";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 const STARTING_POSTGRES_MS = 60_000;
 
-const FILMS = '00000000-0000-4000-8000-0000000000f1';
+const FILMS = "00000000-0000-4000-8000-0000000000f1";
 
-const SHOWS = '00000000-0000-4000-8000-0000000000f2';
+const SHOWS = "00000000-0000-4000-8000-0000000000f2";
 
-const LOCKED = '00000000-0000-4000-8000-0000000000f3';
+const LOCKED = "00000000-0000-4000-8000-0000000000f3";
 
-const FIRST = '00000000-0000-4000-8000-000000000001';
+const FIRST = "00000000-0000-4000-8000-000000000001";
 
-const SECOND = '00000000-0000-4000-8000-000000000002';
+const SECOND = "00000000-0000-4000-8000-000000000002";
 
-const GROWN_UP = '00000000-0000-4000-8000-000000000003';
+const GROWN_UP = "00000000-0000-4000-8000-000000000003";
 
-const BEHIND_A_LOCK = '00000000-0000-4000-8000-000000000004';
+const BEHIND_A_LOCK = "00000000-0000-4000-8000-000000000004";
 
-const PILOT = '00000000-0000-4000-8000-000000000005';
+const PILOT = "00000000-0000-4000-8000-000000000005";
 
-const FINALE = '00000000-0000-4000-8000-000000000006';
+const FINALE = "00000000-0000-4000-8000-000000000006";
 
-const SHOW = '00000000-0000-4000-8000-00000000000a';
+const SHOW = "00000000-0000-4000-8000-00000000000a";
 
-const NOWHERE = '00000000-0000-4000-8000-00000000000b';
+const NOWHERE = "00000000-0000-4000-8000-00000000000b";
 
-const FILMS_BY_TITLE: TitleRules = { holds: 'films', rules: [], order: 'title', limit: null };
+const FILMS_BY_TITLE: TitleRules = { holds: "films", rules: [], order: "title", limit: null };
 
-const FINISHED: TitleRules = { ...FILMS_BY_TITLE, rules: [{ kind: 'watched', state: 'finished' }] };
+const FINISHED: TitleRules = { ...FILMS_BY_TITLE, rules: [{ kind: "watched", state: "finished" }] };
 
 const ADMIN: Viewer = {
-  kind: 'account',
-  accountId: 'admin',
+  kind: "account",
+  accountId: "admin",
   profileId: null,
   isAdministrator: true,
 };
 
 const KID: Viewer = {
-  kind: 'account',
-  accountId: 'kid',
-  profileId: 'kid-face',
+  kind: "account",
+  accountId: "kid",
+  profileId: "kid-face",
   isAdministrator: false,
 };
 
@@ -81,9 +81,9 @@ const aCard = (id: string, libraryId: string): MediaSummary => ({
   durationSeconds: 60,
   width: 1920,
   height: 1080,
-  videoCodec: 'h264',
-  videoRange: 'SDR',
-  addedAt: '2026-10-01T00:00:00.000Z',
+  videoCodec: "h264",
+  videoRange: "SDR",
+  addedAt: "2026-10-01T00:00:00.000Z",
   hasPoster: false,
   hasBackdrop: false,
   hasLogo: false,
@@ -100,40 +100,40 @@ const aServer = async () => {
   const db = await aMigratedDatabase();
 
   await db.insert(user).values([
-    { id: 'admin', name: 'Admin', email: 'admin@example.com' },
-    { id: 'kid', name: 'Kid', email: 'kid@example.com' },
+    { id: "admin", name: "Admin", email: "admin@example.com" },
+    { id: "kid", name: "Kid", email: "kid@example.com" },
   ]);
   await db
     .insert(viewerProfile)
-    .values({ id: 'kid-face', userId: 'kid', name: 'Kid', colour: 'red' });
+    .values({ id: "kid-face", userId: "kid", name: "Kid", colour: "red" });
   await db.insert(library).values([
-    { id: FILMS, name: 'Films', kind: 'movies', path: '/films' },
-    { id: SHOWS, name: 'Shows', kind: 'shows', path: '/shows' },
-    { id: LOCKED, name: 'Locked', kind: 'movies', path: '/locked' },
+    { id: FILMS, name: "Films", kind: "movies", path: "/films" },
+    { id: SHOWS, name: "Shows", kind: "shows", path: "/shows" },
+    { id: LOCKED, name: "Locked", kind: "movies", path: "/locked" },
   ]);
-  await db.insert(series).values({ id: SHOW, libraryId: SHOWS, key: 'show', title: 'Show' });
+  await db.insert(series).values({ id: SHOW, libraryId: SHOWS, key: "show", title: "Show" });
   await db.insert(mediaItem).values([
-    { ...aMediaItemRow(FIRST, FILMS), certificationAge: 0, posterUrl: 'https://art/first' },
+    { ...aMediaItemRow(FIRST, FILMS), certificationAge: 0, posterUrl: "https://art/first" },
     { ...aMediaItemRow(SECOND, FILMS), certificationAge: 0 },
     { ...aMediaItemRow(GROWN_UP, FILMS), certificationAge: 18 },
     { ...aMediaItemRow(BEHIND_A_LOCK, LOCKED), certificationAge: 0 },
     {
       ...aMediaItemRow(PILOT, SHOWS),
       seriesId: SHOW,
-      seriesTitle: 'Show',
+      seriesTitle: "Show",
       certificationAge: 0,
-      posterUrl: 'https://art/show',
+      posterUrl: "https://art/show",
     },
-    { ...aMediaItemRow(FINALE, SHOWS), seriesId: SHOW, seriesTitle: 'Show', certificationAge: 18 },
+    { ...aMediaItemRow(FINALE, SHOWS), seriesId: SHOW, seriesTitle: "Show", certificationAge: 18 },
   ]);
-  await db.insert(libraryBlock).values({ userId: 'kid', libraryId: LOCKED });
+  await db.insert(libraryBlock).values({ userId: "kid", libraryId: LOCKED });
   await db.insert(ageCeiling).values([
-    { userId: 'kid', libraryId: FILMS, maximumAge: 12, allowsUnrated: false },
-    { userId: 'kid', libraryId: SHOWS, maximumAge: 12, allowsUnrated: false },
+    { userId: "kid", libraryId: FILMS, maximumAge: 12, allowsUnrated: false },
+    { userId: "kid", libraryId: SHOWS, maximumAge: 12, allowsUnrated: false },
   ]);
 
   const onChanged = vi.fn();
-  const listItems = vi.fn<LibraryService['listItems']>((_viewer, libraryId, options) =>
+  const listItems = vi.fn<LibraryService["listItems"]>((_viewer, libraryId, options) =>
     Promise.resolve({
       items: (options.ids ?? []).map((id) => aCard(id, libraryId)),
       total: options.ids?.length ?? 0,
@@ -142,17 +142,17 @@ const aServer = async () => {
   const collections = createDatabaseCollectionService({
     db,
     library: { listItems },
-    artworkDirectory: await mkdtemp(join(tmpdir(), 'collections-')),
+    artworkDirectory: await mkdtemp(join(tmpdir(), "collections-")),
     onChanged,
   });
 
   return { db, collections, onChanged, listItems };
 };
 
-describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, () => {
-  it('fills a collection in the order given, once each, with an episode standing for its programme', async () => {
+describe("createDatabaseCollectionService", { timeout: STARTING_POSTGRES_MS }, () => {
+  it("fills a collection in the order given, once each, with an episode standing for its programme", async () => {
     const { collections } = await aServer();
-    const made = await collections.create({ name: 'Saga', createdBy: 'admin', isOrdered: true });
+    const made = await collections.create({ name: "Saga", createdBy: "admin", isOrdered: true });
 
     await collections.replaceEntries(made.id, [
       { mediaItemId: SECOND },
@@ -166,17 +166,17 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     const read = await collections.get(ADMIN, made.id);
 
     expect(read?.entries.map((entry) => [entry.kind, entry.media.id])).toEqual([
-      ['film', SECOND],
-      ['series', PILOT],
-      ['film', FIRST],
+      ["film", SECOND],
+      ["series", PILOT],
+      ["film", FIRST],
     ]);
-    expect(read?.collection).toMatchObject({ name: 'Saga', isOrdered: true, entryCount: 3 });
+    expect(read?.collection).toMatchObject({ name: "Saga", isOrdered: true, entryCount: 3 });
   });
 
-  it('tiles its cover from the posters there are, a programme by an episode that has one', async () => {
+  it("tiles its cover from the posters there are, a programme by an episode that has one", async () => {
     const { collections } = await aServer();
     const made = await collections.create({
-      name: 'Saga',
+      name: "Saga",
       createdBy: null,
       entries: [{ mediaItemId: SECOND }, { seriesId: SHOW }, { mediaItemId: FIRST }],
     });
@@ -184,10 +184,10 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     expect(made.coverMediaIds).toEqual([PILOT, FIRST]);
   });
 
-  it('replaces what was there rather than adding to it', async () => {
+  it("replaces what was there rather than adding to it", async () => {
     const { collections } = await aServer();
     const made = await collections.create({
-      name: 'Saga',
+      name: "Saga",
       createdBy: null,
       entries: [{ mediaItemId: FIRST }],
     });
@@ -201,7 +201,7 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     expect(read?.entries.map((entry) => entry.media.id)).toEqual([SECOND]);
   });
 
-  it('says there is nothing to replace in a collection that does not exist', async () => {
+  it("says there is nothing to replace in a collection that does not exist", async () => {
     const { collections } = await aServer();
 
     await expect(collections.replaceEntries(NOWHERE, [{ mediaItemId: FIRST }])).resolves.toBe(
@@ -209,10 +209,10 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     );
   });
 
-  it('leaves out what somebody may not reach, and a programme with no episode they may see', async () => {
+  it("leaves out what somebody may not reach, and a programme with no episode they may see", async () => {
     const { collections } = await aServer();
     const made = await collections.create({
-      name: 'Everything',
+      name: "Everything",
       createdBy: null,
       entries: [
         { mediaItemId: FIRST },
@@ -228,10 +228,10 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     expect(read?.collection.entryCount).toBe(2);
   });
 
-  it('does not offer a collection holding nothing somebody may see, unless the empty ones are asked for', async () => {
+  it("does not offer a collection holding nothing somebody may see, unless the empty ones are asked for", async () => {
     const { collections } = await aServer();
     const made = await collections.create({
-      name: 'Grown-ups',
+      name: "Grown-ups",
       createdBy: null,
       entries: [{ mediaItemId: GROWN_UP }, { mediaItemId: BEHIND_A_LOCK }],
     });
@@ -243,30 +243,30 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     ]);
   });
 
-  it('hides a programme the viewer hid themselves', async () => {
+  it("hides a programme the viewer hid themselves", async () => {
     const { db, collections } = await aServer();
 
-    await db.insert(hidden).values({ id: 'hide-show', profileId: 'kid-face', seriesId: SHOW });
+    await db.insert(hidden).values({ id: "hide-show", profileId: "kid-face", seriesId: SHOW });
 
     const made = await collections.create({
-      name: 'Shows',
+      name: "Shows",
       createdBy: null,
       entries: [{ seriesId: SHOW }, { mediaItemId: FIRST }],
     });
     const read = await collections.get(KID, made.id);
 
-    expect(read?.entries.map((entry) => entry.kind)).toEqual(['film']);
+    expect(read?.entries.map((entry) => entry.kind)).toEqual(["film"]);
   });
 
-  it('finds the collections a title is in, a programme by any of its episodes', async () => {
+  it("finds the collections a title is in, a programme by any of its episodes", async () => {
     const { collections } = await aServer();
     const holding = await collections.create({
-      name: 'Holding',
+      name: "Holding",
       createdBy: null,
       entries: [{ seriesId: SHOW }],
     });
 
-    await collections.create({ name: 'Other', createdBy: null, entries: [{ mediaItemId: FIRST }] });
+    await collections.create({ name: "Other", createdBy: null, entries: [{ mediaItemId: FIRST }] });
 
     expect(
       (await collections.list(ADMIN, { containing: { mediaItemId: FINALE } })).map((one) => one.id),
@@ -276,10 +276,10 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     ).resolves.toEqual([]);
   });
 
-  it('adds only what is not there already, to the end', async () => {
+  it("adds only what is not there already, to the end", async () => {
     const { collections } = await aServer();
     const made = await collections.create({
-      name: 'Saga',
+      name: "Saga",
       createdBy: null,
       entries: [{ mediaItemId: FIRST }],
     });
@@ -294,18 +294,18 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     expect(read?.entries.map((entry) => entry.media.id)).toEqual([FIRST, SECOND]);
   });
 
-  it('moves an entry to the top, and after another', async () => {
+  it("moves an entry to the top, and after another", async () => {
     const { collections } = await aServer();
     const made = await collections.create({
-      name: 'Saga',
+      name: "Saga",
       createdBy: null,
       entries: [{ mediaItemId: FIRST }, { mediaItemId: SECOND }, { seriesId: SHOW }],
     });
     const before = await collections.get(ADMIN, made.id);
     const [first, second, third] = before?.entries ?? [];
 
-    await expect(collections.move(made.id, third?.id ?? '', null)).resolves.toBe(true);
-    await expect(collections.move(made.id, first?.id ?? '', second?.id ?? '')).resolves.toBe(true);
+    await expect(collections.move(made.id, third?.id ?? "", null)).resolves.toBe(true);
+    await expect(collections.move(made.id, first?.id ?? "", second?.id ?? "")).resolves.toBe(true);
     await expect(collections.move(made.id, NOWHERE, null)).resolves.toBe(false);
 
     const after = await collections.get(ADMIN, made.id);
@@ -313,23 +313,23 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     expect(after?.entries.map((entry) => entry.media.id)).toEqual([PILOT, SECOND, FIRST]);
   });
 
-  it('says whether there was an entry to take out', async () => {
+  it("says whether there was an entry to take out", async () => {
     const { collections } = await aServer();
     const made = await collections.create({
-      name: 'Saga',
+      name: "Saga",
       createdBy: null,
       entries: [{ mediaItemId: FIRST }],
     });
-    const entryId = (await collections.get(ADMIN, made.id))?.entries[0]?.id ?? '';
+    const entryId = (await collections.get(ADMIN, made.id))?.entries[0]?.id ?? "";
 
     await expect(collections.drop(made.id, entryId)).resolves.toBe(true);
     await expect(collections.drop(made.id, entryId)).resolves.toBe(false);
   });
 
-  it('loses an entry when the film it was of is deleted', async () => {
+  it("loses an entry when the film it was of is deleted", async () => {
     const { db, collections } = await aServer();
     const made = await collections.create({
-      name: 'Saga',
+      name: "Saga",
       createdBy: null,
       entries: [{ mediaItemId: FIRST }, { mediaItemId: SECOND }],
     });
@@ -339,28 +339,28 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     expect((await collections.get(ADMIN, made.id))?.collection.entryCount).toBe(1);
   });
 
-  it('renames, describes and orders, and answers nothing for a collection that is not there', async () => {
+  it("renames, describes and orders, and answers nothing for a collection that is not there", async () => {
     const { collections } = await aServer();
-    const made = await collections.create({ name: 'Saga', createdBy: null });
+    const made = await collections.create({ name: "Saga", createdBy: null });
 
     await expect(
-      collections.update(made.id, { name: 'Trilogy', description: 'Three', isOrdered: true }),
-    ).resolves.toMatchObject({ name: 'Trilogy', description: 'Three', isOrdered: true });
-    await expect(collections.update(NOWHERE, { name: 'Nothing' })).resolves.toBeNull();
+      collections.update(made.id, { name: "Trilogy", description: "Three", isOrdered: true }),
+    ).resolves.toMatchObject({ name: "Trilogy", description: "Three", isOrdered: true });
+    await expect(collections.update(NOWHERE, { name: "Nothing" })).resolves.toBeNull();
   });
 
-  it('deletes a collection once, and says each change it made', async () => {
+  it("deletes a collection once, and says each change it made", async () => {
     const { collections, onChanged } = await aServer();
-    const made = await collections.create({ name: 'Saga', createdBy: null });
+    const made = await collections.create({ name: "Saga", createdBy: null });
 
     await expect(collections.remove(made.id)).resolves.toBe(true);
     await expect(collections.remove(made.id)).resolves.toBe(false);
     expect(onChanged).toHaveBeenCalledTimes(2);
   });
 
-  it('keeps artwork of its own, and lets it go again', async () => {
+  it("keeps artwork of its own, and lets it go again", async () => {
     const { collections } = await aServer();
-    const made = await collections.create({ name: 'Saga', createdBy: null });
+    const made = await collections.create({ name: "Saga", createdBy: null });
     const picture = new Uint8Array(
       await sharp({
         create: { width: 8, height: 8, channels: 3, background: { r: 0, g: 0, b: 0 } },
@@ -370,28 +370,28 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     );
 
     await expect(
-      collections.saveArtwork(made.id, { body: picture, contentType: 'image/png' }),
+      collections.saveArtwork(made.id, { body: picture, contentType: "image/png" }),
     ).resolves.toBeNull();
     await expect(collections.readArtwork(ADMIN, made.id)).resolves.toMatchObject({
-      contentType: 'image/webp',
+      contentType: "image/webp",
     });
     expect((await collections.list(ADMIN, { withEmpty: true }))[0]?.hasOwnArtwork).toBe(true);
     await expect(collections.dropArtwork(made.id)).resolves.toBe(true);
     await expect(collections.readArtwork(ADMIN, made.id)).resolves.toBeNull();
   });
 
-  it('cuts artwork to a poster at the part chosen, and keeps where it sits', async () => {
+  it("cuts artwork to a poster at the part chosen, and keeps where it sits", async () => {
     const { db, collections } = await aServer();
-    const made = await collections.create({ name: 'Saga', createdBy: null });
+    const made = await collections.create({ name: "Saga", createdBy: null });
     const wide = new Uint8Array(
-      await sharp({ create: { width: 1600, height: 900, channels: 3, background: '#3a8ee8' } })
+      await sharp({ create: { width: 1600, height: 900, channels: 3, background: "#3a8ee8" } })
         .png()
         .toBuffer(),
     );
 
     await collections.saveArtwork(
       made.id,
-      { body: wide, contentType: 'image/png' },
+      { body: wide, contentType: "image/png" },
       {
         zoom: 1,
         x: 1,
@@ -410,25 +410,25 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     ).toMatchObject({ width: 600, height: 900 });
   });
 
-  it('refuses artwork that is not a picture, or for a collection that is not there', async () => {
+  it("refuses artwork that is not a picture, or for a collection that is not there", async () => {
     const { collections } = await aServer();
-    const made = await collections.create({ name: 'Saga', createdBy: null });
-    const notAPicture = { body: new Uint8Array([1, 2, 3]), contentType: 'image/png' };
+    const made = await collections.create({ name: "Saga", createdBy: null });
+    const notAPicture = { body: new Uint8Array([1, 2, 3]), contentType: "image/png" };
 
     await expect(collections.saveArtwork(made.id, notAPicture)).resolves.not.toBeNull();
-    await expect(collections.saveArtwork(NOWHERE, notAPicture)).resolves.toBe('missing');
+    await expect(collections.saveArtwork(NOWHERE, notAPicture)).resolves.toBe("missing");
     await expect(collections.dropArtwork(NOWHERE)).resolves.toBe(false);
   });
 
-  it('fills a smart collection from its rules, for whoever is looking, in its order', async () => {
+  it("fills a smart collection from its rules, for whoever is looking, in its order", async () => {
     const { collections } = await aServer();
     const made = await collections.create({
-      name: 'Films',
-      createdBy: 'admin',
+      name: "Films",
+      createdBy: "admin",
       rules: FILMS_BY_TITLE,
     });
 
-    expect(made).toMatchObject({ isSmart: true, isOrdered: true, holds: ['film'], owner: null });
+    expect(made).toMatchObject({ isSmart: true, isOrdered: true, holds: ["film"], owner: null });
     expect((await collections.get(ADMIN, made.id))?.entries.map((entry) => entry.media.id)).toEqual(
       [FIRST, SECOND, GROWN_UP, BEHIND_A_LOCK],
     );
@@ -438,11 +438,11 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     ]);
   });
 
-  it('gives each of its entries the same id every time it is read', async () => {
+  it("gives each of its entries the same id every time it is read", async () => {
     const { collections } = await aServer();
     const made = await collections.create({
-      name: 'Films',
-      createdBy: 'admin',
+      name: "Films",
+      createdBy: "admin",
       rules: FILMS_BY_TITLE,
     });
     const first = await collections.get(KID, made.id);
@@ -453,12 +453,12 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     );
   });
 
-  it('reads the viewer’s watching for the server’s, and its owner’s for somebody’s own', async () => {
+  it("reads the viewer’s watching for the server’s, and its owner’s for somebody’s own", async () => {
     const { db, collections } = await aServer();
 
     await db.insert(watchProgress).values({
-      id: 'p1',
-      profileId: 'kid-face',
+      id: "p1",
+      profileId: "kid-face",
       mediaItemId: FIRST,
       positionSeconds: 5400,
       durationSeconds: 5400,
@@ -466,15 +466,15 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     });
 
     const theServers = await collections.create({
-      name: 'Seen',
-      createdBy: 'admin',
+      name: "Seen",
+      createdBy: "admin",
       rules: FINISHED,
     });
     const theKids = await collections.create({
-      name: 'Mine',
-      createdBy: 'kid',
+      name: "Mine",
+      createdBy: "kid",
       rules: FINISHED,
-      profileId: 'kid-face',
+      profileId: "kid-face",
       isShared: true,
     });
 
@@ -487,17 +487,17 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     ).toEqual([FIRST]);
   });
 
-  it('keeps somebody’s own collection to them until it is shared', async () => {
+  it("keeps somebody’s own collection to them until it is shared", async () => {
     const { collections } = await aServer();
     const made = await collections.create({
-      name: 'Mine',
-      createdBy: 'kid',
+      name: "Mine",
+      createdBy: "kid",
       rules: FILMS_BY_TITLE,
-      profileId: 'kid-face',
+      profileId: "kid-face",
     });
 
     expect((await collections.list(KID)).map((one) => [one.name, one.isMine])).toEqual([
-      ['Mine', true],
+      ["Mine", true],
     ]);
     expect(await collections.list(ADMIN, { withEmpty: true })).toEqual([]);
     await expect(collections.get(ADMIN, made.id, true)).resolves.toBeNull();
@@ -505,30 +505,30 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     await collections.update(made.id, { isShared: true });
 
     expect((await collections.list(ADMIN)).map((one) => [one.name, one.isMine])).toEqual([
-      ['Mine', false],
+      ["Mine", false],
     ]);
   });
 
-  it('offers somebody their own collection while nothing keeps its rules', async () => {
+  it("offers somebody their own collection while nothing keeps its rules", async () => {
     const { collections } = await aServer();
 
     await collections.create({
-      name: 'Mine',
-      createdBy: 'kid',
-      rules: { ...FILMS_BY_TITLE, rules: [{ kind: 'released', from: 1800, to: 1801 }] },
-      profileId: 'kid-face',
+      name: "Mine",
+      createdBy: "kid",
+      rules: { ...FILMS_BY_TITLE, rules: [{ kind: "released", from: 1800, to: 1801 }] },
+      profileId: "kid-face",
     });
 
     expect((await collections.list(KID)).map((one) => [one.name, one.entryCount])).toEqual([
-      ['Mine', 0],
+      ["Mine", 0],
     ]);
   });
 
-  it('adds nothing to a smart collection, and moves or takes nothing out of it', async () => {
+  it("adds nothing to a smart collection, and moves or takes nothing out of it", async () => {
     const { collections } = await aServer();
     const made = await collections.create({
-      name: 'Films',
-      createdBy: 'admin',
+      name: "Films",
+      createdBy: "admin",
       rules: FILMS_BY_TITLE,
     });
     const [entry] = (await collections.get(ADMIN, made.id))?.entries ?? [];
@@ -537,15 +537,15 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     await expect(collections.replaceEntries(made.id, [{ mediaItemId: FIRST }])).resolves.toBe(
       false,
     );
-    await expect(collections.move(made.id, entry?.id ?? '', null)).resolves.toBe(false);
+    await expect(collections.move(made.id, entry?.id ?? "", null)).resolves.toBe(false);
   });
 
-  it('changes the rules only of a smart collection, and shares only somebody’s own', async () => {
+  it("changes the rules only of a smart collection, and shares only somebody’s own", async () => {
     const { collections } = await aServer();
-    const byHand = await collections.create({ name: 'Saga', createdBy: 'admin' });
+    const byHand = await collections.create({ name: "Saga", createdBy: "admin" });
     const smart = await collections.create({
-      name: 'Films',
-      createdBy: 'admin',
+      name: "Films",
+      createdBy: "admin",
       rules: FILMS_BY_TITLE,
     });
 
@@ -556,13 +556,13 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
     ).resolves.toMatchObject({ entryCount: 1, rules: { limit: 1 } });
   });
 
-  it('leaves smart collections out of what a title is part of', async () => {
+  it("leaves smart collections out of what a title is part of", async () => {
     const { collections } = await aServer();
 
-    await collections.create({ name: 'Smart', createdBy: 'admin', rules: FILMS_BY_TITLE });
+    await collections.create({ name: "Smart", createdBy: "admin", rules: FILMS_BY_TITLE });
     await collections.create({
-      name: 'Saga',
-      createdBy: 'admin',
+      name: "Saga",
+      createdBy: "admin",
       entries: [{ mediaItemId: FIRST }],
     });
 
@@ -570,35 +570,35 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
       (await collections.list(ADMIN, { containing: { mediaItemId: FIRST } })).map(
         (one) => one.name,
       ),
-    ).toEqual(['Saga']);
+    ).toEqual(["Saga"]);
   });
 
-  it('says what each collection holds: what is in it, or both while it is empty', async () => {
+  it("says what each collection holds: what is in it, or both while it is empty", async () => {
     const { collections } = await aServer();
     const films = await collections.create({
-      name: 'Films',
+      name: "Films",
       createdBy: null,
       entries: [{ mediaItemId: FIRST }],
     });
     const mixed = await collections.create({
-      name: 'Mixed',
+      name: "Mixed",
       createdBy: null,
       entries: [{ mediaItemId: FIRST }, { seriesId: SHOW }],
     });
-    const empty = await collections.create({ name: 'Empty', createdBy: null });
+    const empty = await collections.create({ name: "Empty", createdBy: null });
 
-    expect(films.holds).toEqual(['film']);
-    expect(mixed.holds).toEqual(['film', 'series']);
-    expect(empty.holds).toEqual(['film', 'series']);
+    expect(films.holds).toEqual(["film"]);
+    expect(mixed.holds).toEqual(["film", "series"]);
+    expect(empty.holds).toEqual(["film", "series"]);
   });
 
-  it('shows the artwork of somebody’s own collection to nobody else until it is shared', async () => {
+  it("shows the artwork of somebody’s own collection to nobody else until it is shared", async () => {
     const { collections } = await aServer();
     const made = await collections.create({
-      name: 'Mine',
-      createdBy: 'kid',
+      name: "Mine",
+      createdBy: "kid",
       rules: FILMS_BY_TITLE,
-      profileId: 'kid-face',
+      profileId: "kid-face",
     });
     const picture = new Uint8Array(
       await sharp({
@@ -608,7 +608,7 @@ describe('createDatabaseCollectionService', { timeout: STARTING_POSTGRES_MS }, (
         .toBuffer(),
     );
 
-    await collections.saveArtwork(made.id, { body: picture, contentType: 'image/png' });
+    await collections.saveArtwork(made.id, { body: picture, contentType: "image/png" });
 
     await expect(collections.readArtwork(KID, made.id)).resolves.not.toBeNull();
     await expect(collections.readArtwork(ADMIN, made.id)).resolves.toBeNull();

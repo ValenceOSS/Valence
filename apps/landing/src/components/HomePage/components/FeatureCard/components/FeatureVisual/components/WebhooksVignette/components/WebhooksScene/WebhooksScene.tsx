@@ -1,6 +1,6 @@
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { WebhooksPicture } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/WebhooksVignette/components/WebhooksPicture/WebhooksPicture';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { WebhooksPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/WebhooksVignette/components/WebhooksPicture/WebhooksPicture";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
 
 const ACTS_AT = 70;
 
@@ -19,7 +19,7 @@ const WebhooksScene = () => {
     <AbsoluteFill>
       <div
         className="absolute -top-[5.125rem] left-4 w-[37rem]"
-        {...(isActed ? { 'data-acted': '' } : {})}
+        {...(isActed ? { "data-acted": "" } : {})}
       >
         <WebhooksPicture isActed={isActed} />
       </div>
@@ -38,6 +38,6 @@ const WebhooksScene = () => {
   );
 };
 
-WebhooksScene.displayName = 'WebhooksScene';
+WebhooksScene.displayName = "WebhooksScene";
 
 export { WebhooksScene };

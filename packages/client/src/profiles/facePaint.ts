@@ -1,6 +1,6 @@
-import { inkFor } from '@ValenceClient/library/inkFor';
+import { inkFor } from "@ValenceClient/library/inkFor";
 
-const ANGLE = '135deg';
+const ANGLE = "135deg";
 
 /**
  * Mixes two `#rrggbb` colours half and half, for judging the writing over a gradient by its middle.
@@ -10,15 +10,15 @@ const ANGLE = '135deg';
  * @returns The colour halfway between them.
  */
 const halfway = (from: string, to: string): string => {
-  const a = Number.parseInt(from.replace('#', ''), 16);
-  const b = Number.parseInt(to.replace('#', ''), 16);
+  const a = Number.parseInt(from.replace("#", ""), 16);
+  const b = Number.parseInt(to.replace("#", ""), 16);
   const mixed = [16, 8, 0].map((shift) =>
     Math.round((((a >> shift) & 255) + ((b >> shift) & 255)) / 2)
       .toString(16)
-      .padStart(2, '0'),
+      .padStart(2, "0"),
   );
 
-  return `#${mixed.join('')}`;
+  return `#${mixed.join("")}`;
 };
 
 /**
@@ -32,7 +32,7 @@ const halfway = (from: string, to: string): string => {
 const facePaint = (
   colour: string,
   colourTo: string | null | undefined,
-): { style: { backgroundColor?: string; backgroundImage?: string }; ink: 'dark' | 'light' } =>
+): { style: { backgroundColor?: string; backgroundImage?: string }; ink: "dark" | "light" } =>
   colourTo === undefined || colourTo === null || colourTo === colour
     ? { style: { backgroundColor: colour }, ink: inkFor(colour) }
     : {

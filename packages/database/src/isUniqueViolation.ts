@@ -1,1 +1,1 @@
-export { isUniqueViolation } from '#dialect/isUniqueViolation';
+export { isUniqueViolation } from "#dialect/isUniqueViolation";

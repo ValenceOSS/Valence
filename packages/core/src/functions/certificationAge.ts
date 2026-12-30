@@ -1,4 +1,4 @@
-import { CERTIFICATE_AGES } from '@ValenceCore/constants/CERTIFICATE_AGES';
+import { CERTIFICATE_AGES } from "@ValenceCore/constants/CERTIFICATE_AGES";
 
 const NUMERIC = /^(\d{1,2})\+?$/;
 
@@ -27,7 +27,7 @@ const NUMERIC = /^(\d{1,2})\+?$/;
 const certificationAge = (region: string, certification: string): number | null => {
   const said = certification.trim().toUpperCase();
 
-  if (said === '') {
+  if (said === "") {
     return null;
   }
 

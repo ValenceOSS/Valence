@@ -1,4 +1,4 @@
-import type { AHomeShelfProps } from './AHomeShelf.types';
+import type { AHomeShelfProps } from "./AHomeShelf.types";
 
 /**
  * Whether a home shelf would be drawn just as it was: the same row, or the same programmes coming
@@ -14,7 +14,7 @@ const isDrawnAlike = (was: AHomeShelfProps, now: AHomeShelfProps): boolean => {
     return false;
   }
 
-  if (was.shelf.kind === 'comingUp' || now.shelf.kind === 'comingUp') {
+  if (was.shelf.kind === "comingUp" || now.shelf.kind === "comingUp") {
     return (
       was.shelf.kind === now.shelf.kind && was.upcoming === now.upcoming && was.today === now.today
     );

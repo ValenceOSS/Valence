@@ -1,10 +1,10 @@
-import { cataloguePictureRoute } from '@ValenceServer/routes/CataloguePictureRoute';
-import { CATALOGUE_IMAGES } from '@ValenceServer/images/CATALOGUE_IMAGES';
-import { refuse } from '@ValenceI18n/refuse';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
+import { cataloguePictureRoute } from "@ValenceServer/routes/CataloguePictureRoute";
+import { CATALOGUE_IMAGES } from "@ValenceServer/images/CATALOGUE_IMAGES";
+import { refuse } from "@ValenceI18n/refuse";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
 
-const PICTURE_CACHING = 'public, max-age=604800, immutable';
+const PICTURE_CACHING = "public, max-age=604800, immutable";
 
 /**
  * Serves the catalogue's pictures from this server's own store of artwork, fetching each once.
@@ -21,17 +21,17 @@ const serveCataloguePicture = (app: OpenAPIHono, context: AppContext): void => {
   const { readImage } = context;
 
   app.openapi(cataloguePictureRoute, async (context) => {
-    const { size, file } = context.req.valid('param');
+    const { size, file } = context.req.valid("param");
     const image =
       readImage === undefined ? null : await readImage(`${CATALOGUE_IMAGES}/${size}/${file}`);
 
     if (image === null) {
-      return context.json(refuse('error.image.thatArtworkCouldNotBeRead'), 404);
+      return context.json(refuse("error.image.thatArtworkCouldNotBeRead"), 404);
     }
 
     return context.body(image.body, 200, {
-      'content-type': image.contentType,
-      'cache-control': PICTURE_CACHING,
+      "content-type": image.contentType,
+      "cache-control": PICTURE_CACHING,
     });
   });
 };

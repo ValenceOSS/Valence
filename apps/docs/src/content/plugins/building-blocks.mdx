@@ -12,25 +12,25 @@ The schemas are `SurfaceSchema` and `SurfaceBlockSchema` in `@ValenceSDK/surface
 
 ```ts
 const surface = {
-  title: 'Anime tracking',
+  title: "Anime tracking",
   blocks: [
-    { type: 'notice', tone: 'success', text: 'Your AniList list is connected.' },
+    { type: "notice", tone: "success", text: "Your AniList list is connected." },
     {
-      type: 'section',
-      title: 'Last sync',
+      type: "section",
+      title: "Last sync",
       children: [
         {
-          type: 'row',
-          label: 'A show',
-          detail: 'Episode 12 of 28',
-          badge: 'Watching',
-          icon: 'tv',
+          type: "row",
+          label: "A show",
+          detail: "Episode 12 of 28",
+          badge: "Watching",
+          icon: "tv",
         },
-        { type: 'progress', label: 'Series watched', value: 0.43 },
+        { type: "progress", label: "Series watched", value: 0.43 },
       ],
     },
-    { type: 'toggle', field: 'pushProgress', label: 'Send my progress to AniList', value: true },
-    { type: 'button', label: 'Sync now', action: { id: 'sync' }, icon: 'refresh' },
+    { type: "toggle", field: "pushProgress", label: "Send my progress to AniList", value: true },
+    { type: "button", label: "Sync now", action: { id: "sync" }, icon: "refresh" },
   ],
 };
 ```

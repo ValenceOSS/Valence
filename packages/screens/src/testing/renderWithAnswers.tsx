@@ -1,7 +1,7 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render } from '@testing-library/react';
-import type { RenderResult } from '@testing-library/react';
-import type { ReactElement } from 'react';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render } from "@testing-library/react";
+import type { RenderResult } from "@testing-library/react";
+import type { ReactElement } from "react";
 
 /**
  * Draws something that asks the server through queries, with a fresh cache that never retries, so a

@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { Animated, Easing, StyleSheet } from 'react-native';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import type { FlightProps } from './Flight.types';
+import { useEffect, useState } from "react";
+import { Animated, Easing, StyleSheet } from "react-native";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import type { FlightProps } from "./Flight.types";
 
 const FLIES_MS = 450;
 
@@ -117,11 +117,11 @@ const Flight = ({ from, to, onLanded, landsAs, children }: FlightProps) => {
   );
 };
 
-Flight.displayName = 'Flight';
+Flight.displayName = "Flight";
 
 const styles = StyleSheet.create({
-  flying: { position: 'absolute' },
-  landing: { position: 'absolute' },
+  flying: { position: "absolute" },
+  landing: { position: "absolute" },
 });
 
 export { Flight };

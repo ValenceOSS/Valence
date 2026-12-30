@@ -1,4 +1,4 @@
-import type { DeviceIdentity } from '@ValenceContracts/schemas/DeviceIdentity';
+import type { DeviceIdentity } from "@ValenceContracts/schemas/DeviceIdentity";
 
 type HeldSession = {
   id: string;

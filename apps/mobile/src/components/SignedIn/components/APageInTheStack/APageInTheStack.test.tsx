@@ -1,17 +1,17 @@
-import { createElement as mockCreateElement } from 'react';
-import type { ReactNode } from 'react';
-import { act, render, screen, userEvent } from '@testing-library/react-native';
-import { Pressable as mockPressable, Text as mockText } from 'react-native';
-import { useIsOnTop as mockUseIsOnTop } from '@ValenceMobile/hooks/useIsOnTop';
-import { aWatchPartyStateWith } from '@ValenceClient/testing/aWatchPartyStateWith';
-import { APageInTheStack } from './APageInTheStack';
-import type { TheWaysOut } from './APageInTheStack.types';
+import { createElement as mockCreateElement } from "react";
+import type { ReactNode } from "react";
+import { act, render, screen, userEvent } from "@testing-library/react-native";
+import { Pressable as mockPressable, Text as mockText } from "react-native";
+import { useIsOnTop as mockUseIsOnTop } from "@ValenceMobile/hooks/useIsOnTop";
+import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWith";
+import { APageInTheStack } from "./APageInTheStack";
+import type { TheWaysOut } from "./APageInTheStack.types";
 
 const mockDrawn = jest.fn();
 
 const mockOffersAParty = jest.fn();
 
-jest.mock('@ValenceMobile/components/ATitle/ATitle', () => ({
+jest.mock("@ValenceMobile/components/ATitle/ATitle", () => ({
   ATitle: (props: {
     mediaId: string;
     onLookAtPerson: (personId: number) => void;
@@ -23,7 +23,7 @@ jest.mock('@ValenceMobile/components/ATitle/ATitle', () => ({
     return mockCreateElement(
       mockPressable,
       {
-        accessibilityRole: 'button',
+        accessibilityRole: "button",
         onPress: () => {
           props.onLookAtPerson(7);
         },
@@ -31,18 +31,18 @@ jest.mock('@ValenceMobile/components/ATitle/ATitle', () => ({
       mockCreateElement(
         mockText,
         null,
-        `${props.mediaId}${mockUseIsOnTop() ? ' on top' : ' covered'}`,
+        `${props.mediaId}${mockUseIsOnTop() ? " on top" : " covered"}`,
       ),
     );
   },
 }));
 
-jest.mock('@ValenceMobile/components/TheMusicPlayer/TheMusicPlayer', () => ({
+jest.mock("@ValenceMobile/components/TheMusicPlayer/TheMusicPlayer", () => ({
   TheMusicPlayer: (props: { watchParty?: object }) =>
-    mockCreateElement(mockText, null, props.watchParty === undefined ? 'alone' : 'in a party'),
+    mockCreateElement(mockText, null, props.watchParty === undefined ? "alone" : "in a party"),
 }));
 
-jest.mock('@ValenceMobile/components/AMusicPage/AMusicPage', () => ({
+jest.mock("@ValenceMobile/components/AMusicPage/AMusicPage", () => ({
   AMusicPage: ({ children }: { children?: ReactNode }) => children,
 }));
 
@@ -75,15 +75,15 @@ const someWays = (): TheWaysOut => ({
   goElsewhere: jest.fn(),
 });
 
-const A_TITLE = { kind: 'title', mediaId: 'arrival' } as const;
+const A_TITLE = { kind: "title", mediaId: "arrival" } as const;
 
 beforeEach(() => {
   mockDrawn.mockClear();
   mockOffersAParty.mockClear();
 });
 
-describe('APageInTheStack', () => {
-  it('draws the page, and opens what it asks for through the ways out of it', async () => {
+describe("APageInTheStack", () => {
+  it("draws the page, and opens what it asks for through the ways out of it", async () => {
     const ways = someWays();
 
     await render(
@@ -96,20 +96,20 @@ describe('APageInTheStack', () => {
       />,
     );
 
-    await userEvent.press(screen.getByRole('button'));
+    await userEvent.press(screen.getByRole("button"));
 
-    expect(ways.open).toHaveBeenCalledWith({ kind: 'person', personId: 7 });
+    expect(ways.open).toHaveBeenCalledWith({ kind: "person", personId: 7 });
   });
 
-  it('tells the page it is not on top while the player is over it', async () => {
+  it("tells the page it is not on top while the player is over it", async () => {
     await render(
       <APageInTheStack page={A_TITLE} ways={someWays()} isCovered mayRequest watchParty={null} />,
     );
 
-    expect(screen.getByText('arrival covered')).toBeTruthy();
+    expect(screen.getByText("arrival covered")).toBeTruthy();
   });
 
-  it('is not drawn again when nothing it is drawn from has changed', async () => {
+  it("is not drawn again when nothing it is drawn from has changed", async () => {
     const ways = someWays();
     const drawn = await render(
       <APageInTheStack page={A_TITLE} ways={ways} isCovered={false} mayRequest watchParty={null} />,
@@ -130,10 +130,10 @@ describe('APageInTheStack', () => {
     expect(mockDrawn).toHaveBeenCalledTimes(1);
   });
 
-  it('plays music alone where there is no party to follow', async () => {
+  it("plays music alone where there is no party to follow", async () => {
     await render(
       <APageInTheStack
-        page={{ kind: 'playing' }}
+        page={{ kind: "playing" }}
         ways={someWays()}
         isCovered={false}
         mayRequest
@@ -141,13 +141,13 @@ describe('APageInTheStack', () => {
       />,
     );
 
-    expect(screen.getByText('alone')).toBeTruthy();
+    expect(screen.getByText("alone")).toBeTruthy();
   });
 
-  it('follows the party with the music, where the profile may join one', async () => {
+  it("follows the party with the music, where the profile may join one", async () => {
     await render(
       <APageInTheStack
-        page={{ kind: 'playing' }}
+        page={{ kind: "playing" }}
         ways={someWays()}
         isCovered={false}
         mayRequest
@@ -155,13 +155,13 @@ describe('APageInTheStack', () => {
       />,
     );
 
-    expect(screen.getByText('in a party')).toBeTruthy();
+    expect(screen.getByText("in a party")).toBeTruthy();
   });
 
-  it('offers no party with the music to a profile kept from them', async () => {
+  it("offers no party with the music to a profile kept from them", async () => {
     await render(
       <APageInTheStack
-        page={{ kind: 'playing' }}
+        page={{ kind: "playing" }}
         ways={someWays()}
         isCovered={false}
         mayRequest
@@ -170,10 +170,10 @@ describe('APageInTheStack', () => {
       />,
     );
 
-    expect(screen.getByText('alone')).toBeTruthy();
+    expect(screen.getByText("alone")).toBeTruthy();
   });
 
-  it('offers to watch a title together where the profile may join a party', async () => {
+  it("offers to watch a title together where the profile may join a party", async () => {
     await render(
       <APageInTheStack page={A_TITLE} ways={someWays()} isCovered mayRequest watchParty={null} />,
     );
@@ -181,7 +181,7 @@ describe('APageInTheStack', () => {
     expect(mockOffersAParty).toHaveBeenLastCalledWith(true);
   });
 
-  it('offers no watch party on a title to a profile kept from them', async () => {
+  it("offers no watch party on a title to a profile kept from them", async () => {
     await render(
       <APageInTheStack
         page={A_TITLE}

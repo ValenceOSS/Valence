@@ -1,21 +1,21 @@
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { PenSparkles as EditIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { useProfileSetting } from '@ValenceScreens/profiles/useProfileSetting';
-import { NAME_MAX, PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
-import { KeptFaceEditor } from '@ValenceScreens/components/KeptFaceEditor/KeptFaceEditor';
-import { ColourRail } from '@ValenceScreens/components/ColourRail/ColourRail';
-import { isColouredByItsPicture } from '@ValenceContracts/functions/isColouredByItsPicture';
-import { useSettlingColour } from '@ValenceScreens/profiles/useSettlingColour';
-import { t } from '@ValenceI18n/t';
-import type { IdentityRowsProps } from './IdentityRows.types';
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { PenSparkles as EditIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useProfileSetting } from "@ValenceScreens/profiles/useProfileSetting";
+import { NAME_MAX, PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace";
+import { KeptFaceEditor } from "@ValenceScreens/components/KeptFaceEditor/KeptFaceEditor";
+import { ColourRail } from "@ValenceScreens/components/ColourRail/ColourRail";
+import { isColouredByItsPicture } from "@ValenceContracts/functions/isColouredByItsPicture";
+import { useSettlingColour } from "@ValenceScreens/profiles/useSettlingColour";
+import { t } from "@ValenceI18n/t";
+import type { IdentityRowsProps } from "./IdentityRows.types";
 
 /**
  * Who the profile watching is to everybody else: its face, its name and the colour behind it, side
@@ -47,7 +47,7 @@ const IdentityRows = ({ onKept, onCustomise }: IdentityRowsProps) => {
 
     setTyped(null);
 
-    if (name === '' || name === profile.name) {
+    if (name === "" || name === profile.name) {
       return;
     }
 
@@ -57,17 +57,17 @@ const IdentityRows = ({ onKept, onCustomise }: IdentityRowsProps) => {
   return (
     <>
       <ListRow
-        title={t('screens.accountArea.profileSettings.displayName')}
+        title={t("screens.accountArea.profileSettings.displayName")}
         media={
           <Button
             variant="plain"
             shape="pill"
             morph={false}
             label={t(
-              onCustomise === undefined ? 'common.changePicture' : 'phone.theAccount.editProfile',
+              onCustomise === undefined ? "common.changePicture" : "phone.theAccount.editProfile",
             )}
             aria-label={t(
-              onCustomise === undefined ? 'common.changePicture' : 'phone.theAccount.editProfile',
+              onCustomise === undefined ? "common.changePicture" : "phone.theAccount.editProfile",
             )}
             tooltip
             disabled={profile === null}
@@ -99,25 +99,25 @@ const IdentityRows = ({ onKept, onCustomise }: IdentityRowsProps) => {
           </Button>
         }
       >
-        <Field label={t('screens.accountArea.profileSettings.displayName')} hideLabel>
+        <Field label={t("screens.accountArea.profileSettings.displayName")} hideLabel>
           <Input
-            value={typed ?? profile?.name ?? ''}
+            value={typed ?? profile?.name ?? ""}
             onValueChange={(next) => {
               setTyped(next.slice(0, NAME_MAX));
             }}
             onBlur={keepName}
             onKeyDown={(event) => {
-              if (event.key === 'Enter') {
+              if (event.key === "Enter") {
                 event.currentTarget.blur();
               }
 
-              if (event.key === 'Escape' && typed !== null) {
+              if (event.key === "Escape" && typed !== null) {
                 event.preventDefault();
                 event.stopPropagation();
                 setTyped(null);
               }
             }}
-            placeholder={t('common.yourName')}
+            placeholder={t("common.yourName")}
             disabled={profile === null}
           />
         </Field>
@@ -149,6 +149,6 @@ const IdentityRows = ({ onKept, onCustomise }: IdentityRowsProps) => {
   );
 };
 
-IdentityRows.displayName = 'IdentityRows';
+IdentityRows.displayName = "IdentityRows";
 
 export { IdentityRows };

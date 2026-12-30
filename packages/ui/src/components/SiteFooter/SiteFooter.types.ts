@@ -1,6 +1,6 @@
-import type { ComponentType, FocusEvent, ReactNode } from 'react';
-import type { ValenceSite } from '@ValenceCore/project/ValenceSite';
-import type { t } from '@ValenceI18n/t';
+import type { ComponentType, FocusEvent, ReactNode } from "react";
+import type { ValenceSite } from "@ValenceCore/project/ValenceSite";
+import type { t } from "@ValenceI18n/t";
 
 type InSiteLinkProps = {
   to: string;

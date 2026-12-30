@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import type { KeyboardEvent, PointerEvent } from 'react';
-import { SwatchRow } from '@ValenceUI/SwatchRow';
-import { TextField } from '@ValenceUI/TextField';
-import { cn } from '@ValenceUI/cn';
-import { hexOfHsv } from '@ValenceCore/functions/hexOfHsv';
-import { hsvOf } from '@ValenceCore/functions/hsvOf';
-import type { ColourPickerProps } from './ColourPicker.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
+import { SwatchRow } from "@ValenceUI/SwatchRow";
+import { TextField } from "@ValenceUI/TextField";
+import { cn } from "@ValenceUI/cn";
+import { hexOfHsv } from "@ValenceCore/functions/hexOfHsv";
+import { hsvOf } from "@ValenceCore/functions/hsvOf";
+import type { ColourPickerProps } from "./ColourPicker.types";
+import { t } from "@ValenceI18n/t";
 
 const HEX = /^#[0-9a-f]{6}$/iu;
 
@@ -102,15 +102,15 @@ const ColourPicker = ({ label, value, onChange, presets = [], className }: Colou
   };
 
   return (
-    <div className={cn('flex w-60 flex-col gap-3', className)}>
+    <div className={cn("flex w-60 flex-col gap-3", className)}>
       {presets.length === 0 ? null : (
         <SwatchRow
           label={`${label}: ready colours`}
           swatches={presets.map((preset) => ({
             id: preset,
-            label: t('common.usePreset', { preset }),
+            label: t("common.usePreset", { preset }),
           }))}
-          value={presets.find((preset) => preset.toLowerCase() === value.toLowerCase()) ?? ''}
+          value={presets.find((preset) => preset.toLowerCase() === value.toLowerCase()) ?? ""}
           onSelect={(preset) => {
             sent.current = preset;
             setHsv(hsvOf(preset));
@@ -123,7 +123,7 @@ const ColourPicker = ({ label, value, onChange, presets = [], className }: Colou
         role="slider"
         tabIndex={0}
         aria-label={`${label}: shade`}
-        aria-valuetext={t('ui.colourPicker.valueColourValue2Bright', {
+        aria-valuetext={t("ui.colourPicker.valueColourValue2Bright", {
           value: Math.round(hsv.saturation * 100).toString(),
           value2: Math.round(hsv.brightness * 100).toString(),
         })}
@@ -194,7 +194,7 @@ const ColourPicker = ({ label, value, onChange, presets = [], className }: Colou
           size="sm"
           className="flex-1 font-mono"
           onValueChange={(next) => {
-            const hex = next.startsWith('#') ? next : `#${next}`;
+            const hex = next.startsWith("#") ? next : `#${next}`;
 
             setTyped(hex);
 
@@ -210,6 +210,6 @@ const ColourPicker = ({ label, value, onChange, presets = [], className }: Colou
   );
 };
 
-ColourPicker.displayName = 'ColourPicker';
+ColourPicker.displayName = "ColourPicker";
 
 export { ColourPicker };

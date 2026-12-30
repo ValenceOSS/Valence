@@ -1,6 +1,6 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
-const SCHEMES = ['http://', 'https://'];
+const SCHEMES = ["http://", "https://"];
 
 const ANY_SCHEME = /^[a-z][a-z0-9+.-]*:\/\//i;
 
@@ -16,30 +16,30 @@ const ANY_SCHEME = /^[a-z][a-z0-9+.-]*:\/\//i;
 const readServerAddress = (typed: string): { address: string } | { problem: string } => {
   const trimmed = typed.trim();
 
-  if (trimmed === '') {
-    return { problem: t('client.session.readServerAddress.enterTheAddressOfYourValence') };
+  if (trimmed === "") {
+    return { problem: t("client.session.readServerAddress.enterTheAddressOfYourValence") };
   }
 
   if (
     ANY_SCHEME.test(trimmed) &&
     !SCHEMES.some((scheme) => trimmed.toLowerCase().startsWith(scheme))
   ) {
-    return { problem: t('client.session.readServerAddress.aValenceServerIsReachedOver') };
+    return { problem: t("client.session.readServerAddress.aValenceServerIsReachedOver") };
   }
 
   const withScheme = ANY_SCHEME.test(trimmed) ? trimmed : `https://${trimmed}`;
 
   const read = URL.parse(withScheme);
 
-  if (read === null || read.hostname === '') {
-    return { problem: t('client.session.readServerAddress.thatDoesNotLookLikeA') };
+  if (read === null || read.hostname === "") {
+    return { problem: t("client.session.readServerAddress.thatDoesNotLookLikeA") };
   }
 
   if (!SCHEMES.includes(`${read.protocol}//`)) {
-    return { problem: t('client.session.readServerAddress.aValenceServerIsReachedOver') };
+    return { problem: t("client.session.readServerAddress.aValenceServerIsReachedOver") };
   }
 
-  return { address: `${read.origin}${read.pathname.replace(/\/+$/, '')}` };
+  return { address: `${read.origin}${read.pathname.replace(/\/+$/, "")}` };
 };
 
 export { readServerAddress };

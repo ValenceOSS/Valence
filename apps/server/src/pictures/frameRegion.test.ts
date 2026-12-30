@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { frameRegion } from './frameRegion';
+import { describe, expect, it } from "vitest";
+import { frameRegion } from "./frameRegion";
 
-describe('frameRegion', () => {
-  it('shows the largest square in the middle of a picture that is not framed', () => {
+describe("frameRegion", () => {
+  it("shows the largest square in the middle of a picture that is not framed", () => {
     expect(frameRegion(1000, 2000, 1, null)).toEqual({
       left: 0,
       top: 500,
@@ -17,7 +17,7 @@ describe('frameRegion', () => {
     });
   });
 
-  it('draws nearer by the zoom, still in the middle', () => {
+  it("draws nearer by the zoom, still in the middle", () => {
     expect(frameRegion(1000, 1000, 1, { zoom: 2, x: 0, y: 0 })).toEqual({
       left: 250,
       top: 250,
@@ -26,7 +26,7 @@ describe('frameRegion', () => {
     });
   });
 
-  it('slides as far as the zoom leaves room to and no further', () => {
+  it("slides as far as the zoom leaves room to and no further", () => {
     expect(frameRegion(1000, 1000, 1, { zoom: 2, x: 1, y: -1 })).toEqual({
       left: 500,
       top: 0,
@@ -41,7 +41,7 @@ describe('frameRegion', () => {
     });
   });
 
-  it('slides a tall picture all the way down, even before it is drawn nearer', () => {
+  it("slides a tall picture all the way down, even before it is drawn nearer", () => {
     expect(frameRegion(1000, 2000, 1, { zoom: 1, x: 0, y: 1 })).toEqual({
       left: 0,
       top: 1000,
@@ -56,7 +56,7 @@ describe('frameRegion', () => {
     });
   });
 
-  it('cuts the shape asked for', () => {
+  it("cuts the shape asked for", () => {
     expect(frameRegion(1920, 1080, 2 / 3, null)).toEqual({
       left: 600,
       top: 0,
@@ -65,7 +65,7 @@ describe('frameRegion', () => {
     });
   });
 
-  it('never runs off a picture, however it is rounded', () => {
+  it("never runs off a picture, however it is rounded", () => {
     const region = frameRegion(333, 777, 1, { zoom: 3.7, x: 1, y: 1 });
 
     expect(region.left + region.width).toBeLessThanOrEqual(333);

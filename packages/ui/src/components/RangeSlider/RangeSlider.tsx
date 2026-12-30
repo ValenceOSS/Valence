@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import * as RadixSlider from '@radix-ui/react-slider';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { cn } from '@ValenceUI/cn';
-import type { RangeSliderProps } from './RangeSlider.types';
+import { useState } from "react";
+import * as RadixSlider from "@radix-ui/react-slider";
+import { Tooltip } from "@ValenceUI/Tooltip";
+import { cn } from "@ValenceUI/cn";
+import type { RangeSliderProps } from "./RangeSlider.types";
 
 const HANDLE = cn(
-  'block size-3.5 w-5 rounded-full bg-text shadow outline-none select-none',
-  'transition-[scale] duration-[var(--duration-instant)] ease-[var(--ease-out)] motion-reduce:transition-none',
-  'hover-hover:hover:scale-110 focus-visible:focus-ring',
+  "block size-3.5 w-5 rounded-full bg-text shadow outline-none select-none",
+  "transition-[scale] duration-[var(--duration-instant)] ease-[var(--ease-out)] motion-reduce:transition-none",
+  "hover-hover:hover:scale-110 focus-visible:focus-ring",
 );
 
 /**
@@ -50,7 +50,7 @@ const RangeSlider = ({
     ) : (
       <Tooltip
         label={valueLabel(values[index])}
-        side={index === 0 ? 'top' : 'bottom'}
+        side={index === 0 ? "top" : "bottom"}
         isOpen={isShowing}
       >
         {handle}
@@ -68,7 +68,7 @@ const RangeSlider = ({
       minStepsBetweenThumbs={1}
       disabled={isDisabled}
       className={cn(
-        'relative flex w-full touch-none items-center py-2 select-none data-[disabled]:opacity-50',
+        "relative flex w-full touch-none items-center py-2 select-none data-[disabled]:opacity-50",
         className,
       )}
       onValueChange={(next) => {
@@ -101,6 +101,6 @@ const RangeSlider = ({
   );
 };
 
-RangeSlider.displayName = 'RangeSlider';
+RangeSlider.displayName = "RangeSlider";
 
 export { RangeSlider };

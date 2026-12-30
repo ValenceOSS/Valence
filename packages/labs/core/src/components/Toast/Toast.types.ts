@@ -1,4 +1,4 @@
-type ToastTone = 'info' | 'worked' | 'failed' | 'working' | 'warning';
+type ToastTone = "info" | "worked" | "failed" | "working" | "warning";
 
 type ToastAction = { label: string; onPress: () => void };
 
@@ -25,7 +25,7 @@ type Notice = {
 
 type ToasterProps = {
   where?: string | undefined;
-  position?: 'bottom-right' | 'top-center' | undefined;
+  position?: "bottom-right" | "top-center" | undefined;
   limit?: number | undefined;
   label?: string | undefined;
   contained?: boolean | undefined;

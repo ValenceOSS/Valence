@@ -1,5 +1,5 @@
-import type { CatalogueArt } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import type { CatalogueArt } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 type HeldTitle = {
   kind: MediaRequestKind;

@@ -1,4 +1,4 @@
-import type { LinkStore } from './LinkStore';
+import type { LinkStore } from "./LinkStore";
 
 /**
  * Wraps the store of linked servers so every change to an invite, a server or what is shared with

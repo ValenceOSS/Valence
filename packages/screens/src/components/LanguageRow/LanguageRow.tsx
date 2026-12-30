@@ -1,16 +1,16 @@
-import { useQuery } from '@tanstack/react-query';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { useProfileSetting } from '@ValenceScreens/profiles/useProfileSetting';
-import { languageChoices } from '@ValenceClient/language/languageChoices';
-import { readLanguagesInUse } from '@ValenceClient/language/readLanguagesInUse';
-import { SAME_AS_THE_DEVICE } from '@ValenceClient/language/SAME_AS_THE_DEVICE';
-import { isLanguage } from '@ValenceI18n/isLanguage';
-import { languageName } from '@ValenceI18n/languageName';
-import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { t } from '@ValenceI18n/t';
-import type { LanguageRowProps } from './LanguageRow.types';
+import { useQuery } from "@tanstack/react-query";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingChoice";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useProfileSetting } from "@ValenceScreens/profiles/useProfileSetting";
+import { languageChoices } from "@ValenceClient/language/languageChoices";
+import { readLanguagesInUse } from "@ValenceClient/language/readLanguagesInUse";
+import { SAME_AS_THE_DEVICE } from "@ValenceClient/language/SAME_AS_THE_DEVICE";
+import { isLanguage } from "@ValenceI18n/isLanguage";
+import { languageName } from "@ValenceI18n/languageName";
+import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
+import { t } from "@ValenceI18n/t";
+import type { LanguageRowProps } from "./LanguageRow.types";
 
 /**
  * The language the profile watching speaks wherever it watches, kept the moment it is chosen.
@@ -24,22 +24,22 @@ const LanguageRow = ({ onKept }: LanguageRowProps) => {
 
   return (
     <ListRow
-      title={t('common.language')}
-      description={t('screens.accountArea.short.language')}
+      title={t("common.language")}
+      description={t("screens.accountArea.short.language")}
       info={
         <SettingInfo
-          name={t('common.language')}
-          detail={t('screens.accountArea.profileSettings.languageFollowsThisProfileAtOnce')}
+          name={t("common.language")}
+          detail={t("screens.accountArea.profileSettings.languageFollowsThisProfileAtOnce")}
         />
       }
     >
       {profile === null ? null : (
         <SettingChoice
-          label={t('common.language')}
+          label={t("common.language")}
           options={languageChoices(
             serverLanguage === null
               ? undefined
-              : t('screens.accountArea.profileSettings.sameAsTheServer', {
+              : t("screens.accountArea.profileSettings.sameAsTheServer", {
                   language: languageName(serverLanguage),
                 }),
           )}
@@ -53,6 +53,6 @@ const LanguageRow = ({ onKept }: LanguageRowProps) => {
   );
 };
 
-LanguageRow.displayName = 'LanguageRow';
+LanguageRow.displayName = "LanguageRow";
 
 export { LanguageRow };

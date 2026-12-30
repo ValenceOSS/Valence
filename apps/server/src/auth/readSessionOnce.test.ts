@@ -1,9 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
-import { readSessionOnce } from './readSessionOnce';
-import type { ResolvesSessions } from './readSessionOnce';
-import type { ValenceAuth } from './Auth';
+import { describe, expect, it, vi } from "vitest";
+import { readSessionOnce } from "./readSessionOnce";
+import type { ResolvesSessions } from "./readSessionOnce";
+import type { ValenceAuth } from "./Auth";
 
-type Session = Awaited<ReturnType<ValenceAuth['api']['getSession']>>;
+type Session = Awaited<ReturnType<ValenceAuth["api"]["getSession"]>>;
 
 /**
  * An authentication layer that counts how often it is asked.
@@ -14,10 +14,10 @@ const countingAuth = (answer: Session = null) => {
   return { auth: { api: { getSession } } satisfies ResolvesSessions, getSession };
 };
 
-describe('readSessionOnce', () => {
-  it('asks once however many times one request wants to know', async () => {
+describe("readSessionOnce", () => {
+  it("asks once however many times one request wants to know", async () => {
     const { auth, getSession } = countingAuth();
-    const headers = new Headers({ cookie: 'session' });
+    const headers = new Headers({ cookie: "session" });
 
     await readSessionOnce(auth, headers);
     await readSessionOnce(auth, headers);
@@ -26,23 +26,23 @@ describe('readSessionOnce', () => {
     expect(getSession).toHaveBeenCalledTimes(1);
   });
 
-  it('gives every asker the same answer', async () => {
+  it("gives every asker the same answer", async () => {
     const { auth } = countingAuth();
     const headers = new Headers();
 
     expect(await readSessionOnce(auth, headers)).toBe(await readSessionOnce(auth, headers));
   });
 
-  it('asks again for a different request, so two never share an answer', async () => {
+  it("asks again for a different request, so two never share an answer", async () => {
     const { auth, getSession } = countingAuth();
 
-    await readSessionOnce(auth, new Headers({ cookie: 'one' }));
-    await readSessionOnce(auth, new Headers({ cookie: 'two' }));
+    await readSessionOnce(auth, new Headers({ cookie: "one" }));
+    await readSessionOnce(auth, new Headers({ cookie: "two" }));
 
     expect(getSession).toHaveBeenCalledTimes(2);
   });
 
-  it('asks once even when several askers arrive at the same moment', async () => {
+  it("asks once even when several askers arrive at the same moment", async () => {
     const { auth, getSession } = countingAuth();
     const headers = new Headers();
 
@@ -55,13 +55,13 @@ describe('readSessionOnce', () => {
     expect(getSession).toHaveBeenCalledTimes(1);
   });
 
-  it('answers with nobody rather than throwing when it cannot be read', async () => {
-    const getSession = vi.fn((): Promise<Session> => Promise.reject(new Error('unreachable')));
+  it("answers with nobody rather than throwing when it cannot be read", async () => {
+    const getSession = vi.fn((): Promise<Session> => Promise.reject(new Error("unreachable")));
 
     expect(await readSessionOnce({ api: { getSession } }, new Headers())).toBeNull();
   });
 
-  it('remembers that nobody is signed in, rather than asking again', async () => {
+  it("remembers that nobody is signed in, rather than asking again", async () => {
     const { auth, getSession } = countingAuth();
     const headers = new Headers();
 

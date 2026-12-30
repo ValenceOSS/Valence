@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { measureSurface } from './measureSurface';
-import { PlainTextSchema } from './PlainTextSchema';
-import { SURFACE_LIMITS } from './SURFACE_LIMITS';
-import { SurfaceBlockSchema } from './SurfaceBlockSchema';
+import { z } from "zod";
+import { measureSurface } from "./measureSurface";
+import { PlainTextSchema } from "./PlainTextSchema";
+import { SURFACE_LIMITS } from "./SURFACE_LIMITS";
+import { SurfaceBlockSchema } from "./SurfaceBlockSchema";
 
 const SurfaceSchema = z
   .object({
@@ -20,14 +20,14 @@ const SurfaceSchema = z
 
     if (size.blocks > SURFACE_LIMITS.blocks) {
       context.addIssue({
-        code: 'custom',
+        code: "custom",
         message: `A surface holds at most ${SURFACE_LIMITS.blocks.toString()} blocks`,
       });
     }
 
     if (size.depth > SURFACE_LIMITS.depth) {
       context.addIssue({
-        code: 'custom',
+        code: "custom",
         message: `Sections nest at most ${SURFACE_LIMITS.depth.toString()} deep`,
       });
     }

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { backdropAddressOf } from '@ValenceClient/session/backdropAddressOf';
+import { useEffect, useRef, useState } from "react";
+import { backdropAddressOf } from "@ValenceClient/session/backdropAddressOf";
 
 /**
  * The picture behind each listed server's sign-in screen, for the picker to draw blurred behind that

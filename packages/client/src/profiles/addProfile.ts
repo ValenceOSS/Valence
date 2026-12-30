@@ -1,8 +1,8 @@
-import { readRefusal } from '@ValenceClient/admin/readRefusal';
-import { ViewerProfileSchema } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ProfileColour, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { t } from '@ValenceI18n/t';
-import { profilesAddress } from './profilesAddress';
+import { readRefusal } from "@ValenceClient/admin/readRefusal";
+import { ViewerProfileSchema } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ProfileColour, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { t } from "@ValenceI18n/t";
+import { profilesAddress } from "./profilesAddress";
 
 /**
  * Adds a profile to an account and answers with the profile the server made, so a caller can go on
@@ -20,13 +20,13 @@ const addProfile = async (newcomer: {
   accountId?: string;
 }): Promise<{ added: ViewerProfile } | { refused: string }> => {
   const response = await fetch(profilesAddress(newcomer.accountId), {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ name: newcomer.name, colour: newcomer.colour }),
   }).catch(() => null);
 
   if (response === null) {
-    return { refused: t('common.valenceCouldNotBeReached') };
+    return { refused: t("common.valenceCouldNotBeReached") };
   }
 
   const refusal = await readRefusal(response);
@@ -39,7 +39,7 @@ const addProfile = async (newcomer: {
 
   return added.success
     ? { added: added.data }
-    : { refused: t('client.admin.readRefusal.thatCouldNotBeDoneTry') };
+    : { refused: t("client.admin.readRefusal.thatCouldNotBeDoneTry") };
 };
 
 export { addProfile };

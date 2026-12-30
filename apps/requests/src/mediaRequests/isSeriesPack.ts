@@ -1,6 +1,6 @@
-import { matchBook } from '@ValenceRequests/mediaRequests/matchBook';
-import { seriesOfBook } from '@ValenceRequests/mediaRequests/seriesOfBook';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import { matchBook } from "@ValenceRequests/mediaRequests/matchBook";
+import { seriesOfBook } from "@ValenceRequests/mediaRequests/seriesOfBook";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 const RANGE =
   /(?<![\d.])(\d{1,3}(?:\.\d+)?)\s*(?:[-–~]|thru|through)\s*(\d{1,3}(?:\.\d+)?)(?![\d.])/i;
@@ -17,7 +17,7 @@ const PACKED = /\b(?:series|collection|complete|box(?:ed)?\s*set|saga|omnibus|tr
  * @returns Whether it is a pack of the book's series.
  */
 const isSeriesPack = (
-  request: Pick<MediaRequestRecord, 'narrations' | 'artistName' | 'seriesRequestId'>,
+  request: Pick<MediaRequestRecord, "narrations" | "artistName" | "seriesRequestId">,
   releaseTitle: string,
 ): boolean => {
   const series = seriesOfBook(request);
@@ -29,8 +29,8 @@ const isSeriesPack = (
   const seriesWords = new Set(series.toLowerCase().split(/[^\p{L}\p{N}]+/u));
   const rest = releaseTitle
     .split(/([^\p{L}\p{N}]+)/u)
-    .map((part) => (seriesWords.has(part.toLowerCase()) ? ' ' : part))
-    .join('');
+    .map((part) => (seriesWords.has(part.toLowerCase()) ? " " : part))
+    .join("");
 
   const range = RANGE.exec(rest);
   const place = Number(

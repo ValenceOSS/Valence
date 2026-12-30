@@ -5,7 +5,7 @@
  * @returns The size, null for none, or undefined where it is not a size.
  */
 const sizeOf = (text: string): number | null | undefined => {
-  if (text.trim() === '') {
+  if (text.trim() === "") {
     return null;
   }
 

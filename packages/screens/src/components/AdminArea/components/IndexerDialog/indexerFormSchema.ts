@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import { isWebAddress } from '@ValenceCore/functions/isWebAddress';
-import { readWholeNumber } from '@ValenceCore/functions/readWholeNumber';
-import { IndexerKindSchema, IndexerSettingsSchema } from '@ValenceContracts/schemas/Indexer';
-import type { IndexerDraft, IndexerSettings } from '@ValenceContracts/schemas/Indexer';
-import { t } from '@ValenceI18n/t';
+import { z } from "zod";
+import { isWebAddress } from "@ValenceCore/functions/isWebAddress";
+import { readWholeNumber } from "@ValenceCore/functions/readWholeNumber";
+import { IndexerKindSchema, IndexerSettingsSchema } from "@ValenceContracts/schemas/Indexer";
+import type { IndexerDraft, IndexerSettings } from "@ValenceContracts/schemas/Indexer";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What an indexer to add or try must be, and the words to say where it is not, with the site's own
@@ -21,44 +21,44 @@ const indexerFormSchema = (fallbackUrl: string, settingDefaults: IndexerSettings
       name: z
         .string()
         .trim()
-        .min(1, { error: t('screens.indexerDialog.readIndexerForm.giveTheIndexerAName') }),
+        .min(1, { error: t("screens.indexerDialog.readIndexerForm.giveTheIndexerAName") }),
       url: z
         .string()
         .trim()
-        .transform((url) => (url === '' ? fallbackUrl : url))
-        .refine(isWebAddress, { error: t('common.theAddressNeedsToBeA') }),
+        .transform((url) => (url === "" ? fallbackUrl : url))
+        .refine(isWebAddress, { error: t("common.theAddressNeedsToBeA") }),
       apiKey: z.string().trim(),
       priority: z.string().refine((priority) => readWholeNumber(priority, 1, 50) !== null, {
-        error: t('common.priorityIsAWholeNumberFrom'),
+        error: t("common.priorityIsAWholeNumberFrom"),
       }),
       requestsPerMinute: z
         .string()
         .trim()
-        .refine((limit) => limit === '' || readWholeNumber(limit, 1, 600) !== null, {
-          error: t('screens.indexerDialog.readIndexerForm.theLimitIsAWholeNumber'),
+        .refine((limit) => limit === "" || readWholeNumber(limit, 1, 600) !== null, {
+          error: t("screens.indexerDialog.readIndexerForm.theLimitIsAWholeNumber"),
         }),
       timeoutSeconds: z.string().refine((wait) => readWholeNumber(wait, 5, 120) !== null, {
-        error: t('screens.indexerDialog.readIndexerForm.waitBetween5And120Seconds'),
+        error: t("screens.indexerDialog.readIndexerForm.waitBetween5And120Seconds"),
       }),
       isEnabled: z.boolean(),
       categories: z.array(z.number()),
       definitionId: z.string().nullable(),
       settings: IndexerSettingsSchema,
-      removesWhenDone: z.enum(['tracker', 'always', 'never']),
+      removesWhenDone: z.enum(["tracker", "always", "never"]),
       seedSeconds: z
         .string()
         .trim()
-        .refine((seed) => seed === '' || readWholeNumber(seed, 0, 31_536_000) !== null, {
-          error: t('screens.indexerDialog.readIndexerForm.seedTimeIsAWholeNumber'),
+        .refine((seed) => seed === "" || readWholeNumber(seed, 0, 31_536_000) !== null, {
+          error: t("screens.indexerDialog.readIndexerForm.seedTimeIsAWholeNumber"),
         }),
       seedRatio: z
         .string()
         .trim()
         .refine(
           (ratio) =>
-            ratio === '' ||
+            ratio === "" ||
             (Number.isFinite(Number(ratio)) && Number(ratio) >= 0 && Number(ratio) <= 1000),
-          { error: t('screens.indexerDialog.readIndexerForm.aRatioIsANumberFrom') },
+          { error: t("screens.indexerDialog.readIndexerForm.aRatioIsANumberFrom") },
         ),
       libraryIds: z.array(z.string()),
     })
@@ -69,17 +69,17 @@ const indexerFormSchema = (fallbackUrl: string, settingDefaults: IndexerSettings
       apiKey: form.apiKey,
       priority: readWholeNumber(form.priority, 1, 50) ?? 25,
       requestsPerMinute:
-        form.requestsPerMinute === '' ? null : readWholeNumber(form.requestsPerMinute, 1, 600),
+        form.requestsPerMinute === "" ? null : readWholeNumber(form.requestsPerMinute, 1, 600),
       timeoutSeconds: readWholeNumber(form.timeoutSeconds, 5, 120) ?? 30,
       isEnabled: form.isEnabled,
       categories: form.categories,
-      definitionId: form.kind === 'cardigann' ? form.definitionId : null,
-      settings: form.kind === 'cardigann' ? { ...settingDefaults, ...form.settings } : {},
+      definitionId: form.kind === "cardigann" ? form.definitionId : null,
+      settings: form.kind === "cardigann" ? { ...settingDefaults, ...form.settings } : {},
       removesWhenDone:
-        form.removesWhenDone === 'tracker' ? null : form.removesWhenDone === 'always',
+        form.removesWhenDone === "tracker" ? null : form.removesWhenDone === "always",
       seedSeconds:
-        form.seedSeconds === '' ? null : readWholeNumber(form.seedSeconds, 0, 31_536_000),
-      seedRatio: form.seedRatio === '' ? null : Number(form.seedRatio),
+        form.seedSeconds === "" ? null : readWholeNumber(form.seedSeconds, 0, 31_536_000),
+      seedRatio: form.seedRatio === "" ? null : Number(form.seedRatio),
       libraryIds: form.libraryIds,
     }));
 

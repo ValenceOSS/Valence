@@ -1,5 +1,5 @@
-import { lookup } from 'node:dns/promises';
-import type { Resolve } from '@ValenceServer/live/isPublicWebAddress';
+import { lookup } from "node:dns/promises";
+import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
 
 /**
  * Every address a name leads to, as the system's resolver answers them.

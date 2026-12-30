@@ -1,20 +1,20 @@
-import { memo, useCallback, useState } from 'react';
-import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
-import { framedPlacement } from '@ValenceMobile/pictures/framedPlacement';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { PHOTO_FILTERS } from '@ValenceContracts/schemas/ViewerProfile';
-import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
-import { PHOTO_FILTER_NAMES } from '@ValenceClient/profiles/PHOTO_FILTER_NAMES';
-import { ATonedPicture } from '@ValenceMobile/components/ATonedPicture/ATonedPicture';
-import { AFaceChoice } from '@ValenceMobile/components/AFaceEditor/components/AFaceChoice/AFaceChoice';
-import type { APhotoFiltersProps } from './APhotoFilters.types';
-import { t } from '@ValenceI18n/t';
+import { memo, useCallback, useState } from "react";
+import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";
+import { framedPlacement } from "@ValenceMobile/pictures/framedPlacement";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { PHOTO_FILTERS } from "@ValenceContracts/schemas/ViewerProfile";
+import { toneOfFilter } from "@ValenceContracts/functions/toneOfFilter";
+import { PHOTO_FILTER_NAMES } from "@ValenceClient/profiles/PHOTO_FILTER_NAMES";
+import { ATonedPicture } from "@ValenceMobile/components/ATonedPicture/ATonedPicture";
+import { AFaceChoice } from "@ValenceMobile/components/AFaceEditor/components/AFaceChoice/AFaceChoice";
+import type { APhotoFiltersProps } from "./APhotoFilters.types";
+import { t } from "@ValenceI18n/t";
 
 const CIRCLE = 64;
 
 const styles = StyleSheet.create({
   filters: { paddingVertical: 2 },
-  whole: { height: '100%', width: '100%' },
+  whole: { height: "100%", width: "100%" },
 });
 
 /**
@@ -85,6 +85,6 @@ const EveryFilter = ({ uri, frame, chosen, onChoose }: APhotoFiltersProps) => {
 
 const APhotoFilters = memo(EveryFilter);
 
-APhotoFilters.displayName = 'APhotoFilters';
+APhotoFilters.displayName = "APhotoFilters";
 
 export { APhotoFilters };

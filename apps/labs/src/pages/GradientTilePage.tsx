@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { GradientTile } from '@ValenceLabs/core/components/GradientTile/GradientTile';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { useState } from "react";
+import { GradientTile } from "@ValenceLabs/core/components/GradientTile/GradientTile";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const GradientTilePage = () => {
-  const [theme, setTheme] = useState({ from: '#3a0f14', to: '#e86a85' });
+  const [theme, setTheme] = useState({ from: "#3a0f14", to: "#e86a85" });
 
   return (
     <Section
@@ -35,6 +35,6 @@ const GradientTilePage = () => {
     </Section>
   );
 };
-GradientTilePage.displayName = 'GradientTilePage';
+GradientTilePage.displayName = "GradientTilePage";
 
 export { GradientTilePage };

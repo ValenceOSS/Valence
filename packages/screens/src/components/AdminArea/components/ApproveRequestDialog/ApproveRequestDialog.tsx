@@ -1,34 +1,34 @@
-import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { DEFAULT_RELEASE_TYPES } from "@ValenceContracts/schemas/MediaRequest";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import {
   approveMediaRequest,
   changeMediaRequest,
-} from '@ValenceClient/requests/fetchMediaRequests';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { libraryKindsFor } from '@ValenceContracts/functions/libraryKindsFor';
-import { ReleaseTypeChooser } from '@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser';
-import { BookFormatChooser } from '@ValenceScreens/components/BookFormatChooser/BookFormatChooser';
-import { bookFormatsFor } from '@ValenceContracts/functions/bookFormatsFor';
-import { bookFormatsHeldBy } from '@ValenceContracts/functions/bookFormatsHeldBy';
-import { SeasonChooser } from '@ValenceScreens/components/SeasonChooser/SeasonChooser';
-import type { BookFormat, ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
-import type { ApproveRequestDialogProps } from './ApproveRequestDialog.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceClient/requests/fetchMediaRequests";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { libraryKindsFor } from "@ValenceContracts/functions/libraryKindsFor";
+import { ReleaseTypeChooser } from "@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser";
+import { BookFormatChooser } from "@ValenceScreens/components/BookFormatChooser/BookFormatChooser";
+import { bookFormatsFor } from "@ValenceContracts/functions/bookFormatsFor";
+import { bookFormatsHeldBy } from "@ValenceContracts/functions/bookFormatsHeldBy";
+import { SeasonChooser } from "@ValenceScreens/components/SeasonChooser/SeasonChooser";
+import type { BookFormat, ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
+import type { ApproveRequestDialogProps } from "./ApproveRequestDialog.types";
+import { t } from "@ValenceI18n/t";
 
-const THE_LIBRARYS = 'library';
+const THE_LIBRARYS = "library";
 
 /**
  * Approving a request, having looked it over first: which profile its releases are judged by,
@@ -81,14 +81,14 @@ const ApproveRequestDialog = ({
   const isMusic = request !== null && isMusicRequest(request.kind);
 
   const qualities = [
-    { id: THE_LIBRARYS, label: t('common.theLibrarysOwnProfile') },
+    { id: THE_LIBRARYS, label: t("common.theLibrarysOwnProfile") },
     ...(profiles.data ?? [])
-      .filter((profile) => profile.kind === (isMusic ? 'music' : 'video'))
+      .filter((profile) => profile.kind === (isMusic ? "music" : "video"))
       .map((profile) => ({ id: profile.id, label: profile.name })),
   ];
 
   const into = (libraries.data ?? []).find((entry) => entry.id === libraryId);
-  const shownFormats = bookFormats ?? ['ebook'];
+  const shownFormats = bookFormats ?? ["ebook"];
 
   const places =
     request === null
@@ -102,10 +102,10 @@ const ApproveRequestDialog = ({
 
   const title =
     request === null
-      ? t('screens.adminArea.approveRequestDialog.approveThisRequest')
+      ? t("screens.adminArea.approveRequestDialog.approveThisRequest")
       : isEditing
-        ? t('screens.adminArea.approveRequestDialog.editTitle', { title: request.title })
-        : t('screens.adminArea.approveRequestDialog.approveTitle', { title: request.title });
+        ? t("screens.adminArea.approveRequestDialog.editTitle", { title: request.title })
+        : t("screens.adminArea.approveRequestDialog.approveTitle", { title: request.title });
 
   const approve = () => {
     if (request === null) {
@@ -148,7 +148,7 @@ const ApproveRequestDialog = ({
       .then(({ value, refusal }) => {
         if (value === null) {
           setProblem(
-            refusal?.message ?? t('screens.adminArea.approveRequestDialog.itCouldNotBeApproved'),
+            refusal?.message ?? t("screens.adminArea.approveRequestDialog.itCouldNotBeApproved"),
           );
 
           return;
@@ -156,8 +156,8 @@ const ApproveRequestDialog = ({
 
         worked(
           isEditing
-            ? t('screens.adminArea.approveRequestDialog.savedTitle', { title: request.title })
-            : t('common.approvedTitle', { title: request.title }),
+            ? t("screens.adminArea.approveRequestDialog.savedTitle", { title: request.title })
+            : t("common.approvedTitle", { title: request.title }),
         );
         onApproved(value);
         onClose();
@@ -177,7 +177,7 @@ const ApproveRequestDialog = ({
         }
       }}
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
+      <DialogHeader compact close closeLabel={t("common.close")}>
         <DialogTitle>{title}</DialogTitle>
       </DialogHeader>
 
@@ -185,12 +185,12 @@ const ApproveRequestDialog = ({
         <div className="flex flex-col gap-4">
           {isMusic ? null : (
             <Field
-              label={t('common.quality')}
-              description={t('common.theProfileItsReleasesAreJudged')}
+              label={t("common.quality")}
+              description={t("common.theProfileItsReleasesAreJudged")}
             >
               <Select
                 value={profileId ?? THE_LIBRARYS}
-                placeholder={t('common.theLibrarysOwnProfile')}
+                placeholder={t("common.theLibrarysOwnProfile")}
                 onValueChange={(id) => {
                   if (id !== null) {
                     ((next) => {
@@ -210,12 +210,12 @@ const ApproveRequestDialog = ({
 
           {places.length < 2 ? null : (
             <Field
-              label={t('common.library')}
-              description={t('screens.adminArea.approveRequestDialog.whereItIsFiledOnceIt')}
+              label={t("common.library")}
+              description={t("screens.adminArea.approveRequestDialog.whereItIsFiledOnceIt")}
             >
               <Select
-                value={libraryId ?? ''}
-                placeholder={t('screens.adminArea.approveRequestDialog.chooseALibrary')}
+                value={libraryId ?? ""}
+                placeholder={t("screens.adminArea.approveRequestDialog.chooseALibrary")}
                 onValueChange={(id) => {
                   if (id !== null) {
                     setLibraryId(id);
@@ -231,7 +231,7 @@ const ApproveRequestDialog = ({
             </Field>
           )}
 
-          {request?.kind !== 'artist' ? null : (
+          {request?.kind !== "artist" ? null : (
             <ReleaseTypeChooser
               value={releaseTypes ?? [...DEFAULT_RELEASE_TYPES]}
               onChange={setReleaseTypes}
@@ -240,14 +240,14 @@ const ApproveRequestDialog = ({
 
           {!isMusic ? null : (
             <Checkbox
-              label={t('screens.adminArea.approveRequestDialog.upgradeLossyAlbumsToLossless')}
-              description={t('screens.adminArea.approveRequestDialog.albumsYouHaveAsMp3AreFetched')}
+              label={t("screens.adminArea.approveRequestDialog.upgradeLossyAlbumsToLossless")}
+              description={t("screens.adminArea.approveRequestDialog.albumsYouHaveAsMp3AreFetched")}
               checked={isLossless}
               onCheckedChange={setIsLossless}
             />
           )}
 
-          {request?.kind !== 'book' ? null : (
+          {request?.kind !== "book" ? null : (
             <BookFormatChooser
               value={into === undefined ? shownFormats : bookFormatsFor(shownFormats, into.kind)}
               onChange={setBookFormats}
@@ -255,7 +255,7 @@ const ApproveRequestDialog = ({
             />
           )}
 
-          {request?.kind !== 'series' || request.tmdbId === null ? null : (
+          {request?.kind !== "series" || request.tmdbId === null ? null : (
             <SeasonChooser
               tmdbId={request.tmdbId}
               seasons={seasons}
@@ -269,9 +269,9 @@ const ApproveRequestDialog = ({
 
       <DialogFooter
         note={problem ?? undefined}
-        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
-          label: isEditing ? t('common.save') : t('common.approve'),
+          label: isEditing ? t("common.save") : t("common.approve"),
           onChoose: approve,
           loading: isApproving,
         }}
@@ -280,6 +280,6 @@ const ApproveRequestDialog = ({
   );
 };
 
-ApproveRequestDialog.displayName = 'ApproveRequestDialog';
+ApproveRequestDialog.displayName = "ApproveRequestDialog";
 
 export { ApproveRequestDialog };

@@ -1,18 +1,18 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const PLUS_JAKARTA_SANS_AS_STORED = 'gilroy' as const;
+const PLUS_JAKARTA_SANS_AS_STORED = "gilroy" as const;
 
-const PLUS_JAKARTA_SANS_TO_COME = 'plusJakartaSans' as const;
+const PLUS_JAKARTA_SANS_TO_COME = "plusJakartaSans" as const;
 
 const LETTER_FONTS = [
   PLUS_JAKARTA_SANS_AS_STORED,
-  'manrope',
-  'playfair',
-  'spaceMono',
-  'bebas',
-  'pacifico',
-  'caveat',
-  'pixel',
+  "manrope",
+  "playfair",
+  "spaceMono",
+  "bebas",
+  "pacifico",
+  "caveat",
+  "pixel",
 ] as const;
 
 const LetterFontSchema = z

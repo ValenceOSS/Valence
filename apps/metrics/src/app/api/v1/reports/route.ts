@@ -1,4 +1,4 @@
-import { receiveReport } from '@ValenceMetrics/reports/receiveReport';
+import { receiveReport } from "@ValenceMetrics/reports/receiveReport";
 
 const POST = receiveReport;
 

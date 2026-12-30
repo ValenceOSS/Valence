@@ -1,24 +1,24 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ACornerWordProps } from './ACornerWord.types';
+import { StyleSheet, Text, View } from "react-native";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ACornerWordProps } from "./ACornerWord.types";
 
 const styles = StyleSheet.create({
   pill: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 12,
     height: 24,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: 8,
     minWidth: 24,
     paddingHorizontal: 7,
-    position: 'absolute',
+    position: "absolute",
     top: 8,
   },
   word: {
-    color: '#ffffff',
+    color: "#ffffff",
     fontSize: 12,
-    fontVariant: ['tabular-nums'],
-    fontWeight: '700',
+    fontVariant: ["tabular-nums"],
+    fontWeight: "700",
   },
 });
 
@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
  */
 const ACornerWord = ({ word, label }: ACornerWordProps) => (
   <View
-    style={[styles.pill, { backgroundColor: withAlpha('#000000', 0.6) }]}
+    style={[styles.pill, { backgroundColor: withAlpha("#000000", 0.6) }]}
     accessible
     accessibilityRole="image"
     accessibilityLabel={label ?? word}
@@ -41,6 +41,6 @@ const ACornerWord = ({ word, label }: ACornerWordProps) => (
   </View>
 );
 
-ACornerWord.displayName = 'ACornerWord';
+ACornerWord.displayName = "ACornerWord";
 
 export { ACornerWord };

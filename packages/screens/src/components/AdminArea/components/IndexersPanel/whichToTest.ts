@@ -1,4 +1,4 @@
-import type { Indexer } from '@ValenceContracts/schemas/Indexer';
+import type { Indexer } from "@ValenceContracts/schemas/Indexer";
 
 /**
  * Picks the indexers testing them all should ask: every one that is on, and every one Valence

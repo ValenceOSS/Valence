@@ -1,13 +1,13 @@
-import { RotateCcw as ResetIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { MOST_FRAME_ZOOM } from '@ValenceContracts/constants/MOST_FRAME_ZOOM';
-import { isUnframed } from '@ValenceCore/pictures/isUnframed';
-import { PhotoFilters } from '@ValenceScreens/components/FaceEditor/components/PhotoFilters/PhotoFilters';
-import type { PhotoStudioProps } from './PhotoStudio.types';
-import { t } from '@ValenceI18n/t';
+import { RotateCcw as ResetIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { MOST_FRAME_ZOOM } from "@ValenceContracts/constants/MOST_FRAME_ZOOM";
+import { isUnframed } from "@ValenceCore/pictures/isUnframed";
+import { PhotoFilters } from "@ValenceScreens/components/FaceEditor/components/PhotoFilters/PhotoFilters";
+import type { PhotoStudioProps } from "./PhotoStudio.types";
+import { t } from "@ValenceI18n/t";
 
 const UNFRAMED = { zoom: 1, x: 0, y: 0 };
 
@@ -18,7 +18,7 @@ const UNFRAMED = { zoom: 1, x: 0, y: 0 };
  * @returns The classes.
  */
 const GREYED = (picture: string | null): string =>
-  cn('transition-opacity motion-reduce:transition-none', picture === null && 'opacity-40');
+  cn("transition-opacity motion-reduce:transition-none", picture === null && "opacity-40");
 
 /**
  * How a picture of one's own — a photograph or a GIF — is placed: how near it is drawn, with a way
@@ -33,7 +33,7 @@ const GREYED = (picture: string | null): string =>
 const PhotoStudio = ({ picture, filter, frame, onFrame, onFilter }: PhotoStudioProps) => (
   <>
     <Section
-      title={t('common.zoom')}
+      title={t("common.zoom")}
       actions={
         <Button
           variant="ghost"
@@ -44,13 +44,13 @@ const PhotoStudio = ({ picture, filter, frame, onFrame, onFilter }: PhotoStudioP
             onFrame(UNFRAMED);
           }}
         >
-          {t('common.resetPosition')}
+          {t("common.resetPosition")}
         </Button>
       }
     >
       <div aria-disabled={picture === null} className={GREYED(picture)}>
         <Slider
-          aria-label={t('common.zoom')}
+          aria-label={t("common.zoom")}
           value={Math.round((frame.zoom - 1) * 100)}
           max={(MOST_FRAME_ZOOM - 1) * 100}
           valueLabel={(at) => `${(1 + at / 100).toFixed(2)}×`}
@@ -62,7 +62,7 @@ const PhotoStudio = ({ picture, filter, frame, onFrame, onFilter }: PhotoStudioP
       </div>
     </Section>
 
-    <Section title={t('ui.dataTable.filter')}>
+    <Section title={t("ui.dataTable.filter")}>
       <div aria-disabled={picture === null} className={GREYED(picture)}>
         <PhotoFilters picture={picture} frame={frame} chosen={filter} onChoose={onFilter} />
       </div>
@@ -70,6 +70,6 @@ const PhotoStudio = ({ picture, filter, frame, onFrame, onFilter }: PhotoStudioP
   </>
 );
 
-PhotoStudio.displayName = 'PhotoStudio';
+PhotoStudio.displayName = "PhotoStudio";
 
 export { PhotoStudio };

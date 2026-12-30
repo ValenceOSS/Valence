@@ -1,4 +1,4 @@
-import type { ShareKind } from '@ValenceContracts/schemas/Share';
+import type { ShareKind } from "@ValenceContracts/schemas/Share";
 
 type ShareScope = {
   kind: ShareKind;
@@ -13,16 +13,16 @@ type ShareRequest = {
 };
 
 type ShareReach =
-  | { kind: 'allowed' }
-  | { kind: 'needsItem'; mediaId: string }
-  | { kind: 'needsBook'; bookId: string }
-  | { kind: 'needsSession'; sessionId: string }
-  | { kind: 'needsTab'; clientId: string }
-  | { kind: 'refused' };
+  | { kind: "allowed" }
+  | { kind: "needsItem"; mediaId: string }
+  | { kind: "needsBook"; bookId: string }
+  | { kind: "needsSession"; sessionId: string }
+  | { kind: "needsTab"; clientId: string }
+  | { kind: "refused" };
 
-const ID = '[0-9a-fA-F-]{36}';
+const ID = "[0-9a-fA-F-]{36}";
 
-const SESSION_ID = '[^/]+';
+const SESSION_ID = "[^/]+";
 
 const ITEM_ROUTES: readonly RegExp[] = [
   new RegExp(`^/api/media/(${ID})$`),
@@ -84,22 +84,22 @@ const PRESENCE_ROUTES: readonly RegExp[] = [
  */
 const reachOf = (request: ShareRequest): ShareReach => {
   if (OPEN_TO_A_GUEST.some((route) => route.test(request.path))) {
-    return { kind: 'allowed' };
+    return { kind: "allowed" };
   }
 
   for (const route of ITEM_ROUTES) {
     const found = route.exec(request.path);
 
     if (found?.[1] !== undefined) {
-      return { kind: 'needsItem', mediaId: found[1] };
+      return { kind: "needsItem", mediaId: found[1] };
     }
   }
 
   for (const route of BOOK_ROUTES) {
     const found = route.exec(request.path);
 
-    if (request.method === 'GET' && found?.[1] !== undefined) {
-      return { kind: 'needsBook', bookId: found[1] };
+    if (request.method === "GET" && found?.[1] !== undefined) {
+      return { kind: "needsBook", bookId: found[1] };
     }
   }
 
@@ -107,7 +107,7 @@ const reachOf = (request: ShareRequest): ShareReach => {
     const found = route.exec(request.path);
 
     if (found?.[1] !== undefined) {
-      return { kind: 'needsSession', sessionId: found[1] };
+      return { kind: "needsSession", sessionId: found[1] };
     }
   }
 
@@ -115,11 +115,11 @@ const reachOf = (request: ShareRequest): ShareReach => {
     const found = route.exec(request.path);
 
     if (found?.[1] !== undefined) {
-      return { kind: 'needsTab', clientId: found[1] };
+      return { kind: "needsTab", clientId: found[1] };
     }
   }
 
-  return { kind: 'refused' };
+  return { kind: "refused" };
 };
 
 /**
@@ -132,9 +132,9 @@ const reachOf = (request: ShareRequest): ShareReach => {
  * @returns Whether the share covers it.
  */
 const covers = (scope: ShareScope, item: { id: string; seriesId: string | null }): boolean =>
-  scope.kind === 'item'
+  scope.kind === "item"
     ? scope.mediaId !== null && scope.mediaId === item.id
-    : scope.kind === 'series'
+    : scope.kind === "series"
       ? scope.seriesId !== null && scope.seriesId === item.seriesId
       : false;
 

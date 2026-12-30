@@ -1,4 +1,4 @@
-import type { PictureLight } from '@ValenceCore/pictures/PictureLight';
+import type { PictureLight } from "@ValenceCore/pictures/PictureLight";
 
 const READ_AT = 48;
 

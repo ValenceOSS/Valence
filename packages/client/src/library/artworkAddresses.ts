@@ -1,7 +1,7 @@
-import type { Artwork } from '@ValenceClient/library/artworkUrl';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import type { Artwork } from "@ValenceClient/library/artworkUrl";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
-type Named = { addresses: Partial<Record<Artwork | 'titleBackdrop', string>>; revision: number };
+type Named = { addresses: Partial<Record<Artwork | "titleBackdrop", string>>; revision: number };
 
 const named = new Map<string, Named>();
 
@@ -26,7 +26,7 @@ const of = (
 
   return known === undefined || revision > known.revision
     ? undefined
-    : known.addresses[isOfTitle && kind === 'backdrop' ? 'titleBackdrop' : kind];
+    : known.addresses[isOfTitle && kind === "backdrop" ? "titleBackdrop" : kind];
 };
 
 /**
@@ -41,7 +41,7 @@ const learn = (
   entries: readonly {
     id: string;
     artworkRevision?: number | undefined;
-    artwork?: Partial<Record<Artwork | 'titleBackdrop', string | undefined>> | undefined;
+    artwork?: Partial<Record<Artwork | "titleBackdrop", string | undefined>> | undefined;
   }[],
 ): void => {
   for (const { id, artworkRevision, artwork } of entries) {
@@ -76,27 +76,27 @@ const learnFrom = (value: JsonValue): void => {
     return;
   }
 
-  if (value === null || typeof value !== 'object') {
+  if (value === null || typeof value !== "object") {
     return;
   }
 
   const { artwork, id, coverMediaId, artworkRevision } = value;
   const owner =
-    typeof coverMediaId === 'string' ? coverMediaId : typeof id === 'string' ? id : undefined;
+    typeof coverMediaId === "string" ? coverMediaId : typeof id === "string" ? id : undefined;
 
   if (
     owner !== undefined &&
     artwork !== null &&
-    typeof artwork === 'object' &&
+    typeof artwork === "object" &&
     !Array.isArray(artwork)
   ) {
     learn([
       {
         id: owner,
-        ...(typeof artworkRevision === 'number' ? { artworkRevision } : {}),
+        ...(typeof artworkRevision === "number" ? { artworkRevision } : {}),
         artwork: Object.fromEntries(
           Object.entries(artwork).flatMap(([kind, address]) =>
-            typeof address === 'string' ? [[kind, address]] : [],
+            typeof address === "string" ? [[kind, address]] : [],
           ),
         ),
       },

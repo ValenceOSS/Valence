@@ -1,8 +1,8 @@
-import { LOG_LEVELS } from '@ValenceContracts/schemas/Log';
-import { defaultLogView } from './defaultLogView';
-import { parseLogSearch } from './parseLogSearch';
-import type { LogView } from './logView.types';
-import type { ObservabilitySearch } from './ObservabilitySearchSchema';
+import { LOG_LEVELS } from "@ValenceContracts/schemas/Log";
+import { defaultLogView } from "./defaultLogView";
+import { parseLogSearch } from "./parseLogSearch";
+import type { LogView } from "./logView.types";
+import type { ObservabilitySearch } from "./ObservabilitySearchSchema";
 
 /**
  * Reads what the log is showing back out of the address: the filters and the words to look for from
@@ -13,7 +13,7 @@ import type { ObservabilitySearch } from './ObservabilitySearchSchema';
  * @returns The view, and the words the search box should hold.
  */
 const logViewFromSearch = (search: ObservabilitySearch): { view: LogView; text: string } => {
-  const parsed = parseLogSearch(search.q ?? '');
+  const parsed = parseLogSearch(search.q ?? "");
   const start = defaultLogView();
   const isZoomed = search.from !== undefined && search.until !== undefined;
 

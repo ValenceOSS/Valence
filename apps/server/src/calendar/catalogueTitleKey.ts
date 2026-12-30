@@ -1,4 +1,4 @@
-import type { CatalogueTitleRef } from '@ValenceServer/calendar/CatalogueTitleRef';
+import type { CatalogueTitleRef } from "@ValenceServer/calendar/CatalogueTitleRef";
 
 /**
  * What a title in the catalogue is known by when its pictures are looked up, a film and a series

@@ -11,17 +11,17 @@ const CROSSFADE_MILLISECONDS = 320;
  * @returns Whether to change the theme without animating it.
  */
 const wantsStillness = (): boolean => {
-  const asked = document.documentElement.dataset['motion'];
+  const asked = document.documentElement.dataset["motion"];
 
-  if (asked === 'reduced') {
+  if (asked === "reduced") {
     return true;
   }
 
-  if (asked === 'full') {
+  if (asked === "full") {
     return false;
   }
 
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 };
 
 /**
@@ -51,12 +51,12 @@ const revealTheme = (apply: () => void): void => {
 
   const root = document.documentElement;
 
-  root.dataset['themeShift'] = '';
+  root.dataset["themeShift"] = "";
 
   apply();
 
   window.setTimeout(() => {
-    delete root.dataset['themeShift'];
+    delete root.dataset["themeShift"];
   }, CROSSFADE_MILLISECONDS);
 };
 

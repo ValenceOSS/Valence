@@ -1,7 +1,7 @@
-import { renderHook } from '@testing-library/react';
-import { act } from 'react';
-import { describe, expect, it, vi } from 'vitest';
-import { useHasScrolledPast } from './useHasScrolledPast';
+import { renderHook } from "@testing-library/react";
+import { act } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { useHasScrolledPast } from "./useHasScrolledPast";
 
 /**
  * Says how far something has been scrolled, which the page this runs in never works out itself.
@@ -10,7 +10,7 @@ import { useHasScrolledPast } from './useHasScrolledPast';
  * @param by - How far down it has been scrolled.
  */
 const scrolledBy = (element: Element, by: number): void => {
-  Object.defineProperty(element, 'scrollTop', { value: by, configurable: true });
+  Object.defineProperty(element, "scrollTop", { value: by, configurable: true });
 };
 
 /**
@@ -22,13 +22,13 @@ const scrolledBy = (element: Element, by: number): void => {
  * @returns The sentinel and the box that scrolls it.
  */
 const inAScroller = (markTop: number, scrollerTop: number, by = 40) => {
-  const scroller = document.createElement('div');
+  const scroller = document.createElement("div");
 
-  scroller.style.overflowY = 'auto';
+  scroller.style.overflowY = "auto";
   scroller.getBoundingClientRect = () => new DOMRect(0, scrollerTop);
   scrolledBy(scroller, by);
 
-  const watched = document.createElement('span');
+  const watched = document.createElement("span");
 
   watched.getBoundingClientRect = () => new DOMRect(0, markTop);
 
@@ -38,14 +38,14 @@ const inAScroller = (markTop: number, scrollerTop: number, by = 40) => {
   return { watched, scroller };
 };
 
-describe('useHasScrolledPast', () => {
-  it('says nothing has gone before anything is attached, which is a dialog that is shut', () => {
+describe("useHasScrolledPast", () => {
+  it("says nothing has gone before anything is attached, which is a dialog that is shut", () => {
     const { result } = renderHook(() => useHasScrolledPast());
 
     expect(result.current.hasPassed).toBe(false);
   });
 
-  it('says nothing has gone while the mark is still below the top of what scrolls it', () => {
+  it("says nothing has gone while the mark is still below the top of what scrolls it", () => {
     const { watched } = inAScroller(300, 60);
     const { result } = renderHook(() => useHasScrolledPast());
 
@@ -56,7 +56,7 @@ describe('useHasScrolledPast', () => {
     expect(result.current.hasPassed).toBe(false);
   });
 
-  it('says nothing has gone before anything has been scrolled, however the mark sits', () => {
+  it("says nothing has gone before anything has been scrolled, however the mark sits", () => {
     const { watched } = inAScroller(20, 60, 0);
     const { result } = renderHook(() => useHasScrolledPast());
 
@@ -67,7 +67,7 @@ describe('useHasScrolledPast', () => {
     expect(result.current.hasPassed).toBe(false);
   });
 
-  it('says it has gone once the mark is above the top of what scrolls it', () => {
+  it("says it has gone once the mark is above the top of what scrolls it", () => {
     const { watched } = inAScroller(20, 60);
     const { result } = renderHook(() => useHasScrolledPast());
 
@@ -78,7 +78,7 @@ describe('useHasScrolledPast', () => {
     expect(result.current.hasPassed).toBe(true);
   });
 
-  it('judges against the scrolling box rather than the window, which a dialog sits inside of', () => {
+  it("judges against the scrolling box rather than the window, which a dialog sits inside of", () => {
     const { watched } = inAScroller(40, 60);
     const { result } = renderHook(() => useHasScrolledPast());
 
@@ -89,7 +89,7 @@ describe('useHasScrolledPast', () => {
     expect(result.current.hasPassed).toBe(true);
   });
 
-  it('starts watching when the element arrives, rather than only when the hook first ran', () => {
+  it("starts watching when the element arrives, rather than only when the hook first ran", () => {
     const { result } = renderHook(() => useHasScrolledPast());
 
     expect(result.current.hasPassed).toBe(false);
@@ -103,8 +103,8 @@ describe('useHasScrolledPast', () => {
     expect(result.current.hasPassed).toBe(true);
   });
 
-  it('answers again when the box is scrolled', () => {
-    vi.stubGlobal('requestAnimationFrame', (run: FrameRequestCallback) => {
+  it("answers again when the box is scrolled", () => {
+    vi.stubGlobal("requestAnimationFrame", (run: FrameRequestCallback) => {
       run(0);
 
       return 1;
@@ -122,7 +122,7 @@ describe('useHasScrolledPast', () => {
     watched.getBoundingClientRect = () => new DOMRect(0, 10);
 
     act(() => {
-      scroller.dispatchEvent(new Event('scroll'));
+      scroller.dispatchEvent(new Event("scroll"));
     });
 
     expect(result.current.hasPassed).toBe(true);
@@ -130,8 +130,8 @@ describe('useHasScrolledPast', () => {
     vi.unstubAllGlobals();
   });
 
-  it('judges against the top of the window where the page itself is what scrolls', () => {
-    const watched = document.createElement('span');
+  it("judges against the top of the window where the page itself is what scrolls", () => {
+    const watched = document.createElement("span");
 
     watched.getBoundingClientRect = () => new DOMRect(0, -40);
     document.body.append(watched);
@@ -147,8 +147,8 @@ describe('useHasScrolledPast', () => {
     scrolledBy(document.documentElement, 0);
   });
 
-  it('says nothing has gone while the mark is still down the page', () => {
-    const watched = document.createElement('span');
+  it("says nothing has gone while the mark is still down the page", () => {
+    const watched = document.createElement("span");
 
     watched.getBoundingClientRect = () => new DOMRect(0, 120);
     document.body.append(watched);
@@ -162,7 +162,7 @@ describe('useHasScrolledPast', () => {
     expect(result.current.hasPassed).toBe(false);
   });
 
-  it('forgets what it knew when the element goes', () => {
+  it("forgets what it knew when the element goes", () => {
     const { watched } = inAScroller(10, 60);
     const { result } = renderHook(() => useHasScrolledPast());
 

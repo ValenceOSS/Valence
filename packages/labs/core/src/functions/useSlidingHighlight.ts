@@ -1,5 +1,5 @@
-import { useCallback, useRef, useState } from 'react';
-import type { RefObject } from 'react';
+import { useCallback, useRef, useState } from "react";
+import type { RefObject } from "react";
 
 type Aimed = { target: EventTarget | null };
 
@@ -19,7 +19,7 @@ type SlidingHighlight = {
   moveTo: (name: string) => void;
 };
 
-const ITEM = '[data-highlight]';
+const ITEM = "[data-highlight]";
 
 /**
  * Narrows what an event was aimed at to an element, since an event target may be anything that can
@@ -94,7 +94,7 @@ const useSlidingHighlight = (heldRef?: RefObject<HTMLDivElement | null>): Slidin
       const next = measure(item, container);
 
       setRect((held) => (isSamePlace(held, next) ? held : next));
-      setName(item.getAttribute('data-highlight'));
+      setName(item.getAttribute("data-highlight"));
     },
     [containerRef],
   );

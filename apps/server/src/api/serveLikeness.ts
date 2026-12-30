@@ -3,10 +3,10 @@ import {
   likeThisRoute,
   pickedForYouRoute,
   seasonalFilmsRoute,
-} from '@ValenceServer/routes/LikenessRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/LikenessRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Registers the endpoints that find titles like others.
@@ -21,17 +21,17 @@ const serveLikeness = (app: OpenAPIHono, context: AppContext): void => {
     const viewer = await viewerOf(context.req.raw.headers);
 
     if (viewer === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     const items = await likeness?.likeThis(
       viewer,
-      context.req.valid('param').id,
-      context.req.valid('query').limit,
+      context.req.valid("param").id,
+      context.req.valid("query").limit,
     );
 
     if (items === null) {
-      return context.json(refuse('error.common.noSuchItem'), 404);
+      return context.json(refuse("error.common.noSuchItem"), 404);
     }
 
     return context.json({ items: items ?? [] }, 200);
@@ -41,10 +41,10 @@ const serveLikeness = (app: OpenAPIHono, context: AppContext): void => {
     const viewer = await viewerOf(context.req.raw.headers);
 
     if (viewer === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const { rows, limit } = context.req.valid('query');
+    const { rows, limit } = context.req.valid("query");
 
     return context.json(
       {
@@ -60,10 +60,10 @@ const serveLikeness = (app: OpenAPIHono, context: AppContext): void => {
     const viewer = await viewerOf(context.req.raw.headers);
 
     if (viewer === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const { limit } = context.req.valid('query');
+    const { limit } = context.req.valid("query");
 
     return context.json(
       {
@@ -77,10 +77,10 @@ const serveLikeness = (app: OpenAPIHono, context: AppContext): void => {
     const viewer = await viewerOf(context.req.raw.headers);
 
     if (viewer === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const { season, limit } = context.req.valid('query');
+    const { season, limit } = context.req.valid("query");
 
     return context.json(
       {

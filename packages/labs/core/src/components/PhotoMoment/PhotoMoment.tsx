@@ -1,9 +1,9 @@
-import { useId } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { PhotoTile } from '@ValenceLabs/core/components/PhotoTile/PhotoTile';
-import type { PhotoMomentProps } from './PhotoMoment.types';
-import { photoMomentMoreStyles } from './photoMomentMoreStyles';
-import { shownOf } from './shownOf';
+import { useId } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { PhotoTile } from "@ValenceLabs/core/components/PhotoTile/PhotoTile";
+import type { PhotoMomentProps } from "./PhotoMoment.types";
+import { photoMomentMoreStyles } from "./photoMomentMoreStyles";
+import { shownOf } from "./shownOf";
 
 const EMPTY: ReadonlySet<string> = new Set();
 
@@ -25,7 +25,7 @@ const PhotoMoment = ({
   const ids = group.photos.map((photo) => photo.id);
   const all = ids.length > 0 && ids.every((id) => selected.has(id));
   const { lead, shown, hidden } = shownOf(group.photos.length, columns, expanded);
-  const count = `${group.photos.length} ${group.photos.length === 1 ? 'photo' : 'photos'}`;
+  const count = `${group.photos.length} ${group.photos.length === 1 ? "photo" : "photos"}`;
   return (
     <section
       aria-labelledby={heading}
@@ -49,13 +49,13 @@ const PhotoMoment = ({
         ) : null}
         {onToggleAll === undefined ? null : (
           <Button
-            variant={all ? 'secondary' : 'ghost'}
+            variant={all ? "secondary" : "ghost"}
             size="sm"
             pressed={all}
-            aria-label={`${all ? 'Deselect' : 'Select'} every photo from ${group.place ?? group.title}`}
+            aria-label={`${all ? "Deselect" : "Select"} every photo from ${group.place ?? group.title}`}
             onClick={() => onToggleAll(ids, !all)}
           >
-            {all ? 'Selected' : 'Select'}
+            {all ? "Selected" : "Select"}
           </Button>
         )}
       </header>
@@ -68,8 +68,8 @@ const PhotoMoment = ({
             key={photo.id}
             className={
               lead && n === 0
-                ? 'relative col-span-2 row-span-2 aspect-square [--tile-r:40px]'
-                : 'relative aspect-square'
+                ? "relative col-span-2 row-span-2 aspect-square [--tile-r:40px]"
+                : "relative aspect-square"
             }
           >
             <PhotoTile
@@ -99,6 +99,6 @@ const PhotoMoment = ({
     </section>
   );
 };
-PhotoMoment.displayName = 'PhotoMoment';
+PhotoMoment.displayName = "PhotoMoment";
 
 export { PhotoMoment };

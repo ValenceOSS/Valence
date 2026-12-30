@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 type Stop = readonly [number, number, number];
 
@@ -43,9 +43,9 @@ const Dither = ({ className }: { className?: string | undefined }) => {
   const surface = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = surface.current;
-    const context = canvas?.getContext('2d');
+    const context = canvas?.getContext("2d");
     if (!canvas || !context) return undefined;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let image: ImageData | null = null;
     let frame = 0;
     const began = performance.now();
@@ -80,10 +80,10 @@ const Dither = ({ className }: { className?: string | undefined }) => {
     <canvas
       ref={surface}
       aria-hidden="true"
-      className={['site-dither', className].filter(Boolean).join(' ')}
+      className={["site-dither", className].filter(Boolean).join(" ")}
     />
   );
 };
-Dither.displayName = 'Dither';
+Dither.displayName = "Dither";
 
 export { Dither };

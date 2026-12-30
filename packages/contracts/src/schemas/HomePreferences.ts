@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { HOME_SECTIONS } from '@ValenceContracts/constants/HOME_SECTIONS';
+import { z } from "zod";
+import { HOME_SECTIONS } from "@ValenceContracts/constants/HOME_SECTIONS";
 
 const HomePreferencesSchema = z.object({
   leftOutLibraryIds: z.array(z.string().uuid()).default([]),

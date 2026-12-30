@@ -1,8 +1,8 @@
-import type { CountedKey } from '@ValenceI18n/CountedKey';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { toListMessage } from '@ValenceI18n/toListMessage';
-import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
+import type { CountedKey } from "@ValenceI18n/CountedKey";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
+import type { NotificationPicture } from "@ValenceContracts/schemas/Notification";
 
 type AddedItem = {
   id: string;
@@ -36,7 +36,7 @@ const inWords = ([first, ...others]: readonly [string, ...string[]]): Message =>
   const listed = toListMessage([first, ...others.slice(0, NAMED_AT_MOST - 1)]);
   const rest = others.length - (NAMED_AT_MOST - 1);
 
-  return rest > 0 ? toMessage('common.list.andMore', { listed, count: rest }) : listed;
+  return rest > 0 ? toMessage("common.list.andMore", { listed, count: rest }) : listed;
 };
 
 /**
@@ -76,8 +76,8 @@ const pictureOf = (item: AddedItem | undefined): NotificationPicture | null =>
   item === undefined
     ? null
     : item.albumId === null
-      ? { kind: 'title', mediaId: item.id }
-      : { kind: 'album', albumId: item.albumId };
+      ? { kind: "title", mediaId: item.id }
+      : { kind: "album", albumId: item.albumId };
 
 /**
  * Says how many of something there were, or nothing where there were none.
@@ -108,13 +108,13 @@ const summariseNewMedia = (items: AddedItem[]): NewMediaSummary | null => {
 
   const series = gather(
     episodes,
-    (episode) => episode.seriesId ?? '',
+    (episode) => episode.seriesId ?? "",
     (episode) => episode.seriesTitle ?? episode.title,
   );
 
   const albums = gather(
     songs,
-    (song) => song.albumId ?? '',
+    (song) => song.albumId ?? "",
     (song) => song.albumTitle ?? song.title,
   );
 
@@ -135,9 +135,9 @@ const summariseNewMedia = (items: AddedItem[]): NewMediaSummary | null => {
     records.length === 1 && isAlone(songs.length) ? [...albums.keys()][0] : undefined;
 
   const [firstCount, ...otherCounts] = [
-    ...counted(episodes.length, 'common.count.episodes'),
-    ...counted(films.length, 'common.count.films'),
-    ...counted(songs.length, 'common.count.songs'),
+    ...counted(episodes.length, "common.count.episodes"),
+    ...counted(films.length, "common.count.films"),
+    ...counted(songs.length, "common.count.songs"),
   ];
 
   if (firstName === undefined || firstCount === undefined) {
@@ -146,11 +146,11 @@ const summariseNewMedia = (items: AddedItem[]): NewMediaSummary | null => {
 
   return {
     title: isAlone(songs.length)
-      ? toMessage('server.notifications.summariseNewMedia.somethingNewToListenTo')
+      ? toMessage("server.notifications.summariseNewMedia.somethingNewToListenTo")
       : songs.length === 0
-        ? toMessage('common.somethingNewToWatch')
-        : toMessage('server.notifications.summariseNewMedia.somethingNew'),
-    body: toMessage('server.notifications.digestBody', {
+        ? toMessage("common.somethingNewToWatch")
+        : toMessage("server.notifications.summariseNewMedia.somethingNew"),
+    body: toMessage("server.notifications.digestBody", {
       counts: toListMessage([firstCount, ...otherCounts]),
       names: inWords([firstName, ...otherNames]),
     }),

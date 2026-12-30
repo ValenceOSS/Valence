@@ -1,5 +1,5 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { MediaPathsSchema } from '@ValenceContracts/schemas/LibraryFiles';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { MediaPathsSchema } from "@ValenceContracts/schemas/LibraryFiles";
 
 /**
  * Where on the disk each item in a library is, for an administrator.

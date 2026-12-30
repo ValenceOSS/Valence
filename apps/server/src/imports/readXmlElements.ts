@@ -9,9 +9,9 @@ const TAG = /<(\/?)([A-Za-z_][\w.:-]*)((?:\s+[\w.:-]+\s*=\s*(?:"[^"]*"|'[^']*'))
 const ATTRIBUTE = /([\w.:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
 
 const ENTITIES: Record<string, string> = {
-  amp: '&',
-  lt: '<',
-  gt: '>',
+  amp: "&",
+  lt: "<",
+  gt: ">",
   quot: '"',
   apos: "'",
 };
@@ -24,11 +24,11 @@ const ENTITIES: Record<string, string> = {
  */
 const decode = (text: string): string =>
   text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (whole, entity: string) => {
-    if (entity.startsWith('#x') || entity.startsWith('#X')) {
+    if (entity.startsWith("#x") || entity.startsWith("#X")) {
       return String.fromCodePoint(Number.parseInt(entity.slice(2), 16));
     }
 
-    if (entity.startsWith('#')) {
+    if (entity.startsWith("#")) {
       return String.fromCodePoint(Number.parseInt(entity.slice(1), 10));
     }
 
@@ -47,9 +47,9 @@ const readXmlElements = (xml: string): XmlElement[] => {
   const open: XmlElement[] = [];
 
   for (const match of xml.matchAll(TAG)) {
-    const [, closing = '', name = '', attributeText = '', selfClosing = ''] = match;
+    const [, closing = "", name = "", attributeText = "", selfClosing = ""] = match;
 
-    if (closing === '/') {
+    if (closing === "/") {
       const at = open.map((element) => element.name).lastIndexOf(name);
 
       if (at >= 0) {
@@ -61,8 +61,8 @@ const readXmlElements = (xml: string): XmlElement[] => {
 
     const attributes: Record<string, string> = {};
 
-    for (const [, key = '', double, single] of attributeText.matchAll(ATTRIBUTE)) {
-      attributes[key] = decode(double ?? single ?? '');
+    for (const [, key = "", double, single] of attributeText.matchAll(ATTRIBUTE)) {
+      attributes[key] = decode(double ?? single ?? "");
     }
 
     const element: XmlElement = { name, attributes, children: [] };
@@ -74,7 +74,7 @@ const readXmlElements = (xml: string): XmlElement[] => {
       parent.children.push(element);
     }
 
-    if (selfClosing !== '/') {
+    if (selfClosing !== "/") {
       open.push(element);
     }
   }

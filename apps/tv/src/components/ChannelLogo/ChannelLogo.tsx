@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { liveChannelLogoUrl } from '@ValenceClient/live/liveChannelLogoUrl';
-import { channelInitials } from '@ValenceClient/live/channelInitials';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { ChannelLogoProps } from './ChannelLogo.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { liveChannelLogoUrl } from "@ValenceClient/live/liveChannelLogoUrl";
+import { channelInitials } from "@ValenceClient/live/channelInitials";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { ChannelLogoProps } from "./ChannelLogo.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * A channel's logo, read through the server, or the first letters of its name where it has none or
@@ -39,22 +39,22 @@ const ChannelLogo = ({ channelId, name, hasLogo, width, height }: ChannelLogoPro
   );
 };
 
-ChannelLogo.displayName = 'ChannelLogo';
+ChannelLogo.displayName = "ChannelLogo";
 
 const styles = StyleSheet.create({
   tile: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
     borderRadius: tokens.radii.sm,
     backgroundColor: tokens.colours.raised,
   },
-  logo: { ...StyleSheet.absoluteFill, margin: tokens.space.xs, backgroundColor: 'transparent' },
+  logo: { ...StyleSheet.absoluteFill, margin: tokens.space.xs, backgroundColor: "transparent" },
   initials: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
-    fontWeight: '700',
+    fontWeight: "700",
   },
 });
 

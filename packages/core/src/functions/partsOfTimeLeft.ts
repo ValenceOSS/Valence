@@ -1,4 +1,4 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 const MINUTE = 60;
 const HOUR = 3600;
@@ -17,7 +17,7 @@ const partsOfTimeLeft = (seconds: number): { value: number; unit: string }[] | n
   }
 
   if (seconds < HOUR) {
-    return [{ value: Math.round(seconds / MINUTE), unit: t('core.partsOfTimeLeft.minutes') }];
+    return [{ value: Math.round(seconds / MINUTE), unit: t("core.partsOfTimeLeft.minutes") }];
   }
 
   if (seconds < DAY) {
@@ -25,18 +25,18 @@ const partsOfTimeLeft = (seconds: number): { value: number; unit: string }[] | n
     const minutes = Math.round((seconds % HOUR) / MINUTE);
 
     if (minutes === 0 || minutes === 60) {
-      return [{ value: hours + (minutes === 60 ? 1 : 0), unit: t('core.partsOfTimeLeft.hours') }];
+      return [{ value: hours + (minutes === 60 ? 1 : 0), unit: t("core.partsOfTimeLeft.hours") }];
     }
 
     return [
-      { value: hours, unit: t('core.partsOfTimeLeft.hours') },
-      { value: minutes, unit: t('core.partsOfTimeLeft.minutes') },
+      { value: hours, unit: t("core.partsOfTimeLeft.hours") },
+      { value: minutes, unit: t("core.partsOfTimeLeft.minutes") },
     ];
   }
 
   const days = Math.round(seconds / DAY);
 
-  return [{ value: days, unit: t('core.partsOfTimeLeft.days', { count: days }) }];
+  return [{ value: days, unit: t("core.partsOfTimeLeft.days", { count: days }) }];
 };
 
 export { partsOfTimeLeft };

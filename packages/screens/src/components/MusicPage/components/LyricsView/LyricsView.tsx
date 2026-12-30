@@ -1,13 +1,13 @@
-import { Mic as MicIcon, MusicNote as MusicNoteIcon } from '@keyline-icons/react';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { CoverGlow } from '@ValenceScreens/components/CoverGlow/CoverGlow';
-import { LyricLines } from '@ValenceScreens/components/LyricLines/LyricLines';
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
-import { useSongLyrics } from '@ValenceScreens/music/useSongLyrics';
-import { t } from '@ValenceI18n/t';
+import { Mic as MicIcon, MusicNote as MusicNoteIcon } from "@keyline-icons/react";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { CoverGlow } from "@ValenceScreens/components/CoverGlow/CoverGlow";
+import { LyricLines } from "@ValenceScreens/components/LyricLines/LyricLines";
+import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
+import { useLightTheMusic } from "@ValenceScreens/music/useLightTheMusic";
+import { useSongLyrics } from "@ValenceScreens/music/useSongLyrics";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The words of the song playing, following along with it.
@@ -28,8 +28,8 @@ const LyricsView = () => {
     return (
       <EmptyState
         icon={MusicNoteIcon}
-        title={t('common.nothingIsPlaying')}
-        detail={t('common.playASongToFollowIts')}
+        title={t("common.nothingIsPlaying")}
+        detail={t("common.playASongToFollowIts")}
         size="page"
       />
     );
@@ -38,7 +38,7 @@ const LyricsView = () => {
   if (isReading) {
     return (
       <div className={`flex flex-col gap-6 py-10 ${MUSIC_LANES.page}`}>
-        <Skeleton label={t('common.readingTheLyrics')} className="h-12 w-3/4" />
+        <Skeleton label={t("common.readingTheLyrics")} className="h-12 w-3/4" />
         <Skeleton className="h-12 w-2/3" />
         <Skeleton className="h-12 w-1/2" />
       </div>
@@ -46,12 +46,12 @@ const LyricsView = () => {
   }
 
   if (lyrics === null || lyrics.lines.length === 0) {
-    return <EmptyState icon={MicIcon} title={t('common.noLyricsFound')} size="page" />;
+    return <EmptyState icon={MicIcon} title={t("common.noLyricsFound")} size="page" />;
   }
 
   return (
     <section
-      aria-label={t('common.lyricsForTitle', { title: shown.title })}
+      aria-label={t("common.lyricsForTitle", { title: shown.title })}
       className="relative text-on-scrim"
     >
       <div aria-hidden className="sticky top-0 -mb-[100cqh] h-[100cqh]">
@@ -71,6 +71,6 @@ const LyricsView = () => {
   );
 };
 
-LyricsView.displayName = 'LyricsView';
+LyricsView.displayName = "LyricsView";
 
 export { LyricsView };

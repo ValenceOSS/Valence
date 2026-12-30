@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { CollectionEditDialog } from '@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog';
-import type { TitleRules } from '@ValenceContracts/schemas/SmartRules';
-import type { NewCollectionButtonProps } from './NewCollectionButton.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { CollectionEditDialog } from "@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog";
+import type { TitleRules } from "@ValenceContracts/schemas/SmartRules";
+import type { NewCollectionButtonProps } from "./NewCollectionButton.types";
+import { t } from "@ValenceI18n/t";
 
-const FILMS: TitleRules = { holds: 'films', rules: [], order: 'added', limit: null };
+const FILMS: TitleRules = { holds: "films", rules: [], order: "added", limit: null };
 
-const SHOWS: TitleRules = { holds: 'series', rules: [], order: 'added', limit: null };
+const SHOWS: TitleRules = { holds: "series", rules: [], order: "added", limit: null };
 
 /**
  * Starts a new collection of films, or of programmes: a smart one for anybody but a kids' profile
@@ -23,9 +23,9 @@ const SHOWS: TitleRules = { holds: 'series', rules: [], order: 'added', limit: n
  */
 const NewCollectionButton = ({ holds, onMade }: NewCollectionButtonProps) => {
   const { may } = useWhatIMayDo();
-  const mayManage = may('library.edit');
+  const mayManage = may("library.edit");
   const isKids = useIsWatchingKids();
-  const canMakeSmart = useServerHas('library.smartLists') === true && !isKids;
+  const canMakeSmart = useServerHas("library.smartLists") === true && !isKids;
   const [isMaking, setIsMaking] = useState(false);
 
   if (!mayManage && !canMakeSmart) {
@@ -41,14 +41,14 @@ const NewCollectionButton = ({ holds, onMade }: NewCollectionButtonProps) => {
           setIsMaking(true);
         }}
       >
-        {t('common.newCollection')}
+        {t("common.newCollection")}
       </Button>
 
       <CollectionEditDialog
         isOpen={isMaking}
         isSmart={!mayManage}
         letsChooseSmart={mayManage && canMakeSmart}
-        startsWithRules={holds === 'film' ? FILMS : SHOWS}
+        startsWithRules={holds === "film" ? FILMS : SHOWS}
         onClose={() => {
           setIsMaking(false);
         }}
@@ -58,6 +58,6 @@ const NewCollectionButton = ({ holds, onMade }: NewCollectionButtonProps) => {
   );
 };
 
-NewCollectionButton.displayName = 'NewCollectionButton';
+NewCollectionButton.displayName = "NewCollectionButton";
 
 export { NewCollectionButton };

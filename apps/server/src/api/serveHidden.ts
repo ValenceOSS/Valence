@@ -6,10 +6,10 @@ import {
   showSeriesRoute,
   hideLibraryRoute,
   showLibraryRoute,
-} from '@ValenceServer/routes/HiddenRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/HiddenRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Registers the hidden endpoints.
@@ -24,7 +24,7 @@ const serveHidden = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     return context.json({ hidden: await hiding.list(profileId) }, 200);
@@ -34,13 +34,13 @@ const serveHidden = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const { mediaId } = context.req.valid('param');
+    const { mediaId } = context.req.valid("param");
 
-    if (!(await hiding.hide(profileId, { kind: 'item', subjectId: mediaId }))) {
-      return context.json(refuse('error.common.noSuchItem'), 404);
+    if (!(await hiding.hide(profileId, { kind: "item", subjectId: mediaId }))) {
+      return context.json(refuse("error.common.noSuchItem"), 404);
     }
 
     return context.body(null, 204);
@@ -50,10 +50,10 @@ const serveHidden = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    await hiding.show(profileId, { kind: 'item', subjectId: context.req.valid('param').mediaId });
+    await hiding.show(profileId, { kind: "item", subjectId: context.req.valid("param").mediaId });
 
     return context.body(null, 204);
   });
@@ -62,13 +62,13 @@ const serveHidden = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const { seriesId } = context.req.valid('param');
+    const { seriesId } = context.req.valid("param");
 
-    if (!(await hiding.hide(profileId, { kind: 'series', subjectId: seriesId }))) {
-      return context.json(refuse('error.common.noSuchProgramme'), 404);
+    if (!(await hiding.hide(profileId, { kind: "series", subjectId: seriesId }))) {
+      return context.json(refuse("error.common.noSuchProgramme"), 404);
     }
 
     return context.body(null, 204);
@@ -78,12 +78,12 @@ const serveHidden = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     await hiding.show(profileId, {
-      kind: 'series',
-      subjectId: context.req.valid('param').seriesId,
+      kind: "series",
+      subjectId: context.req.valid("param").seriesId,
     });
 
     return context.body(null, 204);
@@ -92,20 +92,20 @@ const serveHidden = (app: OpenAPIHono, context: AppContext): void => {
   app.openapi(hideLibraryRoute, async (context) => {
     const viewer = await viewerOf(context.req.raw.headers);
 
-    if (viewer === null || viewer.kind !== 'account' || viewer.profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+    if (viewer === null || viewer.kind !== "account" || viewer.profileId === null) {
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const { libraryId } = context.req.valid('param');
+    const { libraryId } = context.req.valid("param");
 
     const refused = await library.isLibraryOutOfReach(viewer.accountId, libraryId);
 
     if (refused && !viewer.isAdministrator) {
-      return context.json(refuse('error.common.noSuchLibrary'), 404);
+      return context.json(refuse("error.common.noSuchLibrary"), 404);
     }
 
-    if (!(await hiding.hide(viewer.profileId, { kind: 'library', subjectId: libraryId }))) {
-      return context.json(refuse('error.common.noSuchLibrary'), 404);
+    if (!(await hiding.hide(viewer.profileId, { kind: "library", subjectId: libraryId }))) {
+      return context.json(refuse("error.common.noSuchLibrary"), 404);
     }
 
     return context.body(null, 204);
@@ -115,12 +115,12 @@ const serveHidden = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     await hiding.show(profileId, {
-      kind: 'library',
-      subjectId: context.req.valid('param').libraryId,
+      kind: "library",
+      subjectId: context.req.valid("param").libraryId,
     });
 
     return context.body(null, 204);

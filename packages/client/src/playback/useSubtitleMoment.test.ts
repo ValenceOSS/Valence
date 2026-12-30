@@ -1,14 +1,14 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { useSubtitleMoment } from './useSubtitleMoment';
-import type { SubtitleCue } from './fetchSubtitleCues';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useSubtitleMoment } from "./useSubtitleMoment";
+import type { SubtitleCue } from "./fetchSubtitleCues";
 
 const aCue = (from: number, to: number): SubtitleCue => ({
   from,
   to,
   spans: [
     {
-      text: 'A line',
+      text: "A line",
       fontFamily: null,
       fontHeight: null,
       colour: null,
@@ -40,14 +40,14 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('useSubtitleMoment', () => {
-  it('is where the player last said, until anything else happens', () => {
+describe("useSubtitleMoment", () => {
+  it("is where the player last said, until anything else happens", () => {
     const held = holding(5, false);
 
     expect(held.result.current).toBe(5);
   });
 
-  it('steps on to a line starting between two reports, at the moment it starts', () => {
+  it("steps on to a line starting between two reports, at the moment it starts", () => {
     const held = holding(19.6, true);
 
     act(() => {
@@ -63,7 +63,7 @@ describe('useSubtitleMoment', () => {
     expect(held.result.current).toBe(20);
   });
 
-  it('steps on to where a line ends, so a short one is taken down on time', () => {
+  it("steps on to where a line ends, so a short one is taken down on time", () => {
     const held = holding(11.5, true);
 
     act(() => {
@@ -73,7 +73,7 @@ describe('useSubtitleMoment', () => {
     expect(held.result.current).toBe(12);
   });
 
-  it('runs no more than a second past the last report, so a stalled picture keeps its words', () => {
+  it("runs no more than a second past the last report, so a stalled picture keeps its words", () => {
     const held = holding(18.5, true);
 
     act(() => {
@@ -83,7 +83,7 @@ describe('useSubtitleMoment', () => {
     expect(held.result.current).toBe(18.5);
   });
 
-  it('stands still while the film is paused', () => {
+  it("stands still while the film is paused", () => {
     const held = holding(19.6, false);
 
     act(() => {
@@ -93,7 +93,7 @@ describe('useSubtitleMoment', () => {
     expect(held.result.current).toBe(19.6);
   });
 
-  it('takes the next report as it comes, ahead of or behind where it had stepped to', () => {
+  it("takes the next report as it comes, ahead of or behind where it had stepped to", () => {
     const held = holding(19.6, true);
 
     act(() => {
@@ -107,7 +107,7 @@ describe('useSubtitleMoment', () => {
     expect(held.result.current).toBe(3);
   });
 
-  it('has nothing to step to after the last line', () => {
+  it("has nothing to step to after the last line", () => {
     const held = holding(30, true);
 
     act(() => {
@@ -117,7 +117,7 @@ describe('useSubtitleMoment', () => {
     expect(held.result.current).toBe(30);
   });
 
-  it('settles on a moment the player cannot yet say, rather than asking again forever', () => {
+  it("settles on a moment the player cannot yet say, rather than asking again forever", () => {
     const held = holding(Number.NaN, true);
 
     expect(held.result.current).toBeNaN();

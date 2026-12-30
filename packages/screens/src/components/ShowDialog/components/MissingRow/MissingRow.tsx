@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { Info as InfoIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { describeMissingEpisode } from '@ValenceClient/library/describeMissingEpisode';
-import { nameEpisodeOnTheWay } from '@ValenceClient/requests/nameEpisodeOnTheWay';
-import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
-import { MissingEpisodeDialog } from './components/MissingEpisodeDialog/MissingEpisodeDialog';
-import type { MissingRowProps } from './MissingRow.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Info as InfoIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { describeMissingEpisode } from "@ValenceClient/library/describeMissingEpisode";
+import { nameEpisodeOnTheWay } from "@ValenceClient/requests/nameEpisodeOnTheWay";
+import { STATUS_BADGE_TONES } from "@ValenceScreens/requests/STATUS_BADGE_TONES";
+import { MissingEpisodeDialog } from "./components/MissingEpisodeDialog/MissingEpisodeDialog";
+import type { MissingRowProps } from "./MissingRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * An episode the catalogue says exists and this library does not have, drawn in place among the ones
@@ -48,12 +48,12 @@ const MissingRow = ({
   const [isReading, setIsReading] = useState(false);
   const named =
     title === undefined
-      ? t('screens.showDialog.missingRow.episodeEpisodeNumber', {
+      ? t("screens.showDialog.missingRow.episodeEpisodeNumber", {
           episodeNumber: episodeNumber.toString(),
         })
       : `${episodeNumber.toString()}. ${title}`;
-  const standing = describeMissingEpisode(airs ?? '', null);
-  const hasOverview = overview !== undefined && overview !== null && overview !== '';
+  const standing = describeMissingEpisode(airs ?? "", null);
+  const hasOverview = overview !== undefined && overview !== null && overview !== "";
 
   return (
     <div className="flex flex-wrap items-center gap-3 py-3">
@@ -82,9 +82,9 @@ const MissingRow = ({
               size="md"
               soft
               tone={
-                onTheWay === 'downloading'
+                onTheWay === "downloading"
                   ? STATUS_BADGE_TONES.busy
-                  : onTheWay === 'awaitingApproval'
+                  : onTheWay === "awaitingApproval"
                     ? STATUS_BADGE_TONES.warning
                     : STATUS_BADGE_TONES.waiting
               }
@@ -97,7 +97,7 @@ const MissingRow = ({
             <Button
               variant="secondary"
               icon={InfoIcon}
-              label={t('common.aboutTitle', { title: title ?? named })}
+              label={t("common.aboutTitle", { title: title ?? named })}
               onClick={() => {
                 setIsReading(true);
               }}
@@ -129,6 +129,6 @@ const MissingRow = ({
   );
 };
 
-MissingRow.displayName = 'MissingRow';
+MissingRow.displayName = "MissingRow";
 
 export { MissingRow };

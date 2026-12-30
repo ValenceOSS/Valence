@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type MenuOption = {
   id: string;
@@ -34,24 +34,24 @@ type OptionMenuProps = {
   footer?: ReactNode;
   isDisabled?: boolean;
   className?: string;
-  align?: 'start' | 'center' | 'end';
+  align?: "start" | "center" | "end";
   matchTriggerWidth?: boolean;
   drillsIn?: boolean;
-  size?: 'sm' | 'md';
+  size?: "sm" | "md";
   triggerShape?:
-    | 'icon'
-    | 'row'
-    | 'field'
-    | 'fieldJoined'
-    | 'segment'
-    | 'button'
-    | 'quiet'
-    | 'confirmJoined'
-    | 'secondaryJoined'
-    | 'raisedJoined'
-    | 'confirmParted'
-    | 'secondaryParted'
-    | 'raisedParted';
+    | "icon"
+    | "row"
+    | "field"
+    | "fieldJoined"
+    | "segment"
+    | "button"
+    | "quiet"
+    | "confirmJoined"
+    | "secondaryJoined"
+    | "raisedJoined"
+    | "confirmParted"
+    | "secondaryParted"
+    | "raisedParted";
 };
 
 export type { ManyOfMenuGroup, MenuOption, MenuGroup, OneOfMenuGroup, OptionMenuProps };

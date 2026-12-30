@@ -7,8 +7,8 @@
  */
 const keepLiveChannel = async (id: string, isKept: boolean): Promise<boolean> => {
   const response = await fetch(`/api/live/channels/${encodeURIComponent(id)}/favourite`, {
-    method: isKept ? 'PUT' : 'DELETE',
-    credentials: 'same-origin',
+    method: isKept ? "PUT" : "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;

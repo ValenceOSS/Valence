@@ -1,9 +1,9 @@
-import { render } from '@testing-library/react-native';
-import { Animated, View } from 'react-native';
-import { StretchPill } from '@ValenceTv/components/StretchPill/StretchPill';
+import { render } from "@testing-library/react-native";
+import { Animated, View } from "react-native";
+import { StretchPill } from "@ValenceTv/components/StretchPill/StretchPill";
 
-describe('StretchPill', () => {
-  it('puts a round end at each side and stretches the bar between them', async () => {
+describe("StretchPill", () => {
+  it("puts a round end at each side and stretches the bar between them", async () => {
     const drawn = await render(
       <View testID="pill">
         <StretchPill
@@ -14,7 +14,7 @@ describe('StretchPill', () => {
         />
       </View>,
     );
-    const [middle, left, right] = drawn.getByTestId('pill').children;
+    const [middle, left, right] = drawn.getByTestId("pill").children;
 
     expect(left).toHaveStyle({
       width: 60,
@@ -26,7 +26,7 @@ describe('StretchPill', () => {
     expect(middle).toHaveStyle({
       width: 100,
       height: 60,
-      backgroundColor: '#ffffff',
+      backgroundColor: "#ffffff",
       transform: [{ translateX: 140 }, { scaleX: 0.8 }],
     });
   });

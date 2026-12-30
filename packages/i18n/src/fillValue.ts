@@ -1,4 +1,4 @@
-import { STOP_MARK } from './STOP_MARK';
+import { STOP_MARK } from "./STOP_MARK";
 
 const ENDS_A_SENTENCE = /[.!?…]$/u;
 
@@ -25,11 +25,11 @@ const fillValue = (
     | undefined,
 ): string => {
   if (value === undefined) {
-    return `{${options?.interpolationkey ?? ''}}`;
+    return `{${options?.interpolationkey ?? ""}}`;
   }
 
-  if (typeof value === 'number') {
-    return options?.interpolationkey === 'count' ? value.toLocaleString(language) : `${value}`;
+  if (typeof value === "number") {
+    return options?.interpolationkey === "count" ? value.toLocaleString(language) : `${value}`;
   }
 
   return ENDS_A_SENTENCE.test(value) ? `${value}${STOP_MARK}` : value;

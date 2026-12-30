@@ -1,4 +1,4 @@
-import type { NativeCarPlay } from '@ValenceMobile/carPlay/NativeCarPlay.types';
+import type { NativeCarPlay } from "@ValenceMobile/carPlay/NativeCarPlay.types";
 
 /**
  * A stand-in for CarPlay that records what it is told and can have a row chosen in it. It says a
@@ -9,12 +9,12 @@ import type { NativeCarPlay } from '@ValenceMobile/carPlay/NativeCarPlay.types';
 const aFakeCar = () => {
   const heard: ((said: object) => void)[] = [];
   const car = {
-    setShelves: jest.fn<undefined, Parameters<NativeCarPlay['setShelves']>>(),
-    push: jest.fn<undefined, Parameters<NativeCarPlay['push']>>(),
+    setShelves: jest.fn<undefined, Parameters<NativeCarPlay["setShelves"]>>(),
+    push: jest.fn<undefined, Parameters<NativeCarPlay["push"]>>(),
     showNowPlaying: jest.fn<undefined, []>(),
     showMessage: jest.fn<undefined, [string]>(),
     isConnected: jest.fn<boolean, []>(() => true),
-    addListener: jest.fn((_event: 'onChoose' | 'onCar', listener: (said: object) => void) => {
+    addListener: jest.fn((_event: "onChoose" | "onCar", listener: (said: object) => void) => {
       heard.push(listener);
 
       return { remove: jest.fn() };

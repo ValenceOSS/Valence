@@ -1,6 +1,6 @@
-import type { Ref } from 'react';
-import type { View } from 'react-native';
-import type { Heard } from '@ValenceClient/books/heardLast';
+import type { Ref } from "react";
+import type { View } from "react-native";
+import type { Heard } from "@ValenceClient/books/heardLast";
 
 type NowPlayingChipProps = {
   onOpen: (heard: Heard) => void;

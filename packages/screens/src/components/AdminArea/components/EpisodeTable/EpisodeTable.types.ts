@@ -1,5 +1,5 @@
-import type { TitleEpisode } from '@ValenceClient/requests/seasonsOfTitle';
-import type { SearchScope } from '@ValenceContracts/schemas/MediaRequest';
+import type { TitleEpisode } from "@ValenceClient/requests/seasonsOfTitle";
+import type { SearchScope } from "@ValenceContracts/schemas/MediaRequest";
 
 type EpisodeTableProps = {
   label: string;

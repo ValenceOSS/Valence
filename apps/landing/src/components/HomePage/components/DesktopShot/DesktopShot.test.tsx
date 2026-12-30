@@ -1,28 +1,28 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { DesktopShot } from './DesktopShot';
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { DesktopShot } from "./DesktopShot";
 
-describe('DesktopShot', () => {
-  it('shows the picture of the home page when given no page', () => {
+describe("DesktopShot", () => {
+  it("shows the picture of the home page when given no page", () => {
     render(<DesktopShot isShown />);
 
     expect(
-      screen.getByAltText('The Valence app on a Mac, open on its home page'),
+      screen.getByAltText("The Valence app on a Mac, open on its home page"),
     ).toBeInTheDocument();
   });
 
-  it('draws what is passed in inside the window instead', () => {
+  it("draws what is passed in inside the window instead", () => {
     render(
       <DesktopShot isShown>
         <p>The music page</p>
       </DesktopShot>,
     );
 
-    expect(screen.getByText('The music page')).toBeInTheDocument();
-    expect(screen.queryByAltText('The Valence app on a Mac, open on its home page')).toBeNull();
+    expect(screen.getByText("The music page")).toBeInTheDocument();
+    expect(screen.queryByAltText("The Valence app on a Mac, open on its home page")).toBeNull();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(DesktopShot.displayName).toBe('DesktopShot');
+  it("sets a display name so devtools can identify it", () => {
+    expect(DesktopShot.displayName).toBe("DesktopShot");
   });
 });

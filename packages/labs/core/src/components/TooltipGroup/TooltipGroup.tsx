@@ -1,19 +1,19 @@
-import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip';
-import { useMemo } from 'react';
+import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
+import { useMemo } from "react";
 import type {
   TooltipGroupProps,
   TooltipWords,
-} from '@ValenceLabs/core/components/Tooltip/Tooltip.types';
-import { TooltipFace } from '@ValenceLabs/core/components/Tooltip/components/TooltipFace/TooltipFace';
-import { TooltipGroupContext } from '@ValenceLabs/core/components/Tooltip/TooltipGroupContext';
-import { tooltipArrowStyles } from '@ValenceLabs/core/components/Tooltip/tooltipArrowStyles';
-import { tooltipPositionerStyles } from '@ValenceLabs/core/components/Tooltip/tooltipPositionerStyles';
-import { tooltipStyles } from '@ValenceLabs/core/components/Tooltip/tooltipStyles';
+} from "@ValenceLabs/core/components/Tooltip/Tooltip.types";
+import { TooltipFace } from "@ValenceLabs/core/components/Tooltip/components/TooltipFace/TooltipFace";
+import { TooltipGroupContext } from "@ValenceLabs/core/components/Tooltip/TooltipGroupContext";
+import { tooltipArrowStyles } from "@ValenceLabs/core/components/Tooltip/tooltipArrowStyles";
+import { tooltipPositionerStyles } from "@ValenceLabs/core/components/Tooltip/tooltipPositionerStyles";
+import { tooltipStyles } from "@ValenceLabs/core/components/Tooltip/tooltipStyles";
 
 /** One chip shared by the tooltips inside it, such as a toolbar's or a rail's, which glides to each control the pointer moves on to and changes its words rather than closing and opening again. */
 const TooltipGroup = ({
   children,
-  side = 'top',
+  side = "top",
   delay = 250,
   arrow = false,
 }: TooltipGroupProps) => {
@@ -49,6 +49,6 @@ const TooltipGroup = ({
     </TooltipGroupContext.Provider>
   );
 };
-TooltipGroup.displayName = 'TooltipGroup';
+TooltipGroup.displayName = "TooltipGroup";
 
 export { TooltipGroup };

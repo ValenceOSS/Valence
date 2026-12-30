@@ -1,12 +1,12 @@
-import { session } from 'electron';
-import { theServerAddress } from '@ValenceDesktop/main/theServerAddress';
+import { session } from "electron";
+import { theServerAddress } from "@ValenceDesktop/main/theServerAddress";
 import {
   isAVideoHost,
   nameValenceToTheVideoHost,
-} from '@ValenceDesktop/main/nameValenceToTheVideoHost';
+} from "@ValenceDesktop/main/nameValenceToTheVideoHost";
 
 const WATCHED = {
-  urls: ['ws://*/*', 'wss://*/*', 'https://*.youtube-nocookie.com/*', 'https://*.youtube.com/*'],
+  urls: ["ws://*/*", "wss://*/*", "https://*.youtube-nocookie.com/*", "https://*.youtube.com/*"],
 };
 
 /**
@@ -35,7 +35,7 @@ const carryTheSessionToTheSocket = (): void => {
 
     const server = theServerAddress();
 
-    if (server === '') {
+    if (server === "") {
       respond({ requestHeaders: details.requestHeaders });
 
       return;
@@ -53,11 +53,11 @@ const carryTheSessionToTheSocket = (): void => {
     void session.defaultSession.cookies
       .get({ url: server })
       .then((held) => {
-        const carried = held.map((one) => `${one.name}=${one.value}`).join('; ');
+        const carried = held.map((one) => `${one.name}=${one.value}`).join("; ");
 
         respond({
           requestHeaders:
-            carried === ''
+            carried === ""
               ? details.requestHeaders
               : { ...details.requestHeaders, Cookie: carried },
         });

@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { Animated } from 'react-native';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import type { RisingProps } from './Rising.types';
+import { useEffect, useState } from "react";
+import { Animated } from "react-native";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import type { RisingProps } from "./Rising.types";
 
 const RISES_BY = 18;
 
@@ -65,11 +65,11 @@ const Rising = ({
   return (
     <Animated.View
       style={{
-        ...(stretches ? { alignSelf: 'stretch' } : {}),
+        ...(stretches ? { alignSelf: "stretch" } : {}),
         opacity: arriving.interpolate({
           inputRange: [0, 1],
           outputRange: [0, 1],
-          extrapolate: 'clamp',
+          extrapolate: "clamp",
         }),
         transform: [
           {
@@ -86,6 +86,6 @@ const Rising = ({
   );
 };
 
-Rising.displayName = 'Rising';
+Rising.displayName = "Rising";
 
 export { Rising };

@@ -1,18 +1,18 @@
-import { Pause } from '@keyline-icons/react/fill';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { RailCard } from '@ValenceLabs/core/components/RailCard/RailCard';
-import { FILMS } from '@ValenceLabsSite/pages/media/FILMS';
-import { filmOf } from '@ValenceLabsSite/pages/media/filmOf';
-import { FilmCard } from '@ValenceLabs/screens/media/FilmCard';
-import { PosterTile } from '@ValenceLabs/screens/media/PosterTile';
-import { StillTile } from '@ValenceLabs/screens/media/StillTile';
-import { TitleDetails } from '@ValenceLabs/screens/media/TitleDetails';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
+import { Pause } from "@keyline-icons/react/fill";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { RailCard } from "@ValenceLabs/core/components/RailCard/RailCard";
+import { FILMS } from "@ValenceLabsSite/pages/media/FILMS";
+import { filmOf } from "@ValenceLabsSite/pages/media/filmOf";
+import { FilmCard } from "@ValenceLabs/screens/media/FilmCard";
+import { PosterTile } from "@ValenceLabs/screens/media/PosterTile";
+import { StillTile } from "@ValenceLabs/screens/media/StillTile";
+import { TitleDetails } from "@ValenceLabs/screens/media/TitleDetails";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
 
 const WATCHING = FILMS.filter((f) => f.watched !== undefined);
-const dune = filmOf('dune-part-two');
+const dune = filmOf("dune-part-two");
 
 const RailCardPage = () => (
   <>
@@ -49,7 +49,7 @@ const RailCardPage = () => (
     </Section>
     <Section title="In a row">
       <Demo title="Recently added" wide>
-        <div style={{ width: '100%' }}>
+        <div style={{ width: "100%" }}>
           <Rail title="Recently added" cards="poster">
             {FILMS.map((f) => (
               <FilmCard key={f.id} film={f} />
@@ -58,7 +58,7 @@ const RailCardPage = () => (
         </div>
       </Demo>
       <Demo title="Continue watching" wide>
-        <div style={{ width: '100%' }}>
+        <div style={{ width: "100%" }}>
           <Rail title="Continue watching" cards="wide">
             {WATCHING.map((f) => (
               <FilmCard key={f.id} film={f} shape="wide" />
@@ -69,6 +69,6 @@ const RailCardPage = () => (
     </Section>
   </>
 );
-RailCardPage.displayName = 'RailCardPage';
+RailCardPage.displayName = "RailCardPage";
 
 export { RailCardPage };

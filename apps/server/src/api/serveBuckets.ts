@@ -1,13 +1,13 @@
-import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
-import { BucketChangeSchema, StoredBucketsSchema } from '@ValenceContracts/schemas/Bucket';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { bucketIdFor } from '@ValenceServer/buckets/bucketIdFor';
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
-import type { StoredBucket } from '@ValenceContracts/schemas/Bucket';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
-import { isAcceptableEndpoint } from '@ValenceServer/buckets/isAcceptableEndpoint';
+import { SETTINGS_FOLD_WITHIN_MS } from "@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS";
+import { BucketChangeSchema, StoredBucketsSchema } from "@ValenceContracts/schemas/Bucket";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { bucketIdFor } from "@ValenceServer/buckets/bucketIdFor";
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
+import type { StoredBucket } from "@ValenceContracts/schemas/Bucket";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
+import { isAcceptableEndpoint } from "@ValenceServer/buckets/isAcceptableEndpoint";
 
 /**
  * Registers the S3-compatible buckets an administrator adds, each mounted as a folder a library can
@@ -50,23 +50,23 @@ const serveBuckets = (app: OpenAPIHono, context: AppContext): void => {
       : parsed;
   };
 
-  app.get('/api/admin/buckets', async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.get("/api/admin/buckets", async (context) => {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     return context.json(await listed(), 200);
   });
 
-  app.post('/api/admin/buckets', async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.post("/api/admin/buckets", async (context) => {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     const asked = await readChange(context.req.raw);
 
-    if (!asked.success || asked.data.secretAccessKey === '') {
-      return context.json(refuse('error.buckets.thatBucketCouldNotBeRead'), 400);
+    if (!asked.success || asked.data.secretAccessKey === "") {
+      return context.json(refuse("error.buckets.thatBucketCouldNotBeRead"), 400);
     }
 
     const was = await saved();
@@ -76,31 +76,31 @@ const serveBuckets = (app: OpenAPIHono, context: AppContext): void => {
 
     await recordAudit(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'storage' },
+      { settings: "storage" },
       { foldWithinMs: SETTINGS_FOLD_WITHIN_MS },
     );
 
     return context.json(await listed(), 200);
   });
 
-  app.put('/api/admin/buckets/:id', async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.put("/api/admin/buckets/:id", async (context) => {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const id = context.req.param('id');
+    const id = context.req.param("id");
     const asked = await readChange(context.req.raw);
     const was = await saved();
     const held = was.find((bucket) => bucket.id === id);
 
     if (held === undefined) {
-      return context.json(refuse('error.buckets.noSuchBucket'), 404);
+      return context.json(refuse("error.buckets.noSuchBucket"), 404);
     }
 
     if (!asked.success) {
-      return context.json(refuse('error.buckets.thatBucketCouldNotBeRead'), 400);
+      return context.json(refuse("error.buckets.thatBucketCouldNotBeRead"), 400);
     }
 
     await keep(
@@ -117,21 +117,21 @@ const serveBuckets = (app: OpenAPIHono, context: AppContext): void => {
 
     await recordAudit(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'storage' },
+      { settings: "storage" },
       { foldWithinMs: SETTINGS_FOLD_WITHIN_MS },
     );
 
     return context.json(await listed(), 200);
   });
 
-  app.delete('/api/admin/buckets/:id', async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.delete("/api/admin/buckets/:id", async (context) => {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const id = context.req.param('id');
+    const id = context.req.param("id");
     const was = await saved();
     const path = buckets.pathOf(id);
     const isRead = (await library.list(asTheServer)).some(
@@ -139,46 +139,46 @@ const serveBuckets = (app: OpenAPIHono, context: AppContext): void => {
     );
 
     if (!was.some((bucket) => bucket.id === id)) {
-      return context.json(refuse('error.buckets.noSuchBucket'), 404);
+      return context.json(refuse("error.buckets.noSuchBucket"), 404);
     }
 
     if (isRead) {
-      return context.json(refuse('error.buckets.aLibraryStillReadsFromIt'), 409);
+      return context.json(refuse("error.buckets.aLibraryStillReadsFromIt"), 409);
     }
 
     await keep(was.filter((bucket) => bucket.id !== id));
 
     await recordAudit(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'storage' },
+      { settings: "storage" },
       { foldWithinMs: SETTINGS_FOLD_WITHIN_MS },
     );
 
     return context.json(await listed(), 200);
   });
 
-  app.post('/api/admin/buckets/test', async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.post("/api/admin/buckets/test", async (context) => {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     const asked = await readChange(context.req.raw);
-    const held = (await saved()).find((bucket) => bucket.id === context.req.query('id'));
+    const held = (await saved()).find((bucket) => bucket.id === context.req.query("id"));
 
     if (!asked.success) {
-      return context.json(refuse('error.buckets.thatBucketCouldNotBeRead'), 400);
+      return context.json(refuse("error.buckets.thatBucketCouldNotBeRead"), 400);
     }
 
-    const secretAccessKey = asked.data.secretAccessKey || held?.secretAccessKey || '';
+    const secretAccessKey = asked.data.secretAccessKey || held?.secretAccessKey || "";
 
-    if (secretAccessKey === '') {
-      return context.json(refuse('error.buckets.thatBucketCouldNotBeRead'), 400);
+    if (secretAccessKey === "") {
+      return context.json(refuse("error.buckets.thatBucketCouldNotBeRead"), 400);
     }
 
     return context.json(
-      await buckets.test({ ...asked.data, id: held?.id ?? 'test', secretAccessKey }),
+      await buckets.test({ ...asked.data, id: held?.id ?? "test", secretAccessKey }),
       200,
     );
   });

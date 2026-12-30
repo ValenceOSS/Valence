@@ -1,4 +1,4 @@
-import { lastsAsLong } from './lastsAsLong';
+import { lastsAsLong } from "./lastsAsLong";
 
 /**
  * Whether chapters kept for something still line up with it, taken as so where its length is not

@@ -1,6 +1,6 @@
-import { averageStars } from '@ValenceContracts/schemas/Rating';
-import type { Rating } from '@ValenceContracts/schemas/Rating';
-import type { RatingService, RatingSubject } from './RatingService';
+import { averageStars } from "@ValenceContracts/schemas/Rating";
+import type { Rating } from "@ValenceContracts/schemas/Rating";
+import type { RatingService, RatingSubject } from "./RatingService";
 
 type MemoryState = Record<string, Rating[]>;
 
@@ -13,9 +13,9 @@ type MemoryState = Record<string, Rating[]>;
  * @returns Whether the rating is about it.
  */
 const isAbout = (entry: Rating, subject: RatingSubject): boolean =>
-  'mediaId' in subject
+  "mediaId" in subject
     ? entry.mediaId === subject.mediaId
-    : 'seriesId' in subject
+    : "seriesId" in subject
       ? entry.seriesId === subject.seriesId
       : entry.bookId === subject.bookId;
 
@@ -45,9 +45,9 @@ const createMemoryRatingService = (
         ? held.map((entry) => (isAbout(entry, subject) ? { ...entry, stars } : entry))
         : [
             {
-              mediaId: 'mediaId' in subject ? subject.mediaId : null,
-              seriesId: 'seriesId' in subject ? subject.seriesId : null,
-              bookId: 'bookId' in subject ? subject.bookId : null,
+              mediaId: "mediaId" in subject ? subject.mediaId : null,
+              seriesId: "seriesId" in subject ? subject.seriesId : null,
+              bookId: "bookId" in subject ? subject.bookId : null,
               stars,
               ratedAt: new Date(0).toISOString(),
             },

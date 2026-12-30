@@ -1,4 +1,4 @@
-import { ARTWORK_WIDTHS } from '@ValenceContracts/constants/ARTWORK_WIDTHS';
+import { ARTWORK_WIDTHS } from "@ValenceContracts/constants/ARTWORK_WIDTHS";
 
 const AT_ONCE = 4;
 

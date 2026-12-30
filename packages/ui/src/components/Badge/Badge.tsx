@@ -1,33 +1,33 @@
-import { cn } from '@ValenceUI/cn';
+import { cn } from "@ValenceUI/cn";
 import {
   CircleCheck as CircleCheckIcon,
   CircleMinus as CircleMinusIcon,
   CircleX as CircleXIcon,
   Clock as ClockIcon,
   TriangleAlert as TriangleAlertIcon,
-} from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceUI/Icon';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
-import { Spinner } from '@ValenceUI/Spinner';
-import { tintOf } from './tintOf';
-import type { BadgeProps, BadgeSize, BadgeTone } from './Badge.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceUI/Icon";
+import type { IconGlyph } from "@ValenceUI/Icon.types";
+import { Spinner } from "@ValenceUI/Spinner";
+import { tintOf } from "./tintOf";
+import type { BadgeProps, BadgeSize, BadgeTone } from "./Badge.types";
+import { t } from "@ValenceI18n/t";
 
 const BADGE_TINT = 0.18;
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  quiet: 'bg-[var(--surface-hover)] text-text-muted',
-  ended: 'bg-[var(--surface-hover)] text-text-muted',
-  accent: 'bg-accent/15 text-accent',
-  success: 'bg-success/15 text-success',
-  highlight: 'bg-highlight/15 text-highlight',
-  solid: 'bg-overlay text-on-scrim',
-  bright: 'bg-text text-surface',
-  busy: 'bg-busy/15 text-busy',
-  waiting: 'bg-busy/15 text-busy',
-  warning: 'bg-highlight/15 text-highlight',
-  danger: 'bg-danger/15 text-danger',
-  outline: 'border border-current/60 bg-transparent text-current',
+  quiet: "bg-[var(--surface-hover)] text-text-muted",
+  ended: "bg-[var(--surface-hover)] text-text-muted",
+  accent: "bg-accent/15 text-accent",
+  success: "bg-success/15 text-success",
+  highlight: "bg-highlight/15 text-highlight",
+  solid: "bg-overlay text-on-scrim",
+  bright: "bg-text text-surface",
+  busy: "bg-busy/15 text-busy",
+  waiting: "bg-busy/15 text-busy",
+  warning: "bg-highlight/15 text-highlight",
+  danger: "bg-danger/15 text-danger",
+  outline: "border border-current/60 bg-transparent text-current",
 };
 
 const TONE_ICONS: Partial<Record<BadgeTone, IconGlyph>> = {
@@ -39,10 +39,10 @@ const TONE_ICONS: Partial<Record<BadgeTone, IconGlyph>> = {
 };
 
 const SIZE_CLASSES: Record<BadgeSize, string> = {
-  sm: 'h-6 gap-1 px-2 text-xs',
-  md: 'h-7 gap-1.5 px-2.5 text-[0.8125rem]',
-  count: 'h-4 min-w-4 gap-1 rounded-full px-1.5 text-[0.625rem]',
-  tally: 'h-5 min-w-5 gap-1 rounded-full px-1.5 text-xs font-semibold',
+  sm: "h-6 gap-1 px-2 text-xs",
+  md: "h-7 gap-1.5 px-2.5 text-[0.8125rem]",
+  count: "h-4 min-w-4 gap-1 rounded-full px-1.5 text-[0.625rem]",
+  tally: "h-5 min-w-5 gap-1 rounded-full px-1.5 text-xs font-semibold",
 };
 
 /**
@@ -67,15 +67,15 @@ const SIZE_CLASSES: Record<BadgeSize, string> = {
  */
 const Badge = ({
   children,
-  tone = 'quiet',
+  tone = "quiet",
   colour = null,
   icon,
-  size = 'sm',
+  size = "sm",
   className,
 }: BadgeProps) => {
   const mark = icon ?? (colour === null ? TONE_ICONS[tone] : undefined);
   const words =
-    size === 'count' || size === 'tally' ? 'block [text-box:trim-both_cap_alphabetic]' : undefined;
+    size === "count" || size === "tally" ? "block [text-box:trim-both_cap_alphabetic]" : undefined;
 
   return (
     <span
@@ -88,30 +88,30 @@ const Badge = ({
             },
           })}
       className={cn(
-        'inline-flex shrink-0 select-none items-center justify-center rounded-md font-medium',
-        'leading-none whitespace-nowrap',
-        colour === null ? TONE_CLASSES[tone] : '',
+        "inline-flex shrink-0 select-none items-center justify-center rounded-md font-medium",
+        "leading-none whitespace-nowrap",
+        colour === null ? TONE_CLASSES[tone] : "",
         SIZE_CLASSES[size],
-        size === 'count' && (mark !== undefined || tone === 'busy') && 'pe-0.5',
+        size === "count" && (mark !== undefined || tone === "busy") && "pe-0.5",
         className,
       )}
     >
-      {colour === null && tone === 'busy' ? (
-        <span className={cn('valence-shimmer-text', words)}>{children}</span>
+      {colour === null && tone === "busy" ? (
+        <span className={cn("valence-shimmer-text", words)}>{children}</span>
       ) : words === undefined ? (
         children
       ) : (
         <span className={words}>{children}</span>
       )}
-      {colour === null && tone === 'busy' ? (
-        <Spinner size="xs" label={t('common.inProgress')} />
+      {colour === null && tone === "busy" ? (
+        <Spinner size="xs" label={t("common.inProgress")} />
       ) : mark === undefined ? null : (
-        <Icon of={mark} size={size === 'count' ? 11 : size === 'sm' ? 13 : 14} />
+        <Icon of={mark} size={size === "count" ? 11 : size === "sm" ? 13 : 14} />
       )}
     </span>
   );
 };
 
-Badge.displayName = 'Badge';
+Badge.displayName = "Badge";
 
 export { Badge };

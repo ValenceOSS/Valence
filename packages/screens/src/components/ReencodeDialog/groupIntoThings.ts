@@ -1,4 +1,4 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 type FileGroup = {
   key: string;
@@ -38,7 +38,7 @@ const titleOf = (items: readonly MediaSummary[]): string =>
   items.find((one) => one.seriesTitle !== null && one.seriesTitle !== undefined)?.seriesTitle ??
   items.find((one) => one.parentId === null || one.parentId === undefined)?.title ??
   items[0]?.title ??
-  '';
+  "";
 
 /**
  * Gathers files into the things a person thinks of them as.

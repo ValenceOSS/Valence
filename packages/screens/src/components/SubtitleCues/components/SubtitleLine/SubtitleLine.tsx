@@ -1,10 +1,10 @@
-import { cornerOf } from '@ValenceClient/playback/cornerOf';
-import { howItLinesUp } from '@ValenceClient/playback/howItLinesUp';
-import { toSpanStyle } from '@ValenceScreens/playback/toSpanStyle';
-import { toCueDeclarations } from '@ValenceScreens/playback/captionStyle';
-import { dialogueFontSize } from '@ValenceScreens/playback/dialogueFontSize';
-import { haloEdge } from './haloEdge';
-import type { SubtitleLineProps } from './SubtitleLine.types';
+import { cornerOf } from "@ValenceClient/playback/cornerOf";
+import { howItLinesUp } from "@ValenceClient/playback/howItLinesUp";
+import { toSpanStyle } from "@ValenceScreens/playback/toSpanStyle";
+import { toCueDeclarations } from "@ValenceScreens/playback/captionStyle";
+import { dialogueFontSize } from "@ValenceScreens/playback/dialogueFontSize";
+import { haloEdge } from "./haloEdge";
+import type { SubtitleLineProps } from "./SubtitleLine.types";
 
 /**
  * One line of subtitles, dressed for what it is and lined up left, centre or right as its alignment
@@ -45,11 +45,11 @@ const SubtitleLine = ({ cue, style }: SubtitleLineProps) => {
               {span.text}
             </span>
           ))
-        : cue.spans.map((span) => span.text).join('')}
+        : cue.spans.map((span) => span.text).join("")}
     </p>
   );
 };
 
-SubtitleLine.displayName = 'SubtitleLine';
+SubtitleLine.displayName = "SubtitleLine";
 
 export { SubtitleLine };

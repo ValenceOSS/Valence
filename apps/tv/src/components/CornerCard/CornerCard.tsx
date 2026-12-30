@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { BANNER_CARD } from '@ValenceTv/theme/BANNER_CARD';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { UNDER_THE_BAR } from '@ValenceTv/theme/UNDER_THE_BAR';
-import type { CornerCardProps } from './CornerCard.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useEffect, useState } from "react";
+import { Animated, StyleSheet, Text, View } from "react-native";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { BANNER_CARD } from "@ValenceTv/theme/BANNER_CARD";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { UNDER_THE_BAR } from "@ValenceTv/theme/UNDER_THE_BAR";
+import type { CornerCardProps } from "./CornerCard.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const FADES_MS = 500;
 
@@ -89,11 +89,11 @@ const CornerCard = ({ icon, says, isUnderTheBar = false }: CornerCardProps) => {
   );
 };
 
-CornerCard.displayName = 'CornerCard';
+CornerCard.displayName = "CornerCard";
 
 const styles = StyleSheet.create({
   corner: {
-    position: 'absolute',
+    position: "absolute",
     top: tokens.space.xl + TITLE_LINE / 2 - HIGH / 2,
     right: tokens.space.edge,
     maxWidth: 720,
@@ -101,8 +101,8 @@ const styles = StyleSheet.create({
   underTheBar: { top: UNDER_THE_BAR },
   card: {
     height: HIGH,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.sm,
     paddingHorizontal: tokens.space.md,
     ...BANNER_CARD,
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
     flexShrink: 1,
   },
 });

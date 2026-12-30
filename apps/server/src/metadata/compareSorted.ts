@@ -6,7 +6,7 @@
  * @returns Negative, zero or positive, as `left` comes before, with or after `right`.
  */
 const compareSorted = (left: string | number, right: string | number): number =>
-  typeof left === 'number' && typeof right === 'number'
+  typeof left === "number" && typeof right === "number"
     ? left - right
     : String(left).localeCompare(String(right));
 

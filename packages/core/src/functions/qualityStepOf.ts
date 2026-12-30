@@ -1,4 +1,4 @@
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
 
 /**
  * Which quality a picture is, read from its width as well as its height, because a film shot in

@@ -1,11 +1,11 @@
-import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import type { PanelCardChoiceProps } from './PanelCardChoice.types';
+import { ChevronDown as ChevronDownIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import type { PanelCardChoiceProps } from "./PanelCardChoice.types";
 
 /**
  * A choice in the corner of a card between ways of showing what it holds, such as how far back a
@@ -41,6 +41,6 @@ const PanelCardChoice = ({ label, options, value, onSelect }: PanelCardChoicePro
   </Button>
 );
 
-PanelCardChoice.displayName = 'PanelCardChoice';
+PanelCardChoice.displayName = "PanelCardChoice";
 
 export { PanelCardChoice };

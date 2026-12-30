@@ -7,8 +7,8 @@
  * @returns Whether to answer without the thing itself.
  */
 const prefersOnlyWhetherReady = (headers: Headers): boolean =>
-  (headers.get('prefer') ?? '')
-    .split(',')
-    .some((preference) => preference.trim().toLowerCase() === 'return=minimal');
+  (headers.get("prefer") ?? "")
+    .split(",")
+    .some((preference) => preference.trim().toLowerCase() === "return=minimal");
 
 export { prefersOnlyWhetherReady };

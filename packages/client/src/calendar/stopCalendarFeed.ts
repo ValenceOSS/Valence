@@ -4,9 +4,9 @@
  * @returns Whether it was turned off.
  */
 const stopCalendarFeed = async (): Promise<boolean> => {
-  const response = await fetch('/api/calendar/feed', {
-    method: 'DELETE',
-    credentials: 'same-origin',
+  const response = await fetch("/api/calendar/feed", {
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;

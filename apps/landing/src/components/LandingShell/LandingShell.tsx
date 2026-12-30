@@ -1,15 +1,15 @@
-import { Suspense, useEffect } from 'react';
-import { keepCanonical } from '@ValenceLanding/components/LandingShell/keepCanonical';
-import { useRouterState } from '@tanstack/react-router';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { HomeNav } from '@ValenceLanding/components/HomePage/components/HomeNav/HomeNav';
-import { SiteFooter } from '@ValenceUI/SiteFooter';
-import { LandingLink } from '@ValenceLanding/components/LandingLink/LandingLink';
-import { SiteStart } from '@ValenceUI/SiteStart';
-import { SiteCursor } from '@ValenceLanding/components/SiteCursor/SiteCursor';
-import { pageFor } from '@ValenceLanding/components/LandingShell/pageFor';
-import { PagePathnameContext } from '@ValenceLanding/components/LandingShell/PagePathnameContext';
-import { pageVariants } from '@ValenceLanding/components/LandingShell/pageVariants';
+import { Suspense, useEffect } from "react";
+import { keepCanonical } from "@ValenceLanding/components/LandingShell/keepCanonical";
+import { useRouterState } from "@tanstack/react-router";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { HomeNav } from "@ValenceLanding/components/HomePage/components/HomeNav/HomeNav";
+import { SiteFooter } from "@ValenceUI/SiteFooter";
+import { LandingLink } from "@ValenceLanding/components/LandingLink/LandingLink";
+import { SiteStart } from "@ValenceUI/SiteStart";
+import { SiteCursor } from "@ValenceLanding/components/SiteCursor/SiteCursor";
+import { pageFor } from "@ValenceLanding/components/LandingShell/pageFor";
+import { PagePathnameContext } from "@ValenceLanding/components/LandingShell/PagePathnameContext";
+import { pageVariants } from "@ValenceLanding/components/LandingShell/pageVariants";
 
 /**
  * What every page on getvalence.app sits inside: the home page's nav, and its call to get started
@@ -34,8 +34,8 @@ const LandingShell = () => {
   useEffect(() => {
     keepCanonical(pathname);
   }, [pathname]);
-  const isUiLibrary = pathname.startsWith('/ui/');
-  const isHome = pathname === '/';
+  const isUiLibrary = pathname.startsWith("/ui/");
+  const isHome = pathname === "/";
   const Page = pageFor(pathname);
 
   return (
@@ -43,7 +43,7 @@ const LandingShell = () => {
       {isHome ? null : <HomeNav isShown />}
 
       <AnimatePresence mode="wait">
-        <Suspense key={isUiLibrary ? '/ui' : pathname} fallback={<div className="min-h-dvh" />}>
+        <Suspense key={isUiLibrary ? "/ui" : pathname} fallback={<div className="min-h-dvh" />}>
           <motion.main
             variants={pageVariants(prefersReducedMotion === true)}
             initial="hidden"
@@ -71,6 +71,6 @@ const LandingShell = () => {
   );
 };
 
-LandingShell.displayName = 'LandingShell';
+LandingShell.displayName = "LandingShell";
 
 export { LandingShell };

@@ -9,34 +9,34 @@
  * @returns The number, or null where there is none.
  */
 const readNumber = (text: string, isWhole = false): number | null => {
-  const kept = text.replace(/[^\d.,-]/g, '').replace(/(?!^)-/g, '');
+  const kept = text.replace(/[^\d.,-]/g, "").replace(/(?!^)-/g, "");
 
   if (!/\d/.test(kept)) {
     return null;
   }
 
-  const lastDot = kept.lastIndexOf('.');
-  const lastComma = kept.lastIndexOf(',');
+  const lastDot = kept.lastIndexOf(".");
+  const lastComma = kept.lastIndexOf(",");
   let normal: string;
 
   if (lastDot !== -1 && lastComma !== -1) {
-    const decimal = lastDot > lastComma ? '.' : ',';
-    const thousands = decimal === '.' ? ',' : '.';
+    const decimal = lastDot > lastComma ? "." : ",";
+    const thousands = decimal === "." ? "," : ".";
 
-    normal = kept.replaceAll(thousands, '').replace(decimal, '.');
+    normal = kept.replaceAll(thousands, "").replace(decimal, ".");
   } else {
-    const separator = lastDot !== -1 ? '.' : lastComma !== -1 ? ',' : null;
+    const separator = lastDot !== -1 ? "." : lastComma !== -1 ? "," : null;
     const count = separator === null ? 0 : kept.split(separator).length - 1;
-    const after = separator === null ? '' : kept.slice(kept.lastIndexOf(separator) + 1);
+    const after = separator === null ? "" : kept.slice(kept.lastIndexOf(separator) + 1);
     const isThousands =
-      count > 1 || (isWhole && after.length === 3) || (separator === ',' && after.length === 3);
+      count > 1 || (isWhole && after.length === 3) || (separator === "," && after.length === 3);
 
     normal =
       separator === null
         ? kept
         : isThousands
-          ? kept.replaceAll(separator, '')
-          : kept.replace(separator, '.');
+          ? kept.replaceAll(separator, "")
+          : kept.replace(separator, ".");
   }
 
   const value = Number(normal);

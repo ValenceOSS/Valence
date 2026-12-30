@@ -1,48 +1,48 @@
-import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { PLAIN_LOOK } from '@ValenceContracts/schemas/ProfileLook';
-import { readStoredLook } from '@ValenceServer/profiles/readStoredLook';
-import type { ProfileLook } from '@ValenceContracts/schemas/ProfileLook';
-import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
-import { SpokenLanguageSchema } from '@ValenceContracts/schemas/SpokenLanguage';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { randomUUID } from 'node:crypto';
-import { extname } from 'node:path';
-import { and, asc, desc, eq, lt } from 'drizzle-orm';
-import { drawAvatar, isAvatarStyle } from './drawAvatar';
-import { extensionFor, whatIsWrongWithThePicture } from './whatIsWrongWithThePicture';
-import { keepFace } from '@ValenceServer/pictures/keepFace';
-import { readFace } from '@ValenceServer/pictures/readFace';
-import { reframeFace } from '@ValenceServer/pictures/reframeFace';
+import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
+import { PLAIN_LOOK } from "@ValenceContracts/schemas/ProfileLook";
+import { readStoredLook } from "@ValenceServer/profiles/readStoredLook";
+import type { ProfileLook } from "@ValenceContracts/schemas/ProfileLook";
+import { toneOfFilter } from "@ValenceContracts/functions/toneOfFilter";
+import { SpokenLanguageSchema } from "@ValenceContracts/schemas/SpokenLanguage";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { randomUUID } from "node:crypto";
+import { extname } from "node:path";
+import { and, asc, desc, eq, lt } from "drizzle-orm";
+import { drawAvatar, isAvatarStyle } from "./drawAvatar";
+import { extensionFor, whatIsWrongWithThePicture } from "./whatIsWrongWithThePicture";
+import { keepFace } from "@ValenceServer/pictures/keepFace";
+import { readFace } from "@ValenceServer/pictures/readFace";
+import { reframeFace } from "@ValenceServer/pictures/reframeFace";
 import {
   FACES_COLOURED_AT_ONCE,
   colourFromThePicture,
-} from '@ValenceServer/pictures/colourFromThePicture';
-import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
-import { MOVING_FACE_TYPES } from '@ValenceServer/pictures/MOVING_FACE_TYPES';
-import { pickOneFaceEach } from './pickOneFaceEach';
-import { profileScreenTime, viewerProfile, user } from '#dialect/Schema';
-import { dropPrivatePlaylistsOf } from '@ValenceServer/playlists/dropPrivatePlaylistsOf';
+} from "@ValenceServer/pictures/colourFromThePicture";
+import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
+import { MOVING_FACE_TYPES } from "@ValenceServer/pictures/MOVING_FACE_TYPES";
+import { pickOneFaceEach } from "./pickOneFaceEach";
+import { profileScreenTime, viewerProfile, user } from "#dialect/Schema";
+import { dropPrivatePlaylistsOf } from "@ValenceServer/playlists/dropPrivatePlaylistsOf";
 import {
   STILL_WATCHING_DEFAULT,
   StillWatchingSchema,
-} from '@ValenceContracts/schemas/StillWatching';
+} from "@ValenceContracts/schemas/StillWatching";
 import {
   AvatarSchema,
   ProfileColourSchema,
   PROFILE_COLOURS,
-} from '@ValenceContracts/schemas/ViewerProfile';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { ProfileService } from './ProfileService';
-import type { ProfileColour, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+} from "@ValenceContracts/schemas/ViewerProfile";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { ProfileService } from "./ProfileService";
+import type { ProfileColour, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import {
   DEFAULT_DISCORD_PRESENCE,
   DiscordPresenceSchema,
-} from '@ValenceContracts/schemas/DiscordPresence';
-import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
-import { t } from '@ValenceI18n/t';
-import { MOST_PROFILES } from '@ValenceContracts/constants/MOST_PROFILES';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+} from "@ValenceContracts/schemas/DiscordPresence";
+import type { DiscordPresence } from "@ValenceContracts/schemas/DiscordPresence";
+import { t } from "@ValenceI18n/t";
+import { MOST_PROFILES } from "@ValenceContracts/constants/MOST_PROFILES";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const [DEFAULT_COLOUR] = PROFILE_COLOURS;
 
@@ -53,7 +53,7 @@ type ProfileRow = {
   avatarStyle: string | null;
   avatarSeed: string | null;
   photoPath: string | null;
-  avatarLook: ViewerProfile['avatar'] | null;
+  avatarLook: ViewerProfile["avatar"] | null;
   profileLook: ProfileLook | null;
   askStillWatchingAfter: number;
   showsWhatIamWatching: boolean;
@@ -95,40 +95,40 @@ const readColour = (stored: string): ProfileColour => {
  * @param row - The profile row as stored.
  * @returns What to draw.
  */
-const readAvatarChoice = (row: ProfileRow): ViewerProfile['avatar'] => {
+const readAvatarChoice = (row: ProfileRow): ViewerProfile["avatar"] => {
   const read = AvatarSchema.safeParse(row.avatarLook);
   const look = read.success ? read.data : null;
 
-  if (look?.kind === 'orb' || look?.kind === 'sketch') {
+  if (look?.kind === "orb" || look?.kind === "sketch") {
     return look;
   }
 
   if (row.photoPath !== null) {
     return {
-      kind: 'photo',
+      kind: "photo",
       isVideo: MOVING_FACE_TYPES[extname(row.photoPath)] !== undefined,
-      frame: look?.kind === 'photo' ? look.frame : null,
+      frame: look?.kind === "photo" ? look.frame : null,
       hasFramedPicture: MOVING_FACE_TYPES[extname(row.photoPath)] === undefined,
-      ...(look?.kind === 'photo' && look.filter !== undefined ? { filter: look.filter } : {}),
+      ...(look?.kind === "photo" && look.filter !== undefined ? { filter: look.filter } : {}),
     };
   }
 
   if (row.avatarStyle !== null && row.avatarSeed !== null && isAvatarStyle(row.avatarStyle)) {
     return {
-      kind: 'drawn',
+      kind: "drawn",
       style: row.avatarStyle,
       seed: row.avatarSeed,
-      ...(look?.kind === 'drawn' && look.isOnColour === true ? { isOnColour: true } : {}),
+      ...(look?.kind === "drawn" && look.isOnColour === true ? { isOnColour: true } : {}),
     };
   }
 
-  return look?.kind === 'initial'
+  return look?.kind === "initial"
     ? {
-        kind: 'initial',
+        kind: "initial",
         font: look.font,
         ...(look.colourTo === undefined ? {} : { colourTo: look.colourTo }),
       }
-    : { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED };
+    : { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED };
 };
 
 /**
@@ -176,18 +176,18 @@ const toProfile = (row: ProfileRow): ViewerProfile => ({
  * @returns The columns to write.
  */
 const avatarColumns = (
-  avatar: ViewerProfile['avatar'] | undefined,
+  avatar: ViewerProfile["avatar"] | undefined,
 ): {
   avatarStyle?: string | null;
   avatarSeed?: string | null;
   photoPath?: string | null;
-  avatarLook: ViewerProfile['avatar'] | null;
+  avatarLook: ViewerProfile["avatar"] | null;
 } | null => {
   if (avatar === undefined) {
     return null;
   }
 
-  if (avatar.kind === 'drawn') {
+  if (avatar.kind === "drawn") {
     return {
       avatarStyle: avatar.style,
       avatarSeed: avatar.seed,
@@ -196,11 +196,11 @@ const avatarColumns = (
     };
   }
 
-  if (avatar.kind === 'initial') {
+  if (avatar.kind === "initial") {
     return { avatarStyle: null, avatarSeed: null, photoPath: null, avatarLook: avatar };
   }
 
-  if (avatar.kind === 'photo') {
+  if (avatar.kind === "photo") {
     return { avatarLook: avatar };
   }
 
@@ -322,7 +322,7 @@ const createDatabaseProfileService = (
         {
           id: randomUUID(),
           userId,
-          name: name.trim() === '' ? t('server.profiles.databaseProfileService.me') : name.trim(),
+          name: name.trim() === "" ? t("server.profiles.databaseProfileService.me") : name.trim(),
           colour: DEFAULT_COLOUR,
           isOwner: true,
         },
@@ -365,7 +365,7 @@ const createDatabaseProfileService = (
         id: created.id,
         name: created.name,
         colour: created.colour,
-        avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+        avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
         askStillWatchingAfter: STILL_WATCHING_DEFAULT,
         showsWhatIamWatching: false,
         discordPresence: DEFAULT_DISCORD_PRESENCE,
@@ -418,7 +418,7 @@ const createDatabaseProfileService = (
           .where(and(eq(viewerProfile.id, profileId), eq(viewerProfile.userId, userId))),
       );
 
-      if (changed > 0 && request.avatar?.kind === 'photo') {
+      if (changed > 0 && request.avatar?.kind === "photo") {
         const [framed] = await db
           .select({ photoPath: viewerProfile.photoPath })
           .from(viewerProfile)
@@ -556,14 +556,14 @@ const createDatabaseProfileService = (
           })
           .from(viewerProfile)
           .where(eq(viewerProfile.id, profileId))
-          .for('update');
+          .for("update");
 
         if (row === undefined) {
           return null;
         }
 
         if (row.lockedUntil !== null && row.lockedUntil.getTime() > at.getTime()) {
-          return { kind: 'locked', until: row.lockedUntil } as const;
+          return { kind: "locked", until: row.lockedUntil } as const;
         }
 
         const failures = row.failures + 1;
@@ -574,7 +574,7 @@ const createDatabaseProfileService = (
           .set({ pinFailures: failures, pinLockedUntil: lockedUntil })
           .where(eq(viewerProfile.id, profileId));
 
-        return { kind: 'counted', failures, lockedUntil } as const;
+        return { kind: "counted", failures, lockedUntil } as const;
       }),
 
     setControls: async (profileId, controls) => {
@@ -630,7 +630,7 @@ const createDatabaseProfileService = (
 
       const choice = readAvatarChoice(face);
 
-      if (choice.kind === 'drawn') {
+      if (choice.kind === "drawn") {
         return {
           body: new TextEncoder().encode(
             drawAvatar(
@@ -639,11 +639,11 @@ const createDatabaseProfileService = (
               choice.isOnColour === true ? readColour(face.colour) : null,
             ),
           ),
-          contentType: 'image/svg+xml',
+          contentType: "image/svg+xml",
         };
       }
 
-      return choice.kind !== 'initial' && face.photoPath !== null
+      return choice.kind !== "initial" && face.photoPath !== null
         ? readFace(photoDirectory, face.photoPath, isFramed)
         : null;
     },
@@ -656,7 +656,7 @@ const createDatabaseProfileService = (
         .limit(1);
 
       if (owned === undefined) {
-        return 'notYours';
+        return "notYours";
       }
 
       const wrong = await whatIsWrongWithThePicture(photo);
@@ -665,13 +665,13 @@ const createDatabaseProfileService = (
         return wrong;
       }
 
-      const name = `${profileId}${extensionFor(photo.contentType) ?? '.png'}`;
+      const name = `${profileId}${extensionFor(photo.contentType) ?? ".png"}`;
       const unkept = await keepFace(
         photoDirectory,
         name,
         photo.body,
-        owned.avatarLook?.kind === 'photo' ? owned.avatarLook.frame : null,
-        toneOfFilter(owned.avatarLook?.kind === 'photo' ? owned.avatarLook.filter : undefined),
+        owned.avatarLook?.kind === "photo" ? owned.avatarLook.frame : null,
+        toneOfFilter(owned.avatarLook?.kind === "photo" ? owned.avatarLook.filter : undefined),
       );
 
       if (unkept !== null) {

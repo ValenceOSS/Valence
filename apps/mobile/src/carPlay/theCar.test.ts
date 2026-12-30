@@ -1,7 +1,7 @@
-import { theCar } from './theCar';
+import { theCar } from "./theCar";
 
-describe('theCar', () => {
-  it('is nothing on a build that cannot draw into CarPlay', () => {
+describe("theCar", () => {
+  it("is nothing on a build that cannot draw into CarPlay", () => {
     expect(theCar()).toBeNull();
   });
 });

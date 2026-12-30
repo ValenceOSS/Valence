@@ -10,15 +10,15 @@ const chapterMarks = (seconds: number, chapters: number): string => {
   const length = seconds * 1000;
   const marks = Array.from({ length: chapters }, (_, at) =>
     [
-      '[CHAPTER]',
-      'TIMEBASE=1/1000',
+      "[CHAPTER]",
+      "TIMEBASE=1/1000",
       `START=${Math.round((length * at) / chapters).toString()}`,
       `END=${Math.round((length * (at + 1)) / chapters).toString()}`,
       `title=Chapter ${(at + 1).toString()}`,
-    ].join('\n'),
+    ].join("\n"),
   );
 
-  return [';FFMETADATA1', ...marks, ''].join('\n');
+  return [";FFMETADATA1", ...marks, ""].join("\n");
 };
 
 export { chapterMarks };

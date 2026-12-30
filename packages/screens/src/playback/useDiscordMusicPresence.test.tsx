@@ -1,10 +1,10 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { render } from '@testing-library/react';
-import { z } from 'zod';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { useDiscordMusicPresence } from './useDiscordMusicPresence';
-import type { DiscordMusicPresence } from './useDiscordMusicPresence';
-import type { WhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { render } from "@testing-library/react";
+import { z } from "zod";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import { useDiscordMusicPresence } from "./useDiscordMusicPresence";
+import type { DiscordMusicPresence } from "./useDiscordMusicPresence";
+import type { WhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
 
 const ListenedSchema = z.object({
   title: z.string(),
@@ -27,14 +27,14 @@ const heard = (event: Event) => {
 };
 
 const A_TRACK: WhatIsPlaying = {
-  trackId: 'a-track',
-  title: 'How Not To Drown',
+  trackId: "a-track",
+  title: "How Not To Drown",
   artists: [
-    { id: 'chvrches', name: 'CHVRCHES' },
-    { id: null, name: 'Robert Smith' },
+    { id: "chvrches", name: "CHVRCHES" },
+    { id: null, name: "Robert Smith" },
   ],
-  albumId: 'an-album',
-  albumTitle: 'Screen Violence',
+  albumId: "an-album",
+  albumTitle: "Screen Violence",
   hasArtwork: true,
   positionSeconds: 0,
   durationSeconds: 331,
@@ -58,26 +58,26 @@ const listening = (overrides: Partial<DiscordMusicPresence> = {}) => {
 
 beforeEach(() => {
   seen.length = 0;
-  document.documentElement.dataset['valenceDesktop'] = 'true';
-  document.addEventListener('valence:now-watching', heard);
+  document.documentElement.dataset["valenceDesktop"] = "true";
+  document.addEventListener("valence:now-watching", heard);
 });
 
 afterEach(() => {
-  document.removeEventListener('valence:now-watching', heard);
-  delete document.documentElement.dataset['valenceDesktop'];
+  document.removeEventListener("valence:now-watching", heard);
+  delete document.documentElement.dataset["valenceDesktop"];
 });
 
-describe('useDiscordMusicPresence', () => {
-  it('says what is playing where the profile asked for it', () => {
+describe("useDiscordMusicPresence", () => {
+  it("says what is playing where the profile asked for it", () => {
     listening();
 
     expect(said()).toMatchObject({
-      title: 'How Not To Drown',
-      artists: ['CHVRCHES', 'Robert Smith'],
+      title: "How Not To Drown",
+      artists: ["CHVRCHES", "Robert Smith"],
     });
   });
 
-  it('spans the whole track, so the bar reads as a place in it rather than time spent listening', () => {
+  it("spans the whole track, so the bar reads as a place in it rather than time spent listening", () => {
     listening();
 
     const detail = said();
@@ -85,26 +85,26 @@ describe('useDiscordMusicPresence', () => {
     expect((detail?.endsAt ?? 0) - (detail?.startedAt ?? 0)).toBe(331_000);
   });
 
-  it('says nothing at all where the profile did not ask, which is the default', () => {
+  it("says nothing at all where the profile did not ask, which is the default", () => {
     listening({ isAllowed: false });
 
     expect(said()).toBeNull();
   });
 
-  it('keeps saying what is open while paused, since a pause is not stopping', () => {
+  it("keeps saying what is open while paused, since a pause is not stopping", () => {
     listening({ playing: { ...A_TRACK, isPlaying: false } });
 
-    expect(said()?.title).toBe('How Not To Drown');
+    expect(said()?.title).toBe("How Not To Drown");
     expect(said()?.isPaused).toBe(true);
   });
 
-  it('leaves music off where the profile only shares what it watches', () => {
+  it("leaves music off where the profile only shares what it watches", () => {
     listening({ settings: { ...DEFAULT_DISCORD_PRESENCE, sharesMusic: false } });
 
     expect(said()).toBeNull();
   });
 
-  it('takes the status off while paused, where the profile asked', () => {
+  it("takes the status off while paused, where the profile asked", () => {
     listening({
       playing: { ...A_TRACK, isPlaying: false },
       settings: { ...DEFAULT_DISCORD_PRESENCE, showsWhilePaused: false },
@@ -113,15 +113,15 @@ describe('useDiscordMusicPresence', () => {
     expect(said()).toBeNull();
   });
 
-  it('says nothing in a browser, which has no window to publish it', () => {
-    delete document.documentElement.dataset['valenceDesktop'];
+  it("says nothing in a browser, which has no window to publish it", () => {
+    delete document.documentElement.dataset["valenceDesktop"];
 
     listening();
 
     expect(said()).toBeNull();
   });
 
-  it('goes to browsing once nothing is playing, rather than leaving the last track up', () => {
+  it("goes to browsing once nothing is playing, rather than leaving the last track up", () => {
     const raw: (string | null)[] = [];
     const listen = (event: Event) => {
       const heardKind = event instanceof CustomEvent ? KindSchema.parse(event.detail) : null;
@@ -129,7 +129,7 @@ describe('useDiscordMusicPresence', () => {
       raw.push(heardKind === null ? null : heardKind.kind);
     };
 
-    document.addEventListener('valence:now-watching', listen);
+    document.addEventListener("valence:now-watching", listen);
 
     const Showing = ({ playing }: { playing: WhatIsPlaying | null }) => {
       useDiscordMusicPresence({ playing, isAllowed: true });
@@ -142,12 +142,12 @@ describe('useDiscordMusicPresence', () => {
     raw.length = 0;
     rerender(<Showing playing={null} />);
 
-    document.removeEventListener('valence:now-watching', listen);
+    document.removeEventListener("valence:now-watching", listen);
 
-    expect(raw).toContain('browsing');
+    expect(raw).toContain("browsing");
   });
 
-  it('clears when the bar goes, rather than leaving somebody shown as listening', () => {
+  it("clears when the bar goes, rather than leaving somebody shown as listening", () => {
     const { unmount } = listening();
 
     unmount();
@@ -155,7 +155,7 @@ describe('useDiscordMusicPresence', () => {
     expect(said()).toBeNull();
   });
 
-  it('does not clear and re-say the status as the position moves', () => {
+  it("does not clear and re-say the status as the position moves", () => {
     const AtPosition = ({ positionSeconds }: { positionSeconds: number }) => {
       useDiscordMusicPresence({
         playing: { ...A_TRACK, positionSeconds },
@@ -176,8 +176,8 @@ describe('useDiscordMusicPresence', () => {
     expect(seen.length).toBeLessThanOrEqual(1);
   });
 
-  it('sends a listening party as company beside the track', () => {
-    listening({ party: { id: 'a-party', size: 2 } });
+  it("sends a listening party as company beside the track", () => {
+    listening({ party: { id: "a-party", size: 2 } });
 
     expect(said()).not.toBeNull();
   });

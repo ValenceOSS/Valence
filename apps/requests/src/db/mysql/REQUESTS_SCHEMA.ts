@@ -12,7 +12,7 @@ import {
   sentDownload,
   serviceEvent,
   setting,
-} from '@ValenceRequests/db/mysql/Schema';
+} from "@ValenceRequests/db/mysql/Schema";
 
 const REQUESTS_SCHEMA = {
   annasBook,

@@ -1,14 +1,14 @@
-import { dirname, isAbsolute, join, resolve } from 'node:path';
-import type { Folder, FolderListing } from '@ValenceContracts/schemas/Folder';
-import type { FolderDisk } from '@ValenceServer/folders/FolderDisk';
+import { dirname, isAbsolute, join, resolve } from "node:path";
+import type { Folder, FolderListing } from "@ValenceContracts/schemas/Folder";
+import type { FolderDisk } from "@ValenceServer/folders/FolderDisk";
 
 const MAX_FOLDERS = 1000;
 
 type FolderAnswer =
-  | { kind: 'listed'; listing: FolderListing }
-  | { kind: 'relative' }
-  | { kind: 'missing' }
-  | { kind: 'unreadable' };
+  | { kind: "listed"; listing: FolderListing }
+  | { kind: "relative" }
+  | { kind: "missing" }
+  | { kind: "unreadable" };
 
 /**
  * Lists the folders inside a folder on the machine running Valence — or, asked about nothing, the
@@ -26,11 +26,11 @@ type FolderAnswer =
  * @returns The folders inside it, or why they could not be listed.
  */
 const listFolders = async (disk: FolderDisk, requested?: string): Promise<FolderAnswer> => {
-  if (requested === undefined || requested.trim() === '') {
+  if (requested === undefined || requested.trim() === "") {
     const roots = await disk.roots();
 
     return {
-      kind: 'listed',
+      kind: "listed",
       listing: {
         path: null,
         parent: null,
@@ -41,19 +41,19 @@ const listFolders = async (disk: FolderDisk, requested?: string): Promise<Folder
   }
 
   if (!isAbsolute(requested)) {
-    return { kind: 'relative' };
+    return { kind: "relative" };
   }
 
   const at = resolve(requested);
   const read = await disk.readDirectory(at);
 
-  if (read.kind !== 'read') {
+  if (read.kind !== "read") {
     return read;
   }
 
   const checked = await Promise.all(
     read.entries
-      .filter((entry) => !entry.name.startsWith('.'))
+      .filter((entry) => !entry.name.startsWith("."))
       .map(async (entry): Promise<Folder[]> => {
         const path = join(at, entry.name);
         const isFolder =
@@ -66,13 +66,13 @@ const listFolders = async (disk: FolderDisk, requested?: string): Promise<Folder
   const folders = checked
     .flat()
     .sort((left, right) =>
-      left.name.localeCompare(right.name, undefined, { numeric: true, sensitivity: 'base' }),
+      left.name.localeCompare(right.name, undefined, { numeric: true, sensitivity: "base" }),
     );
 
   const parent = dirname(at);
 
   return {
-    kind: 'listed',
+    kind: "listed",
     listing: {
       path: at,
       parent: parent === at ? null : parent,

@@ -1,4 +1,4 @@
-type PickedIcon = { kind: 'icon'; name: string; colour: string } | { kind: 'emoji'; emoji: string };
+type PickedIcon = { kind: "icon"; name: string; colour: string } | { kind: "emoji"; emoji: string };
 
 type IconPickerProps = {
   label: string;

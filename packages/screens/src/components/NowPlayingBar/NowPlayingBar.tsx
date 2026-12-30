@@ -1,4 +1,4 @@
-import { LikeTrackButton } from '@ValenceScreens/components/LikeTrackButton/LikeTrackButton';
+import { LikeTrackButton } from "@ValenceScreens/components/LikeTrackButton/LikeTrackButton";
 import {
   LaptopSmartphone as DevicesIcon,
   ListMusic as QueueIcon,
@@ -8,58 +8,58 @@ import {
   Volume as VolumeIcon,
   VolumeLow as VolumeLowIcon,
   VolumeX as VolumeXIcon,
-} from '@keyline-icons/react';
+} from "@keyline-icons/react";
 import {
   LaptopSmartphone as DevicesFilledIcon,
   ListMusic as QueueFilledIcon,
   Mic as MicFilledIcon,
   Users as UsersFilledIcon,
-} from '@keyline-icons/react/fill';
-import { useQuery } from '@tanstack/react-query';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
-import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
-import { easeOut } from '@ValenceLabs/core/animations/easeOut';
-import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { spring } from '@ValenceLabs/core/animations/spring';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
-import { AUDIO_QUALITIES, AudioQualitySchema } from '@ValenceContracts/schemas/Music';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { MusicMiniPlayer } from '@ValenceScreens/components/MusicMiniPlayer/MusicMiniPlayer';
-import { setMusicImmersive, useMusicImmersive } from '@ValenceScreens/music/musicImmersive';
-import { keepBarRoom } from '@ValenceScreens/music/keepBarRoom';
-import { useKeepEpisodeProgress } from '@ValenceClient/podcasts/useKeepEpisodeProgress';
-import { StationHeart } from '@ValenceScreens/components/StationHeart/StationHeart';
-import { setMusicPanel, useMusicPanel } from '@ValenceScreens/music/musicPanel';
-import { useListeningParty } from '@ValenceClient/party/listeningParty';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { useAudiobookInFront } from '@ValenceScreens/listening/useAudiobookInFront';
-import { useMusicSession } from '@ValenceScreens/music/useMusicSession';
-import { useDiscordMusicPresence } from '@ValenceScreens/playback/useDiscordMusicPresence';
-import { idleWhatIsPlaying } from '@ValenceScreens/music/idleWhatIsPlaying';
-import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import { describeAudioQuality } from '@ValenceClient/music/describeAudioQuality';
-import { crossfadeChoices } from '@ValenceClient/music/crossfadeChoices';
-import { levellingChoices } from '@ValenceClient/music/levellingChoices';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import type { MusicPanel } from '@ValenceScreens/music/musicPanel';
-import type { Variants } from 'motion/react';
-import type { NowPlayingBarProps } from './NowPlayingBar.types';
-import { BarButton } from '@ValenceScreens/components/BarButton/BarButton';
-import { MusicTransport } from '@ValenceScreens/components/MusicTransport/MusicTransport';
-import { t } from '@ValenceI18n/t';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
+} from "@keyline-icons/react/fill";
+import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
+import { easeOut } from "@ValenceLabs/core/animations/easeOut";
+import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { spring } from "@ValenceLabs/core/animations/spring";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
+import { AUDIO_QUALITIES, AudioQualitySchema } from "@ValenceContracts/schemas/Music";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { MusicMiniPlayer } from "@ValenceScreens/components/MusicMiniPlayer/MusicMiniPlayer";
+import { setMusicImmersive, useMusicImmersive } from "@ValenceScreens/music/musicImmersive";
+import { keepBarRoom } from "@ValenceScreens/music/keepBarRoom";
+import { useKeepEpisodeProgress } from "@ValenceClient/podcasts/useKeepEpisodeProgress";
+import { StationHeart } from "@ValenceScreens/components/StationHeart/StationHeart";
+import { setMusicPanel, useMusicPanel } from "@ValenceScreens/music/musicPanel";
+import { useListeningParty } from "@ValenceClient/party/listeningParty";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { useAudiobookInFront } from "@ValenceScreens/listening/useAudiobookInFront";
+import { useMusicSession } from "@ValenceScreens/music/useMusicSession";
+import { useDiscordMusicPresence } from "@ValenceScreens/playback/useDiscordMusicPresence";
+import { idleWhatIsPlaying } from "@ValenceScreens/music/idleWhatIsPlaying";
+import { useWhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
+import { describeAudioQuality } from "@ValenceClient/music/describeAudioQuality";
+import { crossfadeChoices } from "@ValenceClient/music/crossfadeChoices";
+import { levellingChoices } from "@ValenceClient/music/levellingChoices";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import type { MusicPanel } from "@ValenceScreens/music/musicPanel";
+import type { Variants } from "motion/react";
+import type { NowPlayingBarProps } from "./NowPlayingBar.types";
+import { BarButton } from "@ValenceScreens/components/BarButton/BarButton";
+import { MusicTransport } from "@ValenceScreens/components/MusicTransport/MusicTransport";
+import { t } from "@ValenceI18n/t";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 
 const TRACK_SHIFT = 6;
 
@@ -76,9 +76,9 @@ const TRACK_FADES: Variants = {
 };
 
 const ARRIVING: Variants = {
-  hidden: { opacity: 0, y: '120%' },
+  hidden: { opacity: 0, y: "120%" },
   shown: { opacity: 1, y: 0 },
-  gone: { opacity: 0, y: '120%' },
+  gone: { opacity: 0, y: "120%" },
 };
 
 /**
@@ -111,7 +111,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
   const isImmersive = useMusicImmersive();
   const prefersReducedMotion = useReducedMotionConfig();
   const isStill = prefersReducedMotion === true;
-  const arriving = revealTransition(prefersReducedMotion, 'heavy');
+  const arriving = revealTransition(prefersReducedMotion, "heavy");
   const whoIsWatching = useQuery(profileQueries.watching());
   const isBookInFront = useAudiobookInFront();
 
@@ -129,21 +129,21 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
   const isIdle = playing === null;
   const isFollowing = listening !== null && !listening.mayChoose;
 
-  if (isImmersive || isBookInFront || (isIdle && place.section !== 'music')) {
+  if (isImmersive || isBookInFront || (isIdle && place.section !== "music")) {
     return <AnimatePresence>{null}</AnimatePresence>;
   }
 
-  if (!isIdle && place.section !== 'music') {
+  if (!isIdle && place.section !== "music") {
     return (
       <MusicMiniPlayer
         shown={playing}
         onOpen={() => {
-          go({ section: 'music' });
+          go({ section: "music" });
         }}
         onTogglePlay={() => {
           if (isFollowing) {
             listening.send({
-              kind: playing.isPlaying ? 'pause' : 'play',
+              kind: playing.isPlaying ? "pause" : "play",
               atSeconds: playing.positionSeconds,
             });
 
@@ -172,12 +172,12 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
   const volume = state.isMuted ? 0 : shown.volume;
 
   const togglePanel = (wanted: Exclude<MusicPanel, null>) => {
-    const isOpen = panel === wanted && place.section === 'music';
+    const isOpen = panel === wanted && place.section === "music";
 
     setMusicPanel(isOpen ? null : wanted);
 
-    if (!isOpen && place.section !== 'music') {
-      go({ section: 'music' });
+    if (!isOpen && place.section !== "music") {
+      go({ section: "music" });
     }
   };
 
@@ -193,7 +193,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
         transition={arriving}
         className="fixed inset-x-0 bottom-0 z-40 bg-raised pb-[env(safe-area-inset-bottom,0px)]"
       >
-        <section aria-label={t('common.nowPlaying')} className="relative text-text">
+        <section aria-label={t("common.nowPlaying")} className="relative text-text">
           <div className="flex flex-col">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-2 sm:px-4 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,1.6fr)_minmax(0,1fr)]">
               <div className="relative flex min-w-0 items-center gap-3">
@@ -209,7 +209,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                     <Button
                       variant="plain"
                       morph={false}
-                      aria-label={t('screens.nowPlayingBar.openTheImmersiveView')}
+                      aria-label={t("screens.nowPlayingBar.openTheImmersiveView")}
                       tooltip={false}
                       disabled={isIdle}
                       className="h-auto shrink-0 p-0 [&>.v-btn-text]:contents"
@@ -223,7 +223,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                           (shown.hasArtwork ? albumArtworkUrl(shown.albumId) : null)
                         }
                         label={shown.albumTitle ?? shown.title}
-                        {...(isIdle ? {} : { travelsAs: 'now-playing' })}
+                        {...(isIdle ? {} : { travelsAs: "now-playing" })}
                         className="size-12"
                       />
                     </Button>
@@ -247,13 +247,13 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                                   tooltip={false}
                                   className="h-auto p-0 font-normal text-muted [font-size:inherit] pointer-fine:hover:underline"
                                   onClick={() => {
-                                    open({ kind: 'artist', id });
+                                    open({ kind: "artist", id });
                                   }}
                                 >
                                   {artist.name}
                                 </Button>
                               )}
-                              {at < shown.artists.length - 1 ? ',' : ''}
+                              {at < shown.artists.length - 1 ? "," : ""}
                             </span>
                           );
                         })}
@@ -283,48 +283,48 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
               </div>
 
               <GroupedMenu
-                label={t('screens.nowPlayingBar.moreMusicControls')}
+                label={t("screens.nowPlayingBar.moreMusicControls")}
                 className="lg:hidden"
                 icon={MoreHorizontalIcon}
                 groups={[
                   {
                     items: [
                       {
-                        id: 'lyrics',
-                        label: t('common.lyrics'),
+                        id: "lyrics",
+                        label: t("common.lyrics"),
                         icon: MicFilledIcon,
                         isDisabled: isIdle,
                         onChoose: () => {
-                          togglePanel('lyrics');
+                          togglePanel("lyrics");
                         },
                       },
                       {
-                        id: 'queue',
-                        label: t('common.queue'),
+                        id: "queue",
+                        label: t("common.queue"),
                         icon: QueueFilledIcon,
                         onChoose: () => {
-                          togglePanel('queue');
+                          togglePanel("queue");
                         },
                       },
                       {
-                        id: 'party',
-                        label: t('common.listeningParty'),
+                        id: "party",
+                        label: t("common.listeningParty"),
                         icon: UsersFilledIcon,
                         onChoose: () => {
-                          togglePanel('party');
+                          togglePanel("party");
                         },
                       },
                       {
-                        id: 'devices',
-                        label: t('common.playOnAnotherDevice'),
+                        id: "devices",
+                        label: t("common.playOnAnotherDevice"),
                         icon: DevicesFilledIcon,
                         onChoose: () => {
-                          togglePanel('devices');
+                          togglePanel("devices");
                         },
                       },
                       {
-                        id: 'mute',
-                        label: state.isMuted ? t('common.unmute') : t('common.mute'),
+                        id: "mute",
+                        label: state.isMuted ? t("common.unmute") : t("common.mute"),
                         icon: volume === 0 ? VolumeXIcon : VolumeIcon,
                         keepsOpen: true,
                         onChoose: () => {
@@ -338,57 +338,57 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
 
               <div className="hidden items-center justify-end gap-1 lg:flex">
                 <BarButton
-                  label={t('common.lyrics')}
+                  label={t("common.lyrics")}
                   glyph={MicIcon}
                   litGlyph={MicFilledIcon}
-                  isLit={panel === 'lyrics'}
+                  isLit={panel === "lyrics"}
                   isDisabled={isIdle}
                   onClick={() => {
-                    togglePanel('lyrics');
+                    togglePanel("lyrics");
                   }}
                 />
 
                 <BarButton
-                  label={t('common.queue')}
+                  label={t("common.queue")}
                   glyph={QueueIcon}
                   litGlyph={QueueFilledIcon}
-                  isLit={panel === 'queue'}
+                  isLit={panel === "queue"}
                   onClick={() => {
-                    togglePanel('queue');
+                    togglePanel("queue");
                   }}
                 />
 
                 <BarButton
-                  label={t('common.listeningParty')}
+                  label={t("common.listeningParty")}
                   glyph={UsersIcon}
                   litGlyph={UsersFilledIcon}
-                  isLit={panel === 'party' || listening !== null}
+                  isLit={panel === "party" || listening !== null}
                   onClick={() => {
-                    togglePanel('party');
+                    togglePanel("party");
                   }}
                 />
 
                 <BarButton
-                  label={t('common.playOnAnotherDevice')}
+                  label={t("common.playOnAnotherDevice")}
                   glyph={DevicesIcon}
                   litGlyph={DevicesFilledIcon}
-                  isLit={panel === 'devices' || shown.remote !== null}
+                  isLit={panel === "devices" || shown.remote !== null}
                   onClick={() => {
-                    togglePanel('devices');
+                    togglePanel("devices");
                   }}
                 />
 
                 <Button
                   variant="ghost"
                   size="sm"
-                  aria-label={t('screens.nowPlayingBar.streamingQuality')}
+                  aria-label={t("screens.nowPlayingBar.streamingQuality")}
                   tooltip={false}
                   morph={false}
                   className="shrink-0 px-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-muted"
                 >
                   {describeAudioQuality(state.playingQuality ?? state.quality, state.current).label}
                   <ButtonMenu align="end">
-                    <DropdownGroup label={t('common.quality')}>
+                    <DropdownGroup label={t("common.quality")}>
                       <DropdownRadioGroup
                         value={state.quality}
                         onValueChange={(id: string) => {
@@ -410,7 +410,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                         })}
                       </DropdownRadioGroup>
                     </DropdownGroup>
-                    <DropdownGroup label={t('client.music.levellingChoices.volumeLevelling')}>
+                    <DropdownGroup label={t("client.music.levellingChoices.volumeLevelling")}>
                       <DropdownRadioGroup
                         value={state.levelling}
                         onValueChange={(id: string) => {
@@ -432,7 +432,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                         ))}
                       </DropdownRadioGroup>
                     </DropdownGroup>
-                    <DropdownGroup label={t('client.music.crossfadeChoices.crossfade')}>
+                    <DropdownGroup label={t("client.music.crossfadeChoices.crossfade")}>
                       <DropdownRadioGroup
                         value={state.crossfadeSeconds.toString()}
                         onValueChange={(id: string) => {
@@ -454,7 +454,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 </Button>
 
                 <BarButton
-                  label={state.isMuted ? t('common.unmute') : t('common.mute')}
+                  label={state.isMuted ? t("common.unmute") : t("common.mute")}
                   glyph={volume === 0 ? VolumeXIcon : volume < 0.5 ? VolumeLowIcon : VolumeIcon}
                   onClick={() => {
                     player.toggleMute();
@@ -462,7 +462,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 />
 
                 <Slider
-                  aria-label={t('common.volume')}
+                  aria-label={t("common.volume")}
                   slim
                   value={Math.round(volume * 100)}
                   max={100}
@@ -481,7 +481,7 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 <motion.div
                   key="party"
                   initial={{ height: 0 }}
-                  animate={{ height: 'auto' }}
+                  animate={{ height: "auto" }}
                   exit={{ height: 0 }}
                   transition={isStill ? stillTransition : spring}
                   className="overflow-hidden"
@@ -490,11 +490,11 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                     <Icon of={UsersIcon} size={14} />
                     {isFollowing
                       ? listening.hostName === null
-                        ? t('screens.nowPlayingBar.listeningAlongWithTheHost')
-                        : t('screens.nowPlayingBar.listeningAlongWithHostName', {
+                        ? t("screens.nowPlayingBar.listeningAlongWithTheHost")
+                        : t("screens.nowPlayingBar.listeningAlongWithHostName", {
                             hostName: listening.hostName,
                           })
-                      : t('screens.nowPlayingBar.hostingAListeningPartyLengthHere', {
+                      : t("screens.nowPlayingBar.hostingAListeningPartyLengthHere", {
                           length: listening.party.members.length.toString(),
                         })}
                   </div>
@@ -504,14 +504,14 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
                 <motion.div
                   key="remote"
                   initial={{ height: 0 }}
-                  animate={{ height: 'auto' }}
+                  animate={{ height: "auto" }}
                   exit={{ height: 0 }}
                   transition={isStill ? stillTransition : spring}
                   className="overflow-hidden"
                 >
                   <div className="flex items-center justify-end gap-2 bg-on-scrim px-4 py-1 text-xs font-semibold text-shade">
                     <Icon of={DevicesIcon} size={14} />
-                    {t('common.playingOnLabel', { label: shown.remote.label })}
+                    {t("common.playingOnLabel", { label: shown.remote.label })}
                   </div>
                 </motion.div>
               )}
@@ -523,6 +523,6 @@ const NowPlayingBar = ({ player: given }: NowPlayingBarProps) => {
   );
 };
 
-NowPlayingBar.displayName = 'NowPlayingBar';
+NowPlayingBar.displayName = "NowPlayingBar";
 
 export { NowPlayingBar };

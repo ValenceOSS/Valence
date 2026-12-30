@@ -1,8 +1,8 @@
 /* oxlint-disable valence/no-hard-coded-strings -- test fixtures: the titles and names stand in for what a real server holds, and are never shown */
-import type { MediaImportReport, MediaImportRun } from '@ValenceContracts/schemas/MediaImport';
+import type { MediaImportReport, MediaImportRun } from "@ValenceContracts/schemas/MediaImport";
 
 const A_REPORT: MediaImportReport = {
-  source: { kind: 'jellyfin', name: 'Den', version: '12.1.0' },
+  source: { kind: "jellyfin", name: "Den", version: "12.1.0" },
   counts: {
     people: 2,
     libraries: 2,
@@ -20,9 +20,9 @@ const A_REPORT: MediaImportReport = {
   },
   people: [
     {
-      sourceUserId: 'u-pat',
-      name: 'Pat',
-      username: 'pat',
+      sourceUserId: "u-pat",
+      name: "Pat",
+      username: "pat",
       email: null,
       isAdministrator: true,
       isDisabled: false,
@@ -40,16 +40,16 @@ const A_REPORT: MediaImportReport = {
       outcome: null,
     },
     {
-      sourceUserId: 'u-ash',
-      name: 'Ash',
+      sourceUserId: "u-ash",
+      name: "Ash",
       username: null,
       email: null,
       isAdministrator: false,
       isDisabled: false,
       isYou: false,
       skipped: {
-        code: 'server.imports.skipReasonOf.theirPinWasNotGiven',
-        message: 'Their Plex PIN was not given, so they were left out.',
+        code: "server.imports.skipReasonOf.theirPinWasNotGiven",
+        message: "Their Plex PIN was not given, so they were left out.",
         values: {},
       },
       watched: 0,
@@ -66,13 +66,13 @@ const A_REPORT: MediaImportReport = {
   ],
   unmatched: [
     {
-      title: 'A Home Movie',
+      title: "A Home Movie",
       year: 2019,
-      kind: 'movie',
+      kind: "movie",
       reason: {
-        code: 'server.imports.matchSourceItem.nothingMatches',
+        code: "server.imports.matchSourceItem.nothingMatches",
         message:
-          'Nothing in Valence has the same catalogue id, file or title. Scan its library, then plan again.',
+          "Nothing in Valence has the same catalogue id, file or title. Scan its library, then plan again.",
         values: {},
       },
     },
@@ -80,9 +80,9 @@ const A_REPORT: MediaImportReport = {
   unmatchedTotal: 4,
   notBroughtAcross: [
     {
-      code: 'server.imports.planImport.passwordsStayBehind',
+      code: "server.imports.planImport.passwordsStayBehind",
       message:
-        'Passwords cannot be copied, so each new account signs in the first time with a setup link.',
+        "Passwords cannot be copied, so each new account signs in the first time with a setup link.",
       values: {},
     },
   ],
@@ -96,13 +96,13 @@ const A_REPORT: MediaImportReport = {
  * @returns The import.
  */
 const aMediaImportRun = (changes: Partial<MediaImportRun> = {}): MediaImportRun => ({
-  id: 'run',
-  sourceId: 'source',
-  state: 'planning',
+  id: "run",
+  sourceId: "source",
+  state: "planning",
   report: null,
   failure: null,
   progress: null,
-  createdAt: '2026-10-02T00:00:00.000Z',
+  createdAt: "2026-10-02T00:00:00.000Z",
   startedAt: null,
   finishedAt: null,
   ...changes,

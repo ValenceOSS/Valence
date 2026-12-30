@@ -1,4 +1,4 @@
-import type { Monitor } from '@ValenceClient/admin/fetchAdmin';
+import type { Monitor } from "@ValenceClient/admin/fetchAdmin";
 
 type MemoryEnvelope = {
   usedBytes: number;
@@ -16,7 +16,7 @@ type MemoryEnvelope = {
  * @returns The used and total bytes and whether the total is a ceiling set on the deployment, or
  * null where there is nothing to measure against.
  */
-const memoryEnvelope = (resources: Monitor['resources'] | null): MemoryEnvelope | null => {
+const memoryEnvelope = (resources: Monitor["resources"] | null): MemoryEnvelope | null => {
   if (resources === null) {
     return null;
   }

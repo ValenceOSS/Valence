@@ -8,10 +8,10 @@
 const accountInXtreamLink = (link: string): { username: string; password: string } | null => {
   try {
     const query = new URL(link.trim()).searchParams;
-    const username = query.get('username') ?? '';
-    const password = query.get('password') ?? '';
+    const username = query.get("username") ?? "";
+    const password = query.get("password") ?? "";
 
-    return username === '' || password === '' ? null : { username, password };
+    return username === "" || password === "" ? null : { username, password };
   } catch {
     return null;
   }

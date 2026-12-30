@@ -1,4 +1,4 @@
-import type { PdfLine, PdfPageText } from './PdfText';
+import type { PdfLine, PdfPageText } from "./PdfText";
 
 const MARGIN_SHARE = 0.08;
 
@@ -31,7 +31,7 @@ const ENDS_A_SENTENCE = /[.!?:;"”’)\]]$/u;
  * @returns It, safe to put between tags.
  */
 const escaped = (text: string): string =>
-  text.replace(/&/gu, '&amp;').replace(/</gu, '&lt;').replace(/>/gu, '&gt;');
+  text.replace(/&/gu, "&amp;").replace(/</gu, "&lt;").replace(/>/gu, "&gt;");
 
 /**
  * A line with its numbers taken out, so "Chapter One 12" and "Chapter One 13" read as the same
@@ -40,7 +40,7 @@ const escaped = (text: string): string =>
  * @param text - The line.
  * @returns Its shape.
  */
-const shapeOf = (text: string): string => text.replace(/\d+/gu, '#').toLowerCase();
+const shapeOf = (text: string): string => text.replace(/\d+/gu, "#").toLowerCase();
 
 /**
  * Joins the lines of a paragraph back into one run of text, mending a word a line broke with a
@@ -51,14 +51,14 @@ const shapeOf = (text: string): string => text.replace(/\d+/gu, '#').toLowerCase
  */
 const joinLines = (lines: readonly string[]): string =>
   lines.reduce((joined, next) => {
-    if (joined === '') {
+    if (joined === "") {
       return next;
     }
 
     return /\p{L}-$/u.test(joined) && /^\p{Ll}/u.test(next)
       ? `${joined.slice(0, -1)}${next}`
       : `${joined} ${next}`;
-  }, '');
+  }, "");
 
 /**
  * Turns the text of some pages of a PDF back into something that reflows: paragraphs, and headings
@@ -105,7 +105,7 @@ const reflowPdfText = (pages: readonly PdfPageText[]): string => {
   const sorted = [...weighed].sort((a, b) => a - b);
   const body = sorted[Math.floor(sorted.length / 2)] ?? 0;
 
-  const parts: { tag: 'h1' | 'h2' | 'p'; lines: string[] }[] = [];
+  const parts: { tag: "h1" | "h2" | "p"; lines: string[] }[] = [];
   let isOpen = false;
 
   for (const page of pages) {
@@ -128,7 +128,7 @@ const reflowPdfText = (pages: readonly PdfPageText[]): string => {
         body > 0 &&
         line.text.length <= LONGEST_HEADING &&
         (line.size >= body * HEADING_SCALE || (line.isBold && line.size >= body));
-      const tag = isHeading ? (line.size >= body * TITLE_SCALE ? 'h1' : 'h2') : 'p';
+      const tag = isHeading ? (line.size >= body * TITLE_SCALE ? "h1" : "h2") : "p";
       const isIndented = line.left > margin + line.size * INDENT_EMS;
       const isApart =
         before !== undefined && leading > 0 && line.top - before.top > leading * GAP_SCALE;
@@ -140,8 +140,8 @@ const reflowPdfText = (pages: readonly PdfPageText[]): string => {
         last !== undefined &&
         last.tag === tag &&
         (before === undefined
-          ? tag === 'p' && isOpen && /^\p{Ll}/u.test(line.text)
-          : tag === 'h1' || tag === 'h2'
+          ? tag === "p" && isOpen && /^\p{Ll}/u.test(line.text)
+          : tag === "h1" || tag === "h2"
             ? !isApart
             : !isIndented && !isApart && !endedShort);
 
@@ -151,11 +151,11 @@ const reflowPdfText = (pages: readonly PdfPageText[]): string => {
         parts.push({ tag, lines: [line.text] });
       }
 
-      isOpen = tag === 'p' && !ENDS_A_SENTENCE.test(line.text);
+      isOpen = tag === "p" && !ENDS_A_SENTENCE.test(line.text);
     });
   }
 
-  return parts.map(({ tag, lines }) => `<${tag}>${escaped(joinLines(lines))}</${tag}>`).join('\n');
+  return parts.map(({ tag, lines }) => `<${tag}>${escaped(joinLines(lines))}</${tag}>`).join("\n");
 };
 
 export { reflowPdfText };

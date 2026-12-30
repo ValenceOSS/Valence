@@ -1,9 +1,9 @@
-import type { DatabaseTls } from '@ValenceDatabase/DatabaseTls';
-import type { MysqlFlavour } from '@ValenceDatabase/mysql/flavourOfVersion';
+import type { DatabaseTls } from "@ValenceDatabase/DatabaseTls";
+import type { MysqlFlavour } from "@ValenceDatabase/mysql/flavourOfVersion";
 
 const MODES = {
-  mysql: { require: ['--ssl-mode=REQUIRED'], 'verify-full': ['--ssl-mode=VERIFY_IDENTITY'] },
-  mariadb: { require: ['--ssl'], 'verify-full': ['--ssl', '--ssl-verify-server-cert'] },
+  mysql: { require: ["--ssl-mode=REQUIRED"], "verify-full": ["--ssl-mode=VERIFY_IDENTITY"] },
+  mariadb: { require: ["--ssl"], "verify-full": ["--ssl", "--ssl-verify-server-cert"] },
 } as const;
 
 /**
@@ -15,7 +15,7 @@ const MODES = {
  * @returns The arguments to add.
  */
 const mysqlTlsArguments = (tls: DatabaseTls, flavour: MysqlFlavour): string[] =>
-  tls.mode === 'off'
+  tls.mode === "off"
     ? []
     : [...MODES[flavour][tls.mode], ...(tls.ca === null ? [] : [`--ssl-ca=${tls.ca}`])];
 

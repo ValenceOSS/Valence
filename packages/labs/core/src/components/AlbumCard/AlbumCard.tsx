@@ -1,12 +1,12 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { AlbumCardProps } from './AlbumCard.types';
-import { albumCardStyles } from './albumCardStyles';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { AlbumCardProps } from "./AlbumCard.types";
+import { albumCardStyles } from "./albumCardStyles";
 
 const LAYERS = [
-  'z-3',
-  'z-2 [rotate:-6deg] [translate:-5%_2%] [scale:0.9] pointer-fine:group-hover/album:[rotate:-11deg] pointer-fine:group-hover/album:[translate:-12%_3%]',
-  'z-1 [rotate:6deg] [translate:5%_2%] [scale:0.9] pointer-fine:group-hover/album:[rotate:11deg] pointer-fine:group-hover/album:[translate:12%_3%]',
+  "z-3",
+  "z-2 [rotate:-6deg] [translate:-5%_2%] [scale:0.9] pointer-fine:group-hover/album:[rotate:-11deg] pointer-fine:group-hover/album:[translate:-12%_3%]",
+  "z-1 [rotate:6deg] [translate:5%_2%] [scale:0.9] pointer-fine:group-hover/album:[rotate:11deg] pointer-fine:group-hover/album:[translate:12%_3%]",
 ] as const;
 
 /** An album as a little stack of its photos, which fans out when a pointer rests on it, above its name and a line about what's in it; the whole card opens the album. */
@@ -23,7 +23,7 @@ const AlbumCard = ({ title, covers, detail, onOpen, className }: AlbumCardProps)
         <span
           key={cover}
           className={cn(
-            'absolute inset-0 block overflow-hidden rounded-[calc(36px*var(--round))] bg-wash [box-shadow:var(--card-raised-shadow)] [transition:rotate_var(--bounce-dur)_var(--bounce-ease),translate_var(--bounce-dur)_var(--bounce-ease)] motion-reduce:[transition:none]',
+            "absolute inset-0 block overflow-hidden rounded-[calc(36px*var(--round))] bg-wash [box-shadow:var(--card-raised-shadow)] [transition:rotate_var(--bounce-dur)_var(--bounce-ease),translate_var(--bounce-dur)_var(--bounce-ease)] motion-reduce:[transition:none]",
             LAYERS[n],
           )}
         >
@@ -47,6 +47,6 @@ const AlbumCard = ({ title, covers, detail, onOpen, className }: AlbumCardProps)
     )}
   </Button>
 );
-AlbumCard.displayName = 'AlbumCard';
+AlbumCard.displayName = "AlbumCard";
 
 export { AlbumCard };

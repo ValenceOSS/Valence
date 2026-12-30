@@ -1,5 +1,5 @@
-import type { Cheerio, CheerioAPI } from 'cheerio';
-import type { AnyNode } from 'domhandler';
+import type { Cheerio, CheerioAPI } from "cheerio";
+import type { AnyNode } from "domhandler";
 
 /**
  * Finds the first element a selector picks out, starting from an element: the element itself where
@@ -15,7 +15,7 @@ import type { AnyNode } from 'domhandler';
  */
 const findInHtml = ($: CheerioAPI, from: Cheerio<AnyNode>, selector: string): Cheerio<AnyNode> => {
   try {
-    if (selector.startsWith(':root')) {
+    if (selector.startsWith(":root")) {
       return $.root().find(selector.slice(5).trim()).first();
     }
 

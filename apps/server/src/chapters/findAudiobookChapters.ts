@@ -1,16 +1,16 @@
-import { isSameBook } from '@ValenceServer/books/isSameBook';
-import type { ChapterFinder } from '@ValenceContracts/schemas/ChapterTitles';
-import type { ChapterSettings } from '@ValenceContracts/schemas/ChapterSettings';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
-import { areChaptersNamed } from './areChaptersNamed';
-import type { AudiobookToName, EbookBeside } from './ChapterFindingStore';
-import { chaptersAcross } from './chaptersAcross';
-import { isUnnamedChapter } from './isUnnamedChapter';
-import type { FoundChapters } from './KeptFoundSchema';
-import { lastsAsLong } from './lastsAsLong';
-import { secondsOfFiles } from './secondsOfFiles';
-import { titleHeardIn } from './titleHeardIn';
-import { titlesFromContents } from './titlesFromContents';
+import { isSameBook } from "@ValenceServer/books/isSameBook";
+import type { ChapterFinder } from "@ValenceContracts/schemas/ChapterTitles";
+import type { ChapterSettings } from "@ValenceContracts/schemas/ChapterSettings";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
+import { areChaptersNamed } from "./areChaptersNamed";
+import type { AudiobookToName, EbookBeside } from "./ChapterFindingStore";
+import { chaptersAcross } from "./chaptersAcross";
+import { isUnnamedChapter } from "./isUnnamedChapter";
+import type { FoundChapters } from "./KeptFoundSchema";
+import { lastsAsLong } from "./lastsAsLong";
+import { secondsOfFiles } from "./secondsOfFiles";
+import { titleHeardIn } from "./titleHeardIn";
+import { titlesFromContents } from "./titlesFromContents";
 
 const LOOKED_FOR_AGAIN_AFTER_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -78,7 +78,7 @@ const findAudiobookChapters = async (
   const isStale =
     kept === null || now().getTime() - Date.parse(kept.lookedAt) >= LOOKED_FOR_AGAIN_AFTER_MS;
   const tried = new Set<ChapterFinder>(
-    (kept?.tried ?? []).filter((one) => !isStale || one === 'heard'),
+    (kept?.tried ?? []).filter((one) => !isStale || one === "heard"),
   );
   const keeping = (foundBy: ChapterFinder | null, chapters: VideoChapter[]): FoundChapters => ({
     foundBy,
@@ -116,30 +116,30 @@ const findAudiobookChapters = async (
 
     if (titles !== null) {
       return keeping(
-        'contents',
+        "contents",
         current.map((chapter, at) => ({ ...chapter, title: titles[at] ?? chapter.title })),
       );
     }
   }
 
-  if (settings.looksOnline && !tried.has('catalogue')) {
+  if (settings.looksOnline && !tried.has("catalogue")) {
     try {
       const chapters = await lookUp(audiobook.id);
 
-      tried.add('catalogue');
+      tried.add("catalogue");
 
       if (
         chapters !== null &&
         (areChaptersNamed(chapters, bookNames) || (current.length < 2 && chapters.length > 1))
       ) {
-        return keeping('catalogue', chapters);
+        return keeping("catalogue", chapters);
       }
     } catch (error) {
-      onProblem(files[0]?.path ?? '', String(error));
+      onProblem(files[0]?.path ?? "", String(error));
     }
   }
 
-  if (settings.listens && hear !== null && current.length > 1 && !tried.has('heard')) {
+  if (settings.listens && hear !== null && current.length > 1 && !tried.has("heard")) {
     const heard: VideoChapter[] = [];
     let spoken = 0;
     let failed = 0;
@@ -184,10 +184,10 @@ const findAudiobookChapters = async (
     }
 
     if (failed < heard.length) {
-      tried.add('heard');
+      tried.add("heard");
 
       if (spoken * 2 >= heard.length) {
-        return keeping('heard', heard);
+        return keeping("heard", heard);
       }
     }
   }

@@ -1,5 +1,5 @@
-import type { AllowedApps } from '@ValenceContracts/schemas/AllowedApps';
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
+import type { AllowedApps } from "@ValenceContracts/schemas/AllowedApps";
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
 
 /**
  * The apps an administrator has turned off, from the switches they set. The web is never among
@@ -9,6 +9,6 @@ import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
  * @returns The ones that may not.
  */
 const closedAppsIn = (allowed: AllowedApps): ClientKind[] =>
-  (['desktop', 'phone', 'tv'] as const).filter((app) => !allowed[app]);
+  (["desktop", "phone", "tv"] as const).filter((app) => !allowed[app]);
 
 export { closedAppsIn };

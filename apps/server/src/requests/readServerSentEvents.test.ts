@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { readServerSentEvents } from './readServerSentEvents';
+import { describe, expect, it } from "vitest";
+import { readServerSentEvents } from "./readServerSentEvents";
 
 /**
  * A stream that arrives in the pieces given.
@@ -15,33 +15,33 @@ const arriving = (...pieces: string[]) =>
     },
   });
 
-describe('readServerSentEvents', () => {
-  it('hands on each event’s data, however the stream is split', async () => {
+describe("readServerSentEvents", () => {
+  it("hands on each event’s data, however the stream is split", async () => {
     const heard: string[] = [];
 
-    await readServerSentEvents(arriving('data: {"a"', ':1}\n\nda', 'ta: two\n\n'), (data) =>
+    await readServerSentEvents(arriving('data: {"a"', ":1}\n\nda", "ta: two\n\n"), (data) =>
       heard.push(data),
     );
 
-    expect(heard).toStrictEqual(['{"a":1}', 'two']);
+    expect(heard).toStrictEqual(['{"a":1}', "two"]);
   });
 
-  it('joins an event’s lines, and ignores comments and other fields', async () => {
+  it("joins an event’s lines, and ignores comments and other fields", async () => {
     const heard: string[] = [];
 
     await readServerSentEvents(
-      arriving(': still here\n\nevent: queue\ndata:one\r\ndata: two\r\n\r\n'),
+      arriving(": still here\n\nevent: queue\ndata:one\r\ndata: two\r\n\r\n"),
       (data) => heard.push(data),
     );
 
-    expect(heard).toStrictEqual(['one\ntwo']);
+    expect(heard).toStrictEqual(["one\ntwo"]);
   });
 
-  it('hands on a last event the stream ended without closing', async () => {
+  it("hands on a last event the stream ended without closing", async () => {
     const heard: string[] = [];
 
-    await readServerSentEvents(arriving('data: last'), (data) => heard.push(data));
+    await readServerSentEvents(arriving("data: last"), (data) => heard.push(data));
 
-    expect(heard).toStrictEqual(['last']);
+    expect(heard).toStrictEqual(["last"]);
   });
 });

@@ -1,4 +1,4 @@
-import { networkInterfaces } from 'node:os';
+import { networkInterfaces } from "node:os";
 
 /**
  * Every address this machine answers on, as far as the network is concerned.
@@ -6,7 +6,7 @@ import { networkInterfaces } from 'node:os';
 const ownAddresses = (): string[] =>
   Object.values(networkInterfaces())
     .flatMap((entries) => entries ?? [])
-    .filter((entry) => !entry.internal && entry.family === 'IPv4')
+    .filter((entry) => !entry.internal && entry.family === "IPv4")
     .map((entry) => entry.address);
 
 /**
@@ -23,7 +23,7 @@ const portsIn = (origins: string[], fallback: number): number[] => {
     try {
       const port = new URL(origin).port;
 
-      return port === '' ? [] : [Number(port)];
+      return port === "" ? [] : [Number(port)];
     } catch {
       return [];
     }

@@ -1,7 +1,7 @@
-import { refuse } from '@ValenceI18n/refuse';
-import type { RefusalBody } from '@ValenceI18n/RefusalBody';
-import type { ScreenTimeKind } from '@ValenceContracts/schemas/ScreenTime';
-import type { ScreenTimeClock } from './createScreenTimeClock';
+import { refuse } from "@ValenceI18n/refuse";
+import type { RefusalBody } from "@ValenceI18n/RefusalBody";
+import type { ScreenTimeKind } from "@ValenceContracts/schemas/ScreenTime";
+import type { ScreenTimeClock } from "./createScreenTimeClock";
 
 /**
  * The refusal to answer a request to play something with where its profile's screen time is up or
@@ -15,7 +15,7 @@ import type { ScreenTimeClock } from './createScreenTimeClock';
  * @returns The refusal, or nothing.
  */
 const screenTimeRefusalFor = async (
-  clock: Pick<ScreenTimeClock, 'mayStart'> | undefined,
+  clock: Pick<ScreenTimeClock, "mayStart"> | undefined,
   profileId: string | null,
   clientId: string | null,
   kind: ScreenTimeKind,
@@ -30,7 +30,7 @@ const screenTimeRefusalFor = async (
   return why === null
     ? null
     : refuse(
-        why === 'bedtime' ? 'error.playback.itIsBedtime' : 'error.playback.screenTimeIsUpForToday',
+        why === "bedtime" ? "error.playback.itIsBedtime" : "error.playback.screenTimeIsUpForToday",
       );
 };
 

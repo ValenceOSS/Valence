@@ -1,11 +1,11 @@
-import { GalleryVerticalEnd as GalleryVerticalEndIcon } from '@keyline-icons/react';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { BookLibrary } from '@ValenceScreens/components/BookLibrary/BookLibrary';
-import { NotOnAKidsProfile } from '@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { useShelvedBooks } from '@ValenceScreens/books/useShelvedBooks';
-import type { BookShelfProps } from './BookShelf.types';
-import { t } from '@ValenceI18n/t';
+import { GalleryVerticalEnd as GalleryVerticalEndIcon } from "@keyline-icons/react";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { BookLibrary } from "@ValenceScreens/components/BookLibrary/BookLibrary";
+import { NotOnAKidsProfile } from "@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { useShelvedBooks } from "@ValenceScreens/books/useShelvedBooks";
+import type { BookShelfProps } from "./BookShelf.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Everything there is to read, a shelf at a time.
@@ -29,7 +29,7 @@ const BookShelf = ({
   onOpen,
   onAddLibrary,
   libraryId = null,
-  keeps = 'read',
+  keeps = "read",
   arrangement,
 }: BookShelfProps) => {
   const { isKnown, shelves, books, filled, isCounting } = useShelvedBooks(libraryId, keeps);
@@ -47,19 +47,19 @@ const BookShelf = ({
         size="page"
         icon={GalleryVerticalEndIcon}
         title={
-          keeps === 'heard'
-            ? t('screens.bookShelf.noAudiobookLibrariesYet')
-            : t('screens.bookShelf.noBookLibrariesYet')
+          keeps === "heard"
+            ? t("screens.bookShelf.noAudiobookLibrariesYet")
+            : t("screens.bookShelf.noBookLibrariesYet")
         }
         detail={
           onAddLibrary === undefined
-            ? t('common.askTheServerAdminToAdd')
-            : t('common.addOneToGetStarted')
+            ? t("common.askTheServerAdminToAdd")
+            : t("common.addOneToGetStarted")
         }
         {...(onAddLibrary === undefined
           ? {}
           : {
-              action: { label: t('common.addALibrary'), onPress: onAddLibrary },
+              action: { label: t("common.addALibrary"), onPress: onAddLibrary },
             })}
       />
     );
@@ -71,19 +71,19 @@ const BookShelf = ({
         size="page"
         icon={GalleryVerticalEndIcon}
         title={
-          keeps === 'heard'
-            ? t('screens.bookShelf.nothingToHearYet')
-            : t('screens.bookShelf.nothingToReadYet')
+          keeps === "heard"
+            ? t("screens.bookShelf.nothingToHearYet")
+            : t("screens.bookShelf.nothingToReadYet")
         }
         detail={
           onAddLibrary === undefined
-            ? t('common.askTheServerAdminToScan')
-            : t('common.scanItOrAddFilesTo')
+            ? t("common.askTheServerAdminToScan")
+            : t("common.scanItOrAddFilesTo")
         }
         {...(onAddLibrary === undefined
           ? {}
           : {
-              action: { label: t('common.scanIt'), onPress: onAddLibrary },
+              action: { label: t("common.scanIt"), onPress: onAddLibrary },
             })}
       />
     );
@@ -106,6 +106,6 @@ const BookShelf = ({
   );
 };
 
-BookShelf.displayName = 'BookShelf';
+BookShelf.displayName = "BookShelf";
 
 export { BookShelf };

@@ -1,6 +1,6 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PRE_TRANSCODING_DEFAULTS } from '@ValenceContracts/schemas/PreTranscoding';
-import { savePreTranscoding } from './savePreTranscoding';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { PRE_TRANSCODING_DEFAULTS } from "@ValenceContracts/schemas/PreTranscoding";
+import { savePreTranscoding } from "./savePreTranscoding";
 
 const status = {
   settings: { ...PRE_TRANSCODING_DEFAULTS, isEnabled: true },
@@ -10,34 +10,34 @@ const status = {
   ladder: [],
   current: null,
   isInWindow: true,
-  timezone: 'UTC',
+  timezone: "UTC",
 };
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('savePreTranscoding', () => {
-  it('sends the settings whole and reads back what was saved', async () => {
+describe("savePreTranscoding", () => {
+  it("sends the settings whole and reads back what was saved", async () => {
     const fetching = vi.fn().mockResolvedValue(new Response(JSON.stringify(status)));
 
-    vi.stubGlobal('fetch', fetching);
+    vi.stubGlobal("fetch", fetching);
 
     await expect(savePreTranscoding(status.settings)).resolves.toEqual(status);
     expect(fetching).toHaveBeenCalledWith(
-      '/api/pre-transcoding',
-      expect.objectContaining({ method: 'PUT', body: JSON.stringify(status.settings) }),
+      "/api/pre-transcoding",
+      expect.objectContaining({ method: "PUT", body: JSON.stringify(status.settings) }),
     );
   });
 
-  it('answers nothing where the server would not take them', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}', { status: 400 })));
+  it("answers nothing where the server would not take them", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 400 })));
 
     await expect(savePreTranscoding(status.settings)).resolves.toBeNull();
   });
 
-  it('answers nothing where the server could not be reached', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+  it("answers nothing where the server could not be reached", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
 
     await expect(savePreTranscoding(status.settings)).resolves.toBeNull();
   });

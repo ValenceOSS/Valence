@@ -1,5 +1,5 @@
-import { sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
+import { sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
 
 /**
  * Writes a value as JSON the database compares as JSON rather than as text.

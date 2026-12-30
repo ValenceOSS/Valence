@@ -1,4 +1,4 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 type ACardProps = {
   media: MediaSummary;
@@ -8,7 +8,7 @@ type ACardProps = {
   count?: number;
   wide?: number;
   isStill?: boolean;
-  look?: 'poster' | 'art';
+  look?: "poster" | "art";
   flag?: string | null;
   onLookAt: (mediaId: string) => void;
   onLookAtShow: (libraryId: string, showId: string) => void;

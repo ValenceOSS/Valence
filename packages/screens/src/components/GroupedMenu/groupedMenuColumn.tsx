@@ -1,9 +1,9 @@
-import type { RowData } from '@tanstack/react-table';
-import { rowActionsColumn } from '@ValenceLabs/core/components/DataTable/rowActionsColumn';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import { GroupedMenuItems } from '@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems';
-import type { MenuGroup } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
-import { t } from '@ValenceI18n/t';
+import type { RowData } from "@tanstack/react-table";
+import { rowActionsColumn } from "@ValenceLabs/core/components/DataTable/rowActionsColumn";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import { GroupedMenuItems } from "@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems";
+import type { MenuGroup } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A last table column holding each row's own menu of actions in their groups, named after the row.
@@ -23,7 +23,7 @@ const groupedMenuColumn = <Row extends RowData>(
 
       return groups === null ? null : <GroupedMenuItems groups={groups} />;
     },
-    (row) => t('common.actionsForName', { name: nameOf(row) }),
+    (row) => t("common.actionsForName", { name: nameOf(row) }),
   );
 
 export { groupedMenuColumn };

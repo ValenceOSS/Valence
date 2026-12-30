@@ -1,6 +1,6 @@
-import { vi } from 'vitest';
-import { aWatchPartyStateWith } from '@ValenceClient/testing/aWatchPartyStateWith';
-import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
+import { vi } from "vitest";
+import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWith";
+import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
 
 /**
  * What a client holds of a party — or of none — that records what it was told, with Vitest's spies.

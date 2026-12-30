@@ -1,4 +1,4 @@
-import { luminanceOf } from '@ValenceCore/functions/luminanceOf';
+import { luminanceOf } from "@ValenceCore/functions/luminanceOf";
 
 /** The contrast ratio between two colours, from 1 for the same colour to 21 for black on white. */
 const contrast = (a: string, b: string) => {

@@ -1,46 +1,46 @@
-import { act, screen, waitFor } from '@testing-library/react';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { HrefOf } from '@ValenceScreens/navigation/HrefOf';
-import { RailCard } from './RailCard';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { aLibrary } from '@ValenceClient/testing/aLibrary';
-import { aLinkedServerFace } from '@ValenceClient/testing/aLinkedServerFace';
-import type * as FetchLibrary from '@ValenceClient/library/fetchLibrary';
+import { act, screen, waitFor } from "@testing-library/react";
+import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { HrefOf } from "@ValenceScreens/navigation/HrefOf";
+import { RailCard } from "./RailCard";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { aLibrary } from "@ValenceClient/testing/aLibrary";
+import { aLinkedServerFace } from "@ValenceClient/testing/aLinkedServerFace";
+import type * as FetchLibrary from "@ValenceClient/library/fetchLibrary";
 
-const DUMMY = aLinkedServerFace({ name: 'Dummy' });
+const DUMMY = aLinkedServerFace({ name: "Dummy" });
 
-vi.mock('@ValenceClient/library/fetchLibrary', async (importOriginal) => ({
+vi.mock("@ValenceClient/library/fetchLibrary", async (importOriginal) => ({
   ...(await importOriginal<typeof FetchLibrary>()),
   fetchLibraries: () =>
     Promise.resolve([
-      aLibrary({ id: '00000000-0000-4000-8000-000000000000' }),
-      aLibrary({ id: 'theirs', linkedServerId: DUMMY.id }),
-      aLibrary({ id: 'stranger', linkedServerId: '00000000-0000-4000-8000-00000000dead' }),
+      aLibrary({ id: "00000000-0000-4000-8000-000000000000" }),
+      aLibrary({ id: "theirs", linkedServerId: DUMMY.id }),
+      aLibrary({ id: "stranger", linkedServerId: "00000000-0000-4000-8000-00000000dead" }),
     ]),
 }));
 
-vi.mock('@ValenceClient/linking/fetchLinkedServerFaces', () => ({
+vi.mock("@ValenceClient/linking/fetchLinkedServerFaces", () => ({
   fetchLinkedServerFaces: () => Promise.resolve([DUMMY]),
 }));
 
-vi.mock('@ValenceClient/linking/fetchThisServerFace', () => ({
+vi.mock("@ValenceClient/linking/fetchThisServerFace", () => ({
   fetchThisServerFace: () =>
-    Promise.resolve({ name: 'Valence', colour: '#3a8ee8', pictureAt: null }),
+    Promise.resolve({ name: "Valence", colour: "#3a8ee8", pictureAt: null }),
 }));
 
 const MEDIA: MediaSummary = {
-  id: '9c858901-8a57-4791-81fe-4c455b099bc9',
-  libraryId: '00000000-0000-4000-8000-000000000000',
-  title: 'Parasite',
+  id: "9c858901-8a57-4791-81fe-4c455b099bc9",
+  libraryId: "00000000-0000-4000-8000-000000000000",
+  title: "Parasite",
   year: 2019,
   durationSeconds: 7920,
   width: 1920,
   height: 1080,
-  videoCodec: 'h264',
-  videoRange: 'SDR',
-  addedAt: '2026-01-01T00:00:00.000Z',
+  videoCodec: "h264",
+  videoRange: "SDR",
+  addedAt: "2026-01-01T00:00:00.000Z",
   hasPoster: true,
   hasBackdrop: true,
   hasLogo: false,
@@ -49,10 +49,10 @@ const MEDIA: MediaSummary = {
 
 const DETAIL = {
   ...MEDIA,
-  container: 'mkv',
+  container: "mkv",
   bitrateKbps: 12000,
-  audioStreams: [{ index: 1, codec: 'aac', channels: 2, language: 'kor', isAtmos: false }],
-  subtitleStreams: [{ index: 2, format: 'srt', language: 'eng', isForced: false }],
+  audioStreams: [{ index: 1, codec: "aac", channels: 2, language: "kor", isAtmos: false }],
+  subtitleStreams: [{ index: 2, format: "srt", language: "eng", isForced: false }],
   metadata: {
     hasPoster: true,
     hasBackdrop: true,
@@ -60,8 +60,8 @@ const DETAIL = {
     seriesId: null,
     seriesTitle: null,
     rating: 8.5,
-    genres: ['Thriller', 'Drama'],
-    overview: 'A family talks its way into another one.',
+    genres: ["Thriller", "Drama"],
+    overview: "A family talks its way into another one.",
   },
 };
 
@@ -71,7 +71,7 @@ const DETAIL = {
 const pointerEvent = (kind: string, pointerType: string): Event => {
   const event = new MouseEvent(kind, { bubbles: true });
 
-  Object.defineProperty(event, 'pointerType', { value: pointerType });
+  Object.defineProperty(event, "pointerType", { value: pointerType });
 
   return event;
 };
@@ -80,7 +80,7 @@ const pointerEvent = (kind: string, pointerType: string): Event => {
  * The address a request was made to, whichever shape fetch was handed.
  */
 const urlOf = (input: RequestInfo | URL): string => {
-  if (typeof input === 'string') {
+  if (typeof input === "string") {
     return input;
   }
 
@@ -90,9 +90,9 @@ const urlOf = (input: RequestInfo | URL): string => {
 /**
  * A mouse resting on the card, which is the only thing that opens it.
  */
-const restOn = async (element: Element, pointerType = 'mouse') => {
+const restOn = async (element: Element, pointerType = "mouse") => {
   await act(async () => {
-    element.dispatchEvent(pointerEvent('pointerover', pointerType));
+    element.dispatchEvent(pointerEvent("pointerover", pointerType));
     await Promise.resolve();
   });
 
@@ -106,10 +106,10 @@ const restOn = async (element: Element, pointerType = 'mouse') => {
  * Measures the card as a browser would lay it out: the card itself, and its picture within it.
  */
 const shapedAs = (card: { width: number; height: number }, pictureHeight: number) => {
-  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function measure(
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function measure(
     this: Element,
   ) {
-    return (this.getAttribute('class') ?? '').includes('aspect-')
+    return (this.getAttribute("class") ?? "").includes("aspect-")
       ? new DOMRect(100, 100, card.width, pictureHeight)
       : new DOMRect(100, 100, card.width, card.height);
   });
@@ -130,7 +130,7 @@ const cardHolder = (container: HTMLElement): Element => {
   const holder = container.firstElementChild;
 
   if (holder === null) {
-    throw new Error('The card drew nothing.');
+    throw new Error("The card drew nothing.");
   }
 
   return holder;
@@ -139,24 +139,24 @@ const cardHolder = (container: HTMLElement): Element => {
 beforeEach(() => {
   vi.useFakeTimers({ shouldAdvanceTime: true });
 
-  vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(
     new DOMRect(100, 100, 240, 135),
   );
 
-  Object.defineProperty(HTMLMediaElement.prototype, 'play', {
+  Object.defineProperty(HTMLMediaElement.prototype, "play", {
     configurable: true,
     value: vi.fn().mockResolvedValue(undefined),
   });
 
   vi.stubGlobal(
-    'fetch',
+    "fetch",
     vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve(DETAIL) }),
   );
 
   vi.stubGlobal(
-    'matchMedia',
+    "matchMedia",
     vi.fn().mockImplementation((query: string) => ({
-      matches: query.includes('hover'),
+      matches: query.includes("hover"),
       media: query,
       addEventListener: vi.fn(),
       removeEventListener: vi.fn(),
@@ -174,90 +174,90 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('RailCard', () => {
-  it('is a link to its page inside the shell, so it can be opened in a new tab', () => {
+describe("RailCard", () => {
+  it("is a link to its page inside the shell, so it can be opened in a new tab", () => {
     renderInAnAddress(
       <HrefOf.Provider value={(change) => `/home?inspecting=${String(change.inspecting)}`}>
         <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />
       </HrefOf.Provider>,
     );
 
-    expect(screen.getByRole('link', { name: /Parasite/ })).toHaveAttribute(
-      'href',
+    expect(screen.getByRole("link", { name: /Parasite/ })).toHaveAttribute(
+      "href",
       `/home?inspecting=${MEDIA.id}`,
     );
   });
 
-  it('draws the item it stands for', () => {
+  it("draws the item it stands for", () => {
     renderInAnAddress(<RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />);
 
-    expect(screen.getByText('Parasite')).toBeInTheDocument();
+    expect(screen.getByText("Parasite")).toBeInTheDocument();
   });
 
-  it('marks this server beside a linked one where both have the title', async () => {
+  it("marks this server beside a linked one where both have the title", async () => {
     renderInAnAddress(
       <RailCard
         media={MEDIA}
-        copies={[{ ...MEDIA, id: 'their-copy', libraryId: 'theirs' }]}
+        copies={[{ ...MEDIA, id: "their-copy", libraryId: "theirs" }]}
         onPlay={vi.fn()}
         onInspect={vi.fn()}
       />,
     );
 
-    expect(await screen.findByRole('img', { name: 'From Valence' })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'From Dummy' })).toBeInTheDocument();
+    expect(await screen.findByRole("img", { name: "From Valence" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "From Dummy" })).toBeInTheDocument();
   });
 
-  it('marks nothing on a title only this server has', async () => {
+  it("marks nothing on a title only this server has", async () => {
     renderInAnAddress(<RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />);
     await flush();
 
-    expect(screen.queryByRole('img', { name: /From / })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: /From / })).not.toBeInTheDocument();
   });
 
-  it('never takes a linked library whose server it cannot name for this server’s own', async () => {
+  it("never takes a linked library whose server it cannot name for this server’s own", async () => {
     renderInAnAddress(
       <RailCard
-        media={{ ...MEDIA, libraryId: 'stranger' }}
-        copies={[{ ...MEDIA, id: 'their-copy', libraryId: 'theirs' }]}
+        media={{ ...MEDIA, libraryId: "stranger" }}
+        copies={[{ ...MEDIA, id: "their-copy", libraryId: "theirs" }]}
         onPlay={vi.fn()}
         onInspect={vi.fn()}
       />,
     );
 
-    expect(await screen.findByRole('img', { name: 'From Dummy' })).toBeInTheDocument();
-    expect(screen.queryByRole('img', { name: 'From Valence' })).not.toBeInTheDocument();
+    expect(await screen.findByRole("img", { name: "From Dummy" })).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "From Valence" })).not.toBeInTheDocument();
   });
 
-  it('marks only the linked server on a title only it has', async () => {
+  it("marks only the linked server on a title only it has", async () => {
     renderInAnAddress(
-      <RailCard media={{ ...MEDIA, libraryId: 'theirs' }} onPlay={vi.fn()} onInspect={vi.fn()} />,
+      <RailCard media={{ ...MEDIA, libraryId: "theirs" }} onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
 
-    expect(await screen.findByRole('img', { name: 'From Dummy' })).toBeInTheDocument();
-    expect(screen.queryByRole('img', { name: 'From Valence' })).not.toBeInTheDocument();
+    expect(await screen.findByRole("img", { name: "From Dummy" })).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "From Valence" })).not.toBeInTheDocument();
   });
 
-  it('says how many episodes of a programme are left to watch, and nothing for none', () => {
+  it("says how many episodes of a programme are left to watch, and nothing for none", () => {
     const { rerender } = renderInAnAddress(
       <RailCard media={MEDIA} isSeries unwatchedCount={4} onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
 
-    expect(screen.getByRole('img', { name: '4 episodes left' })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "4 episodes left" })).toBeInTheDocument();
 
     rerender(
       <RailCard media={MEDIA} isSeries unwatchedCount={0} onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
 
-    expect(screen.queryByRole('img', { name: /left/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: /left/ })).not.toBeInTheDocument();
   });
 
-  it('ticks a programme only once every season that has aired is watched, not its first alone', async () => {
-    const episode = { ...MEDIA, seriesTitle: 'Severance', seasonNumber: 1, episodeNumber: 1 };
+  it("ticks a programme only once every season that has aired is watched, not its first alone", async () => {
+    const episode = { ...MEDIA, seriesTitle: "Severance", seasonNumber: 1, episodeNumber: 1 };
     const show = (secondAirsOn: string) => ({
-      id: 'severance',
+      id: "severance",
       libraryId: MEDIA.libraryId,
-      title: 'Severance',
+      title: "Severance",
       seasonCount: 1,
       episodeCount: 1,
       latestAddedAt: MEDIA.addedAt,
@@ -267,22 +267,22 @@ describe('RailCard', () => {
         {
           seasonNumber: 1,
           episodeCount: 1,
-          episodes: [{ episodeNumber: 1, title: 'One', airDate: '2022-02-18' }],
+          episodes: [{ episodeNumber: 1, title: "One", airDate: "2022-02-18" }],
         },
         {
           seasonNumber: 2,
           episodeCount: 1,
-          episodes: [{ episodeNumber: 1, title: 'Two', airDate: secondAirsOn }],
+          episodes: [{ episodeNumber: 1, title: "Two", airDate: secondAirsOn }],
         },
       ],
     });
 
     vi.stubGlobal(
-      'fetch',
+      "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
         status: 200,
-        json: () => Promise.resolve(show('2025-01-17')),
+        json: () => Promise.resolve(show("2025-01-17")),
       }),
     );
 
@@ -299,15 +299,15 @@ describe('RailCard', () => {
 
     await flush();
 
-    expect(screen.queryByRole('img', { name: 'Watched' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "Watched" })).not.toBeInTheDocument();
 
     unmount();
     vi.stubGlobal(
-      'fetch',
+      "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
         status: 200,
-        json: () => Promise.resolve(show('2099-01-01')),
+        json: () => Promise.resolve(show("2099-01-01")),
       }),
     );
 
@@ -315,10 +315,10 @@ describe('RailCard', () => {
       <RailCard media={episode} isSeries unwatchedCount={0} onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
 
-    expect(await screen.findByRole('img', { name: 'Watched' })).toBeInTheDocument();
+    expect(await screen.findByRole("img", { name: "Watched" })).toBeInTheDocument();
   });
 
-  it('never ticks a programme for the episode that stands for it', () => {
+  it("never ticks a programme for the episode that stands for it", () => {
     renderInAnAddress(
       <RailCard
         media={MEDIA}
@@ -330,10 +330,10 @@ describe('RailCard', () => {
       />,
     );
 
-    expect(screen.queryByRole('img', { name: 'Watched' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "Watched" })).not.toBeInTheDocument();
   });
 
-  it('draws how far through the episode a programme stands for somebody is, where they are part way', () => {
+  it("draws how far through the episode a programme stands for somebody is, where they are part way", () => {
     renderInAnAddress(
       <RailCard
         media={MEDIA}
@@ -345,14 +345,14 @@ describe('RailCard', () => {
       />,
     );
 
-    expect(screen.getByRole('progressbar', { name: 'Watched' })).toHaveAttribute(
-      'aria-valuenow',
-      '40',
+    expect(screen.getByRole("progressbar", { name: "Watched" })).toHaveAttribute(
+      "aria-valuenow",
+      "40",
     );
-    expect(screen.queryByRole('img', { name: 'Watched' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: "Watched" })).not.toBeInTheDocument();
   });
 
-  it('reads nothing aloud in writing over the clip, since a preview carries no subtitles', async () => {
+  it("reads nothing aloud in writing over the clip, since a preview carries no subtitles", async () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
@@ -363,65 +363,65 @@ describe('RailCard', () => {
       expect(fetch).toHaveBeenCalled();
     });
 
-    expect(vi.mocked(fetch).mock.calls.some(([url]) => urlOf(url).includes('/subtitles'))).toBe(
+    expect(vi.mocked(fetch).mock.calls.some(([url]) => urlOf(url).includes("/subtitles"))).toBe(
       false,
     );
   });
 
-  it('opens the page when the card is chosen', async () => {
+  it("opens the page when the card is chosen", async () => {
     const onInspect = vi.fn();
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<RailCard media={MEDIA} onPlay={vi.fn()} onInspect={onInspect} />);
 
-    await actor.click(screen.getByRole('button', { name: /Parasite/ }));
+    await actor.click(screen.getByRole("button", { name: /Parasite/ }));
 
     expect(onInspect).toHaveBeenCalledWith(MEDIA);
   });
 
-  it('does not open on the way past, only where a pointer rests', () => {
+  it("does not open on the way past, only where a pointer rests", () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
 
     act(() => {
-      cardHolder(container).dispatchEvent(pointerEvent('pointerover', 'mouse'));
+      cardHolder(container).dispatchEvent(pointerEvent("pointerover", "mouse"));
     });
 
-    expect(screen.queryByRole('button', { name: 'More about Parasite' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "More about Parasite" })).not.toBeInTheDocument();
   });
 
-  it('opens once a pointer has rested on it', async () => {
+  it("opens once a pointer has rested on it", async () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
 
     await restOn(cardHolder(container));
 
-    expect(screen.getByRole('button', { name: 'More about Parasite' })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "More about Parasite" })).toBeInTheDocument();
   });
 
-  it('does not open for a finger, which has nowhere to rest', async () => {
+  it("does not open for a finger, which has nowhere to rest", async () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
 
-    await restOn(cardHolder(container), 'touch');
+    await restOn(cardHolder(container), "touch");
 
-    expect(screen.queryByRole('button', { name: 'More about Parasite' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "More about Parasite" })).not.toBeInTheDocument();
   });
 
-  it('does not open inside a dialog, where it would be drawn under the dialog', async () => {
+  it("does not open inside a dialog, where it would be drawn under the dialog", async () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} growsOnHover={false} />,
     );
 
     await restOn(cardHolder(container));
 
-    expect(screen.queryByRole('button', { name: 'More about Parasite' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "More about Parasite" })).not.toBeInTheDocument();
   });
 
-  it('reads the rest of what is known about the item once it is open', async () => {
+  it("reads the rest of what is known about the item once it is open", async () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
@@ -429,10 +429,10 @@ describe('RailCard', () => {
     await restOn(cardHolder(container));
     await flush();
 
-    expect(await screen.findByText('A family talks its way into another one.')).toBeInTheDocument();
+    expect(await screen.findByText("A family talks its way into another one.")).toBeInTheDocument();
   });
 
-  it('names the genres, up to the number worth naming', async () => {
+  it("names the genres, up to the number worth naming", async () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
@@ -440,10 +440,10 @@ describe('RailCard', () => {
     await restOn(cardHolder(container));
     await flush();
 
-    expect(await screen.findByText('Thriller')).toBeInTheDocument();
+    expect(await screen.findByText("Thriller")).toBeInTheDocument();
   });
 
-  it('opens the page from anywhere on the open card, not from a small button', async () => {
+  it("opens the page from anywhere on the open card, not from a small button", async () => {
     const onInspect = vi.fn();
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const { container } = renderInAnAddress(
@@ -451,12 +451,12 @@ describe('RailCard', () => {
     );
 
     await restOn(cardHolder(container));
-    await actor.click(screen.getByRole('button', { name: 'More about Parasite' }));
+    await actor.click(screen.getByRole("button", { name: "More about Parasite" }));
 
     expect(onInspect).toHaveBeenCalledWith(MEDIA);
   });
 
-  it('plays from the open card without also opening the page behind it', async () => {
+  it("plays from the open card without also opening the page behind it", async () => {
     const onPlay = vi.fn();
     const onInspect = vi.fn();
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
@@ -465,13 +465,13 @@ describe('RailCard', () => {
     );
 
     await restOn(cardHolder(container));
-    await actor.click(screen.getByRole('button', { name: 'Play' }));
+    await actor.click(screen.getByRole("button", { name: "Play" }));
 
     expect(onPlay).toHaveBeenCalledWith(MEDIA, 0);
     expect(onInspect).not.toHaveBeenCalled();
   });
 
-  it('offers to resume where somebody left it', async () => {
+  it("offers to resume where somebody left it", async () => {
     const onPlay = vi.fn();
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const { container } = renderInAnAddress(
@@ -485,12 +485,12 @@ describe('RailCard', () => {
     );
 
     await restOn(cardHolder(container));
-    await actor.click(screen.getByRole('button', { name: /Resume from/ }));
+    await actor.click(screen.getByRole("button", { name: /Resume from/ }));
 
     expect(onPlay).toHaveBeenCalledWith(MEDIA, 2103);
   });
 
-  it('closes when the pointer leaves', async () => {
+  it("closes when the pointer leaves", async () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
@@ -499,19 +499,19 @@ describe('RailCard', () => {
 
     await act(async () => {
       screen
-        .getByRole('button', { name: 'More about Parasite' })
-        .parentElement?.dispatchEvent(pointerEvent('pointerout', 'mouse'));
+        .getByRole("button", { name: "More about Parasite" })
+        .parentElement?.dispatchEvent(pointerEvent("pointerout", "mouse"));
       await Promise.resolve();
     });
 
     await waitFor(() => {
-      expect(screen.queryByRole('button', { name: 'More about Parasite' })).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "More about Parasite" })).not.toBeInTheDocument();
     });
   });
 });
 
-describe('a card drawn as its picture alone', () => {
-  it('rests as the picture with what is new about it said aloud, not a name beneath', () => {
+describe("a card drawn as its picture alone", () => {
+  it("rests as the picture with what is new about it said aloud, not a name beneath", () => {
     renderInAnAddress(
       <RailCard
         media={MEDIA}
@@ -522,24 +522,24 @@ describe('a card drawn as its picture alone', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: 'Parasite, Recently added' })).toBeInTheDocument();
-    expect(screen.getByText('Recently added')).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Parasite, Recently added" })).toBeInTheDocument();
+    expect(screen.getByText("Recently added")).toBeInTheDocument();
   });
 
-  it('opens the page when the picture is chosen', async () => {
+  it("opens the page when the picture is chosen", async () => {
     const onInspect = vi.fn();
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
 
     renderInAnAddress(<RailCard media={MEDIA} look="art" onPlay={vi.fn()} onInspect={onInspect} />);
 
-    await actor.click(screen.getByRole('button', { name: 'Parasite' }));
+    await actor.click(screen.getByRole("button", { name: "Parasite" }));
 
     expect(onInspect).toHaveBeenCalledWith(MEDIA);
   });
 });
 
-describe('what the open card offers besides playing', () => {
-  it('folds everything else into a menu where there is more than one thing', async () => {
+describe("what the open card offers besides playing", () => {
+  it("folds everything else into a menu where there is more than one thing", async () => {
     const onHide = vi.fn();
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const { container } = renderInAnAddress(
@@ -554,13 +554,13 @@ describe('what the open card offers besides playing', () => {
     );
 
     await restOn(cardHolder(container));
-    await actor.click(screen.getByRole('button', { name: 'More options for Parasite' }));
-    await actor.click(await screen.findByRole('menuitem', { name: 'Hide' }));
+    await actor.click(screen.getByRole("button", { name: "More options for Parasite" }));
+    await actor.click(await screen.findByRole("menuitem", { name: "Hide" }));
 
     expect(onHide).toHaveBeenCalledWith(MEDIA);
   });
 
-  it('offers to take it off continue watching, and closes once chosen', async () => {
+  it("offers to take it off continue watching, and closes once chosen", async () => {
     const onDismiss = vi.fn();
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const { container } = renderInAnAddress(
@@ -568,17 +568,17 @@ describe('what the open card offers besides playing', () => {
     );
 
     await restOn(cardHolder(container));
-    await actor.click(screen.getByRole('button', { name: 'Remove from Continue watching' }));
+    await actor.click(screen.getByRole("button", { name: "Remove from Continue watching" }));
 
     expect(onDismiss).toHaveBeenCalledWith(MEDIA);
     await waitFor(() => {
       expect(
-        screen.queryByRole('button', { name: 'Remove from Continue watching' }),
+        screen.queryByRole("button", { name: "Remove from Continue watching" }),
       ).not.toBeInTheDocument();
     });
   });
 
-  it('offers nothing of the kind on a card that is not on continue watching', async () => {
+  it("offers nothing of the kind on a card that is not on continue watching", async () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} onToggleKept={vi.fn()} />,
     );
@@ -586,11 +586,11 @@ describe('what the open card offers besides playing', () => {
     await restOn(cardHolder(container));
 
     expect(
-      screen.queryByRole('button', { name: 'Remove from Continue watching' }),
+      screen.queryByRole("button", { name: "Remove from Continue watching" }),
     ).not.toBeInTheDocument();
   });
 
-  it('keeps a single thing beside the play button, with no menu for it', async () => {
+  it("keeps a single thing beside the play button, with no menu for it", async () => {
     const onToggleKept = vi.fn();
     const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const { container } = renderInAnAddress(
@@ -600,26 +600,26 @@ describe('what the open card offers besides playing', () => {
     await restOn(cardHolder(container));
 
     expect(
-      screen.queryByRole('button', { name: 'More options for Parasite' }),
+      screen.queryByRole("button", { name: "More options for Parasite" }),
     ).not.toBeInTheDocument();
 
-    await actor.click(screen.getByRole('button', { name: 'Add to favourites' }));
+    await actor.click(screen.getByRole("button", { name: "Add to favourites" }));
 
     expect(onToggleKept).toHaveBeenCalledWith(MEDIA);
   });
 });
 
-describe('what the resting card offers, for a keyboard or a finger', () => {
-  it('stands on the poster when asked to', () => {
+describe("what the resting card offers, for a keyboard or a finger", () => {
+  it("stands on the poster when asked to", () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} shape="poster" onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
 
-    expect(container.querySelector('img')).toHaveAttribute(
-      'src',
+    expect(container.querySelector("img")).toHaveAttribute(
+      "src",
       `/api/media/${MEDIA.id}/image/poster?size=small`,
     );
-    expect(container.querySelector('.aspect-\\[2\\/3\\]')).not.toBeNull();
+    expect(container.querySelector(".aspect-\\[2\\/3\\]")).not.toBeNull();
   });
 
   it("stands a card for a whole programme on the programme's poster, whatever shape was asked", () => {
@@ -627,48 +627,48 @@ describe('what the resting card offers, for a keyboard or a finger', () => {
       <RailCard media={MEDIA} isSeries shape="wide" onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
 
-    expect(container.querySelector('img')).toHaveAttribute(
-      'src',
+    expect(container.querySelector("img")).toHaveAttribute(
+      "src",
       `/api/media/${MEDIA.id}/image/poster?size=small`,
     );
-    expect(container.querySelector('.aspect-video')).toBeNull();
+    expect(container.querySelector(".aspect-video")).toBeNull();
   });
 
-  it('lies flat on the backdrop unless asked otherwise', () => {
+  it("lies flat on the backdrop unless asked otherwise", () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} />,
     );
 
-    expect(container.querySelector('img')).toHaveAttribute(
-      'src',
+    expect(container.querySelector("img")).toHaveAttribute(
+      "src",
       `/api/media/${MEDIA.id}/image/backdrop?size=medium`,
     );
-    expect(container.querySelector('.aspect-video')).not.toBeNull();
+    expect(container.querySelector(".aspect-video")).not.toBeNull();
   });
 
-  it('asks for the middle-sized backdrop where it is drawn larger than a rail draws it', () => {
+  it("asks for the middle-sized backdrop where it is drawn larger than a rail draws it", () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} onPlay={vi.fn()} onInspect={vi.fn()} drawsLarge />,
     );
 
-    expect(container.querySelector('img')).toHaveAttribute(
-      'src',
+    expect(container.querySelector("img")).toHaveAttribute(
+      "src",
       `/api/media/${MEDIA.id}/image/backdrop?size=medium`,
     );
   });
 
-  it('asks for the middle-sized poster where it stands upright larger than a rail draws it', () => {
+  it("asks for the middle-sized poster where it stands upright larger than a rail draws it", () => {
     const { container } = renderInAnAddress(
       <RailCard media={MEDIA} shape="poster" onPlay={vi.fn()} onInspect={vi.fn()} drawsLarge />,
     );
 
-    expect(container.querySelector('img')).toHaveAttribute(
-      'src',
+    expect(container.querySelector("img")).toHaveAttribute(
+      "src",
       `/api/media/${MEDIA.id}/image/poster?size=medium`,
     );
   });
 
-  it('falls back to the backdrop for something with no poster', () => {
+  it("falls back to the backdrop for something with no poster", () => {
     const { container } = renderInAnAddress(
       <RailCard
         media={{ ...MEDIA, hasPoster: false }}
@@ -678,13 +678,13 @@ describe('what the resting card offers, for a keyboard or a finger', () => {
       />,
     );
 
-    expect(container.querySelector('img')).toHaveAttribute(
-      'src',
+    expect(container.querySelector("img")).toHaveAttribute(
+      "src",
       `/api/media/${MEDIA.id}/image/backdrop?size=medium`,
     );
   });
 
-  it('opens its preview wide enough to watch, however narrow the poster', async () => {
+  it("opens its preview wide enough to watch, however narrow the poster", async () => {
     shapedAs({ width: 120, height: 220 }, 180);
 
     const { container } = renderInAnAddress(
@@ -693,12 +693,12 @@ describe('what the resting card offers, for a keyboard or a finger', () => {
 
     await restOn(cardHolder(container));
 
-    const panel = screen.getByRole('button', { name: 'More about Parasite' }).parentElement;
+    const panel = screen.getByRole("button", { name: "More about Parasite" }).parentElement;
 
-    expect(panel?.style.width).toBe('412px');
+    expect(panel?.style.width).toBe("412px");
   });
 
-  it('opens a wide card no narrower than a preview can be watched at, either', async () => {
+  it("opens a wide card no narrower than a preview can be watched at, either", async () => {
     shapedAs({ width: 200, height: 150 }, 112);
 
     const { container } = renderInAnAddress(
@@ -707,8 +707,8 @@ describe('what the resting card offers, for a keyboard or a finger', () => {
 
     await restOn(cardHolder(container));
 
-    const panel = screen.getByRole('button', { name: 'More about Parasite' }).parentElement;
+    const panel = screen.getByRole("button", { name: "More about Parasite" }).parentElement;
 
-    expect(panel?.style.width).toBe('412px');
+    expect(panel?.style.width).toBe("412px");
   });
 });

@@ -1,5 +1,5 @@
-import type { SegmentKind } from '@ValenceContracts/schemas/MediaSegment';
-import { CREDITS_BOUNDS, INTRO_BOUNDS } from './SegmentProvider';
+import type { SegmentKind } from "@ValenceContracts/schemas/MediaSegment";
+import { CREDITS_BOUNDS, INTRO_BOUNDS } from "./SegmentProvider";
 
 const SEPARATORS = /\s*[:|/–—]\s*|\s+-\s+/u;
 
@@ -18,12 +18,12 @@ const WAYS_TO_PLAY = String.raw`(?: (?:song|theme|theme song|music|sequence|cred
 
 const INTRO_NAME = new RegExp(
   String.raw`^(?:(?:intro|opening|op|vorspann|apertura|abertura|sigla iniziale|オープニング|片头|片頭|오프닝|заставка)${WAYS_TO_PLAY}|(?:main|opening) titles?(?: sequence)?|title sequence|theme (?:song|tune|music)|generique (?:de debut|d ouverture)|creditos (?:iniciales|de apertura)|sigla di apertura|titoli di testa|片头曲|片頭曲|начальные титры)$`,
-  'u',
+  "u",
 );
 
 const CREDITS_NAME = new RegExp(
   String.raw`^(?:(?:ending|ed|outro|abspann|エンディング|片尾|엔딩)${WAYS_TO_PLAY}|(?:end|closing|final) (?:credits?|titles|credits? roll)|credits? roll|endcards|generique de fin|creditos (?:finales|de cierre)|sigla (?:finale|di chiusura)|titoli di coda|片尾曲|финальные титры|aftiteling|napisy koncowe)$`,
-  'u',
+  "u",
 );
 
 const EITHER_END = /^(?:credits?|titles|generique|creditos|sigla|титры)$/u;
@@ -34,7 +34,7 @@ const RECAP_NAME =
 const PREVIEW_NAME =
   /^(?:preview|pv|sneak peek|coming (?:up|soon)|next (?:time|on|episode)(?: .+)?|teaser|trailer|次回予告|予告|下集预告)$/u;
 
-type Heard = SegmentKind | 'eitherEnd';
+type Heard = SegmentKind | "eitherEnd";
 
 /**
  * Reads one part of a chapter's name, with its numbering, punctuation and accents taken off, as what
@@ -45,32 +45,32 @@ type Heard = SegmentKind | 'eitherEnd';
  */
 const heardIn = (part: string): Heard | null => {
   const bare = part
-    .normalize('NFKD')
-    .replace(LATIN_MARKS, '')
-    .normalize('NFC')
-    .replace(PUNCTUATION, ' ')
+    .normalize("NFKD")
+    .replace(LATIN_MARKS, "")
+    .normalize("NFC")
+    .replace(PUNCTUATION, " ")
     .trim()
-    .replace(NUMBERED_START, '')
-    .replace(NUMBERED_END, '$1')
+    .replace(NUMBERED_START, "")
+    .replace(NUMBERED_END, "$1")
     .trim();
 
   if (INTRO_NAME.test(bare)) {
-    return 'intro';
+    return "intro";
   }
 
   if (CREDITS_NAME.test(bare)) {
-    return 'credits';
+    return "credits";
   }
 
   if (EITHER_END.test(bare)) {
-    return 'eitherEnd';
+    return "eitherEnd";
   }
 
   if (RECAP_NAME.test(bare)) {
-    return 'recap';
+    return "recap";
   }
 
-  return PREVIEW_NAME.test(bare) ? 'preview' : null;
+  return PREVIEW_NAME.test(bare) ? "preview" : null;
 };
 
 /**
@@ -90,22 +90,22 @@ const kindOfChapter = (
 ): SegmentKind | null => {
   const isEarly = startSeconds <= durationSeconds * INTRO_BOUNDS.maxStartFraction;
   const isLate = startSeconds >= durationSeconds * CREDITS_BOUNDS.minStartFraction;
-  const heard = (title ?? '')
+  const heard = (title ?? "")
     .toLowerCase()
-    .replace(BRACKETS, ' : ')
+    .replace(BRACKETS, " : ")
     .split(SEPARATORS)
     .flatMap((part) => {
       const one = heardIn(part);
 
-      if (one === 'eitherEnd') {
-        return isEarly ? ['intro' as const] : isLate ? ['credits' as const] : [];
+      if (one === "eitherEnd") {
+        return isEarly ? ["intro" as const] : isLate ? ["credits" as const] : [];
       }
 
       return one === null ? [] : [one];
     });
   const wanted: readonly SegmentKind[] = isEarly
-    ? ['intro', 'recap', 'credits', 'preview']
-    : ['credits', 'preview', 'intro', 'recap'];
+    ? ["intro", "recap", "credits", "preview"]
+    : ["credits", "preview", "intro", "recap"];
 
   return wanted.find((kind) => heard.includes(kind)) ?? null;
 };

@@ -1,10 +1,10 @@
-import type { Direction } from '@ValenceTv/focus/Direction';
+import type { Direction } from "@ValenceTv/focus/Direction";
 
 const DIRECTIONS: Record<string, Direction> = {
-  ArrowUp: 'up',
-  ArrowDown: 'down',
-  ArrowLeft: 'left',
-  ArrowRight: 'right',
+  ArrowUp: "up",
+  ArrowDown: "down",
+  ArrowLeft: "left",
+  ArrowRight: "right",
 };
 
 /**

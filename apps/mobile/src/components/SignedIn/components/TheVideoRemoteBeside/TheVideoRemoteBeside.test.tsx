@@ -1,10 +1,10 @@
-import { fireEvent, render } from '@testing-library/react-native';
-import { AVideoRemoteBar } from '@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar';
-import { holdAWindowOf } from '@ValenceMobile/testing/holdAWindowOf';
-import { theDrawnRoot } from '@ValenceMobile/testing/theDrawnRoot';
-import { TheVideoRemoteBeside } from './TheVideoRemoteBeside';
+import { fireEvent, render } from "@testing-library/react-native";
+import { AVideoRemoteBar } from "@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar";
+import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
+import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
+import { TheVideoRemoteBeside } from "./TheVideoRemoteBeside";
 
-jest.mock('@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar', () => ({
+jest.mock("@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar", () => ({
   AVideoRemoteBar: jest.fn(() => null),
 }));
 
@@ -19,26 +19,26 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe('TheVideoRemoteBeside', () => {
-  it('sits across the tabs from the player, as wide as it is', async () => {
+describe("TheVideoRemoteBeside", () => {
+  it("sits across the tabs from the player, as wide as it is", async () => {
     await render(<TheVideoRemoteBeside beside={BESIDE} onOpen={jest.fn()} />);
 
     expect(theDrawnRoot()).toHaveStyle({ left: 1194 - 40 - 320, width: 320 });
   });
 
-  it('sits level with the tabs once it knows how tall it is', async () => {
+  it("sits level with the tabs once it knows how tall it is", async () => {
     await render(<TheVideoRemoteBeside beside={BESIDE} onOpen={jest.fn()} />);
 
     expect(theDrawnRoot()).toHaveStyle({ bottom: 50 });
 
-    await fireEvent(theDrawnRoot(), 'layout', {
+    await fireEvent(theDrawnRoot(), "layout", {
       nativeEvent: { layout: { x: 0, y: 0, width: 320, height: 60 } },
     });
 
     expect(theDrawnRoot()).toHaveStyle({ bottom: 20 });
   });
 
-  it('draws the whole remote bar, beside the tabs, opening the remote', async () => {
+  it("draws the whole remote bar, beside the tabs, opening the remote", async () => {
     const onOpen = jest.fn();
 
     await render(<TheVideoRemoteBeside beside={BESIDE} onOpen={onOpen} />);

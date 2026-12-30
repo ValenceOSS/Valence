@@ -1,11 +1,11 @@
-import { AUDIO_FILE_EXTENSIONS } from '@ValenceContracts/constants/AUDIO_FILE_EXTENSIONS';
-import { VIDEO_FILE_EXTENSIONS } from '@ValenceContracts/constants/VIDEO_FILE_EXTENSIONS';
-import { extname, isAbsolute, join, normalize, resolve, sep } from 'node:path';
-import { AUDIO_RECIPES } from './audioClipArguments';
+import { AUDIO_FILE_EXTENSIONS } from "@ValenceContracts/constants/AUDIO_FILE_EXTENSIONS";
+import { VIDEO_FILE_EXTENSIONS } from "@ValenceContracts/constants/VIDEO_FILE_EXTENSIONS";
+import { extname, isAbsolute, join, normalize, resolve, sep } from "node:path";
+import { AUDIO_RECIPES } from "./audioClipArguments";
 
 type LibraryFill =
   | {
-      kind: 'fill';
+      kind: "fill";
       root: string;
       files: string[];
       seconds: number;
@@ -13,7 +13,7 @@ type LibraryFill =
       tags: [string, string][];
       chapters: number;
     }
-  | { kind: 'refused'; message: string };
+  | { kind: "refused"; message: string };
 
 const DEFAULT_SECONDS = 2;
 
@@ -23,30 +23,30 @@ const DEFAULT_CHAPTERS = 5;
 
 const MOST_CHAPTERS = 99;
 
-const COVER_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp']);
+const COVER_EXTENSIONS = new Set(["jpg", "jpeg", "png", "webp"]);
 
-const MADE = new Set([...VIDEO_FILE_EXTENSIONS, ...Object.keys(AUDIO_RECIPES), 'epub']);
+const MADE = new Set([...VIDEO_FILE_EXTENSIONS, ...Object.keys(AUDIO_RECIPES), "epub"]);
 
 const USAGE = [
-  'Usage: pnpm library:fill <library folder> <file> [<file> …] [options]',
-  '',
-  'Each file is a path inside the library folder, named as a real one would be. A shell range',
-  'names a run of episodes or tracks:',
-  '',
+  "Usage: pnpm library:fill <library folder> <file> [<file> …] [options]",
+  "",
+  "Each file is a path inside the library folder, named as a real one would be. A shell range",
+  "names a run of episodes or tracks:",
+  "",
   '  pnpm library:fill ~/Media/Anime "Some Show (1998)/Season 01/Some Show - S01E"{01..12}.mkv',
   '  pnpm library:fill ~/Media/Music "Some Band/Some Album (1999)/0"{1..9}" - Track.flac"',
   '  pnpm library:fill ~/Media/Books "An Author/A Book (1965)/A Book.epub"',
   '  pnpm library:fill ~/Media/Books "An Author/A Book {A Reader}/A Book.m4b"',
-  '',
-  'Music and spoken books are tagged from their path: the first folder is the artist or author,',
-  'the folder a file sits in is its album or book, and the file is its number and title.',
-  '',
-  'Options:',
-  '  --seconds <n>       How long each clip runs, from 1 to 10800. Two unless given.',
-  '  --cover <image>     The picture an album or book is given, in place of a plain colour.',
-  '  --tag <key=value>   Another tag for every audio file made, such as a MusicBrainz id.',
-  '  --chapters <n>      How many chapters an .m4b is marked with. Five unless given.',
-].join('\n');
+  "",
+  "Music and spoken books are tagged from their path: the first folder is the artist or author,",
+  "the folder a file sits in is its album or book, and the file is its number and title.",
+  "",
+  "Options:",
+  "  --seconds <n>       How long each clip runs, from 1 to 10800. Two unless given.",
+  "  --cover <image>     The picture an album or book is given, in place of a plain colour.",
+  "  --tag <key=value>   Another tag for every audio file made, such as a MusicBrainz id.",
+  "  --chapters <n>      How many chapters an .m4b is marked with. Five unless given.",
+].join("\n");
 
 /**
  * Reads a whole number option's value, written in plain digits, refusing anything else.
@@ -87,51 +87,51 @@ const fillArguments = (argv: readonly string[], cwd: string): LibraryFill => {
   let cover: string | null = null;
 
   for (let at = 0; at < argv.length; at += 1) {
-    const argument = argv[at] ?? '';
+    const argument = argv[at] ?? "";
     const value = argv[at + 1];
 
-    if (argument === '--help' || argument === '-h') {
-      return { kind: 'refused', message: USAGE };
+    if (argument === "--help" || argument === "-h") {
+      return { kind: "refused", message: USAGE };
     }
 
-    if (argument === '--seconds' || argument === '--chapters') {
+    if (argument === "--seconds" || argument === "--chapters") {
       const read =
-        argument === '--seconds'
+        argument === "--seconds"
           ? wholeNumber(argument, value, LONGEST_SECONDS)
           : wholeNumber(argument, value, MOST_CHAPTERS);
 
-      if (typeof read !== 'number') {
-        return { kind: 'refused', message: read.message };
+      if (typeof read !== "number") {
+        return { kind: "refused", message: read.message };
       }
 
-      if (argument === '--seconds') {
+      if (argument === "--seconds") {
         seconds = read;
       } else {
         chapters = read;
       }
 
       at += 1;
-    } else if (argument === '--cover') {
+    } else if (argument === "--cover") {
       if (value === undefined || !COVER_EXTENSIONS.has(extname(value).slice(1).toLowerCase())) {
         return {
-          kind: 'refused',
-          message: `--cover takes a picture: one of ${[...COVER_EXTENSIONS].join(', ')}.`,
+          kind: "refused",
+          message: `--cover takes a picture: one of ${[...COVER_EXTENSIONS].join(", ")}.`,
         };
       }
 
       cover = resolve(cwd, value);
       at += 1;
-    } else if (argument === '--tag') {
-      const split = value?.indexOf('=') ?? -1;
+    } else if (argument === "--tag") {
+      const split = value?.indexOf("=") ?? -1;
 
       if (value === undefined || split < 1) {
-        return { kind: 'refused', message: '--tag takes a key and a value: --tag key=value.' };
+        return { kind: "refused", message: "--tag takes a key and a value: --tag key=value." };
       }
 
       tags.push([value.slice(0, split), value.slice(split + 1)]);
       at += 1;
-    } else if (argument.startsWith('-')) {
-      return { kind: 'refused', message: `${argument} is not an option.\n\n${USAGE}` };
+    } else if (argument.startsWith("-")) {
+      return { kind: "refused", message: `${argument} is not an option.\n\n${USAGE}` };
     } else {
       positional.push(argument);
     }
@@ -140,7 +140,7 @@ const fillArguments = (argv: readonly string[], cwd: string): LibraryFill => {
   const [folder, ...named] = positional;
 
   if (folder === undefined || named.length === 0) {
-    return { kind: 'refused', message: USAGE };
+    return { kind: "refused", message: USAGE };
   }
 
   const root = resolve(cwd, folder);
@@ -149,9 +149,9 @@ const fillArguments = (argv: readonly string[], cwd: string): LibraryFill => {
   for (const file of named) {
     const inside = normalize(file);
 
-    if (isAbsolute(file) || inside === '..' || inside.startsWith(`..${sep}`)) {
+    if (isAbsolute(file) || inside === ".." || inside.startsWith(`..${sep}`)) {
       return {
-        kind: 'refused',
+        kind: "refused",
         message: `${file} is not inside the library folder. Name it from the folder, not from /.`,
       };
     }
@@ -160,15 +160,15 @@ const fillArguments = (argv: readonly string[], cwd: string): LibraryFill => {
 
     if (AUDIO_FILE_EXTENSIONS.has(extension) && !MADE.has(extension)) {
       return {
-        kind: 'refused',
+        kind: "refused",
         message: `FFmpeg cannot write a .${extension} file, so there is no stand-in for ${file}.`,
       };
     }
 
     if (!MADE.has(extension)) {
       return {
-        kind: 'refused',
-        message: `${file} would be passed over by the scanner. Give it one of: ${[...MADE].join(', ')}.`,
+        kind: "refused",
+        message: `${file} would be passed over by the scanner. Give it one of: ${[...MADE].join(", ")}.`,
       };
     }
 
@@ -179,7 +179,7 @@ const fillArguments = (argv: readonly string[], cwd: string): LibraryFill => {
     }
   }
 
-  return { kind: 'fill', root, files, seconds, cover, tags, chapters };
+  return { kind: "fill", root, files, seconds, cover, tags, chapters };
 };
 
 export type { LibraryFill };

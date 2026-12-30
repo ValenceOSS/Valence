@@ -1,1 +1,1 @@
-export { jsonTextElements } from '#dialect/jsonTextElements';
+export { jsonTextElements } from "#dialect/jsonTextElements";

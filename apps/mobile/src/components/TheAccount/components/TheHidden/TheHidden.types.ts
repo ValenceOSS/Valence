@@ -1,4 +1,4 @@
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 type TheHiddenProps = {
   onOpen: (kind: LibraryKind) => void;

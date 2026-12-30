@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { MatchPreviewSchema } from '@ValenceContracts/schemas/TitleEdit';
-import type { MatchPreview } from '@ValenceContracts/schemas/TitleEdit';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { MatchPreviewSchema } from "@ValenceContracts/schemas/TitleEdit";
+import type { MatchPreview } from "@ValenceContracts/schemas/TitleEdit";
 
 /**
  * Compares a title, field by field, with the catalogue entry it is about to be matched to.
@@ -13,7 +13,7 @@ import type { MatchPreview } from '@ValenceContracts/schemas/TitleEdit';
 const fetchMatchPreview = (
   mediaId: string,
   externalId: string,
-  kind: 'tv' | 'movie',
+  kind: "tv" | "movie",
 ): Promise<MatchPreview> => {
   const query = `?${new URLSearchParams({ externalId, kind }).toString()}`;
 

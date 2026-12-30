@@ -1,18 +1,18 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { codeOf } from '@ValenceServer/logging/codeOf';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
-import { failuresWithin } from '@ValenceServer/logging/failuresWithin';
-import { TranscoderError } from '@ValenceServer/transcoder/TranscoderClient';
-import { UNREACHABLE_CODES } from '@ValenceServer/transcoder/UNREACHABLE_CODES';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { codeOf } from "@ValenceServer/logging/codeOf";
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
+import { failuresWithin } from "@ValenceServer/logging/failuresWithin";
+import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
+import { UNREACHABLE_CODES } from "@ValenceServer/transcoder/UNREACHABLE_CODES";
 
 const OUTSIDE_THE_ROOTS = 403;
 
 const TOO_SLOW_CODES: readonly string[] = [
-  'UND_ERR_HEADERS_TIMEOUT',
-  'UND_ERR_BODY_TIMEOUT',
-  'ETIMEDOUT',
+  "UND_ERR_HEADERS_TIMEOUT",
+  "UND_ERR_BODY_TIMEOUT",
+  "ETIMEDOUT",
 ];
 
 /**
@@ -27,20 +27,20 @@ const reasonOfMediaServiceFailure = (error: Error): Message => {
   for (const held of failuresWithin(error)) {
     if (held instanceof TranscoderError) {
       return held.status === OUTSIDE_THE_ROOTS
-        ? toMessage('server.transcoder.reasonOfMediaServiceFailure.outsideTheMediaRoots')
-        : toMessage('server.transcoder.reasonOfMediaServiceFailure.failed', {
+        ? toMessage("server.transcoder.reasonOfMediaServiceFailure.outsideTheMediaRoots")
+        : toMessage("server.transcoder.reasonOfMediaServiceFailure.failed", {
             detail: held.answer ?? held.message,
           });
     }
 
     const code = codeOf(held);
 
-    if (held.name === 'TimeoutError' || (code !== null && TOO_SLOW_CODES.includes(code))) {
-      return toMessage('server.transcoder.reasonOfMediaServiceFailure.tookTooLong');
+    if (held.name === "TimeoutError" || (code !== null && TOO_SLOW_CODES.includes(code))) {
+      return toMessage("server.transcoder.reasonOfMediaServiceFailure.tookTooLong");
     }
 
     if (code !== null && UNREACHABLE_CODES.includes(code)) {
-      return toMessage('server.transcoder.reasonOfMediaServiceFailure.unreachable');
+      return toMessage("server.transcoder.reasonOfMediaServiceFailure.unreachable");
     }
   }
 

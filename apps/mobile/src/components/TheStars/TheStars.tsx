@@ -1,19 +1,19 @@
-import { Star } from '@keyline-icons/react-native';
-import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { useRate } from '@ValenceClient/library/useRate';
-import { useStars } from '@ValenceClient/library/useStars';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { AWavingStar } from '@ValenceMobile/components/TheStars/components/AWavingStar/AWavingStar';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheStarsProps } from './TheStars.types';
-import { t } from '@ValenceI18n/t';
-import { STAR_LIT } from '@ValenceMobile/theme/STAR_LIT';
+import { Star } from "@keyline-icons/react-native";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { useRate } from "@ValenceClient/library/useRate";
+import { useStars } from "@ValenceClient/library/useStars";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { AWavingStar } from "@ValenceMobile/components/TheStars/components/AWavingStar/AWavingStar";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheStarsProps } from "./TheStars.types";
+import { t } from "@ValenceI18n/t";
+import { STAR_LIT } from "@ValenceMobile/theme/STAR_LIT";
 
 const OUT_OF = [1, 2, 3, 4, 5] as const;
 
@@ -26,24 +26,24 @@ const INLINE_STAR = 20;
 const WAVE_STEP = 70;
 
 const styles = StyleSheet.create({
-  average: { fontFamily: FONTS.sans.semibold, fontSize: 16, fontVariant: ['tabular-nums'] },
+  average: { fontFamily: FONTS.sans.semibold, fontSize: 16, fontVariant: ["tabular-nums"] },
   filled: {
     bottom: 0,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 2,
     left: 0,
-    overflow: 'hidden',
-    position: 'absolute',
+    overflow: "hidden",
+    position: "absolute",
     top: 0,
   },
   group: { gap: 10 },
-  household: { alignItems: 'center', flexDirection: 'row', gap: 8 },
+  household: { alignItems: "center", flexDirection: "row", gap: 8 },
   label: { fontFamily: FONTS.sans.semibold, fontSize: 19, letterSpacing: -0.2 },
   personal: { marginLeft: -3 },
-  row: { flexDirection: 'row', gap: 2 },
+  row: { flexDirection: "row", gap: 2 },
   star: { padding: 3 },
-  whole: { alignSelf: 'stretch', gap: 20 },
-  inline: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 20 },
+  whole: { alignSelf: "stretch", gap: 20 },
+  inline: { alignItems: "center", flexDirection: "row", flexWrap: "wrap", gap: 20 },
   count: { fontFamily: FONTS.sans.regular, fontSize: 14 },
 });
 
@@ -71,7 +71,7 @@ const TheStars = ({ subject, isInline = false }: TheStarsProps) => {
       <View style={styles.group}>
         {isInline ? null : (
           <Text style={[styles.label, { color: colours.text }]}>
-            {t('phone.theStars.personalRating')}
+            {t("phone.theStars.personalRating")}
           </Text>
         )}
 
@@ -79,18 +79,18 @@ const TheStars = ({ subject, isInline = false }: TheStarsProps) => {
           style={[styles.row, styles.personal]}
           accessible
           accessibilityRole="adjustable"
-          accessibilityLabel={t('phone.theStars.personalRating')}
+          accessibilityLabel={t("phone.theStars.personalRating")}
           accessibilityValue={{
             text:
               given === null
-                ? t('phone.theStars.notRated')
-                : t('common.count.stars', { count: given }),
+                ? t("phone.theStars.notRated")
+                : t("common.count.stars", { count: given }),
           }}
-          accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+          accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
           onAccessibilityAction={({ nativeEvent }) => {
             const now = given ?? 0;
             const next =
-              nativeEvent.actionName === 'increment' ? Math.min(now + 1, OUT_OF.length) : now - 1;
+              nativeEvent.actionName === "increment" ? Math.min(now + 1, OUT_OF.length) : now - 1;
 
             rate(subject, next < 1 ? null : next);
           }}
@@ -99,7 +99,7 @@ const TheStars = ({ subject, isInline = false }: TheStarsProps) => {
             <Button
               key={stars}
               tone="bare"
-              label={t('common.count.stars', { count: stars })}
+              label={t("common.count.stars", { count: stars })}
               isChosen={given === stars}
               onPress={() => {
                 if (given === stars) {
@@ -131,7 +131,7 @@ const TheStars = ({ subject, isInline = false }: TheStarsProps) => {
         <View style={styles.group}>
           {isInline ? null : (
             <Text style={[styles.label, { color: colours.text }]}>
-              {t('screens.ratingPanel.household')}
+              {t("screens.ratingPanel.household")}
             </Text>
           )}
 
@@ -157,7 +157,7 @@ const TheStars = ({ subject, isInline = false }: TheStarsProps) => {
             <Text style={[styles.average, { color: colours.text }]}>{average.toFixed(1)}</Text>
 
             <Text style={[styles.count, { color: colours.textMuted }]}>
-              {t('screens.ratingPanel.fromCountRating', { count })}
+              {t("screens.ratingPanel.fromCountRating", { count })}
             </Text>
           </View>
         </View>
@@ -166,6 +166,6 @@ const TheStars = ({ subject, isInline = false }: TheStarsProps) => {
   );
 };
 
-TheStars.displayName = 'TheStars';
+TheStars.displayName = "TheStars";
 
 export { TheStars };

@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { readXtreamJson } from './readXtreamJson';
-import { xtreamApiAddressOf } from './xtreamApiAddressOf';
-import { XtreamNumberSchema } from './XtreamNumberSchema';
-import type { LiveRecording, XtreamLogin } from '@ValenceContracts/schemas/LiveTv';
+import { z } from "zod";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { readXtreamJson } from "./readXtreamJson";
+import { xtreamApiAddressOf } from "./xtreamApiAddressOf";
+import { XtreamNumberSchema } from "./XtreamNumberSchema";
+import type { LiveRecording, XtreamLogin } from "@ValenceContracts/schemas/LiveTv";
 
 const MOST_BYTES = 20 * 1024 * 1024;
 
@@ -32,9 +32,9 @@ const TableSchema = z.object({
  * @returns It, readable, or nothing where it is empty.
  */
 const textOf = (text: string | null | undefined): string | null => {
-  const sent = (text ?? '').trim();
+  const sent = (text ?? "").trim();
 
-  if (sent === '') {
+  if (sent === "") {
     return null;
   }
 
@@ -42,9 +42,9 @@ const textOf = (text: string | null | undefined): string | null => {
     return sent;
   }
 
-  const read = Buffer.from(sent, 'base64').toString('utf8').trim();
+  const read = Buffer.from(sent, "base64").toString("utf8").trim();
 
-  return read === '' || read.includes('�') ? sent : read;
+  return read === "" || read.includes("�") ? sent : read;
 };
 
 /**
@@ -67,8 +67,8 @@ const readXtreamRecordings = async (
   fetcher: typeof fetch,
 ): Promise<LiveRecording[] | Message> => {
   const table = await readXtreamJson(
-    xtreamApiAddressOf(login, 'player_api.php', {
-      action: 'get_simple_data_table',
+    xtreamApiAddressOf(login, "player_api.php", {
+      action: "get_simple_data_table",
       stream_id: streamId,
     }),
     MOST_BYTES,
@@ -77,7 +77,7 @@ const readXtreamRecordings = async (
   );
 
   if (table === null) {
-    return toMessage('server.live.theProvidersRecordingsCouldNotBeRead');
+    return toMessage("server.live.theProvidersRecordingsCouldNotBeRead");
   }
 
   const earliest = now.getTime() - archiveDays * DAY_MS;
@@ -97,7 +97,7 @@ const readXtreamRecordings = async (
             {
               startsAt: new Date(start).toISOString(),
               endsAt: new Date(stop).toISOString(),
-              title: textOf(listing.title) ?? '',
+              title: textOf(listing.title) ?? "",
               description: textOf(listing.description),
             },
           ]

@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { failed as toastFailed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ChevronLeft as ChevronLeftIcon } from '@keyline-icons/react';
+import { useEffect, useState } from "react";
+import { failed as toastFailed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ChevronLeft as ChevronLeftIcon } from "@keyline-icons/react";
 import {
   Bin as BinFilledIcon,
   Check as CheckFilledIcon,
@@ -10,18 +10,18 @@ import {
   Pen as PenFilledIcon,
   Search as SearchFilledIcon,
   SearchList as SearchListFilledIcon,
-} from '@keyline-icons/react/fill';
-import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { qualityStepOf } from '@ValenceCore/functions/qualityStepOf';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { catalogueArtUrl } from '@ValenceClient/requests/catalogueArtUrl';
-import { downloadsOfHandOff } from '@ValenceClient/requests/downloadsOfHandOff';
-import { downloadsOfRequest } from '@ValenceClient/requests/downloadsOfRequest';
-import { isAskedFor } from '@ValenceContracts/functions/isAskedFor';
+} from "@keyline-icons/react/fill";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { qualityStepOf } from "@ValenceCore/functions/qualityStepOf";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { catalogueArtUrl } from "@ValenceClient/requests/catalogueArtUrl";
+import { downloadsOfHandOff } from "@ValenceClient/requests/downloadsOfHandOff";
+import { downloadsOfRequest } from "@ValenceClient/requests/downloadsOfRequest";
+import { isAskedFor } from "@ValenceContracts/functions/isAskedFor";
 import {
   approveMediaRequest,
   askForMedia,
@@ -35,53 +35,53 @@ import {
   removeMediaRequest,
   retryMediaRequest,
   stopRequestDownload,
-} from '@ValenceClient/requests/fetchMediaRequests';
-import { watchDownloadQueue } from '@ValenceClient/requests/fetchDownloadQueue';
-import { seasonsOfTitle } from '@ValenceClient/requests/seasonsOfTitle';
-import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { nameSearchScope } from '@ValenceClient/requests/nameSearchScope';
-import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { ApproveRequestDialog } from '@ValenceScreens/components/AdminArea/components/ApproveRequestDialog/ApproveRequestDialog';
-import { RefuseRequestDialog } from '@ValenceScreens/components/AdminArea/components/RefuseRequestDialog/RefuseRequestDialog';
-import { RequestBlocklistTab } from '@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestBlocklistTab/RequestBlocklistTab';
-import { RequestHistoryTab } from '@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestHistoryTab/RequestHistoryTab';
-import { InteractiveSearchDialog } from './components/InteractiveSearchDialog/InteractiveSearchDialog';
-import { ItemList } from './components/ItemList/ItemList';
-import { AskerStrip } from './components/AskerStrip/AskerStrip';
-import { TrackTable } from './components/TrackTable/TrackTable';
-import { FolderLink } from '@ValenceScreens/components/FolderLink/FolderLink';
-import { folderOf } from '@ValenceCore/functions/folderOf';
-import { RemoveTitleDialog } from './components/RemoveTitleDialog/RemoveTitleDialog';
-import { SeasonList } from '@ValenceScreens/components/AdminArea/components/SeasonList/SeasonList';
-import { StopDownloadDialog } from './components/StopDownloadDialog/StopDownloadDialog';
-import { TitleDetails } from './components/TitleDetails/TitleDetails';
-import { TitleHero } from './components/TitleHero/TitleHero';
-import { TitleProgress } from './components/TitleProgress/TitleProgress';
-import { ProfileAskCard } from './components/ProfileAskCard/ProfileAskCard';
-import { NarrationAskCard } from './components/NarrationAskCard/NarrationAskCard';
-import { SeriesBookList } from './components/SeriesBookList/SeriesBookList';
-import { BookFormats } from './components/BookFormats/BookFormats';
-import { AnimeQuestionCard } from './components/AnimeQuestionCard/AnimeQuestionCard';
-import { AnimeSettingsCard } from './components/AnimeSettingsCard/AnimeSettingsCard';
-import { IndexerChoiceCard } from './components/IndexerChoiceCard/IndexerChoiceCard';
-import { HandedToNote } from './components/HandedToNote/HandedToNote';
-import { askOfEntry } from '@ValenceClient/requests/askOfEntry';
-import type { Refusal } from '@ValenceClient/admin/readRefusal';
-import type { RequestDownload } from '@ValenceClient/requests/downloadsOfRequest';
-import type { TitleSeason } from '@ValenceClient/requests/seasonsOfTitle';
+} from "@ValenceClient/requests/fetchMediaRequests";
+import { watchDownloadQueue } from "@ValenceClient/requests/fetchDownloadQueue";
+import { seasonsOfTitle } from "@ValenceClient/requests/seasonsOfTitle";
+import { nameSeason } from "@ValenceClient/library/nameSeason";
+import { nameSearchScope } from "@ValenceClient/requests/nameSearchScope";
+import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { ApproveRequestDialog } from "@ValenceScreens/components/AdminArea/components/ApproveRequestDialog/ApproveRequestDialog";
+import { RefuseRequestDialog } from "@ValenceScreens/components/AdminArea/components/RefuseRequestDialog/RefuseRequestDialog";
+import { RequestBlocklistTab } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestBlocklistTab/RequestBlocklistTab";
+import { RequestHistoryTab } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestHistoryTab/RequestHistoryTab";
+import { InteractiveSearchDialog } from "./components/InteractiveSearchDialog/InteractiveSearchDialog";
+import { ItemList } from "./components/ItemList/ItemList";
+import { AskerStrip } from "./components/AskerStrip/AskerStrip";
+import { TrackTable } from "./components/TrackTable/TrackTable";
+import { FolderLink } from "@ValenceScreens/components/FolderLink/FolderLink";
+import { folderOf } from "@ValenceCore/functions/folderOf";
+import { RemoveTitleDialog } from "./components/RemoveTitleDialog/RemoveTitleDialog";
+import { SeasonList } from "@ValenceScreens/components/AdminArea/components/SeasonList/SeasonList";
+import { StopDownloadDialog } from "./components/StopDownloadDialog/StopDownloadDialog";
+import { TitleDetails } from "./components/TitleDetails/TitleDetails";
+import { TitleHero } from "./components/TitleHero/TitleHero";
+import { TitleProgress } from "./components/TitleProgress/TitleProgress";
+import { ProfileAskCard } from "./components/ProfileAskCard/ProfileAskCard";
+import { NarrationAskCard } from "./components/NarrationAskCard/NarrationAskCard";
+import { SeriesBookList } from "./components/SeriesBookList/SeriesBookList";
+import { BookFormats } from "./components/BookFormats/BookFormats";
+import { AnimeQuestionCard } from "./components/AnimeQuestionCard/AnimeQuestionCard";
+import { AnimeSettingsCard } from "./components/AnimeSettingsCard/AnimeSettingsCard";
+import { IndexerChoiceCard } from "./components/IndexerChoiceCard/IndexerChoiceCard";
+import { HandedToNote } from "./components/HandedToNote/HandedToNote";
+import { askOfEntry } from "@ValenceClient/requests/askOfEntry";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
+import type { RequestDownload } from "@ValenceClient/requests/downloadsOfRequest";
+import type { TitleSeason } from "@ValenceClient/requests/seasonsOfTitle";
 import type {
   DownloadStopNext,
   RequestItem,
   SearchScope,
-} from '@ValenceContracts/schemas/MediaRequest';
+} from "@ValenceContracts/schemas/MediaRequest";
 import type {
   MenuGroup,
   MenuChoice,
-} from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
-import type { TitleFact } from './components/TitleDetails/TitleDetails.types';
-import type { TitlePageProps } from './TitlePage.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
+import type { TitleFact } from "./components/TitleDetails/TitleDetails.types";
+import type { TitlePageProps } from "./TitlePage.types";
+import { t } from "@ValenceI18n/t";
 
 const ON_ITS_WAY_EVERY_MS = 5000;
 
@@ -125,14 +125,14 @@ const TitlePage = ({
     entry?.requestId === null || entry === null
       ? null
       : (requests.data?.find((one) => one.id === entry.requestId) ?? null);
-  const kind = entry?.kind ?? 'film';
+  const kind = entry?.kind ?? "film";
   const catalogueId = entry?.catalogueId ?? null;
-  const isHeldOnDisk = kind === 'film' || kind === 'series' || kind === 'album' || kind === 'book';
+  const isHeldOnDisk = kind === "film" || kind === "series" || kind === "album" || kind === "book";
   const facts = useQuery(requestsQueries.askable(kind, catalogueId));
   const files = useQuery(requestsQueries.titleFiles(kind, isHeldOnDisk ? catalogueId : null));
   const seasonList = useQuery(
     requestsQueries.seriesSeasons(
-      kind === 'series' && catalogueId !== null && Number.isInteger(Number(catalogueId))
+      kind === "series" && catalogueId !== null && Number.isInteger(Number(catalogueId))
         ? Number(catalogueId)
         : null,
     ),
@@ -140,7 +140,7 @@ const TitlePage = ({
   const handedTo = useQuery(
     requestsQueries.handedTo(request?.isHandedOff === true ? request.id : null),
   );
-  const isMoving = entry?.status === 'downloading';
+  const isMoving = entry?.status === "downloading";
   const isThroughItsApp =
     request?.isHandedOff === true && admin.data?.settings.controlsConnectedApps === true;
   const isWatchingQueue = request !== null && !isThroughItsApp;
@@ -191,7 +191,7 @@ const TitlePage = ({
         if (refusal === null) {
           worked(done);
         } else {
-          toastFailed(refusal.message === '' ? failed : refusal.message);
+          toastFailed(refusal.message === "" ? failed : refusal.message);
         }
       })
       .then(reread)
@@ -207,13 +207,13 @@ const TitlePage = ({
         ? downloadsOfHandOff(request, inItsApp.data ?? [])
         : downloadsOfRequest(request, queue.data?.downloads ?? []);
   const seasons =
-    kind === 'series'
+    kind === "series"
       ? seasonsOfTitle(request, files.data?.files ?? [], seasonList.data ?? [])
       : [];
 
   if (catalogue.isPending) {
     return (
-      <Spinner center="area" size="sm" label={t('screens.adminArea.cataloguePanel.reading')} />
+      <Spinner center="area" size="sm" label={t("screens.adminArea.cataloguePanel.reading")} />
     );
   }
 
@@ -221,16 +221,16 @@ const TitlePage = ({
     return (
       <div className="flex flex-col items-center gap-3 py-16 text-center">
         <p className="text-sm text-muted">
-          {t('screens.adminArea.titlePage.thatTitleIsNoLongerHere')}
+          {t("screens.adminArea.titlePage.thatTitleIsNoLongerHere")}
         </p>
         <Button variant="secondary" size="sm" onClick={onBack}>
-          {t('screens.adminArea.titlePage.backToTheCatalogue')}
+          {t("screens.adminArea.titlePage.backToTheCatalogue")}
         </Button>
       </div>
     );
   }
 
-  const failedToSay = t('screens.adminArea.titlePage.thatCouldNotBeDone');
+  const failedToSay = t("screens.adminArea.titlePage.thatCouldNotBeDone");
 
   const follow = (seasonsAsked: number[] | null = null) => {
     const asked = askOfEntry(entry, seasonsAsked);
@@ -238,7 +238,7 @@ const TitlePage = ({
     if (asked !== null) {
       act(
         async () => ({ refusal: (await askForMedia(asked)).refusal }),
-        t('screens.adminArea.titlePage.followingName', { name: entry.title }),
+        t("screens.adminArea.titlePage.followingName", { name: entry.title }),
         failedToSay,
       );
     }
@@ -264,8 +264,8 @@ const TitlePage = ({
         }),
         t(
           isFollowed
-            ? 'screens.adminArea.titlePage.followingName'
-            : 'screens.adminArea.titlePage.noLongerFollowingName',
+            ? "screens.adminArea.titlePage.followingName"
+            : "screens.adminArea.titlePage.noLongerFollowingName",
           { name: nameSeason(season.season) },
         ),
         failedToSay,
@@ -289,7 +289,7 @@ const TitlePage = ({
             })
           ).refusal,
         }),
-        t('screens.adminArea.titlePage.followingName', { name: nameSeason(season.season) }),
+        t("screens.adminArea.titlePage.followingName", { name: nameSeason(season.season) }),
         failedToSay,
       );
     }
@@ -303,8 +303,8 @@ const TitlePage = ({
         }),
         t(
           isFollowed
-            ? 'screens.adminArea.titlePage.followingName'
-            : 'screens.adminArea.titlePage.noLongerFollowingName',
+            ? "screens.adminArea.titlePage.followingName"
+            : "screens.adminArea.titlePage.noLongerFollowingName",
           { name: item.title },
         ),
         failedToSay,
@@ -329,10 +329,10 @@ const TitlePage = ({
           return;
         }
 
-        worked(t('screens.adminArea.titlePage.stoppedTitle', { title: download.releaseTitle }));
+        worked(t("screens.adminArea.titlePage.stoppedTitle", { title: download.releaseTitle }));
         setStopping(null);
 
-        if (next === 'byHand') {
+        if (next === "byHand") {
           setSearching({ scope: null });
         }
       })
@@ -357,7 +357,7 @@ const TitlePage = ({
           return;
         }
 
-        worked(t('screens.adminArea.downloadsPanel.removedTitle', { title: entry.title }));
+        worked(t("screens.adminArea.downloadsPanel.removedTitle", { title: entry.title }));
         setIsRemoving(false);
       })
       .then(reread)
@@ -372,14 +372,14 @@ const TitlePage = ({
       ? []
       : [
           {
-            id: 'artwork',
-            label: t('common.artwork'),
+            id: "artwork",
+            label: t("common.artwork"),
             icon: ImageFilledIcon,
             onChoose: () => {
               onChooseArtwork({
                 mediaId: libraryMediaId,
                 name: entry.title,
-                isSeries: entry.kind === 'series',
+                isSeries: entry.kind === "series",
                 mediaIds: [],
               });
             },
@@ -395,9 +395,9 @@ const TitlePage = ({
           {
             items: [
               {
-                id: 'edit',
-                label: t('common.edit'),
-                detail: t('screens.adminArea.titlePage.itsQualityLibraryAndSeasons'),
+                id: "edit",
+                label: t("common.edit"),
+                detail: t("screens.adminArea.titlePage.itsQualityLibraryAndSeasons"),
                 icon: PenFilledIcon,
                 onChoose: () => {
                   setIsEditing(true);
@@ -405,15 +405,15 @@ const TitlePage = ({
               },
               ...artwork,
               {
-                id: 'fulfil',
-                label: t('screens.adminArea.titlePage.markAsAdded'),
-                detail: t('screens.adminArea.titlePage.sayItIsHereAlready'),
+                id: "fulfil",
+                label: t("screens.adminArea.titlePage.markAsAdded"),
+                detail: t("screens.adminArea.titlePage.sayItIsHereAlready"),
                 icon: CheckFilledIcon,
-                isDisabled: request.approval !== 'approved' || entry.status === 'library',
+                isDisabled: request.approval !== "approved" || entry.status === "library",
                 onChoose: () => {
                   act(
                     async () => ({ refusal: (await fulfilMediaRequest(request.id)).refusal }),
-                    t('screens.adminArea.titlePage.markedTitleAsAdded', { title: entry.title }),
+                    t("screens.adminArea.titlePage.markedTitleAsAdded", { title: entry.title }),
                     failedToSay,
                   );
                 },
@@ -423,8 +423,8 @@ const TitlePage = ({
           {
             items: [
               {
-                id: 'remove',
-                label: t('common.forget'),
+                id: "remove",
+                label: t("common.forget"),
                 icon: BinFilledIcon,
                 isDestructive: true,
                 onChoose: () => {
@@ -442,7 +442,7 @@ const TitlePage = ({
 
     act(
       async () => ({ refusal: (await retryMediaRequest(request.id, scope)).refusal }),
-      t('screens.adminArea.titlePage.searchingForTitle', { title: nameSearchScope(scope) }),
+      t("screens.adminArea.titlePage.searchingForTitle", { title: nameSearchScope(scope) }),
       failedToSay,
     );
   };
@@ -460,12 +460,12 @@ const TitlePage = ({
             follow();
           }}
         >
-          {t('common.follow')}
+          {t("common.follow")}
         </Button>
       )
     ) : (
       <>
-        {request.approval === 'awaiting' ? (
+        {request.approval === "awaiting" ? (
           <>
             <Button
               variant="primary"
@@ -474,12 +474,12 @@ const TitlePage = ({
               onClick={() => {
                 act(
                   async () => ({ refusal: (await approveMediaRequest(request.id)).refusal }),
-                  t('common.approvedTitle', { title: entry.title }),
+                  t("common.approvedTitle", { title: entry.title }),
                   failedToSay,
                 );
               }}
             >
-              {t('common.approve')}
+              {t("common.approve")}
             </Button>
 
             <Button
@@ -489,7 +489,7 @@ const TitlePage = ({
                 setIsDeclining(true);
               }}
             >
-              {t('screens.adminArea.titlePage.declineEllipsis')}
+              {t("screens.adminArea.titlePage.declineEllipsis")}
             </Button>
           </>
         ) : (
@@ -500,13 +500,13 @@ const TitlePage = ({
             onClick={() => {
               act(
                 async () => ({ refusal: (await retryMediaRequest(request.id)).refusal }),
-                t('screens.adminArea.titlePage.searchingForTitle', { title: entry.title }),
+                t("screens.adminArea.titlePage.searchingForTitle", { title: entry.title }),
                 failedToSay,
               );
             }}
             icon={SearchFilledIcon}
           >
-            {t('screens.adminArea.titlePage.searchMissing')}
+            {t("screens.adminArea.titlePage.searchMissing")}
           </Button>
         )}
 
@@ -519,7 +519,7 @@ const TitlePage = ({
             }}
             icon={SearchListFilledIcon}
           >
-            {t('screens.adminArea.titlePage.interactiveSearch')}
+            {t("screens.adminArea.titlePage.interactiveSearch")}
           </Button>
         )}
 
@@ -528,7 +528,7 @@ const TitlePage = ({
           .map((item) => (
             <Button
               key={item.id}
-              variant={item.isDestructive === true ? 'secondary-danger' : 'secondary'}
+              variant={item.isDestructive === true ? "secondary-danger" : "secondary"}
               size="md"
               disabled={item.isDisabled === true}
               onClick={item.onChoose}
@@ -540,7 +540,7 @@ const TitlePage = ({
           ))}
 
         <GroupedMenu
-          label={t('common.actionsForTitle', { title: entry.title })}
+          label={t("common.actionsForTitle", { title: entry.title })}
           groups={menu}
           className="lg:hidden"
         />
@@ -551,29 +551,29 @@ const TitlePage = ({
   const tracks = known?.tracks ?? [];
   const heroFacts = [
     ...(known?.genres.slice(0, 2) ?? []),
-    ...(kind === 'film' && known?.runtimeMinutes !== null && known?.runtimeMinutes !== undefined
+    ...(kind === "film" && known?.runtimeMinutes !== null && known?.runtimeMinutes !== undefined
       ? [
-          t('screens.adminArea.titlePage.minutesLong', {
+          t("screens.adminArea.titlePage.minutesLong", {
             minutes: known.runtimeMinutes.toString(),
           }),
         ]
       : []),
-    ...(kind === 'album' && tracks.length > 0
+    ...(kind === "album" && tracks.length > 0
       ? [
-          t('common.count.tracks', { count: tracks.length }),
-          t('screens.adminArea.titlePage.minutesLong', {
+          t("common.count.tracks", { count: tracks.length }),
+          t("screens.adminArea.titlePage.minutesLong", {
             minutes: Math.round(
               tracks.reduce((sum, track) => sum + (track.seconds ?? 0), 0) / SECONDS_PER_MINUTE,
             ).toString(),
           }),
         ]
       : []),
-    ...(kind === 'series' && seasons.some((one) => one.season > 0)
-      ? [t('common.count.seasons', { count: seasons.filter((one) => one.season > 0).length })]
+    ...(kind === "series" && seasons.some((one) => one.season > 0)
+      ? [t("common.count.seasons", { count: seasons.filter((one) => one.season > 0).length })]
       : []),
     ...(entry.total > 1
       ? [
-          t('screens.adminArea.titlePage.heldOfTotal', {
+          t("screens.adminArea.titlePage.heldOfTotal", {
             held: entry.held.toString(),
             total: entry.total.toString(),
           }),
@@ -589,22 +589,22 @@ const TitlePage = ({
       ? []
       : [
           {
-            label: t('common.quality'),
-            value: request.profileName ?? t('common.theLibrarysOwnProfile'),
+            label: t("common.quality"),
+            value: request.profileName ?? t("common.theLibrarysOwnProfile"),
           },
           {
-            label: t('screens.adminArea.titlePage.fetching'),
+            label: t("screens.adminArea.titlePage.fetching"),
             value: request.isPickedByHand
-              ? t('screens.adminArea.titlePage.onlyWhatYouPick')
-              : t('screens.adminArea.titlePage.automatically'),
+              ? t("screens.adminArea.titlePage.onlyWhatYouPick")
+              : t("screens.adminArea.titlePage.automatically"),
           },
         ]),
-    ...(libraryName === null ? [] : [{ label: t('common.library'), value: libraryName }]),
+    ...(libraryName === null ? [] : [{ label: t("common.library"), value: libraryName }]),
     ...(files.data?.folder === null || files.data?.folder === undefined
       ? []
       : [
           {
-            label: t('screens.observabilityPage.jobHistory.folder'),
+            label: t("screens.observabilityPage.jobHistory.folder"),
             value:
               onOpenFolder === undefined ? (
                 files.data.folder
@@ -621,9 +621,9 @@ const TitlePage = ({
       ? []
       : [
           {
-            label: t('screens.adminArea.mediaRequestsPanel.dateRequested'),
+            label: t("screens.adminArea.mediaRequestsPanel.dateRequested"),
             value: new Date(request.createdAt).toLocaleDateString(undefined, {
-              dateStyle: 'medium',
+              dateStyle: "medium",
             }),
           },
         ]),
@@ -642,31 +642,31 @@ const TitlePage = ({
     )[0];
   const tallest = best?.height ?? 0;
   const diskFacts: TitleFact[] = [
-    { label: t('common.files'), value: onDisk.length.toString() },
+    { label: t("common.files"), value: onDisk.length.toString() },
     ...(sizeOnDisk === 0
       ? []
-      : [{ label: t('common.size'), value: <FormattedBytes bytes={sizeOnDisk} /> }]),
+      : [{ label: t("common.size"), value: <FormattedBytes bytes={sizeOnDisk} /> }]),
     ...(tallest === 0
       ? []
       : [
           {
-            label: t('screens.adminArea.askForMediaDialog.theBestByItsQuality'),
+            label: t("screens.adminArea.askForMediaDialog.theBestByItsQuality"),
             value:
               best?.step?.label ??
-              t('screens.adminArea.titlePage.heightP', { height: tallest.toString() }),
+              t("screens.adminArea.titlePage.heightP", { height: tallest.toString() }),
           },
         ]),
-    ...(kind !== 'film' || onDisk[0] === undefined
+    ...(kind !== "film" || onDisk[0] === undefined
       ? []
       : [
           {
-            label: t('screens.adminArea.addLibraryDialog.path'),
+            label: t("screens.adminArea.addLibraryDialog.path"),
             value:
               onOpenFolder === undefined ? (
                 onDisk[0].path
               ) : (
                 <FolderLink
-                  shown={onDisk[0].path.split('/').at(-1) ?? onDisk[0].path}
+                  shown={onDisk[0].path.split("/").at(-1) ?? onDisk[0].path}
                   folder={folderOf(onDisk[0].path)}
                   onOpen={onOpenFolder}
                 />
@@ -686,14 +686,14 @@ const TitlePage = ({
         className="self-start"
         icon={ChevronLeftIcon}
       >
-        {t('common.catalogue')}
+        {t("common.catalogue")}
       </Button>
 
       <TitleHero
         title={entry.title}
         year={entry.year}
         artUrl={artUrl}
-        art={kind === 'artist' ? 'round' : kind === 'album' ? 'square' : 'poster'}
+        art={kind === "artist" ? "round" : kind === "album" ? "square" : "poster"}
         backdropUrl={known?.backdropUrl ?? null}
         status={entry.status}
         facts={heroFacts}
@@ -711,20 +711,20 @@ const TitlePage = ({
           ask={request.profileAsk}
           currentName={request.profileName ?? null}
           isBusy={isBusy}
-          canKeepBoth={request.kind === 'film'}
+          canKeepBoth={request.kind === "film"}
           onDecide={(choice) => {
             const named =
-              choice === 'switch'
-                ? (request.profileAsk?.profileName ?? t('common.aHigherProfile'))
-                : (request.profileName ?? t('common.itsLibrarysProfile'));
+              choice === "switch"
+                ? (request.profileAsk?.profileName ?? t("common.aHigherProfile"))
+                : (request.profileName ?? t("common.itsLibrarysProfile"));
 
             act(
               async () => ({ refusal: (await decideProfileAsk(request.id, { choice })).refusal }),
-              choice === 'both'
-                ? t('screens.adminArea.titlePage.gettingBothVersions')
-                : choice === 'switch'
-                  ? t('screens.adminArea.titlePage.switchedToProfile', { profile: named })
-                  : t('screens.adminArea.titlePage.keptProfile', { profile: named }),
+              choice === "both"
+                ? t("screens.adminArea.titlePage.gettingBothVersions")
+                : choice === "switch"
+                  ? t("screens.adminArea.titlePage.switchedToProfile", { profile: named })
+                  : t("screens.adminArea.titlePage.keptProfile", { profile: named }),
               failedToSay,
             );
           }}
@@ -739,7 +739,7 @@ const TitlePage = ({
           onDecide={(asins) => {
             act(
               async () => ({ refusal: (await decideNarration(request.id, asins)).refusal }),
-              t('screens.adminArea.titlePage.narrationAskCard.chose'),
+              t("screens.adminArea.titlePage.narrationAskCard.chose"),
               failedToSay,
             );
           }}
@@ -748,7 +748,7 @@ const TitlePage = ({
 
       {request === null || (request.animeQuestions ?? []).length === 0 ? null : (
         <section
-          aria-label={t('screens.adminArea.titlePage.animeQuestionCard.questions')}
+          aria-label={t("screens.adminArea.titlePage.animeQuestionCard.questions")}
           className="flex flex-col gap-3"
         >
           {(request.animeQuestions ?? []).map((question) => (
@@ -766,7 +766,7 @@ const TitlePage = ({
                       })
                     ).refusal,
                   }),
-                  t('screens.adminArea.titlePage.animeQuestionCard.answered'),
+                  t("screens.adminArea.titlePage.animeQuestionCard.answered"),
                   failedToSay,
                 );
               }}
@@ -775,7 +775,7 @@ const TitlePage = ({
                   async () => ({
                     refusal: (await dismissAnimeQuestion(request.id, question.id)).refusal,
                   }),
-                  t('screens.adminArea.titlePage.animeQuestionCard.letGo'),
+                  t("screens.adminArea.titlePage.animeQuestionCard.letGo"),
                   failedToSay,
                 );
               }}
@@ -788,12 +788,12 @@ const TitlePage = ({
         <TitleProgress request={request} downloads={downloads} onStop={setStopping} />
       )}
 
-      {kind === 'album' && tracks.length > 0 ? (
-        <Card title={t('screens.adminArea.titlePage.trackTable.tracks')} padding="none">
+      {kind === "album" && tracks.length > 0 ? (
+        <Card title={t("screens.adminArea.titlePage.trackTable.tracks")} padding="none">
           <TrackTable
             tracks={tracks}
             files={files.data?.files ?? []}
-            missing={entry.status === 'library' ? 'missing' : entry.status}
+            missing={entry.status === "library" ? "missing" : entry.status}
             {...(onOpenFolder === undefined ? {} : { onOpenFolder })}
           />
         </Card>
@@ -805,10 +805,10 @@ const TitlePage = ({
           animeAudio={request.animeAudio ?? null}
           profileAudio={
             (profiles.data ?? []).find((profile) => profile.id === request.profileId)?.animeAudio ??
-            'subbed'
+            "subbed"
           }
           preferredGroup={request.preferredGroup ?? null}
-          courOrder={request.courOrder ?? 'auto'}
+          courOrder={request.courOrder ?? "auto"}
           films={request.anime.films.map((film) => {
             const key = film.tmdbId === null ? null : `film:${film.tmdbId.toString()}`;
 
@@ -825,7 +825,7 @@ const TitlePage = ({
               async () => ({
                 refusal: (await changeMediaRequest(request.id, { animeAudio })).refusal,
               }),
-              t('screens.adminArea.titlePage.animeSettingsCard.speechChanged'),
+              t("screens.adminArea.titlePage.animeSettingsCard.speechChanged"),
               failedToSay,
             );
           }}
@@ -834,7 +834,7 @@ const TitlePage = ({
               async () => ({
                 refusal: (await changeMediaRequest(request.id, { preferredGroup })).refusal,
               }),
-              t('screens.adminArea.titlePage.animeSettingsCard.groupChanged'),
+              t("screens.adminArea.titlePage.animeSettingsCard.groupChanged"),
               failedToSay,
             );
           }}
@@ -843,7 +843,7 @@ const TitlePage = ({
               async () => ({
                 refusal: (await changeMediaRequest(request.id, { courOrder })).refusal,
               }),
-              t('screens.adminArea.titlePage.animeSettingsCard.coursChanged'),
+              t("screens.adminArea.titlePage.animeSettingsCard.coursChanged"),
               failedToSay,
             );
           }}
@@ -862,14 +862,14 @@ const TitlePage = ({
               async () => ({
                 refusal: (await changeMediaRequest(request.id, { indexerIds })).refusal,
               }),
-              t('screens.adminArea.titlePage.indexerChoiceCard.indexersChanged'),
+              t("screens.adminArea.titlePage.indexerChoiceCard.indexersChanged"),
               failedToSay,
             );
           }}
         />
       )}
 
-      {kind === 'series' && seasons.length > 0 ? (
+      {kind === "series" && seasons.length > 0 ? (
         <SeasonList
           seasons={seasons}
           {...(request === null
@@ -899,8 +899,8 @@ const TitlePage = ({
                 }),
                 t(
                   isOn
-                    ? 'screens.adminArea.titlePage.newSeasonsOfTitleAreFetched'
-                    : 'screens.adminArea.titlePage.newSeasonsOfTitleAreNoLonger',
+                    ? "screens.adminArea.titlePage.newSeasonsOfTitleAreFetched"
+                    : "screens.adminArea.titlePage.newSeasonsOfTitleAreNoLonger",
                   { title: request.title },
                 ),
                 failedToSay,
@@ -910,7 +910,7 @@ const TitlePage = ({
         />
       ) : null}
 
-      {kind === 'bookSeries' && request !== null ? (
+      {kind === "bookSeries" && request !== null ? (
         <SeriesBookList
           request={request}
           isBusy={isBusy}
@@ -925,7 +925,7 @@ const TitlePage = ({
                   })
                 ).refusal,
               }),
-              t('screens.adminArea.titlePage.seriesBookList.booksChanged'),
+              t("screens.adminArea.titlePage.seriesBookList.booksChanged"),
               failedToSay,
             );
           }}
@@ -934,7 +934,7 @@ const TitlePage = ({
               async () => ({
                 refusal: (await changeMediaRequest(request.id, { keepsOneNarrator })).refusal,
               }),
-              t('screens.adminArea.titlePage.seriesBookList.booksChanged'),
+              t("screens.adminArea.titlePage.seriesBookList.booksChanged"),
               failedToSay,
             );
           }}
@@ -943,15 +943,15 @@ const TitlePage = ({
               async () => ({
                 refusal: (await changeMediaRequest(request.id, { followsNewSeasons })).refusal,
               }),
-              t('screens.adminArea.titlePage.seriesBookList.booksChanged'),
+              t("screens.adminArea.titlePage.seriesBookList.booksChanged"),
               failedToSay,
             );
           }}
         />
       ) : null}
 
-      {kind === 'book' && request !== null && request.items.length > 0 ? (
-        <Card title={t('screens.adminArea.profileEditor.formats')}>
+      {kind === "book" && request !== null && request.items.length > 0 ? (
+        <Card title={t("screens.adminArea.profileEditor.formats")}>
           <BookFormats
             items={request.items}
             approval={request.approval}
@@ -960,9 +960,9 @@ const TitlePage = ({
         </Card>
       ) : null}
 
-      {kind === 'artist' && request !== null && request.items.length > 0 ? (
+      {kind === "artist" && request !== null && request.items.length > 0 ? (
         <ItemList
-          title={t('common.albums')}
+          title={t("common.albums")}
           request={request}
           items={request.items}
           isFollowing={isBusy}
@@ -972,13 +972,13 @@ const TitlePage = ({
 
       <div className="grid gap-4 lg:grid-cols-2">
         <TitleDetails
-          title={t('common.details')}
+          title={t("common.details")}
           facts={details}
           {...(request === null
             ? {}
             : {
                 action: {
-                  label: t('common.edit'),
+                  label: t("common.edit"),
                   onPress: () => {
                     setIsEditing(true);
                   },
@@ -987,19 +987,19 @@ const TitlePage = ({
         />
 
         {isHeldOnDisk ? (
-          <TitleDetails title={t('screens.adminArea.titlePage.onDisk')} facts={diskFacts} />
+          <TitleDetails title={t("screens.adminArea.titlePage.onDisk")} facts={diskFacts} />
         ) : null}
       </div>
 
       {request === null ? null : (
         <>
-          <Card title={t('screens.adminArea.adminSections.activity')}>
+          <Card title={t("screens.adminArea.adminSections.activity")}>
             <div className="max-h-96 overflow-y-auto">
               <RequestHistoryTab request={request} />
             </div>
           </Card>
 
-          <Card title={t('screens.adminArea.requestDetailDialog.neverAgain')}>
+          <Card title={t("screens.adminArea.requestDetailDialog.neverAgain")}>
             <RequestBlocklistTab
               request={request}
               onLifted={() => {
@@ -1064,6 +1064,6 @@ const TitlePage = ({
   );
 };
 
-TitlePage.displayName = 'TitlePage';
+TitlePage.displayName = "TitlePage";
 
 export { TitlePage };

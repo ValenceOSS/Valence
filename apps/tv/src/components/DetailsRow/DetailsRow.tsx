@@ -1,9 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { TomatoMark } from '@ValenceTv/components/TomatoMark/TomatoMark';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { DetailsRowProps } from './DetailsRow.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { TomatoMark } from "@ValenceTv/components/TomatoMark/TomatoMark";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { DetailsRowProps } from "./DetailsRow.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * The facts about a title worth a line each — when it came out, how it stands, what it cost and
@@ -21,7 +21,7 @@ const DetailsRow = ({ details }: DetailsRowProps) => {
 
   return (
     <View style={styles.section}>
-      <Text style={styles.heading}>{t('common.details')}</Text>
+      <Text style={styles.heading}>{t("common.details")}</Text>
 
       <View style={styles.facts}>
         {details.map((detail) => (
@@ -39,7 +39,7 @@ const DetailsRow = ({ details }: DetailsRowProps) => {
   );
 };
 
-DetailsRow.displayName = 'DetailsRow';
+DetailsRow.displayName = "DetailsRow";
 
 const styles = StyleSheet.create({
   section: { gap: tokens.space.sm, paddingVertical: tokens.space.md },
@@ -47,12 +47,12 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },
   facts: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     columnGap: tokens.space.xl,
     rowGap: tokens.space.md,
     paddingHorizontal: tokens.space.edge,
@@ -63,12 +63,12 @@ const styles = StyleSheet.create({
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
   },
-  valued: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.xs },
+  valued: { flexDirection: "row", alignItems: "center", gap: tokens.space.xs },
   value: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });
 

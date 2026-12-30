@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { ANIME_AUDIO_POLICIES } from '@ValenceContracts/schemas/AnimeAudioPolicy';
-import { ANIME_AUDIO_NAMES } from '@ValenceClient/requests/ANIME_AUDIO_NAMES';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import type { CourOrder } from '@ValenceContracts/schemas/Anime';
-import type { AnimeSettingsCardProps } from './AnimeSettingsCard.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { ANIME_AUDIO_POLICIES } from "@ValenceContracts/schemas/AnimeAudioPolicy";
+import { ANIME_AUDIO_NAMES } from "@ValenceClient/requests/ANIME_AUDIO_NAMES";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import type { CourOrder } from "@ValenceContracts/schemas/Anime";
+import type { AnimeSettingsCardProps } from "./AnimeSettingsCard.types";
+import { t } from "@ValenceI18n/t";
 
-const LIKE_THE_PROFILE = 'profile';
+const LIKE_THE_PROFILE = "profile";
 
 /**
  * How an anime is fetched, on its title page: the speech it's wanted in, or its profile's; the
@@ -45,7 +45,7 @@ const AnimeSettingsCard = ({
   onChangeCourOrder,
   onOpenTitle,
 }: AnimeSettingsCardProps) => {
-  const [group, setGroup] = useState(preferredGroup ?? '');
+  const [group, setGroup] = useState(preferredGroup ?? "");
   const names = [
     ...new Set(
       [anime.names.english, anime.names.romaji, anime.names.native].filter(
@@ -54,24 +54,24 @@ const AnimeSettingsCard = ({
     ),
   ];
   const orders: { id: CourOrder; label: string }[] = [
-    { id: 'auto', label: t('screens.adminArea.titlePage.animeSettingsCard.workedOutForYou') },
+    { id: "auto", label: t("screens.adminArea.titlePage.animeSettingsCard.workedOutForYou") },
     {
-      id: 'seasons',
-      label: t('screens.adminArea.titlePage.animeSettingsCard.theCataloguesSeasons'),
+      id: "seasons",
+      label: t("screens.adminArea.titlePage.animeSettingsCard.theCataloguesSeasons"),
     },
-    { id: 'anilist', label: t('screens.adminArea.titlePage.animeSettingsCard.aniListsEntries') },
+    { id: "anilist", label: t("screens.adminArea.titlePage.animeSettingsCard.aniListsEntries") },
     ...anime.groups.map((one) => ({
       id: `group:${one.id}` as const,
-      label: t('screens.adminArea.titlePage.animeSettingsCard.theEpisodeGroup', {
+      label: t("screens.adminArea.titlePage.animeSettingsCard.theEpisodeGroup", {
         name: one.name,
       }),
     })),
   ];
 
   return (
-    <Card title={t('common.anime')}>
+    <Card title={t("common.anime")}>
       <div className="flex flex-col gap-5">
-        <Field label={t('screens.adminArea.profileEditor.animeSpeech')}>
+        <Field label={t("screens.adminArea.profileEditor.animeSpeech")}>
           <Select
             value={animeAudio ?? LIKE_THE_PROFILE}
             onValueChange={(id) => {
@@ -85,7 +85,7 @@ const AnimeSettingsCard = ({
             {[
               {
                 id: LIKE_THE_PROFILE,
-                label: t('screens.adminArea.titlePage.animeSettingsCard.likeItsProfile', {
+                label: t("screens.adminArea.titlePage.animeSettingsCard.likeItsProfile", {
                   speech: ANIME_AUDIO_NAMES[profileAudio],
                 }),
               },
@@ -103,26 +103,26 @@ const AnimeSettingsCard = ({
 
         <span className="flex items-end gap-2">
           <Field
-            label={t('screens.profileEditor.customFormats.releaseGroup')}
-            description={t('screens.adminArea.titlePage.animeSettingsCard.keepsTheShowTo')}
+            label={t("screens.profileEditor.customFormats.releaseGroup")}
+            description={t("screens.adminArea.titlePage.animeSettingsCard.keepsTheShowTo")}
             className="flex-1"
           >
             <Input value={group} onValueChange={setGroup} disabled={isBusy} />
           </Field>
           <Button
             variant="secondary"
-            disabled={isBusy || group.trim() === (preferredGroup ?? '')}
+            disabled={isBusy || group.trim() === (preferredGroup ?? "")}
             onClick={() => {
-              onChangeGroup(group.trim() === '' ? null : group.trim());
+              onChangeGroup(group.trim() === "" ? null : group.trim());
             }}
           >
-            {t('common.save')}
+            {t("common.save")}
           </Button>
         </span>
 
         <Field
-          label={t('screens.adminArea.titlePage.seasonList.cours')}
-          description={t('screens.adminArea.titlePage.animeSettingsCard.howTheCoursAreWorkedOut')}
+          label={t("screens.adminArea.titlePage.seasonList.cours")}
+          description={t("screens.adminArea.titlePage.animeSettingsCard.howTheCoursAreWorkedOut")}
         >
           <Select
             value={courOrder}
@@ -149,23 +149,23 @@ const AnimeSettingsCard = ({
         {names.length === 0 ? null : (
           <div className="flex flex-col gap-1">
             <span className="text-sm font-medium text-text">
-              {t('screens.adminArea.titlePage.animeSettingsCard.searchedAs')}
+              {t("screens.adminArea.titlePage.animeSettingsCard.searchedAs")}
             </span>
-            <span className="text-sm text-muted">{names.join(' · ')}</span>
+            <span className="text-sm text-muted">{names.join(" · ")}</span>
           </div>
         )}
 
         {films.length === 0 ? null : (
           <div className="flex flex-col gap-1">
             <span className="text-sm font-medium text-text">
-              {t('screens.adminArea.titlePage.animeSettingsCard.alsoInThisStory')}
+              {t("screens.adminArea.titlePage.animeSettingsCard.alsoInThisStory")}
             </span>
             <ul className="flex flex-col gap-1">
               {films.map((film) => {
                 const named =
                   film.year === null
                     ? film.title
-                    : t('common.titleYear', {
+                    : t("common.titleYear", {
                         title: film.title,
                         year: film.year.toString(),
                       });
@@ -197,6 +197,6 @@ const AnimeSettingsCard = ({
   );
 };
 
-AnimeSettingsCard.displayName = 'AnimeSettingsCard';
+AnimeSettingsCard.displayName = "AnimeSettingsCard";
 
 export { AnimeSettingsCard };

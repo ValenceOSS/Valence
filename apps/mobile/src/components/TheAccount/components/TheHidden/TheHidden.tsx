@@ -1,18 +1,18 @@
-import { useQuery } from '@tanstack/react-query';
-import { LIBRARY_KIND_NAMES } from '@ValenceClient/library/LIBRARY_KIND_NAMES';
-import { hiddenByKind } from '@ValenceClient/library/hiddenByKind';
-import { librariesToHide } from '@ValenceClient/library/librariesToHide';
-import { useHidden } from '@ValenceClient/library/useHidden';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ALibrariesByServer } from '@ValenceMobile/components/ALibrariesByServer/ALibrariesByServer';
-import { ALibrarySwitch } from '@ValenceMobile/components/ALibrarySwitch/ALibrarySwitch';
-import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import { libraryGlyphOf } from '@ValenceNative/library/libraryGlyphOf';
-import { useConfirmHiding } from '@ValenceNative/library/useConfirmHiding';
-import { t } from '@ValenceI18n/t';
-import type { TheHiddenProps } from './TheHidden.types';
+import { useQuery } from "@tanstack/react-query";
+import { LIBRARY_KIND_NAMES } from "@ValenceClient/library/LIBRARY_KIND_NAMES";
+import { hiddenByKind } from "@ValenceClient/library/hiddenByKind";
+import { librariesToHide } from "@ValenceClient/library/librariesToHide";
+import { useHidden } from "@ValenceClient/library/useHidden";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { ALibrariesByServer } from "@ValenceMobile/components/ALibrariesByServer/ALibrariesByServer";
+import { ALibrarySwitch } from "@ValenceMobile/components/ALibrarySwitch/ALibrarySwitch";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
+import { libraryGlyphOf } from "@ValenceNative/library/libraryGlyphOf";
+import { useConfirmHiding } from "@ValenceNative/library/useConfirmHiding";
+import { t } from "@ValenceI18n/t";
+import type { TheHiddenProps } from "./TheHidden.types";
 
 /**
  * What this viewer has taken out of their own browsing: a switch for each whole library under the
@@ -36,7 +36,7 @@ const TheHidden = ({ onOpen }: TheHiddenProps) => {
 
   return (
     <>
-      <AGroup title={t('common.wholeLibraries')}>
+      <AGroup title={t("common.wholeLibraries")}>
         <ALibrariesByServer
           libraries={libraries}
           rowOf={(library) => (
@@ -44,15 +44,15 @@ const TheHidden = ({ onOpen }: TheHiddenProps) => {
               key={library.id}
               kind={library.kind}
               name={library.name}
-              label={t('screens.accountArea.hiddenPanel.hideTheWholeNameLibrary', {
+              label={t("screens.accountArea.hiddenPanel.hideTheWholeNameLibrary", {
                 name: library.name,
               })}
-              isOn={hiding.isHidden({ kind: 'library', subjectId: library.id })}
+              isOn={hiding.isHidden({ kind: "library", subjectId: library.id })}
               onToggle={(isHidden) => {
                 if (isHidden) {
                   hiding.askLibrary(library.id, library.name);
                 } else {
-                  hiding.show({ kind: 'library', subjectId: library.id });
+                  hiding.show({ kind: "library", subjectId: library.id });
                 }
               }}
             />
@@ -60,7 +60,7 @@ const TheHidden = ({ onOpen }: TheHiddenProps) => {
         />
       </AGroup>
 
-      <AGroup title={t('screens.householdProfiles.singleTitles')}>
+      <AGroup title={t("screens.householdProfiles.singleTitles")}>
         {hiddenByKind(listed, hiding.entries).map(({ kind, hidden }) => (
           <AnAccountRow
             key={kind}
@@ -77,6 +77,6 @@ const TheHidden = ({ onOpen }: TheHiddenProps) => {
   );
 };
 
-TheHidden.displayName = 'TheHidden';
+TheHidden.displayName = "TheHidden";
 
 export { TheHidden };

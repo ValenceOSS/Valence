@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { X as XIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import type { WordRowProps } from './WordRow.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { X as XIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import type { WordRowProps } from "./WordRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One genre or tag of a library in the genres and tags dialog: its name, edited in place and renamed
@@ -18,7 +18,7 @@ import { t } from '@ValenceI18n/t';
  */
 const WordRow = ({ word, count, isBusy, onRename, onRemove }: WordRowProps) => {
   const [name, setName] = useState(word);
-  const isRenamed = name.trim() !== '' && name.trim() !== word;
+  const isRenamed = name.trim() !== "" && name.trim() !== word;
   const rename = () => {
     if (isRenamed) {
       onRename(name.trim());
@@ -28,7 +28,7 @@ const WordRow = ({ word, count, isBusy, onRename, onRemove }: WordRowProps) => {
   return (
     <li className="flex items-center gap-2 py-1.5">
       <Field
-        label={t('screens.adminArea.wordsManager.renameWord', { word })}
+        label={t("screens.adminArea.wordsManager.renameWord", { word })}
         hideLabel
         className="min-w-0 flex-1"
       >
@@ -37,22 +37,22 @@ const WordRow = ({ word, count, isBusy, onRename, onRemove }: WordRowProps) => {
           value={name}
           onValueChange={setName}
           onKeyDown={(event) => {
-            if (event.key === 'Enter') {
+            if (event.key === "Enter") {
               rename();
             }
           }}
         />
       </Field>
       <span className="w-20 shrink-0 text-end font-body text-xs tabular-nums text-muted">
-        {t('common.count.titles', { count })}
+        {t("common.count.titles", { count })}
       </span>
       <Button variant="secondary" size="sm" disabled={!isRenamed} loading={isBusy} onClick={rename}>
-        {t('common.rename')}
+        {t("common.rename")}
       </Button>
       <Button
         variant="ghost"
         size="sm"
-        label={t('screens.adminArea.wordsManager.removeWordFromEveryTitle', { word })}
+        label={t("screens.adminArea.wordsManager.removeWordFromEveryTitle", { word })}
         disabled={isBusy}
         onClick={onRemove}
         icon={XIcon}
@@ -61,6 +61,6 @@ const WordRow = ({ word, count, isBusy, onRename, onRemove }: WordRowProps) => {
   );
 };
 
-WordRow.displayName = 'WordRow';
+WordRow.displayName = "WordRow";
 
 export { WordRow };

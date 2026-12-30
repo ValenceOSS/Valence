@@ -1,6 +1,6 @@
-import { fetchItemsAcross } from '@ValenceClient/library/fetchLibrary';
-import type { ListItemsOptions } from '@ValenceClient/library/fetchLibrary';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { fetchItemsAcross } from "@ValenceClient/library/fetchLibrary";
+import type { ListItemsOptions } from "@ValenceClient/library/fetchLibrary";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const PAGE_SIZE = 200;
 
@@ -25,7 +25,7 @@ const PAUSE_MS = 300;
  */
 async function* readEveryItemAsItComes(
   libraryIds: readonly string[],
-  options: Omit<ListItemsOptions, 'limit' | 'offset'> = {},
+  options: Omit<ListItemsOptions, "limit" | "offset"> = {},
   signal?: AbortSignal,
 ): AsyncGenerator<readonly MediaSummary[], void, undefined> {
   const isGivenUp = () => signal?.aborted === true;

@@ -1,6 +1,6 @@
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { CoverLanding } from '@ValenceScreens/components/CoverLanding/CoverLanding';
-import type { CoverWaitingProps } from './CoverWaiting.types';
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { CoverLanding } from "@ValenceScreens/components/CoverLanding/CoverLanding";
+import type { CoverWaitingProps } from "./CoverWaiting.types";
 
 /**
  * A page being read, drawn as its cover in the middle with a spinner under it: a cover flying in
@@ -19,6 +19,6 @@ const CoverWaiting = ({ names, label, cover }: CoverWaitingProps) => (
   </div>
 );
 
-CoverWaiting.displayName = 'CoverWaiting';
+CoverWaiting.displayName = "CoverWaiting";
 
 export { CoverWaiting };

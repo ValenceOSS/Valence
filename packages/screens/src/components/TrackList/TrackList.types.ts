@@ -1,4 +1,4 @@
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
 
 type TrackListMissingSong = {
   key: string;
@@ -25,10 +25,10 @@ type TrackListProps = {
   onPlay: (index: number) => void;
   showsAlbum?: boolean;
   showsArtwork?: boolean;
-  numbering?: 'track' | 'position';
+  numbering?: "track" | "position";
   onRemove?: (index: number) => void;
   onUnlink?: (index: number) => void;
-  onMove?: (index: number, direction: 'up' | 'down') => void;
+  onMove?: (index: number, direction: "up" | "down") => void;
   onReorder?: (from: number, to: number) => void;
   missing?: readonly TrackListMissingSong[];
   isAlwaysVirtual?: boolean;

@@ -1,4 +1,4 @@
-const SCROLLER = 'valenceScroller';
+const SCROLLER = "valenceScroller";
 
 /**
  * Marks a Mac's page as scrolling in the body, below the window's bar, rather than in the window, so
@@ -8,8 +8,8 @@ const SCROLLER = 'valenceScroller';
  * @param platform - Which operating system the window is on.
  */
 const markTheScroller = (root: HTMLElement, platform: string): void => {
-  if (platform === 'darwin') {
-    root.dataset[SCROLLER] = 'body';
+  if (platform === "darwin") {
+    root.dataset[SCROLLER] = "body";
   }
 };
 

@@ -1,12 +1,12 @@
-import { HardDrive as HardDriveIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
-import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import type { DriveListProps } from './DriveList.types';
-import { t } from '@ValenceI18n/t';
+import { HardDrive as HardDriveIcon } from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
+import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import type { DriveListProps } from "./DriveList.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Every physical drive in the machine: what it is, how it stores and is attached, and how big it
@@ -19,16 +19,16 @@ import { t } from '@ValenceI18n/t';
 const DriveList = ({ hardware, activity }: DriveListProps) => (
   <>
     <span className="block px-2.5 pt-1 pb-0.5 text-[13px] font-medium text-muted">
-      {t('screens.adminArea.hardware.drives')}
+      {t("screens.adminArea.hardware.drives")}
     </span>
 
     <ul className="flex flex-col">
       {hardware.drives.map((drive) => {
         const kind =
-          drive.kind === 'ssd'
-            ? t('screens.adminArea.hardware.ssd')
-            : drive.kind === 'hdd'
-              ? t('screens.adminArea.hardware.hardDisk')
+          drive.kind === "ssd"
+            ? t("screens.adminArea.hardware.ssd")
+            : drive.kind === "hdd"
+              ? t("screens.adminArea.hardware.hardDisk")
               : null;
         const how = [drive.connection, kind].filter((part) => part !== null);
         const now = activity.find((one) => one.name === drive.name);
@@ -55,7 +55,7 @@ const DriveList = ({ hardware, activity }: DriveListProps) => (
                   {now.usedBytes === null || now.filesystemBytes === null ? null : (
                     <>
                       <Progress
-                        label={t('screens.adminArea.hardware.usedOfSize', {
+                        label={t("screens.adminArea.hardware.usedOfSize", {
                           used: formatBytes(now.usedBytes),
                           size: formatBytes(now.filesystemBytes),
                         })}
@@ -103,19 +103,19 @@ const DriveList = ({ hardware, activity }: DriveListProps) => (
 
     {hardware.sataPorts === null || hardware.sataPorts.total === 0 ? null : (
       <span className="block px-2.5 pb-1 pt-0.5 text-xs text-muted">
-        {t('screens.adminArea.hardware.freeOfSataPorts', {
+        {t("screens.adminArea.hardware.freeOfSataPorts", {
           free: (hardware.sataPorts.total - hardware.sataPorts.inUse).toLocaleString(),
           total: hardware.sataPorts.total.toLocaleString(),
         })}
       </span>
     )}
 
-    {hardware.surroundings === 'virtualMachine' ? (
-      <ListNote>{t('screens.adminArea.hardware.insideAVirtualMachine')}</ListNote>
+    {hardware.surroundings === "virtualMachine" ? (
+      <ListNote>{t("screens.adminArea.hardware.insideAVirtualMachine")}</ListNote>
     ) : null}
   </>
 );
 
-DriveList.displayName = 'DriveList';
+DriveList.displayName = "DriveList";
 
 export { DriveList };

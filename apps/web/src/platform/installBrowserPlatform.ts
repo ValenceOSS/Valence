@@ -1,19 +1,19 @@
-import { theBrowsersKeptAnswers } from '@ValenceScreens/admin/theBrowsersKeptAnswers';
-import { detectClientKind } from '@ValenceClient/playback/detectClientKind';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { theBrowserAudio } from '@ValenceScreens/music/theBrowserAudio';
-import { theBrowserPreviewAudio } from '@ValenceScreens/music/theBrowserPreviewAudio';
-import { theBrowsersListeningAudio } from '@ValenceScreens/listening/theBrowsersListeningAudio';
-import { theBrowsersStore } from '@ValenceClient/platform/theBrowsersStore';
-import { sessionCookies } from '@ValenceClient/platform/sessionCookies';
-import { describeThisBrowser } from '@ValenceWeb/platform/describeThisBrowser';
-import { hintsAboutThisBrowser } from '@ValenceWeb/platform/hintsAboutThisBrowser';
-import { carryTheDevice } from '@ValenceClient/platform/carryTheDevice';
-import { noFilesAreKept } from '@ValenceClient/platform/noFilesAreKept';
-import { noListeningFilesAreKept } from '@ValenceClient/platform/noListeningFilesAreKept';
-import { thisTabsId } from '@ValenceWeb/platform/thisTabsId';
-import { theBrowsersReach } from '@ValenceWeb/platform/theBrowsersReach';
-import { openRealtimeSocket } from '@ValenceWeb/realtime/openRealtimeSocket';
+import { theBrowsersKeptAnswers } from "@ValenceScreens/admin/theBrowsersKeptAnswers";
+import { detectClientKind } from "@ValenceClient/playback/detectClientKind";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { theBrowserAudio } from "@ValenceScreens/music/theBrowserAudio";
+import { theBrowserPreviewAudio } from "@ValenceScreens/music/theBrowserPreviewAudio";
+import { theBrowsersListeningAudio } from "@ValenceScreens/listening/theBrowsersListeningAudio";
+import { theBrowsersStore } from "@ValenceClient/platform/theBrowsersStore";
+import { sessionCookies } from "@ValenceClient/platform/sessionCookies";
+import { describeThisBrowser } from "@ValenceWeb/platform/describeThisBrowser";
+import { hintsAboutThisBrowser } from "@ValenceWeb/platform/hintsAboutThisBrowser";
+import { carryTheDevice } from "@ValenceClient/platform/carryTheDevice";
+import { noFilesAreKept } from "@ValenceClient/platform/noFilesAreKept";
+import { noListeningFilesAreKept } from "@ValenceClient/platform/noListeningFilesAreKept";
+import { thisTabsId } from "@ValenceWeb/platform/thisTabsId";
+import { theBrowsersReach } from "@ValenceWeb/platform/theBrowsersReach";
+import { openRealtimeSocket } from "@ValenceWeb/realtime/openRealtimeSocket";
 
 /**
  * Tells the application it is running in a browser, which is the first thing that has to happen —
@@ -45,7 +45,7 @@ const installBrowserPlatform = (): void => {
     musicAudio: theBrowserAudio,
     previewAudio: theBrowserPreviewAudio,
     listeningAudio: theBrowsersListeningAudio,
-    passkeys: () => ({ kind: 'in-the-page' }),
+    passkeys: () => ({ kind: "in-the-page" }),
   });
   carryTheDevice();
 };

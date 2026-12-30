@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useRef } from 'react';
-import { correctDrift } from '@ValenceCore/functions/correctDrift';
-import { whatToReport } from '@ValenceCore/functions/whatToReport';
-import { describeCommand } from '@ValenceClient/party/describeCommand';
-import type { PartyPlayback } from '@ValenceClient/party/PartyPlayback';
-import type { RoomPlayer } from '@ValenceClient/party/RoomPlayer';
-import { reportPlaybackNote } from '@ValenceClient/playback/reportPlaybackNote';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { useCallback, useEffect, useRef } from "react";
+import { correctDrift } from "@ValenceCore/functions/correctDrift";
+import { whatToReport } from "@ValenceCore/functions/whatToReport";
+import { describeCommand } from "@ValenceClient/party/describeCommand";
+import type { PartyPlayback } from "@ValenceClient/party/PartyPlayback";
+import type { RoomPlayer } from "@ValenceClient/party/RoomPlayer";
+import { reportPlaybackNote } from "@ValenceClient/playback/reportPlaybackNote";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
 const REPORT_EVERY_MS = 1000;
 
@@ -36,7 +36,7 @@ const moveToTheRoom = (
   player: RoomPlayer,
   partyId: string,
   toSeconds: number,
-  because: 'joined' | 'drifted',
+  because: "joined" | "drifted",
 ): void => {
   const fromSeconds = player.currentSeconds() + player.frameSkewSeconds();
 
@@ -44,7 +44,7 @@ const moveToTheRoom = (
 
   void reportPlaybackNote(
     {
-      kind: 'caughtUp',
+      kind: "caughtUp",
       partyId,
       fromSeconds: Math.max(0, fromSeconds),
       toSeconds: Math.max(0, toSeconds),
@@ -121,7 +121,7 @@ const useFollowTheRoom = ({
     const showing = player.currentSeconds() + player.frameSkewSeconds();
 
     if (Math.abs(reference - showing) > CATCH_UP_BEYOND_SECONDS) {
-      moveToTheRoom(player, party.id, reference, 'joined');
+      moveToTheRoom(player, party.id, reference, "joined");
     }
   }, [party, reference, party?.meConnectionId]);
 
@@ -143,7 +143,7 @@ const useFollowTheRoom = ({
       onSaid(said);
     }
 
-    if (command.command.kind !== 'changeWhatIsPlaying') {
+    if (command.command.kind !== "changeWhatIsPlaying") {
       player.seekTo(command.command.atSeconds);
     }
   }, [command, meConnectionId, onSaid]);
@@ -235,8 +235,8 @@ const useFollowTheRoom = ({
       isStalled: player.bufferedAheadSeconds() <= 0,
     });
 
-    if (corrected.kind === 'snap') {
-      moveToTheRoom(player, held.id, reference, 'drifted');
+    if (corrected.kind === "snap") {
+      moveToTheRoom(player, held.id, reference, "drifted");
       player.setRate(1);
 
       return;
@@ -246,7 +246,7 @@ const useFollowTheRoom = ({
       return;
     }
 
-    player.setRate(corrected.kind === 'rate' ? corrected.rate : 1);
+    player.setRate(corrected.kind === "rate" ? corrected.rate : 1);
   }, [party, reference]);
 
   const rememberWhere = useCallback((seconds: number) => {

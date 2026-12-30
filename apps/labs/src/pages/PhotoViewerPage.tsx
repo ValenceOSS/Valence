@@ -1,12 +1,12 @@
-import { Download, Heart, Share } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { PhotoTile } from '@ValenceLabs/core/components/PhotoTile/PhotoTile';
-import { PhotoViewer } from '@ValenceLabs/core/components/PhotoViewer/PhotoViewer';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { PhotoDetails } from '@ValenceLabsSite/pages/photos/PhotoDetails';
-import { libraryOf } from '@ValenceLabsSite/pages/photos/libraryOf';
+import { Download, Heart, Share } from "@keyline-icons/react";
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { PhotoTile } from "@ValenceLabs/core/components/PhotoTile/PhotoTile";
+import { PhotoViewer } from "@ValenceLabs/core/components/PhotoViewer/PhotoViewer";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { PhotoDetails } from "@ValenceLabsSite/pages/photos/PhotoDetails";
+import { libraryOf } from "@ValenceLabsSite/pages/photos/libraryOf";
 
 const { photos: PHOTOS } = libraryOf(40);
 const BY_ID = new Map(PHOTOS.map((photo) => [photo.id, photo]));
@@ -49,7 +49,7 @@ const Viewer = ({ actions }: { actions: boolean }) => {
     </>
   );
 };
-Viewer.displayName = 'Viewer';
+Viewer.displayName = "Viewer";
 
 const PhotoViewerPage = () => (
   <Section
@@ -61,6 +61,6 @@ const PhotoViewerPage = () => (
     </Demo>
   </Section>
 );
-PhotoViewerPage.displayName = 'PhotoViewerPage';
+PhotoViewerPage.displayName = "PhotoViewerPage";
 
 export { PhotoViewerPage };

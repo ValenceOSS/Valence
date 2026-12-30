@@ -1,4 +1,4 @@
-import type { ChaptersOf } from '@ValenceClient/admin/ChaptersOf.types';
+import type { ChaptersOf } from "@ValenceClient/admin/ChaptersOf.types";
 
 type ChapterTitlesDialogProps = {
   of: ChaptersOf | null;

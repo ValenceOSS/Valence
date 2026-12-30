@@ -1,4 +1,4 @@
-import { titleWordsOf } from '@ValenceServer/books/matching/titleWordsOf';
+import { titleWordsOf } from "@ValenceServer/books/matching/titleWordsOf";
 
 /**
  * Whether a book's title is another book's, or holds it whole among others, as "1984 / Animal Farm"
@@ -12,7 +12,7 @@ import { titleWordsOf } from '@ValenceServer/books/matching/titleWordsOf';
 const includesTitle = (title: string, own: string): boolean => {
   const words = titleWordsOf(own);
 
-  return words !== '' && ` ${titleWordsOf(title)} `.includes(` ${words} `);
+  return words !== "" && ` ${titleWordsOf(title)} `.includes(` ${words} `);
 };
 
 export { includesTitle };

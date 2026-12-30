@@ -1,4 +1,4 @@
-import type { MediaRequest, Requester } from '@ValenceContracts/schemas/MediaRequest';
+import type { MediaRequest, Requester } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Everybody who has asked for something, the first asker first and the rest in the order they
@@ -8,8 +8,8 @@ import type { MediaRequest, Requester } from '@ValenceContracts/schemas/MediaReq
  * @returns Who asked.
  */
 const askersOf = (
-  request: Pick<MediaRequest, 'requestedBy' | 'alsoAskedBy' | 'origin'>,
+  request: Pick<MediaRequest, "requestedBy" | "alsoAskedBy" | "origin">,
 ): Requester[] =>
-  request.origin === 'monitored' ? [] : [request.requestedBy, ...request.alsoAskedBy];
+  request.origin === "monitored" ? [] : [request.requestedBy, ...request.alsoAskedBy];
 
 export { askersOf };

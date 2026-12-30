@@ -10,8 +10,8 @@ const fillTemplate = (
   values: { id: string; version: string; file: string },
 ): string =>
   template
-    .replaceAll('{id}', encodeURIComponent(values.id))
-    .replaceAll('{version}', encodeURIComponent(values.version))
-    .replaceAll('{file}', encodeURIComponent(values.file));
+    .replaceAll("{id}", encodeURIComponent(values.id))
+    .replaceAll("{version}", encodeURIComponent(values.version))
+    .replaceAll("{file}", encodeURIComponent(values.file));
 
 export { fillTemplate };

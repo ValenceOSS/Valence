@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { ProfileColour, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import type { ReactNode } from "react";
+import type { ProfileColour, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 type ProfileRosterProps = {
   profiles: readonly ViewerProfile[];

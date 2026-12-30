@@ -1,6 +1,6 @@
-import { lt } from 'drizzle-orm';
-import type { MetricsDatabase } from '@ValenceMetrics/db/MetricsDatabase';
-import { installs } from '@ValenceMetrics/db/Schema';
+import { lt } from "drizzle-orm";
+import type { MetricsDatabase } from "@ValenceMetrics/db/MetricsDatabase";
+import { installs } from "@ValenceMetrics/db/Schema";
 
 const A_YEAR = 365 * 24 * 60 * 60 * 1000;
 

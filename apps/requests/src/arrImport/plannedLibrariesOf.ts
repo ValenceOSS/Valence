@@ -3,13 +3,13 @@ import type {
   ArrImportLibraryPlan,
   ArrImportUnplacedFolder,
   ArrPathMapping,
-} from '@ValenceContracts/schemas/ArrImport';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { ArrSetup } from '@ValenceRequests/arrImport/ArrSetup';
-import { isWithin } from '@ValenceRequests/arrImport/isWithin';
-import { libraryForPath } from '@ValenceRequests/arrImport/libraryForPath';
-import type { PlannedProfile } from '@ValenceRequests/arrImport/plannedProfilesOf';
-import { profileSourceOf } from '@ValenceRequests/arrImport/profileSourceOf';
+} from "@ValenceContracts/schemas/ArrImport";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { ArrSetup } from "@ValenceRequests/arrImport/ArrSetup";
+import { isWithin } from "@ValenceRequests/arrImport/isWithin";
+import { libraryForPath } from "@ValenceRequests/arrImport/libraryForPath";
+import type { PlannedProfile } from "@ValenceRequests/arrImport/plannedProfilesOf";
+import { profileSourceOf } from "@ValenceRequests/arrImport/profileSourceOf";
 
 type PlannedLibrary = {
   report: ArrImportLibraryPlan;
@@ -20,10 +20,10 @@ type PlannedLibrary = {
   profile: PlannedProfile | null;
 };
 
-const LIBRARY_KINDS: Readonly<Record<ArrSetup['kind'], LibraryKind>> = {
-  radarr: 'movies',
-  sonarr: 'shows',
-  lidarr: 'music',
+const LIBRARY_KINDS: Readonly<Record<ArrSetup["kind"], LibraryKind>> = {
+  radarr: "movies",
+  sonarr: "shows",
+  lidarr: "music",
 };
 
 /**
@@ -36,7 +36,7 @@ const commonest = (ids: readonly (number | null | undefined)[]): number | null =
   const counted = new Map<number, number>();
 
   for (const id of ids) {
-    if (typeof id === 'number' && id > 0) {
+    if (typeof id === "number" && id > 0) {
       counted.set(id, (counted.get(id) ?? 0) + 1);
     }
   }
@@ -97,7 +97,7 @@ const plannedLibrariesOf = (
   return {
     libraries: [...claimed.values()].map(({ setup, folders, isGuessed, library }) => {
       const isHere = (path: string | null | undefined) =>
-        typeof path === 'string' && folders.some((folder) => isWithin(path, folder));
+        typeof path === "string" && folders.some((folder) => isWithin(path, folder));
       const items = [...setup.movies, ...setup.series, ...setup.artists].filter((item) =>
         isHere(item.rootFolderPath ?? item.path),
       );
@@ -108,7 +108,7 @@ const plannedLibrariesOf = (
         setup.profiles[0]?.id ??
         null;
       const metadataProfileId =
-        setup.kind === 'lidarr'
+        setup.kind === "lidarr"
           ? (commonest(
               setup.artists
                 .filter((artist) => isHere(artist.rootFolderPath ?? artist.path))
@@ -136,7 +136,7 @@ const plannedLibrariesOf = (
           profileName: profile?.draft.name ?? null,
         },
         setup,
-        rootFolder: folders[0] ?? '',
+        rootFolder: folders[0] ?? "",
         arrProfileId,
         metadataProfileId,
         profile,

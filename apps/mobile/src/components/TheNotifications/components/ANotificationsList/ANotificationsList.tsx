@@ -1,26 +1,26 @@
-import { Inbox } from '@keyline-icons/react-native';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, StyleSheet, View } from 'react-native';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ANotification } from '@ValenceMobile/components/TheNotifications/components/ANotification/ANotification';
+import { Inbox } from "@keyline-icons/react-native";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Alert, StyleSheet, View } from "react-native";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { ANotification } from "@ValenceMobile/components/TheNotifications/components/ANotification/ANotification";
 import {
   clearNotifications,
   markNotificationsRead,
-} from '@ValenceClient/notifications/fetchNotifications';
-import { notificationQueries } from '@ValenceClient/query/notificationQueries';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { whereANotificationLeads } from '@ValenceClient/notifications/whereANotificationLeads';
-import { readPartyInvitation } from '@ValenceClient/party/readPartyInvitation';
-import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import type { ANotificationsListProps } from './ANotificationsList.types';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+} from "@ValenceClient/notifications/fetchNotifications";
+import { notificationQueries } from "@ValenceClient/query/notificationQueries";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { whereANotificationLeads } from "@ValenceClient/notifications/whereANotificationLeads";
+import { readPartyInvitation } from "@ValenceClient/party/readPartyInvitation";
+import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
+import type { ANotificationsListProps } from "./ANotificationsList.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const styles = StyleSheet.create({
-  actions: { flexDirection: 'row', gap: 10 },
+  actions: { flexDirection: "row", gap: 10 },
 });
 
 /**
@@ -38,9 +38,9 @@ const ANotificationsList = ({ onOpen, onJoin, onBack }: ANotificationsListProps)
   const cache = useQueryClient();
   const colours = useTheColours();
   const inbox = useQuery(notificationQueries.inbox());
-  const mayJoinParties = useWatchingMay('mayJoinParties');
+  const mayJoinParties = useWatchingMay("mayJoinParties");
   const notifications = (inbox.data?.notifications ?? []).filter(
-    (notification) => mayJoinParties || notification.event !== 'party.invited',
+    (notification) => mayJoinParties || notification.event !== "party.invited",
   );
   const now = new Date();
 
@@ -48,13 +48,13 @@ const ANotificationsList = ({ onOpen, onJoin, onBack }: ANotificationsListProps)
 
   const clearThemAll = () => {
     Alert.alert(
-      t('phone.theNotifications.clearEveryNotification'),
-      t('phone.theNotifications.theyAreGoneForGood'),
+      t("phone.theNotifications.clearEveryNotification"),
+      t("phone.theNotifications.theyAreGoneForGood"),
       [
-        { text: t('common.keepThem'), style: 'cancel' },
+        { text: t("common.keepThem"), style: "cancel" },
         {
-          text: t('common.clearAll'),
-          style: 'destructive',
+          text: t("common.clearAll"),
+          style: "destructive",
           onPress: () => {
             void clearNotifications().then(reread);
           },
@@ -73,20 +73,20 @@ const ANotificationsList = ({ onOpen, onJoin, onBack }: ANotificationsListProps)
               void markNotificationsRead().then(reread);
             }}
           >
-            {t('common.markAllRead')}
+            {t("common.markAllRead")}
           </Button>
           <Button tone="ghost" onPress={clearThemAll}>
-            {t('common.clearAll')}
+            {t("common.clearAll")}
           </Button>
         </View>
       )}
 
       {inbox.isPending ? <ASpinner colour={colours.textMuted} /> : null}
 
-      {inbox.isError ? <Words tone="danger">{t('common.thoseCouldNotBeRead')}</Words> : null}
+      {inbox.isError ? <Words tone="danger">{t("common.thoseCouldNotBeRead")}</Words> : null}
 
       {!inbox.isPending && notifications.length === 0 ? (
-        <ANothingHere of={Inbox} title={t('phone.theNotifications.nothingNew')} />
+        <ANothingHere of={Inbox} title={t("phone.theNotifications.nothingNew")} />
       ) : null}
 
       {notifications.length === 0 ? null : (
@@ -123,6 +123,6 @@ const ANotificationsList = ({ onOpen, onJoin, onBack }: ANotificationsListProps)
   );
 };
 
-ANotificationsList.displayName = 'ANotificationsList';
+ANotificationsList.displayName = "ANotificationsList";
 
 export { ANotificationsList };

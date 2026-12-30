@@ -1,27 +1,27 @@
-import { useState } from 'react';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { TagsField } from '@ValenceScreens/components/TagsField/TagsField';
-import { textOfValue } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/textOfValue';
-import { OpenOnSite } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/OpenOnSite/OpenOnSite';
-import { addressOfId } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/addressOfId';
-import { ContentRatingField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/ContentRatingField/ContentRatingField';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { TextArea } from '@ValenceLabs/core/components/TextArea/TextArea';
-import { placeholderOf } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/placeholderOf';
-import { DateField } from '@ValenceScreens/components/DateField/DateField';
-import { WORD_FIELDS } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/WORD_FIELDS';
-import { SourcedField } from '@ValenceScreens/components/AdminArea/components/SourcedField/SourcedField';
-import { labelOfField } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField';
-import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
-import type { MetadataFieldProps } from './MetadataField.types';
-import { regionName } from '@ValenceScreens/live/regionName';
-import { valueOfTyped } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/valueOfTyped';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { TagsField } from "@ValenceScreens/components/TagsField/TagsField";
+import { textOfValue } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/textOfValue";
+import { OpenOnSite } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/OpenOnSite/OpenOnSite";
+import { addressOfId } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/addressOfId";
+import { ContentRatingField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/ContentRatingField/ContentRatingField";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { TextArea } from "@ValenceLabs/core/components/TextArea/TextArea";
+import { placeholderOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/placeholderOf";
+import { DateField } from "@ValenceScreens/components/DateField/DateField";
+import { WORD_FIELDS } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/WORD_FIELDS";
+import { SourcedField } from "@ValenceScreens/components/AdminArea/components/SourcedField/SourcedField";
+import { labelOfField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField";
+import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
+import type { MetadataFieldProps } from "./MetadataField.types";
+import { regionName } from "@ValenceScreens/live/regionName";
+import { valueOfTyped } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/valueOfTyped";
+import { t } from "@ValenceI18n/t";
 
-const LONG: readonly TitleField[] = ['overview', 'note'];
+const LONG: readonly TitleField[] = ["overview", "note"];
 
-const NUMBERS: readonly TitleField[] = ['rating', 'rottenTomatoes'];
+const NUMBERS: readonly TitleField[] = ["rating", "rottenTomatoes"];
 
 const TRAILER = /^[A-Za-z0-9_-]{11}$/u;
 
@@ -54,18 +54,18 @@ const MetadataField = ({
   change,
   onShowHistory,
   suggestions,
-  region = 'GB',
+  region = "GB",
   placeholder,
   isLabelHidden = false,
   className,
 }: MetadataFieldProps) => {
   const label =
-    field === 'certifications'
-      ? t('screens.adminArea.titleDetails.contentRatingIn', { country: regionName(region) })
+    field === "certifications"
+      ? t("screens.adminArea.titleDetails.contentRatingIn", { country: regionName(region) })
       : labelOfField(field, kind);
   const [isBusy, setBusy] = useState(false);
   const isWords = WORD_FIELDS.includes(field);
-  const isLocked = state?.source === 'locked';
+  const isLocked = state?.source === "locked";
   const hint = placeholder ?? placeholderOf(field);
 
   const act = (request: Parameters<typeof change>[0]) => {
@@ -81,11 +81,11 @@ const MetadataField = ({
   };
 
   const address =
-    typeof shown !== 'string'
+    typeof shown !== "string"
       ? null
-      : field === 'imdbId' || field === 'tvdbId' || field === 'anilistId' || field === 'malId'
-        ? addressOfId(field, shown, kind === 'show')
-        : field === 'trailer' && TRAILER.test(shown)
+      : field === "imdbId" || field === "tvdbId" || field === "anilistId" || field === "malId"
+        ? addressOfId(field, shown, kind === "show")
+        : field === "trailer" && TRAILER.test(shown)
           ? `https://www.youtube.com/watch?v=${shown}`
           : null;
   const control = isWords ? (
@@ -94,22 +94,22 @@ const MetadataField = ({
       hideLabel
       disabled={isLocked}
       {...(hint === undefined ? {} : { placeholder: hint })}
-      values={Array.isArray(shown) ? shown.filter((one) => typeof one === 'string') : []}
+      values={Array.isArray(shown) ? shown.filter((one) => typeof one === "string") : []}
       onValuesChange={(values) => {
-        setShown(field === 'countries' ? values.map((one) => one.trim().toUpperCase()) : values);
+        setShown(field === "countries" ? values.map((one) => one.trim().toUpperCase()) : values);
       }}
       {...(suggestions === undefined ? {} : { suggestions })}
     />
-  ) : field === 'certifications' ? (
+  ) : field === "certifications" ? (
     <ContentRatingField
-      ratings={shown !== null && typeof shown === 'object' && !Array.isArray(shown) ? shown : {}}
+      ratings={shown !== null && typeof shown === "object" && !Array.isArray(shown) ? shown : {}}
       region={region}
       isDisabled={isLocked}
       onRatingsChange={(ratings) => {
         setShown(ratings);
       }}
     />
-  ) : field === 'releaseDate' || field === 'addedAt' ? (
+  ) : field === "releaseDate" || field === "addedAt" ? (
     <DateField
       label={label}
       isLabelHidden
@@ -126,7 +126,7 @@ const MetadataField = ({
         <TextArea
           value={textOfValue(shown)}
           disabled={isLocked}
-          rows={field === 'note' ? 1 : 3}
+          rows={field === "note" ? 1 : 3}
           grow
           {...(hint === undefined ? {} : { placeholder: hint })}
           onChange={(event) => {
@@ -136,21 +136,21 @@ const MetadataField = ({
       ) : (
         <Input
           value={textOfValue(shown)}
-          type={NUMBERS.includes(field) ? 'number' : 'text'}
+          type={NUMBERS.includes(field) ? "number" : "text"}
           disabled={isLocked}
           {...(hint === undefined ? {} : { placeholder: hint })}
-          {...(field === 'rating' ? { min: 0, max: 10 } : {})}
-          {...(field === 'rottenTomatoes' ? { min: 0, max: 100 } : {})}
-          {...(field === 'rating'
-            ? { unit: '/ 10' }
-            : field === 'rottenTomatoes'
-              ? { unit: '%' }
+          {...(field === "rating" ? { min: 0, max: 10 } : {})}
+          {...(field === "rottenTomatoes" ? { min: 0, max: 100 } : {})}
+          {...(field === "rating"
+            ? { unit: "/ 10" }
+            : field === "rottenTomatoes"
+              ? { unit: "%" }
               : {})}
           end={
             address === null ? undefined : (
               <OpenOnSite
                 href={address}
-                label={t('screens.adminArea.titleDetails.openOnSite', { site: label })}
+                label={t("screens.adminArea.titleDetails.openOnSite", { site: label })}
               />
             )
           }
@@ -185,6 +185,6 @@ const MetadataField = ({
   );
 };
 
-MetadataField.displayName = 'MetadataField';
+MetadataField.displayName = "MetadataField";
 
 export { MetadataField };

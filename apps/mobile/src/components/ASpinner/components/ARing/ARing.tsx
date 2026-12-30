@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { ASegment } from '@ValenceMobile/components/ASpinner/components/ASegment/ASegment';
-import { glowOverATurn } from '@ValenceMobile/components/ASpinner/components/ARing/glowOverATurn';
-import { segmentsLitAt } from '@ValenceCore/functions/segmentsLitAt';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import type { ARingProps } from './ARing.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useRef, useState } from "react";
+import { Animated, StyleSheet, View } from "react-native";
+import { ASegment } from "@ValenceMobile/components/ASpinner/components/ASegment/ASegment";
+import { glowOverATurn } from "@ValenceMobile/components/ASpinner/components/ARing/glowOverATurn";
+import { segmentsLitAt } from "@ValenceCore/functions/segmentsLitAt";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import type { ARingProps } from "./ARing.types";
+import { t } from "@ValenceI18n/t";
 
 const SEGMENTS = 8;
 
@@ -25,7 +25,7 @@ const ICON_SHARE = 0.8;
 const HELD_STILL = { from: 0, lit: SEGMENTS - 2 };
 
 const styles = StyleSheet.create({
-  whole: { alignSelf: 'center' },
+  whole: { alignSelf: "center" },
 });
 
 /**
@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
 const ARing = ({
   colour,
   size = 24,
-  label = t('common.reading'),
+  label = t("common.reading"),
   isFinishing = false,
   onFilled,
 }: ARingProps) => {
@@ -54,7 +54,7 @@ const ARing = ({
     Array.from({ length: SEGMENTS }, (_, at) => ({
       turned: turning.interpolate({
         ...glowOverATurn(at, SEGMENTS, FADES_OVER / TICK_MILLISECONDS, DIM, EASINGS.outCubic),
-        extrapolate: 'clamp',
+        extrapolate: "clamp",
       }),
       held: new Animated.Value(DIM),
     })),
@@ -190,6 +190,6 @@ const ARing = ({
   );
 };
 
-ARing.displayName = 'ARing';
+ARing.displayName = "ARing";
 
 export { ARing };

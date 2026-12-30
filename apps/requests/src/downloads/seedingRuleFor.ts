@@ -1,5 +1,5 @@
-import type { Indexer, Release } from '@ValenceContracts/schemas/Indexer';
-import type { SeedingRule } from '@ValenceRequests/downloads/hasSeededEnough';
+import type { Indexer, Release } from "@ValenceContracts/schemas/Indexer";
+import type { SeedingRule } from "@ValenceRequests/downloads/hasSeededEnough";
 
 type Keeping = SeedingRule & { removesWhenDone: boolean };
 
@@ -15,8 +15,8 @@ type Keeping = SeedingRule & { removesWhenDone: boolean };
  * @param indexer - The indexer, or nothing where it is no longer set up.
  * @returns Whether to clear its torrents up.
  */
-const removesByDefault = (indexer: Pick<Indexer, 'privacy'> | null): boolean =>
-  indexer?.privacy === 'public';
+const removesByDefault = (indexer: Pick<Indexer, "privacy"> | null): boolean =>
+  indexer?.privacy === "public";
 
 /**
  * The larger of two requirements, either of which may be unset.
@@ -50,8 +50,8 @@ const theGreater = (asked: number | null, demanded: number | null): number | nul
  * @returns Whether to clear it up, and what it owes first.
  */
 const seedingRuleFor = (
-  indexer: Pick<Indexer, 'privacy' | 'removesWhenDone' | 'seedSeconds' | 'seedRatio'> | null,
-  release: Pick<Release, 'minimumSeedSeconds' | 'minimumRatio'> | null,
+  indexer: Pick<Indexer, "privacy" | "removesWhenDone" | "seedSeconds" | "seedRatio"> | null,
+  release: Pick<Release, "minimumSeedSeconds" | "minimumRatio"> | null,
 ): Keeping => ({
   removesWhenDone: indexer?.removesWhenDone ?? removesByDefault(indexer),
   seedSeconds: theGreater(indexer?.seedSeconds ?? null, release?.minimumSeedSeconds ?? null),

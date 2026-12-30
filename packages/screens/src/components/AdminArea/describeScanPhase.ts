@@ -1,11 +1,11 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 const PHASE_LABELS: Readonly<Record<string, string>> = {
-  probing: t('screens.adminArea.scanProgressBar.probing'),
-  previews: t('screens.adminArea.scanProgressBar.generatingPreviews'),
-  trickplay: t('screens.adminArea.describeQueueKind.drawingScrubPreviews'),
-  segments: t('screens.adminArea.scanProgressBar.findingIntros'),
-  clearing: t('screens.adminArea.scanProgressBar.clearing'),
+  probing: t("screens.adminArea.scanProgressBar.probing"),
+  previews: t("screens.adminArea.scanProgressBar.generatingPreviews"),
+  trickplay: t("screens.adminArea.describeQueueKind.drawingScrubPreviews"),
+  segments: t("screens.adminArea.scanProgressBar.findingIntros"),
+  clearing: t("screens.adminArea.scanProgressBar.clearing"),
 };
 
 /**

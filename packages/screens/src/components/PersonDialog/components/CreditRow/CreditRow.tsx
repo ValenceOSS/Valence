@@ -1,8 +1,8 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { describeCredit } from '@ValenceClient/people/describeCredit';
-import { IN_LIBRARY_BADGE } from '@ValenceScreens/library/IN_LIBRARY_BADGE';
-import type { CreditRowProps } from './CreditRow.types';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { describeCredit } from "@ValenceClient/people/describeCredit";
+import { IN_LIBRARY_BADGE } from "@ValenceScreens/library/IN_LIBRARY_BADGE";
+import type { CreditRowProps } from "./CreditRow.types";
 
 /**
  * One title somebody was in, on their timeline: its poster, its name and the part they played,
@@ -12,7 +12,7 @@ import type { CreditRowProps } from './CreditRow.types';
  * @param onSelect - Opens the title; left out, the row cannot be pressed.
  */
 const CreditRow = ({ credit, onSelect }: CreditRowProps) => {
-  const isHeld = credit.standing.status === 'library';
+  const isHeld = credit.standing.status === "library";
   const says = describeCredit(credit);
 
   return (
@@ -58,6 +58,6 @@ const CreditRow = ({ credit, onSelect }: CreditRowProps) => {
   );
 };
 
-CreditRow.displayName = 'CreditRow';
+CreditRow.displayName = "CreditRow";
 
 export { CreditRow };

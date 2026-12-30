@@ -1,5 +1,5 @@
-import type { PartyChatLine, PartyRole, WatchParty } from '@ValenceContracts/schemas/WatchParty';
-import type { Askable } from '@ValenceClient/party/whoCanBeAsked';
+import type { PartyChatLine, PartyRole, WatchParty } from "@ValenceContracts/schemas/WatchParty";
+import type { Askable } from "@ValenceClient/party/whoCanBeAsked";
 
 type PartyMenuProps = {
   party: WatchParty | null;

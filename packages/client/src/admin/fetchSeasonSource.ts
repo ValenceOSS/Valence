@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { SeasonSourceStateSchema } from '@ValenceContracts/schemas/SeasonSource';
-import type { SeasonSourceState } from '@ValenceContracts/schemas/SeasonSource';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { SeasonSourceStateSchema } from "@ValenceContracts/schemas/SeasonSource";
+import type { SeasonSourceState } from "@ValenceContracts/schemas/SeasonSource";
 
 /**
  * Reads which catalogue entry's season a season is read from, where it is another's.

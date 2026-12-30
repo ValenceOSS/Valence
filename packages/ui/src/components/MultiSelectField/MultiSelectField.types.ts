@@ -11,7 +11,7 @@ type MultiSelectFieldProps = {
   onChange: (next: string[]) => void;
   placeholder?: string;
   description?: string;
-  size?: 'sm' | 'md';
+  size?: "sm" | "md";
   isLabelHidden?: boolean;
   className?: string;
 };

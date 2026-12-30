@@ -1,22 +1,22 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const ScheduleTriggerSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('startup') }),
+const ScheduleTriggerSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("startup") }),
   z.object({
-    kind: z.literal('everyMinutes'),
+    kind: z.literal("everyMinutes"),
     minutes: z.number().int().min(1).max(59),
   }),
   z.object({
-    kind: z.literal('everyHours'),
+    kind: z.literal("everyHours"),
     hours: z.number().int().min(1).max(23),
   }),
   z.object({
-    kind: z.literal('daily'),
+    kind: z.literal("daily"),
     hour: z.number().int().min(0).max(23),
     minute: z.number().int().min(0).max(59),
   }),
   z.object({
-    kind: z.literal('weekly'),
+    kind: z.literal("weekly"),
     dayOfWeek: z.number().int().min(0).max(6),
     hour: z.number().int().min(0).max(23),
     minute: z.number().int().min(0).max(59),
@@ -34,15 +34,15 @@ type ScheduleTrigger = z.infer<typeof ScheduleTriggerSchema>;
  */
 const toCron = (trigger: ScheduleTrigger): string | null => {
   switch (trigger.kind) {
-    case 'startup':
+    case "startup":
       return null;
-    case 'everyMinutes':
+    case "everyMinutes":
       return `*/${trigger.minutes.toString()} * * * *`;
-    case 'everyHours':
+    case "everyHours":
       return `0 */${trigger.hours.toString()} * * *`;
-    case 'daily':
+    case "daily":
       return `${trigger.minute.toString()} ${trigger.hour.toString()} * * *`;
-    case 'weekly':
+    case "weekly":
       return `${trigger.minute.toString()} ${trigger.hour.toString()} * * ${trigger.dayOfWeek.toString()}`;
   }
 };

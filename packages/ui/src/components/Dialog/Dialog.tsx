@@ -1,80 +1,80 @@
-import { FRAME } from '@ValenceUI/tokens/FRAME';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import * as RadixDialog from '@radix-ui/react-dialog';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { usePortalContainer } from '@ValenceUI/usePortalContainer';
-import { useRoomBeside } from '@ValenceUI/useRoomBeside';
-import { coverPage } from '@ValenceUI/pageCover';
-import { isOverDialogs } from '@ValenceUI/isOverDialogs';
-import { companionContext } from './companionContext';
-import type { CompanionSlot } from './companionContext';
-import { DialogFootBlur } from './components/DialogFootBlur/DialogFootBlur';
-import { useHeldWhileClosing } from './useHeldWhileClosing';
-import { useSheetDrag } from './useSheetDrag';
-import { Button } from '@ValenceUI/Button';
-import { t } from '@ValenceI18n/t';
-import type { DialogProps, DialogSize } from './Dialog.types';
+import { FRAME } from "@ValenceUI/tokens/FRAME";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import * as RadixDialog from "@radix-ui/react-dialog";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import { usePortalContainer } from "@ValenceUI/usePortalContainer";
+import { useRoomBeside } from "@ValenceUI/useRoomBeside";
+import { coverPage } from "@ValenceUI/pageCover";
+import { isOverDialogs } from "@ValenceUI/isOverDialogs";
+import { companionContext } from "./companionContext";
+import type { CompanionSlot } from "./companionContext";
+import { DialogFootBlur } from "./components/DialogFootBlur/DialogFootBlur";
+import { useHeldWhileClosing } from "./useHeldWhileClosing";
+import { useSheetDrag } from "./useSheetDrag";
+import { Button } from "@ValenceUI/Button";
+import { t } from "@ValenceI18n/t";
+import type { DialogProps, DialogSize } from "./Dialog.types";
 
 const OVERLAY_MOTION = [
-  'data-[state=open]:animate-in data-[state=open]:fade-in-0',
-  'data-[state=closed]:animate-out data-[state=closed]:fade-out-0',
-  'duration-[var(--duration-base)] ease-[var(--ease-out)]',
-  'data-[state=closed]:duration-[var(--duration-leaving)] data-[state=closed]:ease-[var(--ease-in-out)]',
-  'motion-reduce:duration-[var(--duration-instant)]',
-].join(' ');
+  "data-[state=open]:animate-in data-[state=open]:fade-in-0",
+  "data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
+  "duration-[var(--duration-base)] ease-[var(--ease-out)]",
+  "data-[state=closed]:duration-[var(--duration-leaving)] data-[state=closed]:ease-[var(--ease-in-out)]",
+  "motion-reduce:duration-[var(--duration-instant)]",
+].join(" ");
 
 const CENTERED_MOTION = [
-  'data-[state=open]:animate-in data-[state=closed]:animate-out',
-  'data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0',
-  'max-sm:data-[state=open]:slide-in-from-bottom-8 max-sm:data-[state=closed]:slide-out-to-bottom-8',
-  'sm:data-[state=open]:zoom-in-95 sm:data-[state=closed]:zoom-out-95',
-  'duration-[var(--duration-base)] ease-[var(--ease-out)]',
-  'data-[state=closed]:duration-[var(--duration-leaving)] data-[state=closed]:ease-[var(--ease-in-out)]',
-  'motion-reduce:duration-[var(--duration-instant)]',
-].join(' ');
+  "data-[state=open]:animate-in data-[state=closed]:animate-out",
+  "data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
+  "max-sm:data-[state=open]:slide-in-from-bottom-8 max-sm:data-[state=closed]:slide-out-to-bottom-8",
+  "sm:data-[state=open]:zoom-in-95 sm:data-[state=closed]:zoom-out-95",
+  "duration-[var(--duration-base)] ease-[var(--ease-out)]",
+  "data-[state=closed]:duration-[var(--duration-leaving)] data-[state=closed]:ease-[var(--ease-in-out)]",
+  "motion-reduce:duration-[var(--duration-instant)]",
+].join(" ");
 
 const RISING_MOTION = [
-  'data-[state=open]:animate-in data-[state=closed]:animate-out',
-  'data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0',
-  'data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom',
-  'data-[state=open]:duration-[var(--duration-slow)] ease-[var(--ease-drawer)]',
-  'data-[state=closed]:duration-[var(--duration-base)] data-[state=closed]:ease-[var(--ease-drawer)]',
-  'still:slide-in-from-bottom-0 still:slide-out-to-bottom-0',
-].join(' ');
+  "data-[state=open]:animate-in data-[state=closed]:animate-out",
+  "data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
+  "data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
+  "data-[state=open]:duration-[var(--duration-slow)] ease-[var(--ease-drawer)]",
+  "data-[state=closed]:duration-[var(--duration-base)] data-[state=closed]:ease-[var(--ease-drawer)]",
+  "still:slide-in-from-bottom-0 still:slide-out-to-bottom-0",
+].join(" ");
 
 const PANEL_MOTION: Record<DialogSize, string> = {
   default: CENTERED_MOTION,
   stage: CENTERED_MOTION,
   sheet: RISING_MOTION,
   drawer: [
-    'data-[state=open]:animate-in data-[state=closed]:animate-out',
-    'data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0',
-    'data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom',
-    'duration-[var(--duration-base)] ease-[var(--ease-drawer)]',
-    'data-[state=closed]:duration-[var(--duration-leaving)] data-[state=closed]:ease-[var(--ease-drawer)]',
-    'motion-reduce:duration-[var(--duration-instant)]',
-  ].join(' '),
+    "data-[state=open]:animate-in data-[state=closed]:animate-out",
+    "data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0",
+    "data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom",
+    "duration-[var(--duration-base)] ease-[var(--ease-drawer)]",
+    "data-[state=closed]:duration-[var(--duration-leaving)] data-[state=closed]:ease-[var(--ease-drawer)]",
+    "motion-reduce:duration-[var(--duration-instant)]",
+  ].join(" "),
 };
 
 const CENTERED_STANDING = [
-  'fixed inset-x-0 top-0 bottom-0 z-50 text-text',
-  'sm:inset-x-auto sm:inset-y-auto sm:top-1/2 sm:left-1/2 sm:max-h-[85vh]',
-  'sm:-translate-x-1/2 sm:-translate-y-1/2',
-  'outline-none',
-].join(' ');
+  "fixed inset-x-0 top-0 bottom-0 z-50 text-text",
+  "sm:inset-x-auto sm:inset-y-auto sm:top-1/2 sm:left-1/2 sm:max-h-[85vh]",
+  "sm:-translate-x-1/2 sm:-translate-y-1/2",
+  "outline-none",
+].join(" ");
 
 const STANDING: Record<DialogSize, string> = {
   default: CENTERED_STANDING,
   stage: CENTERED_STANDING,
-  drawer: ['fixed inset-x-0 bottom-0 top-0 z-50 text-text', 'sm:top-auto', 'outline-none'].join(
-    ' ',
+  drawer: ["fixed inset-x-0 bottom-0 top-0 z-50 text-text", "sm:top-auto", "outline-none"].join(
+    " ",
   ),
   sheet: [
-    'fixed inset-x-2 top-3 bottom-0 z-50 text-text',
-    'sm:inset-x-6 sm:top-[clamp(2.5rem,7vh,5rem)]',
-    'outline-none',
-  ].join(' '),
+    "fixed inset-x-2 top-3 bottom-0 z-50 text-text",
+    "sm:inset-x-6 sm:top-[clamp(2.5rem,7vh,5rem)]",
+    "outline-none",
+  ].join(" "),
 };
 
 const SHELL = FRAME.shell;
@@ -82,46 +82,46 @@ const SHELL = FRAME.shell;
 const FACE = FRAME.face;
 
 const PANEL = [
-  'flex flex-col overflow-hidden rounded-none',
+  "flex flex-col overflow-hidden rounded-none",
   SHELL,
-  'sm:w-[min(48rem,92vw)] sm:rounded-2xl',
-].join(' ');
+  "sm:w-[min(48rem,92vw)] sm:rounded-2xl",
+].join(" ");
 
 const PLAIN_PANEL =
-  'flex flex-col overflow-hidden rounded-none bg-[var(--color-surface-raised)] shadow-[var(--shadow-overlay)] sm:w-[min(48rem,92vw)] sm:rounded-2xl';
+  "flex flex-col overflow-hidden rounded-none bg-[var(--color-surface-raised)] shadow-[var(--shadow-overlay)] sm:w-[min(48rem,92vw)] sm:rounded-2xl";
 
-const PLAIN_FACE = 'relative isolate flex min-h-0 flex-1 flex-col overflow-hidden';
+const PLAIN_FACE = "relative isolate flex min-h-0 flex-1 flex-col overflow-hidden";
 
-const EDGED = 'sm:p-2 sm:rounded-[calc((var(--radius-xl)+0.5625rem)*min(var(--radius-scale),1))]';
+const EDGED = "sm:p-2 sm:rounded-[calc((var(--radius-xl)+0.5625rem)*min(var(--radius-scale),1))]";
 
 const ROW = [
-  'flex flex-col gap-3 overflow-y-auto',
-  'sm:flex-row sm:gap-0 sm:overflow-visible',
-].join(' ');
+  "flex flex-col gap-3 overflow-y-auto",
+  "sm:flex-row sm:gap-0 sm:overflow-visible",
+].join(" ");
 
 const BESIDE = [
-  'flex min-h-0 shrink-0 flex-col overflow-hidden rounded-none',
+  "flex min-h-0 shrink-0 flex-col overflow-hidden rounded-none",
   SHELL,
-  'sm:rounded-2xl',
-].join(' ');
+  "sm:rounded-2xl",
+].join(" ");
 
-const BESIDE_WIDTH = 'min(26rem, 40vw)';
+const BESIDE_WIDTH = "min(26rem, 40vw)";
 
-const BESIDE_GAP = '1rem';
+const BESIDE_GAP = "1rem";
 
 const BESIDE_FACE_WIDTH = `calc(${BESIDE_WIDTH} - 0.625rem)`;
 
 const SIZE_CLASSES: Record<DialogSize, string> = {
-  default: '',
+  default: "",
   stage: cn(
-    'h-full w-full max-w-none rounded-none p-0',
-    'sm:h-[88vh] sm:max-h-[88vh] sm:w-[min(76rem,94vw)] sm:rounded-2xl',
+    "h-full w-full max-w-none rounded-none p-0",
+    "sm:h-[88vh] sm:max-h-[88vh] sm:w-[min(76rem,94vw)] sm:rounded-2xl",
   ),
   drawer: cn(
-    'h-full w-full max-w-none rounded-none p-0',
-    'sm:h-auto sm:w-full sm:min-h-[28rem] sm:max-h-[85vh]',
+    "h-full w-full max-w-none rounded-none p-0",
+    "sm:h-auto sm:w-full sm:min-h-[28rem] sm:max-h-[85vh]",
   ),
-  sheet: 'w-auto max-w-none p-0 sm:w-auto',
+  sheet: "w-auto max-w-none p-0 sm:w-auto",
 };
 
 /**
@@ -208,7 +208,7 @@ const Dialog = ({
   isOpen,
   onClose,
   children,
-  size = 'default',
+  size = "default",
   isInstant = false,
   isPlain = false,
   edge,
@@ -281,10 +281,10 @@ const Dialog = ({
       >
         <RadixDialog.Overlay
           data-slot="dialog-overlay"
-          data-arrived={hasArrived ? '' : undefined}
+          data-arrived={hasArrived ? "" : undefined}
           className={cn(
-            'fixed inset-0 z-50 bg-shade/55 backdrop-blur-md opaque:bg-shade/90',
-            isInstant ? '' : OVERLAY_MOTION,
+            "fixed inset-0 z-50 bg-shade/55 backdrop-blur-md opaque:bg-shade/90",
+            isInstant ? "" : OVERLAY_MOTION,
           )}
         />
 
@@ -307,7 +307,7 @@ const Dialog = ({
             }
           }}
           data-slot="dialog-content"
-          data-arrived={hasArrived ? '' : undefined}
+          data-arrived={hasArrived ? "" : undefined}
           onAnimationEnd={(event) => {
             if (event.target === event.currentTarget && isOpen) {
               setHasArrived(true);
@@ -315,9 +315,9 @@ const Dialog = ({
           }}
           className={cn(
             STANDING[size],
-            'sm:w-[min(48rem,92vw)]',
+            "sm:w-[min(48rem,92vw)]",
             ROW,
-            isInstant ? '' : PANEL_MOTION[size],
+            isInstant ? "" : PANEL_MOTION[size],
             SIZE_CLASSES[size],
             className,
           )}
@@ -326,16 +326,16 @@ const Dialog = ({
             <div
               className={cn(
                 isPlain ? PLAIN_PANEL : PANEL,
-                'min-h-0 min-w-0 flex-1 sm:w-auto',
-                size === 'drawer' ? 'sm:rounded-b-none sm:rounded-t-2xl' : '',
-                size === 'sheet' ? FRAME.risingShell : '',
-                edge === undefined ? '' : EDGED,
+                "min-h-0 min-w-0 flex-1 sm:w-auto",
+                size === "drawer" ? "sm:rounded-b-none sm:rounded-t-2xl" : "",
+                size === "sheet" ? FRAME.risingShell : "",
+                edge === undefined ? "" : EDGED,
               )}
               {...(edge === undefined || edge === null
                 ? {}
                 : {
                     style: {
-                      borderColor: 'transparent',
+                      borderColor: "transparent",
                       background: `linear-gradient(var(--frame-card), var(--frame-card)) padding-box, linear-gradient(to bottom, color-mix(in oklab, ${edge} 88%, white), ${edge} 60%, color-mix(in oklab, ${edge} 50%, transparent)) border-box`,
                     },
                   })}
@@ -343,16 +343,16 @@ const Dialog = ({
               <div
                 className={cn(
                   isPlain ? PLAIN_FACE : FACE,
-                  size === 'drawer' ? 'sm:rounded-b-none sm:rounded-t-xl' : '',
-                  size === 'sheet' ? FRAME.risingFace : '',
+                  size === "drawer" ? "sm:rounded-b-none sm:rounded-t-xl" : "",
+                  size === "sheet" ? FRAME.risingFace : "",
                 )}
               >
-                {size === 'sheet' ? (
+                {size === "sheet" ? (
                   <div className="absolute inset-x-0 top-0 z-20 flex justify-center pt-1.5">
                     <Button
                       variant="bare"
                       size="none"
-                      label={t('common.close')}
+                      label={t("common.close")}
                       hasTooltip={false}
                       {...pull}
                       className="group/grabber flex h-5 w-24 cursor-grab touch-none items-center justify-center active:cursor-grabbing"
@@ -380,24 +380,24 @@ const Dialog = ({
                 <motion.div
                   key={current}
                   data-slot="dialog-companion"
-                  initial={{ width: hasRoomBeside ? 0 : '100%', marginLeft: 0, opacity: 0 }}
+                  initial={{ width: hasRoomBeside ? 0 : "100%", marginLeft: 0, opacity: 0 }}
                   animate={{
-                    width: hasRoomBeside ? BESIDE_WIDTH : '100%',
+                    width: hasRoomBeside ? BESIDE_WIDTH : "100%",
                     marginLeft: hasRoomBeside ? BESIDE_GAP : 0,
                     opacity: 1,
                   }}
-                  exit={{ width: hasRoomBeside ? 0 : '100%', marginLeft: 0, opacity: 0 }}
+                  exit={{ width: hasRoomBeside ? 0 : "100%", marginLeft: 0, opacity: 0 }}
                   transition={
                     prefersReducedMotion === true
                       ? { duration: 0 }
-                      : { type: 'spring', stiffness: 420, damping: 40 }
+                      : { type: "spring", stiffness: 420, damping: 40 }
                   }
                   className={BESIDE}
                 >
                   <div
                     ref={holdColumn}
-                    className={cn(FACE, 'shrink-0')}
-                    style={{ width: hasRoomBeside ? BESIDE_FACE_WIDTH : '100%' }}
+                    className={cn(FACE, "shrink-0")}
+                    style={{ width: hasRoomBeside ? BESIDE_FACE_WIDTH : "100%" }}
                   />
                 </motion.div>
               )}
@@ -409,6 +409,6 @@ const Dialog = ({
   );
 };
 
-Dialog.displayName = 'Dialog';
+Dialog.displayName = "Dialog";
 
 export { Dialog };

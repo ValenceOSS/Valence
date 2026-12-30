@@ -1,6 +1,6 @@
-import type { CastMember } from '@ValenceScreens/components/CastGrid/CastGrid.types';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ShowSummary } from '@ValenceContracts/schemas/Show';
+import type { CastMember } from "@ValenceScreens/components/CastGrid/CastGrid.types";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ShowSummary } from "@ValenceContracts/schemas/Show";
 
 type ShowDialogProps = {
   show: ShowSummary | null;

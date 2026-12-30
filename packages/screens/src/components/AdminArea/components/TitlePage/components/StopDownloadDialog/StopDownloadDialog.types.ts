@@ -1,5 +1,5 @@
-import type { RequestDownload } from '@ValenceClient/requests/downloadsOfRequest';
-import type { DownloadStopNext } from '@ValenceContracts/schemas/MediaRequest';
+import type { RequestDownload } from "@ValenceClient/requests/downloadsOfRequest";
+import type { DownloadStopNext } from "@ValenceContracts/schemas/MediaRequest";
 
 type StopDownloadDialogProps = {
   download: RequestDownload | null;

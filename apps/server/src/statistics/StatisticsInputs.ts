@@ -1,4 +1,4 @@
-import type { PlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
+import type { PlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
 
 type ViewingRow = {
   mediaItemId: string;

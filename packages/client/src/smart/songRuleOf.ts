@@ -1,7 +1,7 @@
-import { SongRuleSchema } from '@ValenceContracts/schemas/SmartRules';
-import { ruleOfDraft } from './ruleOfDraft';
-import type { SongRule } from '@ValenceContracts/schemas/SmartRules';
-import type { RuleDraft } from './SmartDraft';
+import { SongRuleSchema } from "@ValenceContracts/schemas/SmartRules";
+import { ruleOfDraft } from "./ruleOfDraft";
+import type { SongRule } from "@ValenceContracts/schemas/SmartRules";
+import type { RuleDraft } from "./SmartDraft";
 
 /**
  * The song rule a draft says, where it is complete and a smart playlist may hold it.

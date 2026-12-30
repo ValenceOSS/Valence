@@ -1,4 +1,4 @@
-import { certificationAge } from '@ValenceCore/functions/certificationAge';
+import { certificationAge } from "@ValenceCore/functions/certificationAge";
 
 /**
  * The age an item is certificated for, in the region this server reads certificates in.

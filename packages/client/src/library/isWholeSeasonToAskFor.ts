@@ -1,6 +1,6 @@
-import { episodeOnTheWayOf } from '@ValenceClient/requests/episodeOnTheWayOf';
-import type { ASeasonRow } from '@ValenceClient/library/laySeasonsOut';
-import type { EpisodeOnTheWay } from '@ValenceContracts/schemas/CatalogueTitle';
+import { episodeOnTheWayOf } from "@ValenceClient/requests/episodeOnTheWayOf";
+import type { ASeasonRow } from "@ValenceClient/library/laySeasonsOut";
+import type { EpisodeOnTheWay } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**
  * Whether asking for what a season showing is missing asks for all of it: none of its episodes is
@@ -12,7 +12,7 @@ import type { EpisodeOnTheWay } from '@ValenceContracts/schemas/CatalogueTitle';
  * @returns Whether the whole season is still to ask for.
  */
 const isWholeSeasonToAskFor = (
-  rows: readonly Pick<ASeasonRow, 'at' | 'episode'>[],
+  rows: readonly Pick<ASeasonRow, "at" | "episode">[],
   onTheWay: readonly EpisodeOnTheWay[],
   season: number | null,
 ): boolean =>

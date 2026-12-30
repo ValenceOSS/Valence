@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const LOWEST_STARS = 1;
 

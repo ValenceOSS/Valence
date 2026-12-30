@@ -1,7 +1,7 @@
-import { useCallback, useMemo } from 'react';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { readMusicView, writeMusicView } from '@ValenceClient/music/musicView';
-import type { MusicView } from '@ValenceClient/music/musicView';
+import { useCallback, useMemo } from "react";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { readMusicView, writeMusicView } from "@ValenceClient/music/musicView";
+import type { MusicView } from "@ValenceClient/music/musicView";
 
 /**
  * Which part of the music section is showing, and a way to show another.
@@ -15,13 +15,13 @@ import type { MusicView } from '@ValenceClient/music/musicView';
 const useMusicNavigation = (): { view: MusicView; open: (view: MusicView) => void } => {
   const { place, go } = usePlace();
   const view = useMemo(
-    () => (place.section === 'music' ? readMusicView(place.listen) : readMusicView(null)),
+    () => (place.section === "music" ? readMusicView(place.listen) : readMusicView(null)),
     [place.section, place.listen],
   );
 
   const open = useCallback(
     (next: MusicView) => {
-      go({ section: 'music', listen: writeMusicView(next), asking: null });
+      go({ section: "music", listen: writeMusicView(next), asking: null });
     },
     [go],
   );

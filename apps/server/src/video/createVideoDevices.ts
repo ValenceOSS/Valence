@@ -1,15 +1,15 @@
-import { pickerLabelOf } from '@ValenceServer/devices/pickerLabelOf';
-import { createDeviceRegistry } from '@ValenceServer/devices/createDeviceRegistry';
+import { pickerLabelOf } from "@ValenceServer/devices/pickerLabelOf";
+import { createDeviceRegistry } from "@ValenceServer/devices/createDeviceRegistry";
 import type {
   VideoCommand,
   VideoDevice,
   VideoNowWatching,
-} from '@ValenceContracts/schemas/VideoRemote';
-import type { DeviceLink, DeviceOwner } from '@ValenceServer/devices/createDeviceRegistry';
-import type { PresenceService } from '@ValenceServer/presence/PresenceService';
+} from "@ValenceContracts/schemas/VideoRemote";
+import type { DeviceLink, DeviceOwner } from "@ValenceServer/devices/createDeviceRegistry";
+import type { PresenceService } from "@ValenceServer/presence/PresenceService";
 
 type VideoDevicesOptions = {
-  presence: Pick<PresenceService, 'list' | 'tell' | 'watch'>;
+  presence: Pick<PresenceService, "list" | "tell" | "watch">;
   onChanged?: (accountId: string) => void;
 };
 
@@ -58,7 +58,7 @@ const createVideoDevices = ({ presence, onChanged }: VideoDevicesOptions): Video
 
     command: (owner, fromClientId, toClientId, command) =>
       devices.tell(owner, fromClientId, toClientId, (fromLabel) => ({
-        kind: 'video',
+        kind: "video",
         command,
         fromClientId,
         fromLabel,

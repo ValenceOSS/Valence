@@ -3,8 +3,8 @@ import {
   AUDIO_QUALITY_DETAILS,
   AUDIO_QUALITY_KBPS,
   AUDIO_QUALITY_LABELS,
-} from '@ValenceContracts/schemas/Music';
-import type { AudioQuality, MusicTrack } from '@ValenceContracts/schemas/Music';
+} from "@ValenceContracts/schemas/Music";
+import type { AudioQuality, MusicTrack } from "@ValenceContracts/schemas/Music";
 
 type WayToKeepMusic = {
   quality: AudioQuality;
@@ -29,7 +29,7 @@ const bytesAt = (kbps: number, seconds: number): number => Math.round((kbps * 10
  * @returns Each quality, best first, with its size where it can be told.
  */
 const waysToKeepMusic = (
-  tracks: readonly Pick<MusicTrack, 'durationSeconds' | 'bitrateKbps'>[],
+  tracks: readonly Pick<MusicTrack, "durationSeconds" | "bitrateKbps">[],
 ): WayToKeepMusic[] => {
   const seconds = tracks.reduce((sum, track) => sum + track.durationSeconds, 0);
   const isEveryRateKnown = tracks.every((track) => track.bitrateKbps !== null);
@@ -43,7 +43,7 @@ const waysToKeepMusic = (
     label: AUDIO_QUALITY_LABELS[quality],
     detail: AUDIO_QUALITY_DETAILS[quality],
     bytes:
-      quality === 'lossless'
+      quality === "lossless"
         ? isEveryRateKnown
           ? lossless
           : null

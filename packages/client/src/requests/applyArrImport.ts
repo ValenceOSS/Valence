@@ -1,7 +1,7 @@
-import { ArrImportAppliedSchema } from '@ValenceContracts/schemas/ArrImport';
-import type { ArrImportApplied, ArrImportAsk } from '@ValenceContracts/schemas/ArrImport';
-import { sendToRequests } from '@ValenceClient/requests/sendToRequests';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
+import { ArrImportAppliedSchema } from "@ValenceContracts/schemas/ArrImport";
+import type { ArrImportApplied, ArrImportAsk } from "@ValenceContracts/schemas/ArrImport";
+import { sendToRequests } from "@ValenceClient/requests/sendToRequests";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
 
 /**
  * Brings a Radarr, Sonarr, Lidarr, Prowlarr and Overseerr or Jellyseerr setup in, changing only
@@ -12,7 +12,7 @@ import type { Sent } from '@ValenceClient/requests/sendToRequests';
  * @returns What was done and what was being waited for, or why not.
  */
 const applyArrImport = (ask: ArrImportAsk): Promise<Sent<ArrImportApplied>> =>
-  sendToRequests('/api/admin/imports/arr/apply', 'POST', ask, async (response) =>
+  sendToRequests("/api/admin/imports/arr/apply", "POST", ask, async (response) =>
     ArrImportAppliedSchema.parse(await response.json()),
   );
 

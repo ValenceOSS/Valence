@@ -1,4 +1,4 @@
-import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
+import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 /**
  * Which row of the calendar's timeline an entry belongs on: every episode of a show shares one,
@@ -9,6 +9,6 @@ import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
  * @returns The row's key.
  */
 const timelineRowKeyOf = (entry: CalendarEntry): string =>
-  `${entry.episode === null ? 'film' : 'show'}:${entry.title.trim().toLocaleLowerCase()}`;
+  `${entry.episode === null ? "film" : "show"}:${entry.title.trim().toLocaleLowerCase()}`;
 
 export { timelineRowKeyOf };

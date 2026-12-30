@@ -1,9 +1,9 @@
-import { ChevronDown, Folder } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import type { FilePlacesProps } from './FilePlaces.types';
+import { ChevronDown, Folder } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import type { FilePlacesProps } from "./FilePlaces.types";
 
 /** The places a file manager starts from, in a menu at the head of its toolbar that names the one the open folder is in. */
 const FilePlaces = ({ label, places, current, onNavigate }: FilePlacesProps) => {
@@ -37,6 +37,6 @@ const FilePlaces = ({ label, places, current, onNavigate }: FilePlacesProps) => 
   );
 };
 
-FilePlaces.displayName = 'FilePlaces';
+FilePlaces.displayName = "FilePlaces";
 
 export { FilePlaces };

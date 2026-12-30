@@ -1,7 +1,7 @@
-import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
-import { clamp } from '@ValenceLabs/core/components/ColourInput/clamp';
-import { hexOfHsv } from '@ValenceCore/functions/hexOfHsv';
-import type { Hsv } from '@ValenceLabs/core/components/ColourInput/ColourInput.types';
+import { useRef, type KeyboardEvent, type PointerEvent } from "react";
+import { clamp } from "@ValenceLabs/core/components/ColourInput/clamp";
+import { hexOfHsv } from "@ValenceCore/functions/hexOfHsv";
+import type { Hsv } from "@ValenceLabs/core/components/ColourInput/ColourInput.types";
 
 type ColourAreaProps = {
   hsv: Hsv;
@@ -44,12 +44,12 @@ const ColourArea = ({ hsv, onChange, label, disabled }: ColourAreaProps) => {
       className="relative h-40 rounded-[calc(30px*var(--round))] bg-hue bg-[linear-gradient(to_top,var(--color-black),transparent),linear-gradient(to_right,var(--color-white),transparent)] touch-none cursor-crosshair"
       ref={(el) => {
         box.current = el;
-        el?.style.setProperty('--hue', String(hsv.hue));
+        el?.style.setProperty("--hue", String(hsv.hue));
       }}
       onPointerDown={(e) => {
         if (disabled) return;
         e.currentTarget.setPointerCapture(e.pointerId);
-        e.currentTarget.querySelector<HTMLElement>('[role=slider]')?.focus();
+        e.currentTarget.querySelector<HTMLElement>("[role=slider]")?.focus();
         place(e);
       }}
       onPointerMove={(e) => {
@@ -75,6 +75,6 @@ const ColourArea = ({ hsv, onChange, label, disabled }: ColourAreaProps) => {
     </div>
   );
 };
-ColourArea.displayName = 'ColourArea';
+ColourArea.displayName = "ColourArea";
 
 export { ColourArea };

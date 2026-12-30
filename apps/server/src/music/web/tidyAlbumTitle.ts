@@ -10,14 +10,14 @@ const LONGEST_TITLE = 300;
 const tidyAlbumTitle = (title: string): string =>
   title
     .slice(0, LONGEST_TITLE)
-    .replace(/\s+/g, ' ')
+    .replace(/\s+/g, " ")
     .replace(
       /\s*[([][^)\]]*\b(?:edition|deluxe|remaster(?:ed)?|expanded|anniversary|bonus)\b[^)\]]*[)\]]/gi,
-      '',
+      "",
     )
-    .replace(/\s*[([]\s*\d{4}\s*[)\]]\s*$/, '')
-    .replace(/\s+-?\s*\b(?:\d{4})\s*$/, '')
-    .replace(/\s+\b(?:EP|LP)\s*$/i, '')
+    .replace(/\s*[([]\s*\d{4}\s*[)\]]\s*$/, "")
+    .replace(/\s+-?\s*\b(?:\d{4})\s*$/, "")
+    .replace(/\s+\b(?:EP|LP)\s*$/i, "")
     .trim();
 
 export { tidyAlbumTitle };

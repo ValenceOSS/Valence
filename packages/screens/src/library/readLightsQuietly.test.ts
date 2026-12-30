@@ -1,27 +1,27 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { readLightsQuietly } from './readLightsQuietly';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { readLightsQuietly } from "./readLightsQuietly";
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('readLightsQuietly', () => {
-  it('finds nothing where the frame cannot be shrunk', async () => {
+describe("readLightsQuietly", () => {
+  it("finds nothing where the frame cannot be shrunk", async () => {
     vi.stubGlobal(
-      'createImageBitmap',
-      vi.fn(async () => Promise.reject(new Error('not decodable'))),
+      "createImageBitmap",
+      vi.fn(async () => Promise.reject(new Error("not decodable"))),
     );
 
-    await expect(readLightsQuietly(document.createElement('video'))).resolves.toEqual([]);
+    await expect(readLightsQuietly(document.createElement("video"))).resolves.toEqual([]);
   });
 
-  it('shrinks the frame to the few pixels it reads before reading it', async () => {
+  it("shrinks the frame to the few pixels it reads before reading it", async () => {
     const close = vi.fn();
     const shrink = vi.fn(async () => Promise.resolve({ width: 48, height: 48, close }));
 
-    vi.stubGlobal('createImageBitmap', shrink);
+    vi.stubGlobal("createImageBitmap", shrink);
 
-    await readLightsQuietly(document.createElement('img'));
+    await readLightsQuietly(document.createElement("img"));
 
     expect(shrink).toHaveBeenCalledWith(
       expect.anything(),

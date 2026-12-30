@@ -1,6 +1,6 @@
-import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
+import { useMatchesMedia } from "@ValenceLabs/core/functions/useMatchesMedia";
 
-const WIDE_FROM = '(min-width: 64rem)';
+const WIDE_FROM = "(min-width: 64rem)";
 
 /**
  * Whether the page is wide enough to stand the music library and the side panels beside the page,

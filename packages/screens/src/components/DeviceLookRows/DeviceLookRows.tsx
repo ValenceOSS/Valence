@@ -1,36 +1,36 @@
-import { ListGroup } from '@ValenceLabs/core/components/ListGroup/ListGroup';
-import { desktopSystemOf } from '@ValenceClient/platform/desktopSystemOf';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { AppIconSchema } from '@ValenceClient/shell/AppIconSchema';
-import { readMotion } from '@ValenceClient/shell/motion';
-import { readTheme } from '@ValenceClient/shell/theme';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { chooseFor } from '@ValenceClient/shell/choices/chooseFor';
-import { useStoredChoice } from '@ValenceClient/shell/choices/useStoredChoice';
-import { ACCENT } from '@ValenceClient/shell/choices/ACCENT';
-import { TEXT_SIZE } from '@ValenceClient/shell/choices/TEXT_SIZE';
-import { TRANSPARENCY } from '@ValenceClient/shell/choices/TRANSPARENCY';
-import { ThemePreview } from '@ValenceScreens/components/ThemePreview/ThemePreview';
-import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { MOTION_CHOICES } from '@ValenceScreens/motion/motionChoices';
-import { THEME_CHOICES } from '@ValenceScreens/theme/themeChoices';
-import { useDeviceChoices } from '@ValenceScreens/profiles/useDeviceChoices';
-import { PluginThemeRow } from '@ValenceScreens/components/DeviceLookRows/components/PluginThemeRow/PluginThemeRow';
-import { t } from '@ValenceI18n/t';
+import { ListGroup } from "@ValenceLabs/core/components/ListGroup/ListGroup";
+import { desktopSystemOf } from "@ValenceClient/platform/desktopSystemOf";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { AppIconSchema } from "@ValenceClient/shell/AppIconSchema";
+import { readMotion } from "@ValenceClient/shell/motion";
+import { readTheme } from "@ValenceClient/shell/theme";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { chooseFor } from "@ValenceClient/shell/choices/chooseFor";
+import { useStoredChoice } from "@ValenceClient/shell/choices/useStoredChoice";
+import { ACCENT } from "@ValenceClient/shell/choices/ACCENT";
+import { TEXT_SIZE } from "@ValenceClient/shell/choices/TEXT_SIZE";
+import { TRANSPARENCY } from "@ValenceClient/shell/choices/TRANSPARENCY";
+import { ThemePreview } from "@ValenceScreens/components/ThemePreview/ThemePreview";
+import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { MOTION_CHOICES } from "@ValenceScreens/motion/motionChoices";
+import { THEME_CHOICES } from "@ValenceScreens/theme/themeChoices";
+import { useDeviceChoices } from "@ValenceScreens/profiles/useDeviceChoices";
+import { PluginThemeRow } from "@ValenceScreens/components/DeviceLookRows/components/PluginThemeRow/PluginThemeRow";
+import { t } from "@ValenceI18n/t";
 
 const ACCENT_CHOICES = [
-  { id: 'default', label: t('common.default') },
-  { id: 'profile', label: t('screens.accountArea.profileColour') },
+  { id: "default", label: t("common.default") },
+  { id: "profile", label: t("screens.accountArea.profileColour") },
 ] as const;
 
 const TEXT_SIZE_CHOICES = [
-  { id: 'small', label: t('common.small') },
-  { id: 'default', label: t('common.default') },
-  { id: 'large', label: t('common.large') },
+  { id: "small", label: t("common.small") },
+  { id: "default", label: t("common.default") },
+  { id: "large", label: t("common.large") },
 ] as const;
 
 /**
@@ -45,16 +45,16 @@ const DeviceLookRows = () => {
   const textSize = useStoredChoice(TEXT_SIZE);
   const transparency = useStoredChoice(TRANSPARENCY);
   const isOnWindows =
-    platformInUse().thisClientKind() === 'desktop' &&
-    typeof navigator !== 'undefined' &&
-    desktopSystemOf(navigator.userAgent) === 'windows';
+    platformInUse().thisClientKind() === "desktop" &&
+    typeof navigator !== "undefined" &&
+    desktopSystemOf(navigator.userAgent) === "windows";
 
   return (
     <>
-      <ListGroup title={t('common.theme')}>
+      <ListGroup title={t("common.theme")}>
         <RadioGroup
           look="tiles"
-          label={t('common.theme')}
+          label={t("common.theme")}
           hideLabel
           value={choices.theme}
           onValueChange={(chosen) => {
@@ -80,12 +80,12 @@ const DeviceLookRows = () => {
       />
 
       <ListRow
-        title={t('common.accentColour')}
-        description={t('screens.accountArea.short.accentColour')}
+        title={t("common.accentColour")}
+        description={t("screens.accountArea.short.accentColour")}
         info={
           <SettingInfo
-            name={t('common.accentColour')}
-            detail={t('screens.accountArea.yourProfileColourIsSetOnProfile')}
+            name={t("common.accentColour")}
+            detail={t("screens.accountArea.yourProfileColourIsSetOnProfile")}
           />
         }
       >
@@ -93,7 +93,7 @@ const DeviceLookRows = () => {
           size="sm"
           fill
           className="w-64 max-w-full"
-          label={t('common.accentColour')}
+          label={t("common.accentColour")}
           value={accent}
           onValueChange={(chosen) => {
             chooseFor(ACCENT, chosen);
@@ -107,12 +107,12 @@ const DeviceLookRows = () => {
         </ToggleGroup>
       </ListRow>
 
-      <ListRow title={t('common.textSize')} description={t('screens.accountArea.short.textSize')}>
+      <ListRow title={t("common.textSize")} description={t("screens.accountArea.short.textSize")}>
         <ToggleGroup
           size="sm"
           fill
           className="w-64 max-w-full"
-          label={t('common.textSize')}
+          label={t("common.textSize")}
           value={textSize}
           onValueChange={(chosen) => {
             chooseFor(TEXT_SIZE, chosen);
@@ -127,12 +127,12 @@ const DeviceLookRows = () => {
       </ListRow>
 
       <ListRow
-        title={t('common.movement')}
-        description={t('screens.accountArea.short.movement')}
+        title={t("common.movement")}
+        description={t("screens.accountArea.short.movement")}
         info={
           <SettingInfo
-            name={t('common.movement')}
-            detail={t('screens.accountArea.profileSettings.followingTheMachineUsesWhateverYour')}
+            name={t("common.movement")}
+            detail={t("screens.accountArea.profileSettings.followingTheMachineUsesWhateverYour")}
           />
         }
       >
@@ -140,7 +140,7 @@ const DeviceLookRows = () => {
           size="sm"
           fill
           className="w-64 max-w-full"
-          label={t('common.movement')}
+          label={t("common.movement")}
           value={choices.motion}
           onValueChange={(chosen) => {
             change({ motion: readMotion(chosen) });
@@ -155,12 +155,12 @@ const DeviceLookRows = () => {
       </ListRow>
 
       <ListRow
-        title={t('screens.accountArea.transparency')}
-        description={t('screens.accountArea.short.transparency')}
+        title={t("screens.accountArea.transparency")}
+        description={t("screens.accountArea.short.transparency")}
         info={
           <SettingInfo
-            name={t('screens.accountArea.transparency')}
-            detail={t('screens.accountArea.reducedMakesSeeThroughPanelsSolid')}
+            name={t("screens.accountArea.transparency")}
+            detail={t("screens.accountArea.reducedMakesSeeThroughPanelsSolid")}
           />
         }
       >
@@ -168,7 +168,7 @@ const DeviceLookRows = () => {
           size="sm"
           fill
           className="w-64 max-w-full"
-          label={t('screens.accountArea.transparency')}
+          label={t("screens.accountArea.transparency")}
           value={transparency}
           onValueChange={(chosen) => {
             chooseFor(TRANSPARENCY, chosen);
@@ -184,14 +184,14 @@ const DeviceLookRows = () => {
 
       {isOnWindows ? (
         <ListRow
-          title={t('screens.accountArea.profileSettings.appIcon')}
-          description={t('screens.accountArea.profileSettings.theIconOnTheTaskbar')}
+          title={t("screens.accountArea.profileSettings.appIcon")}
+          description={t("screens.accountArea.profileSettings.theIconOnTheTaskbar")}
         >
           <ToggleGroup
             size="sm"
             fill
             className="w-64 max-w-full"
-            label={t('screens.accountArea.profileSettings.appIcon')}
+            label={t("screens.accountArea.profileSettings.appIcon")}
             value={choices.appIcon}
             onValueChange={(chosen) => {
               change({ appIcon: AppIconSchema.parse(chosen) });
@@ -209,6 +209,6 @@ const DeviceLookRows = () => {
   );
 };
 
-DeviceLookRows.displayName = 'DeviceLookRows';
+DeviceLookRows.displayName = "DeviceLookRows";
 
 export { DeviceLookRows };

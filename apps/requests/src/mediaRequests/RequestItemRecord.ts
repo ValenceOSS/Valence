@@ -1,7 +1,7 @@
-import type { RequestItem } from '@ValenceContracts/schemas/MediaRequest';
-import type { ReleaseIdentity } from '@ValenceRequests/mediaRequests/ReleaseIdentity';
-import type { BulkRecordStore } from '@ValenceRequests/stores/BulkRecordStore';
-import type { RecordStore } from '@ValenceRequests/stores/RecordStore';
+import type { RequestItem } from "@ValenceContracts/schemas/MediaRequest";
+import type { ReleaseIdentity } from "@ValenceRequests/mediaRequests/ReleaseIdentity";
+import type { BulkRecordStore } from "@ValenceRequests/stores/BulkRecordStore";
+import type { RecordStore } from "@ValenceRequests/stores/RecordStore";
 
 type RequestItemRecord = RequestItem & {
   requestId: string;

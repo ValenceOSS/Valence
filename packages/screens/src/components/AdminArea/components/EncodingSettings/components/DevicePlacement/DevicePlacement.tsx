@@ -1,27 +1,27 @@
-import { useState } from 'react';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { orderDevices } from '@ValenceContracts/functions/orderDevices';
-import { WhenDevicesFullSchema } from '@ValenceContracts/schemas/DevicePlacement';
-import type { HardwareDeviceSetting } from '@ValenceContracts/schemas/DevicePlacement';
-import { saveDevicePlacement } from '@ValenceClient/admin/saveDevicePlacement';
-import type { DevicePlacementChange } from '@ValenceClient/admin/saveDevicePlacement';
-import { failureOfAnswer } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { t } from '@ValenceI18n/t';
-import { DeviceRow } from './components/DeviceRow/DeviceRow';
-import type { DevicePlacementProps } from './DevicePlacement.types';
+import { useState } from "react";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { orderDevices } from "@ValenceContracts/functions/orderDevices";
+import { WhenDevicesFullSchema } from "@ValenceContracts/schemas/DevicePlacement";
+import type { HardwareDeviceSetting } from "@ValenceContracts/schemas/DevicePlacement";
+import { saveDevicePlacement } from "@ValenceClient/admin/saveDevicePlacement";
+import type { DevicePlacementChange } from "@ValenceClient/admin/saveDevicePlacement";
+import { failureOfAnswer } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { t } from "@ValenceI18n/t";
+import { DeviceRow } from "./components/DeviceRow/DeviceRow";
+import type { DevicePlacementProps } from "./DevicePlacement.types";
 
 const WHEN_FULL_CHOICES = [
   {
-    id: 'software',
-    label: t('screens.adminArea.devicePlacement.encodeInSoftware'),
+    id: "software",
+    label: t("screens.adminArea.devicePlacement.encodeInSoftware"),
   },
   {
-    id: 'preferred',
-    label: t('screens.adminArea.devicePlacement.putItOnTheFirstDevice'),
+    id: "preferred",
+    label: t("screens.adminArea.devicePlacement.putItOnTheFirstDevice"),
   },
 ];
 
@@ -37,7 +37,7 @@ const WHEN_FULL_CHOICES = [
  */
 const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) => {
   const [isSpread, setIsSpread] = useState(overview?.settings.spreadAcrossDevices ?? false);
-  const [whenFull, setWhenFull] = useState(overview?.settings.whenDevicesFull ?? 'software');
+  const [whenFull, setWhenFull] = useState(overview?.settings.whenDevicesFull ?? "software");
   const [chosen, setChosen] = useState<HardwareDeviceSetting[] | null>(null);
 
   if (devices === null || devices.length === 0) {
@@ -47,8 +47,8 @@ const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) =
   if (devices.length === 1) {
     return (
       <ListRow
-        title={t('screens.adminArea.graphicsDevices')}
-        description={t('screens.adminArea.devicePlacement.onlyOneFound')}
+        title={t("screens.adminArea.graphicsDevices")}
+        description={t("screens.adminArea.devicePlacement.onlyOneFound")}
       />
     );
   }
@@ -59,8 +59,8 @@ const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) =
   const save = (change: DevicePlacementChange, undo: () => void) => {
     void saveDevicePlacement(change).then((saved) => {
       tellOutcome(
-        t('screens.adminArea.devicePlacement.saved'),
-        failureOfAnswer(saved, t('screens.adminArea.devicePlacement.couldNotBeSaved')),
+        t("screens.adminArea.devicePlacement.saved"),
+        failureOfAnswer(saved, t("screens.adminArea.devicePlacement.couldNotBeSaved")),
       );
 
       if (saved) {
@@ -85,11 +85,11 @@ const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) =
   return (
     <>
       <ListRow
-        title={t('screens.adminArea.devicePlacement.useMoreThanOne')}
-        description={t('screens.adminArea.devicePlacement.useMoreThanOneDetail')}
+        title={t("screens.adminArea.devicePlacement.useMoreThanOne")}
+        description={t("screens.adminArea.devicePlacement.useMoreThanOneDetail")}
       >
         <Switch
-          label={t('screens.adminArea.devicePlacement.useMoreThanOne')}
+          label={t("screens.adminArea.devicePlacement.useMoreThanOne")}
           hideLabel
           checked={isSpread}
           onCheckedChange={() => {
@@ -131,11 +131,11 @@ const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) =
           ))}
 
           <ListRow
-            title={t('screens.adminArea.devicePlacement.whenEveryDeviceIsFull')}
-            description={t('screens.adminArea.devicePlacement.whenEveryDeviceIsFullDetail')}
+            title={t("screens.adminArea.devicePlacement.whenEveryDeviceIsFull")}
+            description={t("screens.adminArea.devicePlacement.whenEveryDeviceIsFullDetail")}
           >
             <Select
-              aria-label={t('screens.adminArea.devicePlacement.whenEveryDeviceIsFull')}
+              aria-label={t("screens.adminArea.devicePlacement.whenEveryDeviceIsFull")}
               size="sm"
               value={whenFull}
               onValueChange={(id) => {
@@ -167,6 +167,6 @@ const DevicePlacement = ({ overview, devices, onSaved }: DevicePlacementProps) =
   );
 };
 
-DevicePlacement.displayName = 'DevicePlacement';
+DevicePlacement.displayName = "DevicePlacement";
 
 export { DevicePlacement };

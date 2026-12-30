@@ -1,21 +1,21 @@
-import { Bin, FolderPlus, Share } from '@keyline-icons/react';
-import { useMemo, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { PhotoGrid } from '@ValenceLabs/core/components/PhotoGrid/PhotoGrid';
-import { PhotoTile } from '@ValenceLabs/core/components/PhotoTile/PhotoTile';
-import { PhotoViewer } from '@ValenceLabs/core/components/PhotoViewer/PhotoViewer';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { PhotoDetails } from '@ValenceLabsSite/pages/photos/PhotoDetails';
-import { libraryOf } from '@ValenceLabsSite/pages/photos/libraryOf';
+import { Bin, FolderPlus, Share } from "@keyline-icons/react";
+import { useMemo, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { PhotoGrid } from "@ValenceLabs/core/components/PhotoGrid/PhotoGrid";
+import { PhotoTile } from "@ValenceLabs/core/components/PhotoTile/PhotoTile";
+import { PhotoViewer } from "@ValenceLabs/core/components/PhotoViewer/PhotoViewer";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { PhotoDetails } from "@ValenceLabsSite/pages/photos/PhotoDetails";
+import { libraryOf } from "@ValenceLabsSite/pages/photos/libraryOf";
 
 const LIBRARY = libraryOf(520);
 const BY_ID = new Map(LIBRARY.photos.map((photo) => [photo.id, photo]));
 const TILES = [
   LIBRARY.photos[0]!,
-  LIBRARY.photos.find((p) => p.kind === 'video')!,
-  LIBRARY.photos.find((p) => p.kind === 'live')!,
-  LIBRARY.photos.find((p) => p.kind === 'burst')!,
+  LIBRARY.photos.find((p) => p.kind === "video")!,
+  LIBRARY.photos.find((p) => p.kind === "live")!,
+  LIBRARY.photos.find((p) => p.kind === "burst")!,
   LIBRARY.photos.find((p) => p.favourite === true)!,
 ];
 
@@ -58,7 +58,7 @@ const Library = () => {
     </div>
   );
 };
-Library.displayName = 'Library';
+Library.displayName = "Library";
 
 const Tiles = () => {
   const [ticked, setTicked] = useState<ReadonlySet<string>>(new Set([TILES[4]!.id]));
@@ -83,7 +83,7 @@ const Tiles = () => {
     </div>
   );
 };
-Tiles.displayName = 'Tiles';
+Tiles.displayName = "Tiles";
 
 const PhotoGridPage = () => (
   <>
@@ -105,6 +105,6 @@ const PhotoGridPage = () => (
     </Section>
   </>
 );
-PhotoGridPage.displayName = 'PhotoGridPage';
+PhotoGridPage.displayName = "PhotoGridPage";
 
 export { PhotoGridPage };

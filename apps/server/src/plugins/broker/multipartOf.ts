@@ -1,5 +1,5 @@
-import { randomBytes } from 'node:crypto';
-import type { FormPart } from '@ValenceSDK/host/ValenceHost';
+import { randomBytes } from "node:crypto";
+import type { FormPart } from "@ValenceSDK/host/ValenceHost";
 
 /**
  * Builds a multipart form from the fields a plugin named, a file among them given as base64, so a
@@ -11,16 +11,16 @@ import type { FormPart } from '@ValenceSDK/host/ValenceHost';
 const multipartOf = (
   form: Readonly<Record<string, FormPart>>,
 ): { body: Buffer; contentType: string } => {
-  const boundary = `valence-${randomBytes(12).toString('hex')}`;
-  const quoted = (value: string): string => value.replace(/["\r\n\\]/g, '_');
+  const boundary = `valence-${randomBytes(12).toString("hex")}`;
+  const quoted = (value: string): string => value.replace(/["\r\n\\]/g, "_");
   const parts = Object.entries(form).flatMap(([name, part]) => [
     Buffer.from(
-      typeof part === 'string'
+      typeof part === "string"
         ? `--${boundary}\r\ncontent-disposition: form-data; name="${quoted(name)}"\r\n\r\n`
         : `--${boundary}\r\ncontent-disposition: form-data; name="${quoted(name)}"; filename="${quoted(part.fileName)}"\r\ncontent-type: ${quoted(part.contentType)}\r\n\r\n`,
     ),
-    typeof part === 'string' ? Buffer.from(part) : Buffer.from(part.base64, 'base64'),
-    Buffer.from('\r\n'),
+    typeof part === "string" ? Buffer.from(part) : Buffer.from(part.base64, "base64"),
+    Buffer.from("\r\n"),
   ]);
 
   return {

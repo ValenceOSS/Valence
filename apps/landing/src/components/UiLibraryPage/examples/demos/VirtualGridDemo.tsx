@@ -1,4 +1,4 @@
-import { VirtualGrid } from '@ValenceUI/VirtualGrid';
+import { VirtualGrid } from "@ValenceUI/VirtualGrid";
 
 /**
  * A grid that draws only the rows on screen as the page scrolls, as the library's pages do, here
@@ -16,6 +16,6 @@ const VirtualGridDemo = () => (
   </div>
 );
 
-VirtualGridDemo.displayName = 'VirtualGridDemo';
+VirtualGridDemo.displayName = "VirtualGridDemo";
 
 export { VirtualGridDemo };

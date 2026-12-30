@@ -1,9 +1,9 @@
-import { Icon } from '@ValenceUI/Icon';
-import { Check as CheckIcon, Minus as MinusIcon } from '@keyline-icons/react';
-import { useId } from 'react';
-import * as RadixCheckbox from '@radix-ui/react-checkbox';
-import { cn } from '@ValenceUI/cn';
-import type { CheckboxProps } from './Checkbox.types';
+import { Icon } from "@ValenceUI/Icon";
+import { Check as CheckIcon, Minus as MinusIcon } from "@keyline-icons/react";
+import { useId } from "react";
+import * as RadixCheckbox from "@radix-ui/react-checkbox";
+import { cn } from "@ValenceUI/cn";
+import type { CheckboxProps } from "./Checkbox.types";
 
 /**
  * A labelled checkbox, for a choice that is part of a form rather than one that takes effect at
@@ -43,16 +43,16 @@ const Checkbox = ({
     <label
       htmlFor={boxId}
       className={cn(
-        'inline-flex gap-2 text-text',
-        description === undefined ? 'items-center' : 'items-start',
-        disabled ? 'cursor-not-allowed' : 'cursor-pointer',
+        "inline-flex gap-2 text-text",
+        description === undefined ? "items-center" : "items-start",
+        disabled ? "cursor-not-allowed" : "cursor-pointer",
         className,
       )}
     >
       <RadixCheckbox.Root
         id={boxId}
         {...(isMixed
-          ? { checked: 'indeterminate' as const }
+          ? { checked: "indeterminate" as const }
           : checked === undefined
             ? {}
             : { checked })}
@@ -60,18 +60,18 @@ const Checkbox = ({
         {...(onCheckedChange === undefined ? {} : { onCheckedChange })}
         disabled={disabled}
         aria-labelledby={labelId}
-        {...(description === undefined ? {} : { 'aria-describedby': describedId })}
+        {...(description === undefined ? {} : { "aria-describedby": describedId })}
         data-slot="checkbox"
         className={cn(
-          'relative flex size-[1.125rem] shrink-0 items-center justify-center rounded-[0.3125rem] border border-[var(--surface-divider)]',
+          "relative flex size-[1.125rem] shrink-0 items-center justify-center rounded-[0.3125rem] border border-[var(--surface-divider)]",
           "coarse:after:absolute coarse:after:-inset-3 coarse:after:content-['']",
-          'bg-[var(--surface-hover)] outline-none hover:border-text-muted',
-          'transition-colors duration-[var(--duration-instant)] ease-[var(--ease-out)]',
-          'motion-reduce:transition-none',
-          'focus-visible:focus-ring',
-          'data-[state=checked]:border-primary data-[state=checked]:bg-primary',
-          'data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary',
-          'disabled:cursor-not-allowed disabled:opacity-50',
+          "bg-[var(--surface-hover)] outline-none hover:border-text-muted",
+          "transition-colors duration-[var(--duration-instant)] ease-[var(--ease-out)]",
+          "motion-reduce:transition-none",
+          "focus-visible:focus-ring",
+          "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
+          "data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary",
+          "disabled:cursor-not-allowed disabled:opacity-50",
         )}
       >
         <RadixCheckbox.Indicator className="flex text-primary-foreground animate-in zoom-in-75 duration-[var(--duration-instant)] motion-reduce:animate-none">
@@ -79,12 +79,12 @@ const Checkbox = ({
         </RadixCheckbox.Indicator>
       </RadixCheckbox.Root>
       {description === undefined ? (
-        <span id={labelId} className={isLabelHidden ? 'sr-only' : undefined}>
+        <span id={labelId} className={isLabelHidden ? "sr-only" : undefined}>
           {label}
         </span>
       ) : (
         <span className="flex flex-col gap-0.5">
-          <span id={labelId} className={isLabelHidden ? 'sr-only' : undefined}>
+          <span id={labelId} className={isLabelHidden ? "sr-only" : undefined}>
             {label}
           </span>
           <span id={describedId} className="text-xs text-text-muted">
@@ -96,6 +96,6 @@ const Checkbox = ({
   );
 };
 
-Checkbox.displayName = 'Checkbox';
+Checkbox.displayName = "Checkbox";
 
 export { Checkbox };

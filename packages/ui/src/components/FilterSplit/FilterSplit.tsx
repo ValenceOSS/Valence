@@ -1,11 +1,11 @@
-import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceUI/Badge';
-import { Icon } from '@ValenceUI/Icon';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { cn } from '@ValenceUI/cn';
-import { JOINED_LOOKS } from '@ValenceUI/tokens/joinedLooks';
-import { filterMenuGroupOf } from '@ValenceUI/filterMenuGroupOf';
-import type { FilterSplitProps } from './FilterSplit.types';
+import { ChevronDown as ChevronDownIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceUI/Badge";
+import { Icon } from "@ValenceUI/Icon";
+import { OptionMenu } from "@ValenceUI/OptionMenu";
+import { cn } from "@ValenceUI/cn";
+import { JOINED_LOOKS } from "@ValenceUI/tokens/joinedLooks";
+import { filterMenuGroupOf } from "@ValenceUI/filterMenuGroupOf";
+import type { FilterSplitProps } from "./FilterSplit.types";
 
 /**
  * Filters as one row of joined choices, one to a kind of filter — genre, rating, decade — each
@@ -74,6 +74,6 @@ const FilterSplit = ({ label, scope, groups, selected, onChange, className }: Fi
   </div>
 );
 
-FilterSplit.displayName = 'FilterSplit';
+FilterSplit.displayName = "FilterSplit";
 
 export { FilterSplit };

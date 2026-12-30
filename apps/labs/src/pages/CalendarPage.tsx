@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Calendar } from '@ValenceLabs/core/components/Calendar/Calendar';
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Calendar } from "@ValenceLabs/core/components/Calendar/Calendar";
 
 const CalendarPage = () => {
   const [day, setDay] = useState<Date | null>(new Date(2026, 11, 24));
@@ -25,6 +25,6 @@ const CalendarPage = () => {
     </Section>
   );
 };
-CalendarPage.displayName = 'CalendarPage';
+CalendarPage.displayName = "CalendarPage";
 
 export { CalendarPage };

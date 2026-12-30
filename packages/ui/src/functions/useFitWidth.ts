@@ -1,5 +1,5 @@
-import { useLayoutEffect, useState } from 'react';
-import type { RefObject } from 'react';
+import { useLayoutEffect, useState } from "react";
+import type { RefObject } from "react";
 
 /**
  * Measures how wide something's content wants to be, and keeps measuring as it changes, so a space

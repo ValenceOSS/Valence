@@ -1,4 +1,4 @@
-const FLOATING = new Set(['fixed', 'absolute']);
+const FLOATING = new Set(["fixed", "absolute"]);
 
 /**
  * How much of the page sits below an element: at each step out towards the page, whatever of its

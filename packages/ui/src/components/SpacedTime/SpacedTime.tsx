@@ -1,5 +1,5 @@
-import { Fragment } from 'react';
-import type { SpacedTimeProps } from './SpacedTime.types';
+import { Fragment } from "react";
+import type { SpacedTimeProps } from "./SpacedTime.types";
 
 /**
  * A length of time such as 3:43:52, with a little room either side of each colon, so the hours,
@@ -9,7 +9,7 @@ import type { SpacedTimeProps } from './SpacedTime.types';
  */
 const SpacedTime = ({ time }: SpacedTimeProps) => (
   <span className="tabular-nums">
-    {time.split(':').map((part, at) => (
+    {time.split(":").map((part, at) => (
       <Fragment key={at}>
         {at === 0 ? null : <span className="mx-[0.12em]">:</span>}
         {part}
@@ -18,6 +18,6 @@ const SpacedTime = ({ time }: SpacedTimeProps) => (
   </span>
 );
 
-SpacedTime.displayName = 'SpacedTime';
+SpacedTime.displayName = "SpacedTime";
 
 export { SpacedTime };

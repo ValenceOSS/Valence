@@ -13,8 +13,8 @@ const TIMING = /^\s*(?:\[[^\]]*\]\s*)+/;
 const hasRealWords = (text: string): boolean => {
   const lines = text
     .split(/\r?\n/)
-    .map((line) => line.replace(TIMING, '').trim())
-    .filter((line) => line !== '');
+    .map((line) => line.replace(TIMING, "").trim())
+    .filter((line) => line !== "");
 
   return lines.length > 0 && !lines.every((line) => ADVERT.test(line));
 };

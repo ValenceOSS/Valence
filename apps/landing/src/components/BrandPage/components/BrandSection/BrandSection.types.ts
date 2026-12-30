@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type BrandSectionProps = {
   id?: string;
   title: string;
   text: string;
-  tone?: 'back' | 'grey' | 'light';
+  tone?: "back" | "grey" | "light";
   actions?: ReactNode;
   children: ReactNode;
 };

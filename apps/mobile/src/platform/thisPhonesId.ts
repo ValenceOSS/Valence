@@ -1,7 +1,7 @@
-import { randomId } from '@ValenceClient/platform/randomId';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import { randomId } from "@ValenceClient/platform/randomId";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
-const THIS_PHONE = 'valence.clientId';
+const THIS_PHONE = "valence.clientId";
 
 /**
  * Which client this is, made once and then kept for as long as the application is installed.

@@ -1,7 +1,7 @@
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { leastCardWidth } from '@ValenceScreens/library/leastCardWidth';
-import type { MediaGridSkeletonProps } from './MediaGridSkeleton.types';
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { leastCardWidth } from "@ValenceScreens/library/leastCardWidth";
+import type { MediaGridSkeletonProps } from "./MediaGridSkeleton.types";
 
 const CARDS = Array.from({ length: 24 }, (_, index) => index);
 
@@ -27,7 +27,7 @@ const MediaGridSkeleton = ({ size, shape, label }: MediaGridSkeletonProps) => (
       <div key={card} aria-hidden className="flex flex-col gap-2">
         <Skeleton
           shape="card"
-          className={cn('h-auto w-full', shape === 'poster' ? 'aspect-[2/3]' : 'aspect-video')}
+          className={cn("h-auto w-full", shape === "poster" ? "aspect-[2/3]" : "aspect-video")}
         />
         <Skeleton shape="text" className="w-3/4" />
         <Skeleton shape="text" className="w-1/3" />
@@ -36,6 +36,6 @@ const MediaGridSkeleton = ({ size, shape, label }: MediaGridSkeletonProps) => (
   </div>
 );
 
-MediaGridSkeleton.displayName = 'MediaGridSkeleton';
+MediaGridSkeleton.displayName = "MediaGridSkeleton";
 
 export { MediaGridSkeleton };

@@ -1,6 +1,6 @@
-import { bookPageUrl, bookResourceUrl } from '@ValenceClient/books/fetchBooks';
-import { t } from '@ValenceI18n/t';
-import type { Bookmark } from '@ValenceContracts/schemas/Book';
+import { bookPageUrl, bookResourceUrl } from "@ValenceClient/books/fetchBooks";
+import { t } from "@ValenceI18n/t";
+import type { Bookmark } from "@ValenceContracts/schemas/Book";
 
 type DescribedBookmark = {
   id: string;
@@ -36,10 +36,10 @@ const describeBookmark = (
     id: bookmark.id,
     place:
       bookmark.pageNumber !== null
-        ? t('common.pageValue', { value: (bookmark.pageNumber + 1).toString() })
+        ? t("common.pageValue", { value: (bookmark.pageNumber + 1).toString() })
         : bookmark.pageShown === null
-          ? t('common.percent', { value: percent.toString() })
-          : t('common.pageAndPercent', {
+          ? t("common.percent", { value: percent.toString() })
+          : t("common.pageAndPercent", {
               page: bookmark.pageShown.toString(),
               percent: percent.toString(),
             }),

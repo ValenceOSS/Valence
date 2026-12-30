@@ -1,7 +1,7 @@
-import { render, screen } from '@testing-library/react';
-import { Thumbnail } from '@remotion/player';
-import { describe, expect, it } from 'vitest';
-import { HdrScene } from './HdrScene';
+import { render, screen } from "@testing-library/react";
+import { Thumbnail } from "@remotion/player";
+import { describe, expect, it } from "vitest";
+import { HdrScene } from "./HdrScene";
 
 const lineAt = (frame: number): string => {
   const { container } = render(
@@ -15,11 +15,11 @@ const lineAt = (frame: number): string => {
     />,
   );
 
-  return container.querySelector<HTMLElement>('.w-px')?.style.left ?? '';
+  return container.querySelector<HTMLElement>(".w-px")?.style.left ?? "";
 };
 
-describe('HdrScene', () => {
-  it('names the range on either side of the line', () => {
+describe("HdrScene", () => {
+  it("names the range on either side of the line", () => {
     render(
       <Thumbnail
         component={HdrScene}
@@ -31,17 +31,17 @@ describe('HdrScene', () => {
       />,
     );
 
-    expect(screen.getByText('SDR')).toBeInTheDocument();
-    expect(screen.getByText('HDR10')).toBeInTheDocument();
+    expect(screen.getByText("SDR")).toBeInTheDocument();
+    expect(screen.getByText("HDR10")).toBeInTheDocument();
   });
 
-  it('drags the line across and brings it home to the middle', () => {
-    expect(lineAt(0)).toBe('50%');
+  it("drags the line across and brings it home to the middle", () => {
+    expect(lineAt(0)).toBe("50%");
     expect(Number.parseFloat(lineAt(96))).toBeLessThan(40);
-    expect(lineAt(239)).toBe('50%');
+    expect(lineAt(239)).toBe("50%");
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(HdrScene.displayName).toBe('HdrScene');
+  it("sets a display name so devtools can identify it", () => {
+    expect(HdrScene.displayName).toBe("HdrScene");
   });
 });

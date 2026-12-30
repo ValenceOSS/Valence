@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { lyricLineAt } from '@ValenceClient/music/lyricLineAt';
-import { EdgeFade } from '@ValenceTv/components/EdgeFade/EdgeFade';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { GapDots } from './components/GapDots/GapDots';
-import { LyricLine } from './components/LyricLine/LyricLine';
-import type { LyricLinesProps } from './LyricLines.types';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Animated, StyleSheet, View } from "react-native";
+import { lyricLineAt } from "@ValenceClient/music/lyricLineAt";
+import { EdgeFade } from "@ValenceTv/components/EdgeFade/EdgeFade";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { GapDots } from "./components/GapDots/GapDots";
+import { LyricLine } from "./components/LyricLine/LyricLine";
+import type { LyricLinesProps } from "./LyricLines.types";
 
 const GAP_FROM_MS = 4000;
 
@@ -15,8 +15,8 @@ const FOLLOWS_AGAIN_AFTER_MS = 5000;
 const SUNG_AT = 0.32;
 
 type Shown =
-  | { kind: 'words'; text: string; atMs: number | null }
-  | { kind: 'gap'; atMs: number; untilMs: number };
+  | { kind: "words"; text: string; atMs: number | null }
+  | { kind: "gap"; atMs: number; untilMs: number };
 
 /**
  * The lines to draw: the words, with a row of dots wherever nothing is sung for a while — before
@@ -25,24 +25,24 @@ type Shown =
  * @param lines - The words as the server has them.
  * @returns What to draw, in order.
  */
-const shownLines = (lines: LyricLinesProps['lyrics']['lines']): Shown[] => {
+const shownLines = (lines: LyricLinesProps["lyrics"]["lines"]): Shown[] => {
   const shown: Shown[] = [];
   const first = lines[0]?.atMs ?? null;
 
   if (first !== null && first >= GAP_FROM_MS) {
-    shown.push({ kind: 'gap', atMs: 0, untilMs: first });
+    shown.push({ kind: "gap", atMs: 0, untilMs: first });
   }
 
   for (const [at, line] of lines.entries()) {
-    if (line.text.trim() !== '') {
-      shown.push({ kind: 'words', text: line.text, atMs: line.atMs });
+    if (line.text.trim() !== "") {
+      shown.push({ kind: "words", text: line.text, atMs: line.atMs });
       continue;
     }
 
     const next = lines[at + 1]?.atMs ?? null;
 
     if (line.atMs !== null && next !== null && next - line.atMs >= GAP_FROM_MS) {
-      shown.push({ kind: 'gap', atMs: line.atMs, untilMs: next });
+      shown.push({ kind: "gap", atMs: line.atMs, untilMs: next });
     }
   }
 
@@ -67,7 +67,7 @@ const shownLines = (lines: LyricLinesProps['lyrics']['lines']): Shown[] => {
 const LyricLines = ({ lyrics, positionMs, onSeek }: LyricLinesProps) => {
   const shown = useMemo(() => shownLines(lyrics.lines), [lyrics.lines]);
   const timed = useMemo(
-    () => shown.map((line) => ({ atMs: line.atMs, text: line.kind === 'words' ? line.text : '' })),
+    () => shown.map((line) => ({ atMs: line.atMs, text: line.kind === "words" ? line.text : "" })),
     [shown],
   );
   const sung = lyrics.isSynced ? lyricLineAt(timed, positionMs) : -1;
@@ -134,7 +134,7 @@ const LyricLines = ({ lyrics, positionMs, onSeek }: LyricLinesProps) => {
         >
           <Animated.View style={[styles.column, { transform: [{ translateY: lift }] }]}>
             {shown.map((line, at) => {
-              if (line.kind === 'gap') {
+              if (line.kind === "gap") {
                 const through =
                   at === sung
                     ? (positionMs - line.atMs) / Math.max(line.untilMs - line.atMs, 1)
@@ -184,10 +184,10 @@ const LyricLines = ({ lyrics, positionMs, onSeek }: LyricLinesProps) => {
   );
 };
 
-LyricLines.displayName = 'LyricLines';
+LyricLines.displayName = "LyricLines";
 
 const styles = StyleSheet.create({
-  room: { flex: 1, overflow: 'hidden' },
+  room: { flex: 1, overflow: "hidden" },
   column: { gap: tokens.space.xs, paddingBottom: 600 },
   quietGap: { opacity: 0.4 },
 });

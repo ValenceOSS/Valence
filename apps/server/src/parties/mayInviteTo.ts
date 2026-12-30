@@ -1,4 +1,4 @@
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**
  * Whether somebody may invite another to a party for an item, which they may only where they can

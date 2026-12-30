@@ -1,4 +1,4 @@
-import type { ChapterMark } from '@ValenceContracts/schemas/Book';
+import type { ChapterMark } from "@ValenceContracts/schemas/Book";
 
 type BookPageBytes = {
   bytes: Uint8Array;
@@ -28,14 +28,14 @@ type BookAbout = {
 };
 
 type FixedBook = {
-  layout: 'fixed';
+  layout: "fixed";
   pageCount: number;
   about?: BookAbout;
   readPage: (at: number) => Promise<BookPageBytes | null>;
 };
 
 type ReflowBook = {
-  layout: 'reflow';
+  layout: "reflow";
   spine: SpineEntry[];
   about?: BookAbout;
   readContents: () => Promise<ContentsPlace[]>;
@@ -45,7 +45,7 @@ type ReflowBook = {
 };
 
 type ListenBook = {
-  layout: 'audio';
+  layout: "audio";
   durationSeconds: number;
   marks: ChapterMark[];
   track: number | null;

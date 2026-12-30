@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { SegmentKindSchema } from '@ValenceContracts/schemas/MediaSegment';
+import { z } from "zod";
+import { SegmentKindSchema } from "@ValenceContracts/schemas/MediaSegment";
 
-const SEGMENT_ORIGINS = ['manual', 'imported', 'chapter', 'fingerprint'] as const;
+const SEGMENT_ORIGINS = ["manual", "imported", "chapter", "fingerprint"] as const;
 
 const SegmentOriginSchema = z.enum(SEGMENT_ORIGINS);
 
-const DETECTED_ORIGINS = ['imported', 'chapter', 'fingerprint'] as const;
+const DETECTED_ORIGINS = ["imported", "chapter", "fingerprint"] as const;
 
 const DetectedOriginSchema = z.enum(DETECTED_ORIGINS);
 

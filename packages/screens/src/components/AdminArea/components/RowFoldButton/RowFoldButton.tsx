@@ -1,8 +1,8 @@
-import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { RowFoldButtonProps } from './RowFoldButton.types';
+import { ChevronRight as ChevronRightIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { RowFoldButtonProps } from "./RowFoldButton.types";
 
 /**
  * The chevron at the start of a table row with rows beneath it, turning down while they show.
@@ -28,14 +28,14 @@ const RowFoldButton = ({ label, isOpen, onToggle }: RowFoldButtonProps) => (
       of={ChevronRightIcon}
       size={15}
       className={cn(
-        'transition-transform duration-150 ease-[var(--ease-out)]',
-        'motion-reduce:transition-none',
-        isOpen ? 'rotate-90' : '',
+        "transition-transform duration-150 ease-[var(--ease-out)]",
+        "motion-reduce:transition-none",
+        isOpen ? "rotate-90" : "",
       )}
     />
   </Button>
 );
 
-RowFoldButton.displayName = 'RowFoldButton';
+RowFoldButton.displayName = "RowFoldButton";
 
 export { RowFoldButton };

@@ -1,5 +1,5 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { t } from '@ValenceI18n/t';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Installs a plugin the server has already fetched and checked, with the permissions somebody was
@@ -17,9 +17,9 @@ const installPlugin = async (install: {
   acceptUnsigned: boolean;
 }): Promise<void> => {
   await changeOnServer(
-    '/api/plugins/install',
-    { method: 'POST', json: install },
-    t('client.plugins.installPlugin.thatPluginCouldNotBeInstalled'),
+    "/api/plugins/install",
+    { method: "POST", json: install },
+    t("client.plugins.installPlugin.thatPluginCouldNotBeInstalled"),
   );
 };
 

@@ -1,6 +1,6 @@
-import { findSiblings } from '@ValenceCore/functions/findSiblings';
-import { useShowEpisodes } from '@ValenceScreens/library/useShowEpisodes';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { findSiblings } from "@ValenceCore/functions/findSiblings";
+import { useShowEpisodes } from "@ValenceScreens/library/useShowEpisodes";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Finds the other episodes of the season an episode belongs to, in the order they are watched, from

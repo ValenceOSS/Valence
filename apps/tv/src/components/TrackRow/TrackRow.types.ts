@@ -1,4 +1,4 @@
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
 
 type TrackRowProps = {
   track: MusicTrack;

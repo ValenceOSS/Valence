@@ -1,8 +1,8 @@
-import { mkdtemp, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { readTrackTags } from './readTrackTags';
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { readTrackTags } from "./readTrackTags";
 
 /**
  * Writes a second of silence as a WAV, which is the one audio file simple enough to build by hand.
@@ -14,10 +14,10 @@ const writeSilence = async (path: string): Promise<void> => {
   const data = Buffer.alloc(rate * 2);
   const header = Buffer.alloc(44);
 
-  header.write('RIFF', 0);
+  header.write("RIFF", 0);
   header.writeUInt32LE(36 + data.length, 4);
-  header.write('WAVE', 8);
-  header.write('fmt ', 12);
+  header.write("WAVE", 8);
+  header.write("fmt ", 12);
   header.writeUInt32LE(16, 16);
   header.writeUInt16LE(1, 20);
   header.writeUInt16LE(1, 22);
@@ -25,7 +25,7 @@ const writeSilence = async (path: string): Promise<void> => {
   header.writeUInt32LE(rate * 2, 28);
   header.writeUInt16LE(2, 32);
   header.writeUInt16LE(16, 34);
-  header.write('data', 36);
+  header.write("data", 36);
   header.writeUInt32LE(data.length, 40);
 
   await writeFile(path, Buffer.concat([header, data]));
@@ -45,13 +45,13 @@ const ABOUT_A_SECOND_OF_FRAMES = 40;
 const writeMp3WithLyrics = async (path: string, words: string): Promise<void> => {
   const lyrics = Buffer.concat([
     Buffer.from([0]),
-    Buffer.from('eng', 'latin1'),
+    Buffer.from("eng", "latin1"),
     Buffer.from([0]),
-    Buffer.from(words, 'latin1'),
+    Buffer.from(words, "latin1"),
   ]);
   const frameHeader = Buffer.alloc(10);
 
-  frameHeader.write('USLT', 0, 'latin1');
+  frameHeader.write("USLT", 0, "latin1");
   frameHeader.writeUInt32BE(lyrics.length, 4);
 
   const frames = Buffer.concat([frameHeader, lyrics]);
@@ -89,7 +89,7 @@ const box = (type: string, ...parts: Buffer[]): Buffer => {
   const head = Buffer.alloc(8);
 
   head.writeUInt32BE(body.length + 8, 0);
-  head.write(type, 4, 'latin1');
+  head.write(type, 4, "latin1");
 
   return Buffer.concat([head, body]);
 };
@@ -127,21 +127,21 @@ const writeM4a = async (path: string, codec: string): Promise<void> => {
     words(rate * 0x1_00_00),
   );
   const track = box(
-    'trak',
-    box('tkhd', words(7, 0, 0, 1, 0, 2 * rate), Buffer.alloc(16), identity, words(0, 0)),
+    "trak",
+    box("tkhd", words(7, 0, 0, 1, 0, 2 * rate), Buffer.alloc(16), identity, words(0, 0)),
     box(
-      'mdia',
-      box('mdhd', words(0, 0, 0, rate, 2 * rate), Buffer.from([0x55, 0xc4, 0, 0])),
-      box('hdlr', words(0, 0), Buffer.from('soun'), Buffer.alloc(13)),
+      "mdia",
+      box("mdhd", words(0, 0, 0, rate, 2 * rate), Buffer.from([0x55, 0xc4, 0, 0])),
+      box("hdlr", words(0, 0), Buffer.from("soun"), Buffer.alloc(13)),
       box(
-        'minf',
+        "minf",
         box(
-          'stbl',
-          box('stsd', words(0, 1), entry),
-          box('stts', words(0, 0)),
-          box('stsc', words(0, 0)),
-          box('stsz', words(0, 0, 0)),
-          box('stco', words(0, 0)),
+          "stbl",
+          box("stsd", words(0, 1), entry),
+          box("stts", words(0, 0)),
+          box("stsc", words(0, 0)),
+          box("stsz", words(0, 0, 0)),
+          box("stco", words(0, 0)),
         ),
       ),
     ),
@@ -150,11 +150,11 @@ const writeM4a = async (path: string, codec: string): Promise<void> => {
   await writeFile(
     path,
     Buffer.concat([
-      box('ftyp', Buffer.from('M4A '), words(0), Buffer.from('M4A isom')),
+      box("ftyp", Buffer.from("M4A "), words(0), Buffer.from("M4A isom")),
       box(
-        'moov',
+        "moov",
         box(
-          'mvhd',
+          "mvhd",
           words(0, 0, 0, rate, 2 * rate, 0x1_00_00),
           Buffer.from([1, 0]),
           Buffer.alloc(10),
@@ -168,58 +168,58 @@ const writeM4a = async (path: string, codec: string): Promise<void> => {
   );
 };
 
-describe('readTrackTags', () => {
-  it('reads a track whose tag carries lyrics with no timed lines', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'valence-music-'));
-    const path = join(directory, '02 - 02. Return To Paradise.mp3');
+describe("readTrackTags", () => {
+  it("reads a track whose tag carries lyrics with no timed lines", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "valence-music-"));
+    const path = join(directory, "02 - 02. Return To Paradise.mp3");
 
-    await writeMp3WithLyrics(path, 'Words to sing along to');
+    await writeMp3WithLyrics(path, "Words to sing along to");
 
     const tags = await readTrackTags(path);
 
-    expect(tags?.codec).toBe('mpeg 1 layer 3');
-    expect(tags?.lyrics).toBe('Words to sing along to');
+    expect(tags?.codec).toBe("mpeg 1 layer 3");
+    expect(tags?.lyrics).toBe("Words to sing along to");
   });
 
-  it('reads a track out of its file, named from the file where it has no tags', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'valence-music-'));
-    const path = join(directory, '04. Dangerous.wav');
+  it("reads a track out of its file, named from the file where it has no tags", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "valence-music-"));
+    const path = join(directory, "04. Dangerous.wav");
 
     await writeSilence(path);
 
     const tags = await readTrackTags(path);
 
-    expect(tags?.title).toBe('Dangerous');
+    expect(tags?.title).toBe("Dangerous");
     expect(tags?.durationSeconds).toBeCloseTo(1);
     expect(tags?.sampleRate).toBe(8000);
   });
 
-  it('reads a Dolby Digital Plus track in an M4A, as Dolby Atmos music comes', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'valence-music-'));
-    const path = join(directory, '06 - Track.m4a');
+  it("reads a Dolby Digital Plus track in an M4A, as Dolby Atmos music comes", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "valence-music-"));
+    const path = join(directory, "06 - Track.m4a");
 
-    await writeM4a(path, 'ec-3');
+    await writeM4a(path, "ec-3");
 
     const tags = await readTrackTags(path);
 
-    expect(tags?.codec).toBe('e-ac-3');
+    expect(tags?.codec).toBe("e-ac-3");
     expect(tags?.durationSeconds).toBe(2);
     expect(tags?.sampleRate).toBe(48_000);
   });
 
-  it('says there is no sound in a file that is not audio', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'valence-music-'));
-    const path = join(directory, 'notes.mp3');
+  it("says there is no sound in a file that is not audio", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "valence-music-"));
+    const path = join(directory, "notes.mp3");
 
-    await writeFile(path, 'not a track');
+    await writeFile(path, "not a track");
 
     await expect(readTrackTags(path)).rejects.toMatchObject({
-      name: 'SoundlessFileError',
-      reason: { code: 'server.library.unreadable.noSound' },
+      name: "SoundlessFileError",
+      reason: { code: "server.library.unreadable.noSound" },
     });
   });
 
-  it('passes on why a file that is not there could not be read', async () => {
-    await expect(readTrackTags('/nowhere/at/all.flac')).rejects.toMatchObject({ code: 'ENOENT' });
+  it("passes on why a file that is not there could not be read", async () => {
+    await expect(readTrackTags("/nowhere/at/all.flac")).rejects.toMatchObject({ code: "ENOENT" });
   });
 });

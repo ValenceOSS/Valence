@@ -1,18 +1,18 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { tintOf } from './tintOf';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { tintOf } from "./tintOf";
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('tintOf', () => {
-  it('reads a colour through a drawing surface', () => {
+describe("tintOf", () => {
+  it("reads a colour through a drawing surface", () => {
     vi.stubGlobal(
-      'OffscreenCanvas',
+      "OffscreenCanvas",
       class {
         getContext() {
           return {
-            fillStyle: '',
+            fillStyle: "",
             clearRect: () => undefined,
             fillRect: () => undefined,
             getImageData: () => ({ data: [255, 128, 0, 255] }),
@@ -21,24 +21,24 @@ describe('tintOf', () => {
       },
     );
 
-    const [red, green, blue] = tintOf('#ff8000');
+    const [red, green, blue] = tintOf("#ff8000");
 
     expect(red).toBe(1);
     expect(green).toBeCloseTo(0.5, 1);
     expect(blue).toBe(0);
   });
 
-  it('keeps one drawing surface for every colour it reads', () => {
+  it("keeps one drawing surface for every colour it reads", () => {
     let made = 0;
 
     vi.stubGlobal(
-      'OffscreenCanvas',
+      "OffscreenCanvas",
       class {
         getContext() {
           made += 1;
 
           return {
-            fillStyle: '',
+            fillStyle: "",
             clearRect: () => undefined,
             fillRect: () => undefined,
             getImageData: () => ({ data: [0, 0, 0, 255] }),
@@ -47,15 +47,15 @@ describe('tintOf', () => {
       },
     );
 
-    tintOf('#000000');
-    tintOf('#ffffff');
+    tintOf("#000000");
+    tintOf("#ffffff");
 
     expect(made).toBe(1);
   });
 
-  it('is black where there is nothing to draw on', () => {
-    vi.stubGlobal('OffscreenCanvas', undefined);
+  it("is black where there is nothing to draw on", () => {
+    vi.stubGlobal("OffscreenCanvas", undefined);
 
-    expect(tintOf('#ff8000')).toEqual([0, 0, 0]);
+    expect(tintOf("#ff8000")).toEqual([0, 0, 0]);
   });
 });

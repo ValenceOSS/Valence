@@ -1,4 +1,4 @@
-import { REPLAYGAIN_REFERENCE_LUFS } from '@ValenceServer/music/REPLAYGAIN_REFERENCE_LUFS';
+import { REPLAYGAIN_REFERENCE_LUFS } from "@ValenceServer/music/REPLAYGAIN_REFERENCE_LUFS";
 
 type MeasuredTrack = {
   durationSeconds: number;

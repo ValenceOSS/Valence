@@ -3,14 +3,14 @@ import type {
   Permission,
   PermissionGrant,
   Role,
-} from '@ValenceContracts/schemas/Permission';
+} from "@ValenceContracts/schemas/Permission";
 
 type PermissionService = {
   resolve: (userId: string) => Promise<ReadonlySet<GrantedPermission>>;
 
   listRoles: () => Promise<Role[]>;
-  createRole: (role: Omit<Role, 'id'>) => Promise<Role>;
-  updateRole: (id: string, role: Partial<Omit<Role, 'id'>>) => Promise<Role | null>;
+  createRole: (role: Omit<Role, "id">) => Promise<Role>;
+  updateRole: (id: string, role: Partial<Omit<Role, "id">>) => Promise<Role | null>;
   deleteRole: (id: string) => Promise<boolean>;
   rankRoles: (ranks: ReadonlyMap<string, number>) => Promise<void>;
   makeRoomAtBottom: () => Promise<void>;

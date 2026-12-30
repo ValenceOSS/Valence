@@ -1,11 +1,11 @@
-import { createElement, useMemo } from 'react';
-import { BOOK_DOCUMENT_TAGS, bookPlaceIn } from '@ValenceContracts/schemas/Book';
-import type { ReactNode } from 'react';
-import type { BookTextProps } from './BookText.types';
+import { createElement, useMemo } from "react";
+import { BOOK_DOCUMENT_TAGS, bookPlaceIn } from "@ValenceContracts/schemas/Book";
+import type { ReactNode } from "react";
+import type { BookTextProps } from "./BookText.types";
 
 const ALLOWED: ReadonlySet<string> = new Set(BOOK_DOCUMENT_TAGS);
 
-const EMPTY: ReadonlySet<string> = new Set(['br', 'hr', 'img']);
+const EMPTY: ReadonlySet<string> = new Set(["br", "hr", "img"]);
 
 /**
  * Builds the React elements for one node of a part of a book.
@@ -20,7 +20,7 @@ const EMPTY: ReadonlySet<string> = new Set(['br', 'hr', 'img']);
  * @param onFollow - Told when a link within the book is followed.
  * @returns What to draw for it.
  */
-const build = (node: Node, key: number, onFollow: BookTextProps['onFollow']): ReactNode => {
+const build = (node: Node, key: number, onFollow: BookTextProps["onFollow"]): ReactNode => {
   if (node.nodeType === Node.TEXT_NODE) {
     return node.textContent;
   }
@@ -33,39 +33,39 @@ const build = (node: Node, key: number, onFollow: BookTextProps['onFollow']): Re
   const children = [...node.childNodes].map((child, at) => build(child, at, onFollow));
 
   if (!ALLOWED.has(tag)) {
-    return createElement('span', { key }, ...children);
+    return createElement("span", { key }, ...children);
   }
 
   const props = {
     key,
-    id: node.getAttribute('id') ?? undefined,
-    lang: node.getAttribute('lang') ?? undefined,
-    dir: node.getAttribute('dir') ?? undefined,
-    title: node.getAttribute('title') ?? undefined,
+    id: node.getAttribute("id") ?? undefined,
+    lang: node.getAttribute("lang") ?? undefined,
+    dir: node.getAttribute("dir") ?? undefined,
+    title: node.getAttribute("title") ?? undefined,
   };
 
-  if (tag === 'img') {
-    const src = node.getAttribute('src') ?? '';
+  if (tag === "img") {
+    const src = node.getAttribute("src") ?? "";
 
-    if (!src.startsWith('/api/books/')) {
+    if (!src.startsWith("/api/books/")) {
       return null;
     }
 
-    return createElement('img', {
+    return createElement("img", {
       ...props,
       src,
-      alt: node.getAttribute('alt') ?? '',
-      decoding: 'async',
+      alt: node.getAttribute("alt") ?? "",
+      decoding: "async",
     });
   }
 
-  if (tag === 'a') {
-    const href = node.getAttribute('href');
+  if (tag === "a") {
+    const href = node.getAttribute("href");
     const place = href === null ? null : bookPlaceIn(href);
 
     if (href !== null && place !== null) {
       return createElement(
-        'a',
+        "a",
         {
           ...props,
           href,
@@ -80,13 +80,13 @@ const build = (node: Node, key: number, onFollow: BookTextProps['onFollow']): Re
 
     if (href !== null && /^(https?:|mailto:)/i.test(href)) {
       return createElement(
-        'a',
-        { ...props, href, target: '_blank', rel: 'noreferrer noopener' },
+        "a",
+        { ...props, href, target: "_blank", rel: "noreferrer noopener" },
         ...children,
       );
     }
 
-    return createElement('span', props, ...children);
+    return createElement("span", props, ...children);
   }
 
   return EMPTY.has(tag) ? createElement(tag, props) : createElement(tag, props, ...children);
@@ -105,7 +105,7 @@ const build = (node: Node, key: number, onFollow: BookTextProps['onFollow']): Re
  */
 const BookText = ({ html, onFollow }: BookTextProps) => {
   const built = useMemo(() => {
-    const body = new DOMParser().parseFromString(html, 'text/html').body;
+    const body = new DOMParser().parseFromString(html, "text/html").body;
 
     return [...body.childNodes].map((node, at) => build(node, at, onFollow));
   }, [html, onFollow]);
@@ -113,6 +113,6 @@ const BookText = ({ html, onFollow }: BookTextProps) => {
   return <>{built}</>;
 };
 
-BookText.displayName = 'BookText';
+BookText.displayName = "BookText";
 
 export { BookText };

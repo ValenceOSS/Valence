@@ -1,6 +1,6 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import type { TitleDetailsProps } from './TitleDetails.types';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import type { TitleDetailsProps } from "./TitleDetails.types";
 
 /**
  * A card of facts about a title, each a label and what it is — its profile, library and folder, or
@@ -32,6 +32,6 @@ const TitleDetails = ({ title, facts, action }: TitleDetailsProps) => (
   </Card>
 );
 
-TitleDetails.displayName = 'TitleDetails';
+TitleDetails.displayName = "TitleDetails";
 
 export { TitleDetails };

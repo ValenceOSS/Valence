@@ -1,25 +1,25 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { saveOnScreenFinding } from '@ValenceClient/admin/fetchAdmin';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { failureOfAnswer } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { saveOnScreenFinding } from "@ValenceClient/admin/fetchAdmin";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { failureOfAnswer } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { t } from "@ValenceI18n/t";
 
 const SWITCHES = [
   {
-    id: 'findsFaces',
-    title: t('screens.adminArea.onScreenCard.findTheCast'),
-    description: t('screens.adminArea.onScreenCard.findTheCastDescription'),
+    id: "findsFaces",
+    title: t("screens.adminArea.onScreenCard.findTheCast"),
+    description: t("screens.adminArea.onScreenCard.findTheCastDescription"),
   },
   {
-    id: 'findsSongs',
-    title: t('screens.adminArea.onScreenCard.findSongs'),
-    description: t('screens.adminArea.onScreenCard.findSongsDescription'),
+    id: "findsSongs",
+    title: t("screens.adminArea.onScreenCard.findSongs"),
+    description: t("screens.adminArea.onScreenCard.findSongsDescription"),
   },
 ] as const;
 
@@ -30,10 +30,10 @@ const SWITCHES = [
 const OnScreenCard = () => {
   const cache = useQueryClient();
   const admin = useQuery(adminQueries.overview());
-  const [saving, setSaving] = useState<Partial<Record<'findsFaces' | 'findsSongs', boolean>>>({});
+  const [saving, setSaving] = useState<Partial<Record<"findsFaces" | "findsSongs", boolean>>>({});
 
   return (
-    <Card title={t('common.whosOnScreen')}>
+    <Card title={t("common.whosOnScreen")}>
       <List>
         {SWITCHES.map(({ id, title, description }) => {
           const isOn = saving[id] ?? admin.data?.settings[id] ?? false;
@@ -51,8 +51,8 @@ const OnScreenCard = () => {
                   void saveOnScreenFinding({ [id]: !isOn })
                     .then((saved) => {
                       tellOutcome(
-                        t('screens.adminArea.onScreenCard.saved'),
-                        failureOfAnswer(saved, t('screens.adminArea.onScreenCard.couldNotBeSaved')),
+                        t("screens.adminArea.onScreenCard.saved"),
+                        failureOfAnswer(saved, t("screens.adminArea.onScreenCard.couldNotBeSaved")),
                       );
 
                       return saved
@@ -72,6 +72,6 @@ const OnScreenCard = () => {
   );
 };
 
-OnScreenCard.displayName = 'OnScreenCard';
+OnScreenCard.displayName = "OnScreenCard";
 
 export { OnScreenCard };

@@ -1,32 +1,32 @@
-import { Fragment, useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
-import { Modal, StyleSheet, View, useWindowDimensions } from 'react-native';
-import * as Haptics from 'expo-haptics';
+import { Fragment, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import { Modal, StyleSheet, View, useWindowDimensions } from "react-native";
+import * as Haptics from "expo-haptics";
 import {
   GestureDetector,
   GestureHandlerRootView,
   GestureStateManager,
   usePanGesture,
-} from 'react-native-gesture-handler';
-import { ReduceMotion, useSharedValue, withSpring } from 'react-native-reanimated';
-import type { SharedValue } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ScreenContainer } from 'react-native-screens';
-import { scheduleOnRN } from 'react-native-worklets';
-import { ACardLayer } from '@ValenceMobile/components/APageStack/components/ACardLayer/ACardLayer';
-import { AGrabber } from '@ValenceMobile/components/APageStack/components/AGrabber/AGrabber';
-import { AStackLayer } from '@ValenceMobile/components/APageStack/components/AStackLayer/AStackLayer';
-import { CARDS_ARE_SHEETS } from '@ValenceMobile/components/APageStack/CARDS_ARE_SHEETS';
-import { PLACE } from '@ValenceMobile/components/APageStack/PLACE';
-import { SWIPING_BACK } from '@ValenceMobile/components/APageStack/SWIPING_BACK';
-import { shareOf } from '@ValenceMobile/components/APageStack/shareOf';
-import { howEachIsKept } from '@ValenceMobile/components/APageStack/howEachIsKept';
-import { stackAfter } from '@ValenceMobile/components/APageStack/stackAfter';
-import { TheAskingSheet } from '@ValenceMobile/components/TheAskingSheet/TheAskingSheet';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import type { ACardMotion } from '@ValenceMobile/components/APageStack/components/ACardLayer/ACardLayer.types';
-import type { ACardSwap, AKeeping, APageStackProps, AStackedPage } from './APageStack.types';
+} from "react-native-gesture-handler";
+import { ReduceMotion, useSharedValue, withSpring } from "react-native-reanimated";
+import type { SharedValue } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ScreenContainer } from "react-native-screens";
+import { scheduleOnRN } from "react-native-worklets";
+import { ACardLayer } from "@ValenceMobile/components/APageStack/components/ACardLayer/ACardLayer";
+import { AGrabber } from "@ValenceMobile/components/APageStack/components/AGrabber/AGrabber";
+import { AStackLayer } from "@ValenceMobile/components/APageStack/components/AStackLayer/AStackLayer";
+import { CARDS_ARE_SHEETS } from "@ValenceMobile/components/APageStack/CARDS_ARE_SHEETS";
+import { PLACE } from "@ValenceMobile/components/APageStack/PLACE";
+import { SWIPING_BACK } from "@ValenceMobile/components/APageStack/SWIPING_BACK";
+import { shareOf } from "@ValenceMobile/components/APageStack/shareOf";
+import { howEachIsKept } from "@ValenceMobile/components/APageStack/howEachIsKept";
+import { stackAfter } from "@ValenceMobile/components/APageStack/stackAfter";
+import { TheAskingSheet } from "@ValenceMobile/components/TheAskingSheet/TheAskingSheet";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import type { ACardMotion } from "@ValenceMobile/components/APageStack/components/ACardLayer/ACardLayer.types";
+import type { ACardSwap, AKeeping, APageStackProps, AStackedPage } from "./APageStack.types";
 
 const GOES_DOWN_PAST = 0.35;
 
@@ -44,11 +44,11 @@ const MOVE = { ...SPRINGS.liquid, overshootClamping: true, reduceMotion: ReduceM
 
 const FROZEN: AKeeping = { activity: 0, isFrozen: true };
 
-const EVERY_WAY_UP = ['portrait', 'landscape-left', 'landscape-right'] as const;
+const EVERY_WAY_UP = ["portrait", "landscape-left", "landscape-right"] as const;
 
 const styles = StyleSheet.create({
   whole: { ...StyleSheet.absoluteFill },
-  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: '#000000' },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: "#000000" },
 });
 
 /**
@@ -72,10 +72,10 @@ const springTo = (
   velocity: number,
   then?: (isThere: boolean) => void,
 ): void => {
-  'worklet';
+  "worklet";
   place.set(
     withSpring(to, { ...MOVE, velocity }, (finished) => {
-      'worklet';
+      "worklet";
       then?.(finished === true);
     }),
   );
@@ -93,7 +93,7 @@ const pullTo = (
   beneath: SharedValue<number> | null,
   pulled: number,
 ): void => {
-  'worklet';
+  "worklet";
   top.set(pulled);
 
   if (beneath !== null) {
@@ -118,7 +118,7 @@ const letGoOf = (
   velocity: number,
   onGone: () => void,
 ): void => {
-  'worklet';
+  "worklet";
 
   if (isGoing) {
     scheduleOnRN(feelItGo);
@@ -129,7 +129,7 @@ const letGoOf = (
   }
 
   springTo(top, isGoing ? PLACE.off : PLACE.inPlace, velocity, (isThere) => {
-    'worklet';
+    "worklet";
 
     if (isGoing && isThere) {
       scheduleOnRN(onGone);
@@ -144,7 +144,7 @@ const letGoOf = (
  * @param beneath - Where the page beneath it stands, where it moved with it.
  */
 const putBack = (top: SharedValue<number>, beneath: SharedValue<number> | null): void => {
-  'worklet';
+  "worklet";
   springTo(top, PLACE.inPlace, 0);
 
   if (beneath !== null) {
@@ -343,7 +343,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
 
     swapping.set(0);
     springTo(swapping, 1, 0, (isThere) => {
-      'worklet';
+      "worklet";
 
       if (isThere) {
         scheduleOnRN(endSwap);
@@ -381,7 +381,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       setArrivingKey(openedKey);
 
       const settle = (): void => {
-        'worklet';
+        "worklet";
         scheduleOnRN(settleArriving, openedKey);
       };
 
@@ -443,14 +443,14 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
 
     if (openedPlace !== null) {
       springTo(openedPlace, PLACE.inPlace, 0, () => {
-        'worklet';
+        "worklet";
         scheduleOnRN(settleArriving, openedKey);
       });
     }
 
     if (gonePlace !== null) {
       springTo(gonePlace, PLACE.off, 0, () => {
-        'worklet';
+        "worklet";
         scheduleOnRN(forgetLeaving, goneKey);
       });
     }
@@ -497,10 +497,10 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
   }));
 
   const swipeBackHands: Parameters<typeof usePanGesture>[0] = {
-    testID: 'swipeBack',
+    testID: "swipeBack",
     manualActivation: true,
     onTouchesDown: (event) => {
-      'worklet';
+      "worklet";
       const touch = event.changedTouches[0];
 
       if (touch !== undefined && event.allTouches.length === 1) {
@@ -509,7 +509,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       }
     },
     onTouchesMove: (event) => {
-      'worklet';
+      "worklet";
       const touch = event.allTouches[0];
 
       if (touch === undefined) {
@@ -530,7 +530,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       }
     },
     onActivate: () => {
-      'worklet';
+      "worklet";
 
       if (isTopACard && swipedKey !== null) {
         peeling.set(0);
@@ -538,7 +538,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       }
     },
     onUpdate: (event) => {
-      'worklet';
+      "worklet";
 
       if (topPlace === null || beneathPlace === null) {
         return;
@@ -555,7 +555,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       pullTo(topPlace, beneathPlace, pulled);
     },
     onDeactivate: (event) => {
-      'worklet';
+      "worklet";
 
       if (topPlace === null || beneathPlace === null) {
         return;
@@ -564,7 +564,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       if (event.canceled) {
         if (isTopACard) {
           springTo(peeling, 0, 0, () => {
-            'worklet';
+            "worklet";
             scheduleOnRN(unpeel);
           });
 
@@ -592,7 +592,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       }
 
       springTo(peeling, isGoing ? 1 : 0, velocity, (isThere) => {
-        'worklet';
+        "worklet";
 
         if (!isThere) {
           return;
@@ -608,10 +608,10 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
   };
 
   const dragDownHands: Parameters<typeof usePanGesture>[0] = {
-    testID: 'dragDown',
+    testID: "dragDown",
     manualActivation: true,
     onTouchesDown: (event) => {
-      'worklet';
+      "worklet";
       const touch = event.changedTouches[0];
 
       if (touch !== undefined && event.allTouches.length === 1) {
@@ -621,7 +621,7 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       }
     },
     onTouchesMove: (event) => {
-      'worklet';
+      "worklet";
       const touch = event.allTouches[0];
 
       if (touch === undefined) {
@@ -645,18 +645,18 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
       }
     },
     onActivate: (event) => {
-      'worklet';
+      "worklet";
       grabbedAt.set(event.translationY);
     },
     onUpdate: (event) => {
-      'worklet';
+      "worklet";
 
       if (topPlace !== null) {
         pullTo(topPlace, dropsBeneath, shareOf(event.translationY - grabbedAt.get(), height));
       }
     },
     onDeactivate: (event) => {
-      'worklet';
+      "worklet";
 
       if (topPlace === null || height === 0) {
         return;
@@ -682,9 +682,9 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
   };
 
   const swipeBack = usePanGesture(swipeBackHands);
-  const swipeBackOverASheet = usePanGesture(named(swipeBackHands, 'swipeBackOverASheet'));
+  const swipeBackOverASheet = usePanGesture(named(swipeBackHands, "swipeBackOverASheet"));
   const dragDown = usePanGesture(dragDownHands);
-  const dragDownOverASheet = usePanGesture(named(dragDownHands, 'dragDownOverASheet'));
+  const dragDownOverASheet = usePanGesture(named(dragDownHands, "dragDownOverASheet"));
 
   /**
    * Draws a card's pages: the one it shows; the last few it took the place of, kept beneath it so
@@ -725,20 +725,20 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
           const isHidden = !isShown && !isMoving && !isPeeling;
           const isLive = !isHidden || (isTopCard && layer.key === stepsBackTo);
           const motion: ACardMotion = isHidden
-            ? 'hidden'
+            ? "hidden"
             : isPeeling
               ? isShown
-                ? 'peelingAway'
-                : 'peeledTo'
+                ? "peelingAway"
+                : "peeledTo"
               : !isMoving
-                ? 'shown'
+                ? "shown"
                 : isGoing
                   ? swap.isForward
-                    ? 'goingForward'
-                    : 'goingBack'
+                    ? "goingForward"
+                    : "goingBack"
                   : swap.isForward
-                    ? 'arrivingForward'
-                    : 'arrivingBack';
+                    ? "arrivingForward"
+                    : "arrivingBack";
 
           return (
             <ACardLayer
@@ -862,6 +862,6 @@ const APageStack = ({ pages, onBack, onStepBack, cover }: APageStackProps) => {
   );
 };
 
-APageStack.displayName = 'APageStack';
+APageStack.displayName = "APageStack";
 
 export { APageStack };

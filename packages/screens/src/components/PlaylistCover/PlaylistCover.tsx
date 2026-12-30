@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { MonogramArt } from '@ValenceLabs/core/components/MonogramArt/MonogramArt';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import type { PlaylistCoverProps } from './PlaylistCover.types';
+import { useState } from "react";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { MonogramArt } from "@ValenceLabs/core/components/MonogramArt/MonogramArt";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import type { PlaylistCoverProps } from "./PlaylistCover.types";
 
 const BASE_TEXT_PX = 16;
 /**
@@ -40,8 +40,8 @@ const PlaylistCover = ({
       role="img"
       aria-label={name}
       className={cn(
-        'relative grid aspect-square shrink-0 overflow-hidden rounded-tile bg-wash text-muted',
-        tiles.length === 4 ? 'grid-cols-2' : 'grid-cols-1',
+        "relative grid aspect-square shrink-0 overflow-hidden rounded-tile bg-wash text-muted",
+        tiles.length === 4 ? "grid-cols-2" : "grid-cols-1",
         className,
       )}
     >
@@ -52,7 +52,7 @@ const PlaylistCover = ({
           <span
             className="flex items-center justify-center"
             style={Object.fromEntries([
-              ['--cover-icon', `${(iconSize / BASE_TEXT_PX).toString()}rem`],
+              ["--cover-icon", `${(iconSize / BASE_TEXT_PX).toString()}rem`],
             ])}
           >
             <Icon of={standIn} size={iconSize} className="size-[var(--cover-icon)]" />
@@ -77,6 +77,6 @@ const PlaylistCover = ({
   );
 };
 
-PlaylistCover.displayName = 'PlaylistCover';
+PlaylistCover.displayName = "PlaylistCover";
 
 export { PlaylistCover };

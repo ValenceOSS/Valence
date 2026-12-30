@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import type { WellProps } from './Well.types';
+import { cn } from "@ValenceUI/cn";
+import type { WellProps } from "./Well.types";
 
 /**
  * A rounded container set into whatever it sits on, for a chart, a list or a table that should read
@@ -12,11 +12,11 @@ import type { WellProps } from './Well.types';
  * @param className - Extra classes for the caller's own layout.
  */
 const Well = ({ children, isFlush = false, className }: WellProps) => (
-  <div className={cn('valence-well rounded-xl', isFlush ? '' : 'p-3 sm:p-4', className)}>
+  <div className={cn("valence-well rounded-xl", isFlush ? "" : "p-3 sm:p-4", className)}>
     {children}
   </div>
 );
 
-Well.displayName = 'Well';
+Well.displayName = "Well";
 
 export { Well };

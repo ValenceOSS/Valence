@@ -1,11 +1,11 @@
-import { and, eq } from 'drizzle-orm';
-import { AUDIOBOOK_FOLLOW_KINDS } from '@ValenceContracts/constants/AUDIOBOOK_FOLLOW_KINDS';
-import { AUDIOBOOK_HIDDEN_KINDS } from '@ValenceContracts/constants/AUDIOBOOK_HIDDEN_KINDS';
-import { incoming } from '@ValenceDatabase/incoming';
-import { upsert } from '@ValenceDatabase/upsert';
-import { audiobookFollow, audiobookHidden, audiobookSeriesSeen } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { AudiobookPreferenceStore } from './AudiobookPreferenceStore';
+import { and, eq } from "drizzle-orm";
+import { AUDIOBOOK_FOLLOW_KINDS } from "@ValenceContracts/constants/AUDIOBOOK_FOLLOW_KINDS";
+import { AUDIOBOOK_HIDDEN_KINDS } from "@ValenceContracts/constants/AUDIOBOOK_HIDDEN_KINDS";
+import { incoming } from "@ValenceDatabase/incoming";
+import { upsert } from "@ValenceDatabase/upsert";
+import { audiobookFollow, audiobookHidden, audiobookSeriesSeen } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AudiobookPreferenceStore } from "./AudiobookPreferenceStore";
 
 /**
  * The series and authors each profile follows, the books, authors, narrators and genres it does not
@@ -81,7 +81,7 @@ const createDatabaseAudiobookPreferenceStore = (
     const rows = await db
       .select({ key: audiobookFollow.key, name: audiobookFollow.name })
       .from(audiobookFollow)
-      .where(eq(audiobookFollow.kind, 'series'));
+      .where(eq(audiobookFollow.kind, "series"));
 
     return [...new Map(rows.map((row) => [row.key, row.name])).entries()].map(
       ([seriesAsin, name]) => ({ seriesAsin, name }),

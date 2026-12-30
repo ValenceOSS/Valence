@@ -1,8 +1,8 @@
-import type { DiscordLook } from '@ValenceContracts/schemas/DiscordPresence';
+import type { DiscordLook } from "@ValenceContracts/schemas/DiscordPresence";
 
-const LOGOS = { light: 'valence-desktop', dark: 'valence-desktop-dark' } as const;
+const LOGOS = { light: "valence-desktop", dark: "valence-desktop-dark" } as const;
 
-const DEV_LOGOS = { light: 'valence-desktop-dev', dark: 'valence-desktop-dev-dark' } as const;
+const DEV_LOGOS = { light: "valence-desktop-dev", dark: "valence-desktop-dev-dark" } as const;
 
 /**
  * The Rich Presence key of the Valence logo a Discord status wears.
@@ -17,7 +17,7 @@ const DEV_LOGOS = { light: 'valence-desktop-dev', dark: 'valence-desktop-dev-dar
  * @returns The key, as registered against the Discord application.
  */
 const theDiscordLogo = (
-  { logo, showsDevLogo }: Pick<DiscordLook, 'logo' | 'showsDevLogo'>,
+  { logo, showsDevLogo }: Pick<DiscordLook, "logo" | "showsDevLogo">,
   isADevBuild: boolean,
 ): string => (isADevBuild && showsDevLogo ? DEV_LOGOS : LOGOS)[logo];
 

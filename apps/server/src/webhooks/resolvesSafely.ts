@@ -1,5 +1,5 @@
-import { lookup } from 'node:dns/promises';
-import { isSafeWebhookUrl } from './isSafeWebhookUrl';
+import { lookup } from "node:dns/promises";
+import { isSafeWebhookUrl } from "./isSafeWebhookUrl";
 
 type Resolve = (hostname: string) => Promise<readonly { address: string }[]>;
 
@@ -22,13 +22,13 @@ const resolvesSafely = async (
     return false;
   }
 
-  const answers = await resolve(parsed.hostname.replace(/^\[|\]$/g, '')).catch(() => null);
+  const answers = await resolve(parsed.hostname.replace(/^\[|\]$/g, "")).catch(() => null);
 
   return (
     answers !== null &&
     answers.length > 0 &&
     answers.every(({ address }) =>
-      isSafeWebhookUrl(`http://${address.includes(':') ? `[${address}]` : address}/`),
+      isSafeWebhookUrl(`http://${address.includes(":") ? `[${address}]` : address}/`),
     )
   );
 };

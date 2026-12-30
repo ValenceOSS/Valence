@@ -1,4 +1,4 @@
-import { discFolderOf } from '@ValenceServer/library/naming/discFolderOf';
+import { discFolderOf } from "@ValenceServer/library/naming/discFolderOf";
 
 /**
  * Keeps one stream of each Blu-ray rip copied whole, its largest, which is the film rather than its

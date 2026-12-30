@@ -1,7 +1,7 @@
-import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { cardTintOf } from '@ValenceCore/functions/cardTintOf';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
+import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { cardTintOf } from "@ValenceCore/functions/cardTintOf";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 
 /**
  * The colour a card is tinted with on a dark page, taken from the foot of a picture where it fades

@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { fetchTrickplay } from '@ValenceClient/playback/fetchTrickplay';
+import { useQuery } from "@tanstack/react-query";
+import { fetchTrickplay } from "@ValenceClient/playback/fetchTrickplay";
 
 const ASKED_AGAIN_AFTER_MS = 30_000;
 
@@ -13,8 +13,8 @@ const ASKED_AGAIN_AFTER_MS = 30_000;
  */
 const useHasScrubPreviews = (mediaId: string | null, isEnabled: boolean): boolean => {
   const asked = useQuery({
-    queryKey: ['scrubPreviews', mediaId],
-    queryFn: () => fetchTrickplay(mediaId ?? ''),
+    queryKey: ["scrubPreviews", mediaId],
+    queryFn: () => fetchTrickplay(mediaId ?? ""),
     enabled: isEnabled && mediaId !== null,
     staleTime: ASKED_AGAIN_AFTER_MS,
   });

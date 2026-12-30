@@ -1,75 +1,75 @@
-import { describe, expect, it } from 'vitest';
-import { createApp } from '@ValenceServer/App';
-import { signUpForTest } from '@ValenceServer/auth/signUpForTest';
-import { createMemoryAuth } from '@ValenceServer/auth/createMemoryAuth';
-import { createMemoryLibraryService } from '@ValenceServer/library/createMemoryLibraryService';
-import { createMemoryPlaybackService } from '@ValenceServer/playback/createMemoryPlaybackService';
-import { createMemorySegmentService } from '@ValenceServer/segments/createMemorySegmentService';
-import { createMemorySubtitleService } from '@ValenceServer/subtitles/createMemorySubtitleService';
-import { createMemoryProfileService } from '@ValenceServer/profiles/createMemoryProfileService';
-import { createMemoryWatchProgressService } from '@ValenceServer/progress/createMemoryWatchProgressService';
-import { createMemoryFavouriteService } from '@ValenceServer/favourites/createMemoryFavouriteService';
-import { createMemoryRatingService } from '@ValenceServer/ratings/createMemoryRatingService';
-import { createMemoryShareService } from '@ValenceServer/sharing/createMemoryShareService';
-import { createShareSessions } from '@ValenceServer/sharing/createShareSessions';
-import { createMemoryPermissionService } from '@ValenceServer/auth/createMemoryPermissionService';
-import { DEFAULT_ROLE_NAME } from '@ValenceCore/functions/defaultRoles';
-import { AdminShareListSchema, CreatedShareSchema } from '@ValenceContracts/schemas/Share';
-import type { NewShare } from '@ValenceContracts/schemas/Share';
-import { z } from 'zod';
+import { describe, expect, it } from "vitest";
+import { createApp } from "@ValenceServer/App";
+import { signUpForTest } from "@ValenceServer/auth/signUpForTest";
+import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
+import { createMemoryLibraryService } from "@ValenceServer/library/createMemoryLibraryService";
+import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
+import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
+import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
+import { createMemoryProfileService } from "@ValenceServer/profiles/createMemoryProfileService";
+import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
+import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
+import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
+import { createMemoryShareService } from "@ValenceServer/sharing/createMemoryShareService";
+import { createShareSessions } from "@ValenceServer/sharing/createShareSessions";
+import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
+import { DEFAULT_ROLE_NAME } from "@ValenceCore/functions/defaultRoles";
+import { AdminShareListSchema, CreatedShareSchema } from "@ValenceContracts/schemas/Share";
+import type { NewShare } from "@ValenceContracts/schemas/Share";
+import { z } from "zod";
 
 const SessionAccountSchema = z.object({ user: z.object({ id: z.string() }) });
-import type { MediaDetail } from '@ValenceContracts/schemas/Library';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
+import type { MediaDetail } from "@ValenceContracts/schemas/Library";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 
-const BASE = 'http://localhost:8420';
-const LIBRARY_ID = '2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f';
-const FILM = '9c858901-8a57-4791-81fe-4c455b099bc9';
-const OTHER = '00000000-0000-4000-8000-00000000abcd';
-const SHOW = '5d3e2c1b-0a9f-4e8d-9c7b-6a5f4e3d2c1b';
+const BASE = "http://localhost:8420";
+const LIBRARY_ID = "2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f";
+const FILM = "9c858901-8a57-4791-81fe-4c455b099bc9";
+const OTHER = "00000000-0000-4000-8000-00000000abcd";
+const SHOW = "5d3e2c1b-0a9f-4e8d-9c7b-6a5f4e3d2c1b";
 
 const CREDENTIALS = {
-  name: 'Marques',
-  email: 'marques@valence.local',
-  password: 'a-long-enough-password',
+  name: "Marques",
+  email: "marques@valence.local",
+  password: "a-long-enough-password",
 };
 
 const playable = (id: string, title: string): MediaItem => ({
   id,
   title,
   year: 2016,
-  container: 'mkv',
+  container: "mkv",
   durationSeconds: 7200,
-  videoCodec: 'h264',
-  videoRange: 'SDR',
+  videoCodec: "h264",
+  videoRange: "SDR",
   videoBitDepth: 8,
   canCopySegments: true,
   videoIsInterlaced: false,
   width: 1920,
   height: 1080,
   bitrateKbps: 8000,
-  audioStreams: [{ index: 1, codec: 'aac', channels: 2, isDefault: true, isAtmos: false }],
+  audioStreams: [{ index: 1, codec: "aac", channels: 2, isDefault: true, isAtmos: false }],
   subtitleStreams: [],
 });
 
 const A_BROWSER = {
   schemaVersion: 1,
-  name: 'Browser',
+  name: "Browser",
   maxWidth: 1920,
   maxHeight: 1080,
   maxBitrateKbps: 8000,
   maxAudioChannels: 2,
-  supportedVideoRanges: ['SDR'],
+  supportedVideoRanges: ["SDR"],
   tenBitVideoCodecs: [],
   maxVideoLevels: {},
   canPlayInterlaced: true,
   canPlayAnamorphic: true,
   canRotate: true,
   unsupportedAudioProfiles: [],
-  supportedSubtitleFormats: ['webvtt'],
-  directPlayProfiles: [{ container: 'mp4', videoCodecs: ['h264'], audioCodecs: ['aac'] }],
+  supportedSubtitleFormats: ["webvtt"],
+  directPlayProfiles: [{ container: "mp4", videoCodecs: ["h264"], audioCodecs: ["aac"] }],
   transcodingProfiles: [
-    { container: 'ts', videoCodec: 'h264', audioCodec: 'aac', protocol: 'hls' },
+    { container: "ts", videoCodec: "h264", audioCodec: "aac", protocol: "hls" },
   ],
 };
 
@@ -77,12 +77,12 @@ const item = (over: Partial<MediaDetail> = {}): MediaDetail =>
   ({
     id: FILM,
     libraryId: LIBRARY_ID,
-    title: 'Arrival',
+    title: "Arrival",
     year: 2016,
-    container: 'mkv',
+    container: "mkv",
     durationSeconds: 7200,
-    videoCodec: 'hevc',
-    videoRange: 'SDR',
+    videoCodec: "hevc",
+    videoRange: "SDR",
     videoBitDepth: 8,
     canCopySegments: true,
     videoLevel: null,
@@ -96,7 +96,7 @@ const item = (over: Partial<MediaDetail> = {}): MediaDetail =>
     bitrateKbps: 8000,
     audioStreams: [],
     subtitleStreams: [],
-    addedAt: '2026-08-10T00:00:00.000Z',
+    addedAt: "2026-08-10T00:00:00.000Z",
     metadata: { hasPoster: false, hasBackdrop: false, hasLogo: false },
     ...over,
   }) satisfies MediaDetail;
@@ -106,8 +106,8 @@ const build = () => {
   const permissions = createMemoryPermissionService();
   const shares = createMemoryShareService({
     shares: [],
-    titles: { [FILM]: 'Arrival', [OTHER]: 'Nocturnal Animals', [SHOW]: 'The Bear' },
-    names: { 'somebody-else': 'Ada' },
+    titles: { [FILM]: "Arrival", [OTHER]: "Nocturnal Animals", [SHOW]: "The Bear" },
+    names: { "somebody-else": "Ada" },
   });
 
   const told: { accountId: string; title: string; byName: string }[] = [];
@@ -121,9 +121,9 @@ const build = () => {
       libraries: [
         {
           id: LIBRARY_ID,
-          name: 'Films',
-          kind: 'movies',
-          path: '/media/films',
+          name: "Films",
+          kind: "movies",
+          path: "/media/films",
           itemCount: 2,
           lastScannedAt: null,
           defaultAudioLanguage: null,
@@ -132,14 +132,14 @@ const build = () => {
           requestProfileId: null,
           requestPath: null,
           keepsShowsTogether: true,
-          higherProfileAsks: 'ask',
-          coverShape: 'square',
+          higherProfileAsks: "ask",
+          coverShape: "square",
         },
       ],
-      media: [item(), item({ id: OTHER, title: 'Nocturnal Animals' })],
+      media: [item(), item({ id: OTHER, title: "Nocturnal Animals" })],
     }),
     playback: createMemoryPlaybackService({
-      media: { [FILM]: playable(FILM, 'Arrival'), [OTHER]: playable(OTHER, 'Nocturnal Animals') },
+      media: { [FILM]: playable(FILM, "Arrival"), [OTHER]: playable(OTHER, "Nocturnal Animals") },
       sessions: {},
     }),
     segments: createMemorySegmentService(),
@@ -196,10 +196,10 @@ const signedInToManage = async (built: ReturnType<typeof build>): Promise<string
   const said = SessionAccountSchema.safeParse(await session.json());
 
   const role = await built.permissions.createRole({
-    name: 'Looks after links',
+    name: "Looks after links",
     position: 50,
     color: null,
-    permissions: ['sharing.link', 'sharing.manage'],
+    permissions: ["sharing.link", "sharing.manage"],
   });
 
   if (said.success) {
@@ -213,13 +213,13 @@ const signedInToManage = async (built: ReturnType<typeof build>): Promise<string
  * A link handed out over HTTP, with the token it was given once.
  */
 const shared = async (
-  app: ReturnType<typeof build>['app'],
+  app: ReturnType<typeof build>["app"],
   cookie: string,
-  body: NewShare = { kind: 'item', mediaId: FILM },
+  body: NewShare = { kind: "item", mediaId: FILM },
 ) => {
   const response = await app.request(`${BASE}/api/shares`, {
-    method: 'POST',
-    headers: { cookie, origin: BASE, 'content-type': 'application/json' },
+    method: "POST",
+    headers: { cookie, origin: BASE, "content-type": "application/json" },
     body: JSON.stringify(body),
   });
 
@@ -229,30 +229,30 @@ const shared = async (
 /**
  * A guest arriving with a link, holding whatever cookies the server gave them.
  */
-const opened = async (app: ReturnType<typeof build>['app'], token: string) => {
+const opened = async (app: ReturnType<typeof build>["app"], token: string) => {
   const response = await app.request(`${BASE}/api/share/${token}`, { headers: { origin: BASE } });
   const jar = response.headers
     .getSetCookie()
-    .map((one) => one.split(';')[0] ?? '')
-    .join('; ');
+    .map((one) => one.split(";")[0] ?? "")
+    .join("; ");
 
   return { response, jar };
 };
 
-describe('handing out a link', () => {
-  it('will not let somebody who is not signed in hand one out', async () => {
+describe("handing out a link", () => {
+  it("will not let somebody who is not signed in hand one out", async () => {
     const { app } = build();
 
     const response = await app.request(`${BASE}/api/shares`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ kind: 'item', mediaId: FILM }),
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ kind: "item", mediaId: FILM }),
     });
 
     expect(response.status).toBe(401);
   });
 
-  it('hands back a token once', async () => {
+  it("hands back a token once", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
@@ -260,7 +260,7 @@ describe('handing out a link', () => {
     expect((await shared(app, cookie)).token).toBeTruthy();
   });
 
-  it('never shows the token again', async () => {
+  it("never shows the token again", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
@@ -272,23 +272,23 @@ describe('handing out a link', () => {
     expect(JSON.stringify(await listed.json())).not.toContain(made.token);
   });
 
-  it('will not share something that is not there', async () => {
+  it("will not share something that is not there", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
 
     const response = await app.request(`${BASE}/api/shares`, {
-      method: 'POST',
-      headers: { cookie, origin: BASE, 'content-type': 'application/json' },
-      body: JSON.stringify({ kind: 'item', mediaId: '00000000-0000-4000-8000-000000000000' }),
+      method: "POST",
+      headers: { cookie, origin: BASE, "content-type": "application/json" },
+      body: JSON.stringify({ kind: "item", mediaId: "00000000-0000-4000-8000-000000000000" }),
     });
 
     expect(response.status).toBe(404);
   });
 });
 
-describe('opening a link as somebody with no account', () => {
-  it('opens what was shared', async () => {
+describe("opening a link as somebody with no account", () => {
+  it("opens what was shared", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
@@ -299,13 +299,13 @@ describe('opening a link as somebody with no account', () => {
     expect(response.status).toBe(200);
   });
 
-  it('says nothing doing for a token nobody was given', async () => {
+  it("says nothing doing for a token nobody was given", async () => {
     const { app } = build();
 
     expect((await app.request(`${BASE}/api/share/not-a-token`)).status).toBe(404);
   });
 
-  it('keeps the link in a cookie sent only over https where the server says it is served so', async () => {
+  it("keeps the link in a cookie sent only over https where the server says it is served so", async () => {
     const built = build();
     const cookie = await signedIn(built);
     const { token } = await shared(built.app, cookie);
@@ -314,20 +314,20 @@ describe('opening a link as somebody with no account', () => {
 
     const held = (await opened(built.app, token)).response.headers
       .getSetCookie()
-      .filter((one) => one.startsWith('valence_share'));
+      .filter((one) => one.startsWith("valence_share"));
 
     expect(held).toHaveLength(2);
     expect(held.every((one) => /;\s*Secure/iu.test(one))).toBe(true);
   });
 
-  it('stops working the moment it is withdrawn', async () => {
+  it("stops working the moment it is withdrawn", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
     const made = await shared(app, cookie);
 
     await app.request(`${BASE}/api/shares/${made.id}`, {
-      method: 'DELETE',
+      method: "DELETE",
       headers: { cookie, origin: BASE },
     });
 
@@ -336,7 +336,7 @@ describe('opening a link as somebody with no account', () => {
     expect(response.status).toBe(410);
   });
 
-  it('stops working once whoever made it may no longer share', async () => {
+  it("stops working once whoever made it may no longer share", async () => {
     const built = build();
     const cookie = await signedIn(built);
     const { token } = await shared(built.app, cookie);
@@ -348,10 +348,10 @@ describe('opening a link as somebody with no account', () => {
       ).json(),
     );
     const without = await built.permissions.createRole({
-      name: 'Watches only',
+      name: "Watches only",
       position: 10,
       color: null,
-      permissions: ['streaming.view'],
+      permissions: ["streaming.view"],
     });
 
     built.permissions.state.assignments[session.user.id] = [without.id];
@@ -359,14 +359,14 @@ describe('opening a link as somebody with no account', () => {
     expect((await opened(built.app, token)).response.status).toBe(410);
   });
 
-  it('stops working once it has expired', async () => {
+  it("stops working once it has expired", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
     const made = await shared(app, cookie, {
-      kind: 'item',
+      kind: "item",
       mediaId: FILM,
-      expiresAt: '2020-01-01T00:00:00.000Z',
+      expiresAt: "2020-01-01T00:00:00.000Z",
     });
 
     const { response } = await opened(app, made.token);
@@ -374,10 +374,10 @@ describe('opening a link as somebody with no account', () => {
     expect(response.status).toBe(410);
   });
 
-  it('remembers a guest past the end of their browsing, so tomorrow they are the same person', async () => {
+  it("remembers a guest past the end of their browsing, so tomorrow they are the same person", async () => {
     const built = build();
     const cookie = await signedIn(built);
-    const made = await shared(built.app, cookie, { kind: 'item', mediaId: FILM, viewCap: 1 });
+    const made = await shared(built.app, cookie, { kind: "item", mediaId: FILM, viewCap: 1 });
 
     const response = await built.app.request(`${BASE}/api/share/${made.token}`, {
       headers: { origin: BASE },
@@ -385,17 +385,17 @@ describe('opening a link as somebody with no account', () => {
 
     const joiner = response.headers
       .getSetCookie()
-      .find((one) => one.startsWith('valence_share_joiner='));
+      .find((one) => one.startsWith("valence_share_joiner="));
 
     expect(joiner).toMatch(/Max-Age=\d+/);
   });
 
-  it('never remembers a guest for longer than the link they hold', async () => {
+  it("never remembers a guest for longer than the link they hold", async () => {
     const built = build();
     const cookie = await signedIn(built);
 
     const made = await shared(built.app, cookie, {
-      kind: 'item',
+      kind: "item",
       mediaId: FILM,
       expiresAt: new Date(Date.now() + 60_000).toISOString(),
     });
@@ -405,19 +405,19 @@ describe('opening a link as somebody with no account', () => {
     });
 
     const joiner =
-      response.headers.getSetCookie().find((one) => one.startsWith('valence_share_joiner=')) ?? '';
+      response.headers.getSetCookie().find((one) => one.startsWith("valence_share_joiner=")) ?? "";
 
-    const keptFor = Number(/Max-Age=(\d+)/.exec(joiner)?.[1] ?? '0');
+    const keptFor = Number(/Max-Age=(\d+)/.exec(joiner)?.[1] ?? "0");
 
     expect(keptFor).toBeGreaterThan(0);
     expect(keptFor).toBeLessThanOrEqual(60);
   });
 
-  it('lets the one person it was meant for come back to it', async () => {
+  it("lets the one person it was meant for come back to it", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
-    const made = await shared(app, cookie, { kind: 'item', mediaId: FILM, viewCap: 1 });
+    const made = await shared(app, cookie, { kind: "item", mediaId: FILM, viewCap: 1 });
 
     const first = await opened(app, made.token);
 
@@ -430,11 +430,11 @@ describe('opening a link as somebody with no account', () => {
     expect(again.status).toBe(200);
   });
 
-  it('lets that person keep watching, rather than refusing their own segments', async () => {
+  it("lets that person keep watching, rather than refusing their own segments", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
-    const made = await shared(app, cookie, { kind: 'item', mediaId: FILM, viewCap: 1 });
+    const made = await shared(app, cookie, { kind: "item", mediaId: FILM, viewCap: 1 });
 
     const { jar } = await opened(app, made.token);
 
@@ -445,24 +445,24 @@ describe('opening a link as somebody with no account', () => {
     expect(response.status).toBe(200);
   });
 
-  it('stops working once it has been opened as often as it was meant to be', async () => {
+  it("stops working once it has been opened as often as it was meant to be", async () => {
     const built = build();
     const { app, shares } = built;
     const cookie = await signedIn(built);
-    const made = await shared(app, cookie, { kind: 'item', mediaId: FILM, viewCap: 1 });
+    const made = await shared(app, cookie, { kind: "item", mediaId: FILM, viewCap: 1 });
 
-    await shares.join(made.id, 'somebody-else');
+    await shares.join(made.id, "somebody-else");
 
     const { response } = await opened(app, made.token);
 
     expect(response.status).toBe(410);
   });
 
-  it('counts a guest who goes straight to the API with the link, so a cap of one admits one', async () => {
+  it("counts a guest who goes straight to the API with the link, so a cap of one admits one", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
-    const made = await shared(app, cookie, { kind: 'item', mediaId: FILM, viewCap: 1 });
+    const made = await shared(app, cookie, { kind: "item", mediaId: FILM, viewCap: 1 });
     const straightIn = () =>
       app.request(`${BASE}/api/media/${FILM}`, {
         headers: { cookie: `valence_share=${made.token}`, origin: BASE },
@@ -479,21 +479,21 @@ describe('opening a link as somebody with no account', () => {
  * name for a transcode — and the guest has to be able to fetch a manifest under whichever it picked.
  */
 const playing = async (
-  app: ReturnType<typeof build>['app'],
+  app: ReturnType<typeof build>["app"],
   jar: string,
   mediaId = FILM,
 ): Promise<string> => {
   const response = await app.request(`${BASE}/api/playback/${mediaId}/session`, {
-    method: 'POST',
-    headers: { cookie: jar, origin: BASE, 'content-type': 'application/json' },
+    method: "POST",
+    headers: { cookie: jar, origin: BASE, "content-type": "application/json" },
     body: JSON.stringify({ deviceProfile: A_BROWSER }),
   });
 
   return z.object({ sessionId: z.string() }).parse(await response.json()).sessionId;
 };
 
-describe('what a guest may reach', () => {
-  it('reaches what was shared', async () => {
+describe("what a guest may reach", () => {
+  it("reaches what was shared", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
@@ -507,7 +507,7 @@ describe('what a guest may reach', () => {
     expect(response.status).toBe(200);
   });
 
-  it('fetches the manifest of the session its own link started', async () => {
+  it("fetches the manifest of the session its own link started", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
@@ -524,7 +524,7 @@ describe('what a guest may reach', () => {
     expect(response.status).toBe(200);
   });
 
-  it('tells a client never to keep a segment, since the same address can answer differently', async () => {
+  it("tells a client never to keep a segment, since the same address can answer differently", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
@@ -538,10 +538,10 @@ describe('what a guest may reach', () => {
       { headers: { cookie: jar, origin: BASE } },
     );
 
-    expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(response.headers.get("cache-control")).toBe("no-store");
   });
 
-  it('serves both guests where two links to the same film start the one session', async () => {
+  it("serves both guests where two links to the same film start the one session", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
@@ -571,13 +571,13 @@ describe('what a guest may reach', () => {
     expect(forMe.status).toBe(200);
   });
 
-  it('never reaches a session belonging to somebody else’s link', async () => {
+  it("never reaches a session belonging to somebody else’s link", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
 
     const mine = await shared(app, cookie);
-    const theirs = await shared(app, cookie, { kind: 'item', mediaId: OTHER });
+    const theirs = await shared(app, cookie, { kind: "item", mediaId: OTHER });
 
     const { jar: myJar } = await opened(app, mine.token);
     const { jar: theirJar } = await opened(app, theirs.token);
@@ -592,7 +592,7 @@ describe('what a guest may reach', () => {
     expect(response.status).toBe(403);
   });
 
-  it('never reaches anything else in the library', async () => {
+  it("never reaches anything else in the library", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
@@ -606,7 +606,7 @@ describe('what a guest may reach', () => {
     expect(response.status).toBe(403);
   });
 
-  it('never reaches the library listing', async () => {
+  it("never reaches the library listing", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
@@ -620,7 +620,7 @@ describe('what a guest may reach', () => {
     expect(response.status).toBe(403);
   });
 
-  it('never reaches the admin area', async () => {
+  it("never reaches the admin area", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
@@ -634,7 +634,7 @@ describe('what a guest may reach', () => {
     expect(response.status).toBe(403);
   });
 
-  it('never hands out another link of its own', async () => {
+  it("never hands out another link of its own", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
@@ -642,21 +642,21 @@ describe('what a guest may reach', () => {
     const { jar } = await opened(app, made.token);
 
     const response = await app.request(`${BASE}/api/shares`, {
-      method: 'POST',
-      headers: { cookie: jar, origin: BASE, 'content-type': 'application/json' },
-      body: JSON.stringify({ kind: 'item', mediaId: OTHER }),
+      method: "POST",
+      headers: { cookie: jar, origin: BASE, "content-type": "application/json" },
+      body: JSON.stringify({ kind: "item", mediaId: OTHER }),
     });
 
     expect(response.status).toBe(403);
   });
 
-  it('reaches nothing at all without the cookie the link gave it', async () => {
+  it("reaches nothing at all without the cookie the link gave it", async () => {
     const { app } = build();
 
     expect((await app.request(`${BASE}/api/media/${FILM}`)).status).toBe(401);
   });
 
-  it('stops reaching anything the moment the link is withdrawn', async () => {
+  it("stops reaching anything the moment the link is withdrawn", async () => {
     const built = build();
     const { app } = built;
     const cookie = await signedIn(built);
@@ -669,7 +669,7 @@ describe('what a guest may reach', () => {
     ).toBe(200);
 
     await app.request(`${BASE}/api/shares/${made.id}`, {
-      method: 'DELETE',
+      method: "DELETE",
       headers: { cookie, origin: BASE },
     });
 
@@ -681,29 +681,29 @@ describe('what a guest may reach', () => {
   });
 });
 
-describe('withdrawing a link', () => {
-  it('will not let somebody withdraw a link that is not theirs', async () => {
+describe("withdrawing a link", () => {
+  it("will not let somebody withdraw a link that is not theirs", async () => {
     const built = build();
     const { app, shares } = built;
     const cookie = await signedIn(built);
 
-    const theirs = await shares.create('somebody-else', { kind: 'item', mediaId: FILM }, null);
+    const theirs = await shares.create("somebody-else", { kind: "item", mediaId: FILM }, null);
 
-    const response = await app.request(`${BASE}/api/shares/${theirs?.id ?? ''}`, {
-      method: 'DELETE',
+    const response = await app.request(`${BASE}/api/shares/${theirs?.id ?? ""}`, {
+      method: "DELETE",
       headers: { cookie, origin: BASE },
     });
 
     expect(response.status).toBe(404);
   });
 
-  it('lists only what this account handed out', async () => {
+  it("lists only what this account handed out", async () => {
     const built = build();
     const { app, shares } = built;
     const cookie = await signedIn(built);
 
     await shared(app, cookie);
-    await shares.create('somebody-else', { kind: 'item', mediaId: OTHER }, null);
+    await shares.create("somebody-else", { kind: "item", mediaId: OTHER }, null);
 
     const response = await app.request(`${BASE}/api/shares`, {
       headers: { cookie, origin: BASE },
@@ -711,12 +711,12 @@ describe('withdrawing a link', () => {
 
     const listed = await response.json();
 
-    expect(JSON.stringify(listed)).not.toContain('Nocturnal Animals');
+    expect(JSON.stringify(listed)).not.toContain("Nocturnal Animals");
   });
 });
 
-describe('what a link tells the rest of the internet', () => {
-  it('asks not to be indexed, since a link is a credential rather than a page', async () => {
+describe("what a link tells the rest of the internet", () => {
+  it("asks not to be indexed, since a link is a credential rather than a page", async () => {
     const built = build();
     const cookie = await signedIn(built);
     const made = await shared(built.app, cookie);
@@ -725,20 +725,20 @@ describe('what a link tells the rest of the internet', () => {
       headers: { origin: BASE },
     });
 
-    expect(response.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+    expect(response.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
   });
 
-  it('sends no referrer, since the token is in the address and would travel with it', async () => {
+  it("sends no referrer, since the token is in the address and would travel with it", async () => {
     const built = build();
 
     const response = await built.app.request(`${BASE}/api/health`, { headers: { origin: BASE } });
 
-    expect(response.headers.get('Referrer-Policy')).toBe('no-referrer');
+    expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
   });
 });
 
-describe('looking after everybody’s links', () => {
-  it('refuses somebody who may share but may not look after what others shared', async () => {
+describe("looking after everybody’s links", () => {
+  it("refuses somebody who may share but may not look after what others shared", async () => {
     const built = build();
     const cookie = await signedIn(built);
 
@@ -749,12 +749,12 @@ describe('looking after everybody’s links', () => {
     expect(response.status).toBe(403);
   });
 
-  it('lists what everybody handed out, and says who handed each one out', async () => {
+  it("lists what everybody handed out, and says who handed each one out", async () => {
     const built = build();
     const cookie = await signedInToManage(built);
 
     await shared(built.app, cookie);
-    await built.shares.create('somebody-else', { kind: 'item', mediaId: OTHER }, null);
+    await built.shares.create("somebody-else", { kind: "item", mediaId: OTHER }, null);
 
     const response = await built.app.request(`${BASE}/api/admin/shares`, {
       headers: { cookie, origin: BASE },
@@ -763,90 +763,90 @@ describe('looking after everybody’s links', () => {
     const listed = AdminShareListSchema.parse(await response.json());
 
     expect(listed.shares).toHaveLength(2);
-    expect(listed.shares.map((one) => one.title)).toContain('Nocturnal Animals');
-    expect(listed.shares.find((one) => one.title === 'Nocturnal Animals')?.createdByName).toBe(
-      'Ada',
+    expect(listed.shares.map((one) => one.title)).toContain("Nocturnal Animals");
+    expect(listed.shares.find((one) => one.title === "Nocturnal Animals")?.createdByName).toBe(
+      "Ada",
     );
   });
 
-  it('withdraws somebody else’s link, and the link stops working at once', async () => {
+  it("withdraws somebody else’s link, and the link stops working at once", async () => {
     const built = build();
     const cookie = await signedInToManage(built);
 
     const theirs = await built.shares.create(
-      'somebody-else',
-      { kind: 'item', mediaId: FILM },
+      "somebody-else",
+      { kind: "item", mediaId: FILM },
       null,
     );
 
-    const response = await built.app.request(`${BASE}/api/admin/shares/${theirs?.id ?? ''}`, {
-      method: 'DELETE',
+    const response = await built.app.request(`${BASE}/api/admin/shares/${theirs?.id ?? ""}`, {
+      method: "DELETE",
       headers: { cookie, origin: BASE },
     });
 
     expect(response.status).toBe(204);
 
-    const { response: asGuest } = await opened(built.app, theirs?.token ?? '');
+    const { response: asGuest } = await opened(built.app, theirs?.token ?? "");
 
     expect(asGuest.status).toBe(410);
   });
 
-  it('tells whoever made the link that it was withdrawn, and by whom', async () => {
+  it("tells whoever made the link that it was withdrawn, and by whom", async () => {
     const built = build();
     const cookie = await signedInToManage(built);
 
     const theirs = await built.shares.create(
-      'somebody-else',
-      { kind: 'item', mediaId: FILM },
+      "somebody-else",
+      { kind: "item", mediaId: FILM },
       null,
     );
 
-    await built.app.request(`${BASE}/api/admin/shares/${theirs?.id ?? ''}`, {
-      method: 'DELETE',
+    await built.app.request(`${BASE}/api/admin/shares/${theirs?.id ?? ""}`, {
+      method: "DELETE",
       headers: { cookie, origin: BASE },
     });
 
     expect(built.told).toEqual([
       {
-        accountId: 'somebody-else',
+        accountId: "somebody-else",
         profileId: null,
-        title: 'Arrival',
+        title: "Arrival",
         byName: CREDENTIALS.name,
       },
     ]);
   });
 
-  it('says nothing to somebody withdrawing their own link', async () => {
+  it("says nothing to somebody withdrawing their own link", async () => {
     const built = build();
     const cookie = await signedInToManage(built);
 
     const mine = await shared(built.app, cookie);
 
     await built.app.request(`${BASE}/api/admin/shares/${mine.id}`, {
-      method: 'DELETE',
+      method: "DELETE",
       headers: { cookie, origin: BASE },
     });
 
     expect(built.told).toEqual([]);
   });
 
-  it('withdraws a link once, so a second attempt says there is nothing to withdraw', async () => {
+  it("withdraws a link once, so a second attempt says there is nothing to withdraw", async () => {
     const built = build();
     const cookie = await signedInToManage(built);
 
     const theirs = await built.shares.create(
-      'somebody-else',
-      { kind: 'item', mediaId: FILM },
+      "somebody-else",
+      { kind: "item", mediaId: FILM },
       null,
     );
 
-    await built.app.request(`${BASE}/api/admin/shares/${theirs?.id ?? ''}`, {
-      method: 'DELETE',
+    await built.app.request(`${BASE}/api/admin/shares/${theirs?.id ?? ""}`, {
+      method: "DELETE",
       headers: { cookie, origin: BASE },
     });
 
-    const again = await built.app.request(`${BASE}/api/admin/shares/${theirs?.id ?? ''}`, {
-      method: 'DELETE',
+    const again = await built.app.request(`${BASE}/api/admin/shares/${theirs?.id ?? ""}`, {
+      method: "DELETE",
       headers: { cookie, origin: BASE },
     });
 

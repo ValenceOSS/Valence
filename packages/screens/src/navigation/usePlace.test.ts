@@ -1,74 +1,74 @@
-import { act, waitFor } from '@testing-library/react';
-import { renderHookInAnAddress } from '@ValenceScreens/testing/renderHookInAnAddress';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { usePlace } from './usePlace';
+import { act, waitFor } from "@testing-library/react";
+import { renderHookInAnAddress } from "@ValenceScreens/testing/renderHookInAnAddress";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { usePlace } from "./usePlace";
 
 const addressNow = (): string => `${window.location.pathname}${window.location.search}`;
 
 beforeEach(() => {
-  window.history.replaceState(null, '', '/');
+  window.history.replaceState(null, "", "/");
 });
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('usePlace', () => {
-  it('writes the address a move would lead to, without moving', () => {
-    window.history.replaceState(null, '', '/films');
+describe("usePlace", () => {
+  it("writes the address a move would lead to, without moving", () => {
+    window.history.replaceState(null, "", "/films");
 
     const { result } = renderHookInAnAddress(() => usePlace());
 
-    expect(result.current.hrefOf({ inspecting: 'arrival' })).toContain('arrival');
-    expect(addressNow()).toBe('/films');
+    expect(result.current.hrefOf({ inspecting: "arrival" })).toContain("arrival");
+    expect(addressNow()).toBe("/films");
   });
 
-  it('starts wherever the address bar says', () => {
-    window.history.replaceState(null, '', '/films?search=open&q=blade');
+  it("starts wherever the address bar says", () => {
+    window.history.replaceState(null, "", "/films?search=open&q=blade");
 
     const { result } = renderHookInAnAddress(() => usePlace());
 
-    expect(result.current.place).toMatchObject({ section: 'films', finding: 'blade' });
+    expect(result.current.place).toMatchObject({ section: "films", finding: "blade" });
   });
 
-  it('writes where somebody moved to into the address', async () => {
+  it("writes where somebody moved to into the address", async () => {
     const { result } = renderHookInAnAddress(() => usePlace());
 
     act(() => {
-      result.current.go({ section: 'films' });
+      result.current.go({ section: "films" });
     });
 
     await waitFor(() => {
-      expect(addressNow()).toBe('/films');
+      expect(addressNow()).toBe("/films");
     });
   });
 
-  it('keeps what it was not told to change', async () => {
+  it("keeps what it was not told to change", async () => {
     const { result } = renderHookInAnAddress(() => usePlace());
 
     act(() => {
-      result.current.go({ section: 'films', finding: 'blade' });
+      result.current.go({ section: "films", finding: "blade" });
     });
 
     await waitFor(() => {
-      expect(result.current.place.finding).toBe('blade');
+      expect(result.current.place.finding).toBe("blade");
     });
 
     act(() => {
-      result.current.go({ inspecting: 'abc' });
+      result.current.go({ inspecting: "abc" });
     });
 
     await waitFor(() => {
-      expect(result.current.place).toMatchObject({ finding: 'blade', inspecting: 'abc' });
+      expect(result.current.place).toMatchObject({ finding: "blade", inspecting: "abc" });
     });
   });
 
-  it('adds an entry to the history when somebody moves', async () => {
-    const push = vi.spyOn(window.history, 'pushState');
+  it("adds an entry to the history when somebody moves", async () => {
+    const push = vi.spyOn(window.history, "pushState");
     const { result } = renderHookInAnAddress(() => usePlace());
 
     act(() => {
-      result.current.go({ section: 'films' });
+      result.current.go({ section: "films" });
     });
 
     await waitFor(() => {
@@ -76,13 +76,13 @@ describe('usePlace', () => {
     });
   });
 
-  it('replaces the entry when a place is only corrected, so typing is not a history', async () => {
-    const push = vi.spyOn(window.history, 'pushState');
-    const replace = vi.spyOn(window.history, 'replaceState');
+  it("replaces the entry when a place is only corrected, so typing is not a history", async () => {
+    const push = vi.spyOn(window.history, "pushState");
+    const replace = vi.spyOn(window.history, "replaceState");
     const { result } = renderHookInAnAddress(() => usePlace());
 
     act(() => {
-      result.current.replace({ finding: 'b' });
+      result.current.replace({ finding: "b" });
     });
 
     await waitFor(() => {
@@ -92,26 +92,26 @@ describe('usePlace', () => {
     expect(push).not.toHaveBeenCalled();
   });
 
-  it('does not record going where it already is', () => {
-    const push = vi.spyOn(window.history, 'pushState');
+  it("does not record going where it already is", () => {
+    const push = vi.spyOn(window.history, "pushState");
     const { result } = renderHookInAnAddress(() => usePlace());
 
     act(() => {
-      result.current.go({ section: 'home' });
+      result.current.go({ section: "home" });
     });
 
     expect(push).not.toHaveBeenCalled();
   });
 
-  it('follows the back button', async () => {
+  it("follows the back button", async () => {
     const { result } = renderHookInAnAddress(() => usePlace());
 
     act(() => {
-      result.current.go({ section: 'films' });
+      result.current.go({ section: "films" });
     });
 
     await waitFor(() => {
-      expect(result.current.place.section).toBe('films');
+      expect(result.current.place.section).toBe("films");
     });
 
     act(() => {
@@ -119,7 +119,7 @@ describe('usePlace', () => {
     });
 
     await waitFor(() => {
-      expect(result.current.place.section).toBe('home');
+      expect(result.current.place.section).toBe("home");
     });
   });
 });

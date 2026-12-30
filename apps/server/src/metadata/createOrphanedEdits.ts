@@ -1,10 +1,10 @@
-import { baseOfSubject } from './baseOfSubject';
-import type { TitleSubjectKind } from '@ValenceContracts/schemas/TitleEdit';
-import type { OrphanedEdits } from '@ValenceContracts/schemas/OrphanedEdits';
+import { baseOfSubject } from "./baseOfSubject";
+import type { TitleSubjectKind } from "@ValenceContracts/schemas/TitleEdit";
+import type { OrphanedEdits } from "@ValenceContracts/schemas/OrphanedEdits";
 
 type Subject = { key: string; kind: string; fields: number; setAt: Date; name: string | null };
 
-type LiveTitle = { key: string; id: string; name: string; leadId: string; kind: 'film' | 'show' };
+type LiveTitle = { key: string; id: string; name: string; leadId: string; kind: "film" | "show" };
 
 type OrphanOptions = {
   subjects: (libraryId: string) => Promise<Subject[]>;
@@ -16,7 +16,7 @@ type OrphanOptions = {
   forget: (libraryId: string, keys: readonly string[]) => Promise<number>;
 };
 
-const KINDS: readonly TitleSubjectKind[] = ['film', 'show', 'season', 'episode'];
+const KINDS: readonly TitleSubjectKind[] = ["film", "show", "season", "episode"];
 
 /**
  * Finds the edits an administrator made to titles whose files have since gone, so they are not lost
@@ -37,7 +37,7 @@ const createOrphanedEdits = ({ subjects, titles, move, forget }: OrphanOptions) 
   const list = async (libraryId: string): Promise<OrphanedEdits> => {
     const [kept, live] = await Promise.all([subjects(libraryId), titles(libraryId)]);
     const there = new Set(live.map((one) => one.key));
-    const orphans = new Map<string, OrphanedEdits['orphans'][number]>();
+    const orphans = new Map<string, OrphanedEdits["orphans"][number]>();
 
     for (const one of kept) {
       const base = baseOfSubject(one.key, one.kind);
@@ -51,9 +51,9 @@ const createOrphanedEdits = ({ subjects, titles, move, forget }: OrphanOptions) 
 
       orphans.set(base, {
         key: base,
-        kind: held?.kind ?? (one.kind === 'film' ? 'film' : 'show'),
+        kind: held?.kind ?? (one.kind === "film" ? "film" : "show"),
         fields: (held?.fields ?? 0) + one.fields,
-        setAt: [held?.setAt ?? '', one.setAt.toISOString()].sort().at(-1) ?? '',
+        setAt: [held?.setAt ?? "", one.setAt.toISOString()].sort().at(-1) ?? "",
         name: isTop ? (one.name ?? held?.name ?? null) : (held?.name ?? null),
       });
     }

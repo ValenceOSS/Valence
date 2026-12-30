@@ -1,6 +1,6 @@
-import type { PlaylistTreeFolder } from '@ValenceClient/music/PlaylistTree';
-import type { MusicItem } from '@ValenceTv/music/MusicItem';
-import { t } from '@ValenceI18n/t';
+import type { PlaylistTreeFolder } from "@ValenceClient/music/PlaylistTree";
+import type { MusicItem } from "@ValenceTv/music/MusicItem";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A folder of playlists as a tile: its name, how many playlists it holds all the way down, and a
@@ -11,10 +11,10 @@ import { t } from '@ValenceI18n/t';
  * @returns The tile's item.
  */
 const folderItem = (one: PlaylistTreeFolder, onOpen: (folderId: string) => void): MusicItem => ({
-  kind: 'folder',
+  kind: "folder",
   id: one.folder.id,
   title: one.folder.name,
-  detail: t('common.count.playlists', { count: one.count }),
+  detail: t("common.count.playlists", { count: one.count }),
   art: null,
   view: null,
   act: () => {

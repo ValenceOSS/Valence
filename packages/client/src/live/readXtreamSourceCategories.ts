@@ -1,7 +1,7 @@
-import { sendToLiveTv } from './sendToLiveTv';
-import { XtreamCategoriesSchema } from '@ValenceContracts/schemas/LiveTv';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
-import type { XtreamCategories } from '@ValenceContracts/schemas/LiveTv';
+import { sendToLiveTv } from "./sendToLiveTv";
+import { XtreamCategoriesSchema } from "@ValenceContracts/schemas/LiveTv";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
+import type { XtreamCategories } from "@ValenceContracts/schemas/LiveTv";
 
 /**
  * Lists an Xtream source's live categories, with the ones it keeps.
@@ -10,6 +10,6 @@ import type { XtreamCategories } from '@ValenceContracts/schemas/LiveTv';
  * @returns The account, its categories and the ones kept, or why the provider would not give them.
  */
 const readXtreamSourceCategories = (id: string): Promise<Sent<XtreamCategories | null>> =>
-  sendToLiveTv(`/sources/${encodeURIComponent(id)}/categories`, 'GET', XtreamCategoriesSchema);
+  sendToLiveTv(`/sources/${encodeURIComponent(id)}/categories`, "GET", XtreamCategoriesSchema);
 
 export { readXtreamSourceCategories };

@@ -1,89 +1,89 @@
-import { createGuardedFetch } from '@ValenceRequests/network/createGuardedFetch';
-import { createDatabaseAnnasBookStore } from '@ValenceRequests/annas/createDatabaseAnnasBookStore';
-import { createAnnasTorrents } from '@ValenceRequests/annas/createAnnasTorrents';
-import { createAnnasRoutes } from '@ValenceRequests/annas/createAnnasRoutes';
-import { createConsoleWindow } from '@ValenceRequests/createConsoleWindow';
-import { checkServerVersion } from '@ValenceDatabase/checkServerVersion';
-import { databaseConnectionOf } from '@ValenceDatabase/databaseConnectionOf';
-import { checkDialect } from '@ValenceDatabase/checkDialect';
-import { join } from 'node:path';
-import { serve } from '@hono/node-server';
-import { Camoucat } from 'camoucat';
-import { sql } from 'drizzle-orm';
-import { createApp } from '@ValenceRequests/App';
-import { applyMigrations } from '#dialect/applyMigrations';
-import { createDatabase } from '#dialect/createDatabase';
-import { DIALECT } from '#dialect/DIALECT';
-import { readEnv } from '@ValenceRequests/env/Env';
-import { becomeTheUser } from '@ValenceRequests/env/becomeTheUser';
-import { createVpnWatch } from '@ValenceRequests/vpn/createVpnWatch';
-import { readGluetun } from '@ValenceRequests/vpn/readGluetun';
-import { createDatabaseIndexerStore } from '@ValenceRequests/indexers/createDatabaseIndexerStore';
-import { createIndexerClient } from '@ValenceRequests/indexers/createIndexerClient';
-import { createIndexerService } from '@ValenceRequests/indexers/createIndexerService';
-import { createPacer } from '@ValenceRequests/indexers/createPacer';
-import { createSiteClient } from '@ValenceRequests/cardigann/createSiteClient';
-import { createSolverWatch } from '@ValenceRequests/solver/createSolverWatch';
-import { createBrowserKeeper } from '@ValenceRequests/solver/createBrowserKeeper';
-import { createGate } from '@ValenceRequests/solver/createGate';
-import { createSiteAgent } from '@ValenceRequests/solver/createSiteAgent';
-import { openInTurn } from '@ValenceRequests/solver/openInTurn';
-import { createSitePool } from '@ValenceRequests/solver/createSitePool';
-import { createSolver } from '@ValenceRequests/solver/createSolver';
-import { createDatabaseDefinitionStore } from '@ValenceRequests/definitions/createDatabaseDefinitionStore';
-import { createDefinitionCatalogue } from '@ValenceRequests/definitions/createDefinitionCatalogue';
-import { createAdapterFor } from '@ValenceRequests/downloads/createAdapterFor';
-import { createLinkFetcher } from '@ValenceRequests/downloads/createLinkFetcher';
-import { createPluginCallChannel } from '@ValenceRequests/pluginCalls/createPluginCallChannel';
-import { createPluginSearcher } from '@ValenceRequests/indexers/createPluginSearcher';
-import { createPluginCallRoutes } from '@ValenceRequests/pluginCalls/createPluginCallRoutes';
-import { readDevHosts } from '@ValenceCore/network/readDevHosts';
-import { createDatabaseDownloadClientStore } from '@ValenceRequests/downloads/createDatabaseDownloadClientStore';
-import { createDatabaseEventStore } from '@ValenceRequests/events/createDatabaseEventStore';
-import { createDatabaseSentDownloadStore } from '@ValenceRequests/downloads/createDatabaseSentDownloadStore';
-import { createDownloadClientService } from '@ValenceRequests/downloads/createDownloadClientService';
-import { createDownloadQueue } from '@ValenceRequests/downloads/createDownloadQueue';
-import { createFilingBoard } from '@ValenceRequests/downloads/createFilingBoard';
-import { createDownloadRoutes } from '@ValenceRequests/downloads/createDownloadRoutes';
-import { createDatabaseGiveUpRuleStore } from '@ValenceRequests/downloads/createDatabaseGiveUpRuleStore';
-import { createDatabaseProfileStore } from '@ValenceRequests/profiles/createDatabaseProfileStore';
-import { seedStarterProfiles } from '@ValenceRequests/profiles/seedStarterProfiles';
-import { createDatabaseMusicSourceStore } from '@ValenceRequests/musicSources/createDatabaseMusicSourceStore';
-import { createMusicSourceRoutes } from '@ValenceRequests/musicSources/createMusicSourceRoutes';
-import { onlySourcesOn } from '@ValenceRequests/musicSources/onlySourcesOn';
-import { createDatabaseSettingStore } from '@ValenceRequests/stores/createDatabaseSettingStore';
-import { createProfileRoutes } from '@ValenceRequests/profiles/createProfileRoutes';
-import { createProfileService } from '@ValenceRequests/profiles/createProfileService';
-import { createDatabaseBlockedReleaseStore } from '@ValenceRequests/mediaRequests/createDatabaseBlockedReleaseStore';
-import { createDatabaseMediaRequestStore } from '@ValenceRequests/mediaRequests/createDatabaseMediaRequestStore';
-import { createDatabaseRequestItemStore } from '@ValenceRequests/mediaRequests/createDatabaseRequestItemStore';
-import { createDatabaseRequestLogStore } from '@ValenceRequests/mediaRequests/createDatabaseRequestLogStore';
-import { createRequestNow } from '@ValenceRequests/mediaRequests/createRequestNow';
-import { createRequestRoutes } from '@ValenceRequests/mediaRequests/createRequestRoutes';
-import { createRequestService } from '@ValenceRequests/mediaRequests/createRequestService';
-import { createProbeClient } from '@ValenceRequests/media/createProbeClient';
-import { createRequestWorker } from '@ValenceRequests/mediaRequests/createRequestWorker';
-import { createArrAppRoutes } from '@ValenceRequests/arrApps/createArrAppRoutes';
-import { createOriginRoutes } from '@ValenceRequests/origins/createOriginRoutes';
-import { createDatabaseFiledOrigins } from '@ValenceRequests/origins/createDatabaseFiledOrigins';
-import { createHandOffControl } from '@ValenceRequests/arrApps/handOff/createHandOffControl';
-import { createHandOffRoutes } from '@ValenceRequests/arrApps/handOff/createHandOffRoutes';
-import { createArrAppService } from '@ValenceRequests/arrApps/createArrAppService';
-import { createArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
-import { createDatabaseArrAppStore } from '@ValenceRequests/arrApps/createDatabaseArrAppStore';
-import { createProwlarrSync } from '@ValenceRequests/arrApps/createProwlarrSync';
-import { createHandOffWorker } from '@ValenceRequests/arrApps/handOff/createHandOffWorker';
-import { createArrImportRoutes } from '@ValenceRequests/arrImport/createArrImportRoutes';
-import { createArrImportService } from '@ValenceRequests/arrImport/createArrImportService';
-import type { ArrAppRecord } from '@ValenceRequests/arrApps/ArrAppRecord';
-import { createThreadedSearchReader } from '@ValenceRequests/cardigann/createThreadedSearchReader';
-import { z } from 'zod';
-import { createFailureLog } from '@ValenceRequests/network/createFailureLog';
-import { createLoggedFetch } from '@ValenceRequests/network/createLoggedFetch';
+import { createGuardedFetch } from "@ValenceRequests/network/createGuardedFetch";
+import { createDatabaseAnnasBookStore } from "@ValenceRequests/annas/createDatabaseAnnasBookStore";
+import { createAnnasTorrents } from "@ValenceRequests/annas/createAnnasTorrents";
+import { createAnnasRoutes } from "@ValenceRequests/annas/createAnnasRoutes";
+import { createConsoleWindow } from "@ValenceRequests/createConsoleWindow";
+import { checkServerVersion } from "@ValenceDatabase/checkServerVersion";
+import { databaseConnectionOf } from "@ValenceDatabase/databaseConnectionOf";
+import { checkDialect } from "@ValenceDatabase/checkDialect";
+import { join } from "node:path";
+import { serve } from "@hono/node-server";
+import { Camoucat } from "camoucat";
+import { sql } from "drizzle-orm";
+import { createApp } from "@ValenceRequests/App";
+import { applyMigrations } from "#dialect/applyMigrations";
+import { createDatabase } from "#dialect/createDatabase";
+import { DIALECT } from "#dialect/DIALECT";
+import { readEnv } from "@ValenceRequests/env/Env";
+import { becomeTheUser } from "@ValenceRequests/env/becomeTheUser";
+import { createVpnWatch } from "@ValenceRequests/vpn/createVpnWatch";
+import { readGluetun } from "@ValenceRequests/vpn/readGluetun";
+import { createDatabaseIndexerStore } from "@ValenceRequests/indexers/createDatabaseIndexerStore";
+import { createIndexerClient } from "@ValenceRequests/indexers/createIndexerClient";
+import { createIndexerService } from "@ValenceRequests/indexers/createIndexerService";
+import { createPacer } from "@ValenceRequests/indexers/createPacer";
+import { createSiteClient } from "@ValenceRequests/cardigann/createSiteClient";
+import { createSolverWatch } from "@ValenceRequests/solver/createSolverWatch";
+import { createBrowserKeeper } from "@ValenceRequests/solver/createBrowserKeeper";
+import { createGate } from "@ValenceRequests/solver/createGate";
+import { createSiteAgent } from "@ValenceRequests/solver/createSiteAgent";
+import { openInTurn } from "@ValenceRequests/solver/openInTurn";
+import { createSitePool } from "@ValenceRequests/solver/createSitePool";
+import { createSolver } from "@ValenceRequests/solver/createSolver";
+import { createDatabaseDefinitionStore } from "@ValenceRequests/definitions/createDatabaseDefinitionStore";
+import { createDefinitionCatalogue } from "@ValenceRequests/definitions/createDefinitionCatalogue";
+import { createAdapterFor } from "@ValenceRequests/downloads/createAdapterFor";
+import { createLinkFetcher } from "@ValenceRequests/downloads/createLinkFetcher";
+import { createPluginCallChannel } from "@ValenceRequests/pluginCalls/createPluginCallChannel";
+import { createPluginSearcher } from "@ValenceRequests/indexers/createPluginSearcher";
+import { createPluginCallRoutes } from "@ValenceRequests/pluginCalls/createPluginCallRoutes";
+import { readDevHosts } from "@ValenceCore/network/readDevHosts";
+import { createDatabaseDownloadClientStore } from "@ValenceRequests/downloads/createDatabaseDownloadClientStore";
+import { createDatabaseEventStore } from "@ValenceRequests/events/createDatabaseEventStore";
+import { createDatabaseSentDownloadStore } from "@ValenceRequests/downloads/createDatabaseSentDownloadStore";
+import { createDownloadClientService } from "@ValenceRequests/downloads/createDownloadClientService";
+import { createDownloadQueue } from "@ValenceRequests/downloads/createDownloadQueue";
+import { createFilingBoard } from "@ValenceRequests/downloads/createFilingBoard";
+import { createDownloadRoutes } from "@ValenceRequests/downloads/createDownloadRoutes";
+import { createDatabaseGiveUpRuleStore } from "@ValenceRequests/downloads/createDatabaseGiveUpRuleStore";
+import { createDatabaseProfileStore } from "@ValenceRequests/profiles/createDatabaseProfileStore";
+import { seedStarterProfiles } from "@ValenceRequests/profiles/seedStarterProfiles";
+import { createDatabaseMusicSourceStore } from "@ValenceRequests/musicSources/createDatabaseMusicSourceStore";
+import { createMusicSourceRoutes } from "@ValenceRequests/musicSources/createMusicSourceRoutes";
+import { onlySourcesOn } from "@ValenceRequests/musicSources/onlySourcesOn";
+import { createDatabaseSettingStore } from "@ValenceRequests/stores/createDatabaseSettingStore";
+import { createProfileRoutes } from "@ValenceRequests/profiles/createProfileRoutes";
+import { createProfileService } from "@ValenceRequests/profiles/createProfileService";
+import { createDatabaseBlockedReleaseStore } from "@ValenceRequests/mediaRequests/createDatabaseBlockedReleaseStore";
+import { createDatabaseMediaRequestStore } from "@ValenceRequests/mediaRequests/createDatabaseMediaRequestStore";
+import { createDatabaseRequestItemStore } from "@ValenceRequests/mediaRequests/createDatabaseRequestItemStore";
+import { createDatabaseRequestLogStore } from "@ValenceRequests/mediaRequests/createDatabaseRequestLogStore";
+import { createRequestNow } from "@ValenceRequests/mediaRequests/createRequestNow";
+import { createRequestRoutes } from "@ValenceRequests/mediaRequests/createRequestRoutes";
+import { createRequestService } from "@ValenceRequests/mediaRequests/createRequestService";
+import { createProbeClient } from "@ValenceRequests/media/createProbeClient";
+import { createRequestWorker } from "@ValenceRequests/mediaRequests/createRequestWorker";
+import { createArrAppRoutes } from "@ValenceRequests/arrApps/createArrAppRoutes";
+import { createOriginRoutes } from "@ValenceRequests/origins/createOriginRoutes";
+import { createDatabaseFiledOrigins } from "@ValenceRequests/origins/createDatabaseFiledOrigins";
+import { createHandOffControl } from "@ValenceRequests/arrApps/handOff/createHandOffControl";
+import { createHandOffRoutes } from "@ValenceRequests/arrApps/handOff/createHandOffRoutes";
+import { createArrAppService } from "@ValenceRequests/arrApps/createArrAppService";
+import { createArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import { createDatabaseArrAppStore } from "@ValenceRequests/arrApps/createDatabaseArrAppStore";
+import { createProwlarrSync } from "@ValenceRequests/arrApps/createProwlarrSync";
+import { createHandOffWorker } from "@ValenceRequests/arrApps/handOff/createHandOffWorker";
+import { createArrImportRoutes } from "@ValenceRequests/arrImport/createArrImportRoutes";
+import { createArrImportService } from "@ValenceRequests/arrImport/createArrImportService";
+import type { ArrAppRecord } from "@ValenceRequests/arrApps/ArrAppRecord";
+import { createThreadedSearchReader } from "@ValenceRequests/cardigann/createThreadedSearchReader";
+import { z } from "zod";
+import { createFailureLog } from "@ValenceRequests/network/createFailureLog";
+import { createLoggedFetch } from "@ValenceRequests/network/createLoggedFetch";
 
-const MIGRATIONS_FOLDER = join(import.meta.dirname, '..', 'drizzle', DIALECT);
+const MIGRATIONS_FOLDER = join(import.meta.dirname, "..", "drizzle", DIALECT);
 
-const SEEDED_PROFILES = 'seededProfileNames';
+const SEEDED_PROFILES = "seededProfileNames";
 
 const SeededProfilesSchema = z.array(z.string());
 
@@ -107,11 +107,11 @@ const log = (line: string): void => {
 };
 
 log(
-  becoming === 'became'
+  becoming === "became"
     ? `Running as user ${env.PUID.toString()} and group ${env.PGID.toString()}.`
-    : becoming === 'stayedRoot'
-      ? 'Running as root, since PUID is 0.'
-      : 'Running as the user it was started as.',
+    : becoming === "stayedRoot"
+      ? "Running as root, since PUID is 0."
+      : "Running as the user it was started as.",
 );
 
 await checkServerVersion(db);
@@ -123,8 +123,8 @@ const vpn = createVpnWatch({
   onChange: (now) => {
     log(
       now.isUp === true
-        ? 'The VPN is up.'
-        : `The VPN is down: ${now.problem?.message ?? 'no reason given'}.`,
+        ? "The VPN is up."
+        : `The VPN is down: ${now.problem?.message ?? "no reason given"}.`,
     );
   },
 });
@@ -165,11 +165,11 @@ const solverWatch = createSolverWatch({
 
 const browser = createBrowserKeeper({
   launch: solverWatch.starting(() => {
-    log('Starting the browser that gets past Cloudflare’s check.');
+    log("Starting the browser that gets past Cloudflare’s check.");
 
     return Camoucat({
-      headless: process.platform === 'linux' ? 'virtual' : true,
-      os: 'linux',
+      headless: process.platform === "linux" ? "virtual" : true,
+      os: "linux",
       humanize: true,
       disable_coop: true,
       i_know_what_im_doing: true,
@@ -210,7 +210,7 @@ const indexers = createIndexerService({
   definitions: definitions.definition,
   searchers: async () =>
     (await downloadClients.records())
-      .filter((client) => client.isEnabled && client.plugin?.protocol === 'soulseek')
+      .filter((client) => client.isEnabled && client.plugin?.protocol === "soulseek")
       .map((client) => createPluginSearcher(client, pluginCalls)),
   client: createIndexerClient({
     fetch: indexerFetch,
@@ -262,12 +262,12 @@ const settings = createDatabaseSettingStore(db);
 const seeded = await seedStarterProfiles({
   profiles,
   seeded: async () =>
-    SeededProfilesSchema.parse(JSON.parse((await settings.read(SEEDED_PROFILES)) ?? '[]')),
+    SeededProfilesSchema.parse(JSON.parse((await settings.read(SEEDED_PROFILES)) ?? "[]")),
   remember: (names) => settings.write(SEEDED_PROFILES, JSON.stringify(names)),
 });
 
 if (seeded.length > 0) {
-  log(`Started with the ${seeded.join(', ')} quality profiles.`);
+  log(`Started with the ${seeded.join(", ")} quality profiles.`);
 }
 
 const events = createDatabaseEventStore(db);
@@ -387,7 +387,7 @@ const PROWLARR_EVERY_MS = 60 * 60 * 1000;
 const syncProwlarr = async (): Promise<void> => {
   for (const { app, outcome } of await arrApps.syncProwlarr()) {
     log(
-      'message' in outcome
+      "message" in outcome
         ? `${app.name}: ${outcome.message}`
         : `${app.name}: ${outcome.added.toString()} indexers added, ${outcome.updated.toString()} changed, ${outcome.removed.toString()} removed.`,
     );
@@ -468,7 +468,7 @@ const app = createApp({
 
 const server = serve({ fetch: app.fetch, port: env.REQUESTS_PORT }, (info) => {
   log(`Listening on port ${info.port.toString()}.`);
-  log(env.VPN_URL === '' ? 'No VPN is set up.' : `Watching the VPN at ${env.VPN_URL}.`);
+  log(env.VPN_URL === "" ? "No VPN is set up." : `Watching the VPN at ${env.VPN_URL}.`);
 });
 
 /**
@@ -484,5 +484,5 @@ const leave = (): void => {
   void Promise.all([pool.end(), sites.closeAll()]).then(() => process.exit(0));
 };
 
-process.on('SIGTERM', leave);
-process.on('SIGINT', leave);
+process.on("SIGTERM", leave);
+process.on("SIGINT", leave);

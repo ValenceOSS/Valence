@@ -1,64 +1,64 @@
-import { z } from 'zod';
-import type { QualityProfileDraft } from '@ValenceContracts/schemas/QualityProfile';
-import { videoQualityIdOf } from '@ValenceContracts/functions/videoQualityIdOf';
-import { sizeOf } from './sizeOf';
-import { wordsOf } from './wordsOf';
-import { scoreOf } from './scoreOf';
-import type { ProfileForm } from './readProfileForm';
-import { t } from '@ValenceI18n/t';
+import { z } from "zod";
+import type { QualityProfileDraft } from "@ValenceContracts/schemas/QualityProfile";
+import { videoQualityIdOf } from "@ValenceContracts/functions/videoQualityIdOf";
+import { sizeOf } from "./sizeOf";
+import { wordsOf } from "./wordsOf";
+import { scoreOf } from "./scoreOf";
+import type { ProfileForm } from "./readProfileForm";
+import { t } from "@ValenceI18n/t";
 
 const profileFormSchema = z
   .custom<ProfileForm>(() => true)
   .superRefine((form, context) => {
     const smallestMb = sizeOf(form.smallestMb);
     const largestMb = sizeOf(form.largestMb);
-    const isMusic = form.kind === 'music';
+    const isMusic = form.kind === "music";
 
-    if (form.name.trim() === '') {
+    if (form.name.trim() === "") {
       context.addIssue({
-        code: 'custom',
-        path: ['name'],
-        message: t('screens.profileEditor.readProfileForm.giveTheProfileAName'),
+        code: "custom",
+        path: ["name"],
+        message: t("screens.profileEditor.readProfileForm.giveTheProfileAName"),
       });
     }
 
     if (!isMusic && form.qualities.length === 0) {
       context.addIssue({
-        code: 'custom',
-        path: ['qualities'],
-        message: t('screens.profileEditor.readProfileForm.allowAtLeastOneQuality'),
+        code: "custom",
+        path: ["qualities"],
+        message: t("screens.profileEditor.readProfileForm.allowAtLeastOneQuality"),
       });
     }
 
-    if (form.formats.some((format) => format.name.trim() === '')) {
+    if (form.formats.some((format) => format.name.trim() === "")) {
       context.addIssue({
-        code: 'custom',
-        path: ['formats'],
-        message: t('screens.profileEditor.readProfileForm.nameEveryFormat'),
+        code: "custom",
+        path: ["formats"],
+        message: t("screens.profileEditor.readProfileForm.nameEveryFormat"),
       });
     }
 
     if (
       form.formats.some((format) =>
-        format.conditions.some((condition) => condition.value.trim() === ''),
+        format.conditions.some((condition) => condition.value.trim() === ""),
       )
     ) {
       context.addIssue({
-        code: 'custom',
-        path: ['formats'],
-        message: t('screens.profileEditor.readProfileForm.giveEveryConditionAValue'),
+        code: "custom",
+        path: ["formats"],
+        message: t("screens.profileEditor.readProfileForm.giveEveryConditionAValue"),
       });
     }
 
     if (
-      form.formats.some((format) => typeof scoreOf(format.score) !== 'number') ||
+      form.formats.some((format) => typeof scoreOf(format.score) !== "number") ||
       scoreOf(form.minFormatScore) === undefined ||
       scoreOf(form.upgradeUntilFormatScore) === undefined
     ) {
       context.addIssue({
-        code: 'custom',
-        path: ['formats'],
-        message: t('screens.profileEditor.readProfileForm.scoresAreWholeNumbers'),
+        code: "custom",
+        path: ["formats"],
+        message: t("screens.profileEditor.readProfileForm.scoresAreWholeNumbers"),
       });
     }
 
@@ -73,25 +73,25 @@ const profileFormSchema = z
       )
     ) {
       context.addIssue({
-        code: 'custom',
-        path: ['sizes'],
-        message: t('screens.profileEditor.readProfileForm.theLargestSizeHasToBe'),
+        code: "custom",
+        path: ["sizes"],
+        message: t("screens.profileEditor.readProfileForm.theLargestSizeHasToBe"),
       });
     }
 
     if (isMusic && form.musicQualities.length === 0) {
       context.addIssue({
-        code: 'custom',
-        path: ['musicQualities'],
-        message: t('screens.profileEditor.readProfileForm.allowAtLeastOneFormat'),
+        code: "custom",
+        path: ["musicQualities"],
+        message: t("screens.profileEditor.readProfileForm.allowAtLeastOneFormat"),
       });
     }
 
     if (isMusic && (smallestMb === undefined || largestMb === undefined || largestMb === 0)) {
       context.addIssue({
-        code: 'custom',
-        path: ['largestMb'],
-        message: t('screens.profileEditor.readProfileForm.aSizeIsANumberOf'),
+        code: "custom",
+        path: ["largestMb"],
+        message: t("screens.profileEditor.readProfileForm.aSizeIsANumberOf"),
       });
     } else if (
       isMusic &&
@@ -102,14 +102,14 @@ const profileFormSchema = z
       largestMb <= smallestMb
     ) {
       context.addIssue({
-        code: 'custom',
-        path: ['largestMb'],
-        message: t('screens.profileEditor.readProfileForm.theLargestSizeHasToBe'),
+        code: "custom",
+        path: ["largestMb"],
+        message: t("screens.profileEditor.readProfileForm.theLargestSizeHasToBe"),
       });
     }
   })
   .transform((form): QualityProfileDraft => {
-    const isMusic = form.kind === 'music';
+    const isMusic = form.kind === "music";
 
     return {
       name: form.name.trim(),

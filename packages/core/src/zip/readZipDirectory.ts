@@ -1,4 +1,4 @@
-import { open } from 'node:fs/promises';
+import { open } from "node:fs/promises";
 
 const END_OF_CENTRAL_DIRECTORY = 0x06_05_4b_50;
 
@@ -69,7 +69,7 @@ const findTheDirectory = (tail: DataView): { at: number; count: number; size: nu
  *   claims a directory or an entry that does not fit inside the file.
  */
 const readZipDirectory = async (path: string): Promise<ZipEntry[] | null> => {
-  const file = await open(path, 'r').catch(() => null);
+  const file = await open(path, "r").catch(() => null);
 
   if (file === null) {
     return null;
@@ -128,12 +128,12 @@ const readZipDirectory = async (path: string): Promise<ZipEntry[] | null> => {
       }
 
       const name = directory.toString(
-        'utf8',
+        "utf8",
         at + CENTRAL_MINIMUM,
         at + CENTRAL_MINIMUM + nameLength,
       );
 
-      if ((method === STORED || method === DEFLATED) && !name.endsWith('/')) {
+      if ((method === STORED || method === DEFLATED) && !name.endsWith("/")) {
         entries.push({
           name,
           isCompressed: method === DEFLATED,

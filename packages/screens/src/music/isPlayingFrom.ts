@@ -1,5 +1,5 @@
-import type { MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
-import type { MusicView } from '@ValenceClient/music/musicView';
+import type { MusicPlayerState } from "@ValenceClient/music/createMusicPlayer";
+import type { MusicView } from "@ValenceClient/music/musicView";
 
 /**
  * Whether the music playing is coming from a page of the music section, so the page can be marked
@@ -15,9 +15,9 @@ import type { MusicView } from '@ValenceClient/music/musicView';
  */
 const isPlayingFrom = (
   view: MusicView,
-  state: Pick<MusicPlayerState, 'current' | 'queue'>,
+  state: Pick<MusicPlayerState, "current" | "queue">,
 ): boolean => {
-  if (view.kind === 'album') {
+  if (view.kind === "album") {
     return state.current?.album.id === view.id;
   }
 
@@ -27,16 +27,16 @@ const isPlayingFrom = (
     return false;
   }
 
-  if (view.kind === 'liked') {
-    return source.kind === 'liked';
+  if (view.kind === "liked") {
+    return source.kind === "liked";
   }
 
-  if (view.kind === 'mix') {
-    return (source.kind === 'tracks' || source.kind === 'radio') && source.id === view.id;
+  if (view.kind === "mix") {
+    return (source.kind === "tracks" || source.kind === "radio") && source.id === view.id;
   }
 
   return (
-    (view.kind === 'artist' || view.kind === 'playlist') &&
+    (view.kind === "artist" || view.kind === "playlist") &&
     source.kind === view.kind &&
     source.id === view.id
   );

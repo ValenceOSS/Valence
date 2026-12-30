@@ -1,12 +1,12 @@
-import { createSlice } from '@reduxjs/toolkit';
-import type { PayloadAction } from '@reduxjs/toolkit';
-import type { DialogKind } from './DialogKind';
-import type { DialogStep } from './DialogStep';
+import { createSlice } from "@reduxjs/toolkit";
+import type { PayloadAction } from "@reduxjs/toolkit";
+import type { DialogKind } from "./DialogKind";
+import type { DialogStep } from "./DialogStep";
 
 const INITIAL: { order: DialogKind[]; trail: DialogStep[] } = { order: [], trail: [] };
 
 const dialogStackSlice = createSlice({
-  name: 'dialogStack',
+  name: "dialogStack",
   initialState: INITIAL,
   reducers: {
     orderChanged: (state, action: PayloadAction<DialogKind[]>) => {

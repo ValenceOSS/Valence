@@ -1,26 +1,26 @@
-import { Info } from '@keyline-icons/react-native/fill';
-import { useEffect, useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Animated, LayoutAnimation, StyleSheet, View } from 'react-native';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { qualityBadges } from '@ValenceClient/library/qualityBadges';
-import { APreview } from '@ValenceMobile/components/APreview/APreview';
-import { ASoundSwitch } from '@ValenceMobile/components/ASoundSwitch/ASoundSwitch';
-import { AScrim } from '@ValenceMobile/components/AScrim/AScrim';
-import { ATitleLogo } from '@ValenceMobile/components/ATitleLogo/ATitleLogo';
-import { TheBadges } from '@ValenceMobile/components/TheBadges/TheBadges';
-import { ABadgeRow } from '@ValenceMobile/components/ABadgeRow/ABadgeRow';
-import { GROUND } from '@ValenceMobile/theme/GROUND';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { APlayButton } from '@ValenceMobile/components/APlayButton/APlayButton';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
-import { useSoundPreference } from '@ValenceMobile/hooks/useSoundPreference';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import { useLogoGrows } from '@ValenceMobile/components/ATitleLogo/useLogoGrows';
-import type { AFeatureProps } from './AFeature.types';
-import { t } from '@ValenceI18n/t';
+import { Info } from "@keyline-icons/react-native/fill";
+import { useEffect, useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Animated, LayoutAnimation, StyleSheet, View } from "react-native";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { qualityBadges } from "@ValenceClient/library/qualityBadges";
+import { APreview } from "@ValenceMobile/components/APreview/APreview";
+import { ASoundSwitch } from "@ValenceMobile/components/ASoundSwitch/ASoundSwitch";
+import { AScrim } from "@ValenceMobile/components/AScrim/AScrim";
+import { ATitleLogo } from "@ValenceMobile/components/ATitleLogo/ATitleLogo";
+import { TheBadges } from "@ValenceMobile/components/TheBadges/TheBadges";
+import { ABadgeRow } from "@ValenceMobile/components/ABadgeRow/ABadgeRow";
+import { GROUND } from "@ValenceMobile/theme/GROUND";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { APlayButton } from "@ValenceMobile/components/APlayButton/APlayButton";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { howLongItRuns } from "@ValenceClient/library/howLongItRuns";
+import { useSoundPreference } from "@ValenceMobile/hooks/useSoundPreference";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { useLogoGrows } from "@ValenceMobile/components/ATitleLogo/useLogoGrows";
+import type { AFeatureProps } from "./AFeature.types";
+import { t } from "@ValenceI18n/t";
 
 const TELL_FOR = 8000;
 
@@ -54,19 +54,19 @@ const ROUNDED = 20;
 
 const WORDS_FIT_FROM = 330;
 
-const OVER_THE_SCRIM = '#000000';
+const OVER_THE_SCRIM = "#000000";
 
 const FOOT_GAP = 8;
 
 const styles = StyleSheet.create({
   buttons: { marginTop: 8 },
-  facts: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  facts: { alignItems: "center", flexDirection: "row", flexWrap: "wrap", gap: 8 },
   fills: {
     borderRadius: ROUNDED,
     bottom: 0,
     left: 0,
-    overflow: 'hidden',
-    position: 'absolute',
+    overflow: "hidden",
+    position: "absolute",
     right: 0,
     top: 0,
   },
@@ -77,18 +77,18 @@ const styles = StyleSheet.create({
     left: 0,
     paddingBottom: 18,
     paddingHorizontal: 18,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
   },
-  sound: { position: 'absolute', right: 6, top: 6 },
+  sound: { position: "absolute", right: 6, top: 6 },
   lifted: {
     borderRadius: ROUNDED,
-    shadowColor: '#000000',
+    shadowColor: "#000000",
     shadowOffset: { height: 12, width: 0 },
     shadowOpacity: 0.5,
     shadowRadius: 20,
   },
-  whole: { borderRadius: ROUNDED, overflow: 'hidden' },
+  whole: { borderRadius: ROUNDED, overflow: "hidden" },
 });
 
 /**
@@ -210,7 +210,7 @@ const AFeature = ({
     const folding = setTimeout(() => {
       fold.start(() => {
         LayoutAnimation.configureNext(
-          LayoutAnimation.create(SETTLES_OVER, 'easeInEaseOut', 'opacity'),
+          LayoutAnimation.create(SETTLES_OVER, "easeInEaseOut", "opacity"),
         );
         setIsTelling(false);
       });
@@ -234,17 +234,17 @@ const AFeature = ({
     [rising],
   );
 
-  const isTold = !isNarrow && overview !== null && overview !== '' && isTelling;
+  const isTold = !isNarrow && overview !== null && overview !== "" && isTelling;
   const facts = [
     media.rating === null || media.rating === undefined ? null : `★ ${media.rating.toFixed(1)}`,
     media.year === null ? null : media.year.toString(),
     media.seriesTitle === null || media.seriesTitle === undefined
       ? howLongItRuns(media.durationSeconds)
-      : t('common.series'),
+      : t("common.series"),
   ].filter((fact) => fact !== null);
   const genres = (media.genres ?? [])
     .slice(0, 2)
-    .map((genre) => ({ label: genre, tone: 'solid' as const }));
+    .map((genre) => ({ label: genre, tone: "solid" as const }));
 
   return (
     <Button tone="bare" label={title} onPress={onMoreInfo}>
@@ -297,7 +297,7 @@ const AFeature = ({
 
               <Animated.View style={[styles.facts, risings[1]]}>
                 <Words size="small" tone="onArtwork">
-                  {facts.join(' · ')}
+                  {facts.join(" · ")}
                 </Words>
                 <TheBadges
                   isOnArtwork
@@ -310,9 +310,9 @@ const AFeature = ({
                     audioStreams: detail.data?.audioStreams,
                   })}
                   rating={
-                    typeof certification === 'string' &&
-                    certification !== '' &&
-                    typeof certificationRegion === 'string'
+                    typeof certification === "string" &&
+                    certification !== "" &&
+                    typeof certificationRegion === "string"
                       ? { certification, region: certificationRegion }
                       : null
                   }
@@ -344,8 +344,8 @@ const AFeature = ({
                 isFromTheLeft
                 says={
                   resumeAt === null
-                    ? t('common.play')
-                    : t('phone.theFeatured.aFeature.resumeResumeAt', {
+                    ? t("common.play")
+                    : t("phone.theFeatured.aFeature.resumeResumeAt", {
                         resumeAt: howLongItRuns(resumeAt),
                       })
                 }
@@ -355,7 +355,7 @@ const AFeature = ({
                     ? null
                     : resumeAt / media.durationSeconds
                 }
-                aside={{ icon: Info, label: t('common.moreInfo'), onPress: onMoreInfo }}
+                aside={{ icon: Info, label: t("common.moreInfo"), onPress: onMoreInfo }}
               />
             </Animated.View>
           </Animated.View>
@@ -365,6 +365,6 @@ const AFeature = ({
   );
 };
 
-AFeature.displayName = 'AFeature';
+AFeature.displayName = "AFeature";
 
 export { AFeature };

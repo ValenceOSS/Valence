@@ -1,4 +1,4 @@
-import type { PlacedDevice } from '@ValenceContracts/schemas/TranscodeDevice';
+import type { PlacedDevice } from "@ValenceContracts/schemas/TranscodeDevice";
 
 /**
  * Whether streams are being spread across graphics devices, so the load of each is worth showing:

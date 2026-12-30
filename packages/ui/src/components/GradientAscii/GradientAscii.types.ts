@@ -1,4 +1,4 @@
-type GradientAsciiShape = 'horizon' | 'pinch' | 'rise' | 'eclipse';
+type GradientAsciiShape = "horizon" | "pinch" | "rise" | "eclipse";
 
 type GradientAsciiLook = {
   colours: readonly string[];
@@ -19,7 +19,7 @@ type GradientAsciiLook = {
   isInteractive: boolean;
 };
 
-type GradientAsciiProps = Partial<Omit<GradientAsciiLook, 'isStill'>> & {
+type GradientAsciiProps = Partial<Omit<GradientAsciiLook, "isStill">> & {
   className?: string;
 };
 

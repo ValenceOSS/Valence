@@ -1,6 +1,6 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import type { MyPlaylists } from '@ValenceClient/music/useMyPlaylists.types';
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import type { MyPlaylists } from "@ValenceClient/music/useMyPlaylists.types";
 
 /**
  * The playlists this profile may add to — its own, less the smart ones, which fill themselves —

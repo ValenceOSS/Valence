@@ -1,6 +1,6 @@
-import { rmdir } from 'node:fs/promises';
-import { dirname } from 'node:path';
-import { isUnderAny } from '@ValenceServer/library/isUnderAny';
+import { rmdir } from "node:fs/promises";
+import { dirname } from "node:path";
+import { isUnderAny } from "@ValenceServer/library/isUnderAny";
 
 /**
  * Removes the folders a file leaves empty on its way out, from its own folder upwards, stopping at

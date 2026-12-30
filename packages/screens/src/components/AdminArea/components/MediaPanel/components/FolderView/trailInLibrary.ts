@@ -1,5 +1,5 @@
-import { pathSegments } from '@ValenceScreens/components/AdminArea/components/FolderBrowser/pathSegments';
-import type { PathSegment } from '@ValenceScreens/components/AdminArea/components/FolderBrowser/pathSegments';
+import { pathSegments } from "@ValenceScreens/components/AdminArea/components/FolderBrowser/pathSegments";
+import type { PathSegment } from "@ValenceScreens/components/AdminArea/components/FolderBrowser/pathSegments";
 
 /**
  * The folders from a library's own down to one inside it, the first named for the library rather

@@ -1,22 +1,22 @@
-import { ChevronRight } from '@keyline-icons/react/fill';
-import { MoreHorizontal } from '@keyline-icons/react';
-import { Fragment, useLayoutEffect, useRef, type ReactNode } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { BreadcrumbsItem } from '@ValenceLabs/core/components/Breadcrumbs/components/BreadcrumbsItem/BreadcrumbsItem';
-import { foldCrumbs } from './foldCrumbs';
-import type { BreadcrumbsProps } from './Breadcrumbs.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
+import { ChevronRight } from "@keyline-icons/react/fill";
+import { MoreHorizontal } from "@keyline-icons/react";
+import { Fragment, useLayoutEffect, useRef, type ReactNode } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { BreadcrumbsItem } from "@ValenceLabs/core/components/Breadcrumbs/components/BreadcrumbsItem/BreadcrumbsItem";
+import { foldCrumbs } from "./foldCrumbs";
+import type { BreadcrumbsProps } from "./Breadcrumbs.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
 
 /** The trail from the top of a place down to where you are, folding its middle into a menu when it runs long and scrolling to keep the end in view. */
 const Breadcrumbs = ({
   label,
   crumbs,
   onNavigate,
-  size = 'xs',
+  size = "xs",
   most = 5,
-  moreLabel = 'More of the path',
+  moreLabel = "More of the path",
   start,
   className,
 }: BreadcrumbsProps) => {
@@ -26,7 +26,7 @@ const Breadcrumbs = ({
   useLayoutEffect(() => {
     const el = row.current;
     if (el !== null)
-      el.scrollLeft = getComputedStyle(el).direction === 'rtl' ? -el.scrollWidth : el.scrollWidth;
+      el.scrollLeft = getComputedStyle(el).direction === "rtl" ? -el.scrollWidth : el.scrollWidth;
   }, [last]);
   const step = (key: string, first: boolean, node: ReactNode) => (
     <li key={key} className="flex shrink-0 items-center gap-0.5">
@@ -40,12 +40,12 @@ const Breadcrumbs = ({
     </li>
   );
   return (
-    <nav aria-label={label} className={cn('min-w-0 font-sans', className)} data-size={size}>
+    <nav aria-label={label} className={cn("min-w-0 font-sans", className)} data-size={size}>
       <ol
         ref={row}
         className="-m-1 flex list-none items-center gap-0.5 overflow-x-auto p-1 [scrollbar-width:none]"
       >
-        {start === undefined ? null : step('start', true, start)}
+        {start === undefined ? null : step("start", true, start)}
         {lead.map((c) =>
           step(
             c.value,
@@ -56,7 +56,7 @@ const Breadcrumbs = ({
         {folded.length === 0
           ? null
           : step(
-              'folded',
+              "folded",
               false,
               <Button variant="subtle" size={size} icon={MoreHorizontal} label={moreLabel}>
                 <ButtonMenu align="start">
@@ -86,6 +86,6 @@ const Breadcrumbs = ({
     </nav>
   );
 };
-Breadcrumbs.displayName = 'Breadcrumbs';
+Breadcrumbs.displayName = "Breadcrumbs";
 
 export { Breadcrumbs };

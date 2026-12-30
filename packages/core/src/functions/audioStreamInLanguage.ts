@@ -1,4 +1,4 @@
-import { readLanguage, selectAudioStream } from '@ValenceCore/functions/describeTrack';
+import { readLanguage, selectAudioStream } from "@ValenceCore/functions/describeTrack";
 
 type LanguagedAudioStream = {
   index: number;

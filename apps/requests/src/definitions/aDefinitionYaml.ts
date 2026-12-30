@@ -6,7 +6,7 @@
  * @param extra - Any YAML to add at the top level.
  * @returns The YAML.
  */
-const aDefinitionYaml = (id: string, extra = ''): string => `id: ${id}
+const aDefinitionYaml = (id: string, extra = ""): string => `id: ${id}
 name: ${id.toUpperCase()}
 description: "${id} is a tracker"
 language: en-US

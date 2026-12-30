@@ -1,7 +1,7 @@
-import type { ArrQueueItem } from '@ValenceContracts/schemas/ArrApp';
-import { problemOfQueueRecord } from '@ValenceRequests/arrApps/problemOfQueueRecord';
-import { readTimeSpan } from '@ValenceRequests/arrApps/readTimeSpan';
-import type { ArrQueueRecord } from '@ValenceRequests/arrApps/schemas/ArrQueuePageSchema';
+import type { ArrQueueItem } from "@ValenceContracts/schemas/ArrApp";
+import { problemOfQueueRecord } from "@ValenceRequests/arrApps/problemOfQueueRecord";
+import { readTimeSpan } from "@ValenceRequests/arrApps/readTimeSpan";
+import type { ArrQueueRecord } from "@ValenceRequests/arrApps/schemas/ArrQueuePageSchema";
 
 /**
  * Something in an app's queue as the Downloads panel shows it: its title, how far along it is, its

@@ -1,7 +1,7 @@
-import { StyleSheet, View } from 'react-native';
-import { IS_ON_TOP } from '@ValenceMobile/components/APageStack/IS_ON_TOP';
-import { useIsOnTop } from '@ValenceMobile/hooks/useIsOnTop';
-import type { ATabPageProps } from './ATabPage.types';
+import { StyleSheet, View } from "react-native";
+import { IS_ON_TOP } from "@ValenceMobile/components/APageStack/IS_ON_TOP";
+import { useIsOnTop } from "@ValenceMobile/hooks/useIsOnTop";
+import type { ATabPageProps } from "./ATabPage.types";
 
 const styles = StyleSheet.create({
   away: { opacity: 0 },
@@ -22,15 +22,15 @@ const ATabPage = ({ isShowing, children }: ATabPageProps) => {
     <View
       collapsable={false}
       style={[StyleSheet.absoluteFill, isShowing ? null : styles.away]}
-      pointerEvents={isShowing ? 'auto' : 'none'}
+      pointerEvents={isShowing ? "auto" : "none"}
       accessibilityElementsHidden={!isShowing}
-      importantForAccessibility={isShowing ? 'auto' : 'no-hide-descendants'}
+      importantForAccessibility={isShowing ? "auto" : "no-hide-descendants"}
     >
       <IS_ON_TOP.Provider value={isOnTop && isShowing}>{children}</IS_ON_TOP.Provider>
     </View>
   );
 };
 
-ATabPage.displayName = 'ATabPage';
+ATabPage.displayName = "ATabPage";
 
 export { ATabPage };

@@ -6,8 +6,8 @@
  * @returns Whether it would rather hear "not yet" than wait.
  */
 const prefersAnAnswerNow = (headers: Headers): boolean =>
-  (headers.get('prefer') ?? '')
-    .split(',')
-    .some((preference) => preference.trim().toLowerCase() === 'respond-async');
+  (headers.get("prefer") ?? "")
+    .split(",")
+    .some((preference) => preference.trim().toLowerCase() === "respond-async");
 
 export { prefersAnAnswerNow };

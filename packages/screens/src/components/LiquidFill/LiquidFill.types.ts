@@ -1,4 +1,4 @@
-type LiquidTone = 'success' | 'warning' | 'error';
+type LiquidTone = "success" | "warning" | "error";
 
 type LiquidFillProps = {
   level: number;
@@ -21,18 +21,18 @@ type LiquidState = {
 
 type LiquidPen = Pick<
   CanvasRenderingContext2D,
-  | 'clearRect'
-  | 'beginPath'
-  | 'moveTo'
-  | 'lineTo'
-  | 'quadraticCurveTo'
-  | 'closePath'
-  | 'fill'
-  | 'stroke'
-  | 'fillStyle'
-  | 'strokeStyle'
-  | 'globalAlpha'
-  | 'lineWidth'
+  | "clearRect"
+  | "beginPath"
+  | "moveTo"
+  | "lineTo"
+  | "quadraticCurveTo"
+  | "closePath"
+  | "fill"
+  | "stroke"
+  | "fillStyle"
+  | "strokeStyle"
+  | "globalAlpha"
+  | "lineWidth"
 >;
 
 export type { LiquidFillProps, LiquidPen, LiquidState, LiquidTone };

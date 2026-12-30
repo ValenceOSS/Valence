@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { RevealItem } from '@ValenceUI/RevealItem';
-import { cn } from '@ValenceUI/cn';
-import { FeatureVisual } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/FeatureVisual';
-import type { FeatureCardProps } from './FeatureCard.types';
+import { useEffect, useRef } from "react";
+import { RevealItem } from "@ValenceUI/RevealItem";
+import { cn } from "@ValenceUI/cn";
+import { FeatureVisual } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/FeatureVisual";
+import type { FeatureCardProps } from "./FeatureCard.types";
 
 /**
  * One feature in a ruled grid of them, its cell sharing its edges with its neighbours: a working
@@ -28,29 +28,29 @@ const FeatureCard = ({ feature, index }: FeatureCardProps) => {
     const follow = (event: PointerEvent) => {
       const box = cell.getBoundingClientRect();
 
-      cell.style.setProperty('--spot-x', `${(event.clientX - box.left).toString()}px`);
-      cell.style.setProperty('--spot-y', `${(event.clientY - box.top).toString()}px`);
+      cell.style.setProperty("--spot-x", `${(event.clientX - box.left).toString()}px`);
+      cell.style.setProperty("--spot-y", `${(event.clientY - box.top).toString()}px`);
       cell.style.setProperty(
-        '--tilt-x',
+        "--tilt-x",
         (((event.clientX - box.left) / box.width) * 2 - 1).toFixed(3),
       );
       cell.style.setProperty(
-        '--tilt-y',
+        "--tilt-y",
         (((event.clientY - box.top) / box.height) * 2 - 1).toFixed(3),
       );
     };
 
     const settle = () => {
-      cell.style.removeProperty('--tilt-x');
-      cell.style.removeProperty('--tilt-y');
+      cell.style.removeProperty("--tilt-x");
+      cell.style.removeProperty("--tilt-y");
     };
 
-    cell.addEventListener('pointermove', follow);
-    cell.addEventListener('pointerleave', settle);
+    cell.addEventListener("pointermove", follow);
+    cell.addEventListener("pointerleave", settle);
 
     return () => {
-      cell.removeEventListener('pointermove', follow);
-      cell.removeEventListener('pointerleave', settle);
+      cell.removeEventListener("pointermove", follow);
+      cell.removeEventListener("pointerleave", settle);
     };
   }, []);
 
@@ -61,7 +61,7 @@ const FeatureCard = ({ feature, index }: FeatureCardProps) => {
     >
       <article
         ref={cellRef}
-        className={cn('group relative isolate flex h-full flex-col gap-7 p-5 sm:p-6')}
+        className={cn("group relative isolate flex h-full flex-col gap-7 p-5 sm:p-6")}
       >
         <span
           aria-hidden
@@ -88,6 +88,6 @@ const FeatureCard = ({ feature, index }: FeatureCardProps) => {
   );
 };
 
-FeatureCard.displayName = 'FeatureCard';
+FeatureCard.displayName = "FeatureCard";
 
 export { FeatureCard };

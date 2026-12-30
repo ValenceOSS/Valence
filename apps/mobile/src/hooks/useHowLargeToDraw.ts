@@ -1,4 +1,4 @@
-import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
 
 /**
  * How much larger than on a phone everything is drawn, which on a tablet is a step up, since one is

@@ -1,9 +1,9 @@
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { BarChart } from '@ValenceLabs/graphs/components/BarChart/BarChart';
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { BarChart } from "@ValenceLabs/graphs/components/BarChart/BarChart";
 
-const HOURS = ['00', '03', '06', '09', '12', '15', '18', '21'].map((label, at) => ({
+const HOURS = ["00", "03", "06", "09", "12", "15", "18", "21"].map((label, at) => ({
   label: `${label}:00`,
   value: [12, 4, 6, 18, 31, 38, 64, 52][at]!,
 }));
@@ -20,6 +20,6 @@ const BarChartPage = () => (
     </Demo>
   </Section>
 );
-BarChartPage.displayName = 'BarChartPage';
+BarChartPage.displayName = "BarChartPage";
 
 export { BarChartPage };

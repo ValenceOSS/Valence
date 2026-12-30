@@ -1,39 +1,39 @@
-import { readFile, readdir } from 'node:fs/promises';
-import { join } from 'node:path';
-import { defineConfig } from 'vite';
-import { z } from 'zod';
-import { tsImport } from 'tsx/esm/api';
-import type { Plugin } from 'vite';
-import { parse } from 'yaml';
+import { readFile, readdir } from "node:fs/promises";
+import { join } from "node:path";
+import { defineConfig } from "vite";
+import { z } from "zod";
+import { tsImport } from "tsx/esm/api";
+import type { Plugin } from "vite";
+import { parse } from "yaml";
 import {
   llmsFullTxtOf,
   llmsTxtOf,
   markdownOf,
   markdownPathOf,
-} from './src/content/aiReadableDocs.ts';
-import type { AiReadablePage } from './src/content/aiReadableDocs.ts';
-import { sitemapOf } from './src/content/sitemapOf.ts';
-import { DOC_SECTIONS } from './src/content/DOC_SECTIONS.ts';
-import { DocFrontmatterSchema } from './src/content/DocFrontmatterSchema.ts';
-import type { DocFrontmatter } from './src/content/DocFrontmatterSchema.ts';
-import react from '@vitejs/plugin-react';
-import tailwindcss from '@tailwindcss/vite';
-import mdx from '@mdx-js/rollup';
-import rehypeHighlight from 'rehype-highlight';
-import rehypeSlug from 'rehype-slug';
-import remarkFrontmatter from 'remark-frontmatter';
-import remarkGfm from 'remark-gfm';
-import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
-import bash from 'highlight.js/lib/languages/bash';
-import dockerfile from 'highlight.js/lib/languages/dockerfile';
-import dos from 'highlight.js/lib/languages/dos';
-import http from 'highlight.js/lib/languages/http';
-import ini from 'highlight.js/lib/languages/ini';
-import json from 'highlight.js/lib/languages/json';
-import nginx from 'highlight.js/lib/languages/nginx';
-import powershell from 'highlight.js/lib/languages/powershell';
-import typescript from 'highlight.js/lib/languages/typescript';
-import yaml from 'highlight.js/lib/languages/yaml';
+} from "./src/content/aiReadableDocs.ts";
+import type { AiReadablePage } from "./src/content/aiReadableDocs.ts";
+import { sitemapOf } from "./src/content/sitemapOf.ts";
+import { DOC_SECTIONS } from "./src/content/DOC_SECTIONS.ts";
+import { DocFrontmatterSchema } from "./src/content/DocFrontmatterSchema.ts";
+import type { DocFrontmatter } from "./src/content/DocFrontmatterSchema.ts";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import mdx from "@mdx-js/rollup";
+import rehypeHighlight from "rehype-highlight";
+import rehypeSlug from "rehype-slug";
+import remarkFrontmatter from "remark-frontmatter";
+import remarkGfm from "remark-gfm";
+import remarkMdxFrontmatter from "remark-mdx-frontmatter";
+import bash from "highlight.js/lib/languages/bash";
+import dockerfile from "highlight.js/lib/languages/dockerfile";
+import dos from "highlight.js/lib/languages/dos";
+import http from "highlight.js/lib/languages/http";
+import ini from "highlight.js/lib/languages/ini";
+import json from "highlight.js/lib/languages/json";
+import nginx from "highlight.js/lib/languages/nginx";
+import powershell from "highlight.js/lib/languages/powershell";
+import typescript from "highlight.js/lib/languages/typescript";
+import yaml from "highlight.js/lib/languages/yaml";
 
 /**
  * Compiles the pages under `src/content` from MDX, with tables, heading anchors, highlighted code
@@ -43,9 +43,9 @@ import yaml from 'highlight.js/lib/languages/yaml';
  * something the browser can run.
  */
 const documentation = () => ({
-  enforce: 'pre' as const,
+  enforce: "pre" as const,
   ...mdx({
-    remarkPlugins: [remarkGfm, remarkFrontmatter, [remarkMdxFrontmatter, { name: 'frontmatter' }]],
+    remarkPlugins: [remarkGfm, remarkFrontmatter, [remarkMdxFrontmatter, { name: "frontmatter" }]],
     rehypePlugins: [
       rehypeSlug,
       [
@@ -63,7 +63,7 @@ const documentation = () => ({
             typescript,
             yaml,
           },
-          aliases: { bash: ['sh'], ini: ['env'], dos: ['bat'], typescript: ['ts', 'tsx'] },
+          aliases: { bash: ["sh"], ini: ["env"], dos: ["bat"], typescript: ["ts", "tsx"] },
           detect: false,
         },
       ],
@@ -71,19 +71,19 @@ const documentation = () => ({
   }),
 });
 
-const FRONTMATTER_VIRTUAL_ID = 'virtual:doc-frontmatter';
+const FRONTMATTER_VIRTUAL_ID = "virtual:doc-frontmatter";
 
 const RESOLVED_FRONTMATTER_VIRTUAL_ID = `\0${FRONTMATTER_VIRTUAL_ID}`;
 
-const CONTENT_FOLDER = join(import.meta.dirname, 'src', 'content');
+const CONTENT_FOLDER = join(import.meta.dirname, "src", "content");
 
-const SOURCES_VIRTUAL_ID = 'virtual:doc-sources';
+const SOURCES_VIRTUAL_ID = "virtual:doc-sources";
 
 const RESOLVED_SOURCES_VIRTUAL_ID = `\0${SOURCES_VIRTUAL_ID}`;
 
 const FRONTMATTER_BLOCK = /^---\n(?<yaml>[\s\S]*?)\n---/u;
 
-const AI_READABLE_CONTENT_TYPE = 'text/markdown; charset=utf-8';
+const AI_READABLE_CONTENT_TYPE = "text/markdown; charset=utf-8";
 
 const CONTENT_FILE_PATH = /^\.\/(?<section>[a-z0-9-]+)\/(?<slug>[a-z0-9-]+)\.mdx$/u;
 
@@ -102,11 +102,11 @@ const readDocSourceFiles = async (): Promise<readonly DocSourceFile[]> => {
     }
 
     for (const file of await readdir(join(CONTENT_FOLDER, section.name))) {
-      if (!file.endsWith('.mdx')) {
+      if (!file.endsWith(".mdx")) {
         continue;
       }
 
-      const source = await readFile(join(CONTENT_FOLDER, section.name, file), 'utf8');
+      const source = await readFile(join(CONTENT_FOLDER, section.name, file), "utf8");
       const yaml = FRONTMATTER_BLOCK.exec(source)?.groups?.yaml;
 
       found.push({
@@ -130,7 +130,7 @@ const readAiReadablePages = async (): Promise<readonly AiReadablePage[]> => {
 
       if (section === undefined || slug === undefined || known === undefined) {
         throw new Error(
-          `${file.file} is not in a section. Put it in one of: ${DOC_SECTIONS.map((s) => s.id).join(', ')}.`,
+          `${file.file} is not in a section. Put it in one of: ${DOC_SECTIONS.map((s) => s.id).join(", ")}.`,
         );
       }
 
@@ -174,7 +174,7 @@ const readAiReadablePages = async (): Promise<readonly AiReadablePage[]> => {
  * files here and the pages stay behind their own imports.
  */
 const docFrontmatter = (): Plugin => ({
-  name: 'valence-doc-frontmatter',
+  name: "valence-doc-frontmatter",
 
   resolveId: (id) => (id === FRONTMATTER_VIRTUAL_ID ? RESOLVED_FRONTMATTER_VIRTUAL_ID : undefined),
 
@@ -191,8 +191,8 @@ const docFrontmatter = (): Plugin => ({
       }
 
       for (const file of await readdir(join(CONTENT_FOLDER, section.name))) {
-        if (file.endsWith('.mdx')) {
-          const source = await readFile(join(CONTENT_FOLDER, section.name, file), 'utf8');
+        if (file.endsWith(".mdx")) {
+          const source = await readFile(join(CONTENT_FOLDER, section.name, file), "utf8");
           const yaml = FRONTMATTER_BLOCK.exec(source)?.groups?.yaml;
 
           found[`./${section.name}/${file}`] =
@@ -212,7 +212,7 @@ const docFrontmatter = (): Plugin => ({
  * asked for, so their source is read from the files here and kept out of the first download.
  */
 const docSources = (): Plugin => ({
-  name: 'valence-doc-sources',
+  name: "valence-doc-sources",
 
   resolveId: (id) => (id === SOURCES_VIRTUAL_ID ? RESOLVED_SOURCES_VIRTUAL_ID : undefined),
 
@@ -226,10 +226,10 @@ const docSources = (): Plugin => ({
     for (const section of await readdir(CONTENT_FOLDER, { withFileTypes: true })) {
       if (section.isDirectory()) {
         for (const file of await readdir(join(CONTENT_FOLDER, section.name))) {
-          if (file.endsWith('.mdx')) {
+          if (file.endsWith(".mdx")) {
             found[`./${section.name}/${file}`] = await readFile(
               join(CONTENT_FOLDER, section.name, file),
-              'utf8',
+              "utf8",
             );
           }
         }
@@ -249,7 +249,7 @@ const docSources = (): Plugin => ({
  * `/sitemap.xml` lists every page's address.
  */
 const aiReadableDocs = (): Plugin => ({
-  name: 'valence-ai-readable-docs',
+  name: "valence-ai-readable-docs",
 
   configureServer: (server) => {
     server.middlewares.use(async (request, response, next) => {
@@ -258,13 +258,13 @@ const aiReadableDocs = (): Plugin => ({
         return;
       }
 
-      const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+      const pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
 
       if (
-        pathname !== '/llms.txt' &&
-        pathname !== '/llms-full.txt' &&
-        pathname !== '/sitemap.xml' &&
-        !pathname.endsWith('.md')
+        pathname !== "/llms.txt" &&
+        pathname !== "/llms-full.txt" &&
+        pathname !== "/sitemap.xml" &&
+        !pathname.endsWith(".md")
       ) {
         next();
         return;
@@ -272,17 +272,17 @@ const aiReadableDocs = (): Plugin => ({
 
       const pages = await readAiReadablePages();
       const page = pages.find((candidate) => markdownPathOf(candidate) === pathname);
-      if (pathname === '/sitemap.xml') {
+      if (pathname === "/sitemap.xml") {
         response.statusCode = 200;
-        response.setHeader('Content-Type', 'application/xml; charset=utf-8');
+        response.setHeader("Content-Type", "application/xml; charset=utf-8");
         response.end(sitemapOf(pages));
         return;
       }
 
       const source =
-        pathname === '/llms.txt'
+        pathname === "/llms.txt"
           ? llmsTxtOf(pages)
-          : pathname === '/llms-full.txt'
+          : pathname === "/llms-full.txt"
             ? llmsFullTxtOf(pages)
             : page === undefined
               ? null
@@ -294,8 +294,8 @@ const aiReadableDocs = (): Plugin => ({
       }
 
       response.statusCode = 200;
-      response.setHeader('Content-Type', AI_READABLE_CONTENT_TYPE);
-      response.setHeader('Link', '</llms.txt>; rel="describedby"; type="text/markdown"');
+      response.setHeader("Content-Type", AI_READABLE_CONTENT_TYPE);
+      response.setHeader("Link", '</llms.txt>; rel="describedby"; type="text/markdown"');
       response.end(source);
     });
   },
@@ -303,13 +303,13 @@ const aiReadableDocs = (): Plugin => ({
   generateBundle: async function () {
     const pages = await readAiReadablePages();
 
-    this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llmsTxtOf(pages) });
-    this.emitFile({ type: 'asset', fileName: 'llms-full.txt', source: llmsFullTxtOf(pages) });
-    this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapOf(pages) });
+    this.emitFile({ type: "asset", fileName: "llms.txt", source: llmsTxtOf(pages) });
+    this.emitFile({ type: "asset", fileName: "llms-full.txt", source: llmsFullTxtOf(pages) });
+    this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemapOf(pages) });
 
     for (const page of pages) {
       this.emitFile({
-        type: 'asset',
+        type: "asset",
         fileName: markdownPathOf(page).slice(1),
         source: markdownOf(page),
       });
@@ -326,11 +326,11 @@ const aiReadableDocs = (): Plugin => ({
  * a page changed only has the two modules read afresh next time they are asked for.
  */
 const docPagesFollowed = (): Plugin => ({
-  name: 'valence-doc-pages-followed',
+  name: "valence-doc-pages-followed",
 
   configureServer: (server) => {
     const forget = (path: string): boolean => {
-      if (!path.startsWith(CONTENT_FOLDER) || !path.endsWith('.mdx')) {
+      if (!path.startsWith(CONTENT_FOLDER) || !path.endsWith(".mdx")) {
         return false;
       }
 
@@ -349,22 +349,22 @@ const docPagesFollowed = (): Plugin => ({
 
     const reload = (path: string) => {
       if (forget(path)) {
-        server.ws.send({ type: 'full-reload' });
+        server.ws.send({ type: "full-reload" });
       }
     };
 
-    server.watcher.on('add', reload);
-    server.watcher.on('unlink', reload);
-    server.watcher.on('change', forget);
+    server.watcher.on("add", reload);
+    server.watcher.on("unlink", reload);
+    server.watcher.on("change", forget);
   },
 });
 
 const OnlyUsedStringsToolSchema = z.object({
-  onlyUsedStrings: z.custom<() => Plugin>((value) => typeof value === 'function'),
+  onlyUsedStrings: z.custom<() => Plugin>((value) => typeof value === "function"),
 });
 
 const { onlyUsedStrings } = OnlyUsedStringsToolSchema.parse(
-  await tsImport('@ValenceI18n/onlyUsedStrings', import.meta.url),
+  await tsImport("@ValenceI18n/onlyUsedStrings", import.meta.url),
 );
 
 export default defineConfig({

@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react-native';
-import { Text } from 'react-native';
-import { ATextLook } from './ATextLook';
+import { render, screen } from "@testing-library/react-native";
+import { Text } from "react-native";
+import { ATextLook } from "./ATextLook";
 
-describe('ATextLook', () => {
+describe("ATextLook", () => {
   it("draws the look's own controls inside the sheet", async () => {
     await render(
       <ATextLook>
@@ -10,6 +10,6 @@ describe('ATextLook', () => {
       </ATextLook>,
     );
 
-    expect(screen.getByText('Themes')).toBeTruthy();
+    expect(screen.getByText("Themes")).toBeTruthy();
   });
 });

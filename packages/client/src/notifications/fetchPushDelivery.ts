@@ -1,5 +1,5 @@
-import { PushDeliverySchema } from '@ValenceContracts/schemas/Notification';
-import type { PushDelivery } from '@ValenceContracts/schemas/Notification';
+import { PushDeliverySchema } from "@ValenceContracts/schemas/Notification";
+import type { PushDelivery } from "@ValenceContracts/schemas/Notification";
 
 /**
  * Reads what a push woke this phone to say, which the push itself did not carry.

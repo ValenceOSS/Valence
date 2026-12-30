@@ -1,7 +1,7 @@
-import { and, eq, exists, isNull, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { book, bookChapter } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { and, eq, exists, isNull, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { book, bookChapter } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 /**
  * Whether a book still has a chapter in its library, since one whose every chapter has gone missing

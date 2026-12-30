@@ -1,15 +1,15 @@
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { mayMoveTheParty } from '@ValenceClient/party/mayMoveTheParty';
-import { useStayWithTheParty } from '@ValenceClient/party/useStayWithTheParty';
-import { useWhereToBegin } from '@ValenceClient/party/useWhereToBegin';
-import { usePreRoll } from '@ValenceClient/playback/usePreRoll';
-import { PreRollClip } from '@ValenceTv/components/PreRollClip/PreRollClip';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import { Player } from '@ValenceTv/screens/Player/Player';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { PlayingTogetherProps } from './PlayingTogether.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { mayMoveTheParty } from "@ValenceClient/party/mayMoveTheParty";
+import { useStayWithTheParty } from "@ValenceClient/party/useStayWithTheParty";
+import { useWhereToBegin } from "@ValenceClient/party/useWhereToBegin";
+import { usePreRoll } from "@ValenceClient/playback/usePreRoll";
+import { PreRollClip } from "@ValenceTv/components/PreRollClip/PreRollClip";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { Player } from "@ValenceTv/screens/Player/Player";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { PlayingTogetherProps } from "./PlayingTogether.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * The player, for somebody who may be arriving into a watch party: the party they were invited to
@@ -44,7 +44,7 @@ const PlayingTogether = ({
   onOpenAlbum,
   ...rest
 }: PlayingTogetherProps) => {
-  const filmParty = watchParty.party?.kind === 'watch' ? watchParty.party : null;
+  const filmParty = watchParty.party?.kind === "watch" ? watchParty.party : null;
   const partyMediaId = filmParty?.mediaId ?? null;
 
   useStayWithTheParty({ watchParty, invitedTo, mediaId, onMovedTo: onPartyMovesTo });
@@ -54,7 +54,7 @@ const PlayingTogether = ({
       ? onNext
       : mayMoveTheParty(filmParty, watchParty.meConnectionId)
         ? (episode: { id: string }) => {
-            watchParty.send({ kind: 'changeWhatIsPlaying', mediaId: episode.id });
+            watchParty.send({ kind: "changeWhatIsPlaying", mediaId: episode.id });
           }
         : undefined;
 
@@ -68,13 +68,13 @@ const PlayingTogether = ({
   const preRoll = usePreRoll(
     mediaId,
     rest.carriedOn === 0 &&
-      beginning.kind !== 'wait' &&
+      beginning.kind !== "wait" &&
       beginning.atSeconds === 0 &&
       invitedTo === null &&
       partyMediaId === null,
   );
   const leaveTheParty = () => {
-    if (invitedTo !== null || watchParty.party?.kind === 'watch') {
+    if (invitedTo !== null || watchParty.party?.kind === "watch") {
       watchParty.leave();
     }
   };
@@ -83,18 +83,18 @@ const PlayingTogether = ({
     onLeave();
   };
 
-  useMenuButton(beginning.kind === 'wait' ? leave : null, true);
+  useMenuButton(beginning.kind === "wait" ? leave : null, true);
 
-  if (beginning.kind === 'wait') {
+  if (beginning.kind === "wait") {
     return (
       <View style={styles.waiting}>
         <ActivityIndicator size="large" color={tokens.colours.text} />
-        <Text style={styles.words}>{t('common.joiningTheWatchParty')}</Text>
+        <Text style={styles.words}>{t("common.joiningTheWatchParty")}</Text>
       </View>
     );
   }
 
-  if (preRoll.kind === 'asking') {
+  if (preRoll.kind === "asking") {
     return (
       <View style={styles.waiting}>
         <ActivityIndicator size="large" color={tokens.colours.text} />
@@ -102,7 +102,7 @@ const PlayingTogether = ({
     );
   }
 
-  if (preRoll.kind === 'clip') {
+  if (preRoll.kind === "clip") {
     return <PreRollClip address={preRoll.address} onDone={preRoll.onDone} />;
   }
 
@@ -134,10 +134,10 @@ const PlayingTogether = ({
   );
 };
 
-PlayingTogether.displayName = 'PlayingTogether';
+PlayingTogether.displayName = "PlayingTogether";
 
 const styles = StyleSheet.create({
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: tokens.space.md },
+  waiting: { flex: 1, alignItems: "center", justifyContent: "center", gap: tokens.space.md },
   words: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,

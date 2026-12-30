@@ -1,8 +1,8 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
-import { animate } from 'motion/react';
-import { PAGE_TURN } from '@ValenceCore/tokens/PAGE_TURN';
-import type { AnimationPlaybackControls, Transition } from 'motion/react';
-import type { RefObject } from 'react';
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { animate } from "motion/react";
+import { PAGE_TURN } from "@ValenceCore/tokens/PAGE_TURN";
+import type { AnimationPlaybackControls, Transition } from "motion/react";
+import type { RefObject } from "react";
 
 const LINE_PIXELS = 16;
 
@@ -78,13 +78,13 @@ const useTrackpadPages = (
     let gliding: AnimationPlaybackControls | null = null;
 
     const hold = () => {
-      element.style.scrollSnapType = 'none';
-      element.style.scrollBehavior = 'auto';
+      element.style.scrollSnapType = "none";
+      element.style.scrollBehavior = "auto";
     };
 
     const handBack = () => {
-      element.style.scrollSnapType = '';
-      element.style.scrollBehavior = '';
+      element.style.scrollSnapType = "";
+      element.style.scrollBehavior = "";
     };
 
     const letGo = (at: number) => {
@@ -184,10 +184,10 @@ const useTrackpadPages = (
       }, SETTLES_MS);
     };
 
-    element.addEventListener('wheel', wheeled, { passive: false });
+    element.addEventListener("wheel", wheeled, { passive: false });
 
     return () => {
-      element.removeEventListener('wheel', wheeled);
+      element.removeEventListener("wheel", wheeled);
       clearTimeout(timer);
       gliding?.stop();
       handBack();

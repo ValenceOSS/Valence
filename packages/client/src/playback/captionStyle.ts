@@ -1,24 +1,24 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { CAPTION_FONTS } from '@ValenceClient/playback/CAPTION_FONTS';
-import { CAPTION_WEIGHTS } from '@ValenceClient/playback/CAPTION_WEIGHTS';
-import { CAPTION_SIZES } from '@ValenceClient/playback/CAPTION_SIZES';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { CAPTION_FONTS } from "@ValenceClient/playback/CAPTION_FONTS";
+import { CAPTION_WEIGHTS } from "@ValenceClient/playback/CAPTION_WEIGHTS";
+import { CAPTION_SIZES } from "@ValenceClient/playback/CAPTION_SIZES";
 
 const CaptionStyleSchema = z.object({
-  fontFamily: z.enum(CAPTION_FONTS).default('sans'),
+  fontFamily: z.enum(CAPTION_FONTS).default("sans"),
   fontScale: z.number().min(CAPTION_SIZES.smallest).max(CAPTION_SIZES.largest).default(100),
-  fontWeight: z.enum(CAPTION_WEIGHTS).default('medium'),
-  color: z.string().default('#ffffff'),
+  fontWeight: z.enum(CAPTION_WEIGHTS).default("medium"),
+  color: z.string().default("#ffffff"),
   opacity: z.number().min(0.1).max(1).default(1),
-  backgroundColor: z.string().default('#000000'),
+  backgroundColor: z.string().default("#000000"),
   backgroundOpacity: z.number().min(0).max(1).default(0.75),
-  edgeStyle: z.enum(['none', 'outline', 'shadow', 'raised']).default('outline'),
+  edgeStyle: z.enum(["none", "outline", "shadow", "raised"]).default("outline"),
   outlineThickness: z.number().int().min(1).max(4).default(1),
 });
 
 type CaptionStyle = z.infer<typeof CaptionStyleSchema>;
 
-const CAPTION_STYLE_KEY = 'valence.captionStyle';
+const CAPTION_STYLE_KEY = "valence.captionStyle";
 
 const DEFAULT_CAPTION_STYLE: CaptionStyle = CaptionStyleSchema.parse({});
 
@@ -31,13 +31,13 @@ const DEFAULT_CAPTION_STYLE: CaptionStyle = CaptionStyleSchema.parse({});
  * @returns The colour, as `rgba(…)`, or the colour as given where it is not a hex colour.
  */
 const withOpacity = (color: string, opacity: number): string => {
-  const hex = color.replace('#', '');
+  const hex = color.replace("#", "");
   const expanded =
     hex.length === 3
       ? hex
-          .split('')
+          .split("")
           .map((character) => `${character}${character}`)
-          .join('')
+          .join("")
       : hex;
 
   const red = Number.parseInt(expanded.slice(0, 2), 16);

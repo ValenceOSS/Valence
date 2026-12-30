@@ -1,20 +1,20 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Audible's own field values and query terms, read by Audible rather than by people */
-import { z } from 'zod';
-import { plainTextOf } from '@ValenceCore/functions/plainTextOf';
-import type { AudibleMarket } from '@ValenceServer/books/discover/audibleMarketOf';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { AudiobookFound } from './AudiobookFound';
+import { z } from "zod";
+import { plainTextOf } from "@ValenceCore/functions/plainTextOf";
+import type { AudibleMarket } from "@ValenceServer/books/discover/audibleMarketOf";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { AudiobookFound } from "./AudiobookFound";
 
-const COVER_SIZE = '500';
+const COVER_SIZE = "500";
 
 const MOST_RESULTS = 15;
 
 const MOST_GENRES = 5;
 
-const BOOKS = new Set(['SinglePartBook', 'MultiPartBook']);
+const BOOKS = new Set(["SinglePartBook", "MultiPartBook"]);
 
 const GROUPS =
-  'contributors,product_attrs,product_desc,product_extended_attrs,media,series,category_ladders';
+  "contributors,product_attrs,product_desc,product_extended_attrs,media,series,category_ladders";
 
 const NamedSchema = z.object({ name: z.string() });
 
@@ -64,7 +64,7 @@ type AudibleAsk = {
  * @returns It with a capital, or nothing.
  */
 const languageOf = (language: string | null | undefined): string | null =>
-  language === null || language === undefined || language.trim() === ''
+  language === null || language === undefined || language.trim() === ""
     ? null
     : `${language.charAt(0).toUpperCase()}${language.slice(1)}`;
 
@@ -92,11 +92,11 @@ const foundOf = (product: z.infer<typeof ProductSchema>): AudiobookFound => {
   ].slice(0, MOST_GENRES);
 
   return {
-    source: 'audible',
+    source: "audible",
     id: product.asin,
     asin: product.asin,
     title: product.title,
-    subtitle: product.subtitle?.trim() === '' ? null : (product.subtitle ?? null),
+    subtitle: product.subtitle?.trim() === "" ? null : (product.subtitle ?? null),
     authors: product.authors.map((one) => one.name),
     narrators: product.narrators.map((one) => one.name),
     series:
@@ -114,7 +114,7 @@ const foundOf = (product: z.infer<typeof ProductSchema>): AudiobookFound => {
     language: languageOf(product.language),
     publisher: product.publisher_name ?? null,
     coverUrl: product.product_images?.[COVER_SIZE] ?? null,
-    isAbridged: product.format_type === 'abridged',
+    isAbridged: product.format_type === "abridged",
     overview: summary === null ? null : plainTextOf(summary) || null,
     genres,
   };
@@ -139,7 +139,7 @@ const readAudibleMatches = async (
   const base = `https://${market.host}/1.0/catalog/products`;
   const common = { response_groups: GROUPS, image_sizes: COVER_SIZE };
 
-  if (ask.asin !== undefined && ask.asin.trim() !== '') {
+  if (ask.asin !== undefined && ask.asin.trim() !== "") {
     const one = OneSchema.safeParse(
       await web.json(
         `${base}/${encodeURIComponent(ask.asin.trim())}?${new URLSearchParams(common).toString()}`,
@@ -150,9 +150,9 @@ const readAudibleMatches = async (
   }
 
   const query = Object.fromEntries(
-    (['title', 'author', 'narrator', 'keywords'] as const)
-      .map((key) => [key, ask[key]?.trim() ?? ''] as const)
-      .filter(([, value]) => value !== ''),
+    (["title", "author", "narrator", "keywords"] as const)
+      .map((key) => [key, ask[key]?.trim() ?? ""] as const)
+      .filter(([, value]) => value !== ""),
   );
 
   if (Object.keys(query).length === 0) {
@@ -165,7 +165,7 @@ const readAudibleMatches = async (
         ...query,
         ...common,
         num_results: MOST_RESULTS.toString(),
-        products_sort_by: 'Relevance',
+        products_sort_by: "Relevance",
       }).toString()}`,
     ),
   );

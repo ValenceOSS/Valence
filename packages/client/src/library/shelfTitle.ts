@@ -1,5 +1,5 @@
-import { t } from '@ValenceI18n/t';
-import type { HomeShelf } from '@ValenceContracts/schemas/HomeShelves';
+import { t } from "@ValenceI18n/t";
+import type { HomeShelf } from "@ValenceContracts/schemas/HomeShelves";
 
 /**
  * What to call a shelf of the front page, from what it is drawn from: a genre by its name, a decade
@@ -14,27 +14,27 @@ const shelfTitle = ({
   order,
   decade,
   page,
-}: Pick<HomeShelf, 'genre' | 'order' | 'decade' | 'page'>): string => {
+}: Pick<HomeShelf, "genre" | "order" | "decade" | "page">): string => {
   if (genre === null) {
-    return t('client.library.homeRows.fromTheDecadeS', { decade: (decade ?? 0).toString() });
+    return t("client.library.homeRows.fromTheDecadeS", { decade: (decade ?? 0).toString() });
   }
 
   if (page > 0) {
-    return t('client.library.useHomeRows.moreGenre', { genre });
+    return t("client.library.useHomeRows.moreGenre", { genre });
   }
 
   if (decade !== null) {
-    return t('client.library.useHomeRows.genreFromTheDecadeS', {
+    return t("client.library.useHomeRows.genreFromTheDecadeS", {
       genre,
       decade: decade.toString(),
     });
   }
 
-  if (order === 'newest') {
-    return t('client.library.useHomeRows.newInGenre', { genre });
+  if (order === "newest") {
+    return t("client.library.useHomeRows.newInGenre", { genre });
   }
 
-  return order === 'title' ? `${genre} A–Z` : genre;
+  return order === "title" ? `${genre} A–Z` : genre;
 };
 
 export { shelfTitle };

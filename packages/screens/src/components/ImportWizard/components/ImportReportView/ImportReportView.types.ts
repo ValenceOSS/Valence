@@ -1,4 +1,4 @@
-import type { MediaImportReport } from '@ValenceContracts/schemas/MediaImport';
+import type { MediaImportReport } from "@ValenceContracts/schemas/MediaImport";
 
 type ImportReportViewProps = {
   report: MediaImportReport;

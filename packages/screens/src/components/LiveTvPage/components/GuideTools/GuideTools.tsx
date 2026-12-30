@@ -2,18 +2,18 @@ import {
   ListFilter as FilterIcon,
   Search as SearchIcon,
   X as CloseIcon,
-} from '@keyline-icons/react';
-import { useEffect, useRef, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
-import { LIVE_SHOWING } from '@ValenceClient/live/LIVE_SHOWING';
-import { t } from '@ValenceI18n/t';
-import type { GuideToolsProps } from './GuideTools.types';
+} from "@keyline-icons/react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
+import { LIVE_SHOWING } from "@ValenceClient/live/LIVE_SHOWING";
+import { t } from "@ValenceI18n/t";
+import type { GuideToolsProps } from "./GuideTools.types";
 
 const { all: ALL, favourites: FAVOURITES, onAir: ON_AIR } = LIVE_SHOWING;
 
@@ -30,10 +30,10 @@ const { all: ALL, favourites: FAVOURITES, onAir: ON_AIR } = LIVE_SHOWING;
  * @param groups - The groups the channels fall into.
  */
 const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsProps) => {
-  const [isSearching, setIsSearching] = useState(search !== '');
+  const [isSearching, setIsSearching] = useState(search !== "");
   const field = useRef<HTMLInputElement>(null);
   const close = () => {
-    onSearch('');
+    onSearch("");
     setIsSearching(false);
   };
 
@@ -50,8 +50,8 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
         size="xs"
         shape="pill"
         icon={SearchIcon}
-        label={t('screens.liveTvPage.findAChannel')}
-        pressed={search !== ''}
+        label={t("screens.liveTvPage.findAChannel")}
+        pressed={search !== ""}
         onClick={() => {
           setIsSearching(true);
         }}
@@ -61,7 +61,7 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
         size="xs"
         shape="pill"
         icon={FilterIcon}
-        label={t('screens.liveTvPage.whichChannels')}
+        label={t("screens.liveTvPage.whichChannels")}
         pressed={showing !== ALL}
       >
         <ButtonMenu maxHeight={320}>
@@ -72,18 +72,18 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
             }}
           >
             <DropdownRadioItem value={ALL} closeOnClick>
-              {t('screens.liveTvPage.allChannels')}
+              {t("screens.liveTvPage.allChannels")}
             </DropdownRadioItem>
             <DropdownRadioItem value={ON_AIR} closeOnClick>
-              {t('screens.liveTvPage.onAirNow')}
+              {t("screens.liveTvPage.onAirNow")}
             </DropdownRadioItem>
             <DropdownRadioItem value={FAVOURITES} closeOnClick>
-              {t('common.favourites')}
+              {t("common.favourites")}
             </DropdownRadioItem>
             {groups.length === 0 ? null : (
               <>
                 <Separator inset="menu" />
-                <DropdownGroup label={t('screens.liveTvPage.groups')}>
+                <DropdownGroup label={t("screens.liveTvPage.groups")}>
                   {groups.map((group) => (
                     <DropdownRadioItem key={group} value={group} closeOnClick>
                       {group}
@@ -96,7 +96,7 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
         </ButtonMenu>
       </Button>
       <span
-        data-open={isSearching ? '' : undefined}
+        data-open={isSearching ? "" : undefined}
         aria-hidden={isSearching ? undefined : true}
         inert={!isSearching}
         className="pointer-events-none invisible absolute inset-y-0 start-0 z-50 flex w-[100cqw] items-center gap-2 bg-(--guide-bg) ps-3 pe-2 [clip-path:inset(0_calc(100%-4.5rem)_0_0)] opacity-0 [transition:clip-path_0.2s_cubic-bezier(0.23,1,0.32,1),opacity_0.12s_ease-out,visibility_0s_linear_0.2s] data-open:pointer-events-auto data-open:visible data-open:[clip-path:inset(0)] data-open:opacity-100 data-open:[transition:clip-path_0.28s_cubic-bezier(0.23,1,0.32,1),opacity_0.12s_ease-out,visibility_0s] motion-reduce:[clip-path:none] motion-reduce:[transition:opacity_0.12s_ease-out,visibility_0s_linear_0.12s]"
@@ -107,17 +107,17 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
           shape="pill"
           icon={SearchIcon}
           className="w-72 max-w-full flex-none"
-          aria-label={t('screens.liveTvPage.findAChannel')}
-          placeholder={t('screens.liveTvPage.findAChannel')}
+          aria-label={t("screens.liveTvPage.findAChannel")}
+          placeholder={t("screens.liveTvPage.findAChannel")}
           value={search}
           onValueChange={onSearch}
           onKeyDown={(event) => {
-            if (event.key === 'Escape') {
+            if (event.key === "Escape") {
               close();
             }
           }}
           onBlur={() => {
-            if (search === '') {
+            if (search === "") {
               setIsSearching(false);
             }
           }}
@@ -127,7 +127,7 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
               size="xs"
               shape="pill"
               icon={CloseIcon}
-              label={t('common.close')}
+              label={t("common.close")}
               onClick={close}
             />
           }
@@ -137,6 +137,6 @@ const GuideTools = ({ search, onSearch, showing, onShow, groups }: GuideToolsPro
   );
 };
 
-GuideTools.displayName = 'GuideTools';
+GuideTools.displayName = "GuideTools";
 
 export { GuideTools };

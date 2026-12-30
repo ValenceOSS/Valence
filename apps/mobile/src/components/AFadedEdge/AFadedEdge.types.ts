@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type AFadedEdgeProps = {
   leading: number;
@@ -12,7 +12,7 @@ type NativeFadedEdgesProps = {
   trailing: number;
   isUpright: boolean;
   children: ReactNode;
-  style: { alignSelf: 'stretch' } | { flex: 1 };
+  style: { alignSelf: "stretch" } | { flex: 1 };
 };
 
 export type { AFadedEdgeProps, NativeFadedEdgesProps };

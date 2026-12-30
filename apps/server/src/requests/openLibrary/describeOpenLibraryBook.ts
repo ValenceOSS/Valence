@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { openLibraryCover } from '@ValenceServer/requests/openLibrary/openLibraryCover';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { openLibraryCover } from "@ValenceServer/requests/openLibrary/openLibraryCover";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const MOST_AUTHORS_NAMED = 3;
 
@@ -47,7 +47,7 @@ type OpenLibraryDescription = {
  * @returns The year, or null where none can be read from it.
  */
 const yearOf = (date: string | null | undefined): number | null => {
-  const found = /\b(1[0-9]{3}|20[0-9]{2})\b/.exec(date ?? '');
+  const found = /\b(1[0-9]{3}|20[0-9]{2})\b/.exec(date ?? "");
 
   return found === null ? null : Number(found[1]);
 };
@@ -87,12 +87,12 @@ const describeOpenLibraryBook = async (
     }),
   );
 
-  const description = read.data.description?.trim() ?? '';
+  const description = read.data.description?.trim() ?? "";
 
   return {
     title: read.data.title,
     year: yearOf(read.data.first_publish_date),
-    overview: description === '' ? null : description,
+    overview: description === "" ? null : description,
     posterUrl: openLibraryCover(read.data.covers?.find((cover) => cover > 0)),
     authors: authors.flat(),
     subjects: (read.data.subjects ?? []).slice(0, MOST_SUBJECTS_KEPT),

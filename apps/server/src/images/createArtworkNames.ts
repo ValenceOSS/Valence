@@ -1,7 +1,7 @@
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { DISK_PICTURE } from '@ValenceServer/library/DISK_PICTURE';
-import { artworkNameOf } from './artworkNameOf';
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { DISK_PICTURE } from "@ValenceServer/library/DISK_PICTURE";
+import { artworkNameOf } from "./artworkNameOf";
 
 const NAME = /^[0-9a-f]{32}$/u;
 
@@ -68,7 +68,7 @@ const createArtworkNames = (secret: string, directory: string): ArtworkNames => 
         return held;
       }
 
-      const url = await readFile(join(directory, name), 'utf8').catch(() => null);
+      const url = await readFile(join(directory, name), "utf8").catch(() => null);
 
       if (url !== null && artworkNameOf(secret, url) === name) {
         known.set(name, url);

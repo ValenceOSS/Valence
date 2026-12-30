@@ -1,17 +1,17 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useEvent, useEventListener } from 'expo';
-import { Animated, StyleSheet } from 'react-native';
-import { VideoView } from 'expo-video';
-import { hushThePlayer } from '@ValenceMobile/playback/hushThePlayer';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import type { AClipProps } from './AClip.types';
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEvent, useEventListener } from "expo";
+import { Animated, StyleSheet } from "react-native";
+import { VideoView } from "expo-video";
+import { hushThePlayer } from "@ValenceMobile/playback/hushThePlayer";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import type { AClipProps } from "./AClip.types";
 
 const FADES_IN_OVER = 700;
 
 const NOT_WORTH_ZOOMING = 1.01;
 
 const styles = StyleSheet.create({
-  fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
 });
 
 /**
@@ -46,7 +46,7 @@ const AClip = ({
   onClip,
 }: AClipProps) => {
   const [showing] = useState(() => new Animated.Value(0));
-  const moving = useEvent(player, 'playingChange', { isPlaying: player.playing });
+  const moving = useEvent(player, "playingChange", { isPlaying: player.playing });
   const isPlaying = moving.isPlaying;
   const wantsToPlay = useRef(isShowing);
 
@@ -54,18 +54,18 @@ const AClip = ({
     wantsToPlay.current = isShowing;
   }, [isShowing]);
 
-  useEventListener(player, 'sourceLoad', () => {
+  useEventListener(player, "sourceLoad", () => {
     if (wantsToPlay.current) {
       player.play();
     }
   });
 
-  useEventListener(player, 'playToEnd', () => {
+  useEventListener(player, "playToEnd", () => {
     onEnded?.();
   });
 
   useEffect(() => {
-    if (isShowing && player.status === 'readyToPlay') {
+    if (isShowing && player.status === "readyToPlay") {
       player.play();
     }
   }, [isShowing, player]);
@@ -156,6 +156,6 @@ const AClip = ({
   );
 };
 
-AClip.displayName = 'AClip';
+AClip.displayName = "AClip";
 
 export { AClip };

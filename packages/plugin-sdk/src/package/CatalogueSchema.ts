@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { HttpsUrlSchema } from '@ValenceSDK/manifest/HttpsUrlSchema';
-import { PermissionSchema } from '@ValenceSDK/manifest/PermissionSchema';
+import { z } from "zod";
+import { HttpsUrlSchema } from "@ValenceSDK/manifest/HttpsUrlSchema";
+import { PermissionSchema } from "@ValenceSDK/manifest/PermissionSchema";
 
 /**
  * Keeps what a schema can read and leaves out the rest, so a plugin or a version written for a newer
@@ -33,7 +33,7 @@ const CatalogueEntrySchema = CatalogueVersionSchema.extend({
   name: z.string().min(1).max(60),
   description: z.string().min(1).max(500),
   author: z.string().min(1).max(80),
-  kinds: z.array(z.enum(['extension', 'theme'])).min(1),
+  kinds: z.array(z.enum(["extension", "theme"])).min(1),
   iconUrl: HttpsUrlSchema.optional(),
   sourceUrl: HttpsUrlSchema,
   earlier: z

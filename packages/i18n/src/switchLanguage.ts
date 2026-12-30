@@ -1,5 +1,5 @@
-import { i18n } from './i18n';
-import type { Language } from './LANGUAGES';
+import { i18n } from "./i18n";
+import type { Language } from "./LANGUAGES";
 
 /**
  * Makes every later `t` in this process speak a language, from its words; anything the words do not
@@ -9,8 +9,8 @@ import type { Language } from './LANGUAGES';
  * @param words - Its words by key, or nothing for English.
  */
 const switchLanguage = (language: Language, words: Readonly<Record<string, string>> = {}): void => {
-  if (language !== 'en') {
-    i18n.addResourceBundle(language, 'translation', words, false, true);
+  if (language !== "en") {
+    i18n.addResourceBundle(language, "translation", words, false, true);
   }
 
   void i18n.changeLanguage(language);

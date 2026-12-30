@@ -1,12 +1,12 @@
-import { Headphones as HeadphonesIcon } from '@keyline-icons/react/fill';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { describeLength } from '@ValenceClient/books/describeLength';
-import { whereFilesAre } from '@ValenceClient/books/whereFilesAre';
-import { RecordingList } from '@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/RecordingList/RecordingList';
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import type { ReviewOneProps } from './ReviewOne.types';
-import { t } from '@ValenceI18n/t';
+import { Headphones as HeadphonesIcon } from "@keyline-icons/react/fill";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { describeLength } from "@ValenceClient/books/describeLength";
+import { whereFilesAre } from "@ValenceClient/books/whereFilesAre";
+import { RecordingList } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/RecordingList/RecordingList";
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
+import type { ReviewOneProps } from "./ReviewOne.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One audiobook matching could not be sure of, laid out to be settled at a glance: a thin bar for how
@@ -26,10 +26,10 @@ import { t } from '@ValenceI18n/t';
 const ReviewOne = ({ book, at, of, candidates, filesSeconds, files, onPick }: ReviewOneProps) => {
   const where = whereFilesAre(files);
   const about = [
-    book.authors === null || book.authors.length === 0 ? null : book.authors.join(', '),
+    book.authors === null || book.authors.length === 0 ? null : book.authors.join(", "),
     filesSeconds === null || filesSeconds === 0
       ? null
-      : t('screens.adminArea.audiobookMatchDialog.yourFilesLast', {
+      : t("screens.adminArea.audiobookMatchDialog.yourFilesLast", {
           length: describeLength(filesSeconds),
         }),
   ].filter((part) => part !== null);
@@ -37,14 +37,14 @@ const ReviewOne = ({ book, at, of, candidates, filesSeconds, files, onPick }: Re
   return (
     <div className="flex flex-col gap-5">
       <Progress
-        label={t('screens.adminArea.audiobookMatchDialog.reviewDetail')}
+        label={t("screens.adminArea.audiobookMatchDialog.reviewDetail")}
         value={at}
         max={of}
         full
         thin
         detail={
           <span className="text-xs whitespace-nowrap text-muted tabular-nums">
-            {t('common.doneOfTotal', { done: at.toLocaleString(), total: of.toLocaleString() })}
+            {t("common.doneOfTotal", { done: at.toLocaleString(), total: of.toLocaleString() })}
           </span>
         }
       />
@@ -62,22 +62,22 @@ const ReviewOne = ({ book, at, of, candidates, filesSeconds, files, onPick }: Re
         <span className="flex min-w-0 flex-col gap-0.5">
           <span className="truncate text-base font-medium text-text">{book.title}</span>
           {about.length === 0 ? null : (
-            <span className="truncate text-sm text-muted">{about.join(' · ')}</span>
+            <span className="truncate text-sm text-muted">{about.join(" · ")}</span>
           )}
           {where.length === 0 ? null : (
-            <span className="break-all text-xs text-muted">{where.join(' · ')}</span>
+            <span className="break-all text-xs text-muted">{where.join(" · ")}</span>
           )}
         </span>
       </div>
 
       {candidates.length === 0 ? (
         <p className="text-sm text-muted">
-          {t('screens.adminArea.audiobookMatchDialog.nothingForThisOne')}
+          {t("screens.adminArea.audiobookMatchDialog.nothingForThisOne")}
         </p>
       ) : (
         <div className="flex flex-col gap-2">
           <span className="text-sm font-medium text-text">
-            {t('screens.adminArea.audiobookMatchDialog.whichRecording')}
+            {t("screens.adminArea.audiobookMatchDialog.whichRecording")}
           </span>
           <RecordingList
             matches={candidates}
@@ -92,6 +92,6 @@ const ReviewOne = ({ book, at, of, candidates, filesSeconds, files, onPick }: Re
   );
 };
 
-ReviewOne.displayName = 'ReviewOne';
+ReviewOne.displayName = "ReviewOne";
 
 export { ReviewOne };

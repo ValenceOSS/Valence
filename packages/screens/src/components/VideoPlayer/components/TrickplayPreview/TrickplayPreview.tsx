@@ -1,8 +1,8 @@
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { TrickplayFrame } from '@ValenceScreens/components/VideoPlayer/components/TrickplayFrame/TrickplayFrame';
-import { thumbnailAt } from '@ValenceClient/playback/fetchTrickplay';
-import { nameOfSegment } from '@ValenceClient/playback/nameOfSegment';
-import type { TrickplayPreviewProps } from './TrickplayPreview.types';
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { TrickplayFrame } from "@ValenceScreens/components/VideoPlayer/components/TrickplayFrame/TrickplayFrame";
+import { thumbnailAt } from "@ValenceClient/playback/fetchTrickplay";
+import { nameOfSegment } from "@ValenceClient/playback/nameOfSegment";
+import type { TrickplayPreviewProps } from "./TrickplayPreview.types";
 
 const WIDE = { width: 16, height: 9 } as const;
 
@@ -58,6 +58,6 @@ const TrickplayPreview = ({ trickplay, seconds, segment = null }: TrickplayPrevi
   );
 };
 
-TrickplayPreview.displayName = 'TrickplayPreview';
+TrickplayPreview.displayName = "TrickplayPreview";
 
 export { TrickplayPreview };

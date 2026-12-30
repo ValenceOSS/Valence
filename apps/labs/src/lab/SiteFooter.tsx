@@ -1,57 +1,57 @@
-import { ArrowUp } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
+import { ArrowUp } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
 
-const REPO = 'https://github.com/ValenceOSS/Valence';
-const DISCORD = 'https://discord.gg/uTtcAHMy9N';
-const SITE = 'https://getvalence.app';
-const DOCS = 'https://docs.getvalence.app';
+const REPO = "https://github.com/ValenceOSS/Valence";
+const DISCORD = "https://discord.gg/uTtcAHMy9N";
+const SITE = "https://getvalence.app";
+const DOCS = "https://docs.getvalence.app";
 
 const GROUPS: readonly { title: string; links: readonly { label: string; href: string }[] }[] = [
   {
-    title: 'Navigate',
+    title: "Navigate",
     links: [
-      { label: 'Home', href: SITE },
-      { label: 'Docs', href: DOCS },
-      { label: 'Changelog', href: `${SITE}/changelog` },
-      { label: 'Plugins', href: `${SITE}/plugins` },
-      { label: 'UI labs', href: '#/' },
-      { label: 'Branding', href: `${SITE}/brand` },
-      { label: 'Statistics', href: 'https://metrics.getvalence.app' },
+      { label: "Home", href: SITE },
+      { label: "Docs", href: DOCS },
+      { label: "Changelog", href: `${SITE}/changelog` },
+      { label: "Plugins", href: `${SITE}/plugins` },
+      { label: "UI labs", href: "#/" },
+      { label: "Branding", href: `${SITE}/brand` },
+      { label: "Statistics", href: "https://metrics.getvalence.app" },
     ],
   },
   {
-    title: 'Get started',
+    title: "Get started",
     links: [
-      { label: 'Quick start', href: `${DOCS}/start/quick-start` },
-      { label: 'Deploying it', href: `${DOCS}/install/complete-compose-file` },
-      { label: 'Set up with AI', href: `${DOCS}/start/set-up-with-an-ai` },
+      { label: "Quick start", href: `${DOCS}/start/quick-start` },
+      { label: "Deploying it", href: `${DOCS}/install/complete-compose-file` },
+      { label: "Set up with AI", href: `${DOCS}/start/set-up-with-an-ai` },
     ],
   },
   {
-    title: 'Community',
+    title: "Community",
     links: [
-      { label: 'GitHub', href: REPO },
-      { label: 'Discord', href: DISCORD },
-      { label: 'Report a vulnerability', href: `${REPO}/security/advisories/new` },
-      { label: 'Privacy', href: `${SITE}/privacy` },
-      { label: 'Terms', href: `${SITE}/terms` },
+      { label: "GitHub", href: REPO },
+      { label: "Discord", href: DISCORD },
+      { label: "Report a vulnerability", href: `${REPO}/security/advisories/new` },
+      { label: "Privacy", href: `${SITE}/privacy` },
+      { label: "Terms", href: `${SITE}/terms` },
     ],
   },
   {
-    title: 'Built with',
+    title: "Built with",
     links: [
-      { label: 'TypeScript', href: 'https://www.typescriptlang.org' },
-      { label: 'React', href: 'https://react.dev' },
-      { label: 'Base UI', href: 'https://base-ui.com' },
-      { label: 'Vite', href: 'https://vite.dev' },
-      { label: 'Keyline icons', href: 'https://keyline.dev' },
+      { label: "TypeScript", href: "https://www.typescriptlang.org" },
+      { label: "React", href: "https://react.dev" },
+      { label: "Base UI", href: "https://base-ui.com" },
+      { label: "Vite", href: "https://vite.dev" },
+      { label: "Keyline icons", href: "https://keyline.dev" },
     ],
   },
 ];
 
 const open = (to: string) => () => {
-  window.open(to, '_blank', 'noopener,noreferrer');
+  window.open(to, "_blank", "noopener,noreferrer");
 };
 
 /** The close of every page, as on getvalence.app: what Valence is, its source and Discord, every way on to the sister sites, and the small print with a way back to the top. */
@@ -106,9 +106,9 @@ const SiteFooter = () => (
         onClick={() =>
           window.scrollTo({
             top: 0,
-            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-              ? 'auto'
-              : 'smooth',
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "auto"
+              : "smooth",
           })
         }
       >
@@ -118,6 +118,6 @@ const SiteFooter = () => (
     </div>
   </footer>
 );
-SiteFooter.displayName = 'SiteFooter';
+SiteFooter.displayName = "SiteFooter";
 
 export { SiteFooter };

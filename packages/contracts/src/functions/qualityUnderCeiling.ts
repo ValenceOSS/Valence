@@ -1,5 +1,5 @@
-import { QUALITY_STEP_IDS } from '@ValenceContracts/schemas/QualityStep';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
+import { QUALITY_STEP_IDS } from "@ValenceContracts/schemas/QualityStep";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
 
 /**
  * The quality to play at under a ceiling: what was asked for where it is within it, the ceiling

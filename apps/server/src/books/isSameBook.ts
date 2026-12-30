@@ -8,13 +8,13 @@
 const wordsOf = (text: string): string =>
   text
     .split(/[:([]/u)[0]
-    ?.normalize('NFKD')
-    .replace(/\p{M}/gu, '')
+    ?.normalize("NFKD")
+    .replace(/\p{M}/gu, "")
     .toLowerCase()
-    .replace(/&/gu, ' and ')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .replace(/^(the|a|an) /u, '')
-    .trim() ?? '';
+    .replace(/&/gu, " and ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/^(the|a|an) /u, "")
+    .trim() ?? "";
 
 /**
  * Whether a book Open Library found is the one on the shelf: the same title once both are brought
@@ -33,7 +33,7 @@ const isSameBook = (
   title: string,
   authors: readonly string[],
 ): boolean => {
-  if (wordsOf(found.title) === '' || wordsOf(found.title) !== wordsOf(title)) {
+  if (wordsOf(found.title) === "" || wordsOf(found.title) !== wordsOf(title)) {
     return false;
   }
 
@@ -41,14 +41,14 @@ const isSameBook = (
     return true;
   }
 
-  const surname = wordsOf(found.author ?? '')
-    .split(' ')
+  const surname = wordsOf(found.author ?? "")
+    .split(" ")
     .at(-1);
 
   return (
     surname !== undefined &&
-    surname !== '' &&
-    authors.some((author) => wordsOf(author).split(' ').includes(surname))
+    surname !== "" &&
+    authors.some((author) => wordsOf(author).split(" ").includes(surname))
   );
 };
 

@@ -1,6 +1,6 @@
-import type { SharedValue } from 'react-native-reanimated';
-import type { ComponentRef, ReactNode, Ref } from 'react';
-import type { View } from 'react-native';
+import type { SharedValue } from "react-native-reanimated";
+import type { ComponentRef, ReactNode, Ref } from "react";
+import type { View } from "react-native";
 
 type ACardHeadProps = {
   title: string;

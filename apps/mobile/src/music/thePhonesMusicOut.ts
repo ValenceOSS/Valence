@@ -1,8 +1,8 @@
-import { requireOptionalNativeModule } from 'expo';
-import { theCastableMusic } from '@ValenceMobile/music/theCastableMusic';
-import { canThisPhonePlay } from '@ValenceMobile/music/canThisPhonePlay';
-import type { MusicAudio } from '@ValenceClient/platform/Platform.types';
-import type { NativeMusic } from '@ValenceMobile/music/NativeMusic.types';
+import { requireOptionalNativeModule } from "expo";
+import { theCastableMusic } from "@ValenceMobile/music/theCastableMusic";
+import { canThisPhonePlay } from "@ValenceMobile/music/canThisPhonePlay";
+import type { MusicAudio } from "@ValenceClient/platform/Platform.types";
+import type { NativeMusic } from "@ValenceMobile/music/NativeMusic.types";
 
 /**
  * What the client's music player plays through on a phone: the phone's own speaker for music, which
@@ -13,10 +13,10 @@ import type { NativeMusic } from '@ValenceMobile/music/NativeMusic.types';
  * @returns The speaker, and what it can play.
  */
 const thePhonesMusicOut = (
-  speaker: NativeMusic | null = requireOptionalNativeModule<NativeMusic>('ValenceMusic'),
+  speaker: NativeMusic | null = requireOptionalNativeModule<NativeMusic>("ValenceMusic"),
 ): MusicAudio => {
   if (speaker === null) {
-    throw new Error('This build of Valence cannot play music.');
+    throw new Error("This build of Valence cannot play music.");
   }
 
   return {

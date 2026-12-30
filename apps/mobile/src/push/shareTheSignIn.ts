@@ -1,7 +1,7 @@
-import { requireOptionalNativeModule } from 'expo';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
-import type { NativeNotificationService } from './NativeNotificationService.types';
+import { requireOptionalNativeModule } from "expo";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
+import type { NativeNotificationService } from "./NativeNotificationService.types";
 
 /**
  * Hands the notification service extension the server this phone is signed in to and the session it
@@ -12,7 +12,7 @@ import type { NativeNotificationService } from './NativeNotificationService.type
  */
 const shareTheSignIn = async (): Promise<boolean> => {
   const extension = requireOptionalNativeModule<NativeNotificationService>(
-    'ValenceNotificationService',
+    "ValenceNotificationService",
   );
   const address = platformInUse().serverAddress();
   const cookie = address === null ? null : await theCookiesThisPhoneHolds(address);

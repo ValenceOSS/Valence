@@ -1,4 +1,4 @@
-import { AUDIO_RECIPES } from './audioClipArguments';
+import { AUDIO_RECIPES } from "./audioClipArguments";
 
 type TaggedCopy = {
   clip: string;
@@ -29,21 +29,21 @@ const taggedCopyArguments = ({
   }
 
   return [
-    '-hide_banner',
-    '-loglevel',
-    'error',
-    '-y',
-    '-i',
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-y",
+    "-i",
     clip,
-    ...(chapters === null ? [] : ['-i', chapters, '-map_chapters', '1']),
-    '-map',
-    '0:a',
-    '-c',
-    'copy',
-    ...(recipe.format === 'mp3' ? ['-id3v2_version', '3'] : []),
-    ...(recipe.format === 'adts' ? ['-write_id3v2', '1'] : []),
-    ...tags.flatMap(([key, value]) => ['-metadata', `${key}=${value}`]),
-    '-f',
+    ...(chapters === null ? [] : ["-i", chapters, "-map_chapters", "1"]),
+    "-map",
+    "0:a",
+    "-c",
+    "copy",
+    ...(recipe.format === "mp3" ? ["-id3v2_version", "3"] : []),
+    ...(recipe.format === "adts" ? ["-write_id3v2", "1"] : []),
+    ...tags.flatMap(([key, value]) => ["-metadata", `${key}=${value}`]),
+    "-f",
     recipe.format,
     output,
   ];

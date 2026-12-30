@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
+import { z } from "zod";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
 
 /**
  * Reads which hidden library films played from sources are kept in, so what somebody is part way
@@ -8,6 +8,6 @@ import { readFromServer } from '@ValenceClient/query/readFromServer';
  * @returns Its id.
  */
 const fetchStreamedLibrary = async (): Promise<string> =>
-  (await readFromServer('/api/streams/library', z.object({ libraryId: z.string() }))).libraryId;
+  (await readFromServer("/api/streams/library", z.object({ libraryId: z.string() }))).libraryId;
 
 export { fetchStreamedLibrary };

@@ -1,8 +1,8 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { t } from '@ValenceI18n/t';
-import type { NotificationClick, PushMessage } from './pushWorker';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { t } from "@ValenceI18n/t";
+import type { NotificationClick, PushMessage } from "./pushWorker";
 
 type WorkerEvent = PushMessage | NotificationClick;
 
@@ -41,9 +41,9 @@ const arriveAs = (work: Promise<void>): void => {
 const aReadablePush = (): PushMessage => ({
   data: {
     json: () => ({
-      title: 'A programme arrives',
-      body: 'Its first episode is in.',
-      link: '/series/a-programme',
+      title: "A programme arrives",
+      body: "Its first episode is in.",
+      link: "/series/a-programme",
     }),
   },
   waitUntil: arriveAs,
@@ -59,7 +59,7 @@ const aWordlessPush = (): PushMessage => ({ data: null, waitUntil: arriveAs });
 const aClick = (): NotificationClick => ({
   notification: {
     close: (): void => undefined,
-    data: { link: '/series/a-programme' },
+    data: { link: "/series/a-programme" },
   },
   waitUntil: arriveAs,
 });
@@ -72,7 +72,7 @@ const theListener = (kind: string): ((event: WorkerEvent) => void) | undefined =
   listeners.get(kind)?.[0];
 
 const theWorkerIsLoaded = async (): Promise<void> => {
-  await import('./pushWorker');
+  await import("./pushWorker");
 };
 
 beforeEach(() => {
@@ -84,8 +84,8 @@ beforeEach(() => {
   visited.length = 0;
   onScreen.length = 0;
 
-  vi.stubGlobal('addEventListener', listen);
-  vi.stubGlobal('registration', {
+  vi.stubGlobal("addEventListener", listen);
+  vi.stubGlobal("registration", {
     getNotifications: vi.fn((): Promise<never[]> => Promise.resolve([])),
     showNotification: vi.fn((title: string, drawn: Drawn): Promise<void> => {
       shown.push({ ...drawn, title });
@@ -93,7 +93,7 @@ beforeEach(() => {
       return Promise.resolve();
     }),
   });
-  vi.stubGlobal('clients', {
+  vi.stubGlobal("clients", {
     matchAll: vi.fn((): Promise<OpenHolder[]> => Promise.resolve(onScreen)),
     openWindow: vi.fn((url: string): Promise<void> => {
       opened.push(url);
@@ -107,59 +107,59 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('pushWorker', () => {
-  it('points its notifications at an icon the public folder has', () => {
-    expect(existsSync(join(import.meta.dirname, '..', '..', 'public', 'icon-192.png'))).toBe(true);
+describe("pushWorker", () => {
+  it("points its notifications at an icon the public folder has", () => {
+    expect(existsSync(join(import.meta.dirname, "..", "..", "public", "icon-192.png"))).toBe(true);
   });
 
-  it('shows what a push says under the icon it is pointed at', async () => {
+  it("shows what a push says under the icon it is pointed at", async () => {
     await theWorkerIsLoaded();
 
-    theListener('push')?.(aReadablePush());
+    theListener("push")?.(aReadablePush());
 
     await Promise.all(waiting);
 
-    expect(shown[0]?.title).toBe('A programme arrives');
-    expect(shown[0]?.body).toBe('Its first episode is in.');
-    expect(shown[0]?.icon).toBe('/icon-192.png');
-    expect(shown[0]?.badge).toBe('/icon-192.png');
-    expect(shown[0]?.tag).toBe('valence-media-added');
-    expect(shown[0]?.data.link).toBe('/series/a-programme');
+    expect(shown[0]?.title).toBe("A programme arrives");
+    expect(shown[0]?.body).toBe("Its first episode is in.");
+    expect(shown[0]?.icon).toBe("/icon-192.png");
+    expect(shown[0]?.badge).toBe("/icon-192.png");
+    expect(shown[0]?.tag).toBe("valence-media-added");
+    expect(shown[0]?.data.link).toBe("/series/a-programme");
   });
 
-  it('shows a plain notice over a push it cannot read', async () => {
+  it("shows a plain notice over a push it cannot read", async () => {
     await theWorkerIsLoaded();
 
-    theListener('push')?.(anUnreadablePush());
+    theListener("push")?.(anUnreadablePush());
 
     await Promise.all(waiting);
 
-    expect(shown[0]?.title).toBe(t('common.valence'));
-    expect(shown[0]?.body).toBe(t('common.somethingNewToWatch'));
+    expect(shown[0]?.title).toBe(t("common.valence"));
+    expect(shown[0]?.body).toBe(t("common.somethingNewToWatch"));
   });
 
-  it('shows a plain notice over a push that arrives without words', async () => {
+  it("shows a plain notice over a push that arrives without words", async () => {
     await theWorkerIsLoaded();
 
-    theListener('push')?.(aWordlessPush());
+    theListener("push")?.(aWordlessPush());
 
     await Promise.all(waiting);
 
-    expect(shown[0]?.title).toBe(t('common.valence'));
-    expect(shown[0]?.body).toBe(t('common.somethingNewToWatch'));
+    expect(shown[0]?.title).toBe(t("common.valence"));
+    expect(shown[0]?.body).toBe(t("common.somethingNewToWatch"));
   });
 
-  it('sends a click with no window open to one at the link', async () => {
+  it("sends a click with no window open to one at the link", async () => {
     await theWorkerIsLoaded();
 
-    theListener('notificationclick')?.(aClick());
+    theListener("notificationclick")?.(aClick());
 
     await Promise.all(waiting);
 
-    expect(opened).toEqual(['/series/a-programme']);
+    expect(opened).toEqual(["/series/a-programme"]);
   });
 
-  it('hands a click to the window that is already open, focused at the link', async () => {
+  it("hands a click to the window that is already open, focused at the link", async () => {
     await theWorkerIsLoaded();
 
     onScreen.push({
@@ -171,11 +171,11 @@ describe('pushWorker', () => {
       },
     });
 
-    theListener('notificationclick')?.(aClick());
+    theListener("notificationclick")?.(aClick());
 
     await Promise.all(waiting);
 
-    expect(visited).toEqual(['/series/a-programme']);
+    expect(visited).toEqual(["/series/a-programme"]);
     expect(opened).toEqual([]);
   });
 });

@@ -1,8 +1,8 @@
-import type { TitleValue } from '@ValenceContracts/schemas/TitleEdit';
-import { castOfValue } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePeople/castOfValue';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { toListMessage } from '@ValenceI18n/toListMessage';
+import type { TitleValue } from "@ValenceContracts/schemas/TitleEdit";
+import { castOfValue } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePeople/castOfValue";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
 
 /**
  * Lists names the way a sentence does.
@@ -10,7 +10,7 @@ import { toListMessage } from '@ValenceI18n/toListMessage';
  * @param names - The names, at least one.
  * @returns The list.
  */
-const listOf = ([first = '', ...rest]: readonly string[]): string =>
+const listOf = ([first = "", ...rest]: readonly string[]): string =>
   translateMessage(toListMessage([first, ...rest]));
 
 /**
@@ -34,21 +34,21 @@ const describeCastChange = (before: TitleValue, after: TitleValue): string | nul
     .filter((one) => was.some((other) => keyOf(other) === keyOf(one) && other.role !== one.role))
     .map((one) => one.name);
   const kept = nowKeys.filter((key) => wasKeys.includes(key));
-  const isReordered = kept.join('\n') !== wasKeys.filter((key) => nowKeys.includes(key)).join('\n');
+  const isReordered = kept.join("\n") !== wasKeys.filter((key) => nowKeys.includes(key)).join("\n");
   const parts = [
     ...(added.length === 0
       ? []
-      : [t('screens.adminArea.titleHistory.addedNames', { names: listOf(added) })]),
+      : [t("screens.adminArea.titleHistory.addedNames", { names: listOf(added) })]),
     ...(removed.length === 0
       ? []
-      : [t('screens.adminArea.titleHistory.tookOffNames', { names: listOf(removed) })]),
+      : [t("screens.adminArea.titleHistory.tookOffNames", { names: listOf(removed) })]),
     ...(recast.length === 0
       ? []
-      : [t('screens.adminArea.titleHistory.changedThePartsOf', { names: listOf(recast) })]),
-    ...(isReordered ? [t('screens.adminArea.titleHistory.changedTheBilling')] : []),
+      : [t("screens.adminArea.titleHistory.changedThePartsOf", { names: listOf(recast) })]),
+    ...(isReordered ? [t("screens.adminArea.titleHistory.changedTheBilling")] : []),
   ];
 
-  return parts.length === 0 ? null : parts.join('; ');
+  return parts.length === 0 ? null : parts.join("; ");
 };
 
 export { describeCastChange };

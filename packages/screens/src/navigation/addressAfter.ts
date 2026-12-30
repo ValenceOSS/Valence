@@ -1,7 +1,7 @@
-import { writeLocation } from '@ValenceClient/navigation/readLocation';
-import type { Place } from '@ValenceClient/navigation/readLocation';
+import { writeLocation } from "@ValenceClient/navigation/readLocation";
+import type { Place } from "@ValenceClient/navigation/readLocation";
 
-const PAGE_SCOPED: Partial<Place> = { search: '', genre: null, filters: null, library: null };
+const PAGE_SCOPED: Partial<Place> = { search: "", genre: null, filters: null, library: null };
 
 /**
  * The address a move from one place leads to. Moving to another section leaves behind what belonged

@@ -1,7 +1,7 @@
-import { sendToLinking } from './sendToLinking';
-import { LinkedServerSchema } from '@ValenceContracts/schemas/LinkedServer';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
-import type { LinkedServer } from '@ValenceContracts/schemas/LinkedServer';
+import { sendToLinking } from "./sendToLinking";
+import { LinkedServerSchema } from "@ValenceContracts/schemas/LinkedServer";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
+import type { LinkedServer } from "@ValenceContracts/schemas/LinkedServer";
 
 /**
  * Approves, refuses or asks after a server's request to link.
@@ -12,8 +12,8 @@ import type { LinkedServer } from '@ValenceContracts/schemas/LinkedServer';
  */
 const answerLinkedServer = (
   id: string,
-  what: 'approve' | 'refuse' | 'check',
+  what: "approve" | "refuse" | "check",
 ): Promise<Sent<LinkedServer | null>> =>
-  sendToLinking(`/${encodeURIComponent(id)}/${what}`, 'POST', LinkedServerSchema);
+  sendToLinking(`/${encodeURIComponent(id)}/${what}`, "POST", LinkedServerSchema);
 
 export { answerLinkedServer };

@@ -1,4 +1,4 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Chooses what somebody is likely to want next from a pool of candidates, by how far each shares

@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { pagesToWarm } from './pagesToWarm';
+import { useEffect, useRef } from "react";
+import { pagesToWarm } from "./pagesToWarm";
 
 const AT_ONCE = 6;
 
@@ -50,7 +50,7 @@ const usePageWarming = (centre: number, count: number, urlFor: (page: number) =>
 
         const picture = new Image();
 
-        picture.decoding = 'async';
+        picture.decoding = "async";
         running += 1;
 
         const finish = () => {

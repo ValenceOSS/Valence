@@ -1,12 +1,12 @@
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
-import { CatalogueCard } from '@ValenceTv/components/CatalogueCard/CatalogueCard';
-import { cardSizes } from '@ValenceTv/components/MediaCard/cardSizes';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { CatalogueShelfProps } from './CatalogueShelf.types';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { rowsRememberTheirPlace } from '@ValenceTv/focus/rowsRememberTheirPlace';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { CatalogueCard } from "@ValenceTv/components/CatalogueCard/CatalogueCard";
+import { cardSizes } from "@ValenceTv/components/MediaCard/cardSizes";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { CatalogueShelfProps } from "./CatalogueShelf.types";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * A named row of films and shows from the film database, for the remote to move along — what is
@@ -46,7 +46,7 @@ const CatalogueShelf = ({ title, titles, onOpen }: CatalogueShelfProps) => {
   );
 };
 
-CatalogueShelf.displayName = 'CatalogueShelf';
+CatalogueShelf.displayName = "CatalogueShelf";
 
 const styles = StyleSheet.create({
   shelf: { gap: tokens.space.xs },
@@ -54,10 +54,10 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '600',
+    fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },
-  row: { overflow: 'visible', marginTop: -tokens.space.xs },
+  row: { overflow: "visible", marginTop: -tokens.space.xs },
   inside: {
     paddingHorizontal: tokens.space.edge,
     paddingVertical: tokens.space.md,

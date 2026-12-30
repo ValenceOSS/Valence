@@ -1,13 +1,13 @@
-import { act, render } from '@testing-library/react-native';
-import { Animated, Text } from 'react-native';
-import type { HWEvent } from 'react-native';
-import { GrowsWhenLeftAlone } from '@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/GrowsWhenLeftAlone';
+import { act, render } from "@testing-library/react-native";
+import { Animated, Text } from "react-native";
+import type { HWEvent } from "react-native";
+import { GrowsWhenLeftAlone } from "@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/GrowsWhenLeftAlone";
 
 const mockRemote = new Set<(event: HWEvent) => void>();
 
 let mockIsStill = false;
 
-jest.mock('react-native/Libraries/Components/TV/TVEventHandler', () => ({
+jest.mock("react-native/Libraries/Components/TV/TVEventHandler", () => ({
   __esModule: true,
   default: {
     addListener: (heard: (event: HWEvent) => void) => {
@@ -22,7 +22,7 @@ jest.mock('react-native/Libraries/Components/TV/TVEventHandler', () => ({
   },
 }));
 
-jest.mock('@ValenceTv/platform/useKeepsStill', () => ({
+jest.mock("@ValenceTv/platform/useKeepsStill", () => ({
   useKeepsStill: () => mockIsStill,
 }));
 
@@ -32,7 +32,7 @@ const sizeNow = (): number => sizes.at(-1) ?? 1;
 
 const press = (): void => {
   for (const listener of mockRemote) {
-    listener({ eventType: 'right', eventKeyAction: 0 });
+    listener({ eventType: "right", eventKeyAction: 0 });
   }
 };
 
@@ -48,15 +48,15 @@ const aCard = (isFocused: boolean) => (
   </GrowsWhenLeftAlone>
 );
 
-describe('GrowsWhenLeftAlone', () => {
+describe("GrowsWhenLeftAlone", () => {
   beforeEach(() => {
     jest.useFakeTimers();
     mockIsStill = false;
     sizes.length = 0;
     const timing = Animated.timing;
 
-    jest.spyOn(Animated, 'timing').mockImplementation((value, config) => {
-      if (typeof config.toValue === 'number') {
+    jest.spyOn(Animated, "timing").mockImplementation((value, config) => {
+      if (typeof config.toValue === "number") {
         sizes.push(config.toValue);
       }
 
@@ -72,7 +72,7 @@ describe('GrowsWhenLeftAlone', () => {
     mockRemote.clear();
   });
 
-  it('grows the card the remote has rested on for five seconds', async () => {
+  it("grows the card the remote has rested on for five seconds", async () => {
     await render(aCard(true));
 
     await passes(4900);
@@ -82,7 +82,7 @@ describe('GrowsWhenLeftAlone', () => {
     expect(sizeNow()).toBeGreaterThan(1);
   });
 
-  it('never grows a card the remote is not on, nor listens to the remote for it', async () => {
+  it("never grows a card the remote is not on, nor listens to the remote for it", async () => {
     await render(aCard(false));
 
     await passes(6000);
@@ -91,7 +91,7 @@ describe('GrowsWhenLeftAlone', () => {
     expect(mockRemote.size).toBe(0);
   });
 
-  it('brings it back the moment anything is pressed, and waits again before growing', async () => {
+  it("brings it back the moment anything is pressed, and waits again before growing", async () => {
     await render(aCard(true));
 
     await passes(6000);
@@ -108,7 +108,7 @@ describe('GrowsWhenLeftAlone', () => {
     expect(sizeNow()).toBeGreaterThan(1);
   });
 
-  it('brings it back as the remote moves on', async () => {
+  it("brings it back as the remote moves on", async () => {
     const drawn = await render(aCard(true));
 
     await passes(6000);
@@ -118,7 +118,7 @@ describe('GrowsWhenLeftAlone', () => {
     expect(sizeNow()).toBe(1);
   });
 
-  it('keeps it still on a television that keeps still', async () => {
+  it("keeps it still on a television that keeps still", async () => {
     mockIsStill = true;
 
     await render(aCard(true));
@@ -128,7 +128,7 @@ describe('GrowsWhenLeftAlone', () => {
     expect(sizeNow()).toBe(1);
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(GrowsWhenLeftAlone.displayName).toBe('GrowsWhenLeftAlone');
+  it("sets a display name so devtools can identify it", () => {
+    expect(GrowsWhenLeftAlone.displayName).toBe("GrowsWhenLeftAlone");
   });
 });

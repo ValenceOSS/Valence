@@ -1,4 +1,4 @@
-import { xmlTextOf } from '@ValenceKodi/xmlTextOf';
+import { xmlTextOf } from "@ValenceKodi/xmlTextOf";
 
 /**
  * Writes one of the add-on's descriptions for Kodi's add-on browser, once for each language that has
@@ -14,6 +14,6 @@ const metadataOf = (element: string, said: ReadonlyMap<string, string>): string 
       ([language, text]) =>
         `        <${element} lang="${language}">${xmlTextOf(text)}</${element}>`,
     )
-    .join('\n');
+    .join("\n");
 
 export { metadataOf };

@@ -1,10 +1,10 @@
-import { useIcon } from '@ValenceLabs/core/components/IconPicker/useIcon';
-import type { PickedIcon } from '@ValenceLabs/core/components/IconPicker/IconPicker.types';
-import { PickedGlyph } from '@ValenceLabs/core/components/IconPicker/components/PickedGlyph/PickedGlyph';
+import { useIcon } from "@ValenceLabs/core/components/IconPicker/useIcon";
+import type { PickedIcon } from "@ValenceLabs/core/components/IconPicker/IconPicker.types";
+import { PickedGlyph } from "@ValenceLabs/core/components/IconPicker/components/PickedGlyph/PickedGlyph";
 
 /** Draws a chosen icon in its colour, or a chosen emoji, at the size of the box it sits in. */
 const PickedMark = ({ value }: { value: PickedIcon | null }) => {
-  const Glyph = useIcon(value?.kind === 'icon' ? value.name : null);
+  const Glyph = useIcon(value?.kind === "icon" ? value.name : null);
   if (value === null)
     return (
       <span
@@ -12,7 +12,7 @@ const PickedMark = ({ value }: { value: PickedIcon | null }) => {
         aria-hidden="true"
       />
     );
-  if (value.kind === 'emoji')
+  if (value.kind === "emoji")
     return (
       <span
         className="text-[20px] leading-none [.v-ip-emoji-grid_&]:text-[22px]"
@@ -23,6 +23,6 @@ const PickedMark = ({ value }: { value: PickedIcon | null }) => {
     );
   return Glyph === undefined ? null : <PickedGlyph of={Glyph} colour={value.colour} />;
 };
-PickedMark.displayName = 'PickedMark';
+PickedMark.displayName = "PickedMark";
 
 export { PickedMark };

@@ -1,4 +1,4 @@
-import type { JobDefinition } from '@ValenceClient/admin/fetchAdmin';
+import type { JobDefinition } from "@ValenceClient/admin/fetchAdmin";
 
 type JobTraceDialogProps = {
   jobRunId: string | null;

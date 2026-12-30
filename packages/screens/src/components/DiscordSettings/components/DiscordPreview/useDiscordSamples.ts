@@ -1,10 +1,10 @@
-import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
+import { isEpisodicKind } from "@ValenceContracts/functions/isEpisodicKind";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
 
 const ASKED_FOR = 60;
 
@@ -38,23 +38,23 @@ const pickFrom = <T>(list: readonly T[], at: number): T | null =>
 const useDiscordSamples = (): DiscordSamples => {
   const [at, setAt] = useState(Math.random);
   const libraries = useQuery(libraryQueries.all());
-  const filmLibraries = (libraries.data ?? []).filter((library) => library.kind === 'movies');
+  const filmLibraries = (libraries.data ?? []).filter((library) => library.kind === "movies");
   const showLibraries = (libraries.data ?? []).filter((library) => isEpisodicKind(library.kind));
   const films = useQuery(
     libraryQueries.across(
       filmLibraries.map((library) => library.id),
-      { kind: 'films', limit: ASKED_FOR },
+      { kind: "films", limit: ASKED_FOR },
     ),
   );
   const episodes = useQuery(
     libraryQueries.across(
       showLibraries.map((library) => library.id),
-      { kind: 'shows', limit: ASKED_FOR },
+      { kind: "shows", limit: ASKED_FOR },
     ),
   );
-  const albums = useQuery(musicQueries.albums('recent'));
+  const albums = useQuery(musicQueries.albums("recent"));
   const album = pickFrom(albums.data ?? [], at);
-  const tracks = useQuery({ ...musicQueries.album(album?.id ?? ''), enabled: album !== null });
+  const tracks = useQuery({ ...musicQueries.album(album?.id ?? ""), enabled: album !== null });
 
   return {
     film: pickFrom(films.data ?? [], at),

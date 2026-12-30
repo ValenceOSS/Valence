@@ -1,6 +1,6 @@
-import { ServiceEventSchema } from '@ValenceContracts/schemas/DownloadQueue';
-import type { ServiceEvent } from '@ValenceContracts/schemas/DownloadQueue';
-import type { EventStore } from '@ValenceRequests/events/EventStore';
+import { ServiceEventSchema } from "@ValenceContracts/schemas/DownloadQueue";
+import type { ServiceEvent } from "@ValenceContracts/schemas/DownloadQueue";
+import type { EventStore } from "@ValenceRequests/events/EventStore";
 
 /**
  * Events held in memory, for tests of everything that raises them without a database.

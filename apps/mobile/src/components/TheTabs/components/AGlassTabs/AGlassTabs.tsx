@@ -1,14 +1,14 @@
-import { useCallback, useEffect, useState } from 'react';
-import { GlassTabBar, GlassTabButton } from 'expo-glass-tabs';
-import { setMinimized, useMinimizeState } from 'expo-glass-tabs/build/minimize-context';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { ATabFace } from '@ValenceMobile/components/TheTabs/components/ATabFace/ATabFace';
-import { TABS_FOLLOW_SCROLLING } from '@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
-import { TABS_AT_MOST } from '@ValenceMobile/components/TheTabs/TABS_AT_MOST';
-import type { AGlassTabsProps } from './AGlassTabs.types';
+import { useCallback, useEffect, useState } from "react";
+import { GlassTabBar, GlassTabButton } from "expo-glass-tabs";
+import { setMinimized, useMinimizeState } from "expo-glass-tabs/build/minimize-context";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { ATabFace } from "@ValenceMobile/components/TheTabs/components/ATabFace/ATabFace";
+import { TABS_FOLLOW_SCROLLING } from "@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import { TABS_AT_MOST } from "@ValenceMobile/components/TheTabs/TABS_AT_MOST";
+import type { AGlassTabsProps } from "./AGlassTabs.types";
 
 const EXPANDED_NEAR_THE_TOP = 24;
 
@@ -49,7 +49,7 @@ const FACE_SIDE = 24;
 const AGlassTabs = ({ tabs, value, onSelect, onMeasure, children }: AGlassTabsProps) => {
   const colours = useTheColours();
   const minimized = useMinimizeState();
-  const [lastScrolledTo] = useState(() => new Map([['at', 0]]));
+  const [lastScrolledTo] = useState(() => new Map([["at", 0]]));
 
   useEffect(() => {
     setMinimized(minimized, 0);
@@ -57,10 +57,10 @@ const AGlassTabs = ({ tabs, value, onSelect, onMeasure, children }: AGlassTabsPr
 
   const followScrolling = useCallback(
     (scrolledTo: number) => {
-      const was = lastScrolledTo.get('at') ?? 0;
+      const was = lastScrolledTo.get("at") ?? 0;
       const moved = scrolledTo - was;
 
-      lastScrolledTo.set('at', scrolledTo);
+      lastScrolledTo.set("at", scrolledTo);
 
       if (scrolledTo < EXPANDED_NEAR_THE_TOP) {
         setMinimized(minimized, 0);
@@ -95,7 +95,7 @@ const AGlassTabs = ({ tabs, value, onSelect, onMeasure, children }: AGlassTabsPr
           activeTint: colours.text,
           inactiveTint: faded,
           highlight: withAlpha(colours.text, 0.14),
-          glassTint: 'transparent',
+          glassTint: "transparent",
           solidFallback: withAlpha(colours.surfaceRaised, 0.96),
         }}
         onLayout={({ nativeEvent }) => {
@@ -128,6 +128,6 @@ const AGlassTabs = ({ tabs, value, onSelect, onMeasure, children }: AGlassTabsPr
   );
 };
 
-AGlassTabs.displayName = 'AGlassTabs';
+AGlassTabs.displayName = "AGlassTabs";
 
 export { AGlassTabs };

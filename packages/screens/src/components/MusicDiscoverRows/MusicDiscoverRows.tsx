@@ -1,20 +1,20 @@
-import { Fragment } from 'react';
-import type { ReactNode } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
-import { AskableMusicTile } from '@ValenceScreens/components/RequestsPage/components/AskableMusicTile/AskableMusicTile';
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MusicDiscoverRow, MusicDiscoverRowsProps } from './MusicDiscoverRows.types';
-import { nameTheDay } from '@ValenceClient/calendar/nameTheDay';
-import { t } from '@ValenceI18n/t';
+import { Fragment } from "react";
+import type { ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { useMusicPreferences } from "@ValenceClient/music/useMusicPreferences";
+import { AskableMusicTile } from "@ValenceScreens/components/RequestsPage/components/AskableMusicTile/AskableMusicTile";
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MusicDiscoverRow, MusicDiscoverRowsProps } from "./MusicDiscoverRows.types";
+import { nameTheDay } from "@ValenceClient/calendar/nameTheDay";
+import { t } from "@ValenceI18n/t";
 
 const ON_A_ROW = 20;
 
-const EVERY_ROW: readonly MusicDiscoverRow[] = ['trendingArtists', 'popularAlbums', 'releases'];
+const EVERY_ROW: readonly MusicDiscoverRow[] = ["trendingArtists", "popularAlbums", "releases"];
 
 /**
  * The rows of music from beyond the library: the artists people are listening to most, the albums
@@ -32,33 +32,33 @@ const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) 
   const { preferences } = useMusicPreferences();
   const country = preferences?.homeCountry ?? null;
   const artists = useQuery({
-    ...requestsQueries.musicChart('artist', 0, country),
-    enabled: rows.includes('trendingArtists'),
+    ...requestsQueries.musicChart("artist", 0, country),
+    enabled: rows.includes("trendingArtists"),
   });
   const albums = useQuery({
-    ...requestsQueries.musicChart('album', 0, country),
-    enabled: rows.includes('popularAlbums'),
+    ...requestsQueries.musicChart("album", 0, country),
+    enabled: rows.includes("popularAlbums"),
   });
   const releases = useQuery({
     ...requestsQueries.musicReleases(),
-    enabled: rows.includes('releases'),
+    enabled: rows.includes("releases"),
   });
   const comingOut = releases.data?.releases ?? [];
   const today = new Date().toISOString().slice(0, 10);
 
-  const showAll = (chart: 'album' | 'artist', what: string) => (
+  const showAll = (chart: "album" | "artist", what: string) => (
     <Button
       variant="ghost"
       size="sm"
-      aria-label={t('screens.musicPage.musicHome.seeAllWhat', { what })}
+      aria-label={t("screens.musicPage.musicHome.seeAllWhat", { what })}
       tooltip={false}
       morph={false}
       className="text-muted"
       onClick={() => {
-        open({ kind: 'chart', chart });
+        open({ kind: "chart", chart });
       }}
     >
-      {t('common.showAll')}
+      {t("common.showAll")}
     </Button>
   );
 
@@ -72,23 +72,23 @@ const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) 
     trendingArtists:
       (artists.data?.titles ?? []).length === 0 ? null : (
         <MusicShelf
-          heading={t('screens.musicPage.musicChartView.trendingArtists')}
-          action={showAll('artist', t('screens.musicPage.musicChartView.trendingArtists'))}
+          heading={t("screens.musicPage.musicChartView.trendingArtists")}
+          action={showAll("artist", t("screens.musicPage.musicChartView.trendingArtists"))}
           tiles={tilesOf(artists.data?.titles ?? [])}
         />
       ),
     popularAlbums:
       (albums.data?.titles ?? []).length === 0 ? null : (
         <MusicShelf
-          heading={t('server.catalogue.discoverShelves.popularAlbums')}
-          action={showAll('album', t('server.catalogue.discoverShelves.popularAlbums'))}
+          heading={t("server.catalogue.discoverShelves.popularAlbums")}
+          action={showAll("album", t("server.catalogue.discoverShelves.popularAlbums"))}
           tiles={tilesOf(albums.data?.titles ?? [])}
         />
       ),
     releases:
       comingOut.length === 0 ? null : (
         <MusicShelf
-          heading={t('screens.musicDiscover.recentAndUpcomingReleases')}
+          heading={t("screens.musicDiscover.recentAndUpcomingReleases")}
           tiles={comingOut.map((release) => ({
             key: release.title.id,
             tile: (
@@ -97,15 +97,15 @@ const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) 
                 onAsk={onAsk}
                 badge={
                   release.isOut
-                    ? t('screens.musicDiscover.outNow')
-                    : t('server.catalogue.discoverShelves.comingSoon')
+                    ? t("screens.musicDiscover.outNow")
+                    : t("server.catalogue.discoverShelves.comingSoon")
                 }
                 detail={[
                   release.title.subtitle,
                   release.isOut ? null : nameTheDay(release.date, today),
                 ]
                   .filter((part) => part !== null)
-                  .join(' · ')}
+                  .join(" · ")}
               />
             ),
           }))}
@@ -122,6 +122,6 @@ const MusicDiscoverRows = ({ onAsk, rows = EVERY_ROW }: MusicDiscoverRowsProps) 
   );
 };
 
-MusicDiscoverRows.displayName = 'MusicDiscoverRows';
+MusicDiscoverRows.displayName = "MusicDiscoverRows";
 
 export { MusicDiscoverRows };

@@ -1,16 +1,16 @@
 type BookInTorrent = { group: string; torrent: string; path: string };
 
 const NUMBERED_GROUPS: Readonly<Record<string, { group: string; prefix: string }>> = {
-  libgenrs_fiction: { group: 'libgen_rs_fic', prefix: 'f_' },
-  lgrsfic: { group: 'libgen_rs_fic', prefix: 'f_' },
-  libgenrs_nonfiction: { group: 'libgen_rs_non_fic', prefix: 'r_' },
-  lgrsnf: { group: 'libgen_rs_non_fic', prefix: 'r_' },
-  libgenli_fiction: { group: 'libgen_li_fic', prefix: 'f_' },
+  libgenrs_fiction: { group: "libgen_rs_fic", prefix: "f_" },
+  lgrsfic: { group: "libgen_rs_fic", prefix: "f_" },
+  libgenrs_nonfiction: { group: "libgen_rs_non_fic", prefix: "r_" },
+  lgrsnf: { group: "libgen_rs_non_fic", prefix: "r_" },
+  libgenli_fiction: { group: "libgen_li_fic", prefix: "f_" },
 };
 
 const NAMED_GROUPS: Readonly<Record<string, string>> = {
-  zlib3_files: 'zlib',
-  upload_files: 'upload',
+  zlib3_files: "zlib",
+  upload_files: "upload",
 };
 
 /**
@@ -23,13 +23,13 @@ const NAMED_GROUPS: Readonly<Record<string, string>> = {
  * @returns The torrent's group and name, and the file's path in it, or nothing.
  */
 const torrentOfServerPath = (serverPath: string): BookInTorrent | null => {
-  const parts = serverPath.split('/');
-  const collection = parts[1] ?? '';
-  const folder = parts.at(-2) ?? '';
-  const file = parts.at(-1) ?? '';
+  const parts = serverPath.split("/");
+  const collection = parts[1] ?? "";
+  const folder = parts.at(-2) ?? "";
+  const file = parts.at(-1) ?? "";
   const numbered = NUMBERED_GROUPS[collection];
 
-  if (folder === '' || file === '') {
+  if (folder === "" || file === "") {
     return null;
   }
 

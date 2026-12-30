@@ -1,10 +1,10 @@
-import type { ArtworkPart } from '@ValenceClient/library/queryOfPart';
-import type { ReactNode } from 'react';
-import type { Crumb } from '@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs.types';
-import type { TitleTab } from '@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types';
+import type { ArtworkPart } from "@ValenceClient/library/queryOfPart";
+import type { ReactNode } from "react";
+import type { Crumb } from "@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs.types";
+import type { TitleTab } from "@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types";
 
 type TitlePartPageProps = {
-  scope: 'season' | 'episode';
+  scope: "season" | "episode";
   mediaId: string;
   name: string;
   aside: string | null;

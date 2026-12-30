@@ -1,28 +1,28 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { KeyboardEvent, PointerEvent } from 'react';
-import { animate, useMotionValue, useMotionValueEvent, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { fisheyeAt } from '@ValenceScreens/components/PosterWall/fisheyeAt';
-import { nearestOnWall } from '@ValenceScreens/components/PosterWall/nearestOnWall';
-import { placeOnWall } from '@ValenceScreens/components/PosterWall/placeOnWall';
-import { useWallTitles } from '@ValenceScreens/components/PosterWall/useWallTitles';
-import { wallGrid } from '@ValenceScreens/components/PosterWall/wallGrid';
-import { wallLens } from '@ValenceScreens/components/PosterWall/wallLens';
-import { titleAtCell } from '@ValenceScreens/components/PosterWall/titleAtCell';
-import { useWallAxis } from '@ValenceScreens/components/PosterWall/useWallAxis';
-import { isOnScreen } from '@ValenceScreens/components/PosterWall/isOnScreen';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
+import { animate, useMotionValue, useMotionValueEvent, useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { fisheyeAt } from "@ValenceScreens/components/PosterWall/fisheyeAt";
+import { nearestOnWall } from "@ValenceScreens/components/PosterWall/nearestOnWall";
+import { placeOnWall } from "@ValenceScreens/components/PosterWall/placeOnWall";
+import { useWallTitles } from "@ValenceScreens/components/PosterWall/useWallTitles";
+import { wallGrid } from "@ValenceScreens/components/PosterWall/wallGrid";
+import { wallLens } from "@ValenceScreens/components/PosterWall/wallLens";
+import { titleAtCell } from "@ValenceScreens/components/PosterWall/titleAtCell";
+import { useWallAxis } from "@ValenceScreens/components/PosterWall/useWallAxis";
+import { isOnScreen } from "@ValenceScreens/components/PosterWall/isOnScreen";
 import type {
   WallCell,
   WallLens,
   WallPoint,
   WallTitle,
-} from '@ValenceScreens/components/PosterWall/PosterWall.types';
-import type { WallFieldProps } from './WallField.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceScreens/components/PosterWall/PosterWall.types";
+import type { WallFieldProps } from "./WallField.types";
+import { t } from "@ValenceI18n/t";
 
-const SETTLE = { type: 'spring', bounce: 0, duration: 0.5 } as const;
+const SETTLE = { type: "spring", bounce: 0, duration: 0.5 } as const;
 
 const DRAG_BEGINS_AT = 6;
 
@@ -108,7 +108,7 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
 
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [focus, setFocus] = useState<WallCell>({ row: 0, column: 0 });
-  const [, setOnScreen] = useState('');
+  const [, setOnScreen] = useState("");
   const box = useRef<WallCell[]>([]);
 
   const panX = useMotionValue(0);
@@ -169,7 +169,7 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
     const onScreen = box.current
       .filter((cell) => isOnScreen(cell, { x: atX, y: atY }, grid, lens, size))
       .map(keyOfCell)
-      .join(',');
+      .join(",");
 
     setOnScreen(onScreen);
 
@@ -184,8 +184,8 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
     }
   }, [draw]);
 
-  useMotionValueEvent(panX, 'change', schedule);
-  useMotionValueEvent(panY, 'change', schedule);
+  useMotionValueEvent(panX, "change", schedule);
+  useMotionValueEvent(panY, "change", schedule);
 
   useLayoutEffect(() => {
     draw();
@@ -255,10 +255,10 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
       }, WHEEL_SETTLES_AFTER_MS);
     };
 
-    field.addEventListener('wheel', onWheel, { passive: false });
+    field.addEventListener("wheel", onWheel, { passive: false });
 
     return () => {
-      field.removeEventListener('wheel', onWheel);
+      field.removeEventListener("wheel", onWheel);
     };
   }, [panX, panY, settleNear]);
 
@@ -332,7 +332,7 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
   };
 
   const open = (title: WallTitle) => {
-    if (title.kind === 'film') {
+    if (title.kind === "film") {
       onOpenFilm(title.id);
     } else {
       onOpenShow(title.id);
@@ -351,10 +351,10 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
     };
     const step = steps[event.key];
 
-    if (event.key === 'Escape') {
+    if (event.key === "Escape") {
       event.preventDefault();
       onClose();
-    } else if (event.key === 'Enter' && event.target === event.currentTarget) {
+    } else if (event.key === "Enter" && event.target === event.currentTarget) {
       if (focused !== undefined) {
         event.preventDefault();
         open(focused);
@@ -387,7 +387,7 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
       <div
         ref={fieldRef}
         tabIndex={-1}
-        aria-label={t('screens.posterWall.label')}
+        aria-label={t("screens.posterWall.label")}
         className="absolute inset-0 touch-none outline-none select-none"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -424,7 +424,7 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
               <Button
                 variant="plain"
                 tooltip={false}
-                label={t('common.openTitle', { title: title.title })}
+                label={t("common.openTitle", { title: title.title })}
                 tabIndex={isFocused ? 0 : -1}
                 className="block size-full rounded-xl"
                 onClick={() => {
@@ -441,8 +441,8 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
               >
                 <span
                   className={cn(
-                    'block size-full overflow-hidden rounded-xl bg-surface shadow-(--shadow-raise) transition-[box-shadow] duration-150 ease-(--ease-out)',
-                    isFocused ? 'shadow-[0_0_0_3px_var(--color-text),var(--shadow-raise)]' : '',
+                    "block size-full overflow-hidden rounded-xl bg-surface shadow-(--shadow-raise) transition-[box-shadow] duration-150 ease-(--ease-out)",
+                    isFocused ? "shadow-[0_0_0_3px_var(--color-text),var(--shadow-raise)]" : "",
                   )}
                 >
                   {title.poster === null ? (
@@ -470,13 +470,13 @@ const WallField = ({ onClose, onOpenFilm, onOpenShow }: WallFieldProps) => {
 
       {titles.length === 0 ? (
         <div className="absolute inset-0 flex items-center justify-center text-muted">
-          {isReading ? <Spinner label={t('common.loading')} /> : t('screens.posterWall.empty')}
+          {isReading ? <Spinner label={t("common.loading")} /> : t("screens.posterWall.empty")}
         </div>
       ) : null}
     </div>
   );
 };
 
-WallField.displayName = 'WallField';
+WallField.displayName = "WallField";
 
 export { WallField };

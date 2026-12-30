@@ -1,41 +1,41 @@
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { ChevronDown as ChevronDownIcon, User as UserIcon } from '@keyline-icons/react';
-import { useEffect, useState } from 'react';
-import { ReadMore } from '@ValenceLabs/core/components/ReadMore/ReadMore';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
-import { hasAnythingToShow } from '@ValenceContracts/schemas/Person';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-import { CatalogueTile } from '@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile';
-import { PersonPortraits } from './components/PersonPortraits/PersonPortraits';
-import { SeasonMate } from '@ValenceScreens/components/SeasonMate/SeasonMate';
-import { askingOf } from '@ValenceScreens/requests/askingOf';
-import { useHeldBadges } from '@ValenceScreens/library/useHeldBadges';
-import type { CatalogueTitle, PersonCredit } from '@ValenceContracts/schemas/CatalogueTitle';
-import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
-import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
-import { DialogSections } from '@ValenceScreens/components/DialogSections/DialogSections';
-import { TintedGround } from '@ValenceScreens/components/TintedGround/TintedGround';
-import { ArtworkCloseButton } from '@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton';
-import { useArtworkTint } from '@ValenceScreens/library/useArtworkTint';
-import { ArtworkBackButton } from '@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton';
-import { DialogHeadline } from '@ValenceScreens/components/DialogHeadline/DialogHeadline';
-import { DialogHeadlinePart } from '@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart';
-import type { PersonCredits } from '@ValenceContracts/schemas/Person';
-import type { PersonDialogProps } from './PersonDialog.types';
-import { t } from '@ValenceI18n/t';
-import { CreditRow } from './components/CreditRow/CreditRow';
-import { SlidingList } from '@ValenceScreens/components/SlidingList/SlidingList';
-import { opensFromTheTimeline } from '@ValenceClient/people/opensFromTheTimeline';
-import { describePersonFacts } from '@ValenceClient/people/describePersonFacts';
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { ChevronDown as ChevronDownIcon, User as UserIcon } from "@keyline-icons/react";
+import { useEffect, useState } from "react";
+import { ReadMore } from "@ValenceLabs/core/components/ReadMore/ReadMore";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { hasAnythingToShow } from "@ValenceContracts/schemas/Person";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
+import { CatalogueTile } from "@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile";
+import { PersonPortraits } from "./components/PersonPortraits/PersonPortraits";
+import { SeasonMate } from "@ValenceScreens/components/SeasonMate/SeasonMate";
+import { askingOf } from "@ValenceScreens/requests/askingOf";
+import { useHeldBadges } from "@ValenceScreens/library/useHeldBadges";
+import type { CatalogueTitle, PersonCredit } from "@ValenceContracts/schemas/CatalogueTitle";
+import { RailCard } from "@ValenceScreens/components/RailCard/RailCard";
+import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
+import { DialogSections } from "@ValenceScreens/components/DialogSections/DialogSections";
+import { TintedGround } from "@ValenceScreens/components/TintedGround/TintedGround";
+import { ArtworkCloseButton } from "@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton";
+import { useArtworkTint } from "@ValenceScreens/library/useArtworkTint";
+import { ArtworkBackButton } from "@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton";
+import { DialogHeadline } from "@ValenceScreens/components/DialogHeadline/DialogHeadline";
+import { DialogHeadlinePart } from "@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart";
+import type { PersonCredits } from "@ValenceContracts/schemas/Person";
+import type { PersonDialogProps } from "./PersonDialog.types";
+import { t } from "@ValenceI18n/t";
+import { CreditRow } from "./components/CreditRow/CreditRow";
+import { SlidingList } from "@ValenceScreens/components/SlidingList/SlidingList";
+import { opensFromTheTimeline } from "@ValenceClient/people/opensFromTheTimeline";
+import { describePersonFacts } from "@ValenceClient/people/describePersonFacts";
 
 const NOTHING: PersonCredits = { films: [], shows: [], episodes: [] };
 
@@ -116,17 +116,17 @@ const PersonDialog = ({
   const timeline = personId === null ? NO_CREDITS : (catalogued.data?.timeline ?? NO_CREDITS);
   const facts = describePersonFacts(person, timeline.length);
   const notHeld = work.filter(
-    (title) => title.standing.status !== 'library' && title.standing.status !== 'linked',
+    (title) => title.standing.status !== "library" && title.standing.status !== "linked",
   );
   const moreRows = [
     {
-      kind: 'film' as const,
-      heading: credits.films.length === 0 ? t('common.films') : t('screens.personDialog.moreFilms'),
+      kind: "film" as const,
+      heading: credits.films.length === 0 ? t("common.films") : t("screens.personDialog.moreFilms"),
     },
     {
-      kind: 'series' as const,
+      kind: "series" as const,
       heading:
-        credits.shows.length === 0 ? t('common.programmes') : t('screens.personDialog.moreShows'),
+        credits.shows.length === 0 ? t("common.programmes") : t("screens.personDialog.moreShows"),
     },
   ].filter((row) => kinds.has(row.kind));
   const timelineShown = isTimelineWhole ? timeline : timeline.slice(0, TIMELINE_AT_FIRST);
@@ -135,7 +135,7 @@ const PersonDialog = ({
 
   return (
     <Dialog
-      label={person?.name ?? t('screens.personDialog.somebodyInTheCast')}
+      label={person?.name ?? t("screens.personDialog.somebodyInTheCast")}
       open={personId !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -157,8 +157,8 @@ const PersonDialog = ({
               <ArtworkBackButton
                 label={
                   backLabel === undefined
-                    ? t('common.back')
-                    : t('common.backToName', { name: backLabel })
+                    ? t("common.back")
+                    : t("common.backToName", { name: backLabel })
                 }
                 onBack={onBack}
               />
@@ -166,7 +166,7 @@ const PersonDialog = ({
           )}
 
           <div
-            key={personId ?? 'nobody'}
+            key={personId ?? "nobody"}
             className="grid gap-8 px-1 pb-8 pt-1 sm:px-2 sm:pt-2 md:grid-cols-[minmax(0,19rem)_minmax(0,1fr)] md:gap-12"
           >
             <DialogHeadline className="flex flex-col gap-4 md:sticky md:top-0 md:self-start">
@@ -195,12 +195,12 @@ const PersonDialog = ({
                   isTitle
                   className="text-[clamp(1.75rem,3.5vw,2.5rem)] font-semibold leading-[1] tracking-[-0.03em] text-text"
                 >
-                  {person?.name ?? t('screens.personDialog.somebodyInTheCast')}
+                  {person?.name ?? t("screens.personDialog.somebodyInTheCast")}
                 </DialogHeadlinePart>
 
-                {role === null || role === undefined || role === '' ? null : (
+                {role === null || role === undefined || role === "" ? null : (
                   <DialogHeadlinePart as="span" className="text-base text-muted">
-                    {t('screens.personDialog.asRole', { role })}
+                    {t("screens.personDialog.asRole", { role })}
                   </DialogHeadlinePart>
                 )}
               </span>
@@ -209,7 +209,7 @@ const PersonDialog = ({
               (person?.instagram === null || person?.instagram === undefined) ? null : (
                 <DialogHeadlinePart className="flex flex-col gap-4">
                   <h3 className="text-base font-semibold text-text">
-                    {t('screens.personDialog.personalInfo')}
+                    {t("screens.personDialog.personalInfo")}
                   </h3>
 
                   {person?.instagram === null || person?.instagram === undefined ? null : (
@@ -217,7 +217,7 @@ const PersonDialog = ({
                       href={`https://www.instagram.com/${person.instagram}`}
                       className="text-sm"
                     >
-                      {t('screens.personDialog.instagram')}
+                      {t("screens.personDialog.instagram")}
                     </Link>
                   )}
 
@@ -242,16 +242,16 @@ const PersonDialog = ({
 
               {isLoading || couldNotRead ? null : (
                 <div className="md:pe-14">
-                  <DialogSection heading={t('screens.personDialog.biography')}>
+                  <DialogSection heading={t("screens.personDialog.biography")}>
                     {person?.biography === null || person?.biography === undefined ? (
                       <p className="text-sm text-muted">
-                        {t('screens.personDialog.noBiographyProvided')}
+                        {t("screens.personDialog.noBiographyProvided")}
                       </p>
                     ) : (
                       <ReadMore
                         lines={6}
-                        moreLabel={t('common.readMore')}
-                        lessLabel={t('common.readLess')}
+                        moreLabel={t("common.readMore")}
+                        lessLabel={t("common.readLess")}
                       >
                         {person.biography}
                       </ReadMore>
@@ -262,7 +262,7 @@ const PersonDialog = ({
 
               {couldNotRead ? (
                 <ErrorState
-                  title={t('common.anythingAboutThemCouldNotBeRead')}
+                  title={t("common.anythingAboutThemCouldNotBeRead")}
                   size="compact"
                   tryingAgain={asked.isFetching || theirs.isFetching}
                   onTryAgain={() => {
@@ -274,13 +274,13 @@ const PersonDialog = ({
 
               {isEmpty ? (
                 <p className="text-sm text-muted">
-                  {t('screens.personDialog.nothingIsKnownAboutThemAnd')}
+                  {t("screens.personDialog.nothingIsKnownAboutThemAnd")}
                 </p>
               ) : null}
 
               {credits.films.length === 0 ? null : (
                 <DialogSection>
-                  <Rail title={t('common.films')} cards="poster" look="title">
+                  <Rail title={t("common.films")} cards="poster" look="title">
                     {credits.films.map((media) => (
                       <RailCard
                         key={media.id}
@@ -298,7 +298,7 @@ const PersonDialog = ({
 
               {credits.shows.length === 0 ? null : (
                 <DialogSection>
-                  <Rail title={t('common.programmes')} cards="poster" look="title">
+                  <Rail title={t("common.programmes")} cards="poster" look="title">
                     {credits.shows.map((media) => (
                       <RailCard
                         key={media.id}
@@ -318,7 +318,7 @@ const PersonDialog = ({
 
               {credits.episodes.length === 0 ? null : (
                 <DialogSection>
-                  <Rail title={t('common.episodes')} cards="wide" look="title">
+                  <Rail title={t("common.episodes")} cards="wide" look="title">
                     {credits.episodes.map((episode) => (
                       <SeasonMate
                         key={episode.id}
@@ -343,7 +343,7 @@ const PersonDialog = ({
                         <CatalogueTile
                           key={`${title.kind}:${title.id}`}
                           title={title}
-                          subtitle={title.year?.toString() ?? ''}
+                          subtitle={title.year?.toString() ?? ""}
                           onAsk={onAsk}
                         />
                       ))}
@@ -353,9 +353,9 @@ const PersonDialog = ({
               })}
 
               {timeline.length === 0 ? null : (
-                <DialogSection heading={t('common.timeline')}>
+                <DialogSection heading={t("common.timeline")}>
                   <SlidingList
-                    label={t('common.timeline')}
+                    label={t("common.timeline")}
                     items={timelineShown}
                     keyOf={(credit) => `${credit.kind}:${credit.id}`}
                     renderItem={(credit) => (
@@ -382,7 +382,7 @@ const PersonDialog = ({
                       }}
                       className="self-start"
                     >
-                      {t('common.showMore')}
+                      {t("common.showMore")}
                     </Button>
                   )}
                 </DialogSection>
@@ -395,6 +395,6 @@ const PersonDialog = ({
   );
 };
 
-PersonDialog.displayName = 'PersonDialog';
+PersonDialog.displayName = "PersonDialog";
 
 export { PersonDialog };

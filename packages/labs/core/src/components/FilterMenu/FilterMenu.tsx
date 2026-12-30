@@ -1,13 +1,13 @@
-import { Filter } from '@keyline-icons/react';
-import { Fragment } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownCheckboxItem } from '@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
-import { chooseFilter } from './chooseFilter';
-import type { FilterMenuProps } from './FilterMenu.types';
+import { Filter } from "@keyline-icons/react";
+import { Fragment } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownCheckboxItem } from "@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
+import { chooseFilter } from "./chooseFilter";
+import type { FilterMenuProps } from "./FilterMenu.types";
 
 /**
  * A button that opens a menu of filters in named groups, each ticked or unticked as it is pressed
@@ -31,12 +31,12 @@ const FilterMenu = ({
   groups,
   selected,
   onChange,
-  filtersLabel = 'Filters',
-  clearLabel = 'Clear filters',
+  filtersLabel = "Filters",
+  clearLabel = "Clear filters",
   countLabel = (count) => `${count.toString()} on`,
   showsWords = false,
-  size = 'sm',
-  variant = 'ghost',
+  size = "sm",
+  variant = "ghost",
   shape,
 }: FilterMenuProps) => (
   <Button
@@ -50,9 +50,9 @@ const FilterMenu = ({
     countLabel={countLabel(selected.size)}
     {...(showsWords
       ? {
-          'aria-label': [label, selected.size > 0 ? countLabel(selected.size) : null]
+          "aria-label": [label, selected.size > 0 ? countLabel(selected.size) : null]
             .filter((part) => part !== null)
-            .join(', '),
+            .join(", "),
         }
       : {})}
   >
@@ -91,6 +91,6 @@ const FilterMenu = ({
     </ButtonMenu>
   </Button>
 );
-FilterMenu.displayName = 'FilterMenu';
+FilterMenu.displayName = "FilterMenu";
 
 export { FilterMenu };

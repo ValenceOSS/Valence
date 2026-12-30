@@ -1,17 +1,17 @@
-import { bodyLimit } from 'hono/body-limit';
-import { createMiddleware } from 'hono/factory';
-import type { Context } from 'hono';
-import { refuse } from '@ValenceI18n/refuse';
-import { isPublicRoute } from '@ValenceServer/auth/isPublicRoute';
-import { SMALL_BODY_BYTES } from '@ValenceServer/api/SMALL_BODY_BYTES';
-import { MOST_FILE_BYTES } from '@ValenceServer/api/MOST_FILE_BYTES';
+import { bodyLimit } from "hono/body-limit";
+import { createMiddleware } from "hono/factory";
+import type { Context } from "hono";
+import { refuse } from "@ValenceI18n/refuse";
+import { isPublicRoute } from "@ValenceServer/auth/isPublicRoute";
+import { SMALL_BODY_BYTES } from "@ValenceServer/api/SMALL_BODY_BYTES";
+import { MOST_FILE_BYTES } from "@ValenceServer/api/MOST_FILE_BYTES";
 
 const STREAMED_TO_DISK = /^\/api\/libraries\/[^/]+\/uploads(\/|$)/u;
 
 const READ_AS_TEXT = /^\s*(application\/([\w.-]+\+)?(json|x-www-form-urlencoded)|text\/)/iu;
 
 const tooLarge = (context: Context) =>
-  context.json(refuse('error.common.thatRequestIsTooLarge'), 413);
+  context.json(refuse("error.common.thatRequestIsTooLarge"), 413);
 
 /**
  * Builds the guard that stops a request body growing past what anything here would read, counted as
@@ -38,8 +38,8 @@ const createBodyLimit = () => {
       return undefined;
     }
 
-    const type = context.req.header('content-type') ?? '';
-    const isAFile = type.trim() !== '' && !READ_AS_TEXT.test(type);
+    const type = context.req.header("content-type") ?? "";
+    const isAFile = type.trim() !== "" && !READ_AS_TEXT.test(type);
 
     return isPublicRoute(method, path, true) || !isAFile
       ? small(context, next)

@@ -1,6 +1,6 @@
-import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { drawUnreadBadge } from './drawUnreadBadge';
-import type { UnreadBadgeCanvas } from './drawUnreadBadge';
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import { drawUnreadBadge } from "./drawUnreadBadge";
+import type { UnreadBadgeCanvas } from "./drawUnreadBadge";
 
 /**
  * A canvas pen that remembers what it was asked to write.
@@ -8,16 +8,16 @@ import type { UnreadBadgeCanvas } from './drawUnreadBadge';
  * @returns The pen.
  */
 const aPen = () => {
-  const textAlign: CanvasTextAlign = 'start';
-  const textBaseline: CanvasTextBaseline = 'alphabetic';
+  const textAlign: CanvasTextAlign = "start";
+  const textBaseline: CanvasTextBaseline = "alphabetic";
   const pen = {
     arc: vi.fn(),
     beginPath: vi.fn(),
     fill: vi.fn(),
     fillText: vi.fn(),
     measureText: vi.fn(() => ({ actualBoundingBoxAscent: 14, actualBoundingBoxDescent: 0 })),
-    font: '',
-    fillStyle: '',
+    font: "",
+    fillStyle: "",
     textAlign,
     textBaseline,
   };
@@ -35,29 +35,29 @@ const aCanvas = (pen: ReturnType<typeof aPen> | null): UnreadBadgeCanvas => ({
   width: 0,
   height: 0,
   getContext: () => pen,
-  toDataURL: () => 'data:image/png;base64,AAAA',
+  toDataURL: () => "data:image/png;base64,AAAA",
 });
 
 beforeAll(() => {
-  Object.defineProperty(document, 'fonts', {
+  Object.defineProperty(document, "fonts", {
     value: { load: () => Promise.resolve([]) },
     configurable: true,
   });
 });
 
-describe('drawUnreadBadge', () => {
-  it('draws nothing when nothing is unread', async () => {
+describe("drawUnreadBadge", () => {
+  it("draws nothing when nothing is unread", async () => {
     await expect(drawUnreadBadge(0)).resolves.toBeNull();
   });
 
-  it('writes the count centred by the height of its digits', async () => {
+  it("writes the count centred by the height of its digits", async () => {
     const pen = aPen();
 
-    await expect(drawUnreadBadge(4, aCanvas(pen))).resolves.toBe('data:image/png;base64,AAAA');
-    expect(pen.fillText).toHaveBeenCalledWith('4', 16, 23);
+    await expect(drawUnreadBadge(4, aCanvas(pen))).resolves.toBe("data:image/png;base64,AAAA");
+    expect(pen.fillText).toHaveBeenCalledWith("4", 16, 23);
   });
 
-  it('draws the circle in red, as the unread counts of other apps are', async () => {
+  it("draws the circle in red, as the unread counts of other apps are", async () => {
     const pen = aPen();
     const filled: string[] = [];
 
@@ -67,18 +67,18 @@ describe('drawUnreadBadge', () => {
 
     await drawUnreadBadge(2, aCanvas(pen));
 
-    expect(filled).toEqual(['rgb(218, 48, 54)']);
+    expect(filled).toEqual(["rgb(218, 48, 54)"]);
   });
 
-  it('writes counts past nine as 9+', async () => {
+  it("writes counts past nine as 9+", async () => {
     const pen = aPen();
 
     await drawUnreadBadge(12, aCanvas(pen));
 
-    expect(pen.fillText.mock.calls[0]?.[0]).toBe('9+');
+    expect(pen.fillText.mock.calls[0]?.[0]).toBe("9+");
   });
 
-  it('gives up where the canvas cannot draw', async () => {
+  it("gives up where the canvas cannot draw", async () => {
     await expect(drawUnreadBadge(4, aCanvas(null))).resolves.toBeNull();
   });
 });

@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes } from "node:crypto";
 
 type JellyfinPlay = {
   sessionId: string;
@@ -30,7 +30,7 @@ const createJellyfinPlays = () => {
         }
       }
 
-      const id = randomBytes(16).toString('hex');
+      const id = randomBytes(16).toString("hex");
 
       held.set(id, play);
 

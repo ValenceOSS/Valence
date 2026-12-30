@@ -1,30 +1,30 @@
-import { useRef } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import arrowCurl from '@ValenceDoodles/arrow-curl.svg';
-import arrowDown from '@ValenceDoodles/arrow-down.svg';
-import circle from '@ValenceDoodles/circle.svg';
-import rays from '@ValenceDoodles/rays.svg';
-import sparks from '@ValenceDoodles/sparks.svg';
-import underline from '@ValenceDoodles/underline.svg';
-import { cn } from '@ValenceUI/cn';
-import { useReached } from '@ValenceUI/useReached';
-import type { DoodleName, DoodleProps } from './Doodle.types';
+import { useRef } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import arrowCurl from "@ValenceDoodles/arrow-curl.svg";
+import arrowDown from "@ValenceDoodles/arrow-down.svg";
+import circle from "@ValenceDoodles/circle.svg";
+import rays from "@ValenceDoodles/rays.svg";
+import sparks from "@ValenceDoodles/sparks.svg";
+import underline from "@ValenceDoodles/underline.svg";
+import { cn } from "@ValenceUI/cn";
+import { useReached } from "@ValenceUI/useReached";
+import type { DoodleName, DoodleProps } from "./Doodle.types";
 
 const MARKS: Readonly<Record<DoodleName, { file: string; sweep: string }>> = {
   arrowCurl: {
     file: arrowCurl,
-    sweep: 'linear-gradient(to right, black var(--drawn), transparent 0)',
+    sweep: "linear-gradient(to right, black var(--drawn), transparent 0)",
   },
   arrowDown: {
     file: arrowDown,
-    sweep: 'linear-gradient(to bottom, black var(--drawn), transparent 0)',
+    sweep: "linear-gradient(to bottom, black var(--drawn), transparent 0)",
   },
-  circle: { file: circle, sweep: 'conic-gradient(from 20deg, black var(--drawn), transparent 0)' },
-  rays: { file: rays, sweep: 'linear-gradient(to top right, black var(--drawn), transparent 0)' },
-  sparks: { file: sparks, sweep: 'linear-gradient(to right, black var(--drawn), transparent 0)' },
+  circle: { file: circle, sweep: "conic-gradient(from 20deg, black var(--drawn), transparent 0)" },
+  rays: { file: rays, sweep: "linear-gradient(to top right, black var(--drawn), transparent 0)" },
+  sparks: { file: sparks, sweep: "linear-gradient(to right, black var(--drawn), transparent 0)" },
   underline: {
     file: underline,
-    sweep: 'linear-gradient(to right, black var(--drawn), transparent 0)',
+    sweep: "linear-gradient(to right, black var(--drawn), transparent 0)",
   },
 };
 
@@ -57,24 +57,24 @@ const Doodle = ({ of, delay = 0, isShown = true, className }: DoodleProps) => {
     <motion.span
       ref={held}
       aria-hidden
-      className={cn('pointer-events-none block bg-current', className)}
-      initial={{ '--drawn': isStill ? '100%' : '0%' }}
-      animate={{ '--drawn': isStill || (isSeen && isShown) ? '100%' : '0%' }}
+      className={cn("pointer-events-none block bg-current", className)}
+      initial={{ "--drawn": isStill ? "100%" : "0%" }}
+      animate={{ "--drawn": isStill || (isSeen && isShown) ? "100%" : "0%" }}
       transition={{ duration: isStill ? 0 : DRAWS_FOR_SECONDS, delay, ease: [0.65, 0, 0.35, 1] }}
       style={{
         maskImage: masks,
         WebkitMaskImage: masks,
-        maskSize: '100% 100%',
-        WebkitMaskSize: '100% 100%',
-        maskRepeat: 'no-repeat',
-        WebkitMaskRepeat: 'no-repeat',
-        maskComposite: 'intersect',
-        WebkitMaskComposite: 'source-in',
+        maskSize: "100% 100%",
+        WebkitMaskSize: "100% 100%",
+        maskRepeat: "no-repeat",
+        WebkitMaskRepeat: "no-repeat",
+        maskComposite: "intersect",
+        WebkitMaskComposite: "source-in",
       }}
     />
   );
 };
 
-Doodle.displayName = 'Doodle';
+Doodle.displayName = "Doodle";
 
 export { Doodle };

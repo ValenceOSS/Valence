@@ -1,4 +1,4 @@
-const WHOLE = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
+const WHOLE = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 });
 
 /**
  * Writes a count with its thousands grouped, the same way on the server as in the browser.

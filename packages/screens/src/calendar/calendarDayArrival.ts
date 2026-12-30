@@ -1,5 +1,5 @@
-import { bounceSpring } from '@ValenceLabs/core/animations/bounceSpring';
-import type { MotionProps } from 'motion/react';
+import { bounceSpring } from "@ValenceLabs/core/animations/bounceSpring";
+import type { MotionProps } from "motion/react";
 
 const REST = { opacity: 1, y: 0, scale: 1 };
 
@@ -15,7 +15,7 @@ const REST = { opacity: 1, y: 0, scale: 1 };
 const calendarDayArrival = (
   delay: number,
   isStill: boolean,
-): Pick<MotionProps, 'initial' | 'animate' | 'transition'> =>
+): Pick<MotionProps, "initial" | "animate" | "transition"> =>
   isStill
     ? { initial: false as const, animate: REST }
     : {

@@ -1,5 +1,5 @@
-import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
-import { riseVariants } from '@ValenceLabs/core/animations/riseVariants';
+import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
+import { riseVariants } from "@ValenceLabs/core/animations/riseVariants";
 
 /**
  * Picks how something arrives: rising into place, or only fading for somebody who asked for less

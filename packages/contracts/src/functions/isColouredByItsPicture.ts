@@ -1,4 +1,4 @@
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**
  * Whether a profile's colour is worked out from its picture rather than chosen: an uploaded
@@ -8,7 +8,7 @@ import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
  * @param avatar - What the profile is drawn with.
  * @returns Whether its colour comes from its picture.
  */
-const isColouredByItsPicture = (avatar: ViewerProfile['avatar']): boolean =>
-  avatar.kind === 'photo' && !avatar.isVideo;
+const isColouredByItsPicture = (avatar: ViewerProfile["avatar"]): boolean =>
+  avatar.kind === "photo" && !avatar.isVideo;
 
 export { isColouredByItsPicture };

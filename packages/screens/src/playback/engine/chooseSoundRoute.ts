@@ -1,5 +1,5 @@
-import { canEncodeAudio } from 'mediabunny';
-import type { InputAudioTrack } from 'mediabunny';
+import { canEncodeAudio } from "mediabunny";
+import type { InputAudioTrack } from "mediabunny";
 
 const SURROUND = 6;
 
@@ -12,10 +12,10 @@ const OPUS_STEREO_BITRATE = 192_000;
 const FLAC_TYPE = 'audio/mp4; codecs="flac"';
 
 type SoundRoute =
-  | { kind: 'carried'; parameter: string }
+  | { kind: "carried"; parameter: string }
   | {
-      kind: 'encoded';
-      codec: 'flac' | 'opus' | 'aac';
+      kind: "encoded";
+      codec: "flac" | "opus" | "aac";
       parameter: string;
       numberOfChannels: number;
       isReordered: boolean;
@@ -39,23 +39,23 @@ type SoundRoute =
  * @returns The route.
  */
 const chooseSoundRoute = async (
-  track: Pick<InputAudioTrack, 'getCodecParameterString' | 'getNumberOfChannels'>,
+  track: Pick<InputAudioTrack, "getCodecParameterString" | "getNumberOfChannels">,
   plays: (mimeType: string) => boolean,
-  aacOrder: 'wave' | 'aac' | null,
+  aacOrder: "wave" | "aac" | null,
 ): Promise<SoundRoute> => {
   const own = await track.getCodecParameterString();
 
   if (own !== null && plays(`audio/mp4; codecs="${own}"`)) {
-    return { kind: 'carried', parameter: own };
+    return { kind: "carried", parameter: own };
   }
 
   const channels = await track.getNumberOfChannels();
 
-  if (plays(FLAC_TYPE) && (await canEncodeAudio('flac', { numberOfChannels: channels }))) {
+  if (plays(FLAC_TYPE) && (await canEncodeAudio("flac", { numberOfChannels: channels }))) {
     return {
-      kind: 'encoded',
-      codec: 'flac',
-      parameter: 'flac',
+      kind: "encoded",
+      codec: "flac",
+      parameter: "flac",
       numberOfChannels: channels,
       isReordered: false,
       bitrate: null,
@@ -66,22 +66,22 @@ const chooseSoundRoute = async (
     channels === SURROUND &&
     aacOrder !== null &&
     plays('audio/mp4; codecs="mp4a.40.2"') &&
-    (await canEncodeAudio('aac', { numberOfChannels: SURROUND, sampleRate: SAMPLE_RATE }))
+    (await canEncodeAudio("aac", { numberOfChannels: SURROUND, sampleRate: SAMPLE_RATE }))
   ) {
     return {
-      kind: 'encoded',
-      codec: 'aac',
-      parameter: 'mp4a.40.2',
+      kind: "encoded",
+      codec: "aac",
+      parameter: "mp4a.40.2",
       numberOfChannels: SURROUND,
-      isReordered: aacOrder === 'aac',
+      isReordered: aacOrder === "aac",
       bitrate: AAC_SURROUND_BITRATE,
     };
   }
 
   return {
-    kind: 'encoded',
-    codec: 'opus',
-    parameter: 'opus',
+    kind: "encoded",
+    codec: "opus",
+    parameter: "opus",
     numberOfChannels: 2,
     isReordered: false,
     bitrate: OPUS_STEREO_BITRATE,

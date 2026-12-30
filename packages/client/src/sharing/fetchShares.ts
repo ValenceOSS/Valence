@@ -1,24 +1,24 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { z } from 'zod';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { z } from "zod";
 import {
   AdminShareListSchema,
   CreatedShareSchema,
   ShareEndingSchema,
   ShareListSchema,
-} from '@ValenceContracts/schemas/Share';
-import { MediaSummarySchema } from '@ValenceContracts/schemas/Library';
-import { BookSchema } from '@ValenceContracts/schemas/Book';
+} from "@ValenceContracts/schemas/Share";
+import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
+import { BookSchema } from "@ValenceContracts/schemas/Book";
 import type {
   AdminShare,
   CreatedShare,
   NewShare,
   Share,
   ShareEnding,
-} from '@ValenceContracts/schemas/Share';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/Share";
+import { t } from "@ValenceI18n/t";
 
 const OpenedShareSchema = z.object({
-  kind: z.enum(['item', 'series', 'book']),
+  kind: z.enum(["item", "series", "book"]),
   title: z.string(),
   items: z.array(MediaSummarySchema),
   book: BookSchema.nullable().default(null),
@@ -27,9 +27,9 @@ const OpenedShareSchema = z.object({
 type OpenedShare = z.infer<typeof OpenedShareSchema>;
 
 type ShareOutcome =
-  | { kind: 'opened'; share: OpenedShare }
-  | { kind: 'gone'; reason: string; ended: ShareEnding }
-  | { kind: 'unknown' };
+  | { kind: "opened"; share: OpenedShare }
+  | { kind: "gone"; reason: string; ended: ShareEnding }
+  | { kind: "unknown" };
 
 /**
  * Reads the links this account has handed out, with how far each has been used.
@@ -37,7 +37,7 @@ type ShareOutcome =
  * @returns The links, or none where the request failed.
  */
 const fetchShares = async (): Promise<Share[]> => {
-  return (await readFromServer('/api/shares', ShareListSchema)).shares;
+  return (await readFromServer("/api/shares", ShareListSchema)).shares;
 };
 
 /**
@@ -47,7 +47,7 @@ const fetchShares = async (): Promise<Share[]> => {
  * @returns The links, or none where the request failed or this account may not see them.
  */
 const fetchEverybodysShares = async (): Promise<AdminShare[]> => {
-  return (await readFromServer('/api/admin/shares', AdminShareListSchema)).shares;
+  return (await readFromServer("/api/admin/shares", AdminShareListSchema)).shares;
 };
 
 /**
@@ -58,10 +58,10 @@ const fetchEverybodysShares = async (): Promise<AdminShare[]> => {
  * @returns The link, or null where the server refused.
  */
 const createShare = async (asked: NewShare): Promise<CreatedShare | null> => {
-  const response = await fetch('/api/shares', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/shares", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(asked),
   }).catch(() => null);
 
@@ -85,8 +85,8 @@ const createShare = async (asked: NewShare): Promise<CreatedShare | null> => {
  */
 const revokeShare = async (shareId: string): Promise<boolean> => {
   const response = await fetch(`/api/shares/${shareId}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -101,8 +101,8 @@ const revokeShare = async (shareId: string): Promise<boolean> => {
  */
 const revokeAnybodysShare = async (shareId: string): Promise<boolean> => {
   const response = await fetch(`/api/admin/shares/${shareId}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -119,8 +119,8 @@ const revokeAnybodysShare = async (shareId: string): Promise<boolean> => {
 const openShare = async (token: string): Promise<ShareOutcome> => {
   try {
     const response = await fetch(`/api/share/${encodeURIComponent(token)}`, {
-      credentials: 'same-origin',
-      headers: { accept: 'application/json' },
+      credentials: "same-origin",
+      headers: { accept: "application/json" },
     });
 
     if (response.status === 410) {
@@ -129,19 +129,19 @@ const openShare = async (token: string): Promise<ShareOutcome> => {
         .safeParse(await response.json());
 
       return {
-        kind: 'gone',
-        reason: said.success ? said.data.error : t('common.thisLinkNoLongerWorks'),
-        ended: said.success ? said.data.ended : 'withdrawn',
+        kind: "gone",
+        reason: said.success ? said.data.error : t("common.thisLinkNoLongerWorks"),
+        ended: said.success ? said.data.ended : "withdrawn",
       };
     }
 
     if (!response.ok) {
-      return { kind: 'unknown' };
+      return { kind: "unknown" };
     }
 
-    return { kind: 'opened', share: OpenedShareSchema.parse(await response.json()) };
+    return { kind: "opened", share: OpenedShareSchema.parse(await response.json()) };
   } catch {
-    return { kind: 'unknown' };
+    return { kind: "unknown" };
   }
 };
 

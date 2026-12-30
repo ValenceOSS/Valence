@@ -1,40 +1,40 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { Check, CircleCheck } from '@keyline-icons/react-native';
-import { CircleCheck as CircleCheckFilled, Info } from '@keyline-icons/react-native/fill';
-import { memo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { ASplitButton } from '@ValenceMobile/components/ASplitButton/ASplitButton';
-import { HowFar } from '@ValenceMobile/components/HowFar/HowFar';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { EPISODE_STILL } from '@ValenceMobile/components/AShow/components/EPISODE_STILL';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AnEpisodeProps } from './AnEpisode.types';
-import { t } from '@ValenceI18n/t';
-import { numberedEpisodeTitle } from '@ValenceCore/functions/numberedEpisodeTitle';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { Check, CircleCheck } from "@keyline-icons/react-native";
+import { CircleCheck as CircleCheckFilled, Info } from "@keyline-icons/react-native/fill";
+import { memo, useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { ASplitButton } from "@ValenceMobile/components/ASplitButton/ASplitButton";
+import { HowFar } from "@ValenceMobile/components/HowFar/HowFar";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { EPISODE_STILL } from "@ValenceMobile/components/AShow/components/EPISODE_STILL";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { AnEpisodeProps } from "./AnEpisode.types";
+import { t } from "@ValenceI18n/t";
+import { numberedEpisodeTitle } from "@ValenceCore/functions/numberedEpisodeTitle";
 
 const styles = StyleSheet.create({
   facts: { flex: 1, gap: 4 },
-  howFar: { bottom: 0, left: 0, position: 'absolute', right: 0 },
-  picture: { height: '100%', width: '100%' },
+  howFar: { bottom: 0, left: 0, position: "absolute", right: 0 },
+  picture: { height: "100%", width: "100%" },
   play: { flex: 1 },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 12 },
+  row: { alignItems: "center", flexDirection: "row", gap: 12, paddingVertical: 12 },
   seen: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 10,
     bottom: 6,
     height: 20,
-    justifyContent: 'center',
-    position: 'absolute',
+    justifyContent: "center",
+    position: "absolute",
     right: 6,
     width: 20,
   },
-  whole: { alignItems: 'center', flexDirection: 'row', gap: 10 },
+  whole: { alignItems: "center", flexDirection: "row", gap: 10 },
 });
 
 /**
@@ -74,8 +74,8 @@ const OneEpisode = ({
           tone="bare"
           label={
             resumeSeconds === null
-              ? t('common.playTitle', { title: episode.title })
-              : t('common.resumeTitleFromResumeSeconds', {
+              ? t("common.playTitle", { title: episode.title })
+              : t("common.resumeTitleFromResumeSeconds", {
                   title: episode.title,
                   resumeSeconds: formatDuration(resumeSeconds),
                 })
@@ -94,7 +94,7 @@ const OneEpisode = ({
               {!episode.hasBackdrop || isMissing ? null : (
                 <ARemotePicture
                   style={styles.picture}
-                  uri={onThisServer(artworkUrl(episode.id, 'backdrop', { size: 'small' }))}
+                  uri={onThisServer(artworkUrl(episode.id, "backdrop", { size: "small" }))}
                   onMissing={() => {
                     setIsMissing(true);
                   }}
@@ -103,10 +103,10 @@ const OneEpisode = ({
 
               {isThrough ? (
                 <View
-                  style={[styles.seen, { backgroundColor: withAlpha('#000000', 0.6) }]}
+                  style={[styles.seen, { backgroundColor: withAlpha("#000000", 0.6) }]}
                   accessible
                   accessibilityRole="image"
-                  accessibilityLabel={t('common.watched')}
+                  accessibilityLabel={t("common.watched")}
                 >
                   <Icon of={Check} size={12} colour="#ffffff" />
                 </View>
@@ -116,7 +116,7 @@ const OneEpisode = ({
                 <View style={styles.howFar}>
                   <HowFar
                     fraction={watched}
-                    label={t('common.howFarThroughTitle', { title: episode.title })}
+                    label={t("common.howFarThroughTitle", { title: episode.title })}
                   />
                 </View>
               ) : null}
@@ -133,13 +133,13 @@ const OneEpisode = ({
               <Words size="small" tone="muted">
                 {[
                   formatDuration(episode.durationSeconds),
-                  airs === '' ? null : airs,
+                  airs === "" ? null : airs,
                   resumeSeconds === null
                     ? null
-                    : t('common.durationIn', { duration: formatDuration(resumeSeconds) }),
+                    : t("common.durationIn", { duration: formatDuration(resumeSeconds) }),
                 ]
                   .filter((part) => part !== null)
-                  .join(' · ')}
+                  .join(" · ")}
               </Words>
             </View>
           </View>
@@ -154,8 +154,8 @@ const OneEpisode = ({
                 {
                   icon: isThrough ? CircleCheckFilled : CircleCheck,
                   label: isThrough
-                    ? t('common.markTitleAsUnwatched', { title: episode.title })
-                    : t('common.markTitleAsWatched', { title: episode.title }),
+                    ? t("common.markTitleAsUnwatched", { title: episode.title })
+                    : t("common.markTitleAsWatched", { title: episode.title }),
                   isChosen: isThrough,
                   onPress: () => {
                     onMarkWatched(episode, !isThrough);
@@ -164,7 +164,7 @@ const OneEpisode = ({
               ]),
           {
             icon: Info,
-            label: t('common.aboutTitle', { title: episode.title }),
+            label: t("common.aboutTitle", { title: episode.title }),
             onPress: () => {
               onLookAt(episode.id);
             },
@@ -177,6 +177,6 @@ const OneEpisode = ({
 
 const AnEpisode = memo(OneEpisode);
 
-AnEpisode.displayName = 'AnEpisode';
+AnEpisode.displayName = "AnEpisode";
 
 export { AnEpisode };

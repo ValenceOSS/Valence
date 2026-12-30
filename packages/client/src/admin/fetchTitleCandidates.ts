@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { TitleCandidatesSchema } from '@ValenceContracts/schemas/TitleList';
-import type { TitleCandidates } from '@ValenceContracts/schemas/TitleList';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { TitleCandidatesSchema } from "@ValenceContracts/schemas/TitleList";
+import type { TitleCandidates } from "@ValenceContracts/schemas/TitleList";
 
 /**
  * Finds what a title might be in the catalogue, for Fix match: by name a page at a time, or by a
@@ -13,7 +13,7 @@ import type { TitleCandidates } from '@ValenceContracts/schemas/TitleList';
  */
 const fetchTitleCandidates = async (
   query: string,
-  kind: 'tv' | 'movie',
+  kind: "tv" | "movie",
   page = 1,
 ): Promise<TitleCandidates | { problem: string }> => {
   const asked = `?${new URLSearchParams({ query, kind, page: page.toString() }).toString()}`;

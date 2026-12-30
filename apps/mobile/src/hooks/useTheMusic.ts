@@ -1,6 +1,6 @@
-import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import type { MusicPlayer, MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
+import { useThePhonesMusicPlayer } from "@ValenceMobile/hooks/useThePhonesMusicPlayer";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import type { MusicPlayer, MusicPlayerState } from "@ValenceClient/music/createMusicPlayer";
 
 /**
  * The phone's music player, and what it is doing now, kept current as it changes — but for how far

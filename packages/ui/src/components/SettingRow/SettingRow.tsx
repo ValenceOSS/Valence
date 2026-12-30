@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import type { SettingRowProps } from './SettingRow.types';
+import { cn } from "@ValenceUI/cn";
+import type { SettingRowProps } from "./SettingRow.types";
 
 /**
  * One setting, said in two lines and answered on the right: what it is, what it does to you if you
@@ -35,14 +35,14 @@ const SettingRow = ({
 }: SettingRowProps) => (
   <div
     data-slot="setting-row"
-    {...(isMarked ? { 'data-marked': 'true' } : {})}
+    {...(isMarked ? { "data-marked": "true" } : {})}
     className={cn(
-      'flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4',
-      'transition-colors duration-[var(--duration-fast)] ease-[var(--ease-soft)]',
-      'motion-reduce:transition-none',
+      "flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4",
+      "transition-colors duration-[var(--duration-fast)] ease-[var(--ease-soft)]",
+      "motion-reduce:transition-none",
       isMarked
-        ? 'relative z-10 -mx-3 rounded-lg bg-highlight/[0.07] px-3 ring-2 ring-highlight ring-inset'
-        : '',
+        ? "relative z-10 -mx-3 rounded-lg bg-highlight/[0.07] px-3 ring-2 ring-highlight ring-inset"
+        : "",
       className,
     )}
   >
@@ -71,6 +71,6 @@ const SettingRow = ({
   </div>
 );
 
-SettingRow.displayName = 'SettingRow';
+SettingRow.displayName = "SettingRow";
 
 export { SettingRow };

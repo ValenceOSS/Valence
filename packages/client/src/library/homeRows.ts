@@ -1,19 +1,19 @@
-import { collapseToShows } from '@ValenceCore/functions/collapseToShows';
-import { eachOnce } from '@ValenceClient/library/eachOnce';
-import { homeRow } from '@ValenceClient/library/homeRow';
-import { roundOrder } from '@ValenceCore/functions/roundOrder';
-import { titleKeyOf } from '@ValenceCore/functions/titleKeyOf';
-import { shelfTitle } from '@ValenceClient/library/shelfTitle';
-import type { HomeShelf } from '@ValenceContracts/schemas/HomeShelves';
-import { HOME_ROW_SIZE } from '@ValenceContracts/constants/HOME_ROW_SIZE';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { BecauseYouWatchedRow } from '@ValenceContracts/schemas/Likeness';
-import type { Season } from '@ValenceContracts/constants/SEASONS';
-import { SEASON_ROW_TITLES } from '@ValenceClient/library/SEASON_ROW_TITLES';
-import type { Rail, RailOpens } from '@ValenceClient/library/groupIntoRails';
-import { railOpensOf } from '@ValenceClient/library/railOpensOf';
-import { RESUMING } from '@ValenceClient/library/groupIntoRails';
-import { t } from '@ValenceI18n/t';
+import { collapseToShows } from "@ValenceCore/functions/collapseToShows";
+import { eachOnce } from "@ValenceClient/library/eachOnce";
+import { homeRow } from "@ValenceClient/library/homeRow";
+import { roundOrder } from "@ValenceCore/functions/roundOrder";
+import { titleKeyOf } from "@ValenceCore/functions/titleKeyOf";
+import { shelfTitle } from "@ValenceClient/library/shelfTitle";
+import type { HomeShelf } from "@ValenceContracts/schemas/HomeShelves";
+import { HOME_ROW_SIZE } from "@ValenceContracts/constants/HOME_ROW_SIZE";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { BecauseYouWatchedRow } from "@ValenceContracts/schemas/Likeness";
+import type { Season } from "@ValenceContracts/constants/SEASONS";
+import { SEASON_ROW_TITLES } from "@ValenceClient/library/SEASON_ROW_TITLES";
+import type { Rail, RailOpens } from "@ValenceClient/library/groupIntoRails";
+import { railOpensOf } from "@ValenceClient/library/railOpensOf";
+import { RESUMING } from "@ValenceClient/library/groupIntoRails";
+import { t } from "@ValenceI18n/t";
 
 type HomeRowsInput = {
   resuming: MediaSummary[];
@@ -114,7 +114,7 @@ const comeRoundAgain = (rows: readonly Rail[], count: number): Rail[] =>
 
         return drawn === undefined
           ? []
-          : [{ ...drawn, id: ['again', round.toString(), place.toString()].join(':') }];
+          : [{ ...drawn, id: ["again", round.toString(), place.toString()].join(":") }];
       }).flat();
 
 /**
@@ -171,11 +171,11 @@ const homeRows = ({
   ]);
 
   return [
-    ...homeRow(RESUMING, t('common.continueWatching'), resuming, false, 1).map((rail) => ({
+    ...homeRow(RESUMING, t("common.continueWatching"), resuming, false, 1).map((rail) => ({
       ...rail,
       standsForShows: true,
     })),
-    ...homeRow('recent', t('common.recentlyAdded'), recent, true, 1),
+    ...homeRow("recent", t("common.recentlyAdded"), recent, true, 1),
     ...(seasonal === null
       ? []
       : leadingTo(
@@ -184,17 +184,17 @@ const homeRows = ({
             t(SEASON_ROW_TITLES[seasonal.season]),
             seasonal.items,
           ),
-          { section: 'films', filters: `occasion:${seasonal.season}` },
+          { section: "films", filters: `occasion:${seasonal.season}` },
         )),
-    ...homeRow('picked', t('client.library.homeRows.pickedForYou'), picked),
+    ...homeRow("picked", t("client.library.homeRows.pickedForYou"), picked),
     ...because.flatMap(({ watched, items }) =>
       homeRow(
         `because:${watched.seriesId ?? watched.mediaId}`,
-        t('client.library.homeRows.becauseYouWatchedTitle', { title: watched.title }),
+        t("client.library.homeRows.becauseYouWatchedTitle", { title: watched.title }),
         items,
       ),
     ),
-    ...homeRow('acclaimed', t('client.library.homeRows.criticallyAcclaimed'), acclaimed),
+    ...homeRow("acclaimed", t("client.library.homeRows.criticallyAcclaimed"), acclaimed),
     ...fromPlugins.flatMap(({ id, title, items }) => homeRow(id, title, items, true, 1)),
     ...categories,
     ...comeRoundAgain(categories, again),

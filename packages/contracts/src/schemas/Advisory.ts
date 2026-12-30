@@ -1,13 +1,13 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const ADVISORIES = [
-  'violence',
-  'language',
-  'sex',
-  'nudity',
-  'drugs',
-  'frightening',
-  'discrimination',
+  "violence",
+  "language",
+  "sex",
+  "nudity",
+  "drugs",
+  "frightening",
+  "discrimination",
 ] as const;
 
 const AdvisorySchema = z.enum(ADVISORIES);

@@ -1,4 +1,4 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
 /**
  * The header that says which device a download request came from, so the server can have that
@@ -7,7 +7,7 @@ import { platformInUse } from '@ValenceClient/platform/installPlatform';
  * @returns The header.
  */
 const fromThisDevice = (): Record<string, string> => ({
-  'x-valence-client': platformInUse().thisClientId(),
+  "x-valence-client": platformInUse().thisClientId(),
 });
 
 export { fromThisDevice };

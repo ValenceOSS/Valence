@@ -1,5 +1,5 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ShowDetail } from '@ValenceContracts/schemas/Show';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ShowDetail } from "@ValenceContracts/schemas/Show";
 
 /**
  * A programme's first episode: the first of its earliest numbered season, leaving specials aside

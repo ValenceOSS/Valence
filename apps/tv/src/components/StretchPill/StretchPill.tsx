@@ -1,5 +1,5 @@
-import { Animated, StyleSheet } from 'react-native';
-import type { StretchPillProps } from './StretchPill.types';
+import { Animated, StyleSheet } from "react-native";
+import type { StretchPillProps } from "./StretchPill.types";
 
 const MIDDLE = 100;
 
@@ -57,10 +57,10 @@ const StretchPill = ({ x, width, height, colour }: StretchPillProps) => {
   );
 };
 
-StretchPill.displayName = 'StretchPill';
+StretchPill.displayName = "StretchPill";
 
 const styles = StyleSheet.create({
-  part: { position: 'absolute', top: 0, left: 0 },
+  part: { position: "absolute", top: 0, left: 0 },
 });
 
 export { StretchPill };

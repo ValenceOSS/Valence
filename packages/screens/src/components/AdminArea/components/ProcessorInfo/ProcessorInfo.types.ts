@@ -1,4 +1,4 @@
-import type { Hardware } from '@ValenceContracts/schemas/Hardware';
+import type { Hardware } from "@ValenceContracts/schemas/Hardware";
 
 type ProcessorInfoProps = {
   hardware: Hardware;

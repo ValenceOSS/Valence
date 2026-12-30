@@ -1,5 +1,5 @@
-import type { MediaOrigin } from '@ValenceContracts/schemas/MediaOrigin';
-import type { EntryDescription, ListedEntry } from '@ValenceServer/files/describeLibraryEntries';
+import type { MediaOrigin } from "@ValenceContracts/schemas/MediaOrigin";
+import type { EntryDescription, ListedEntry } from "@ValenceServer/files/describeLibraryEntries";
 
 /**
  * Adds to what a listing says of each entry where each file Valence holds came from, and whether

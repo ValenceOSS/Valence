@@ -1,13 +1,13 @@
-import { render, renderHook, userEvent, waitFor } from '@testing-library/react-native';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
-import { useTrackRows } from './useTrackRows';
-import type { ATrackListMissingSong } from './ATrackList.types';
+import { render, renderHook, userEvent, waitFor } from "@testing-library/react-native";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
+import { useTrackRows } from "./useTrackRows";
+import type { ATrackListMissingSong } from "./ATrackList.types";
 
-const SOURCE = { kind: 'playlist' as const, id: 'mine', name: 'Mine' };
+const SOURCE = { kind: "playlist" as const, id: "mine", name: "Mine" };
 
 /**
  * A song the library does not have yet.
@@ -20,7 +20,7 @@ const aMissingSong = (key: string, before: number): ATrackListMissingSong => ({
   key,
   before,
   title: `Missing ${key}`,
-  artist: 'Mara Quill',
+  artist: "Mara Quill",
   coverUrl: null,
 });
 
@@ -28,8 +28,8 @@ beforeEach(() => {
   installPlatform(aFakePlatform());
 });
 
-describe('useTrackRows', () => {
-  it('lays each missing song in its place before the track it comes before', async () => {
+describe("useTrackRows", () => {
+  it("lays each missing song in its place before the track it comes before", async () => {
     const laid = await renderHook(
       () =>
         useTrackRows({
@@ -37,7 +37,7 @@ describe('useTrackRows', () => {
           source: SOURCE,
           onAlbum: jest.fn(),
           onArtist: jest.fn(),
-          missing: [aMissingSong('first', 0), aMissingSong('second', 1), aMissingSong('last', 9)],
+          missing: [aMissingSong("first", 0), aMissingSong("second", 1), aMissingSong("last", 9)],
         }),
       { wrapper: CacheScope },
     );
@@ -45,15 +45,15 @@ describe('useTrackRows', () => {
 
     expect(rows.count).toBe(5);
     expect(Array.from({ length: rows.count }, (_, at) => rows.keyOf(at))).toEqual([
-      'first',
+      "first",
       `${aTrack(1).id}:0`,
-      'second',
+      "second",
       `${aTrack(2).id}:1`,
-      'last',
+      "last",
     ]);
   });
 
-  it('draws a row that plays the list from its track', async () => {
+  it("draws a row that plays the list from its track", async () => {
     const laid = await renderHook(
       () =>
         useTrackRows({
@@ -66,7 +66,7 @@ describe('useTrackRows', () => {
     );
     const drawn = await render(<>{laid.result.current.draw(1)}</>, { wrapper: CacheScope });
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Play Track 2' }));
+    await userEvent.press(drawn.getByRole("button", { name: "Play Track 2" }));
 
     await waitFor(() => {
       expect(thePhonesMusicPlayer().read().current?.id).toBe(aTrack(2).id);

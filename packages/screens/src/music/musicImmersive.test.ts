@@ -1,17 +1,17 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
-import { setMusicImmersive, useMusicImmersive } from './musicImmersive';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
+import { setMusicImmersive, useMusicImmersive } from "./musicImmersive";
 
 afterEach(() => {
   setMusicImmersive(false);
 });
 
-describe('musicImmersive', () => {
-  it('is closed to begin with', () => {
+describe("musicImmersive", () => {
+  it("is closed to begin with", () => {
     expect(renderHook(() => useMusicImmersive()).result.current).toBe(false);
   });
 
-  it('opens and closes wherever it is read', () => {
+  it("opens and closes wherever it is read", () => {
     const { result } = renderHook(() => useMusicImmersive());
 
     act(() => {

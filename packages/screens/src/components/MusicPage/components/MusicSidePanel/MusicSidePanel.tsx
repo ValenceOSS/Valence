@@ -1,29 +1,29 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { setMusicPanel } from '@ValenceScreens/music/musicPanel';
-import { DevicesPanel } from '@ValenceScreens/components/MusicPage/components/DevicesPanel/DevicesPanel';
-import { ListeningPartyPanel } from '@ValenceScreens/components/MusicPage/components/ListeningPartyPanel/ListeningPartyPanel';
-import { LyricsPanel } from '@ValenceScreens/components/MusicPage/components/LyricsPanel/LyricsPanel';
-import { QueuePanel } from '@ValenceScreens/components/MusicPage/components/QueuePanel/QueuePanel';
-import type { MusicPanel } from '@ValenceScreens/music/musicPanel';
-import type { MusicSidePanelProps } from './MusicSidePanel.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { X as XIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { setMusicPanel } from "@ValenceScreens/music/musicPanel";
+import { DevicesPanel } from "@ValenceScreens/components/MusicPage/components/DevicesPanel/DevicesPanel";
+import { ListeningPartyPanel } from "@ValenceScreens/components/MusicPage/components/ListeningPartyPanel/ListeningPartyPanel";
+import { LyricsPanel } from "@ValenceScreens/components/MusicPage/components/LyricsPanel/LyricsPanel";
+import { QueuePanel } from "@ValenceScreens/components/MusicPage/components/QueuePanel/QueuePanel";
+import type { MusicPanel } from "@ValenceScreens/music/musicPanel";
+import type { MusicSidePanelProps } from "./MusicSidePanel.types";
+import { t } from "@ValenceI18n/t";
 
-const OPEN_WIDTH = '22.5rem';
+const OPEN_WIDTH = "22.5rem";
 
-const FOLDED_WIDTH = '0rem';
+const FOLDED_WIDTH = "0rem";
 
 const MOVING = { duration: 0.32, ease: [0.32, 0.72, 0, 1] } as const;
 
 const STILL = { duration: 0 } as const;
 
 const TABS = [
-  { id: 'lyrics', label: t('common.lyrics') },
-  { id: 'queue', label: t('common.queue') },
-  { id: 'devices', label: t('common.playOnAnotherDevice') },
-  { id: 'party', label: t('common.listeningParty') },
+  { id: "lyrics", label: t("common.lyrics") },
+  { id: "queue", label: t("common.queue") },
+  { id: "devices", label: t("common.playOnAnotherDevice") },
+  { id: "party", label: t("common.listeningParty") },
 ] as const;
 
 /**
@@ -37,12 +37,12 @@ const TABS = [
 const MusicSidePanel = ({ panel }: MusicSidePanelProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const isStill = prefersReducedMotion === true;
-  const [last, setLast] = useState<Exclude<MusicPanel, null>>(panel ?? 'lyrics');
+  const [last, setLast] = useState<Exclude<MusicPanel, null>>(panel ?? "lyrics");
   const [hasFolded, setHasFolded] = useState(panel === null);
   const isMovingRef = useRef(false);
   const shown = panel ?? last;
   const isOpen = panel !== null;
-  const title = TABS.find(({ id }) => id === shown)?.label ?? '';
+  const title = TABS.find(({ id }) => id === shown)?.label ?? "";
 
   useEffect(() => {
     if (panel === null) {
@@ -59,7 +59,7 @@ const MusicSidePanel = ({ panel }: MusicSidePanelProps) => {
 
   return (
     <motion.aside
-      aria-label={isOpen ? title : t('common.music')}
+      aria-label={isOpen ? title : t("common.music")}
       initial={false}
       animate={{ width: isOpen ? OPEN_WIDTH : FOLDED_WIDTH }}
       transition={isStill ? STILL : MOVING}
@@ -87,7 +87,7 @@ const MusicSidePanel = ({ panel }: MusicSidePanelProps) => {
               variant="ghost"
               size="sm"
               icon={XIcon}
-              label={t('screens.musicPage.closePANELTITLES', {
+              label={t("screens.musicPage.closePANELTITLES", {
                 PANEL_TITLES: title.toLowerCase(),
               })}
               onClick={() => {
@@ -97,11 +97,11 @@ const MusicSidePanel = ({ panel }: MusicSidePanelProps) => {
           </div>
 
           <div className="min-h-0 [scrollbar-width:thin] flex-1 overflow-y-auto overscroll-contain px-3 pb-6">
-            {shown === 'queue' ? (
+            {shown === "queue" ? (
               <QueuePanel />
-            ) : shown === 'lyrics' ? (
+            ) : shown === "lyrics" ? (
               <LyricsPanel />
-            ) : shown === 'devices' ? (
+            ) : shown === "devices" ? (
               <DevicesPanel />
             ) : (
               <ListeningPartyPanel />
@@ -113,6 +113,6 @@ const MusicSidePanel = ({ panel }: MusicSidePanelProps) => {
   );
 };
 
-MusicSidePanel.displayName = 'MusicSidePanel';
+MusicSidePanel.displayName = "MusicSidePanel";
 
 export { MusicSidePanel };

@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import type { InfoRowProps } from './InfoRow.types';
+import { cn } from "@ValenceUI/cn";
+import type { InfoRowProps } from "./InfoRow.types";
 
 /**
  * One fact in an information card: what it is, quietly at the start, and its value at the far end,
@@ -14,7 +14,7 @@ const InfoRow = ({ label, keyClassName, children }: InfoRowProps) => (
   <span className="flex min-h-7 items-center justify-between gap-6 rounded-md px-2.5 py-1 font-medium">
     <span className="flex shrink-0 items-center gap-2 text-text-muted">
       {keyClassName === undefined ? null : (
-        <span aria-hidden className={cn('h-0.5 w-3 rounded-full bg-current', keyClassName)} />
+        <span aria-hidden className={cn("h-0.5 w-3 rounded-full bg-current", keyClassName)} />
       )}
       {label}
     </span>
@@ -22,6 +22,6 @@ const InfoRow = ({ label, keyClassName, children }: InfoRowProps) => (
   </span>
 );
 
-InfoRow.displayName = 'InfoRow';
+InfoRow.displayName = "InfoRow";
 
 export { InfoRow };

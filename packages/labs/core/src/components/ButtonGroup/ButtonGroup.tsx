@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import type { ButtonVariant } from '@ValenceLabs/core/components/Button/Button.types';
-import { buttonGroupStyles } from '@ValenceLabs/core/components/Button/buttonGroupStyles';
+import type { ReactNode } from "react";
+import type { ButtonVariant } from "@ValenceLabs/core/components/Button/Button.types";
+import { buttonGroupStyles } from "@ValenceLabs/core/components/Button/buttonGroupStyles";
 
 type ButtonGroupProps = { label: string; variant?: ButtonVariant | undefined; children: ReactNode };
 
@@ -9,6 +9,6 @@ const ButtonGroup = ({ label, variant, children }: ButtonGroupProps) => (
     {children}
   </div>
 );
-ButtonGroup.displayName = 'ButtonGroup';
+ButtonGroup.displayName = "ButtonGroup";
 
 export { ButtonGroup };

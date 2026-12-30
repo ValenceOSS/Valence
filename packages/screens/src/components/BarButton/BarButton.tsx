@@ -1,8 +1,8 @@
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { BarButtonProps } from './BarButton.types';
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { BarButtonProps } from "./BarButton.types";
 
 /**
  * Draws one of the round controls along a listening bar, lit while the thing it stands for is on.
@@ -37,14 +37,14 @@ const BarButton = ({
 
   return (
     <Button
-      variant={isLit ? 'ghost' : 'subtle'}
+      variant={isLit ? "ghost" : "subtle"}
       size="sm"
       shape="pill"
       aria-label={label}
       tooltip={false}
       pressed={isLit}
       disabled={isDisabled}
-      className={cn('relative aspect-square px-0', className)}
+      className={cn("relative aspect-square px-0", className)}
       onClick={onClick}
     >
       {glyph === undefined ? (
@@ -65,7 +65,7 @@ const BarButton = ({
             initial={isStill ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
             animate={isStill ? { opacity: 1 } : { opacity: 1, scale: 1 }}
             exit={isStill ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
-            transition={{ type: 'spring', duration: 0.3, bounce: 0.2 }}
+            transition={{ type: "spring", duration: 0.3, bounce: 0.2 }}
           >
             <Icon of={badge} size={Math.round(iconSize / 2)} />
           </motion.span>
@@ -75,6 +75,6 @@ const BarButton = ({
   );
 };
 
-BarButton.displayName = 'BarButton';
+BarButton.displayName = "BarButton";
 
 export { BarButton };

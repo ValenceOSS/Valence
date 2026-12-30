@@ -1,12 +1,12 @@
-import { Plus as PlusIcon, X as XIcon } from '@keyline-icons/react/fill';
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { AddTriggerDialog } from '@ValenceScreens/components/AdminArea/components/AddTriggerDialog/AddTriggerDialog';
-import { describeTrigger } from '@ValenceClient/admin/describeTrigger';
-import { describeTriggerInZone } from '@ValenceClient/admin/describeTriggerInZone';
-import type { ScheduleTrigger } from '@ValenceClient/admin/fetchAdmin';
-import type { JobSchedulePageProps } from './JobSchedulePage.types';
-import { t } from '@ValenceI18n/t';
+import { Plus as PlusIcon, X as XIcon } from "@keyline-icons/react/fill";
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { AddTriggerDialog } from "@ValenceScreens/components/AdminArea/components/AddTriggerDialog/AddTriggerDialog";
+import { describeTrigger } from "@ValenceClient/admin/describeTrigger";
+import { describeTriggerInZone } from "@ValenceClient/admin/describeTriggerInZone";
+import type { ScheduleTrigger } from "@ValenceClient/admin/fetchAdmin";
+import type { JobSchedulePageProps } from "./JobSchedulePage.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What makes one job run on its own: the triggers set against it, a way to add another, and a way to
@@ -33,7 +33,7 @@ const JobSchedulePage = ({ triggers, onAdd, onRemove, timezone = null }: JobSche
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between gap-3">
           <h3 className="text-xs font-medium text-muted">
-            {t('screens.adminArea.jobSchedulePage.triggers')}
+            {t("screens.adminArea.jobSchedulePage.triggers")}
           </h3>
 
           <Button
@@ -44,15 +44,15 @@ const JobSchedulePage = ({ triggers, onAdd, onRemove, timezone = null }: JobSche
             }}
             icon={PlusIcon}
           >
-            {t('common.addTrigger')}
+            {t("common.addTrigger")}
           </Button>
         </div>
 
         {timezone === null ? null : (
           <p className="text-xs text-muted">
             {timezone === viewerZone
-              ? t('screens.adminArea.jobSchedulePage.timesAreTimezoneTheSameClock', { timezone })
-              : t('screens.adminArea.jobSchedulePage.timesAreTimezoneYouAreReading', {
+              ? t("screens.adminArea.jobSchedulePage.timesAreTimezoneTheSameClock", { timezone })
+              : t("screens.adminArea.jobSchedulePage.timesAreTimezoneYouAreReading", {
                   timezone,
                   viewerZone,
                 })}
@@ -61,7 +61,7 @@ const JobSchedulePage = ({ triggers, onAdd, onRemove, timezone = null }: JobSche
 
         {triggers.length === 0 ? (
           <p className="rounded-lg border border-line px-4 py-3 text-sm text-muted">
-            {t('screens.adminArea.jobSchedulePage.noTriggersThisOnlyRunsWhen')}
+            {t("screens.adminArea.jobSchedulePage.noTriggersThisOnlyRunsWhen")}
           </p>
         ) : (
           <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-lg border border-line">
@@ -89,7 +89,7 @@ const JobSchedulePage = ({ triggers, onAdd, onRemove, timezone = null }: JobSche
                   <Button
                     variant="ghost"
                     size="sm"
-                    aria-label={t('screens.adminArea.jobSchedulePage.removeTrigger', {
+                    aria-label={t("screens.adminArea.jobSchedulePage.removeTrigger", {
                       trigger: describeTrigger(entry.trigger),
                     })}
                     onClick={() => {
@@ -115,6 +115,6 @@ const JobSchedulePage = ({ triggers, onAdd, onRemove, timezone = null }: JobSche
   );
 };
 
-JobSchedulePage.displayName = 'JobSchedulePage';
+JobSchedulePage.displayName = "JobSchedulePage";
 
 export { JobSchedulePage };

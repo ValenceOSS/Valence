@@ -9,6 +9,6 @@
 const serverPictureUrl = (serverId: string | null, pictureAt: string | null): string | null =>
   pictureAt === null
     ? null
-    : `/api/linked-servers/${serverId === null ? 'identity' : encodeURIComponent(serverId)}/picture?v=${encodeURIComponent(pictureAt)}`;
+    : `/api/linked-servers/${serverId === null ? "identity" : encodeURIComponent(serverId)}/picture?v=${encodeURIComponent(pictureAt)}`;
 
 export { serverPictureUrl };

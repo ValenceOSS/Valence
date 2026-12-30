@@ -1,6 +1,6 @@
-import { gzipSync } from 'node:zlib';
-import type { PluginPackage } from './PluginPackageSchema';
-import { PluginPackageSchema } from './PluginPackageSchema';
+import { gzipSync } from "node:zlib";
+import type { PluginPackage } from "./PluginPackageSchema";
+import { PluginPackageSchema } from "./PluginPackageSchema";
 
 /**
  * Packs a plugin into the single file Valence installs: its manifest, its bundled code and its

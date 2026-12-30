@@ -1,11 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
-import { Heart as HeartIcon } from '@keyline-icons/react';
-import { Heart as HeartFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { radioQueries } from '@ValenceClient/query/radioQueries';
-import { useFavouriteStation } from '@ValenceScreens/radio/useFavouriteStation';
-import type { StationHeartProps } from './StationHeart.types';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { Heart as HeartIcon } from "@keyline-icons/react";
+import { Heart as HeartFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { radioQueries } from "@ValenceClient/query/radioQueries";
+import { useFavouriteStation } from "@ValenceScreens/radio/useFavouriteStation";
+import type { StationHeartProps } from "./StationHeart.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The heart beside a live radio station in the player, where a song would have its own: it keeps
@@ -28,7 +28,7 @@ const StationHeart = ({ station, className }: StationHeartProps) => {
       size="sm"
       shape="pill"
       icon={isFavourite ? HeartFilledIcon : HeartIcon}
-      label={isFavourite ? t('screens.bookDialog.stopKeeping') : t('screens.bookDialog.keep')}
+      label={isFavourite ? t("screens.bookDialog.stopKeeping") : t("screens.bookDialog.keep")}
       className={className}
       onClick={() => {
         favourite(
@@ -54,6 +54,6 @@ const StationHeart = ({ station, className }: StationHeartProps) => {
   );
 };
 
-StationHeart.displayName = 'StationHeart';
+StationHeart.displayName = "StationHeart";
 
 export { StationHeart };

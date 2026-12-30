@@ -1,4 +1,4 @@
-type TryVerdict = 'working' | 'failing' | null;
+type TryVerdict = "working" | "failing" | null;
 
 type TryItButtonProps = {
   isTrying: boolean;

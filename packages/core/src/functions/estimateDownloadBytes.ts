@@ -1,6 +1,6 @@
-import { audioKbpsOf } from '@ValenceCore/functions/audioKbpsOf';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
+import { audioKbpsOf } from "@ValenceCore/functions/audioKbpsOf";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
 
 const BITS_IN_A_KILOBIT = 1000;
 
@@ -32,7 +32,7 @@ const estimateDownloadBytes = ({
 }: EstimateDownloadBytesOptions): number | null => {
   const { video, audio } = plan;
 
-  if (video.kind === 'passthrough' && audio.kind === 'passthrough') {
+  if (video.kind === "passthrough" && audio.kind === "passthrough") {
     return sizeBytes > 0 ? sizeBytes : null;
   }
 
@@ -46,13 +46,13 @@ const estimateDownloadBytes = ({
   const everyTrack = source.audioStreams.reduce((total, stream) => total + audioKbpsOf(stream), 0);
 
   const audioKbps =
-    audio.kind === 'transcode'
+    audio.kind === "transcode"
       ? audio.maxBitrateKbps
       : carried === undefined
         ? 0
         : audioKbpsOf(carried);
   const videoKbps =
-    video.kind === 'transcode'
+    video.kind === "transcode"
       ? video.maxBitrateKbps
       : Math.max(0, source.bitrateKbps - everyTrack);
 

@@ -1,12 +1,12 @@
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { z } from 'zod';
-import { FetchedSubtitleEntrySchema } from './FetchedSubtitle';
-import type { FetchedSubtitleEntry } from './FetchedSubtitle';
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { z } from "zod";
+import { FetchedSubtitleEntrySchema } from "./FetchedSubtitle";
+import type { FetchedSubtitleEntry } from "./FetchedSubtitle";
 
-const INDEX = 'index.json';
+const INDEX = "index.json";
 
-const CHECKED = 'checked';
+const CHECKED = "checked";
 
 const SAFE_ID = /^[0-9a-f-]{36}$/i;
 
@@ -14,7 +14,7 @@ type FetchedSubtitleStore = {
   list: (mediaId: string) => Promise<FetchedSubtitleEntry[]>;
   save: (
     mediaId: string,
-    entry: Omit<FetchedSubtitleEntry, 'file' | 'fetchedAt'>,
+    entry: Omit<FetchedSubtitleEntry, "file" | "fetchedAt">,
     bytes: Uint8Array,
   ) => Promise<FetchedSubtitleEntry>;
   pathOf: (mediaId: string, entry: FetchedSubtitleEntry) => string;
@@ -47,7 +47,7 @@ const createFetchedSubtitleStore = (
       return [];
     }
 
-    const read = await readFile(join(folder, INDEX), 'utf8').catch(() => null);
+    const read = await readFile(join(folder, INDEX), "utf8").catch(() => null);
 
     try {
       const parsed = z
@@ -67,10 +67,10 @@ const createFetchedSubtitleStore = (
       const folder = folderOf(mediaId);
 
       if (folder === null) {
-        throw new Error('not a media id');
+        throw new Error("not a media id");
       }
 
-      const language = entry.language.toLowerCase().replace(/[^a-z-]/g, '');
+      const language = entry.language.toLowerCase().replace(/[^a-z-]/g, "");
       const kept: FetchedSubtitleEntry = {
         ...entry,
         language,
@@ -101,7 +101,7 @@ const createFetchedSubtitleStore = (
     checkedAt: async (mediaId) => {
       const folder = folderOf(mediaId);
       const read =
-        folder === null ? null : await readFile(join(folder, CHECKED), 'utf8').catch(() => null);
+        folder === null ? null : await readFile(join(folder, CHECKED), "utf8").catch(() => null);
       const when = read === null ? Number.NaN : Date.parse(read);
 
       return Number.isNaN(when) ? null : new Date(when);

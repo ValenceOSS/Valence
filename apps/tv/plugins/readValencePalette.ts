@@ -1,17 +1,17 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const STYLESHEET = join(
   dirname(fileURLToPath(import.meta.url)),
-  '..',
-  '..',
-  '..',
-  'packages',
-  'ui',
-  'src',
-  'styles',
-  'valence.css',
+  "..",
+  "..",
+  "..",
+  "packages",
+  "ui",
+  "src",
+  "styles",
+  "valence.css",
 );
 
 const A_TOKEN = /--((?:color|surface)-[\w-]+)\s*:\s*([^;]+);/gu;
@@ -24,7 +24,7 @@ const A_REFERENCE = /^var\(--([\w-]+)\)$/u;
 
 const A_HEX = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/iu;
 
-const DARK = 'prefers-color-scheme: dark)';
+const DARK = "prefers-color-scheme: dark)";
 
 type Rgba = { r: number; g: number; b: number; a: number };
 
@@ -79,18 +79,18 @@ const fromOklch = (lightness: number, chroma: number, hue: number): Rgba => {
 const readColour = (value: string, tokens: ReadonlyMap<string, string>): Rgba | null => {
   const said = value.trim();
 
-  if (said === 'white') {
+  if (said === "white") {
     return { r: 1, g: 1, b: 1, a: 1 };
   }
 
-  if (said === 'black') {
+  if (said === "black") {
     return { r: 0, g: 0, b: 0, a: 1 };
   }
 
   const hex = A_HEX.exec(said)?.[1];
 
   if (hex !== undefined) {
-    const full = hex.length === 3 ? [...hex].map((digit) => `${digit}${digit}`).join('') : hex;
+    const full = hex.length === 3 ? [...hex].map((digit) => `${digit}${digit}`).join("") : hex;
     const [r, g, b, a] = (full.match(/../gu) ?? []).map((pair) => Number.parseInt(pair, 16) / 255);
 
     return r === undefined || g === undefined || b === undefined ? null : { r, g, b, a: a ?? 1 };
@@ -138,20 +138,20 @@ const asRgba = ({ r, g, b, a }: Rgba): string =>
  */
 const theDarkBlock = (stylesheet: string): string => {
   const at = stylesheet.indexOf(DARK);
-  const opens = stylesheet.indexOf('{', at);
+  const opens = stylesheet.indexOf("{", at);
   let depth = 0;
 
   for (let index = opens; index < stylesheet.length; index += 1) {
     const character = stylesheet[index];
 
-    depth += character === '{' ? 1 : character === '}' ? -1 : 0;
+    depth += character === "{" ? 1 : character === "}" ? -1 : 0;
 
     if (depth === 0) {
       return stylesheet.slice(opens + 1, index);
     }
   }
 
-  return '';
+  return "";
 };
 
 /**
@@ -161,7 +161,7 @@ const theDarkBlock = (stylesheet: string): string => {
  * @returns The tokens, by name.
  */
 const tokensIn = (block: string): Map<string, string> =>
-  new Map([...block.matchAll(A_TOKEN)].map((found) => [found[1] ?? '', found[2] ?? '']));
+  new Map([...block.matchAll(A_TOKEN)].map((found) => [found[1] ?? "", found[2] ?? ""]));
 
 /**
  * ValenceUI's dark palette, read out of its own stylesheet, for a client that cannot read CSS.
@@ -178,13 +178,13 @@ const tokensIn = (block: string): Map<string, string> =>
  * @returns Each colour token, named as the stylesheet names it, as React Native writes it.
  */
 const readValencePalette = (
-  stylesheet: string = readFileSync(STYLESHEET, 'utf8'),
+  stylesheet: string = readFileSync(STYLESHEET, "utf8"),
 ): Record<string, string> => {
   const tokens = new Map([...tokensIn(stylesheet), ...tokensIn(theDarkBlock(stylesheet))]);
 
   return Object.fromEntries(
     [...tokens.keys()].flatMap((name) => {
-      const colour = readColour(tokens.get(name) ?? '', tokens);
+      const colour = readColour(tokens.get(name) ?? "", tokens);
 
       return colour === null ? [] : [[name, asRgba(colour)]];
     }),

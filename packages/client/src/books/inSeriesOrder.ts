@@ -1,6 +1,6 @@
-import type { Book } from '@ValenceContracts/schemas/Book';
+import type { Book } from "@ValenceContracts/schemas/Book";
 
-const IN_ORDER = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+const IN_ORDER = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
 /**
  * Puts a series' books in the order they are read: by their place in it, then the year they came

@@ -1,4 +1,4 @@
-import type { LyricLine, Lyrics } from '@ValenceContracts/schemas/Music';
+import type { LyricLine, Lyrics } from "@ValenceContracts/schemas/Music";
 
 const STAMP = /\[(\d{1,3}):(\d{1,2})(?:[.:](\d{1,3}))?\]/g;
 
@@ -15,7 +15,7 @@ const OFFSET = /^\[offset:\s*([+-]?\d+)\s*\]/im;
  * @returns The time in milliseconds.
  */
 const stampToMs = (minutes: string, seconds: string, fraction: string | undefined): number => {
-  const part = fraction === undefined ? 0 : Number(fraction.padEnd(3, '0').slice(0, 3));
+  const part = fraction === undefined ? 0 : Number(fraction.padEnd(3, "0").slice(0, 3));
 
   return Number(minutes) * 60_000 + Number(seconds) * 1000 + part;
 };
@@ -36,13 +36,13 @@ const parseLyrics = (text: string): Lyrics => {
   const timed: LyricLine[] = [];
   const plain: LyricLine[] = [];
 
-  for (const raw of text.replace(/\r\n?/g, '\n').split('\n')) {
+  for (const raw of text.replace(/\r\n?/g, "\n").split("\n")) {
     if (HEADER.test(raw.trim())) {
       continue;
     }
 
     const stamps = [...raw.matchAll(STAMP)];
-    const words = raw.replace(STAMP, '').trim();
+    const words = raw.replace(STAMP, "").trim();
 
     if (stamps.length === 0) {
       plain.push({ atMs: null, text: raw.trim() });
@@ -51,7 +51,7 @@ const parseLyrics = (text: string): Lyrics => {
     }
 
     for (const stamp of stamps) {
-      const at = stampToMs(stamp[1] ?? '0', stamp[2] ?? '0', stamp[3]);
+      const at = stampToMs(stamp[1] ?? "0", stamp[2] ?? "0", stamp[3]);
 
       timed.push({ atMs: Math.max(0, at - offset), text: words });
     }
@@ -65,14 +65,14 @@ const parseLyrics = (text: string): Lyrics => {
   }
 
   const kept = plain.filter(
-    (line, at) => line.text !== '' || (at > 0 && plain[at - 1]?.text !== ''),
+    (line, at) => line.text !== "" || (at > 0 && plain[at - 1]?.text !== ""),
   );
-  const from = kept.findIndex((line) => line.text !== '');
+  const from = kept.findIndex((line) => line.text !== "");
 
   return {
     isSynced: false,
     lines: (from === -1 ? [] : kept.slice(from)).filter(
-      (line, at, all) => line.text !== '' || at < all.length - 1,
+      (line, at, all) => line.text !== "" || at < all.length - 1,
     ),
   };
 };

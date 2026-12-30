@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
+import type { ReactNode } from "react";
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
 
 type ADetailRowProps = {
   label: string;

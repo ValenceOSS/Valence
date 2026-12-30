@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { Lock as LockIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { confirmItIsYou } from '@ValenceClient/session/auth';
-import type { ConfirmItIsYouProps } from './ConfirmItIsYou.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Lock as LockIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { confirmItIsYou } from "@ValenceClient/session/auth";
+import type { ConfirmItIsYouProps } from "./ConfirmItIsYou.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks somebody signed in a while ago for their password before they add a passkey, since the server
@@ -14,7 +14,7 @@ import { t } from '@ValenceI18n/t';
  * @param onConfirmed - Told once the password is right.
  */
 const ConfirmItIsYou = ({ onConfirmed }: ConfirmItIsYouProps) => {
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [isConfirming, setIsConfirming] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
 
@@ -26,13 +26,13 @@ const ConfirmItIsYou = ({ onConfirmed }: ConfirmItIsYouProps) => {
 
     setIsConfirming(false);
 
-    if (outcome.kind === 'failed') {
+    if (outcome.kind === "failed") {
       setProblem(outcome.reason);
 
       return;
     }
 
-    setPassword('');
+    setPassword("");
     onConfirmed();
   };
 
@@ -46,8 +46,8 @@ const ConfirmItIsYou = ({ onConfirmed }: ConfirmItIsYouProps) => {
       }}
     >
       <Field
-        label={t('common.password')}
-        description={t('screens.passkeySetup.confirmItIsYou.youSignedInAWhileAgo')}
+        label={t("common.password")}
+        description={t("screens.passkeySetup.confirmItIsYou.youSignedInAWhileAgo")}
         {...(problem === null ? {} : { error: problem })}
       >
         <Input
@@ -62,10 +62,10 @@ const ConfirmItIsYou = ({ onConfirmed }: ConfirmItIsYouProps) => {
               size="sm"
               icon={LockIcon}
               morph={false}
-              disabled={password === ''}
+              disabled={password === ""}
               loading={isConfirming}
             >
-              {t('common.confirm')}
+              {t("common.confirm")}
             </Button>
           }
         />
@@ -74,6 +74,6 @@ const ConfirmItIsYou = ({ onConfirmed }: ConfirmItIsYouProps) => {
   );
 };
 
-ConfirmItIsYou.displayName = 'ConfirmItIsYou';
+ConfirmItIsYou.displayName = "ConfirmItIsYou";
 
 export { ConfirmItIsYou };

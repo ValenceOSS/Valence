@@ -1,5 +1,5 @@
-import { useScreenTime } from '@ValenceClient/screenTime/useScreenTime';
-import { t } from '@ValenceI18n/t';
+import { useScreenTime } from "@ValenceClient/screenTime/useScreenTime";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What a player quietly says of the screen time of the profile watching: how many minutes are left
@@ -10,13 +10,13 @@ import { t } from '@ValenceI18n/t';
 const useScreenTimeNote = (): string | null => {
   const { standing, minutesLeft } = useScreenTime(true);
 
-  if (standing?.state === 'finishing') {
-    return t('screens.screenTime.screenTimeIsUpAfterThis');
+  if (standing?.state === "finishing") {
+    return t("screens.screenTime.screenTimeIsUpAfterThis");
   }
 
   return minutesLeft === null
     ? null
-    : t('screens.screenTime.minutesOfScreenTimeLeft', { minutes: minutesLeft });
+    : t("screens.screenTime.minutesOfScreenTimeLeft", { minutes: minutesLeft });
 };
 
 export { useScreenTimeNote };

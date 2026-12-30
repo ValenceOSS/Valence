@@ -1,9 +1,9 @@
-import { arrIdOf } from '@ValenceServer/arrEmulation/arrIdOf';
-import { timeLeftOf } from '@ValenceServer/arrEmulation/timeLeftOf';
-import { episodeIdOf } from '@ValenceServer/arrEmulation/episodeIdOf';
-import type { ArrKind } from '@ValenceServer/arrEmulation/ArrEmulation';
-import type { QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { arrIdOf } from "@ValenceServer/arrEmulation/arrIdOf";
+import { timeLeftOf } from "@ValenceServer/arrEmulation/timeLeftOf";
+import { episodeIdOf } from "@ValenceServer/arrEmulation/episodeIdOf";
+import type { ArrKind } from "@ValenceServer/arrEmulation/ArrEmulation";
+import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 type ArrQueueRecord = {
   id: number;
@@ -14,13 +14,13 @@ type ArrQueueRecord = {
   title: string;
   size: number;
   sizeleft: number;
-  status: 'queued' | 'paused' | 'downloading' | 'completed' | 'failed' | 'warning';
-  trackedDownloadStatus: 'ok' | 'warning' | 'error';
-  trackedDownloadState: 'downloading' | 'importPending' | 'failedPending';
+  status: "queued" | "paused" | "downloading" | "completed" | "failed" | "warning";
+  trackedDownloadStatus: "ok" | "warning" | "error";
+  trackedDownloadState: "downloading" | "importPending" | "failedPending";
   timeleft?: string;
   estimatedCompletionTime?: string;
   downloadId: string;
-  protocol: QueuedDownload['protocol'];
+  protocol: QueuedDownload["protocol"];
   downloadClient: string;
   indexer: string;
 };
@@ -28,21 +28,21 @@ type ArrQueueRecord = {
 type ArrQueue = {
   page: number;
   pageSize: number;
-  sortKey: 'timeleft';
-  sortDirection: 'ascending';
+  sortKey: "timeleft";
+  sortDirection: "ascending";
   totalRecords: number;
   records: ArrQueueRecord[];
 };
 
-const STATUS_OF: Record<QueuedDownload['state'], ArrQueueRecord['status']> = {
-  queued: 'queued',
-  metadata: 'queued',
-  downloading: 'downloading',
-  stalled: 'warning',
-  paused: 'paused',
-  processing: 'completed',
-  done: 'completed',
-  failed: 'failed',
+const STATUS_OF: Record<QueuedDownload["state"], ArrQueueRecord["status"]> = {
+  queued: "queued",
+  metadata: "queued",
+  downloading: "downloading",
+  stalled: "warning",
+  paused: "paused",
+  processing: "completed",
+  done: "completed",
+  failed: "failed",
 };
 
 const MILLISECONDS = 1000;
@@ -74,7 +74,7 @@ const arrQueueOf = (
         return download === undefined ? [] : [{ item, download }];
       });
       const once =
-        kind === 'film'
+        kind === "film"
           ? lines.filter(
               (line, index) =>
                 lines.findIndex((other) => other.download.id === line.download.id) === index,
@@ -85,7 +85,7 @@ const arrQueueOf = (
         const size = download.sizeBytes ?? 0;
         const left = Math.max(0, size - (download.doneBytes ?? size * download.progress));
         const episode =
-          kind === 'series' && item.season !== null && item.episode !== null
+          kind === "series" && item.season !== null && item.episode !== null
             ? {
                 id: episodeIdOf(item.season, item.episode),
                 seasonNumber: item.season,
@@ -96,7 +96,7 @@ const arrQueueOf = (
 
         return {
           id: arrIdOf(download.id) + (episode?.id ?? 0),
-          ...(kind === 'film'
+          ...(kind === "film"
             ? { movieId: tmdbId }
             : {
                 seriesId: tmdbId,
@@ -107,13 +107,13 @@ const arrQueueOf = (
           sizeleft: left,
           status: STATUS_OF[download.state],
           trackedDownloadStatus:
-            download.state === 'failed' ? 'error' : download.problem === null ? 'ok' : 'warning',
+            download.state === "failed" ? "error" : download.problem === null ? "ok" : "warning",
           trackedDownloadState:
-            download.state === 'failed'
-              ? 'failedPending'
-              : download.state === 'done' || download.state === 'processing'
-                ? 'importPending'
-                : 'downloading',
+            download.state === "failed"
+              ? "failedPending"
+              : download.state === "done" || download.state === "processing"
+                ? "importPending"
+                : "downloading",
           ...(download.secondsLeft === null
             ? {}
             : {
@@ -125,7 +125,7 @@ const arrQueueOf = (
           downloadId: download.id,
           protocol: download.protocol,
           downloadClient: download.clientName,
-          indexer: download.indexerName ?? '',
+          indexer: download.indexerName ?? "",
         };
       });
     });
@@ -133,8 +133,8 @@ const arrQueueOf = (
   return {
     page: 1,
     pageSize: Math.max(records.length, 1),
-    sortKey: 'timeleft',
-    sortDirection: 'ascending',
+    sortKey: "timeleft",
+    sortDirection: "ascending",
     totalRecords: records.length,
     records,
   };

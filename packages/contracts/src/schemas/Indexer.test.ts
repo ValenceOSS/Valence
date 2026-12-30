@@ -1,25 +1,25 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from "vitest";
 import {
   IndexerChangeSchema,
   IndexerDraftSchema,
   IndexerSchema,
   ReleaseSearchOutcomeSchema,
   ReleaseSearchSchema,
-} from './Indexer';
+} from "./Indexer";
 
-describe('IndexerDraftSchema', () => {
-  it('fills in what somebody adding an indexer need not decide', () => {
+describe("IndexerDraftSchema", () => {
+  it("fills in what somebody adding an indexer need not decide", () => {
     expect(
       IndexerDraftSchema.parse({
-        name: ' UsenetSite ',
-        kind: 'newznab',
-        url: 'https://api.usenet.example',
+        name: " UsenetSite ",
+        kind: "newznab",
+        url: "https://api.usenet.example",
       }),
     ).toEqual({
-      name: 'UsenetSite',
-      kind: 'newznab',
-      url: 'https://api.usenet.example',
-      apiKey: '',
+      name: "UsenetSite",
+      kind: "newznab",
+      url: "https://api.usenet.example",
+      apiKey: "",
       priority: 25,
       isEnabled: true,
       categories: [],
@@ -34,64 +34,64 @@ describe('IndexerDraftSchema', () => {
     });
   });
 
-  it('refuses an address that is not one', () => {
+  it("refuses an address that is not one", () => {
     expect(() =>
-      IndexerDraftSchema.parse({ name: 'Broken', kind: 'torznab', url: 'jackett' }),
+      IndexerDraftSchema.parse({ name: "Broken", kind: "torznab", url: "jackett" }),
     ).toThrow();
   });
 
-  it('refuses a priority outside the range', () => {
+  it("refuses a priority outside the range", () => {
     expect(() =>
       IndexerDraftSchema.parse({
-        name: 'Too eager',
-        kind: 'torznab',
-        url: 'http://jackett:9117',
+        name: "Too eager",
+        kind: "torznab",
+        url: "http://jackett:9117",
         priority: 0,
       }),
     ).toThrow();
   });
 });
 
-describe('IndexerChangeSchema', () => {
-  it('takes any part of an indexer on its own', () => {
+describe("IndexerChangeSchema", () => {
+  it("takes any part of an indexer on its own", () => {
     expect(IndexerChangeSchema.parse({ isEnabled: false })).toEqual({ isEnabled: false });
   });
 });
 
-describe('IndexerSchema', () => {
-  it('never carries the key itself, only whether there is one', () => {
-    expect(Object.keys(IndexerSchema.shape)).not.toContain('apiKey');
-    expect(Object.keys(IndexerSchema.shape)).toContain('hasApiKey');
+describe("IndexerSchema", () => {
+  it("never carries the key itself, only whether there is one", () => {
+    expect(Object.keys(IndexerSchema.shape)).not.toContain("apiKey");
+    expect(Object.keys(IndexerSchema.shape)).toContain("hasApiKey");
   });
 });
 
-describe('ReleaseSearchSchema', () => {
-  it('searches everything for nothing in particular by default', () => {
-    expect(ReleaseSearchSchema.parse({})).toEqual({ query: '', mode: 'search' });
+describe("ReleaseSearchSchema", () => {
+  it("searches everything for nothing in particular by default", () => {
+    expect(ReleaseSearchSchema.parse({})).toEqual({ query: "", mode: "search" });
   });
 
-  it('refuses an IMDb id that is not one', () => {
-    expect(() => ReleaseSearchSchema.parse({ mode: 'movie', imdbId: '1375666' })).toThrow();
+  it("refuses an IMDb id that is not one", () => {
+    expect(() => ReleaseSearchSchema.parse({ mode: "movie", imdbId: "1375666" })).toThrow();
   });
 });
 
-describe('ReleaseSearchOutcomeSchema', () => {
-  it('reads what every indexer found, and what each said', () => {
+describe("ReleaseSearchOutcomeSchema", () => {
+  it("reads what every indexer found, and what each said", () => {
     const outcome = {
       releases: [
         {
-          id: 'a',
-          title: 'Inception.2010.1080p.BluRay',
-          indexerId: '0f8fad5b-d9cb-469f-a165-70867728950e',
-          indexerName: 'Jackett',
-          protocol: 'torrent',
+          id: "a",
+          title: "Inception.2010.1080p.BluRay",
+          indexerId: "0f8fad5b-d9cb-469f-a165-70867728950e",
+          indexerName: "Jackett",
+          protocol: "torrent",
           sizeBytes: 8_000_000_000,
           seeders: 40,
           leechers: 3,
           grabs: null,
-          publishedAt: '2026-09-01T00:00:00.000Z',
+          publishedAt: "2026-09-01T00:00:00.000Z",
           categories: [2040],
-          downloadUrl: 'http://jackett/dl/1',
+          downloadUrl: "http://jackett/dl/1",
           magnetUrl: null,
           infoUrl: null,
           infoHash: null,
@@ -99,8 +99,8 @@ describe('ReleaseSearchOutcomeSchema', () => {
       ],
       indexers: [
         {
-          indexerId: '0f8fad5b-d9cb-469f-a165-70867728950e',
-          indexerName: 'Jackett',
+          indexerId: "0f8fad5b-d9cb-469f-a165-70867728950e",
+          indexerName: "Jackett",
           found: 1,
           tookMs: 420,
           problem: null,

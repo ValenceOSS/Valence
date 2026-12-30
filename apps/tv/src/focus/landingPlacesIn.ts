@@ -1,4 +1,4 @@
-import { rulesAround } from '@ValenceTv/focus/rulesAround';
+import { rulesAround } from "@ValenceTv/focus/rulesAround";
 
 const LANDABLE = '[tabindex]:not([tabindex="-1"])';
 

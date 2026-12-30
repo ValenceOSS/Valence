@@ -1,60 +1,60 @@
-import { z } from 'zod';
+import { z } from "zod";
 import {
   MediaRequestKindSchema,
   MediaRequestStateSchema,
-} from '@ValenceContracts/schemas/MediaRequest';
-import { MediaKindSchema } from './MediaKind';
-import { PLAYBACK_MODES } from '@ValenceContracts/functions/describePlaybackMode';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/MediaRequest";
+import { MediaKindSchema } from "./MediaKind";
+import { PLAYBACK_MODES } from "@ValenceContracts/functions/describePlaybackMode";
+import { t } from "@ValenceI18n/t";
 
 const WEBHOOK_EVENTS = [
-  'webhook.test',
-  'job.completed',
-  'job.failed',
-  'job.stalled',
-  'job.working',
-  'library.scanned',
-  'catalogue.unreachable',
-  'catalogue.reachable',
-  'transcoder.unreachable',
-  'transcoder.reachable',
-  'disk.low',
-  'disk.recovered',
-  'requests.unreachable',
-  'requests.reachable',
-  'requests.vpnDown',
-  'requests.vpnUp',
-  'requests.indexerFailing',
-  'requests.indexerWorking',
-  'requests.downloadStarted',
-  'requests.downloadFailed',
-  'requests.made',
-  'requests.approved',
-  'requests.refused',
-  'requests.chosen',
-  'requests.filed',
-  'requests.available',
-  'auth.succeeded',
-  'auth.failed',
-  'profile.chosen',
-  'account.created',
-  'account.deleted',
-  'account.roleChanged',
-  'session.started',
-  'session.ended',
-  'media.added',
-  'media.removed',
-  'audiobooks.seriesNews',
-  'playback.started',
-  'playback.stopped',
-  'plugin.event',
+  "webhook.test",
+  "job.completed",
+  "job.failed",
+  "job.stalled",
+  "job.working",
+  "library.scanned",
+  "catalogue.unreachable",
+  "catalogue.reachable",
+  "transcoder.unreachable",
+  "transcoder.reachable",
+  "disk.low",
+  "disk.recovered",
+  "requests.unreachable",
+  "requests.reachable",
+  "requests.vpnDown",
+  "requests.vpnUp",
+  "requests.indexerFailing",
+  "requests.indexerWorking",
+  "requests.downloadStarted",
+  "requests.downloadFailed",
+  "requests.made",
+  "requests.approved",
+  "requests.refused",
+  "requests.chosen",
+  "requests.filed",
+  "requests.available",
+  "auth.succeeded",
+  "auth.failed",
+  "profile.chosen",
+  "account.created",
+  "account.deleted",
+  "account.roleChanged",
+  "session.started",
+  "session.ended",
+  "media.added",
+  "media.removed",
+  "audiobooks.seriesNews",
+  "playback.started",
+  "playback.stopped",
+  "plugin.event",
 ] as const;
 
 const WebhookEventSchema = z.enum(WEBHOOK_EVENTS);
 
 type WebhookEvent = (typeof WEBHOOK_EVENTS)[number];
 
-const WebhookSubscribableEventSchema = WebhookEventSchema.exclude(['webhook.test']);
+const WebhookSubscribableEventSchema = WebhookEventSchema.exclude(["webhook.test"]);
 
 const WEBHOOK_SUBSCRIBABLE_EVENTS = WebhookSubscribableEventSchema.options;
 
@@ -72,59 +72,59 @@ const isSubscribableEvent = (event: WebhookEvent): event is WebhookSubscribableE
   WebhookSubscribableEventSchema.safeParse(event).success;
 
 const WEBHOOK_EVENT_LABELS: Record<WebhookEvent, string> = {
-  'webhook.test': t('contracts.schemas.webhook.testDelivery'),
-  'job.completed': t('contracts.schemas.webhook.jobFinished'),
-  'job.failed': t('contracts.schemas.webhook.jobFailed'),
-  'job.stalled': t('contracts.schemas.webhook.jobFailingEveryTime'),
-  'job.working': t('contracts.schemas.webhook.jobWorkingAgain'),
-  'library.scanned': t('contracts.schemas.webhook.libraryScanned'),
-  'catalogue.unreachable': t('contracts.schemas.webhook.catalogueUnreachable'),
-  'catalogue.reachable': t('contracts.schemas.webhook.catalogueReachable'),
-  'transcoder.unreachable': t('contracts.schemas.webhook.transcoderUnreachable'),
-  'transcoder.reachable': t('contracts.schemas.webhook.transcoderAnswering'),
-  'disk.low': t('contracts.schemas.webhook.diskLowOnRoom'),
-  'disk.recovered': t('contracts.schemas.webhook.diskHasRoom'),
-  'requests.unreachable': t('contracts.schemas.webhook.requestsUnreachable'),
-  'requests.reachable': t('contracts.schemas.webhook.requestsAnswering'),
-  'requests.vpnDown': t('contracts.schemas.webhook.vPNDown'),
-  'requests.vpnUp': t('contracts.schemas.webhook.vPNUp'),
-  'requests.indexerFailing': t('contracts.schemas.webhook.indexerFailing'),
-  'requests.indexerWorking': t('contracts.schemas.webhook.indexerWorkingAgain'),
-  'requests.downloadStarted': t('contracts.schemas.webhook.downloadStarted'),
-  'requests.downloadFailed': t('common.downloadFailed'),
-  'requests.made': t('contracts.schemas.webhook.requestMade'),
-  'requests.approved': t('contracts.schemas.webhook.requestApproved'),
-  'requests.refused': t('contracts.schemas.webhook.requestRefused'),
-  'requests.chosen': t('common.releaseChosen'),
-  'requests.filed': t('contracts.schemas.webhook.requestFiled'),
-  'requests.available': t('contracts.schemas.webhook.requestReady'),
-  'auth.succeeded': t('common.signedIn'),
-  'auth.failed': t('contracts.schemas.webhook.signInRefused'),
-  'profile.chosen': t('contracts.schemas.webhook.profileChosen'),
-  'account.created': t('contracts.schemas.webhook.accountMade'),
-  'account.deleted': t('contracts.schemas.webhook.accountDeleted'),
-  'account.roleChanged': t('contracts.schemas.webhook.roleChanged'),
-  'session.started': t('contracts.schemas.webhook.openedValence'),
-  'session.ended': t('contracts.schemas.webhook.leftValence'),
-  'media.added': t('contracts.schemas.webhook.somethingArrived'),
-  'media.removed': t('contracts.schemas.webhook.somethingLeft'),
-  'audiobooks.seriesNews': t('contracts.schemas.webhook.audiobookSeriesNews'),
-  'playback.started': t('contracts.schemas.webhook.startedWatching'),
-  'playback.stopped': t('contracts.schemas.webhook.stoppedWatching'),
-  'plugin.event': t('contracts.schemas.webhook.pluginReported'),
+  "webhook.test": t("contracts.schemas.webhook.testDelivery"),
+  "job.completed": t("contracts.schemas.webhook.jobFinished"),
+  "job.failed": t("contracts.schemas.webhook.jobFailed"),
+  "job.stalled": t("contracts.schemas.webhook.jobFailingEveryTime"),
+  "job.working": t("contracts.schemas.webhook.jobWorkingAgain"),
+  "library.scanned": t("contracts.schemas.webhook.libraryScanned"),
+  "catalogue.unreachable": t("contracts.schemas.webhook.catalogueUnreachable"),
+  "catalogue.reachable": t("contracts.schemas.webhook.catalogueReachable"),
+  "transcoder.unreachable": t("contracts.schemas.webhook.transcoderUnreachable"),
+  "transcoder.reachable": t("contracts.schemas.webhook.transcoderAnswering"),
+  "disk.low": t("contracts.schemas.webhook.diskLowOnRoom"),
+  "disk.recovered": t("contracts.schemas.webhook.diskHasRoom"),
+  "requests.unreachable": t("contracts.schemas.webhook.requestsUnreachable"),
+  "requests.reachable": t("contracts.schemas.webhook.requestsAnswering"),
+  "requests.vpnDown": t("contracts.schemas.webhook.vPNDown"),
+  "requests.vpnUp": t("contracts.schemas.webhook.vPNUp"),
+  "requests.indexerFailing": t("contracts.schemas.webhook.indexerFailing"),
+  "requests.indexerWorking": t("contracts.schemas.webhook.indexerWorkingAgain"),
+  "requests.downloadStarted": t("contracts.schemas.webhook.downloadStarted"),
+  "requests.downloadFailed": t("common.downloadFailed"),
+  "requests.made": t("contracts.schemas.webhook.requestMade"),
+  "requests.approved": t("contracts.schemas.webhook.requestApproved"),
+  "requests.refused": t("contracts.schemas.webhook.requestRefused"),
+  "requests.chosen": t("common.releaseChosen"),
+  "requests.filed": t("contracts.schemas.webhook.requestFiled"),
+  "requests.available": t("contracts.schemas.webhook.requestReady"),
+  "auth.succeeded": t("common.signedIn"),
+  "auth.failed": t("contracts.schemas.webhook.signInRefused"),
+  "profile.chosen": t("contracts.schemas.webhook.profileChosen"),
+  "account.created": t("contracts.schemas.webhook.accountMade"),
+  "account.deleted": t("contracts.schemas.webhook.accountDeleted"),
+  "account.roleChanged": t("contracts.schemas.webhook.roleChanged"),
+  "session.started": t("contracts.schemas.webhook.openedValence"),
+  "session.ended": t("contracts.schemas.webhook.leftValence"),
+  "media.added": t("contracts.schemas.webhook.somethingArrived"),
+  "media.removed": t("contracts.schemas.webhook.somethingLeft"),
+  "audiobooks.seriesNews": t("contracts.schemas.webhook.audiobookSeriesNews"),
+  "playback.started": t("contracts.schemas.webhook.startedWatching"),
+  "playback.stopped": t("contracts.schemas.webhook.stoppedWatching"),
+  "plugin.event": t("contracts.schemas.webhook.pluginReported"),
 };
 
 const WEBHOOK_EVENT_NOTES: Partial<Record<WebhookEvent, string>> = {
-  'auth.failed': t('contracts.schemas.webhook.rateLimitedAttemptsAreRefusedBefore'),
-  'requests.indexerFailing': t('contracts.schemas.webhook.sentAfterThreeFailuresInA'),
-  'requests.downloadStarted': t('contracts.schemas.webhook.sentWhenAReleaseIsHanded'),
-  'requests.available': t('contracts.schemas.webhook.sentOnceTheLibraryHasFound'),
-  'profile.chosen': t('contracts.schemas.webhook.sentWhenSomebodyChoosesWhoIsWatching'),
-  'playback.started': t('contracts.schemas.webhook.namesThePersonAndWhatThey2'),
-  'playback.stopped': t('contracts.schemas.webhook.namesThePersonAndWhatThey'),
-  'session.started': t('contracts.schemas.webhook.sentWhenSomebodyOpensValenceNot'),
-  'session.ended': t('contracts.schemas.webhook.sentAMinuteAfterTheTab'),
-  'plugin.event': t('contracts.schemas.webhook.sentWhenAnInstalledPluginReports'),
+  "auth.failed": t("contracts.schemas.webhook.rateLimitedAttemptsAreRefusedBefore"),
+  "requests.indexerFailing": t("contracts.schemas.webhook.sentAfterThreeFailuresInA"),
+  "requests.downloadStarted": t("contracts.schemas.webhook.sentWhenAReleaseIsHanded"),
+  "requests.available": t("contracts.schemas.webhook.sentOnceTheLibraryHasFound"),
+  "profile.chosen": t("contracts.schemas.webhook.sentWhenSomebodyChoosesWhoIsWatching"),
+  "playback.started": t("contracts.schemas.webhook.namesThePersonAndWhatThey2"),
+  "playback.stopped": t("contracts.schemas.webhook.namesThePersonAndWhatThey"),
+  "session.started": t("contracts.schemas.webhook.sentWhenSomebodyOpensValenceNot"),
+  "session.ended": t("contracts.schemas.webhook.sentAMinuteAfterTheTab"),
+  "plugin.event": t("contracts.schemas.webhook.sentWhenAnInstalledPluginReports"),
 };
 
 type WebhookEventGroup = {
@@ -135,81 +135,81 @@ type WebhookEventGroup = {
 
 const WEBHOOK_EVENT_GROUPS: readonly WebhookEventGroup[] = [
   {
-    id: 'server',
-    label: t('contracts.schemas.webhook.theServer'),
+    id: "server",
+    label: t("contracts.schemas.webhook.theServer"),
     events: [
-      'job.completed',
-      'job.failed',
-      'job.stalled',
-      'job.working',
-      'library.scanned',
-      'catalogue.unreachable',
-      'catalogue.reachable',
-      'transcoder.unreachable',
-      'transcoder.reachable',
-      'disk.low',
-      'disk.recovered',
+      "job.completed",
+      "job.failed",
+      "job.stalled",
+      "job.working",
+      "library.scanned",
+      "catalogue.unreachable",
+      "catalogue.reachable",
+      "transcoder.unreachable",
+      "transcoder.reachable",
+      "disk.low",
+      "disk.recovered",
     ],
   },
   {
-    id: 'requests',
-    label: t('common.requests'),
+    id: "requests",
+    label: t("common.requests"),
     events: [
-      'requests.unreachable',
-      'requests.reachable',
-      'requests.vpnDown',
-      'requests.vpnUp',
-      'requests.indexerFailing',
-      'requests.indexerWorking',
-      'requests.downloadStarted',
-      'requests.downloadFailed',
-      'requests.made',
-      'requests.approved',
-      'requests.refused',
-      'requests.chosen',
-      'requests.filed',
-      'requests.available',
+      "requests.unreachable",
+      "requests.reachable",
+      "requests.vpnDown",
+      "requests.vpnUp",
+      "requests.indexerFailing",
+      "requests.indexerWorking",
+      "requests.downloadStarted",
+      "requests.downloadFailed",
+      "requests.made",
+      "requests.approved",
+      "requests.refused",
+      "requests.chosen",
+      "requests.filed",
+      "requests.available",
     ],
   },
   {
-    id: 'people',
-    label: t('common.people'),
+    id: "people",
+    label: t("common.people"),
     events: [
-      'auth.succeeded',
-      'auth.failed',
-      'profile.chosen',
-      'account.created',
-      'account.deleted',
-      'account.roleChanged',
-      'session.started',
-      'session.ended',
+      "auth.succeeded",
+      "auth.failed",
+      "profile.chosen",
+      "account.created",
+      "account.deleted",
+      "account.roleChanged",
+      "session.started",
+      "session.ended",
     ],
   },
   {
-    id: 'library',
-    label: t('common.theLibrary'),
-    events: ['media.added', 'media.removed', 'audiobooks.seriesNews'],
+    id: "library",
+    label: t("common.theLibrary"),
+    events: ["media.added", "media.removed", "audiobooks.seriesNews"],
   },
   {
-    id: 'watching',
-    label: t('common.watching'),
-    events: ['playback.started', 'playback.stopped'],
+    id: "watching",
+    label: t("common.watching"),
+    events: ["playback.started", "playback.stopped"],
   },
   {
-    id: 'plugins',
-    label: t('common.plugins'),
-    events: ['plugin.event'],
+    id: "plugins",
+    label: t("common.plugins"),
+    events: ["plugin.event"],
   },
 ];
 
 const WEBHOOK_PAYLOAD_VERSION = 1;
 
-const MEDIA_ADDED_GRANULARITIES = ['perItem', 'perScan'] as const;
+const MEDIA_ADDED_GRANULARITIES = ["perItem", "perScan"] as const;
 
 const MediaAddedGranularitySchema = z.enum(MEDIA_ADDED_GRANULARITIES);
 
 const WebhookFiltersSchema = z.object({
-  mediaAdded: MediaAddedGranularitySchema.default('perScan'),
+  mediaAdded: MediaAddedGranularitySchema.default("perScan"),
   accounts: z.array(z.string()).default([]),
   profiles: z.array(z.string()).default([]),
   itemTypes: z.array(MediaKindSchema).default([]),
@@ -340,25 +340,25 @@ const ScannedLibrarySchema = z.object({
 
 type ScannedLibrary = z.infer<typeof ScannedLibrarySchema>;
 
-const WebhookPayloadSchema = z.discriminatedUnion('event', [
+const WebhookPayloadSchema = z.discriminatedUnion("event", [
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('webhook.test'),
+    event: z.literal("webhook.test"),
     data: z.object({}),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('job.completed'),
+    event: z.literal("job.completed"),
     data: WebhookJobDataSchema,
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('job.failed'),
+    event: z.literal("job.failed"),
     data: WebhookJobDataSchema.extend({ reason: z.string() }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('job.stalled'),
+    event: z.literal("job.stalled"),
     data: z.object({
       kind: z.string(),
       label: z.string(),
@@ -369,12 +369,12 @@ const WebhookPayloadSchema = z.discriminatedUnion('event', [
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('job.working'),
+    event: z.literal("job.working"),
     data: z.object({ kind: z.string(), label: z.string() }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('library.scanned'),
+    event: z.literal("library.scanned"),
     data: z.object({
       libraries: z.array(ScannedLibrarySchema).min(1),
       added: z.number().int().nonnegative(),
@@ -385,47 +385,47 @@ const WebhookPayloadSchema = z.discriminatedUnion('event', [
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('catalogue.unreachable'),
+    event: z.literal("catalogue.unreachable"),
     data: z.object({}),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('catalogue.reachable'),
+    event: z.literal("catalogue.reachable"),
     data: z.object({}),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('transcoder.unreachable'),
+    event: z.literal("transcoder.unreachable"),
     data: z.object({ reason: z.string() }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('transcoder.reachable'),
+    event: z.literal("transcoder.reachable"),
     data: z.object({}),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.unreachable'),
+    event: z.literal("requests.unreachable"),
     data: z.object({ reason: z.string(), docs: z.string().nullable().default(null) }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.reachable'),
+    event: z.literal("requests.reachable"),
     data: z.object({}),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.vpnDown'),
+    event: z.literal("requests.vpnDown"),
     data: z.object({ reason: z.string(), docs: z.string().nullable().default(null) }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.vpnUp'),
+    event: z.literal("requests.vpnUp"),
     data: z.object({ publicAddress: z.string().nullable(), country: z.string().nullable() }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.indexerFailing'),
+    event: z.literal("requests.indexerFailing"),
     data: z.object({
       name: z.string(),
       problem: z.string(),
@@ -434,22 +434,22 @@ const WebhookPayloadSchema = z.discriminatedUnion('event', [
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.indexerWorking'),
+    event: z.literal("requests.indexerWorking"),
     data: z.object({ name: z.string() }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.downloadStarted'),
+    event: z.literal("requests.downloadStarted"),
     data: z.object({ title: z.string(), client: z.string() }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.downloadFailed'),
+    event: z.literal("requests.downloadFailed"),
     data: z.object({ title: z.string(), client: z.string(), problem: z.string() }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.made'),
+    event: z.literal("requests.made"),
     data: z.object({
       title: z.string(),
       kind: MediaRequestKindSchema,
@@ -460,27 +460,27 @@ const WebhookPayloadSchema = z.discriminatedUnion('event', [
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.approved'),
+    event: z.literal("requests.approved"),
     data: z.object({ title: z.string(), approvedBy: z.string().nullable(), ...WITH_THE_REQUEST }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.refused'),
+    event: z.literal("requests.refused"),
     data: z.object({ title: z.string(), reason: z.string().nullable(), ...WITH_THE_REQUEST }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.chosen'),
+    event: z.literal("requests.chosen"),
     data: z.object({ title: z.string(), release: z.string(), ...WITH_THE_REQUEST }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.filed'),
+    event: z.literal("requests.filed"),
     data: z.object({ title: z.string(), folder: z.string(), ...WITH_THE_REQUEST }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('requests.available'),
+    event: z.literal("requests.available"),
     data: z.object({
       title: z.string(),
       requestedBy: z.string(),
@@ -491,17 +491,17 @@ const WebhookPayloadSchema = z.discriminatedUnion('event', [
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('disk.low'),
+    event: z.literal("disk.low"),
     data: DiskRoomSchema,
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('disk.recovered'),
+    event: z.literal("disk.recovered"),
     data: DiskRoomSchema,
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('auth.succeeded'),
+    event: z.literal("auth.succeeded"),
     data: z.object({
       accountId: z.string(),
       name: z.string(),
@@ -512,7 +512,7 @@ const WebhookPayloadSchema = z.discriminatedUnion('event', [
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('auth.failed'),
+    event: z.literal("auth.failed"),
     data: z.object({
       identifier: z.string(),
       deviceLabel: z.string(),
@@ -523,7 +523,7 @@ const WebhookPayloadSchema = z.discriminatedUnion('event', [
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('profile.chosen'),
+    event: z.literal("profile.chosen"),
     data: z.object({
       accountId: z.string(),
       accountName: z.string(),
@@ -536,37 +536,37 @@ const WebhookPayloadSchema = z.discriminatedUnion('event', [
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('account.created'),
+    event: z.literal("account.created"),
     data: z.object({ accountId: z.string(), name: z.string() }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('account.deleted'),
+    event: z.literal("account.deleted"),
     data: z.object({ accountId: z.string(), name: z.string() }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('account.roleChanged'),
+    event: z.literal("account.roleChanged"),
     data: z.object({
       accountId: z.string(),
       name: z.string(),
       role: z.string(),
-      change: z.enum(['given', 'taken']),
+      change: z.enum(["given", "taken"]),
     }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('media.added'),
+    event: z.literal("media.added"),
     data: WebhookMediaSchema,
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('media.removed'),
+    event: z.literal("media.removed"),
     data: WebhookMediaSchema,
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('audiobooks.seriesNews'),
+    event: z.literal("audiobooks.seriesNews"),
     data: z.object({
       seriesAsin: z.string(),
       series: z.string(),
@@ -574,17 +574,17 @@ const WebhookPayloadSchema = z.discriminatedUnion('event', [
       title: z.string(),
       author: z.string().nullable(),
       releaseDate: z.string().nullable(),
-      change: z.enum(['added', 'dated']),
+      change: z.enum(["added", "dated"]),
     }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('playback.started'),
+    event: z.literal("playback.started"),
     data: WebhookPlaybackSchema,
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('playback.stopped'),
+    event: z.literal("playback.stopped"),
     data: WebhookPlaybackSchema.extend({
       positionSeconds: z.number().nonnegative().nullable(),
       durationSeconds: z.number().nonnegative().nullable(),
@@ -592,19 +592,19 @@ const WebhookPayloadSchema = z.discriminatedUnion('event', [
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('session.started'),
+    event: z.literal("session.started"),
     data: WebhookSessionSchema,
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('session.ended'),
+    event: z.literal("session.ended"),
     data: WebhookSessionSchema.extend({
       lastedSeconds: z.number().nonnegative(),
     }),
   }),
   z.object({
     ...WebhookEnvelopeSchema,
-    event: z.literal('plugin.event'),
+    event: z.literal("plugin.event"),
     data: z.object({
       pluginId: z.string(),
       pluginName: z.string(),
@@ -618,15 +618,15 @@ const WebhookPayloadSchema = z.discriminatedUnion('event', [
 type WebhookPayload = z.infer<typeof WebhookPayloadSchema>;
 
 const WEBHOOK_PRESETS = [
-  'generic',
-  'discord',
-  'slack',
-  'telegram',
-  'ntfy',
-  'gotify',
-  'pushover',
-  'apprise',
-  'custom',
+  "generic",
+  "discord",
+  "slack",
+  "telegram",
+  "ntfy",
+  "gotify",
+  "pushover",
+  "apprise",
+  "custom",
 ] as const;
 
 const WebhookPresetSchema = z.enum(WEBHOOK_PRESETS);
@@ -640,43 +640,43 @@ const WEBHOOK_ADDRESS_SETTINGS: Record<
   generic: { required: [], optional: [], isMovedToBody: false },
   discord: { required: [], optional: [], isMovedToBody: false },
   slack: { required: [], optional: [], isMovedToBody: false },
-  telegram: { required: ['chat_id'], optional: ['message_thread_id'], isMovedToBody: true },
+  telegram: { required: ["chat_id"], optional: ["message_thread_id"], isMovedToBody: true },
   ntfy: { required: [], optional: [], isMovedToBody: false },
-  gotify: { required: ['token'], optional: [], isMovedToBody: false },
-  pushover: { required: ['token', 'user'], optional: ['device', 'sound'], isMovedToBody: true },
+  gotify: { required: ["token"], optional: [], isMovedToBody: false },
+  pushover: { required: ["token", "user"], optional: ["device", "sound"], isMovedToBody: true },
   apprise: { required: [], optional: [], isMovedToBody: false },
   custom: { required: [], optional: [], isMovedToBody: false },
 };
 
-const CUSTOM_WEBHOOK_METHODS = ['POST', 'PUT', 'PATCH'] as const;
+const CUSTOM_WEBHOOK_METHODS = ["POST", "PUT", "PATCH"] as const;
 
-const CUSTOM_WEBHOOK_FORMATS = ['json', 'text', 'form'] as const;
+const CUSTOM_WEBHOOK_FORMATS = ["json", "text", "form"] as const;
 
 const CustomWebhookFormatSchema = z.enum(CUSTOM_WEBHOOK_FORMATS);
 
 type CustomWebhookFormat = (typeof CUSTOM_WEBHOOK_FORMATS)[number];
 
 const CUSTOM_WEBHOOK_CONTENT_TYPES: Record<CustomWebhookFormat, string> = {
-  json: 'application/json',
+  json: "application/json",
   // oxlint-disable-next-line valence/no-hard-coded-strings -- a media type sent as a header, never shown
-  text: 'text/plain; charset=utf-8',
-  form: 'application/x-www-form-urlencoded',
+  text: "text/plain; charset=utf-8",
+  form: "application/x-www-form-urlencoded",
 };
 
 const HEADERS_VALENCE_SETS = new Set([
-  'connection',
-  'content-length',
-  'content-type',
-  'expect',
-  'host',
-  'keep-alive',
-  'proxy-connection',
-  'te',
-  'trailer',
-  'transfer-encoding',
-  'upgrade',
-  'user-agent',
-  'x-valence-signature',
+  "connection",
+  "content-length",
+  "content-type",
+  "expect",
+  "host",
+  "keep-alive",
+  "proxy-connection",
+  "te",
+  "trailer",
+  "transfer-encoding",
+  "upgrade",
+  "user-agent",
+  "x-valence-signature",
 ]);
 
 const CustomWebhookHeaderSchema = z.object({
@@ -697,8 +697,8 @@ const CustomWebhookHeaderSchema = z.object({
 type CustomWebhookHeader = z.infer<typeof CustomWebhookHeaderSchema>;
 
 const CustomWebhookSchema = z.object({
-  method: z.enum(CUSTOM_WEBHOOK_METHODS).default('POST'),
-  format: CustomWebhookFormatSchema.default('json'),
+  method: z.enum(CUSTOM_WEBHOOK_METHODS).default("POST"),
+  format: CustomWebhookFormatSchema.default("json"),
   template: z.string().max(20_000),
   headers: z.array(CustomWebhookHeaderSchema).max(20).default([]),
   isSigned: z.boolean().default(true),

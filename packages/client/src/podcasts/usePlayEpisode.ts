@@ -1,6 +1,6 @@
-import { useCallback } from 'react';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import type { PodcastEpisode } from '@ValenceContracts/schemas/Podcast';
+import { useCallback } from "react";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import type { PodcastEpisode } from "@ValenceContracts/schemas/Podcast";
 
 /**
  * Plays a podcast's episode in place of whatever was playing, from where it was left, or from the

@@ -1,7 +1,7 @@
-import { EVERY_PROFILE_MAY } from '@ValenceContracts/constants/EVERY_PROFILE_MAY';
-import { REQUESTING_PERMISSIONS } from '@ValenceContracts/constants/REQUESTING_PERMISSIONS';
-import type { GrantedPermission } from '@ValenceContracts/schemas/Permission';
-import type { Acting } from './Acting';
+import { EVERY_PROFILE_MAY } from "@ValenceContracts/constants/EVERY_PROFILE_MAY";
+import { REQUESTING_PERMISSIONS } from "@ValenceContracts/constants/REQUESTING_PERMISSIONS";
+import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
+import type { Acting } from "./Acting";
 
 /**
  * Works out what the acting profile may do with what its account holds: everything, for the
@@ -17,7 +17,7 @@ import type { Acting } from './Acting';
  */
 const narrowToProfile = (
   held: ReadonlySet<GrantedPermission>,
-  acting: Pick<Acting, 'profile' | 'mustChoose'>,
+  acting: Pick<Acting, "profile" | "mustChoose">,
 ): ReadonlySet<GrantedPermission> => {
   if (acting.mustChoose) {
     return new Set();
@@ -39,9 +39,9 @@ const narrowToProfile = (
       (permission) =>
         EVERY_PROFILE_MAY.has(permission) &&
         (mayRequest || !REQUESTING_PERMISSIONS.has(permission)) &&
-        !((isScreenTimed || isKids) && permission === 'download.media') &&
-        (mayJoinParties || permission !== 'sharing.party') &&
-        !(isKids && permission === 'sharing.link'),
+        !((isScreenTimed || isKids) && permission === "download.media") &&
+        (mayJoinParties || permission !== "sharing.party") &&
+        !(isKids && permission === "sharing.link"),
     ),
   );
 };

@@ -1,23 +1,23 @@
-import { randomUUID } from 'node:crypto';
-import { and, count, desc, eq, gt, inArray, lt } from 'drizzle-orm';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { upsert } from '@ValenceDatabase/upsert';
-import { toIso } from '@ValenceCore/functions/toIso';
-import { QualityStepIdSchema } from '@ValenceContracts/schemas/QualityStep';
-import { federationAudit, linkGrant, linkedServer, remotePerson } from '#dialect/Schema';
+import { randomUUID } from "node:crypto";
+import { and, count, desc, eq, gt, inArray, lt } from "drizzle-orm";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { upsert } from "@ValenceDatabase/upsert";
+import { toIso } from "@ValenceCore/functions/toIso";
+import { QualityStepIdSchema } from "@ValenceContracts/schemas/QualityStep";
+import { federationAudit, linkGrant, linkedServer, remotePerson } from "#dialect/Schema";
 import {
   FederationActionSchema,
   FederationOutcomeSchema,
-} from '@ValenceContracts/schemas/LinkSharing';
-import { AUDIT_FOLDS_WITHIN_MS } from './AUDIT_FOLDS_WITHIN_MS';
-import { sameAuditEvent } from './sameAuditEvent';
+} from "@ValenceContracts/schemas/LinkSharing";
+import { AUDIT_FOLDS_WITHIN_MS } from "./AUDIT_FOLDS_WITHIN_MS";
+import { sameAuditEvent } from "./sameAuditEvent";
 import type {
   FederationActivity,
   LinkSharing,
   RemotePerson,
-} from '@ValenceContracts/schemas/LinkSharing';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { LinkSharingStore } from './LinkSharingStore';
+} from "@ValenceContracts/schemas/LinkSharing";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { LinkSharingStore } from "./LinkSharingStore";
 
 /**
  * A person from another server as the admin sees them.

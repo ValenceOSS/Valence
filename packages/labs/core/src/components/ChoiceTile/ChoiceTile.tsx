@@ -1,10 +1,10 @@
-import { Bin as RemoveIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { choiceTileStyles } from './choiceTileStyles';
-import { tileBadgeStyles } from './tileBadgeStyles';
-import type { ChoiceTileProps } from './ChoiceTile.types';
+import { Bin as RemoveIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { choiceTileStyles } from "./choiceTileStyles";
+import { tileBadgeStyles } from "./tileBadgeStyles";
+import type { ChoiceTileProps } from "./ChoiceTile.types";
 
 /**
  * A large tile that opens a choice, such as a picture, a border or a theme, showing what is chosen
@@ -30,9 +30,9 @@ const ChoiceTile = ({
   showsLabel = false,
   backdrop,
   children,
-  shape = 'square',
+  shape = "square",
   onRemove,
-  removeLabel = 'Remove',
+  removeLabel = "Remove",
   disabled = false,
   className,
 }: ChoiceTileProps) => (
@@ -62,8 +62,8 @@ const ChoiceTile = ({
         <span
           aria-hidden
           className={cn(
-            'flex flex-col items-center gap-2.5 text-center text-sm font-semibold',
-            backdrop === undefined ? 'text-text' : 'text-mist',
+            "flex flex-col items-center gap-2.5 text-center text-sm font-semibold",
+            backdrop === undefined ? "text-text" : "text-mist",
           )}
         >
           {icon === undefined ? null : (
@@ -90,6 +90,6 @@ const ChoiceTile = ({
   </div>
 );
 
-ChoiceTile.displayName = 'ChoiceTile';
+ChoiceTile.displayName = "ChoiceTile";
 
 export { ChoiceTile };

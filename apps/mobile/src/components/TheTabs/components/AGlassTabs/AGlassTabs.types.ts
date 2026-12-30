@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { ATab } from '@ValenceMobile/components/TheTabs/TheTabs.types';
+import type { ReactNode } from "react";
+import type { ATab } from "@ValenceMobile/components/TheTabs/TheTabs.types";
 
 type AGlassTabsProps = {
   tabs: readonly ATab[];

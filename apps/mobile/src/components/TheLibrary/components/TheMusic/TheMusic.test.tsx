@@ -1,32 +1,32 @@
-import { render, userEvent } from '@testing-library/react-native';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { fetchAlbums, fetchArtists, fetchLiked } from '@ValenceClient/music/fetchMusic';
-import { fetchPlaylists } from '@ValenceClient/music/fetchPlaylists';
-import { fetchMixes } from '@ValenceClient/music/fetchMixes';
-import { anAlbum } from '@ValenceMobile/testing/anAlbum';
-import { aPlaylist } from '@ValenceMobile/testing/aPlaylist';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { TheMusic } from './TheMusic';
+import { render, userEvent } from "@testing-library/react-native";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { fetchAlbums, fetchArtists, fetchLiked } from "@ValenceClient/music/fetchMusic";
+import { fetchPlaylists } from "@ValenceClient/music/fetchPlaylists";
+import { fetchMixes } from "@ValenceClient/music/fetchMixes";
+import { anAlbum } from "@ValenceMobile/testing/anAlbum";
+import { aPlaylist } from "@ValenceMobile/testing/aPlaylist";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { TheMusic } from "./TheMusic";
 
-jest.mock('@ValenceClient/music/fetchMusic', () => ({
-  ...jest.requireActual<object>('@ValenceClient/music/fetchMusic'),
+jest.mock("@ValenceClient/music/fetchMusic", () => ({
+  ...jest.requireActual<object>("@ValenceClient/music/fetchMusic"),
   fetchAlbums: jest.fn(),
   fetchArtists: jest.fn(),
   fetchLiked: jest.fn(),
 }));
-jest.mock('@ValenceClient/music/fetchPlaylists');
-jest.mock('@ValenceClient/music/fetchMixes');
-jest.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+jest.mock("@ValenceClient/music/fetchPlaylists");
+jest.mock("@ValenceClient/music/fetchMixes");
+jest.mock("@ValenceClient/profiles/useIsWatchingKids", () => ({
   useIsWatchingKids: jest.fn(() => false),
 }));
 
 const mockServer = { hasCompilations: false };
 
-jest.mock('@ValenceClient/about/useServerHas', () => ({
+jest.mock("@ValenceClient/about/useServerHas", () => ({
   useServerHas: (feature: string) =>
-    feature === 'music.compilations' ? mockServer.hasCompilations : false,
+    feature === "music.compilations" ? mockServer.hasCompilations : false,
 }));
 
 beforeEach(() => {
@@ -45,7 +45,7 @@ const theFirst = <T,>(found: T[]): T => {
   const [first] = found;
 
   if (first === undefined) {
-    throw new Error('Nothing was found.');
+    throw new Error("Nothing was found.");
   }
 
   return first;
@@ -74,23 +74,23 @@ const theTab = () =>
     { wrapper: CacheScope },
   );
 
-describe('TheMusic', () => {
-  it('offers podcasts among its parts', async () => {
+describe("TheMusic", () => {
+  it("offers podcasts among its parts", async () => {
     const drawn = await theTab();
 
-    expect(drawn.getAllByText('Podcasts').length).toBeGreaterThan(0);
+    expect(drawn.getAllByText("Podcasts").length).toBeGreaterThan(0);
   });
 
-  it('offers a kids’ profile no podcasts', async () => {
+  it("offers a kids’ profile no podcasts", async () => {
     jest.mocked(useIsWatchingKids).mockReturnValue(true);
 
     const drawn = await theTab();
 
-    expect(drawn.getAllByText('Playlists').length).toBeGreaterThan(0);
-    expect(drawn.queryByText('Podcasts')).toBeNull();
+    expect(drawn.getAllByText("Playlists").length).toBeGreaterThan(0);
+    expect(drawn.queryByText("Podcasts")).toBeNull();
   });
 
-  it('offers liked songs, this profile’s playlists, and what was added lately', async () => {
+  it("offers liked songs, this profile’s playlists, and what was added lately", async () => {
     const onLiked = jest.fn();
     const onPlaylist = jest.fn();
     const onAlbum = jest.fn();
@@ -111,17 +111,17 @@ describe('TheMusic', () => {
       { wrapper: CacheScope },
     );
 
-    await drawn.findAllByText('Road trip');
-    await userEvent.press(theFirst(drawn.getAllByText('Road trip')));
-    await userEvent.press(theFirst(drawn.getAllByText('Liked songs')));
-    await userEvent.press(theFirst(drawn.getAllByText('Even In Arcadia')));
+    await drawn.findAllByText("Road trip");
+    await userEvent.press(theFirst(drawn.getAllByText("Road trip")));
+    await userEvent.press(theFirst(drawn.getAllByText("Liked songs")));
+    await userEvent.press(theFirst(drawn.getAllByText("Even In Arcadia")));
 
     expect(onPlaylist).toHaveBeenCalledWith(aPlaylist().id);
     expect(onLiked).toHaveBeenCalled();
     expect(onAlbum).toHaveBeenCalledWith(anAlbum().id);
   });
 
-  it('offers the compilations on a shelf of their own, where the server lists them', async () => {
+  it("offers the compilations on a shelf of their own, where the server lists them", async () => {
     mockServer.hasCompilations = true;
     const onAllCompilations = jest.fn();
     const drawn = await render(
@@ -142,11 +142,11 @@ describe('TheMusic', () => {
       { wrapper: CacheScope },
     );
 
-    expect(await drawn.findByText('Compilations')).toBeTruthy();
-    expect(fetchAlbums).toHaveBeenCalledWith('recent', expect.any(Number), 0, true);
+    expect(await drawn.findByText("Compilations")).toBeTruthy();
+    expect(fetchAlbums).toHaveBeenCalledWith("recent", expect.any(Number), 0, true);
   });
 
-  it('offers no compilations shelf where the server does not list them', async () => {
+  it("offers no compilations shelf where the server does not list them", async () => {
     const drawn = await render(
       <TheMusic
         header={null}
@@ -165,19 +165,19 @@ describe('TheMusic', () => {
       { wrapper: CacheScope },
     );
 
-    await drawn.findAllByText('Road trip');
+    await drawn.findAllByText("Road trip");
 
-    expect(drawn.queryByText('Compilations')).toBeNull();
-    expect(fetchAlbums).not.toHaveBeenCalledWith('recent', expect.any(Number), 0, true);
+    expect(drawn.queryByText("Compilations")).toBeNull();
+    expect(fetchAlbums).not.toHaveBeenCalledWith("recent", expect.any(Number), 0, true);
   });
 
-  it('offers the mixes of the genres and decades this profile plays, under Your top mixes', async () => {
+  it("offers the mixes of the genres and decades this profile plays, under Your top mixes", async () => {
     jest.mocked(fetchMixes).mockResolvedValue([
       {
-        id: 'decade-2020',
-        kind: 'decade',
-        title: '2020s Mix',
-        detail: 'Music from the 2020s',
+        id: "decade-2020",
+        kind: "decade",
+        title: "2020s Mix",
+        detail: "Music from the 2020s",
         trackCount: 30,
         coverAlbumIds: [],
         coverUrls: [],
@@ -202,10 +202,10 @@ describe('TheMusic', () => {
       { wrapper: CacheScope },
     );
 
-    expect(await drawn.findByText('Top mixes from your library')).toBeTruthy();
+    expect(await drawn.findByText("Top mixes from your library")).toBeTruthy();
 
-    await userEvent.press(drawn.getByText('2020s Mix'));
+    await userEvent.press(drawn.getByText("2020s Mix"));
 
-    expect(onMix).toHaveBeenCalledWith('decade-2020');
+    expect(onMix).toHaveBeenCalledWith("decade-2020");
   });
 });

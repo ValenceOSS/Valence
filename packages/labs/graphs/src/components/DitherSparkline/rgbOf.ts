@@ -6,12 +6,12 @@
  * @param colour - The colour, as CSS writes it.
  */
 const rgbOf = (colour: string): [number, number, number] | null => {
-  const probe = document.createElement('canvas');
+  const probe = document.createElement("canvas");
 
   probe.width = 1;
   probe.height = 1;
 
-  const context = probe.getContext('2d', { willReadFrequently: true });
+  const context = probe.getContext("2d", { willReadFrequently: true });
 
   if (context === null) {
     return null;

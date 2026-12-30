@@ -1,7 +1,7 @@
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import type { DiscordActivity } from '@ValenceClient/discord/aDiscordActivity';
-import type { DiscordStatusCardProps } from '@ValenceScreens/components/DiscordSettings/components/DiscordStatusCard/DiscordStatusCard.types';
-import { t } from '@ValenceI18n/t';
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import type { DiscordActivity } from "@ValenceClient/discord/aDiscordActivity";
+import type { DiscordStatusCardProps } from "@ValenceScreens/components/DiscordSettings/components/DiscordStatusCard/DiscordStatusCard.types";
+import { t } from "@ValenceI18n/t";
 
 const LISTENING = 2;
 
@@ -17,7 +17,7 @@ const AN_HOUR = 3600;
  * @returns The clock.
  */
 const aDiscordClock = (seconds: number): string =>
-  seconds >= AN_HOUR ? formatDuration(seconds) : formatDuration(seconds).padStart(5, '0');
+  seconds >= AN_HOUR ? formatDuration(seconds) : formatDuration(seconds).padStart(5, "0");
 
 /**
  * What Discord's profile card draws for this status, as the card component takes it: "Watching
@@ -37,11 +37,11 @@ const theCardOf = (activity: DiscordActivity, now: number): DiscordStatusCardPro
   return {
     heading:
       activity.type === LISTENING
-        ? t('screens.discordPreview.listeningToWhat', {
-            what: activity.name ?? t('common.valence'),
+        ? t("screens.discordPreview.listeningToWhat", {
+            what: activity.name ?? t("common.valence"),
           })
-        : t('screens.discordPreview.watchingWhat', {
-            what: activity.name ?? t('common.valence'),
+        : t("screens.discordPreview.watchingWhat", {
+            what: activity.name ?? t("common.valence"),
           }),
     details: activity.details,
     ...(activity.state === undefined ? {} : { state: activity.state }),
@@ -55,13 +55,13 @@ const theCardOf = (activity: DiscordActivity, now: number): DiscordStatusCardPro
           time:
             total === null
               ? {
-                  kind: 'elapsed' as const,
-                  elapsed: t('screens.discordPreview.timeElapsed', {
+                  kind: "elapsed" as const,
+                  elapsed: t("screens.discordPreview.timeElapsed", {
                     time: aDiscordClock(elapsed),
                   }),
                 }
               : {
-                  kind: 'progress' as const,
+                  kind: "progress" as const,
                   elapsed: aDiscordClock(elapsed),
                   total: aDiscordClock(total),
                   fraction: elapsed / total,

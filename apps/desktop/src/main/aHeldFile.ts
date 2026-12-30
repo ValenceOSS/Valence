@@ -1,15 +1,15 @@
-import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
-import { join } from 'node:path';
-import type { Readable } from 'node:stream';
-import { z } from 'zod';
+import { createReadStream } from "node:fs";
+import { stat } from "node:fs/promises";
+import { join } from "node:path";
+import type { Readable } from "node:stream";
+import { z } from "zod";
 import {
   theFileKept,
   theListeningKept,
   thePosterKept,
   theTrickplayKept,
-} from '@ValenceDesktop/main/theHeldFolder';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceDesktop/main/theHeldFolder";
+import { t } from "@ValenceI18n/t";
 
 const HELD =
   /^\/held\/(?<downloadId>[0-9a-fA-F-]{36})(?:(?<what>\/poster)|\/trickplay\/(?<sheet>[A-Za-z0-9_-][A-Za-z0-9._-]*))?$/u;
@@ -17,15 +17,15 @@ const HELD =
 const LISTENING = /^\/held\/listening\/(?<name>[a-z0-9][a-z0-9.-]*)$/u;
 
 const LISTENING_KINDS: Readonly<Record<string, string>> = {
-  flac: 'audio/flac',
-  mp3: 'audio/mpeg',
-  m4a: 'audio/mp4',
-  m4b: 'audio/mp4',
-  aac: 'audio/aac',
-  ogg: 'audio/ogg',
-  opus: 'audio/ogg',
-  wav: 'audio/wav',
-  jpg: 'image/jpeg',
+  flac: "audio/flac",
+  mp3: "audio/mpeg",
+  m4a: "audio/mp4",
+  m4b: "audio/mp4",
+  aac: "audio/aac",
+  ogg: "audio/ogg",
+  opus: "audio/ogg",
+  wav: "audio/wav",
+  jpg: "image/jpeg",
 };
 
 const RANGE = /^bytes=(?<from>\d*)-(?<to>\d*)$/u;
@@ -54,7 +54,7 @@ type Asked = {
 const asABody = (from: Readable): ReadableStream<Uint8Array> =>
   new ReadableStream<Uint8Array>({
     start: (controller) => {
-      from.on('data', (chunk: Buffer) => {
+      from.on("data", (chunk: Buffer) => {
         controller.enqueue(new Uint8Array(chunk));
 
         if ((controller.desiredSize ?? 0) <= 0) {
@@ -62,11 +62,11 @@ const asABody = (from: Readable): ReadableStream<Uint8Array> =>
         }
       });
 
-      from.on('end', () => {
+      from.on("end", () => {
         controller.close();
       });
 
-      from.on('error', (problem: Error) => {
+      from.on("error", (problem: Error) => {
         controller.error(problem);
       });
     },
@@ -92,34 +92,34 @@ const asABody = (from: Readable): ReadableStream<Uint8Array> =>
  * @returns The file and what kind of thing it is, or nothing where this is not a held file at all.
  */
 const whatWasAsked = (folder: string, pathname: string): Asked | null => {
-  const listening = LISTENING.exec(pathname)?.groups?.['name'];
+  const listening = LISTENING.exec(pathname)?.groups?.["name"];
 
   if (listening !== undefined) {
     return {
       path: theListeningKept(folder, listening),
-      kind: LISTENING_KINDS[listening.split('.').at(-1) ?? ''] ?? 'application/octet-stream',
+      kind: LISTENING_KINDS[listening.split(".").at(-1) ?? ""] ?? "application/octet-stream",
     };
   }
 
   const found = HELD.exec(pathname)?.groups;
-  const downloadId = DownloadIdSchema.safeParse(found?.['downloadId']);
+  const downloadId = DownloadIdSchema.safeParse(found?.["downloadId"]);
 
   if (!downloadId.success) {
     return null;
   }
 
-  const sheet = found?.['sheet'];
+  const sheet = found?.["sheet"];
 
   if (sheet !== undefined) {
     return {
       path: join(theTrickplayKept(folder, downloadId.data), sheet),
-      kind: sheet.endsWith('.vtt') ? 'text/vtt' : 'image/jpeg',
+      kind: sheet.endsWith(".vtt") ? "text/vtt" : "image/jpeg",
     };
   }
 
-  return found?.['what'] === undefined
-    ? { path: theFileKept(folder, downloadId.data), kind: 'video/mp4' }
-    : { path: thePosterKept(folder, downloadId.data), kind: 'image/jpeg' };
+  return found?.["what"] === undefined
+    ? { path: theFileKept(folder, downloadId.data), kind: "video/mp4" }
+    : { path: thePosterKept(folder, downloadId.data), kind: "image/jpeg" };
 };
 
 /**
@@ -143,13 +143,13 @@ const whichPart = (range: string | null, size: number): { from: number; to: numb
     return null;
   }
 
-  const said = found['from'] ?? '';
-  const until = found['to'] ?? '';
+  const said = found["from"] ?? "";
+  const until = found["to"] ?? "";
 
-  if (said === '') {
+  if (said === "") {
     const howMuch = Number(until);
 
-    return until === '' || howMuch <= 0
+    return until === "" || howMuch <= 0
       ? null
       : { from: Math.max(size - howMuch, 0), to: size - 1 };
   }
@@ -160,7 +160,7 @@ const whichPart = (range: string | null, size: number): { from: number; to: numb
     return null;
   }
 
-  return { from, to: until === '' ? size - 1 : Math.min(Number(until), size - 1) };
+  return { from, to: until === "" ? size - 1 : Math.min(Number(until), size - 1) };
 };
 
 /**
@@ -186,25 +186,25 @@ const aHeldFile = async (
   const asked = whatWasAsked(folder, pathname);
 
   if (asked === null) {
-    return new Response(t('desktop.main.aHeldFile.notAHeldFile'), { status: 404 });
+    return new Response(t("desktop.main.aHeldFile.notAHeldFile"), { status: 404 });
   }
 
   const there = await stat(asked.path).catch(() => null);
 
   if (there === null) {
-    return new Response(t('desktop.main.aHeldFile.thisClientIsNotHoldingThat'), { status: 404 });
+    return new Response(t("desktop.main.aHeldFile.thisClientIsNotHoldingThat"), { status: 404 });
   }
 
   const part = whichPart(range, there.size);
 
   const headers: Record<string, string> = {
-    'content-type': asked.kind,
-    'accept-ranges': 'bytes',
+    "content-type": asked.kind,
+    "accept-ranges": "bytes",
   };
 
   if (part === null) {
     return new Response(asABody(createReadStream(asked.path)), {
-      headers: { ...headers, 'content-length': String(there.size) },
+      headers: { ...headers, "content-length": String(there.size) },
     });
   }
 
@@ -212,8 +212,8 @@ const aHeldFile = async (
     status: 206,
     headers: {
       ...headers,
-      'content-length': String(part.to - part.from + 1),
-      'content-range': `bytes ${part.from}-${part.to}/${there.size}`,
+      "content-length": String(part.to - part.from + 1),
+      "content-range": `bytes ${part.from}-${part.to}/${there.size}`,
     },
   });
 };

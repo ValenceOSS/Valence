@@ -1,6 +1,6 @@
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { NotificationsPicture } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/NotificationsVignette/components/NotificationsPicture/NotificationsPicture';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { NotificationsPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/NotificationsVignette/components/NotificationsPicture/NotificationsPicture";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
 
 const ACTS_AT = 80;
 
@@ -16,7 +16,7 @@ const NotificationsScene = () => {
 
   return (
     <AbsoluteFill>
-      <div className="absolute left-4 top-6" {...(isActed ? { 'data-acted': '' } : {})}>
+      <div className="absolute left-4 top-6" {...(isActed ? { "data-acted": "" } : {})}>
         <NotificationsPicture isActed={isActed} />
       </div>
 
@@ -33,6 +33,6 @@ const NotificationsScene = () => {
   );
 };
 
-NotificationsScene.displayName = 'NotificationsScene';
+NotificationsScene.displayName = "NotificationsScene";
 
 export { NotificationsScene };

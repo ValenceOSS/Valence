@@ -1,4 +1,4 @@
-import { tvBrowserOf } from '@ValenceCore/functions/tvBrowserOf';
+import { tvBrowserOf } from "@ValenceCore/functions/tvBrowserOf";
 
 const LINUX = /\bLinux\b|\bX11\b/u;
 
@@ -7,9 +7,9 @@ const SAYS_ANDROID = /\bAndroid\b/u;
 const SAMSUNG_INTERNET = /\bSamsungBrowser\//u;
 
 /* oxlint-disable valence/no-hard-coded-strings -- what browsers answer when asked their platform, matched rather than shown */
-const ANDROID = 'Android';
+const ANDROID = "Android";
 
-const ANY_BROWSER_ON_ANDROID = 'Linux armv81';
+const ANY_BROWSER_ON_ANDROID = "Linux armv81";
 /* oxlint-enable valence/no-hard-coded-strings */
 
 /**

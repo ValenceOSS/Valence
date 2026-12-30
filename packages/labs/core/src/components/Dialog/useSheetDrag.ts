@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import type { RefObject } from 'react';
+import { useRef } from "react";
+import type { RefObject } from "react";
 
 type Pull = {
   clientY: number;
@@ -14,7 +14,7 @@ const LOWER_FASTER_THAN = 0.6;
 
 const STILL_UNDER = 4;
 
-const SETTLE = { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' } as const;
+const SETTLE = { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" } as const;
 
 /**
  * Lets a sheet be pulled down by its grabber, following the pointer one to one, and lowers it once it is pulled far or fast enough, or tapped; anything less settles it back.
@@ -39,18 +39,18 @@ const useSheetDrag = (
   const place = (distance: number) => {
     const el = panel.current;
     if (el === null) return;
-    if (distance === 0) el.style.removeProperty('--pull');
-    else el.style.setProperty('--pull', `${String(distance)}px`);
+    if (distance === 0) el.style.removeProperty("--pull");
+    else el.style.setProperty("--pull", `${String(distance)}px`);
   };
   const letGo = () => {
-    panel.current?.removeAttribute('data-pulled');
+    panel.current?.removeAttribute("data-pulled");
   };
   const settle = () => {
     const from = moved.current;
     letGo();
     place(0);
     if (from > 0) {
-      panel.current?.animate([{ translate: `0 ${String(from)}px` }, { translate: '0 0' }], SETTLE);
+      panel.current?.animate([{ translate: `0 ${String(from)}px` }, { translate: "0 0" }], SETTLE);
     }
   };
   return {
@@ -62,7 +62,7 @@ const useSheetDrag = (
     onPointerMove: (event) => {
       if (start.current === null || isStill) return;
       moved.current = Math.max(0, event.clientY - start.current.y);
-      panel.current?.setAttribute('data-pulled', '');
+      panel.current?.setAttribute("data-pulled", "");
       place(moved.current);
     },
     onPointerUp: (event) => {

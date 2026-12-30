@@ -1,5 +1,5 @@
-import { LINK_SETTINGS_DEFAULTS } from '@ValenceServer/linking/LinkSettings';
-import type { LinkSettings } from '@ValenceServer/linking/LinkSettings';
+import { LINK_SETTINGS_DEFAULTS } from "@ValenceServer/linking/LinkSettings";
+import type { LinkSettings } from "@ValenceServer/linking/LinkSettings";
 
 /**
  * Settings held in memory, as the server's own would be.

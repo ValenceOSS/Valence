@@ -1,5 +1,5 @@
-import { lerp } from './lerp';
-import { cornerOf } from './cornerOf';
+import { lerp } from "./lerp";
+import { cornerOf } from "./cornerOf";
 
 /** The frames a popup grows by when it opens over its own trigger rather than beside it. */
 const overFrames = (el: HTMLElement, m: DOMRect, r: DOMRect, rad: number): Keyframe[] => {
@@ -21,7 +21,7 @@ const overFrames = (el: HTMLElement, m: DOMRect, r: DOMRect, rad: number): Keyfr
     };
   };
   el.style.setProperty(
-    'transform-origin',
+    "transform-origin",
     `${(s.l + s.r) / 2 - m.left}px ${(s.t + s.b) / 2 - m.top}px`,
   );
   return [

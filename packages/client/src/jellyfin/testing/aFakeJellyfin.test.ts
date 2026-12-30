@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { aFakeJellyfin } from './aFakeJellyfin';
+import { describe, expect, it } from "vitest";
+import { aFakeJellyfin } from "./aFakeJellyfin";
 
-describe('aFakeJellyfin', () => {
-  it('answers as Jellyfin, refuses without the token, and records what it was asked', async () => {
+describe("aFakeJellyfin", () => {
+  it("answers as Jellyfin, refuses without the token, and records what it was asked", async () => {
     const jellyfin = aFakeJellyfin();
 
     expect((await jellyfin.send(`${jellyfin.address}/System/Info/Public`)).status).toBe(200);

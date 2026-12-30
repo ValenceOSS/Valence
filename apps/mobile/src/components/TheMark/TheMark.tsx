@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { ALayersMark } from '@ValenceMobile/components/ALayersMark/ALayersMark';
-import { useTheBrand } from '@ValenceMobile/hooks/useTheBrand';
-import { pictureOnThisServer } from '@ValenceMobile/platform/pictureOnThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheMarkProps } from './TheMark.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { ALayersMark } from "@ValenceMobile/components/ALayersMark/ALayersMark";
+import { useTheBrand } from "@ValenceMobile/hooks/useTheBrand";
+import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheMarkProps } from "./TheMark.types";
+import { t } from "@ValenceI18n/t";
 
 const WIDER_BY = 140 / 132;
 
@@ -29,7 +29,7 @@ const TheMark = ({ high = 28 }: TheMarkProps) => {
         uri={pictureOnThisServer(logo)}
         fit="contain"
         style={{ width: high, height: high, borderRadius: 6 }}
-        label={brand.name ?? t('common.valence')}
+        label={brand.name ?? t("common.valence")}
         onMissing={() => {
           setMissing(logo);
         }}
@@ -42,11 +42,11 @@ const TheMark = ({ high = 28 }: TheMarkProps) => {
       width={high * WIDER_BY}
       height={high}
       ink={colours.text}
-      label={t('common.valence')}
+      label={t("common.valence")}
     />
   );
 };
 
-TheMark.displayName = 'TheMark';
+TheMark.displayName = "TheMark";
 
 export { TheMark };

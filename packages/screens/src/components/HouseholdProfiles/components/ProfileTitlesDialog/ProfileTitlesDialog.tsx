@@ -1,14 +1,14 @@
-import { ArrowLeft as ArrowLeftIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { ProfileTitles } from './components/ProfileTitles/ProfileTitles';
-import type { ProfileTitlesDialogProps } from './ProfileTitlesDialog.types';
-import { t } from '@ValenceI18n/t';
+import { ArrowLeft as ArrowLeftIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { ProfileTitles } from "./components/ProfileTitles/ProfileTitles";
+import type { ProfileTitlesDialogProps } from "./ProfileTitlesDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The films and shows one profile is blocked from, or allowed past its age limits, as a sheet of its
@@ -28,12 +28,12 @@ const ProfileTitlesDialog = ({
   onChanging,
   onClose,
 }: ProfileTitlesDialogProps) => {
-  const name = profile?.name ?? '';
-  const isBlocking = effect === 'deny';
+  const name = profile?.name ?? "";
+  const isBlocking = effect === "deny";
   const title = t(
     isBlocking
-      ? 'phone.theAccount.parentalControls.blockedTitles'
-      : 'phone.theAccount.parentalControls.allowedTitles',
+      ? "phone.theAccount.parentalControls.blockedTitles"
+      : "phone.theAccount.parentalControls.allowedTitles",
   );
 
   return (
@@ -53,7 +53,7 @@ const ProfileTitlesDialog = ({
             variant="ghost"
             size="sm"
             icon={ArrowLeftIcon}
-            label={t('common.back')}
+            label={t("common.back")}
             tooltip={false}
             onClick={onClose}
           />
@@ -63,8 +63,8 @@ const ProfileTitlesDialog = ({
         <DialogSubtitle>
           {t(
             isBlocking
-              ? 'screens.householdProfiles.nameCannotWatchThese'
-              : 'screens.householdProfiles.nameCanWatchThese',
+              ? "screens.householdProfiles.nameCannotWatchThese"
+              : "screens.householdProfiles.nameCanWatchThese",
             { name },
           )}
         </DialogSubtitle>
@@ -83,11 +83,11 @@ const ProfileTitlesDialog = ({
         </DialogContent>
       )}
 
-      <DialogFooter dismiss={{ label: t('common.done'), onChoose: onClose }} />
+      <DialogFooter dismiss={{ label: t("common.done"), onChoose: onClose }} />
     </Dialog>
   );
 };
 
-ProfileTitlesDialog.displayName = 'ProfileTitlesDialog';
+ProfileTitlesDialog.displayName = "ProfileTitlesDialog";
 
 export { ProfileTitlesDialog };

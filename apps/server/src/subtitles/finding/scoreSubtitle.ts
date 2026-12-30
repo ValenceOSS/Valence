@@ -1,28 +1,28 @@
-import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
-import { SUBTITLE_SCORES } from './SUBTITLE_SCORES';
-import { releasePartsOf } from './releasePartsOf';
-import { SUBTITLE_CRITERIA } from '@ValenceContracts/schemas/SubtitleFinding';
-import type { SubtitleCriterion, SubtitleReason } from '@ValenceContracts/schemas/SubtitleFinding';
-import type { SubtitleVideo } from './SubtitleVideo';
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
+import { SUBTITLE_SCORES } from "./SUBTITLE_SCORES";
+import { releasePartsOf } from "./releasePartsOf";
+import { SUBTITLE_CRITERIA } from "@ValenceContracts/schemas/SubtitleFinding";
+import type { SubtitleCriterion, SubtitleReason } from "@ValenceContracts/schemas/SubtitleFinding";
+import type { SubtitleVideo } from "./SubtitleVideo";
 
 const SAME_FRAME_RATE = 0.01;
 
 const FILM_FRAME_RATES = [23.976, 23.98, 24];
 
 const SOURCE_FAMILIES: Readonly<Record<string, string>> = {
-  remux: 'disk-hd',
-  bluray: 'disk-hd',
-  webdl: 'web',
-  webrip: 'web',
-  hdtv: 'tv',
-  dvd: 'disk-sd',
+  remux: "disk-hd",
+  bluray: "disk-hd",
+  webdl: "web",
+  webrip: "web",
+  hdtv: "tv",
+  dvd: "disk-sd",
 };
 
 const EQUIVALENT_GROUPS: readonly (readonly string[])[] = [
-  ['framestor', 'w4nk3r', 'bhdstudio'],
-  ['lol', 'dimension'],
-  ['asap', 'immerse', 'fleet'],
-  ['avs', 'sva'],
+  ["framestor", "w4nk3r", "bhdstudio"],
+  ["lol", "dimension"],
+  ["asap", "immerse", "fleet"],
+  ["avs", "sva"],
 ];
 
 type SubtitleScore = {
@@ -43,7 +43,7 @@ type SubtitleScore = {
  * @returns Whether they match.
  */
 const isSameGroup = (mine: string, theirs: string): boolean => {
-  const plain = (group: string) => group.toLowerCase().replaceAll(/[^a-z0-9]/g, '');
+  const plain = (group: string) => group.toLowerCase().replaceAll(/[^a-z0-9]/g, "");
 
   return (
     plain(mine) === plain(theirs) ||
@@ -101,7 +101,7 @@ const scoreSubtitle = (
   if (subtitle.isExactMatch) {
     return {
       score: 100,
-      reasons: ['madeForThisFile'],
+      reasons: ["madeForThisFile"],
       matches: [...SUBTITLE_CRITERIA],
       misses: [],
       unknowns: [],
@@ -114,7 +114,7 @@ const scoreSubtitle = (
   const theirs = releasePartsOf(subtitle.release);
   const named = parseReleaseName(subtitle.release);
   const isAnotherEpisode =
-    video.kind === 'episode' &&
+    video.kind === "episode" &&
     ((video.season !== null && named.seasons.length > 0 && !named.seasons.includes(video.season)) ||
       (video.episode !== null &&
         named.episodes.length > 0 &&
@@ -129,50 +129,50 @@ const scoreSubtitle = (
     (SOURCE_FAMILIES[mine.source] ?? mine.source) ===
       (SOURCE_FAMILIES[theirs.source] ?? theirs.source);
   const matched = new Set<SubtitleCriterion>([
-    ...(sameSource ? (['source'] as const) : []),
+    ...(sameSource ? (["source"] as const) : []),
     ...(sameSource &&
     mine.group !== null &&
     theirs.group !== null &&
     isSameGroup(mine.group, theirs.group)
-      ? (['releaseGroup'] as const)
+      ? (["releaseGroup"] as const)
       : []),
-    ...(sameWhereBoth(mine.resolution, theirs.resolution) ? (['resolution'] as const) : []),
-    ...(sameWhereBoth(mine.videoCodec, theirs.videoCodec) ? (['videoCodec'] as const) : []),
-    ...(sameWhereBoth(mine.audioCodec, theirs.audioCodec) ? (['audioCodec'] as const) : []),
-    ...(sameOrNeither(mine.edition, theirs.edition) ? (['edition'] as const) : []),
-    ...(sameOrNeither(mine.service, theirs.service) ? (['streamingService'] as const) : []),
-    ...(hasFrameRates && !isDrifting ? (['frameRate'] as const) : []),
+    ...(sameWhereBoth(mine.resolution, theirs.resolution) ? (["resolution"] as const) : []),
+    ...(sameWhereBoth(mine.videoCodec, theirs.videoCodec) ? (["videoCodec"] as const) : []),
+    ...(sameWhereBoth(mine.audioCodec, theirs.audioCodec) ? (["audioCodec"] as const) : []),
+    ...(sameOrNeither(mine.edition, theirs.edition) ? (["edition"] as const) : []),
+    ...(sameOrNeither(mine.service, theirs.service) ? (["streamingService"] as const) : []),
+    ...(hasFrameRates && !isDrifting ? (["frameRate"] as const) : []),
   ]);
   const eitherUnnamed = (left: string | null, right: string | null) =>
     left === null || right === null;
   const undetermined = new Set<SubtitleCriterion>([
-    ...(eitherUnnamed(mine.source, theirs.source) ? (['source'] as const) : []),
-    ...(eitherUnnamed(mine.group, theirs.group) ? (['releaseGroup'] as const) : []),
-    ...(eitherUnnamed(mine.resolution, theirs.resolution) ? (['resolution'] as const) : []),
-    ...(eitherUnnamed(mine.videoCodec, theirs.videoCodec) ? (['videoCodec'] as const) : []),
-    ...(eitherUnnamed(mine.audioCodec, theirs.audioCodec) ? (['audioCodec'] as const) : []),
-    ...(mine.edition === null && theirs.edition === null ? (['edition'] as const) : []),
-    ...(mine.service === null && theirs.service === null ? (['streamingService'] as const) : []),
-    ...(hasFrameRates ? [] : (['frameRate'] as const)),
+    ...(eitherUnnamed(mine.source, theirs.source) ? (["source"] as const) : []),
+    ...(eitherUnnamed(mine.group, theirs.group) ? (["releaseGroup"] as const) : []),
+    ...(eitherUnnamed(mine.resolution, theirs.resolution) ? (["resolution"] as const) : []),
+    ...(eitherUnnamed(mine.videoCodec, theirs.videoCodec) ? (["videoCodec"] as const) : []),
+    ...(eitherUnnamed(mine.audioCodec, theirs.audioCodec) ? (["audioCodec"] as const) : []),
+    ...(mine.edition === null && theirs.edition === null ? (["edition"] as const) : []),
+    ...(mine.service === null && theirs.service === null ? (["streamingService"] as const) : []),
+    ...(hasFrameRates ? [] : (["frameRate"] as const)),
   ]);
   const weights: Readonly<Record<string, number>> = SUBTITLE_SCORES[video.kind];
   const most = Object.values(weights).reduce((sum, weight) => sum + weight, 0);
   const given = [
-    ...(video.kind === 'episode' ? ['series', 'year', 'season', 'episode'] : ['title', 'year']),
-    'hearingImpaired',
+    ...(video.kind === "episode" ? ["series", "year", "season", "episode"] : ["title", "year"]),
+    "hearingImpaired",
     ...matched,
   ].reduce((sum, criterion) => sum + (weights[criterion] ?? 0), 0);
-  const isSameRelease = matched.has('releaseGroup');
+  const isSameRelease = matched.has("releaseGroup");
   const reasons: SubtitleReason[] = [
-    ...(isDrifting ? (['differentFrameRate'] as const) : []),
-    ...(isSameRelease ? (['sameRelease'] as const) : []),
-    ...(matched.has('source') && !isSameRelease ? (['sameSource'] as const) : []),
-    ...(matched.has('resolution') ? (['sameResolution'] as const) : []),
-    ...(matched.has('videoCodec') ? (['sameVideoCodec'] as const) : []),
-    ...(sameWhereBoth(mine.service, theirs.service) ? (['sameService'] as const) : []),
-    ...(matched.has('audioCodec') ? (['sameAudioCodec'] as const) : []),
-    ...(sameWhereBoth(mine.edition, theirs.edition) ? (['sameEdition'] as const) : []),
-    ...(matched.has('frameRate') ? (['sameFrameRate'] as const) : []),
+    ...(isDrifting ? (["differentFrameRate"] as const) : []),
+    ...(isSameRelease ? (["sameRelease"] as const) : []),
+    ...(matched.has("source") && !isSameRelease ? (["sameSource"] as const) : []),
+    ...(matched.has("resolution") ? (["sameResolution"] as const) : []),
+    ...(matched.has("videoCodec") ? (["sameVideoCodec"] as const) : []),
+    ...(sameWhereBoth(mine.service, theirs.service) ? (["sameService"] as const) : []),
+    ...(matched.has("audioCodec") ? (["sameAudioCodec"] as const) : []),
+    ...(sameWhereBoth(mine.edition, theirs.edition) ? (["sameEdition"] as const) : []),
+    ...(matched.has("frameRate") ? (["sameFrameRate"] as const) : []),
   ];
 
   return {

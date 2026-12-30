@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { Prompt } from '@ValenceTv/components/Prompt/Prompt';
-import { putThePromptAway, whenPrompted } from '@ValenceTv/navigation/prompts';
-import type { Prompt as Asked } from '@ValenceTv/navigation/prompts';
+import { useEffect, useRef, useState } from "react";
+import { Prompt } from "@ValenceTv/components/Prompt/Prompt";
+import { putThePromptAway, whenPrompted } from "@ValenceTv/navigation/prompts";
+import type { Prompt as Asked } from "@ValenceTv/navigation/prompts";
 
 /**
  * Draws whatever question has been put on the screen, over everything else, and hands the remote
@@ -17,7 +17,7 @@ const PromptHost = () => {
   useEffect(
     () =>
       whenPrompted((prompt) => {
-        if (prompt !== null && typeof document !== 'undefined') {
+        if (prompt !== null && typeof document !== "undefined") {
           before.current = document.activeElement;
         }
 
@@ -44,6 +44,6 @@ const PromptHost = () => {
   );
 };
 
-PromptHost.displayName = 'PromptHost';
+PromptHost.displayName = "PromptHost";
 
 export { PromptHost };

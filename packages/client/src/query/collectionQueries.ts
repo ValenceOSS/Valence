@@ -1,8 +1,8 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchCollection, fetchCollections } from '@ValenceClient/collections/fetchCollections';
-import type { CollectionSubject } from '@ValenceContracts/schemas/Collection';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchCollection, fetchCollections } from "@ValenceClient/collections/fetchCollections";
+import type { CollectionSubject } from "@ValenceContracts/schemas/Collection";
 
-const COLLECTIONS = ['collections'] as const;
+const COLLECTIONS = ["collections"] as const;
 
 /**
  * The collections holding something this profile may see, with the empty ones too where asked for
@@ -13,7 +13,7 @@ const COLLECTIONS = ['collections'] as const;
  */
 const all = (withEmpty = false) =>
   queryOptions({
-    queryKey: [...COLLECTIONS, 'all', withEmpty ? 'withEmpty' : 'filled'],
+    queryKey: [...COLLECTIONS, "all", withEmpty ? "withEmpty" : "filled"],
     queryFn: () => fetchCollections({ withEmpty }),
   });
 
@@ -27,8 +27,8 @@ const containing = (subject: CollectionSubject) =>
   queryOptions({
     queryKey: [
       ...COLLECTIONS,
-      'containing',
-      'mediaItemId' in subject ? subject.mediaItemId : subject.seriesId,
+      "containing",
+      "mediaItemId" in subject ? subject.mediaItemId : subject.seriesId,
     ],
     queryFn: () => fetchCollections({ containing: subject }),
   });
@@ -41,7 +41,7 @@ const containing = (subject: CollectionSubject) =>
  */
 const one = (collectionId: string) =>
   queryOptions({
-    queryKey: [...COLLECTIONS, 'one', collectionId],
+    queryKey: [...COLLECTIONS, "one", collectionId],
     queryFn: () => fetchCollection(collectionId),
   });
 

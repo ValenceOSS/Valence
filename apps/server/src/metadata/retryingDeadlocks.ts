@@ -1,4 +1,4 @@
-import { isDeadlock } from '@ValenceDatabase/isDeadlock';
+import { isDeadlock } from "@ValenceDatabase/isDeadlock";
 
 const ATTEMPTS = 3;
 

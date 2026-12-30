@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { TextArea } from '@ValenceLabs/core/components/TextArea/TextArea';
-import { BOOK_STANDING_NOTE_MOST } from '@ValenceContracts/schemas/BookStanding';
-import type { PutAsideDialogProps } from './PutAsideDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { TextArea } from "@ValenceLabs/core/components/TextArea/TextArea";
+import { BOOK_STANDING_NOTE_MOST } from "@ValenceContracts/schemas/BookStanding";
+import type { PutAsideDialogProps } from "./PutAsideDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks before putting a book aside unfinished: a note, if any, of why or for when, kept with it.
@@ -22,17 +22,17 @@ import { t } from '@ValenceI18n/t';
  * @param onPutAside - Puts the book aside with the note written, or none.
  */
 const PutAsideDialog = ({ title, isOpen, onClose, onPutAside }: PutAsideDialogProps) => {
-  const [note, setNote] = useState('');
+  const [note, setNote] = useState("");
 
   useEffect(() => {
     if (isOpen) {
-      setNote('');
+      setNote("");
     }
   }, [isOpen]);
 
   return (
     <Dialog
-      label={t('screens.bookDialog.putAsideTitle', { title })}
+      label={t("screens.bookDialog.putAsideTitle", { title })}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -41,14 +41,14 @@ const PutAsideDialog = ({ title, isOpen, onClose, onPutAside }: PutAsideDialogPr
       }}
     >
       <DialogHeader compact>
-        <DialogTitle>{t('screens.bookDialog.putAsideTitle', { title })}</DialogTitle>
-        <DialogSubtitle>{t('screens.bookDialog.putAsideDetail')}</DialogSubtitle>
+        <DialogTitle>{t("screens.bookDialog.putAsideTitle", { title })}</DialogTitle>
+        <DialogSubtitle>{t("screens.bookDialog.putAsideDetail")}</DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
-        <Field label={t('screens.adminArea.titleDetails.note')}>
+        <Field label={t("screens.adminArea.titleDetails.note")}>
           <TextArea
-            placeholder={t('screens.bookDialog.putAsideNoteExample')}
+            placeholder={t("screens.bookDialog.putAsideNoteExample")}
             value={note}
             onChange={(event) => {
               setNote(event.target.value.slice(0, BOOK_STANDING_NOTE_MOST));
@@ -60,11 +60,11 @@ const PutAsideDialog = ({ title, isOpen, onClose, onPutAside }: PutAsideDialogPr
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
-          label: t('screens.bookDialog.pauseForLater'),
+          label: t("screens.bookDialog.pauseForLater"),
           onChoose: () => {
-            onPutAside(note.trim() === '' ? null : note.trim());
+            onPutAside(note.trim() === "" ? null : note.trim());
           },
         }}
       />
@@ -72,6 +72,6 @@ const PutAsideDialog = ({ title, isOpen, onClose, onPutAside }: PutAsideDialogPr
   );
 };
 
-PutAsideDialog.displayName = 'PutAsideDialog';
+PutAsideDialog.displayName = "PutAsideDialog";
 
 export { PutAsideDialog };

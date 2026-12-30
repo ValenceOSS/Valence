@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { Animated } from 'react-native';
+import type { ReactNode } from "react";
+import type { Animated } from "react-native";
 
 type ASwipedTitleProps = {
   shift: Animated.Value;

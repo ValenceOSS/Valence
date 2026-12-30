@@ -1,18 +1,18 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
-import { FulfilmentSchema, ProwlarrImportSchema } from './ArrApp';
-import { DownloadClientKindSchema } from './DownloadClient';
-import { LibraryKindSchema } from './Library';
-import { MusicBrainzIdSchema } from './MediaRequest';
-import { ProfileKindSchema } from './QualityProfile';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { FulfilmentSchema, ProwlarrImportSchema } from "./ArrApp";
+import { DownloadClientKindSchema } from "./DownloadClient";
+import { LibraryKindSchema } from "./Library";
+import { MusicBrainzIdSchema } from "./MediaRequest";
+import { ProfileKindSchema } from "./QualityProfile";
 
 const ARR_IMPORT_SOURCE_KINDS = [
-  'radarr',
-  'sonarr',
-  'lidarr',
-  'prowlarr',
-  'overseerr',
-  'jellyseerr',
+  "radarr",
+  "sonarr",
+  "lidarr",
+  "prowlarr",
+  "overseerr",
+  "jellyseerr",
 ] as const;
 
 const ArrImportSourceKindSchema = z.enum(ARR_IMPORT_SOURCE_KINDS);
@@ -28,7 +28,7 @@ const ArrPathMappingSchema = z.object({
   to: z.string().trim().min(1).max(500),
 });
 
-const ARR_LIBRARY_CHOICES = ['handOff', 'takeOver', 'leave'] as const;
+const ARR_LIBRARY_CHOICES = ["handOff", "takeOver", "leave"] as const;
 
 const ArrLibraryChoiceSchema = z.enum(ARR_LIBRARY_CHOICES);
 
@@ -51,7 +51,7 @@ const ArrImportOrderSchema = ArrImportAskSchema.extend({
   libraries: z.array(ArrImportLibrarySchema).max(500).default([]),
 });
 
-const ARR_IMPORT_STANDINGS = ['new', 'kept', 'unsupported'] as const;
+const ARR_IMPORT_STANDINGS = ["new", "kept", "unsupported"] as const;
 
 const ArrImportStandingSchema = z.enum(ARR_IMPORT_STANDINGS);
 
@@ -64,7 +64,7 @@ const ArrImportedSourceSchema = z.object({
   problem: MessageSchema.nullable(),
 });
 
-const ARR_SECRET_FIELDS = ['password', 'apiKey'] as const;
+const ARR_SECRET_FIELDS = ["password", "apiKey"] as const;
 
 const ArrImportSecretSchema = z.object({
   key: z.string(),
@@ -87,7 +87,7 @@ const ArrImportClientSchema = z.object({
 const ArrImportIndexerSchema = z.object({
   key: z.string(),
   name: z.string(),
-  kind: z.enum(['torznab', 'newznab']).nullable(),
+  kind: z.enum(["torznab", "newznab"]).nullable(),
   url: z.string().nullable(),
   from: z.array(z.string()),
   standing: ArrImportStandingSchema,
@@ -150,7 +150,7 @@ const ArrRequesterSchema = z.object({
   jellyfinUserId: z.string().nullable(),
 });
 
-const ARR_WANTED_KINDS = ['film', 'series', 'artist'] as const;
+const ARR_WANTED_KINDS = ["film", "series", "artist"] as const;
 
 const ArrWantedSchema = z.object({
   key: z.string().min(1).max(200),

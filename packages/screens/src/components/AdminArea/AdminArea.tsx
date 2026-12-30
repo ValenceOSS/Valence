@@ -1,52 +1,52 @@
-import { isBookKind } from '@ValenceContracts/functions/isBookKind';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { WhatsNewInValence } from '@ValenceScreens/components/AdminArea/components/WhatsNewInValence/WhatsNewInValence';
-import { WorkUnderWay } from '@ValenceScreens/components/AdminArea/components/WorkUnderWay/WorkUnderWay';
-import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
-import { t } from '@ValenceI18n/t';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { TriangleAlert as TriangleAlertIcon } from '@keyline-icons/react/fill';
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
-import { motion } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
-import { EncodingSettings } from './components/EncodingSettings/EncodingSettings';
-import { SettingsPanel } from './components/SettingsPanel/SettingsPanel';
-import { ArtistRequestsCard } from './components/ArtistRequestsCard/ArtistRequestsCard';
-import { RequestPageCard } from './components/RequestPageCard/RequestPageCard';
-import { AlertsPanel } from './components/AlertsPanel/AlertsPanel';
-import { AnnouncementCard } from './components/AnnouncementCard/AnnouncementCard';
-import { EmailCard } from './components/EmailCard/EmailCard';
-import { LiveTvPanel } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/LiveTvPanel';
-import { StoragePanel } from '@ValenceScreens/components/AdminArea/components/StoragePanel/StoragePanel';
-import { OnScreenCard } from './components/OnScreenCard/OnScreenCard';
-import { SubtitlesCard } from '@ValenceScreens/components/AdminArea/components/SubtitlesCard/SubtitlesCard';
-import { WatchHistoryCard } from '@ValenceScreens/components/AdminArea/components/WatchHistoryCard/WatchHistoryCard';
-import { ActivityPanel } from './components/ActivityPanel/ActivityPanel';
-import { ObservabilityPage } from '@ValenceScreens/components/ObservabilityPage/ObservabilityPage';
-import { LibrariesPanel } from './components/LibrariesPanel/LibrariesPanel';
-import { EncodingPanel } from './components/EncodingPanel/EncodingPanel';
-import { KeptCopiesDialog } from './components/KeptCopiesDialog/KeptCopiesDialog';
-import { PreTranscodingCard } from './components/PreTranscodingCard/PreTranscodingCard';
-import { AudiobookMatchDialog } from '@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/AudiobookMatchDialog';
-import type { CatalogueAddress } from '@ValenceScreens/components/AdminArea/components/CataloguePanel/CatalogueAddress.types';
-import type { KeptCopiesSubject } from './components/KeptCopiesDialog/KeptCopiesDialog.types';
-import { MediaTab } from './components/MediaTab/MediaTab';
-import { ReencodeDialog } from '@ValenceScreens/components/ReencodeDialog/ReencodeDialog';
-import { ReencodeReview } from '@ValenceScreens/components/ReencodeReview/ReencodeReview';
+import { isBookKind } from "@ValenceContracts/functions/isBookKind";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { WhatsNewInValence } from "@ValenceScreens/components/AdminArea/components/WhatsNewInValence/WhatsNewInValence";
+import { WorkUnderWay } from "@ValenceScreens/components/AdminArea/components/WorkUnderWay/WorkUnderWay";
+import { translateMessageIfAny } from "@ValenceI18n/translateMessageIfAny";
+import { t } from "@ValenceI18n/t";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { TriangleAlert as TriangleAlertIcon } from "@keyline-icons/react/fill";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { motion } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { TabPanel } from "@ValenceLabs/core/components/TabPanel/TabPanel";
+import { EncodingSettings } from "./components/EncodingSettings/EncodingSettings";
+import { SettingsPanel } from "./components/SettingsPanel/SettingsPanel";
+import { ArtistRequestsCard } from "./components/ArtistRequestsCard/ArtistRequestsCard";
+import { RequestPageCard } from "./components/RequestPageCard/RequestPageCard";
+import { AlertsPanel } from "./components/AlertsPanel/AlertsPanel";
+import { AnnouncementCard } from "./components/AnnouncementCard/AnnouncementCard";
+import { EmailCard } from "./components/EmailCard/EmailCard";
+import { LiveTvPanel } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/LiveTvPanel";
+import { StoragePanel } from "@ValenceScreens/components/AdminArea/components/StoragePanel/StoragePanel";
+import { OnScreenCard } from "./components/OnScreenCard/OnScreenCard";
+import { SubtitlesCard } from "@ValenceScreens/components/AdminArea/components/SubtitlesCard/SubtitlesCard";
+import { WatchHistoryCard } from "@ValenceScreens/components/AdminArea/components/WatchHistoryCard/WatchHistoryCard";
+import { ActivityPanel } from "./components/ActivityPanel/ActivityPanel";
+import { ObservabilityPage } from "@ValenceScreens/components/ObservabilityPage/ObservabilityPage";
+import { LibrariesPanel } from "./components/LibrariesPanel/LibrariesPanel";
+import { EncodingPanel } from "./components/EncodingPanel/EncodingPanel";
+import { KeptCopiesDialog } from "./components/KeptCopiesDialog/KeptCopiesDialog";
+import { PreTranscodingCard } from "./components/PreTranscodingCard/PreTranscodingCard";
+import { AudiobookMatchDialog } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/AudiobookMatchDialog";
+import type { CatalogueAddress } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/CatalogueAddress.types";
+import type { KeptCopiesSubject } from "./components/KeptCopiesDialog/KeptCopiesDialog.types";
+import { MediaTab } from "./components/MediaTab/MediaTab";
+import { ReencodeDialog } from "@ValenceScreens/components/ReencodeDialog/ReencodeDialog";
+import { ReencodeReview } from "@ValenceScreens/components/ReencodeReview/ReencodeReview";
 import {
   cancelReencode,
   confirmReencode,
   fetchReencodeEstimate,
   rejectReencode,
   startReencodes,
-} from '@ValenceClient/admin/fetchReencodes';
-import { FixMatchDialog } from '@ValenceScreens/components/AdminArea/components/FixMatchDialog/FixMatchDialog';
-import { ArtworkPicker } from './components/ArtworkPicker/ArtworkPicker';
-import type { ArtworkSubject } from './components/ArtworkPicker/ArtworkPicker.types';
-import { CorrectionPicker } from '@ValenceScreens/components/AdminArea/components/CorrectionPicker/CorrectionPicker';
-import { PosterMatchList } from '@ValenceScreens/components/AdminArea/components/PosterMatchList/PosterMatchList';
-import { MusicMatchList } from '@ValenceScreens/components/AdminArea/components/MusicMatchList/MusicMatchList';
+} from "@ValenceClient/admin/fetchReencodes";
+import { FixMatchDialog } from "@ValenceScreens/components/AdminArea/components/FixMatchDialog/FixMatchDialog";
+import { ArtworkPicker } from "./components/ArtworkPicker/ArtworkPicker";
+import type { ArtworkSubject } from "./components/ArtworkPicker/ArtworkPicker.types";
+import { CorrectionPicker } from "@ValenceScreens/components/AdminArea/components/CorrectionPicker/CorrectionPicker";
+import { PosterMatchList } from "@ValenceScreens/components/AdminArea/components/PosterMatchList/PosterMatchList";
+import { MusicMatchList } from "@ValenceScreens/components/AdminArea/components/MusicMatchList/MusicMatchList";
 import {
   correctAlbum,
   correctBook,
@@ -54,25 +54,25 @@ import {
   forgetBookCorrection,
   searchAlbumMatches,
   searchBookMatches,
-} from '@ValenceClient/admin/fetchCorrections';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { BookMatch } from '@ValenceContracts/schemas/BookMatch';
-import type { MusicAlbum } from '@ValenceContracts/schemas/Music';
-import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
-import { PreviewMomentPicker } from '@ValenceScreens/components/PreviewMomentPicker/PreviewMomentPicker';
-import { ChapterTitlesDialog } from './components/ChapterTitlesDialog/ChapterTitlesDialog';
-import { OverviewPanel } from './components/OverviewPanel/OverviewPanel';
-import { RolesPanel } from './components/RolesPanel/RolesPanel';
-import { WebhooksPanel } from './components/WebhooksPanel/WebhooksPanel';
-import { LinkedServersPanel } from './components/LinkedServersPanel/LinkedServersPanel';
-import { PluginsPanel } from './components/PluginsPanel/PluginsPanel';
-import { ImportWizard } from '@ValenceScreens/components/ImportWizard/ImportWizard';
-import { SharesPanel } from './components/SharesPanel/SharesPanel';
-import { StatisticsPanel } from './components/StatisticsPanel/StatisticsPanel';
-import { AuditPanel } from './components/AuditPanel/AuditPanel';
-import { BackupsPanel } from './components/BackupsPanel/BackupsPanel';
-import { UpdatesPanel } from './components/UpdatesPanel/UpdatesPanel';
+} from "@ValenceClient/admin/fetchCorrections";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { BookMatch } from "@ValenceContracts/schemas/BookMatch";
+import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
+import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
+import { PreviewMomentPicker } from "@ValenceScreens/components/PreviewMomentPicker/PreviewMomentPicker";
+import { ChapterTitlesDialog } from "./components/ChapterTitlesDialog/ChapterTitlesDialog";
+import { OverviewPanel } from "./components/OverviewPanel/OverviewPanel";
+import { RolesPanel } from "./components/RolesPanel/RolesPanel";
+import { WebhooksPanel } from "./components/WebhooksPanel/WebhooksPanel";
+import { LinkedServersPanel } from "./components/LinkedServersPanel/LinkedServersPanel";
+import { PluginsPanel } from "./components/PluginsPanel/PluginsPanel";
+import { ImportWizard } from "@ValenceScreens/components/ImportWizard/ImportWizard";
+import { SharesPanel } from "./components/SharesPanel/SharesPanel";
+import { StatisticsPanel } from "./components/StatisticsPanel/StatisticsPanel";
+import { AuditPanel } from "./components/AuditPanel/AuditPanel";
+import { BackupsPanel } from "./components/BackupsPanel/BackupsPanel";
+import { UpdatesPanel } from "./components/UpdatesPanel/UpdatesPanel";
 import {
   changeWebhook,
   createWebhook,
@@ -80,11 +80,11 @@ import {
   redeliverWebhook,
   setWebhookEnabled,
   testWebhook,
-} from '@ValenceClient/admin/fetchWebhooks';
-import { AccountsPanel } from './components/AccountsPanel/AccountsPanel';
-import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
-import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
+} from "@ValenceClient/admin/fetchWebhooks";
+import { AccountsPanel } from "./components/AccountsPanel/AccountsPanel";
+import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
+import { staggerVariants } from "@ValenceLabs/core/animations/staggerVariants";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
 import {
   watchMonitor,
   watchActiveSessions,
@@ -94,52 +94,52 @@ import {
   resumeSession,
   addJobTrigger,
   removeJobTrigger,
-} from '@ValenceClient/admin/fetchAdmin';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { useKeptAnswers } from '@ValenceClient/query/useKeptAnswers';
-import { useLookAgainWhenShown } from '@ValenceClient/query/useLookAgainWhenShown';
-import { freshnessOf } from '@ValenceClient/query/freshnessOf';
-import { StatStrip } from './components/StatStrip/StatStrip';
-import { rateFigure } from './components/StatStrip/rateFigure';
-import { ProcessorInfo } from './components/ProcessorInfo/ProcessorInfo';
-import { NetworkInfo } from './components/NetworkInfo/NetworkInfo';
-import { MemoryInfo } from './components/MemoryInfo/MemoryInfo';
-import { EngineGraphs } from '@ValenceScreens/components/AdminArea/components/EngineGraphs/EngineGraphs';
-import type { EngineReading } from '@ValenceScreens/components/AdminArea/components/EngineGraphs/EngineGraphs.types';
-import { DriveList } from './components/DriveList/DriveList';
-import { DeviceLoadList } from './components/DeviceLoadList/DeviceLoadList';
-import { isSpreadingStreams } from './isSpreadingStreams';
-import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
-import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
-import type { LoadReading } from './components/OverviewPanel/components/LoadChart/LoadChart.types';
-import { bucketReadings } from './components/OverviewPanel/components/LoadChart/bucketReadings';
-import { ConcernsBell } from './components/ConcernsBell/ConcernsBell';
-import { AdminSetupGuide } from './components/AdminSetupGuide/AdminSetupGuide';
+} from "@ValenceClient/admin/fetchAdmin";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { useKeptAnswers } from "@ValenceClient/query/useKeptAnswers";
+import { useLookAgainWhenShown } from "@ValenceClient/query/useLookAgainWhenShown";
+import { freshnessOf } from "@ValenceClient/query/freshnessOf";
+import { StatStrip } from "./components/StatStrip/StatStrip";
+import { rateFigure } from "./components/StatStrip/rateFigure";
+import { ProcessorInfo } from "./components/ProcessorInfo/ProcessorInfo";
+import { NetworkInfo } from "./components/NetworkInfo/NetworkInfo";
+import { MemoryInfo } from "./components/MemoryInfo/MemoryInfo";
+import { EngineGraphs } from "@ValenceScreens/components/AdminArea/components/EngineGraphs/EngineGraphs";
+import type { EngineReading } from "@ValenceScreens/components/AdminArea/components/EngineGraphs/EngineGraphs.types";
+import { DriveList } from "./components/DriveList/DriveList";
+import { DeviceLoadList } from "./components/DeviceLoadList/DeviceLoadList";
+import { isSpreadingStreams } from "./isSpreadingStreams";
+import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
+import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
+import type { LoadReading } from "./components/OverviewPanel/components/LoadChart/LoadChart.types";
+import { bucketReadings } from "./components/OverviewPanel/components/LoadChart/bucketReadings";
+import { ConcernsBell } from "./components/ConcernsBell/ConcernsBell";
+import { AdminSetupGuide } from "./components/AdminSetupGuide/AdminSetupGuide";
 import {
   hasBeenTakenToSetup,
   hideSetupGuide,
   isSetupGuideHidden,
   markTakenToSetup,
-} from './setupGuidePreference';
-import { collectConcerns } from './collectConcerns';
-import { concernKey } from './concernKey';
-import { readDismissedConcerns, saveDismissedConcerns } from './dismissedConcerns';
-import { standingDismissals } from './standingDismissals';
-import { memoryEnvelope } from './memoryEnvelope';
-import { libraryDisk } from './libraryDisk';
-import { describeGraphics } from './describeGraphics';
-import { describeFfmpeg } from './describeFfmpeg';
-import { describeAcceleration } from './describeAcceleration';
-import { describeChains } from './describeChains';
-import { describeToneMapping } from './describeToneMapping';
+} from "./setupGuidePreference";
+import { collectConcerns } from "./collectConcerns";
+import { concernKey } from "./concernKey";
+import { readDismissedConcerns, saveDismissedConcerns } from "./dismissedConcerns";
+import { standingDismissals } from "./standingDismissals";
+import { memoryEnvelope } from "./memoryEnvelope";
+import { libraryDisk } from "./libraryDisk";
+import { describeGraphics } from "./describeGraphics";
+import { describeFfmpeg } from "./describeFfmpeg";
+import { describeAcceleration } from "./describeAcceleration";
+import { describeChains } from "./describeChains";
+import { describeToneMapping } from "./describeToneMapping";
 import {
   watchJob,
   subscribe as subscribeToScans,
@@ -152,40 +152,40 @@ import {
   runDefinedJobAll,
   clearPartsOfAll,
   stopJobs,
-} from './scanCoordinator';
-import { followRunningJobs } from './followRunningJobs';
-import { usePageIsShown } from '@ValenceScreens/visibility/usePageIsShown';
+} from "./scanCoordinator";
+import { followRunningJobs } from "./followRunningJobs";
+import { usePageIsShown } from "@ValenceScreens/visibility/usePageIsShown";
 import {
   failureOfAnswer,
   failureOfMissing,
   failureOfRefusal,
-} from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { signOutSession } from '@ValenceClient/admin/fetchAccountSessions';
-import type { Library, MediaSummary } from '@ValenceContracts/schemas/Library';
+} from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { signOutSession } from "@ValenceClient/admin/fetchAccountSessions";
+import type { Library, MediaSummary } from "@ValenceContracts/schemas/Library";
 import type {
   Reencode,
   ReencodeEstimate,
   ReencodeSettings,
-} from '@ValenceContracts/schemas/Reencode';
-import type { JobSchedules, ScheduleTrigger } from '@ValenceClient/admin/fetchAdmin';
-import type { CreatedWebhook } from '@ValenceClient/admin/fetchWebhooks';
-import { ADMIN_PANELS } from '@ValenceScreens/components/AdminArea/adminSections';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { RequestsPanel } from './components/RequestsPanel/RequestsPanel';
-import { ArrAppsPanel } from './components/ArrAppsPanel/ArrAppsPanel';
-import { SeerrCard } from './components/SeerrCard/SeerrCard';
-import { IndexersPanel } from './components/IndexersPanel/IndexersPanel';
-import { CataloguePanel } from '@ValenceScreens/components/AdminArea/components/CataloguePanel/CataloguePanel';
-import { ProfilesPanel } from '@ValenceScreens/components/AdminArea/components/ProfilesPanel/ProfilesPanel';
-import { DownloadsPanel } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/DownloadsPanel';
-import type { AdminAreaProps } from './AdminArea.types';
-import type { ObservabilitySearch } from '@ValenceClient/admin/ObservabilitySearchSchema';
-import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
+} from "@ValenceContracts/schemas/Reencode";
+import type { JobSchedules, ScheduleTrigger } from "@ValenceClient/admin/fetchAdmin";
+import type { CreatedWebhook } from "@ValenceClient/admin/fetchWebhooks";
+import { ADMIN_PANELS } from "@ValenceScreens/components/AdminArea/adminSections";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { RequestsPanel } from "./components/RequestsPanel/RequestsPanel";
+import { ArrAppsPanel } from "./components/ArrAppsPanel/ArrAppsPanel";
+import { SeerrCard } from "./components/SeerrCard/SeerrCard";
+import { IndexersPanel } from "./components/IndexersPanel/IndexersPanel";
+import { CataloguePanel } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/CataloguePanel";
+import { ProfilesPanel } from "@ValenceScreens/components/AdminArea/components/ProfilesPanel/ProfilesPanel";
+import { DownloadsPanel } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/DownloadsPanel";
+import type { AdminAreaProps } from "./AdminArea.types";
+import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
+import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
 
 const HISTORY_LENGTH = 60;
 
-const CATALOGUE_AT_FIRST: CatalogueAddress = { tab: 'films', title: null };
+const CATALOGUE_AT_FIRST: CatalogueAddress = { tab: "films", title: null };
 
 const RECENT_READINGS = 48;
 
@@ -272,7 +272,7 @@ const AdminArea = ({
 
   const [readings, setReadings] = useState<LoadReading[]>([]);
   const history = useMemo(() => readings.map((reading) => reading.systemCpuPercent), [readings]);
-  const storedHistory = useQuery({ ...adminQueries.resourceHistory('24h'), enabled: isShown });
+  const storedHistory = useQuery({ ...adminQueries.resourceHistory("24h"), enabled: isShown });
   const recent = useMemo(() => {
     const since = Date.now() - RECENT_SPAN_MS;
     const stored = (storedHistory.data ?? []).filter((sample) => sample.atMs >= since);
@@ -308,7 +308,7 @@ const AdminArea = ({
   const [dressing, setDressing] = useState<ArtworkSubject | null>(null);
   const [correctingAlbum, setCorrectingAlbum] = useState<MusicAlbum | null>(null);
   const [correctingBook, setCorrectingBook] = useState<Book | null>(null);
-  const hasChapterTitles = useServerHas('chapters.titles') === true;
+  const hasChapterTitles = useServerHas("chapters.titles") === true;
   const [editingChapters, setEditingChapters] = useState<Book | null>(null);
   const [choosingMoment, setChoosingMoment] = useState<MediaSummary | null>(null);
   const chosenDetail = useQuery(libraryQueries.detail(choosingMoment?.id ?? null));
@@ -357,7 +357,7 @@ const AdminArea = ({
   const libraries = useMemo(() => askedLibraries.data ?? [], [askedLibraries.data]);
 
   const libraryIds = useMemo(() => libraries.map((library) => library.id), [libraries]);
-  const isMediaShowing = panel === 'media' || isChoosingReencode;
+  const isMediaShowing = panel === "media" || isChoosingReencode;
 
   const askedEveryFile = useQuery({
     ...adminQueries.everyFile(libraryIds),
@@ -365,17 +365,17 @@ const AdminArea = ({
   });
 
   const askedReencodes = useQuery(adminQueries.reencodes());
-  const isLookingAtReencodes = useLookAgainWhenShown(panel === 'encoding', [
+  const isLookingAtReencodes = useLookAgainWhenShown(panel === "encoding", [
     adminQueries.reencodes().queryKey,
   ]);
 
   const askedPermissions = useQuery(sessionQueries.permissions());
   const mayDeleteMedia =
     askedPermissions.data?.isAdministrator === true ||
-    (askedPermissions.data?.permissions.includes('media.delete') ?? false);
+    (askedPermissions.data?.permissions.includes("media.delete") ?? false);
   const maySignDevicesOut =
     askedPermissions.data?.isAdministrator === true ||
-    (askedPermissions.data?.permissions.includes('account.manage') ?? false);
+    (askedPermissions.data?.permissions.includes("account.manage") ?? false);
 
   const everyFile = askedEveryFile.data ?? [];
   const reencodes = askedReencodes.data ?? [];
@@ -392,19 +392,19 @@ const AdminArea = ({
 
   const askedWebhooks = useQuery({
     ...adminQueries.webhooks(),
-    enabled: panel === 'webhooks',
+    enabled: panel === "webhooks",
   });
 
   const webhooks = askedWebhooks.data ?? [];
 
   const askedWebhookAccounts = useQuery({
     ...adminQueries.accounts(),
-    enabled: panel === 'webhooks',
+    enabled: panel === "webhooks",
   });
 
   const askedWebhookProfiles = useQuery({
     ...profileQueries.everyone(),
-    enabled: panel === 'webhooks',
+    enabled: panel === "webhooks",
   });
 
   const webhookAccounts = useMemo(
@@ -536,7 +536,7 @@ const AdminArea = ({
   };
 
   const nameOfLibrary = (libraryId: string): string =>
-    libraries.find((library) => library.id === libraryId)?.name ?? t('common.theLibrary');
+    libraries.find((library) => library.id === libraryId)?.name ?? t("common.theLibrary");
 
   const rescan = async (libraryId: string, force = false) => {
     const name = nameOfLibrary(libraryId);
@@ -544,9 +544,9 @@ const AdminArea = ({
 
     tellOutcome(
       force
-        ? t('screens.adminArea.readEveryFileOfNameAgain', { name })
-        : t('screens.adminArea.scannedName', { name }),
-      failureOfAnswer(taken, t('screens.adminArea.nameCouldNotBeScanned', { name })),
+        ? t("screens.adminArea.readEveryFileOfNameAgain", { name })
+        : t("screens.adminArea.scannedName", { name }),
+      failureOfAnswer(taken, t("screens.adminArea.nameCouldNotBeScanned", { name })),
     );
     await reloadLibraries();
   };
@@ -555,8 +555,8 @@ const AdminArea = ({
     const taken = await startScanAll(libraries);
 
     tellOutcome(
-      t('screens.adminArea.readEveryFileOfEveryLibrary'),
-      failureOfAnswer(taken, t('screens.adminArea.notEveryLibraryCouldBeRead')),
+      t("screens.adminArea.readEveryFileOfEveryLibrary"),
+      failureOfAnswer(taken, t("screens.adminArea.notEveryLibraryCouldBeRead")),
     );
     await reloadLibraries();
   };
@@ -565,8 +565,8 @@ const AdminArea = ({
     const taken = await startResetAll(libraries);
 
     tellOutcome(
-      t('screens.adminArea.rebuiltEveryLibrary'),
-      failureOfAnswer(taken, t('screens.adminArea.notEveryLibraryCouldBeRebuilt')),
+      t("screens.adminArea.rebuiltEveryLibrary"),
+      failureOfAnswer(taken, t("screens.adminArea.notEveryLibraryCouldBeRebuilt")),
     );
     await reloadLibraries();
   };
@@ -576,8 +576,8 @@ const AdminArea = ({
     const taken = await startRegeneratePreviews(libraryId);
 
     tellOutcome(
-      t('screens.adminArea.generatedTheMissingPreviewsOfName', { name }),
-      failureOfAnswer(taken, t('screens.adminArea.thePreviewsOfNameCouldNot', { name })),
+      t("screens.adminArea.generatedTheMissingPreviewsOfName", { name }),
+      failureOfAnswer(taken, t("screens.adminArea.thePreviewsOfNameCouldNot", { name })),
     );
   };
 
@@ -598,8 +598,8 @@ const AdminArea = ({
             : await runDefinedJob(kind);
 
       tellOutcome(
-        t('common.labelFinished', { label }),
-        failureOfAnswer(taken, t('screens.adminArea.labelCouldNotBeStarted', { label })),
+        t("common.labelFinished", { label }),
+        failureOfAnswer(taken, t("screens.adminArea.labelCouldNotBeStarted", { label })),
       );
       await reloadLibraries();
     },
@@ -613,8 +613,8 @@ const AdminArea = ({
     const added = await addJobTrigger(kind, trigger);
 
     const isAdded = tellOutcome(
-      t('screens.adminArea.scheduleAdded'),
-      failureOfMissing(added, t('screens.adminArea.thatScheduleCouldNotBeAdded')),
+      t("screens.adminArea.scheduleAdded"),
+      failureOfMissing(added, t("screens.adminArea.thatScheduleCouldNotBeAdded")),
     );
 
     if (added === null || !isAdded) {
@@ -655,8 +655,8 @@ const AdminArea = ({
 
     if (
       !tellOutcome(
-        t('screens.adminArea.scheduleRemoved'),
-        failureOfAnswer(removed, t('screens.adminArea.thatScheduleCouldNotBeRemoved')),
+        t("screens.adminArea.scheduleRemoved"),
+        failureOfAnswer(removed, t("screens.adminArea.thatScheduleCouldNotBeRemoved")),
       )
     ) {
       await reloadSchedules();
@@ -691,8 +691,8 @@ const AdminArea = ({
 
       void stopJobs(kind).then((stopped) => {
         tellOutcome(
-          t('screens.adminArea.askedLabelToStop', { label }),
-          failureOfAnswer(stopped, t('screens.adminArea.labelCouldNotBeStopped', { label })),
+          t("screens.adminArea.askedLabelToStop", { label }),
+          failureOfAnswer(stopped, t("screens.adminArea.labelCouldNotBeStopped", { label })),
         );
       });
     },
@@ -704,10 +704,10 @@ const AdminArea = ({
 
     try {
       tellOutcome(
-        t('screens.adminArea.stoppedThatStream'),
+        t("screens.adminArea.stoppedThatStream"),
         failureOfAnswer(
           await stopSession(clientId),
-          t('screens.adminArea.thatStreamCouldNotBeStopped'),
+          t("screens.adminArea.thatStreamCouldNotBeStopped"),
         ),
       );
       await reloadSessions();
@@ -721,10 +721,10 @@ const AdminArea = ({
 
     try {
       tellOutcome(
-        t('screens.adminArea.pausedThatStream'),
+        t("screens.adminArea.pausedThatStream"),
         failureOfAnswer(
           await pauseSession(clientId),
-          t('screens.adminArea.thatStreamCouldNotBePaused'),
+          t("screens.adminArea.thatStreamCouldNotBePaused"),
         ),
       );
       await reloadSessions();
@@ -738,10 +738,10 @@ const AdminArea = ({
 
     try {
       tellOutcome(
-        t('screens.adminArea.sentTheMessage'),
+        t("screens.adminArea.sentTheMessage"),
         failureOfAnswer(
           await messageSession(clientId, text),
-          t('screens.adminArea.theMessageCouldNotBeSent'),
+          t("screens.adminArea.theMessageCouldNotBeSent"),
         ),
       );
     } finally {
@@ -754,7 +754,7 @@ const AdminArea = ({
 
     try {
       tellOutcome(
-        t('screens.adminArea.signedThatDeviceOut'),
+        t("screens.adminArea.signedThatDeviceOut"),
         failureOfRefusal(await signOutSession(clientId)),
       );
       await reloadSessions();
@@ -768,10 +768,10 @@ const AdminArea = ({
 
     try {
       tellOutcome(
-        t('screens.adminArea.resumedThatStream'),
+        t("screens.adminArea.resumedThatStream"),
         failureOfAnswer(
           await resumeSession(clientId),
-          t('screens.adminArea.thatStreamCouldNotBeResumed'),
+          t("screens.adminArea.thatStreamCouldNotBeResumed"),
         ),
       );
       await reloadSessions();
@@ -881,21 +881,21 @@ const AdminArea = ({
   const graphicsInfo = (
     <>
       {cardName === null ? null : (
-        <ListFact label={t('screens.adminArea.hardware.card')}>{cardName}</ListFact>
+        <ListFact label={t("screens.adminArea.hardware.card")}>{cardName}</ListFact>
       )}
 
       {spreadDevices === null ? null : <DeviceLoadList devices={spreadDevices} />}
 
       {engineHistory.length === 0 ? null : <EngineGraphs history={engineHistory} />}
 
-      <ListFact label={t('screens.adminArea.hardwareEncoding')}>
-        {acceleration?.label ?? '—'}
+      <ListFact label={t("screens.adminArea.hardwareEncoding")}>
+        {acceleration?.label ?? "—"}
       </ListFact>
-      <ListFact label={t('screens.adminArea.hardwareChains')}>{chains?.label ?? '—'}</ListFact>
-      <ListFact label={t('screens.adminArea.hDRConversion')}>{toneMapping?.label ?? '—'}</ListFact>
+      <ListFact label={t("screens.adminArea.hardwareChains")}>{chains?.label ?? "—"}</ListFact>
+      <ListFact label={t("screens.adminArea.hDRConversion")}>{toneMapping?.label ?? "—"}</ListFact>
 
       {ffmpegLine === null ? null : (
-        <ListFact label={t('screens.adminArea.transcoder')}>{ffmpegLine}</ListFact>
+        <ListFact label={t("screens.adminArea.transcoder")}>{ffmpegLine}</ListFact>
       )}
 
       {toneMapping?.detail === null || toneMapping?.detail === undefined ? null : (
@@ -904,7 +904,7 @@ const AdminArea = ({
 
       {(resources?.graphicsNotes ?? []).length === 0 ? null : (
         <ListNote>
-          <span className="block text-text">{t('screens.adminArea.whyThereIsNoFigure')}</span>
+          <span className="block text-text">{t("screens.adminArea.whyThereIsNoFigure")}</span>
           {(resources?.graphicsNotes ?? []).map((note) => (
             <span key={note} className="block">
               {note}
@@ -936,7 +936,7 @@ const AdminArea = ({
     overview?.settings.hasCatalogueKey === true &&
     libraries.some((library) => library.lastScannedAt !== null);
   const isGuideOffered = isEverythingRead && !isSetupHidden && !isSetupDone;
-  const isGuideOnOverview = panel === 'overview' && isGuideOffered;
+  const isGuideOnOverview = panel === "overview" && isGuideOffered;
 
   const hideSetup = () => {
     hideSetupGuide();
@@ -945,14 +945,14 @@ const AdminArea = ({
 
   useEffect(() => {
     if (
-      panel === 'overview' &&
+      panel === "overview" &&
       isEverythingRead &&
       libraries.length === 0 &&
       !isSetupHidden &&
       !hasBeenTakenToSetup()
     ) {
       markTakenToSetup();
-      onPanel('libraries');
+      onPanel("libraries");
     }
   }, [panel, isEverythingRead, libraries.length, isSetupHidden, onPanel]);
 
@@ -981,7 +981,7 @@ const AdminArea = ({
         <div className="pointer-events-none fixed end-4 bottom-4 z-40 flex flex-col items-end gap-2">
           <WhatsNewInValence
             onOpenUpdates={() => {
-              showPanel('updates');
+              showPanel("updates");
             }}
           />
           <WorkUnderWay
@@ -1002,10 +1002,10 @@ const AdminArea = ({
               hasScanned={libraries.some((library) => library.lastScannedAt !== null)}
               isScanning={isScanningAll}
               onAddLibrary={() => {
-                showPanel('libraries');
+                showPanel("libraries");
               }}
               onOpenSettings={() => {
-                showPanel('settings');
+                showPanel("settings");
               }}
               onScanAll={() => {
                 void rescanAll();
@@ -1021,8 +1021,8 @@ const AdminArea = ({
               !(overview?.settings.hiddenAlerts ?? []).includes(concern.id) &&
               !dismissedConcerns.includes(concernKey(concern)) &&
               !(
-                (isGuideOnOverview || (panel === 'libraries' && isGuideOffered)) &&
-                (concern.id === 'no-libraries' || concern.id === 'no-catalogue-key')
+                (isGuideOnOverview || (panel === "libraries" && isGuideOffered)) &&
+                (concern.id === "no-libraries" || concern.id === "no-catalogue-key")
               ),
           )}
           onOpenPanel={showPanel}
@@ -1035,19 +1035,19 @@ const AdminArea = ({
         />
       </motion.div>
 
-      <div className={panel === 'overview' ? undefined : 'hidden md:block'}>
+      <div className={panel === "overview" ? undefined : "hidden md:block"}>
         <StatStrip
           stats={[
             {
-              label: t('screens.adminArea.processor'),
+              label: t("screens.adminArea.processor"),
               value: <FormattedNumber value={Math.round(resources?.systemCpuPercent ?? 0)} />,
-              unit: '%',
+              unit: "%",
               fraction: (resources?.systemCpuPercent ?? 0) / 100,
               trend: recent.processor,
 
               trendMax: 100,
 
-              tone: 'accent',
+              tone: "accent",
               ...(hardware === null
                 ? {}
                 : {
@@ -1061,12 +1061,12 @@ const AdminArea = ({
                   }),
             },
             {
-              label: t('screens.adminArea.memory'),
-              value: memory === null ? '—' : <FormattedBytes bytes={memory.usedBytes} />,
+              label: t("screens.adminArea.memory"),
+              value: memory === null ? "—" : <FormattedBytes bytes={memory.usedBytes} />,
               ...(memory === null || memory.totalBytes <= 0
                 ? {}
                 : {
-                    unit: t('screens.adminArea.statStrip.ofTotal', {
+                    unit: t("screens.adminArea.statStrip.ofTotal", {
                       total: formatBytes(memory.totalBytes),
                     }),
                   }),
@@ -1078,11 +1078,11 @@ const AdminArea = ({
 
               trendMax: 100,
 
-              tone: 'success',
+              tone: "success",
               ...(hardware === null ? {} : { info: <MemoryInfo hardware={hardware} /> }),
             },
             {
-              label: t('screens.adminArea.graphics'),
+              label: t("screens.adminArea.graphics"),
               value: graphicsFigure.value,
               ...(graphicsFigure.unit === undefined ? {} : { unit: graphicsFigure.unit }),
               ...(graphicsFigure.fraction === undefined
@@ -1095,25 +1095,25 @@ const AdminArea = ({
 
                     trendMax: 100,
 
-                    tone: 'attention',
+                    tone: "attention",
                   }),
               info: graphicsInfo,
             },
             {
-              label: t('screens.adminArea.storage'),
+              label: t("screens.adminArea.storage"),
               ...(hardware === null || hardware.drives.length === 0
                 ? {}
                 : { info: <DriveList hardware={hardware} activity={resources?.drives ?? []} /> }),
               value:
                 mediaDisk === null ? (
-                  '—'
+                  "—"
                 ) : (
                   <FormattedBytes bytes={mediaDisk.totalBytes - mediaDisk.availableBytes} />
                 ),
               ...(mediaDisk === null || mediaDisk.totalBytes <= 0
                 ? {}
                 : {
-                    unit: t('screens.adminArea.statStrip.ofTotal', {
+                    unit: t("screens.adminArea.statStrip.ofTotal", {
                       total: formatBytes(mediaDisk.totalBytes),
                     }),
                   }),
@@ -1130,13 +1130,13 @@ const AdminArea = ({
 
                     trendMax: Math.max(recent.storageCeiling, mediaDisk?.totalBytes ?? 0),
 
-                    tone: 'quiet',
+                    tone: "quiet",
                   }),
             },
             {
-              label: t('common.network'),
+              label: t("common.network"),
               ...(resources?.network === null || resources?.network === undefined
-                ? { value: '—' }
+                ? { value: "—" }
                 : rateFigure(
                     resources.network.receivedBytesPerSecond,
                     resources.network.sentBytesPerSecond,
@@ -1146,10 +1146,10 @@ const AdminArea = ({
                 : {
                     trend: recent.received.map((value) => value ?? 0),
                     secondTrend: recent.sent.map((value) => value ?? 0),
-                    secondTone: 'success',
+                    secondTone: "success",
                     trendMax: recent.networkCeiling,
 
-                    tone: 'info',
+                    tone: "info",
                   }),
               info: (
                 <NetworkInfo
@@ -1170,7 +1170,7 @@ const AdminArea = ({
           className="flex flex-wrap items-center gap-3 rounded-xl border border-error/40 bg-error/10 px-5 py-4 font-body text-sm text-text"
         >
           <Icon of={TriangleAlertIcon} size={18} tone="danger" className="shrink-0" />
-          {t('screens.adminArea.someOfThisCouldNotBeRead')}
+          {t("screens.adminArea.someOfThisCouldNotBeRead")}
           <Button
             variant="ghost"
             size="sm"
@@ -1178,7 +1178,7 @@ const AdminArea = ({
               void loadAll();
             }}
           >
-            {t('common.tryAgain')}
+            {t("common.tryAgain")}
           </Button>
         </motion.p>
       )}
@@ -1204,9 +1204,9 @@ const AdminArea = ({
                     onOpenLibrary: (libraryId: string) => {
                       onMediaList({
                         library: libraryId,
-                        search: '',
-                        show: 'all',
-                        sort: 'title',
+                        search: "",
+                        show: "all",
+                        sort: "title",
                         isDescending: false,
                         filters: [],
                       });
@@ -1257,7 +1257,7 @@ const AdminArea = ({
               hasCatalogueKey={overview?.settings.hasCatalogueKey === true}
               isSetupHidden={isSetupHidden}
               onOpenSettings={() => {
-                showPanel('settings');
+                showPanel("settings");
               }}
               onHideSetup={hideSetup}
               isResettingAll={isResettingAll}
@@ -1337,10 +1337,10 @@ const AdminArea = ({
                   }
 
                   tellOutcome(
-                    t('screens.adminArea.confirmedCountReEncodes', { count: confirmed }),
+                    t("screens.adminArea.confirmedCountReEncodes", { count: confirmed }),
                     failureOfAnswer(
                       confirmed === ids.length,
-                      t('screens.adminArea.someCouldNotBeConfirmed'),
+                      t("screens.adminArea.someCouldNotBeConfirmed"),
                     ),
                   );
 
@@ -1348,10 +1348,10 @@ const AdminArea = ({
                 }}
                 onStop={async (one) => {
                   const stopped = tellOutcome(
-                    t('screens.adminArea.stoppedTheReEncode'),
+                    t("screens.adminArea.stoppedTheReEncode"),
                     failureOfAnswer(
                       await cancelReencode(one.id),
-                      t('screens.adminArea.thatReEncodeCouldNotBe'),
+                      t("screens.adminArea.thatReEncodeCouldNotBe"),
                     ),
                   );
 
@@ -1463,7 +1463,7 @@ const AdminArea = ({
           <TabPanel value="backups">
             <BackupsPanel
               onOpenSchedule={() => {
-                showPanel('jobs', { view: 'jobs' });
+                showPanel("jobs", { view: "jobs" });
               }}
             />
           </TabPanel>
@@ -1475,7 +1475,7 @@ const AdminArea = ({
           <TabPanel value="plugins">
             <PluginsPanel
               onOpenLogs={(search) => {
-                showPanel('jobs', search);
+                showPanel("jobs", search);
               }}
             />
           </TabPanel>
@@ -1507,7 +1507,7 @@ const AdminArea = ({
               onCreate={async (webhook) => {
                 const { created, refusal } = await createWebhook(webhook);
 
-                if (tellOutcome(t('screens.adminArea.webhookCreated'), failureOfRefusal(refusal))) {
+                if (tellOutcome(t("screens.adminArea.webhookCreated"), failureOfRefusal(refusal))) {
                   setCreatedWebhook(created);
                   await reloadWebhooks();
                 }
@@ -1517,7 +1517,7 @@ const AdminArea = ({
               onEdit={async (id, change) => {
                 const refusal = await changeWebhook(id, change);
 
-                if (tellOutcome(t('screens.adminArea.webhookSaved'), failureOfRefusal(refusal))) {
+                if (tellOutcome(t("screens.adminArea.webhookSaved"), failureOfRefusal(refusal))) {
                   await reloadWebhooks();
                 }
 
@@ -1530,8 +1530,8 @@ const AdminArea = ({
                 void setWebhookEnabled(id, enabled).then((refusal) => {
                   tellOutcome(
                     enabled
-                      ? t('screens.adminArea.webhookTurnedOn')
-                      : t('screens.adminArea.webhookTurnedOff'),
+                      ? t("screens.adminArea.webhookTurnedOn")
+                      : t("screens.adminArea.webhookTurnedOff"),
                     failureOfRefusal(refusal),
                   );
 
@@ -1540,14 +1540,14 @@ const AdminArea = ({
               }}
               onDelete={(id) => {
                 void deleteWebhook(id).then((refusal) => {
-                  tellOutcome(t('screens.adminArea.webhookDeleted'), failureOfRefusal(refusal));
+                  tellOutcome(t("screens.adminArea.webhookDeleted"), failureOfRefusal(refusal));
 
                   return reloadWebhooks();
                 });
               }}
               onTest={(id) => {
                 void testWebhook(id).then((refusal) => {
-                  tellOutcome(t('screens.adminArea.sentATestDelivery'), failureOfRefusal(refusal));
+                  tellOutcome(t("screens.adminArea.sentATestDelivery"), failureOfRefusal(refusal));
                   window.setTimeout(() => {
                     void reloadDeliveries(id);
                     void reloadWebhooks();
@@ -1562,7 +1562,7 @@ const AdminArea = ({
               {...(onWebhook === undefined ? {} : { onOpenWebhook: onWebhook })}
               onRedeliver={(subscriptionId, deliveryId) => {
                 void redeliverWebhook(subscriptionId, deliveryId).then((refusal) => {
-                  tellOutcome(t('screens.adminArea.deliveredItAgain'), failureOfRefusal(refusal));
+                  tellOutcome(t("screens.adminArea.deliveredItAgain"), failureOfRefusal(refusal));
 
                   return reloadDeliveries(subscriptionId);
                 });
@@ -1609,7 +1609,7 @@ const AdminArea = ({
       <FixMatchDialog
         media={correcting}
         isInShows={
-          libraries.find((library) => library.id === correcting?.libraryId)?.kind === 'shows'
+          libraries.find((library) => library.id === correcting?.libraryId)?.kind === "shows"
         }
         onClose={() => {
           setCorrecting(null);
@@ -1620,17 +1620,17 @@ const AdminArea = ({
           void (
             jobId === null || libraryId === null
               ? Promise.resolve()
-              : watchJob(libraryId, 'library.readAgain', jobId)
+              : watchJob(libraryId, "library.readAgain", jobId)
           ).then(readTheLibraryAgain);
         }}
       />
 
       <CorrectionPicker<MusicCatalogueHit>
         title={correctingAlbum?.title ?? null}
-        detail={t('screens.adminArea.choosingHereSaysWhichRecordThis')}
-        searchLabel={t('screens.adminArea.searchForARecord')}
+        detail={t("screens.adminArea.choosingHereSaysWhichRecordThis")}
+        searchLabel={t("screens.adminArea.searchForARecord")}
         startingQuery={
-          correctingAlbum === null ? '' : `${correctingAlbum.artist.name} ${correctingAlbum.title}`
+          correctingAlbum === null ? "" : `${correctingAlbum.artist.name} ${correctingAlbum.title}`
         }
         search={searchAlbumMatches}
         drawMatches={(matches, _busyId, choose) => (
@@ -1639,12 +1639,12 @@ const AdminArea = ({
         keyOf={(match) => match.musicBrainzId}
         choose={(match) =>
           correctingAlbum === null
-            ? Promise.resolve(t('screens.adminArea.noAlbumIsBeingCorrected'))
+            ? Promise.resolve(t("screens.adminArea.noAlbumIsBeingCorrected"))
             : correctAlbum(correctingAlbum.id, match)
         }
         forget={() =>
           correctingAlbum === null
-            ? Promise.resolve(t('screens.adminArea.noAlbumIsBeingCorrected'))
+            ? Promise.resolve(t("screens.adminArea.noAlbumIsBeingCorrected"))
             : forgetAlbumCorrection(correctingAlbum.id)
         }
         onChanged={() => {
@@ -1657,15 +1657,15 @@ const AdminArea = ({
       />
 
       <ChapterTitlesDialog
-        of={editingChapters === null ? null : { kind: 'books', id: editingChapters.id }}
-        name={editingChapters?.title ?? ''}
+        of={editingChapters === null ? null : { kind: "books", id: editingChapters.id }}
+        name={editingChapters?.title ?? ""}
         onClose={() => {
           setEditingChapters(null);
         }}
       />
 
       <AudiobookMatchDialog
-        book={correctingBook?.layout === 'audio' ? correctingBook : null}
+        book={correctingBook?.layout === "audio" ? correctingBook : null}
         onClose={() => {
           setCorrectingBook(null);
         }}
@@ -1677,14 +1677,14 @@ const AdminArea = ({
 
       <CorrectionPicker<BookMatch>
         title={
-          correctingBook === null || correctingBook.layout === 'audio' ? null : correctingBook.title
+          correctingBook === null || correctingBook.layout === "audio" ? null : correctingBook.title
         }
-        detail={t('screens.adminArea.choosingHereTakesThisBooksTitle')}
-        searchLabel={t('common.searchForABook')}
+        detail={t("screens.adminArea.choosingHereTakesThisBooksTitle")}
+        searchLabel={t("common.searchForABook")}
         startingQuery={
           correctingBook === null
-            ? ''
-            : [correctingBook.title, ...(correctingBook.authors ?? []).slice(0, 1)].join(' ')
+            ? ""
+            : [correctingBook.title, ...(correctingBook.authors ?? []).slice(0, 1)].join(" ")
         }
         search={searchBookMatches}
         drawMatches={(matches, busyId, choose) => (
@@ -1693,7 +1693,7 @@ const AdminArea = ({
               id: match.openLibraryId.toString(),
               title: match.title,
               year: match.year,
-              detail: match.author ?? t('screens.adminArea.authorUnknown'),
+              detail: match.author ?? t("screens.adminArea.authorUnknown"),
               posterUrl: match.coverUrl,
             }))}
             busyId={busyId}
@@ -1709,12 +1709,12 @@ const AdminArea = ({
         keyOf={(match) => match.openLibraryId.toString()}
         choose={(match) =>
           correctingBook === null
-            ? Promise.resolve(t('screens.adminArea.noBookIsBeingCorrected'))
+            ? Promise.resolve(t("screens.adminArea.noBookIsBeingCorrected"))
             : correctBook(correctingBook.id, match.openLibraryId)
         }
         forget={() =>
           correctingBook === null
-            ? Promise.resolve(t('screens.adminArea.noBookIsBeingCorrected'))
+            ? Promise.resolve(t("screens.adminArea.noBookIsBeingCorrected"))
             : forgetBookCorrection(correctingBook.id)
         }
         onChanged={() => {
@@ -1727,8 +1727,8 @@ const AdminArea = ({
       />
 
       <PreviewMomentPicker
-        mediaId={choosingMoment?.id ?? ''}
-        title={choosingMoment?.title ?? ''}
+        mediaId={choosingMoment?.id ?? ""}
+        title={choosingMoment?.title ?? ""}
         durationSeconds={choosingMoment?.durationSeconds ?? 0}
         current={chosenDetail.data?.previewMoment ?? null}
         isOpen={choosingMoment !== null}
@@ -1764,8 +1764,8 @@ const AdminArea = ({
           const isStarted = started !== null && started.started.length > 0;
 
           tellOutcome(
-            t('screens.adminArea.startedReEncoding'),
-            failureOfAnswer(isStarted, t('screens.adminArea.nothingCouldBeReEncoded')),
+            t("screens.adminArea.startedReEncoding"),
+            failureOfAnswer(isStarted, t("screens.adminArea.nothingCouldBeReEncoded")),
           );
           await reloadReencodes();
 
@@ -1782,10 +1782,10 @@ const AdminArea = ({
         reencode={reviewing}
         onConfirm={async (id) => {
           const done = tellOutcome(
-            t('screens.adminArea.keptTheNewEncodeAndRemoved'),
+            t("screens.adminArea.keptTheNewEncodeAndRemoved"),
             failureOfAnswer(
               await confirmReencode(id),
-              t('screens.adminArea.thatCouldNotBeConfirmed'),
+              t("screens.adminArea.thatCouldNotBeConfirmed"),
             ),
           );
 
@@ -1795,8 +1795,8 @@ const AdminArea = ({
         }}
         onReject={async (id) => {
           const done = tellOutcome(
-            t('screens.adminArea.putTheOriginalBack'),
-            failureOfAnswer(await rejectReencode(id), t('common.thatCouldNotBePutBack')),
+            t("screens.adminArea.putTheOriginalBack"),
+            failureOfAnswer(await rejectReencode(id), t("common.thatCouldNotBePutBack")),
           );
 
           await Promise.all([reloadReencodes(), loadAll()]);
@@ -1811,6 +1811,6 @@ const AdminArea = ({
   );
 };
 
-AdminArea.displayName = 'AdminArea';
+AdminArea.displayName = "AdminArea";
 
 export { AdminArea };

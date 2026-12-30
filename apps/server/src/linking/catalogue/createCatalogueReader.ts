@@ -1,4 +1,4 @@
-import { and, asc, eq, gt, inArray } from 'drizzle-orm';
+import { and, asc, eq, gt, inArray } from "drizzle-orm";
 import {
   book,
   bookChapter,
@@ -9,13 +9,13 @@ import {
   musicTrack,
   musicTrackArtist,
   series,
-} from '#dialect/Schema';
-import { SHARED_ELSEWHERE } from './SHARED_ELSEWHERE';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { CataloguePageSchema } from './CataloguePageSchema';
-import type { CataloguePage } from './CataloguePageSchema';
-import { peerMayReach } from '@ValenceServer/linking/peerMayReach';
-import type { LinkSharing } from '@ValenceContracts/schemas/LinkSharing';
+} from "#dialect/Schema";
+import { SHARED_ELSEWHERE } from "./SHARED_ELSEWHERE";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { CataloguePageSchema } from "./CataloguePageSchema";
+import type { CataloguePage } from "./CataloguePageSchema";
+import { peerMayReach } from "@ValenceServer/linking/peerMayReach";
+import type { LinkSharing } from "@ValenceContracts/schemas/LinkSharing";
 
 const PAGE = 200;
 
@@ -69,7 +69,7 @@ const createCatalogueReader =
       return null;
     }
 
-    if (shelf.kind === 'books' || shelf.kind === 'audiobooks') {
+    if (shelf.kind === "books" || shelf.kind === "audiobooks") {
       const books = await db
         .select()
         .from(book)
@@ -123,9 +123,9 @@ const createCatalogueReader =
             title: item.title,
             libraryId,
             certificationAge: item.certificationAge,
-            isNeverRated: shelf.kind === 'music',
+            isNeverRated: shelf.kind === "music",
           },
-        ) === 'allowed',
+        ) === "allowed",
     );
     const itemIds = items.map((item) => item.id);
     const seriesIds = [
@@ -136,7 +136,7 @@ const createCatalogueReader =
         ? []
         : await db.select().from(series).where(inArray(series.id, seriesIds));
     const tracks =
-      shelf.kind !== 'music' || itemIds.length === 0
+      shelf.kind !== "music" || itemIds.length === 0
         ? []
         : await db.select().from(musicTrack).where(inArray(musicTrack.mediaItemId, itemIds));
     const trackArtists =

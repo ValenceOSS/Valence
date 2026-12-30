@@ -1,6 +1,6 @@
-import type { CatalogueSearch } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { CatalogueSearch } from "@ValenceContracts/schemas/CatalogueTitle";
 
-type DiscoverKind = 'films' | 'shows' | 'artists' | 'books';
+type DiscoverKind = "films" | "shows" | "artists" | "books";
 
 type DiscoverResultsProps = {
   query: string;

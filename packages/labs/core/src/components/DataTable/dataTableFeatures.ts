@@ -15,8 +15,8 @@ import {
   rowSortingFeature,
   sortFns,
   tableFeatures,
-} from '@tanstack/react-table';
-import type { DataTableColumnMeta } from './DataTable.types';
+} from "@tanstack/react-table";
+import type { DataTableColumnMeta } from "./DataTable.types";
 
 const columnMeta: DataTableColumnMeta = {};
 

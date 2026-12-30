@@ -1,17 +1,17 @@
-import { useRef } from 'react';
-import type { ComponentRef } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { describeLength } from '@ValenceClient/books/describeLength';
-import { TheChapterLines } from '@ValenceMobile/components/TheListeningPlayer/components/TheChapterLines/TheChapterLines';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheBook } from '@ValenceMobile/hooks/useTheBook';
-import { t } from '@ValenceI18n/t';
+import { useRef } from "react";
+import type { ComponentRef } from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { describeLength } from "@ValenceClient/books/describeLength";
+import { TheChapterLines } from "@ValenceMobile/components/TheListeningPlayer/components/TheChapterLines/TheChapterLines";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheBook } from "@ValenceMobile/hooks/useTheBook";
+import { t } from "@ValenceI18n/t";
 
 const ABOVE_THE_CURRENT = 120;
 
 const styles = StyleSheet.create({
   head: { gap: 4, paddingBottom: 12, paddingHorizontal: 14 },
-  list: { flexGrow: 1, justifyContent: 'center', paddingVertical: 24 },
+  list: { flexGrow: 1, justifyContent: "center", paddingVertical: 24 },
   whole: { flex: 1 },
 });
 
@@ -32,13 +32,13 @@ const TheChapterList = () => {
     <View style={styles.whole}>
       <ScrollView ref={scroller} contentContainerStyle={styles.list}>
         <View style={styles.head}>
-          <Words size="heading">{t('common.chapters')}</Words>
+          <Words size="heading">{t("common.chapters")}</Words>
           <Words size="small" tone="muted">
             {[
-              t('common.count.chapters', { count: state.chapters.length }),
+              t("common.count.chapters", { count: state.chapters.length }),
               describeLength(state.durationSeconds),
-              t('common.durationLeft', { timeLeft: describeLength(left) }),
-            ].join(' · ')}
+              t("common.durationLeft", { timeLeft: describeLength(left) }),
+            ].join(" · ")}
           </Words>
         </View>
         <TheChapterLines
@@ -57,6 +57,6 @@ const TheChapterList = () => {
   );
 };
 
-TheChapterList.displayName = 'TheChapterList';
+TheChapterList.displayName = "TheChapterList";
 
 export { TheChapterList };

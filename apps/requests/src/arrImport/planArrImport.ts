@@ -2,24 +2,24 @@ import type {
   ArrImportOrder,
   ArrImportPlan,
   ArrImportSecret,
-} from '@ValenceContracts/schemas/ArrImport';
-import type { Indexer } from '@ValenceContracts/schemas/Indexer';
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
-import type { ArrAppRecord } from '@ValenceRequests/arrApps/ArrAppRecord';
-import type { DownloadClientRecord } from '@ValenceRequests/downloads/DownloadClientRecord';
-import type { ArrImportRead } from '@ValenceRequests/arrImport/ArrSetup';
-import { libraryForPath } from '@ValenceRequests/arrImport/libraryForPath';
-import { plannedClientsOf } from '@ValenceRequests/arrImport/plannedClientsOf';
-import type { PlannedClient } from '@ValenceRequests/arrImport/plannedClientsOf';
-import { plannedIndexersOf } from '@ValenceRequests/arrImport/plannedIndexersOf';
-import type { PlannedIndexer } from '@ValenceRequests/arrImport/plannedIndexersOf';
-import { plannedLibrariesOf } from '@ValenceRequests/arrImport/plannedLibrariesOf';
-import type { PlannedLibrary } from '@ValenceRequests/arrImport/plannedLibrariesOf';
-import { plannedProfilesOf } from '@ValenceRequests/arrImport/plannedProfilesOf';
-import type { PlannedProfile } from '@ValenceRequests/arrImport/plannedProfilesOf';
-import { sameAddress } from '@ValenceRequests/arrImport/sameAddress';
-import { wantedOf } from '@ValenceRequests/arrImport/wantedOf';
-import type { WantedPlacing } from '@ValenceRequests/arrImport/wantedOf';
+} from "@ValenceContracts/schemas/ArrImport";
+import type { Indexer } from "@ValenceContracts/schemas/Indexer";
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
+import type { ArrAppRecord } from "@ValenceRequests/arrApps/ArrAppRecord";
+import type { DownloadClientRecord } from "@ValenceRequests/downloads/DownloadClientRecord";
+import type { ArrImportRead } from "@ValenceRequests/arrImport/ArrSetup";
+import { libraryForPath } from "@ValenceRequests/arrImport/libraryForPath";
+import { plannedClientsOf } from "@ValenceRequests/arrImport/plannedClientsOf";
+import type { PlannedClient } from "@ValenceRequests/arrImport/plannedClientsOf";
+import { plannedIndexersOf } from "@ValenceRequests/arrImport/plannedIndexersOf";
+import type { PlannedIndexer } from "@ValenceRequests/arrImport/plannedIndexersOf";
+import { plannedLibrariesOf } from "@ValenceRequests/arrImport/plannedLibrariesOf";
+import type { PlannedLibrary } from "@ValenceRequests/arrImport/plannedLibrariesOf";
+import { plannedProfilesOf } from "@ValenceRequests/arrImport/plannedProfilesOf";
+import type { PlannedProfile } from "@ValenceRequests/arrImport/plannedProfilesOf";
+import { sameAddress } from "@ValenceRequests/arrImport/sameAddress";
+import { wantedOf } from "@ValenceRequests/arrImport/wantedOf";
+import type { WantedPlacing } from "@ValenceRequests/arrImport/wantedOf";
 
 type ArrImportHeld = {
   clients: DownloadClientRecord[];
@@ -35,7 +35,7 @@ type ArrImportWork = {
   indexers: PlannedIndexer[];
   profiles: PlannedProfile[];
   libraries: PlannedLibrary[];
-  libraryOf: WantedPlacing['libraryOf'];
+  libraryOf: WantedPlacing["libraryOf"];
 };
 
 /**
@@ -52,7 +52,7 @@ type ArrImportWork = {
 const planArrImport = (
   read: ArrImportRead,
   held: ArrImportHeld,
-  order: Pick<ArrImportOrder, 'pathMappings' | 'secrets' | 'libraries'>,
+  order: Pick<ArrImportOrder, "pathMappings" | "secrets" | "libraries">,
 ): ArrImportWork => {
   const clients = plannedClientsOf(read.arrs, held.clients, order.secrets, order.pathMappings);
   const indexers = plannedIndexersOf(
@@ -63,7 +63,7 @@ const planArrImport = (
   );
   const profiles = plannedProfilesOf(read.arrs, held.profiles);
   const placed = plannedLibrariesOf(read.arrs, order.libraries, order.pathMappings, profiles);
-  const libraryOf: WantedPlacing['libraryOf'] = (path, kind) =>
+  const libraryOf: WantedPlacing["libraryOf"] = (path, kind) =>
     path === null
       ? null
       : (libraryForPath(path, kind, order.libraries, order.pathMappings)?.library.id ?? null);
@@ -103,18 +103,18 @@ const planArrImport = (
               indexerCount: read.prowlarr.indexerCount,
               standing: held.apps.some(
                 (app) =>
-                  app.kind === 'prowlarr' && sameAddress(app.url, read.prowlarr?.source.url ?? ''),
+                  app.kind === "prowlarr" && sameAddress(app.url, read.prowlarr?.source.url ?? ""),
               )
-                ? 'kept'
-                : 'new',
+                ? "kept"
+                : "new",
             },
       profiles: profiles.map((one) => one.report),
       libraries: placed.libraries.map((one) => one.report),
       unplacedFolders: placed.unplaced,
       wanted: {
-        films: wanted.filter((one) => one.kind === 'film' && one.requester === null).length,
-        series: wanted.filter((one) => one.kind === 'series' && one.requester === null).length,
-        artists: wanted.filter((one) => one.kind === 'artist').length,
+        films: wanted.filter((one) => one.kind === "film" && one.requester === null).length,
+        series: wanted.filter((one) => one.kind === "series" && one.requester === null).length,
+        artists: wanted.filter((one) => one.kind === "artist").length,
         requests: wanted.filter((one) => one.requester !== null).length,
         unaskable,
       },

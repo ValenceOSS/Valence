@@ -1,9 +1,9 @@
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { albumHasSomethingStillThere } from '@ValenceServer/visibility/albumHasSomethingStillThere';
-import { and, eq, sql } from 'drizzle-orm';
-import { mediaItem, musicAlbum, musicTrack } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { RequestedAlbumStore } from '@ValenceServer/requests/albums/RequestedAlbumStore';
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasSomethingStillThere";
+import { and, eq, sql } from "drizzle-orm";
+import { mediaItem, musicAlbum, musicTrack } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { RequestedAlbumStore } from "@ValenceServer/requests/albums/RequestedAlbumStore";
 
 /**
  * The music library's albums, as a request for one is tied to what the library found: by the
@@ -31,7 +31,7 @@ const createDatabaseRequestedAlbumStore = (db: AnyValenceDatabase): RequestedAlb
   },
 
   findUnder: async (libraryId, folder) => {
-    const within = `${folder.replace(/\/+$/, '')}/`;
+    const within = `${folder.replace(/\/+$/, "")}/`;
     const [found] = await db
       .select({ id: musicTrack.albumId })
       .from(musicTrack)

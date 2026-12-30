@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { RemotePeopleSchema } from '@ValenceContracts/schemas/LinkSharing';
-import type { RemotePerson } from '@ValenceContracts/schemas/LinkSharing';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { RemotePeopleSchema } from "@ValenceContracts/schemas/LinkSharing";
+import type { RemotePerson } from "@ValenceContracts/schemas/LinkSharing";
 
 /**
  * Reads the people from a linked server this one has seen, most recently seen first.

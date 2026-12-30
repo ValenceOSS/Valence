@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { Check as CheckIcon, Type as TypeIcon } from '@keyline-icons/react';
-import { Type as TypeFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { READING_THEME_IDS } from '@ValenceCore/tokens/READING_THEME_IDS';
-import { READING_THEMES } from '@ValenceCore/tokens/READING_THEMES';
-import { nameReadingTheme } from '@ValenceClient/books/nameReadingTheme';
-import { READER_SERIF } from '@ValenceScreens/reading/READER_SERIF';
-import type { ReadingLookProps } from './ReadingLook.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Check as CheckIcon, Type as TypeIcon } from "@keyline-icons/react";
+import { Type as TypeFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { READING_THEME_IDS } from "@ValenceCore/tokens/READING_THEME_IDS";
+import { READING_THEMES } from "@ValenceCore/tokens/READING_THEMES";
+import { nameReadingTheme } from "@ValenceClient/books/nameReadingTheme";
+import { READER_SERIF } from "@ValenceScreens/reading/READER_SERIF";
+import type { ReadingLookProps } from "./ReadingLook.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * How a book looks while it is read, as the phone lays it out: the words smaller or larger as a
@@ -43,7 +43,7 @@ const ReadingLook = ({
   return (
     <Popover
       align="end"
-      label={t('screens.readingLook.textAndPage')}
+      label={t("screens.readingLook.textAndPage")}
       open={isOpen}
       onOpenChange={show}
       padding="none"
@@ -53,7 +53,7 @@ const ReadingLook = ({
           variant="ghost"
           shape="pill"
           icon={isOpen ? TypeFilledIcon : TypeIcon}
-          label={t('screens.readingLook.textAndPage')}
+          label={t("screens.readingLook.textAndPage")}
         />
       }
     >
@@ -64,7 +64,7 @@ const ReadingLook = ({
               variant="ghost"
               morph={false}
               tooltip={false}
-              aria-label={t('phone.aReader.aReadingLook.smallerText')}
+              aria-label={t("phone.aReader.aReadingLook.smallerText")}
               disabled={onSmaller === null}
               onClick={() => {
                 onSmaller?.();
@@ -72,7 +72,7 @@ const ReadingLook = ({
               className="h-full flex-1 rounded-none text-sm"
             >
               <span style={{ fontFamily: READER_SERIF }}>
-                {t('phone.aReader.aReadingLook.letter')}
+                {t("phone.aReader.aReadingLook.letter")}
               </span>
             </Button>
             <span aria-hidden className="my-2.5 w-px bg-line" />
@@ -80,7 +80,7 @@ const ReadingLook = ({
               variant="ghost"
               morph={false}
               tooltip={false}
-              aria-label={t('phone.aReader.aReadingLook.largerText')}
+              aria-label={t("phone.aReader.aReadingLook.largerText")}
               disabled={onLarger === null}
               onClick={() => {
                 onLarger?.();
@@ -88,14 +88,14 @@ const ReadingLook = ({
               className="h-full flex-1 rounded-none text-xl"
             >
               <span style={{ fontFamily: READER_SERIF }}>
-                {t('phone.aReader.aReadingLook.letter')}
+                {t("phone.aReader.aReadingLook.letter")}
               </span>
             </Button>
           </div>
 
           <div className="flex flex-col gap-2.5">
             <span className="text-xs font-medium text-muted">
-              {t('phone.aReader.aReadingLook.themes')}
+              {t("phone.aReader.aReadingLook.themes")}
             </span>
 
             <div className="grid grid-cols-3 gap-2.5">
@@ -109,7 +109,7 @@ const ReadingLook = ({
                     variant="plain"
                     morph={false}
                     tooltip={false}
-                    aria-label={t('phone.aReader.aReadingLook.useNameTheme', {
+                    aria-label={t("phone.aReader.aReadingLook.useNameTheme", {
                       name: nameReadingTheme(id),
                     })}
                     pressed={isChosen}
@@ -120,19 +120,19 @@ const ReadingLook = ({
                   >
                     <span
                       className={cn(
-                        'relative grid h-16 place-items-center rounded-xl transition-[box-shadow,scale] duration-150 ease-[var(--ease-out)]',
-                        'group-active/theme:scale-[0.97] motion-reduce:transition-none',
+                        "relative grid h-16 place-items-center rounded-xl transition-[box-shadow,scale] duration-150 ease-[var(--ease-out)]",
+                        "group-active/theme:scale-[0.97] motion-reduce:transition-none",
                         isChosen
-                          ? 'ring-2 ring-text'
-                          : 'ring-1 ring-line group-hover/theme:ring-text/40',
+                          ? "ring-2 ring-text"
+                          : "ring-1 ring-line group-hover/theme:ring-text/40",
                       )}
                       style={{ backgroundColor: look.paper, color: look.ink }}
                     >
                       <span
-                        className={cn('text-2xl', look.isBold ? 'font-bold' : 'font-normal')}
+                        className={cn("text-2xl", look.isBold ? "font-bold" : "font-normal")}
                         style={{ fontFamily: READER_SERIF }}
                       >
-                        {t('phone.aReader.aReadingLook.sample')}
+                        {t("phone.aReader.aReadingLook.sample")}
                       </span>
 
                       {isChosen ? (
@@ -144,8 +144,8 @@ const ReadingLook = ({
 
                     <span
                       className={cn(
-                        'truncate text-center text-xs',
-                        isChosen ? 'font-medium text-text' : 'text-muted',
+                        "truncate text-center text-xs",
+                        isChosen ? "font-medium text-text" : "text-muted",
                       )}
                     >
                       {nameReadingTheme(id)}
@@ -165,6 +165,6 @@ const ReadingLook = ({
   );
 };
 
-ReadingLook.displayName = 'ReadingLook';
+ReadingLook.displayName = "ReadingLook";
 
 export { ReadingLook };

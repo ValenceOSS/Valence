@@ -1,9 +1,9 @@
-import Animated from 'react-native-reanimated';
-import { STEP_GOES } from '@ValenceMobile/carrying/STEP_GOES';
-import { STEP_GOES_FOR } from '@ValenceMobile/carrying/STEP_GOES_FOR';
-import { STEP_MOVES } from '@ValenceMobile/carrying/STEP_MOVES';
-import { ARising } from '@ValenceMobile/components/ARising/ARising';
-import type { AStepCardProps } from './AStepCard.types';
+import Animated from "react-native-reanimated";
+import { STEP_GOES } from "@ValenceMobile/carrying/STEP_GOES";
+import { STEP_GOES_FOR } from "@ValenceMobile/carrying/STEP_GOES_FOR";
+import { STEP_MOVES } from "@ValenceMobile/carrying/STEP_MOVES";
+import { ARising } from "@ValenceMobile/components/ARising/ARising";
+import type { AStepCardProps } from "./AStepCard.types";
 
 /**
  * One card of a step of a page, which fades as the step is left and rises in once the step before
@@ -22,6 +22,6 @@ const AStepCard = ({ children, turn = 0, isArrived }: AStepCardProps) => (
   </Animated.View>
 );
 
-AStepCard.displayName = 'AStepCard';
+AStepCard.displayName = "AStepCard";
 
 export { AStepCard };

@@ -1,6 +1,6 @@
-declare module '*/PROGRESS.mdx' {
-  import type { ComponentType } from 'react';
-  type Status = 'todo' | 'designing' | 'review' | 'complete' | 'in-repo';
+declare module "*/PROGRESS.mdx" {
+  import type { ComponentType } from "react";
+  type Status = "todo" | "designing" | "review" | "complete" | "in-repo";
   type Tracked = {
     group: string;
     name: string;

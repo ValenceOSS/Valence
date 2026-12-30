@@ -1,13 +1,13 @@
-import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { ShaderMount } from '@paper-design/shaders-react';
-import { canDrawShaders } from '@ValenceUI/canDrawShaders';
-import { HOUSE_LIGHTS } from '@ValenceCore/tokens/houseLights';
-import { moodOrbShader } from './moodOrbShader';
-import { tintOf } from './tintOf';
-import type { MoodBackgroundProps, MoodLight } from './MoodBackground.types';
-import { thePageScroller } from '@ValenceUI/thePageScroller';
-import { pageScrollerContext } from '@ValenceUI/pageScrollerContext';
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { ShaderMount } from "@paper-design/shaders-react";
+import { canDrawShaders } from "@ValenceUI/canDrawShaders";
+import { HOUSE_LIGHTS } from "@ValenceCore/tokens/houseLights";
+import { moodOrbShader } from "./moodOrbShader";
+import { tintOf } from "./tintOf";
+import type { MoodBackgroundProps, MoodLight } from "./MoodBackground.types";
+import { thePageScroller } from "@ValenceUI/thePageScroller";
+import { pageScrollerContext } from "@ValenceUI/pageScrollerContext";
 
 const ACROSS = 6;
 
@@ -57,7 +57,7 @@ const everyBloom = (lights: readonly MoodLight[]): MoodLight[] =>
     const given = lights.length >= BLOOMS.length ? lights[at] : lights[at % lights.length];
 
     return given === undefined
-      ? { color: '', at: bloom.at, weight: 0 }
+      ? { color: "", at: bloom.at, weight: 0 }
       : {
           color: given.color,
           at: at < lights.length ? (given.at ?? bloom.at) : bloom.at,
@@ -75,7 +75,7 @@ const everyBloom = (lights: readonly MoodLight[]): MoodLight[] =>
 const orbsOf = (lit: readonly MoodLight[]): Orbs =>
   lit.map((one, at) => {
     const bloom = BLOOMS[at] ?? BLOOMS[0];
-    const [across = '50%', down = '45%'] = (one.at ?? bloom?.at ?? '50% 45%').trim().split(/\s+/u);
+    const [across = "50%", down = "45%"] = (one.at ?? bloom?.at ?? "50% 45%").trim().split(/\s+/u);
 
     return [
       Number.parseFloat(across) / 100,
@@ -135,11 +135,11 @@ const MoodBackground = ({
   isLively = false,
 }: MoodBackgroundProps) => {
   const prefersReducedMotion = useReducedMotionConfig() === true;
-  const given = lights.filter((one) => one.color !== '');
+  const given = lights.filter((one) => one.color !== "");
   const lit = everyBloom(given.length === 0 ? DEFAULT_LIGHTS : given);
   const key = lit
-    .map((one) => `${one.color}@${one.at ?? ''}*${(one.weight ?? 1).toString()}`)
-    .join('|');
+    .map((one) => `${one.color}@${one.at ?? ""}*${(one.weight ?? 1).toString()}`)
+    .join("|");
   const litRef = useRef(lit);
   const [shown, setShown] = useState<Orbs>(() => orbsOf(lit));
   const shownRef = useRef(shown);
@@ -208,10 +208,10 @@ const MoodBackground = ({
 
     follow();
     const page = scroller ?? window;
-    page.addEventListener('scroll', follow, { passive: true });
+    page.addEventListener("scroll", follow, { passive: true });
 
     return () => {
-      page.removeEventListener('scroll', follow);
+      page.removeEventListener("scroll", follow);
     };
   }, [scoped]);
 
@@ -248,6 +248,6 @@ const MoodBackground = ({
   );
 };
 
-MoodBackground.displayName = 'MoodBackground';
+MoodBackground.displayName = "MoodBackground";
 
 export { MoodBackground };

@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { Search as SearchIcon } from '@keyline-icons/react';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { t } from '@ValenceI18n/t';
-import type { XtreamCategoryPickerProps } from './XtreamCategoryPicker.types';
+import { useState } from "react";
+import { Search as SearchIcon } from "@keyline-icons/react";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { t } from "@ValenceI18n/t";
+import type { XtreamCategoryPickerProps } from "./XtreamCategoryPicker.types";
 
 /**
  * An Xtream provider's live categories in a framed list, a line each, ticked to bring its channels
@@ -27,10 +27,10 @@ const XtreamCategoryPicker = ({
   onChange,
   isDisabled = false,
 }: XtreamCategoryPickerProps) => {
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const looked = search.trim().toLocaleLowerCase();
   const shown =
-    looked === ''
+    looked === ""
       ? categories
       : categories.filter((category) => category.name.toLocaleLowerCase().includes(looked));
   const shownChosen = shown.filter((category) => chosen.has(category.id)).length;
@@ -40,14 +40,14 @@ const XtreamCategoryPicker = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <Field label={t('screens.adminArea.liveTvPanel.findACategory')}>
+      <Field label={t("screens.adminArea.liveTvPanel.findACategory")}>
         <Input type="search" icon={SearchIcon} value={search} onValueChange={setSearch} />
       </Field>
 
       <div className="overflow-hidden rounded-xl border border-border">
         <div className="flex items-center justify-between gap-3 border-b border-border bg-wash px-4 py-3">
           <Checkbox
-            label={t('screens.adminArea.liveTvPanel.everyCategoryShown')}
+            label={t("screens.adminArea.liveTvPanel.everyCategoryShown")}
             checked={shown.length > 0 && shownChosen === shown.length}
             indeterminate={shownChosen > 0 && shownChosen < shown.length}
             disabled={isDisabled || shown.length === 0}
@@ -66,9 +66,9 @@ const XtreamCategoryPicker = ({
             }}
           />
           <span className="shrink-0 text-xs text-muted" aria-live="polite">
-            {t('screens.adminArea.liveTvPanel.channelsFromCategories', {
-              channels: t('common.count.channels', { count: channels }),
-              categories: t('screens.adminArea.liveTvPanel.count.categories', {
+            {t("screens.adminArea.liveTvPanel.channelsFromCategories", {
+              channels: t("common.count.channels", { count: channels }),
+              categories: t("screens.adminArea.liveTvPanel.count.categories", {
                 count: chosen.size,
               }),
             })}
@@ -78,7 +78,7 @@ const XtreamCategoryPicker = ({
         <div className="flex max-h-80 flex-col overflow-y-auto py-2">
           {shown.length === 0 ? (
             <p className="px-4 py-4 text-sm text-muted">
-              {t('screens.adminArea.liveTvPanel.noCategoryMatches')}
+              {t("screens.adminArea.liveTvPanel.noCategoryMatches")}
             </p>
           ) : (
             shown.map((category) => (
@@ -104,10 +104,10 @@ const XtreamCategoryPicker = ({
                 />
                 <span className="shrink-0 text-xs tabular-nums text-muted">
                   {category.isAdult
-                    ? t('screens.adminArea.liveTvPanel.channelsForAdults', {
-                        channels: t('common.count.channels', { count: category.channelCount }),
+                    ? t("screens.adminArea.liveTvPanel.channelsForAdults", {
+                        channels: t("common.count.channels", { count: category.channelCount }),
                       })
-                    : t('common.count.channels', { count: category.channelCount })}
+                    : t("common.count.channels", { count: category.channelCount })}
                 </span>
               </div>
             ))
@@ -118,6 +118,6 @@ const XtreamCategoryPicker = ({
   );
 };
 
-XtreamCategoryPicker.displayName = 'XtreamCategoryPicker';
+XtreamCategoryPicker.displayName = "XtreamCategoryPicker";
 
 export { XtreamCategoryPicker };

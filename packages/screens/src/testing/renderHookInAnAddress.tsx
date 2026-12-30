@@ -1,6 +1,6 @@
-import { renderHook } from '@testing-library/react';
-import { AddressScope } from '@ValenceScreens/testing/AddressScope';
-import type { RenderHookOptions, RenderHookResult } from '@testing-library/react';
+import { renderHook } from "@testing-library/react";
+import { AddressScope } from "@ValenceScreens/testing/AddressScope";
+import type { RenderHookOptions, RenderHookResult } from "@testing-library/react";
 
 /**
  * Runs a hook that reads or writes the address, inside a cache and a router of its own.

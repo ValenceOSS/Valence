@@ -1,9 +1,9 @@
-import { shouldAskStillWatching } from '@ValenceContracts/schemas/StillWatching';
+import { shouldAskStillWatching } from "@ValenceContracts/schemas/StillWatching";
 
 type Following<Episode> =
-  | { kind: 'nothing' }
-  | { kind: 'ask'; episode: Episode }
-  | { kind: 'play'; episode: Episode };
+  | { kind: "nothing" }
+  | { kind: "ask"; episode: Episode }
+  | { kind: "play"; episode: Episode };
 
 type WhatFollows<Episode> = {
   following: Episode | null;
@@ -34,12 +34,12 @@ const decideWhatFollows = <Episode>({
   playsOnByItself = true,
 }: WhatFollows<Episode>): Following<Episode> => {
   if (following === null || !playsOnByItself) {
-    return { kind: 'nothing' };
+    return { kind: "nothing" };
   }
 
   return shouldAskStillWatching(carriedOn, askAfter)
-    ? { kind: 'ask', episode: following }
-    : { kind: 'play', episode: following };
+    ? { kind: "ask", episode: following }
+    : { kind: "play", episode: following };
 };
 
 export type { Following, WhatFollows };

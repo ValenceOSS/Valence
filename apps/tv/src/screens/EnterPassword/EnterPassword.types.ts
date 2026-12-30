@@ -1,5 +1,5 @@
-import type { Leaving, Spot } from '@ValenceTv/components/Flight/Flight.types';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import type { Leaving, Spot } from "@ValenceTv/components/Flight/Flight.types";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 type EnterPasswordProps = {
   profile: ViewerProfile;

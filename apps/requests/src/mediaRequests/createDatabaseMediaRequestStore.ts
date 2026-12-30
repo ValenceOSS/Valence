@@ -1,11 +1,11 @@
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { eq, inArray } from 'drizzle-orm';
-import { mediaRequest, requestItem } from '#dialect/Schema';
-import type { RequestsDatabase } from '#dialect/RequestsDatabase';
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { eq, inArray } from "drizzle-orm";
+import { mediaRequest, requestItem } from "#dialect/Schema";
+import type { RequestsDatabase } from "#dialect/RequestsDatabase";
 import type {
   MediaRequestRecord,
   MediaRequestStore,
-} from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+} from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 type MediaRequestRow = typeof mediaRequest.$inferSelect;
 
@@ -85,7 +85,7 @@ const createDatabaseMediaRequestStore = (db: RequestsDatabase): MediaRequestStor
         .from(requestItem)
         .where(inArray(requestItem.requestId, [...ids]))
         .orderBy(requestItem.id)
-        .for('update');
+        .for("update");
       await within.delete(mediaRequest).where(inArray(mediaRequest.id, [...ids]));
     });
   },

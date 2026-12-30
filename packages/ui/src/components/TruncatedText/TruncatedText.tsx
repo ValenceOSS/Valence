@@ -1,7 +1,7 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { cn } from '@ValenceUI/cn';
-import type { TruncatedTextProps } from './TruncatedText.types';
+import { useLayoutEffect, useRef, useState } from "react";
+import { Tooltip } from "@ValenceUI/Tooltip";
+import { cn } from "@ValenceUI/cn";
+import type { TruncatedTextProps } from "./TruncatedText.types";
 
 /**
  * A line of text that ends in an ellipsis where it runs out of room, and then, and only then, says
@@ -12,7 +12,7 @@ import type { TruncatedTextProps } from './TruncatedText.types';
  * @param side - Which side of the text the tooltip opens on.
  * @param className - Classes for the text's look and layout.
  */
-const TruncatedText = ({ text, side = 'top', className }: TruncatedTextProps) => {
+const TruncatedText = ({ text, side = "top", className }: TruncatedTextProps) => {
   const line = useRef<HTMLSpanElement>(null);
   const [isCut, setIsCut] = useState(false);
 
@@ -29,7 +29,7 @@ const TruncatedText = ({ text, side = 'top', className }: TruncatedTextProps) =>
 
     measure();
 
-    if (typeof ResizeObserver === 'undefined') {
+    if (typeof ResizeObserver === "undefined") {
       return undefined;
     }
 
@@ -44,13 +44,13 @@ const TruncatedText = ({ text, side = 'top', className }: TruncatedTextProps) =>
 
   return (
     <Tooltip label={text} side={side} isDisabled={!isCut}>
-      <span ref={line} className={cn('block min-w-0 truncate', className)}>
+      <span ref={line} className={cn("block min-w-0 truncate", className)}>
         {text}
       </span>
     </Tooltip>
   );
 };
 
-TruncatedText.displayName = 'TruncatedText';
+TruncatedText.displayName = "TruncatedText";
 
 export { TruncatedText };

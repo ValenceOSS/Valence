@@ -1,5 +1,5 @@
-import { BAYER } from '@ValenceUI/DitherGradient/BAYER';
-import { DITHER_STOPS } from '@ValenceUI/DitherGradient/DITHER_STOPS';
+import { BAYER } from "@ValenceUI/DitherGradient/BAYER";
+import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
 
 const STRENGTH = 0.2;
 

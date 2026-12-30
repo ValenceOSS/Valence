@@ -1,4 +1,4 @@
-import type { DialogStep } from './DialogStep';
+import type { DialogStep } from "./DialogStep";
 
 /**
  * Works out the dialogs that led to the one showing: one seen before cuts the trail back to it, so

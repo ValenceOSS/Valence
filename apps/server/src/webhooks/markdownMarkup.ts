@@ -1,4 +1,4 @@
-import type { NoticeMarkup } from './noticeBodyOf';
+import type { NoticeMarkup } from "./noticeBodyOf";
 
 const WEB_ADDRESS = /(https?:\/\/\S+)/;
 
@@ -28,20 +28,20 @@ const escapeMarkdown = (text: string): string =>
   text
     .split(WEB_ADDRESS)
     .map((part) =>
-      WEB_ADDRESS.test(part) ? plainAddress(part) : part.replace(/[\\`*_[\]<>]/g, '\\$&'),
+      WEB_ADDRESS.test(part) ? plainAddress(part) : part.replace(/[\\`*_[\]<>]/g, "\\$&"),
     )
-    .join('');
+    .join("");
 
 const markdownMarkup: NoticeMarkup = {
   escape: escapeMarkdown,
   bold: (escaped) => `**${escaped}**`,
-  code: (text) => `\`${text.replaceAll('`', 'ˋ')}\``,
+  code: (text) => `\`${text.replaceAll("`", "ˋ")}\``,
   quote: (escaped) =>
     escaped
-      .split('\n')
+      .split("\n")
       .map((line) => `> ${line}`)
-      .join('\n'),
-  link: (escapedLabel, url) => `[${escapedLabel}](${url.replaceAll(')', '%29')})`,
+      .join("\n"),
+  link: (escapedLabel, url) => `[${escapedLabel}](${url.replaceAll(")", "%29")})`,
   bullet: (escaped) => `- ${escaped}`,
   small: (escaped) => escaped,
 };

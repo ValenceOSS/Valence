@@ -1,8 +1,8 @@
-import { or } from 'drizzle-orm';
-import { logRecord } from '#dialect/Schema';
-import { containsInsensitively } from '@ValenceDatabase/containsInsensitively';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
-import type { SQL } from 'drizzle-orm';
+import { or } from "drizzle-orm";
+import { logRecord } from "#dialect/Schema";
+import { containsInsensitively } from "@ValenceDatabase/containsInsensitively";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
+import type { SQL } from "drizzle-orm";
 
 /**
  * Builds the condition that finds log records matching what somebody typed into the search box:
@@ -18,7 +18,7 @@ import type { SQL } from 'drizzle-orm';
 const logSearchFilter = (search: string): SQL | undefined => {
   const looking = search.trim();
 
-  if (looking === '') {
+  if (looking === "") {
     return undefined;
   }
 

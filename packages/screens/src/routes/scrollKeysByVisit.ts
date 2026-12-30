@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { scrollKeyOf } from '@ValenceScreens/routes/scrollKeyOf';
+import { z } from "zod";
+import { scrollKeyOf } from "@ValenceScreens/routes/scrollKeyOf";
 
 type Visited = {
   pathname: string;
@@ -9,7 +9,7 @@ type Visited = {
 
 type Entry = { entry: string; page: string; visit: string };
 
-const STORAGE_KEY = 'valence-scroll-visits';
+const STORAGE_KEY = "valence-scroll-visits";
 
 const MOST_KEPT = 200;
 

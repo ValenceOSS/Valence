@@ -1,20 +1,20 @@
-import { describe, expect, it } from 'vitest';
-import { limitsAnything } from './limitsAnything';
+import { describe, expect, it } from "vitest";
+import { limitsAnything } from "./limitsAnything";
 
 const NOTHING = {
   weekdayMinutes: null,
   weekendMinutes: null,
   bedtime: null,
-  counts: 'everything',
-  whenTimeIsUp: 'finish',
+  counts: "everything",
+  whenTimeIsUp: "finish",
 } as const;
 
-describe('limitsAnything', () => {
-  it('says rules with no allowance and no bedtime limit nothing', () => {
+describe("limitsAnything", () => {
+  it("says rules with no allowance and no bedtime limit nothing", () => {
     expect(limitsAnything(NOTHING)).toBe(false);
   });
 
-  it('says an allowance on either kind of day, or a bedtime, limits', () => {
+  it("says an allowance on either kind of day, or a bedtime, limits", () => {
     expect(limitsAnything({ ...NOTHING, weekdayMinutes: 60 })).toBe(true);
     expect(limitsAnything({ ...NOTHING, weekendMinutes: 60 })).toBe(true);
     expect(limitsAnything({ ...NOTHING, bedtime: { from: 1140, until: 420 } })).toBe(true);

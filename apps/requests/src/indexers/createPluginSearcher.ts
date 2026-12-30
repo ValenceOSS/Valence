@@ -1,12 +1,12 @@
-import { createHash } from 'node:crypto';
-import { SearchAnswerSchema } from '@ValenceSDK/downloadClients/SearchAnswerSchema';
-import type { SearchAsk } from '@ValenceSDK/downloadClients/SearchAskSchema';
-import type { Release, ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import type { ReleaseSearcher } from '@ValenceRequests/indexers/ReleaseSearcher';
-import type { DownloadClientRecord } from '@ValenceRequests/downloads/DownloadClientRecord';
-import type { PluginCallChannel } from '@ValenceRequests/pluginCalls/createPluginCallChannel';
+import { createHash } from "node:crypto";
+import { SearchAnswerSchema } from "@ValenceSDK/downloadClients/SearchAnswerSchema";
+import type { SearchAsk } from "@ValenceSDK/downloadClients/SearchAskSchema";
+import type { Release, ReleaseSearch } from "@ValenceContracts/schemas/Indexer";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import type { ReleaseSearcher } from "@ValenceRequests/indexers/ReleaseSearcher";
+import type { DownloadClientRecord } from "@ValenceRequests/downloads/DownloadClientRecord";
+import type { PluginCallChannel } from "@ValenceRequests/pluginCalls/createPluginCallChannel";
 
 const MUSIC_CATEGORY = 3000;
 
@@ -20,12 +20,12 @@ const BOOK_CATEGORY = 7000;
  * @returns The ask, or null.
  */
 const askOf = (search: ReleaseSearch): SearchAsk | null =>
-  search.mode === 'music' ||
-  search.mode === 'book' ||
-  (search.mode === 'search' && (search.query ?? '') !== '')
+  search.mode === "music" ||
+  search.mode === "book" ||
+  (search.mode === "search" && (search.query ?? "") !== "")
     ? {
         mode: search.mode,
-        query: search.query ?? '',
+        query: search.query ?? "",
         artist: search.artist ?? null,
         album: search.album ?? null,
         track: search.track ?? null,
@@ -42,8 +42,8 @@ const askOf = (search: ReleaseSearch): SearchAsk | null =>
  * @returns The searcher.
  */
 const createPluginSearcher = (
-  client: Pick<DownloadClientRecord, 'id' | 'name' | 'priority' | 'plugin'>,
-  channel: Pick<PluginCallChannel, 'call'>,
+  client: Pick<DownloadClientRecord, "id" | "name" | "priority" | "plugin">,
+  channel: Pick<PluginCallChannel, "call">,
 ): ReleaseSearcher => ({
   id: client.id,
   name: client.name,
@@ -55,27 +55,27 @@ const createPluginSearcher = (
       return [];
     }
 
-    const answered = await channel.call(client.plugin.id, client.plugin.clientId, 'search', ask);
+    const answered = await channel.call(client.plugin.id, client.plugin.clientId, "search", ask);
     const read = SearchAnswerSchema.safeParse(answered.value);
 
-    if (!read.success || 'refused' in read.data) {
+    if (!read.success || "refused" in read.data) {
       throw new IndexerFailure(
-        toMessage('requests.indexers.pluginSearcher.nameCouldNotSearch', { name: client.name }),
+        toMessage("requests.indexers.pluginSearcher.nameCouldNotSearch", { name: client.name }),
       );
     }
 
     return read.data.releases.map((found): Release => ({
-      id: createHash('sha256').update(`${client.id}:${found.ref}`).digest('hex').slice(0, 32),
+      id: createHash("sha256").update(`${client.id}:${found.ref}`).digest("hex").slice(0, 32),
       title: found.title,
       indexerId: client.id,
       indexerName: client.name,
-      protocol: 'soulseek',
+      protocol: "soulseek",
       sizeBytes: found.sizeBytes,
       seeders: found.sources,
       leechers: null,
       grabs: null,
       publishedAt: null,
-      categories: [ask.mode === 'book' ? BOOK_CATEGORY : MUSIC_CATEGORY],
+      categories: [ask.mode === "book" ? BOOK_CATEGORY : MUSIC_CATEGORY],
       downloadUrl: found.ref,
       magnetUrl: null,
       infoUrl: null,

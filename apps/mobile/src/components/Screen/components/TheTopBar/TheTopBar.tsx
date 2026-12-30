@@ -1,14 +1,14 @@
-import { useContext } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ABlur } from '@ValenceMobile/components/ABlur/ABlur';
-import { IS_A_CARD } from '@ValenceMobile/components/APageStack/IS_A_CARD';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
-import { CLOCK_LINE } from '@ValenceMobile/platform/CLOCK_LINE';
-import type { TheTopBarProps } from './TheTopBar.types';
+import { useContext } from "react";
+import { Animated, StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ABlur } from "@ValenceMobile/components/ABlur/ABlur";
+import { IS_A_CARD } from "@ValenceMobile/components/APageStack/IS_A_CARD";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import { CLOCK_LINE } from "@ValenceMobile/platform/CLOCK_LINE";
+import type { TheTopBarProps } from "./TheTopBar.types";
 
 const BAR = 52;
 
@@ -21,15 +21,15 @@ const CLEAR_OF_THE_ARROW = 64;
 const BESIDE_THE_CLOCK_BY = 12;
 
 const styles = StyleSheet.create({
-  bar: { left: 0, overflow: 'hidden', position: 'absolute', right: 0, top: 0 },
-  edge: { bottom: 0, height: StyleSheet.hairlineWidth, left: 0, position: 'absolute', right: 0 },
+  bar: { left: 0, overflow: "hidden", position: "absolute", right: 0, top: 0 },
+  edge: { bottom: 0, height: StyleSheet.hairlineWidth, left: 0, position: "absolute", right: 0 },
   title: {
-    alignItems: 'center',
+    alignItems: "center",
     bottom: 0,
     height: BAR,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: CLEAR_OF_THE_ARROW,
-    position: 'absolute',
+    position: "absolute",
     right: CLEAR_OF_THE_ARROW,
   },
 });
@@ -59,7 +59,7 @@ const TheTopBar = ({ title, scrolled, from, isPast, clockTakes = null }: TheTopB
   const shown = scrolled.interpolate({
     inputRange: [from, from + FADES_OVER],
     outputRange: [0, 1],
-    extrapolate: 'clamp',
+    extrapolate: "clamp",
   });
 
   return (
@@ -91,6 +91,6 @@ const TheTopBar = ({ title, scrolled, from, isPast, clockTakes = null }: TheTopB
   );
 };
 
-TheTopBar.displayName = 'TheTopBar';
+TheTopBar.displayName = "TheTopBar";
 
 export { TheTopBar };

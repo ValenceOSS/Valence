@@ -1,4 +1,4 @@
-name: 'Deploy: App stores'
+name: "Deploy: App stores"
 
 # Builds every client app that exists on main and sends each to its store's testing track: the phone
 # and Apple TV apps to TestFlight, the phone and Android TV apps to Google Play's internal testing,
@@ -32,13 +32,13 @@ on:
       tag:
         type: string
         required: false
-        default: ''
+        default: ""
   workflow_dispatch:
     inputs:
       tag:
         description: Release tag to attach the Amazon APK to, if any
         required: false
-        default: ''
+        default: ""
       family:
         description: Which apps to build
         type: choice
@@ -50,7 +50,7 @@ on:
       version:
         description: Empty for TestFlight builds of the code as it is, or a release for the App Store, such as 1.12.0-release
         required: false
-        default: ''
+        default: ""
 
 permissions:
   contents: read
@@ -58,7 +58,7 @@ permissions:
 
 jobs:
   phone-ios:
-    name: 'Deploy: Phone app to TestFlight'
+    name: "Deploy: Phone app to TestFlight"
     if: github.repository == 'ValenceOSS/Valence' && (vars.PUBLISH_IOS == 'true' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'ios'))
     uses: ./.github/workflows/phone-testflight.yml
     secrets: inherit
@@ -68,7 +68,7 @@ jobs:
       version: ${{ inputs.version }}
 
   tv-ios:
-    name: 'Deploy: Apple TV app to TestFlight'
+    name: "Deploy: Apple TV app to TestFlight"
     if: github.repository == 'ValenceOSS/Valence' && (vars.PUBLISH_IOS == 'true' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'ios'))
     uses: ./.github/workflows/tv-testflight.yml
     secrets: inherit
@@ -82,7 +82,7 @@ jobs:
   # Linux, which is a tenth of a macOS runner's price, with the SDK the runner image already carries. EAS is asked only for the upload keystore it keeps and the next version code, so
   # nothing waits in Expo's queue.
   android:
-    name: 'Deploy: ${{ matrix.name }} to Google Play'
+    name: "Deploy: ${{ matrix.name }} to Google Play"
     if: github.repository == 'ValenceOSS/Valence' && vars.PUBLISH_ANDROID == 'true' && (inputs.family == 'all' || inputs.family == 'android')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -92,10 +92,10 @@ jobs:
         include:
           - name: Phone app
             app: mobile
-            tv: ''
+            tv: ""
           - name: Android TV app
             app: tv
-            tv: '1'
+            tv: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -112,7 +112,7 @@ jobs:
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
       - run: pnpm install --frozen-lockfile
 
@@ -134,7 +134,7 @@ jobs:
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           EXPO_TV: ${{ matrix.tv }}
-          EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: '1'
+          EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: "1"
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -153,7 +153,7 @@ jobs:
 
   # The phone app as an APK too, attached to the release for installing outside Google Play.
   phone-apk:
-    name: 'Build: Android phone APK'
+    name: "Build: Android phone APK"
     if: vars.PUBLISH_ANDROID == 'true' && inputs.tag != '' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'android')
     uses: ./.github/workflows/android-apk.yml
     secrets: inherit
@@ -165,7 +165,7 @@ jobs:
   # Fire TV is the Android TV build as an APK. The Amazon Appstore has no submission EAS can reach,
   # so the APK is attached to the release for uploading in the Amazon Developer Console.
   fire-tv:
-    name: 'Build: Fire TV APK'
+    name: "Build: Fire TV APK"
     if: github.repository == 'ValenceOSS/Valence' && (vars.PUBLISH_ANDROID == 'true' && (inputs.family == null || inputs.family == 'all' || inputs.family == 'android'))
     permissions:
       contents: write
@@ -187,7 +187,7 @@ jobs:
       - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
       - run: pnpm install --frozen-lockfile
 
@@ -198,8 +198,8 @@ jobs:
           --output "$RUNNER_TEMP/valence-fire-tv.apk"
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-          EXPO_TV: '1'
-          EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: '1'
+          EXPO_TV: "1"
+          EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: "1"
 
       - name: Attach to the release
         if: inputs.tag != ''

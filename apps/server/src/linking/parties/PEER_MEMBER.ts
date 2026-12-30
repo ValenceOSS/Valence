@@ -1,3 +1,3 @@
-const PEER_MEMBER = 'peer~';
+const PEER_MEMBER = "peer~";
 
 export { PEER_MEMBER };

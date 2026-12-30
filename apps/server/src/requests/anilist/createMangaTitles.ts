@@ -1,8 +1,8 @@
-import { createAnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
-import { findAniListManga } from '@ValenceServer/requests/anilist/findAniListManga';
-import { mangaVolumeOf } from '@ValenceServer/requests/anilist/mangaVolumeOf';
-import type { MangaNames } from '@ValenceServer/requests/anilist/MangaNames';
-import type { QueryWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { createAnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
+import { findAniListManga } from "@ValenceServer/requests/anilist/findAniListManga";
+import { mangaVolumeOf } from "@ValenceServer/requests/anilist/mangaVolumeOf";
+import type { MangaNames } from "@ValenceServer/requests/anilist/MangaNames";
+import type { QueryWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const NAMES_KEPT_FOR_MS = 24 * 60 * 60 * 1000;
 

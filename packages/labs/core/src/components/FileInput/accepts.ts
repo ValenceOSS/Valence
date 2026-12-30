@@ -1,13 +1,13 @@
 /** Whether a file matches an accept list such as "image/*,.srt". */
 const accepts = (file: File, accept: string | undefined) => {
-  if (accept === undefined || accept.trim() === '') return true;
+  if (accept === undefined || accept.trim() === "") return true;
   return accept
-    .split(',')
+    .split(",")
     .map((a) => a.trim().toLowerCase())
     .some((a) =>
-      a.startsWith('.')
+      a.startsWith(".")
         ? file.name.toLowerCase().endsWith(a)
-        : a.endsWith('/*')
+        : a.endsWith("/*")
           ? file.type.startsWith(a.slice(0, -1))
           : file.type === a,
     );

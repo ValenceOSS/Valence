@@ -1,4 +1,4 @@
-import type { LogoCanvas, LogoReading } from './ProgrammeGuide.types';
+import type { LogoCanvas, LogoReading } from "./ProgrammeGuide.types";
 
 const SAMPLE = 64;
 
@@ -7,12 +7,12 @@ const SEEN = 128;
 const NEAR = 48;
 
 const drawn = (): LogoCanvas | null => {
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
 
   canvas.width = SAMPLE;
   canvas.height = SAMPLE;
 
-  return canvas.getContext('2d', { willReadFrequently: true });
+  return canvas.getContext("2d", { willReadFrequently: true });
 };
 
 /**
@@ -78,7 +78,7 @@ const readLogo = (
     const crop = { x: left, y: top, width: right - left, height: bottom - top };
 
     return {
-      tone: brightness < 0.3 ? 'dark' : brightness > 0.8 ? 'light' : null,
+      tone: brightness < 0.3 ? "dark" : brightness > 0.8 ? "light" : null,
       crop: crop.width * crop.height > 0.92 ? null : crop,
     };
   } catch {

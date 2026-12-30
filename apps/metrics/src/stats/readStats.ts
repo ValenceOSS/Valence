@@ -1,9 +1,9 @@
-import type { MetricsDatabase } from '@ValenceMetrics/db/MetricsDatabase';
-import { A_DAY } from './A_DAY';
-import { aggregateInstalls } from './aggregateInstalls';
-import { ACTIVE_WINDOW_DAYS, readActiveTrend } from './readActiveTrend';
-import { readInstallSummaries } from './readInstallSummaries';
-import type { MetricsStats } from './MetricsStats';
+import type { MetricsDatabase } from "@ValenceMetrics/db/MetricsDatabase";
+import { A_DAY } from "./A_DAY";
+import { aggregateInstalls } from "./aggregateInstalls";
+import { ACTIVE_WINDOW_DAYS, readActiveTrend } from "./readActiveTrend";
+import { readInstallSummaries } from "./readInstallSummaries";
+import type { MetricsStats } from "./MetricsStats";
 
 const TREND_DAYS = 90;
 

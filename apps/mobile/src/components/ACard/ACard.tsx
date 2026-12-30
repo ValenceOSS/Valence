@@ -1,16 +1,16 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { showIdOf } from '@ValenceClient/library/showIdOf';
-import { whereItFalls } from '@ValenceClient/library/whereItFalls';
-import { APoster } from '@ValenceMobile/components/APoster/APoster';
-import { AnArtCard } from '@ValenceMobile/components/AnArtCard/AnArtCard';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { theArtworkFor } from '@ValenceMobile/components/APoster/theArtworkFor';
-import { theStillFor } from '@ValenceMobile/components/APoster/theStillFor';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { memo, useContext } from 'react';
-import { CARD_ORIGINS } from '@ValenceMobile/components/ACardOrigins/CARD_ORIGINS';
-import { AnOriginHere } from '@ValenceMobile/components/ACard/components/AnOriginHere/AnOriginHere';
-import type { ACardProps } from './ACard.types';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { showIdOf } from "@ValenceClient/library/showIdOf";
+import { whereItFalls } from "@ValenceClient/library/whereItFalls";
+import { APoster } from "@ValenceMobile/components/APoster/APoster";
+import { AnArtCard } from "@ValenceMobile/components/AnArtCard/AnArtCard";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { theArtworkFor } from "@ValenceMobile/components/APoster/theArtworkFor";
+import { theStillFor } from "@ValenceMobile/components/APoster/theStillFor";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { memo, useContext } from "react";
+import { CARD_ORIGINS } from "@ValenceMobile/components/ACardOrigins/CARD_ORIGINS";
+import { AnOriginHere } from "@ValenceMobile/components/ACard/components/AnOriginHere/AnOriginHere";
+import type { ACardProps } from "./ACard.types";
 
 /**
  * Something in the library as a poster, which opens its page when pressed.
@@ -58,14 +58,14 @@ const ACardDrawn = (props: ACardProps) => {
     count = 0,
     wide,
     isStill = false,
-    look = 'poster',
+    look = "poster",
     flag = null,
     onLookAt,
     onLookAtShow,
     onHold,
   } = props;
   const showId = asProgramme ? showIdOf(media) : null;
-  const isAnEpisode = showId === null && isStill && typeof media.seriesTitle === 'string';
+  const isAnEpisode = showId === null && isStill && typeof media.seriesTitle === "string";
   const title = showId === null && !isAnEpisode ? media.title : (media.seriesTitle ?? media.title);
   const detail = isAnEpisode ? whereItFalls(media) : null;
   const origin = originOf(media.libraryId);
@@ -76,7 +76,7 @@ const ACardDrawn = (props: ACardProps) => {
       tone="bare"
       label={[title, detail, flag, origin?.label ?? null]
         .filter((part) => part !== null)
-        .join(', ')}
+        .join(", ")}
       onPress={() => {
         if (showId === null) {
           onLookAt(media.id);
@@ -92,12 +92,12 @@ const ACardDrawn = (props: ACardProps) => {
             },
           })}
     >
-      {look === 'art' ? (
+      {look === "art" ? (
         <AnArtCard
           title={media.seriesTitle ?? media.title}
           artwork={theStillFor(media)}
           logo={
-            media.hasLogo ? onThisServer(artworkUrl(media.id, 'logo', { size: 'small' })) : null
+            media.hasLogo ? onThisServer(artworkUrl(media.id, "logo", { size: "small" })) : null
           }
           flag={flag}
           watched={shownWatched}
@@ -122,6 +122,6 @@ const ACardDrawn = (props: ACardProps) => {
 
 const ACard = memo(ACardDrawn);
 
-ACard.displayName = 'ACard';
+ACard.displayName = "ACard";
 
 export { ACard };

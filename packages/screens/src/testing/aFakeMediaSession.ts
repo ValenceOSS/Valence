@@ -1,4 +1,4 @@
-import { vi } from 'vitest';
+import { vi } from "vitest";
 
 type Handler = ((details: { seekTime?: number; seekOffset?: number }) => void) | null;
 
@@ -23,7 +23,7 @@ const aFakeMediaSession = (): FakeSession => {
     setPositionState: ReturnType<typeof vi.fn>;
   } = {
     metadata: null,
-    playbackState: 'none',
+    playbackState: "none",
     handlers,
     setActionHandler: (action: string, handler: Handler) => {
       if (handler === null) {
@@ -39,20 +39,20 @@ const aFakeMediaSession = (): FakeSession => {
   };
 
   vi.stubGlobal(
-    'MediaMetadata',
+    "MediaMetadata",
     class {
       title: string;
       artist: string;
       album: string;
 
       constructor(init: MediaMetadataInit) {
-        this.title = init.title ?? '';
-        this.artist = init.artist ?? '';
-        this.album = init.album ?? '';
+        this.title = init.title ?? "";
+        this.artist = init.artist ?? "";
+        this.album = init.album ?? "";
       }
     },
   );
-  Object.defineProperty(navigator, 'mediaSession', { value: session, configurable: true });
+  Object.defineProperty(navigator, "mediaSession", { value: session, configurable: true });
 
   return session;
 };

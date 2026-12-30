@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import * as RadixSlider from '@radix-ui/react-slider';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import * as RadixSlider from "@radix-ui/react-slider";
 import {
   AnimatePresence,
   motion,
@@ -7,17 +7,17 @@ import {
   useMotionValueEvent,
   useReducedMotionConfig,
   useSpring,
-} from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { liquidOutline } from './liquidOutline';
-import type { SliderProps, SliderTone } from './Slider.types';
+} from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import { Tooltip } from "@ValenceUI/Tooltip";
+import { liquidOutline } from "./liquidOutline";
+import type { SliderProps, SliderTone } from "./Slider.types";
 
 const TRACK_CLASSES: Record<SliderTone, string> = {
-  default: 'bg-surface-raised',
-  overlay: 'bg-on-scrim/30',
-  glass: 'bg-text/15',
-  film: 'bg-on-scrim/25',
+  default: "bg-surface-raised",
+  overlay: "bg-on-scrim/30",
+  glass: "bg-text/15",
+  film: "bg-on-scrim/25",
 };
 
 const SEGMENT_GAP = 2;
@@ -31,10 +31,10 @@ const LIFT_FADES_PX = 24;
 const SWELL_SPRING = { stiffness: 420, damping: 28, mass: 0.6 };
 
 const POINTED_SEGMENT_CLASSES: Record<SliderTone, string> = {
-  default: 'bg-text/35',
-  overlay: 'bg-on-scrim/55',
-  glass: 'bg-text/35',
-  film: 'bg-on-scrim/55',
+  default: "bg-text/35",
+  overlay: "bg-on-scrim/55",
+  glass: "bg-text/35",
+  film: "bg-on-scrim/55",
 };
 
 const STRETCH_SPRING = { stiffness: 360, damping: 24, mass: 0.6 };
@@ -53,14 +53,14 @@ const KEY_DIRECTIONS: Readonly<Partial<Record<string, 1 | -1>>> = {
 };
 
 const FILL_CLASSES: Record<SliderTone, string> = {
-  default: 'bg-text',
-  overlay: 'bg-on-scrim',
-  glass: 'bg-text',
-  film: 'bg-on-scrim',
+  default: "bg-text",
+  overlay: "bg-on-scrim",
+  glass: "bg-text",
+  film: "bg-on-scrim",
 };
 
 const GROWS_ON_HOVER =
-  'origin-center transition-[scale] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover-hover:group-hover/slider:scale-y-[1.6] motion-reduce:transition-none';
+  "origin-center transition-[scale] duration-[var(--duration-fast)] ease-[var(--ease-out)] hover-hover:group-hover/slider:scale-y-[1.6] motion-reduce:transition-none";
 
 /**
  * A track with a handle on it, for choosing one number from a range — a volume, a position in a
@@ -111,7 +111,7 @@ const Slider = ({
   onValueCommit,
   renderPreview,
   valueLabel,
-  tone = 'default',
+  tone = "default",
   isSlim = false,
   isDisabled = false,
   revealsThumb = false,
@@ -181,8 +181,8 @@ const Slider = ({
     });
   };
 
-  useMotionValueEvent(liquidX, 'change', drawLiquid);
-  useMotionValueEvent(swell, 'change', drawLiquid);
+  useMotionValueEvent(liquidX, "change", drawLiquid);
+  useMotionValueEvent(swell, "change", drawLiquid);
   useLayoutEffect(drawLiquid);
 
   const drag = (clientX: number, atMs: number): void => {
@@ -222,12 +222,12 @@ const Slider = ({
       stretch.set(1);
     };
 
-    window.addEventListener('pointerup', letGo);
-    window.addEventListener('pointercancel', letGo);
+    window.addEventListener("pointerup", letGo);
+    window.addEventListener("pointercancel", letGo);
 
     return () => {
-      window.removeEventListener('pointerup', letGo);
-      window.removeEventListener('pointercancel', letGo);
+      window.removeEventListener("pointerup", letGo);
+      window.removeEventListener("pointercancel", letGo);
     };
   }, [isDragging, stretch]);
 
@@ -273,13 +273,13 @@ const Slider = ({
       }}
       className={cn(
         isSlim
-          ? 'block size-3 rounded-full shadow outline-none select-none'
-          : 'block size-3.5 w-8 rounded-full shadow outline-none select-none',
-        'transition-[scale,opacity] duration-[var(--duration-instant)] ease-[var(--ease-out)]',
-        'motion-reduce:transition-none hover-hover:hover:scale-110 focus-visible:focus-ring',
+          ? "block size-3 rounded-full shadow outline-none select-none"
+          : "block size-3.5 w-8 rounded-full shadow outline-none select-none",
+        "transition-[scale,opacity] duration-[var(--duration-instant)] ease-[var(--ease-out)]",
+        "motion-reduce:transition-none hover-hover:hover:scale-110 focus-visible:focus-ring",
         revealsThumb && !isDragging
-          ? 'hover-hover:scale-75 hover-hover:opacity-0 hover-hover:group-hover/slider:scale-100 hover-hover:group-hover/slider:opacity-100 focus-visible:scale-100 focus-visible:opacity-100'
-          : '',
+          ? "hover-hover:scale-75 hover-hover:opacity-0 hover-hover:group-hover/slider:scale-100 hover-hover:group-hover/slider:opacity-100 focus-visible:scale-100 focus-visible:opacity-100"
+          : "",
         FILL_CLASSES[tone],
       )}
     >
@@ -288,7 +288,7 @@ const Slider = ({
   );
 
   return (
-    <div data-tone={tone} className={cn('group/slider relative w-full', className)}>
+    <div data-tone={tone} className={cn("group/slider relative w-full", className)}>
       <AnimatePresence>
         {hover === null || renderPreview === undefined ? null : (
           <motion.div
@@ -304,7 +304,7 @@ const Slider = ({
               y: prefersReducedMotion === true ? 0 : 6,
               scale: prefersReducedMotion === true ? 1 : 0.96,
             }}
-            transition={{ duration: prefersReducedMotion === true ? 0 : 0.16, ease: 'easeOut' }}
+            transition={{ duration: prefersReducedMotion === true ? 0 : 0.16, ease: "easeOut" }}
             className="pointer-events-none absolute bottom-full z-10 mb-2 -translate-x-1/2"
             style={{ left: `${hover.left.toString()}px` }}
           >
@@ -361,16 +361,16 @@ const Slider = ({
           ref={trackRef}
           className={cn(
             isSlim
-              ? 'relative h-[3px] w-full grow overflow-hidden rounded-full select-none'
-              : 'relative h-1.5 w-full grow overflow-hidden rounded-full select-none',
-            isSegmented ? 'overflow-visible rounded-[2px] bg-transparent' : TRACK_CLASSES[tone],
-            tone === 'film' && !isSegmented ? GROWS_ON_HOVER : '',
+              ? "relative h-[3px] w-full grow overflow-hidden rounded-full select-none"
+              : "relative h-1.5 w-full grow overflow-hidden rounded-full select-none",
+            isSegmented ? "overflow-visible rounded-[2px] bg-transparent" : TRACK_CLASSES[tone],
+            tone === "film" && !isSegmented ? GROWS_ON_HOVER : "",
           )}
         >
           <RadixSlider.Range
             className={cn(
-              'absolute h-full rounded-full select-none',
-              isSegmented ? 'opacity-0' : FILL_CLASSES[tone],
+              "absolute h-full rounded-full select-none",
+              isSegmented ? "opacity-0" : FILL_CLASSES[tone],
             )}
           />
           {isSegmented ? (
@@ -379,14 +379,14 @@ const Slider = ({
                 <span
                   key={`${from.toString()}-${to.toString()}`}
                   data-slot="slider-segment"
-                  data-pointed={pointedSegment === index ? '' : undefined}
+                  data-pointed={pointedSegment === index ? "" : undefined}
                   aria-hidden
                   className={cn(
-                    'pointer-events-none absolute top-1/2 -translate-y-1/2 overflow-hidden',
-                    'transition-[background-color] ease-[var(--ease-out)]',
+                    "pointer-events-none absolute top-1/2 -translate-y-1/2 overflow-hidden",
+                    "transition-[background-color] ease-[var(--ease-out)]",
                     pointedSegment === index
-                      ? cn(POINTED_SEGMENT_CLASSES[tone], 'duration-[120ms]')
-                      : cn(TRACK_CLASSES[tone], 'duration-[240ms]'),
+                      ? cn(POINTED_SEGMENT_CLASSES[tone], "duration-[120ms]")
+                      : cn(TRACK_CLASSES[tone], "duration-[240ms]"),
                   )}
                   style={{
                     left: `calc(${(from * 100).toString()}% + ${(index === 0 ? 0 : SEGMENT_GAP / 2).toString()}px)`,
@@ -411,7 +411,7 @@ const Slider = ({
                       />
                     ))}
                   <span
-                    className={cn('absolute inset-0 origin-left', FILL_CLASSES[tone])}
+                    className={cn("absolute inset-0 origin-left", FILL_CLASSES[tone])}
                     style={{
                       transform: `scaleX(${Math.min(Math.max((filled - from) / (to - from), 0), 1).toString()})`,
                     }}
@@ -440,15 +440,15 @@ const Slider = ({
             data-slot="slider-pointer-line"
             aria-hidden
             className={cn(
-              'pointer-events-none absolute top-1/2 h-3.5 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full',
-              'transition-[opacity,background-color] duration-[var(--duration-instant)] ease-[var(--ease-out)]',
+              "pointer-events-none absolute top-1/2 h-3.5 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full",
+              "transition-[opacity,background-color] duration-[var(--duration-instant)] ease-[var(--ease-out)]",
               hover !== null && hover.ratio <= filled
-                ? 'bg-shade/85 shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-on-scrim)_30%,transparent)]'
+                ? "bg-shade/85 shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-on-scrim)_30%,transparent)]"
                 : cn(
                     FILL_CLASSES[tone],
-                    'shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-shade)_35%,transparent)]',
+                    "shadow-[0_0_0_1px_color-mix(in_oklab,var(--color-shade)_35%,transparent)]",
                   ),
-              hover === null || isDragging ? 'opacity-0' : 'opacity-100',
+              hover === null || isDragging ? "opacity-0" : "opacity-100",
             )}
             style={{ left: `${((hover?.ratio ?? 0) * 100).toString()}%` }}
           />
@@ -470,6 +470,6 @@ const Slider = ({
   );
 };
 
-Slider.displayName = 'Slider';
+Slider.displayName = "Slider";
 
 export { Slider };

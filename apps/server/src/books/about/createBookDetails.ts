@@ -1,6 +1,6 @@
-import { includesTitle } from './includesTitle';
-import type { BookAboutFound } from './BookAboutFound';
-import type { BookDetailsAsk } from './BookDetailsAsk';
+import { includesTitle } from "./includesTitle";
+import type { BookAboutFound } from "./BookAboutFound";
+import type { BookDetailsAsk } from "./BookDetailsAsk";
 
 type BookDetailsSources = {
   audible: (ask: BookDetailsAsk) => Promise<BookAboutFound | null>;
@@ -37,7 +37,7 @@ const createBookDetails =
     }
 
     const alike =
-      found.source === 'hardcover' && found.alike.length === 0
+      found.source === "hardcover" && found.alike.length === 0
         ? ((await audible(ask))?.alike ?? [])
         : found.alike;
 

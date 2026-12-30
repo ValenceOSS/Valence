@@ -1,16 +1,16 @@
-import { describe, expect, it } from 'vitest';
-import { DEFAULT_DISCORD_PRESENCE, DiscordPresenceSchema } from './DiscordPresence';
+import { describe, expect, it } from "vitest";
+import { DEFAULT_DISCORD_PRESENCE, DiscordPresenceSchema } from "./DiscordPresence";
 
-describe('DiscordPresenceSchema', () => {
-  it('starts from what Discord was shown before there were settings', () => {
+describe("DiscordPresenceSchema", () => {
+  it("starts from what Discord was shown before there were settings", () => {
     expect(DEFAULT_DISCORD_PRESENCE).toEqual({
-      statusShows: 'valence',
-      logo: 'light',
+      statusShows: "valence",
+      logo: "light",
       showsDevLogo: true,
       showsArtwork: true,
       showsWhilePaused: true,
       showsBrowsing: true,
-      time: 'remaining',
+      time: "remaining",
       showsTmdbLink: true,
       showsPartySize: true,
       sharesFilms: true,
@@ -21,19 +21,19 @@ describe('DiscordPresenceSchema', () => {
     });
   });
 
-  it('fills in whatever a stored set leaves out, so settings added later need nothing moved', () => {
-    expect(DiscordPresenceSchema.parse({ logo: 'dark' })).toEqual({
+  it("fills in whatever a stored set leaves out, so settings added later need nothing moved", () => {
+    expect(DiscordPresenceSchema.parse({ logo: "dark" })).toEqual({
       ...DEFAULT_DISCORD_PRESENCE,
-      logo: 'dark',
+      logo: "dark",
     });
   });
 
-  it('refuses a logo or a status it does not know', () => {
-    expect(DiscordPresenceSchema.safeParse({ logo: 'sepia' }).success).toBe(false);
-    expect(DiscordPresenceSchema.safeParse({ statusShows: 'artist' }).success).toBe(false);
+  it("refuses a logo or a status it does not know", () => {
+    expect(DiscordPresenceSchema.safeParse({ logo: "sepia" }).success).toBe(false);
+    expect(DiscordPresenceSchema.safeParse({ statusShows: "artist" }).success).toBe(false);
   });
 
-  it('only hides libraries named by their id', () => {
-    expect(DiscordPresenceSchema.safeParse({ hiddenLibraryIds: ['Films'] }).success).toBe(false);
+  it("only hides libraries named by their id", () => {
+    expect(DiscordPresenceSchema.safeParse({ hiddenLibraryIds: ["Films"] }).success).toBe(false);
   });
 });

@@ -1,8 +1,8 @@
-import type { Surface } from '@ValenceSDK/surface/SurfaceSchema';
-import { SurfaceSchema } from '@ValenceSDK/surface/SurfaceSchema';
-import type { SurfaceAction } from '@ValenceSDK/surface/SurfaceActionSchema';
-import type { SurfaceBlock } from '@ValenceSDK/surface/SurfaceBlockSchema';
-import { t } from '@ValenceI18n/t';
+import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
+import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
+import type { SurfaceAction } from "@ValenceSDK/surface/SurfaceActionSchema";
+import type { SurfaceBlock } from "@ValenceSDK/surface/SurfaceBlockSchema";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What an action asks the plugin for, the same whichever order its payload was written in.
@@ -25,9 +25,9 @@ const askingOf = (action: SurfaceAction): string =>
  */
 const buttonsIn = (blocks: readonly SurfaceBlock[]): string[] =>
   blocks.flatMap((block) =>
-    block.type === 'section'
+    block.type === "section"
       ? buttonsIn(block.children)
-      : block.type === 'button'
+      : block.type === "button"
         ? [askingOf(block.action)]
         : [],
   );
@@ -43,11 +43,11 @@ const buttonsIn = (blocks: readonly SurfaceBlock[]): string[] =>
 const settle = (blocks: readonly SurfaceBlock[], pressed: ReadonlySet<string>): SurfaceBlock[] => {
   const actions: SurfaceAction[] = [];
   const settled = blocks.map((block): SurfaceBlock => {
-    if (block.type === 'section') {
+    if (block.type === "section") {
       return { ...block, children: settle(block.children, pressed) };
     }
 
-    if (block.type !== 'toggle' || block.action === undefined) {
+    if (block.type !== "toggle" || block.action === undefined) {
       return block;
     }
 
@@ -66,10 +66,10 @@ const settle = (blocks: readonly SurfaceBlock[], pressed: ReadonlySet<string>): 
   return [
     ...settled,
     ...actions.map((action): SurfaceBlock => ({
-      type: 'button',
-      label: t('common.save'),
+      type: "button",
+      label: t("common.save"),
       action,
-      tone: 'secondary',
+      tone: "secondary",
     })),
   ];
 };
@@ -82,11 +82,11 @@ const settle = (blocks: readonly SurfaceBlock[], pressed: ReadonlySet<string>): 
  */
 const withoutActions = (blocks: readonly SurfaceBlock[]): SurfaceBlock[] =>
   blocks.map((block): SurfaceBlock => {
-    if (block.type === 'section') {
+    if (block.type === "section") {
       return { ...block, children: withoutActions(block.children) };
     }
 
-    if (block.type !== 'toggle') {
+    if (block.type !== "toggle") {
       return block;
     }
 

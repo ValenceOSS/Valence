@@ -1,5 +1,5 @@
-import { useAudiobookRemote } from '@ValenceClient/books/useAudiobookRemote';
-import { useThePhonesAudiobookPlayer } from '@ValenceMobile/hooks/useThePhonesAudiobookPlayer';
+import { useAudiobookRemote } from "@ValenceClient/books/useAudiobookRemote";
+import { useThePhonesAudiobookPlayer } from "@ValenceMobile/hooks/useThePhonesAudiobookPlayer";
 
 /**
  * Lets an administrator pause, resume or stop the audiobook this phone is playing. It draws
@@ -14,6 +14,6 @@ const TheAudiobookRemote = () => {
   return null;
 };
 
-TheAudiobookRemote.displayName = 'TheAudiobookRemote';
+TheAudiobookRemote.displayName = "TheAudiobookRemote";
 
 export { TheAudiobookRemote };

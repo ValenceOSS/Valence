@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { CustomWait } from './components/CustomWait/CustomWait';
-import type { WaitChoiceProps } from './WaitChoice.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { CustomWait } from "./components/CustomWait/CustomWait";
+import type { WaitChoiceProps } from "./WaitChoice.types";
+import { t } from "@ValenceI18n/t";
 
-const CUSTOM = 'custom';
+const CUSTOM = "custom";
 
-const NEVER = 'never';
+const NEVER = "never";
 
 /**
  * How long Valence waits on one kind of trouble before giving up on a download: one of the waits on
@@ -36,7 +36,7 @@ const WaitChoice = ({
   leadWait = null,
   onChange,
 }: WaitChoiceProps) => {
-  const isOwn = typeof value === 'number' && !choices.some((choice) => choice.id === String(value));
+  const isOwn = typeof value === "number" && !choices.some((choice) => choice.id === String(value));
   const [isTyping, setIsTyping] = useState(false);
   const [staysCustom, setStaysCustom] = useState(isOwn);
   const isCustom = isTyping || staysCustom || isOwn;
@@ -44,8 +44,8 @@ const WaitChoice = ({
   const options = [
     ...(lead === undefined ? [] : [lead]),
     ...choices,
-    { id: CUSTOM, label: t('screens.adminArea.addLibraryDialog.custom') },
-    { id: NEVER, label: t('common.never') },
+    { id: CUSTOM, label: t("screens.adminArea.addLibraryDialog.custom") },
+    { id: NEVER, label: t("common.never") },
   ];
   const selectedId = isCustom
     ? CUSTOM
@@ -71,7 +71,7 @@ const WaitChoice = ({
       aria-label={label}
       value={selectedId}
       onValueChange={choose}
-      className={isCustom ? 'shrink-0' : 'w-full'}
+      className={isCustom ? "shrink-0" : "w-full"}
     >
       {options.map((option) => (
         <SelectItem key={option.id} value={option.id}>
@@ -86,7 +86,7 @@ const WaitChoice = ({
       <div className="flex w-72 max-w-full items-start">
         <CustomWait
           label={label}
-          value={typeof inForce === 'number' ? inForce : null}
+          value={typeof inForce === "number" ? inForce : null}
           most={most}
           hasFocusOnMount={isTyping}
           onCommit={onChange}
@@ -99,6 +99,6 @@ const WaitChoice = ({
   return <div className="w-56 max-w-full">{menu}</div>;
 };
 
-WaitChoice.displayName = 'WaitChoice';
+WaitChoice.displayName = "WaitChoice";
 
 export { WaitChoice };

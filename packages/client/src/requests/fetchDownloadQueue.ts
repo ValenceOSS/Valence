@@ -1,17 +1,17 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { getRealtimeClient } from '@ValenceClient/realtime/getRealtimeClient';
-import { sendToRequests } from '@ValenceClient/requests/sendToRequests';
-import { DownloadQueueSchema, QueuedDownloadSchema } from '@ValenceContracts/schemas/DownloadQueue';
-import type { Refusal } from '@ValenceClient/admin/readRefusal';
-import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { getRealtimeClient } from "@ValenceClient/realtime/getRealtimeClient";
+import { sendToRequests } from "@ValenceClient/requests/sendToRequests";
+import { DownloadQueueSchema, QueuedDownloadSchema } from "@ValenceContracts/schemas/DownloadQueue";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
+import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
 import type {
   DownloadQueue,
   QueuedDownload,
   ReleaseSend,
-} from '@ValenceContracts/schemas/DownloadQueue';
+} from "@ValenceContracts/schemas/DownloadQueue";
 
-const DOWNLOADS = '/api/admin/requests/downloads';
+const DOWNLOADS = "/api/admin/requests/downloads";
 
 /**
  * Reads every download Valence has sent, and how each download client is.
@@ -29,7 +29,7 @@ const fetchDownloadQueue = (): Promise<DownloadQueue> =>
  * @returns The download, or why it was not sent.
  */
 const sendRelease = (release: ReleaseSend): Promise<Sent<QueuedDownload>> =>
-  sendToRequests(DOWNLOADS, 'POST', release, async (response) =>
+  sendToRequests(DOWNLOADS, "POST", release, async (response) =>
     QueuedDownloadSchema.parse(await response.json()),
   );
 
@@ -40,7 +40,7 @@ const sendRelease = (release: ReleaseSend): Promise<Sent<QueuedDownload>> =>
  * @returns The download as its client now has it, or why not.
  */
 const pauseQueuedDownload = (id: string): Promise<Sent<QueuedDownload>> =>
-  sendToRequests(`${DOWNLOADS}/${id}/pause`, 'POST', undefined, async (response) =>
+  sendToRequests(`${DOWNLOADS}/${id}/pause`, "POST", undefined, async (response) =>
     QueuedDownloadSchema.parse(await response.json()),
   );
 
@@ -51,7 +51,7 @@ const pauseQueuedDownload = (id: string): Promise<Sent<QueuedDownload>> =>
  * @returns The download as its client now has it, or why not.
  */
 const resumeQueuedDownload = (id: string): Promise<Sent<QueuedDownload>> =>
-  sendToRequests(`${DOWNLOADS}/${id}/resume`, 'POST', undefined, async (response) =>
+  sendToRequests(`${DOWNLOADS}/${id}/resume`, "POST", undefined, async (response) =>
     QueuedDownloadSchema.parse(await response.json()),
   );
 
@@ -67,7 +67,7 @@ const resumeQueuedDownload = (id: string): Promise<Sent<QueuedDownload>> =>
 const fileQueuedDownload = (id: string, libraryId?: string): Promise<Sent<QueuedDownload>> =>
   sendToRequests(
     `${DOWNLOADS}/${id}/file`,
-    'POST',
+    "POST",
     libraryId === undefined ? {} : { libraryId },
     async (response) => QueuedDownloadSchema.parse(await response.json()),
   );
@@ -82,8 +82,8 @@ const fileQueuedDownload = (id: string, libraryId?: string): Promise<Sent<Queued
 const removeQueuedDownload = async (id: string, deleteData: boolean): Promise<Refusal> =>
   (
     await sendToRequests(
-      `${DOWNLOADS}/${id}?deleteData=${deleteData ? 'true' : 'false'}`,
-      'DELETE',
+      `${DOWNLOADS}/${id}?deleteData=${deleteData ? "true" : "false"}`,
+      "DELETE",
       undefined,
       () => Promise.resolve(null),
     )
@@ -100,9 +100,9 @@ const removeQueuedDownload = async (id: string, deleteData: boolean): Promise<Re
  */
 const watchDownloadQueue = (
   onQueue: (queue: DownloadQueue) => void,
-  client: Pick<RealtimeClient, 'subscribe'> = getRealtimeClient(),
+  client: Pick<RealtimeClient, "subscribe"> = getRealtimeClient(),
 ): (() => void) =>
-  client.subscribe('downloads', (event) => {
+  client.subscribe("downloads", (event) => {
     const parsed = DownloadQueueSchema.safeParse(event.payload);
 
     if (parsed.success) {

@@ -1,7 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { readTextPreferences, writeTextPreferences } from './textPreferences';
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { readTextPreferences, writeTextPreferences } from "./textPreferences";
 
 const held = new Map<string, string>();
 
@@ -26,13 +26,13 @@ afterEach(() => {
   forgetPlatform();
 });
 
-describe('textPreferences', () => {
-  it('sets text at a medium size on a white page before anybody has chosen', () => {
+describe("textPreferences", () => {
+  it("sets text at a medium size on a white page before anybody has chosen", () => {
     expect(readTextPreferences()).toEqual({
-      size: 'medium',
-      spacing: 'normal',
-      margins: 'normal',
-      page: 'light',
+      size: "medium",
+      spacing: "normal",
+      margins: "normal",
+      page: "light",
       isDouble: true,
       gap: 24,
       isAnimated: true,
@@ -40,12 +40,12 @@ describe('textPreferences', () => {
     });
   });
 
-  it('remembers what somebody chose, on the device', () => {
+  it("remembers what somebody chose, on the device", () => {
     writeTextPreferences({
-      size: 'larger',
-      spacing: 'loose',
-      margins: 'wide',
-      page: 'sepia',
+      size: "larger",
+      spacing: "loose",
+      margins: "wide",
+      page: "sepia",
       isDouble: false,
       gap: 8,
       isAnimated: false,
@@ -53,10 +53,10 @@ describe('textPreferences', () => {
     });
 
     expect(readTextPreferences()).toEqual({
-      size: 'larger',
-      spacing: 'loose',
-      margins: 'wide',
-      page: 'sepia',
+      size: "larger",
+      spacing: "loose",
+      margins: "wide",
+      page: "sepia",
       isDouble: false,
       gap: 8,
       isAnimated: false,
@@ -64,29 +64,29 @@ describe('textPreferences', () => {
     });
   });
 
-  it('keeps its settings apart from the page reader’s', () => {
+  it("keeps its settings apart from the page reader’s", () => {
     writeTextPreferences({
-      size: 'small',
-      spacing: 'tight',
-      margins: 'narrow',
-      page: 'light',
+      size: "small",
+      spacing: "tight",
+      margins: "narrow",
+      page: "light",
       isDouble: true,
       gap: 24,
       isAnimated: true,
       isScrolling: false,
     });
 
-    expect([...held.keys()]).toEqual(['valence.reader.text']);
+    expect([...held.keys()]).toEqual(["valence.reader.text"]);
   });
 
-  it('falls back one setting at a time where what was kept is unreadable', () => {
-    held.set('valence.reader.text', JSON.stringify({ size: 'enormous', page: 'sepia' }));
+  it("falls back one setting at a time where what was kept is unreadable", () => {
+    held.set("valence.reader.text", JSON.stringify({ size: "enormous", page: "sepia" }));
 
     expect(readTextPreferences()).toEqual({
-      size: 'medium',
-      spacing: 'normal',
-      margins: 'normal',
-      page: 'sepia',
+      size: "medium",
+      spacing: "normal",
+      margins: "normal",
+      page: "sepia",
       isDouble: true,
       gap: 24,
       isAnimated: true,
@@ -94,14 +94,14 @@ describe('textPreferences', () => {
     });
   });
 
-  it('falls back entirely where what was kept is not even JSON', () => {
-    held.set('valence.reader.text', '{not json');
+  it("falls back entirely where what was kept is not even JSON", () => {
+    held.set("valence.reader.text", "{not json");
 
-    expect(readTextPreferences().size).toBe('medium');
+    expect(readTextPreferences().size).toBe("medium");
   });
 
-  it('keeps one set for every book on the device', () => {
-    const night = { ...readTextPreferences(), size: 'larger' as const, page: 'sepia' as const };
+  it("keeps one set for every book on the device", () => {
+    const night = { ...readTextPreferences(), size: "larger" as const, page: "sepia" as const };
 
     writeTextPreferences(night);
 

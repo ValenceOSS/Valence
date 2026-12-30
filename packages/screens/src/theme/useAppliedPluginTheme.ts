@@ -1,15 +1,15 @@
-import { useLayoutEffect, useMemo, useSyncExternalStore } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { ROUNDNESS_SCALES } from '@ValenceContracts/schemas/Roundness';
-import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
-import { pluginThemeProperties } from '@ValenceClient/plugins/pluginThemeProperties';
-import { usePluginThemeChoice } from '@ValenceClient/plugins/usePluginThemeChoice';
-import { appearanceQueries } from '@ValenceClient/query/appearanceQueries';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { useTheme } from '@ValenceClient/shell/useTheme';
-import { applyPluginTheme } from '@ValenceScreens/theme/applyPluginTheme';
+import { useLayoutEffect, useMemo, useSyncExternalStore } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { ROUNDNESS_SCALES } from "@ValenceContracts/schemas/Roundness";
+import { useOfflineMode } from "@ValenceClient/offline/useOfflineMode";
+import { pluginThemeProperties } from "@ValenceClient/plugins/pluginThemeProperties";
+import { usePluginThemeChoice } from "@ValenceClient/plugins/usePluginThemeChoice";
+import { appearanceQueries } from "@ValenceClient/query/appearanceQueries";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { useTheme } from "@ValenceClient/shell/useTheme";
+import { applyPluginTheme } from "@ValenceScreens/theme/applyPluginTheme";
 
-const DARK = '(prefers-color-scheme: dark)';
+const DARK = "(prefers-color-scheme: dark)";
 
 /**
  * Follows whether the machine asks for dark, for a theme that follows the machine.
@@ -20,10 +20,10 @@ const DARK = '(prefers-color-scheme: dark)';
 const followScheme = (onChange: () => void): (() => void) => {
   const query = window.matchMedia(DARK);
 
-  query.addEventListener('change', onChange);
+  query.addEventListener("change", onChange);
 
   return () => {
-    query.removeEventListener('change', onChange);
+    query.removeEventListener("change", onChange);
   };
 };
 
@@ -43,8 +43,8 @@ const useAppliedPluginTheme = (): void => {
     enabled: !isOffline && choice !== null,
   });
   const appearance = useQuery({ ...appearanceQueries.appearance(), enabled: !isOffline });
-  const roundness = appearance.data?.roundness ?? 'default';
-  const scheme = theme === 'system' ? (machineIsDark ? 'dark' : 'light') : theme;
+  const roundness = appearance.data?.roundness ?? "default";
+  const scheme = theme === "system" ? (machineIsDark ? "dark" : "light") : theme;
   const chosen =
     choice === null
       ? undefined
@@ -59,7 +59,7 @@ const useAppliedPluginTheme = (): void => {
 
     if (properties === null) {
       document.documentElement.style.setProperty(
-        '--radius-scale',
+        "--radius-scale",
         ROUNDNESS_SCALES[roundness].toString(),
       );
     }

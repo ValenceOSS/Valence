@@ -1,14 +1,14 @@
-import { describe, expect, it, vi } from 'vitest';
-import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
-import { watchNowListening } from './watchNowListening';
-import type { AudiobookPlayer, AudiobookPlayerState } from './createAudiobookPlayer';
-import type { NowListening } from '@ValenceContracts/schemas/BookRemote';
+import { describe, expect, it, vi } from "vitest";
+import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
+import { watchNowListening } from "./watchNowListening";
+import type { AudiobookPlayer, AudiobookPlayerState } from "./createAudiobookPlayer";
+import type { NowListening } from "@ValenceContracts/schemas/BookRemote";
 
 const { book } = anAudiobook();
 
 const TRACKS = [
-  { id: '00000000-0000-4000-8000-0000000000a1', title: 'One', durationSeconds: 1800, marks: [] },
-  { id: '00000000-0000-4000-8000-0000000000a2', title: 'Two', durationSeconds: 1800, marks: [] },
+  { id: "00000000-0000-4000-8000-0000000000a1", title: "One", durationSeconds: 1800, marks: [] },
+  { id: "00000000-0000-4000-8000-0000000000a2", title: "Two", durationSeconds: 1800, marks: [] },
 ];
 
 const IDLE: AudiobookPlayerState = {
@@ -23,7 +23,7 @@ const IDLE: AudiobookPlayerState = {
   speed: 1,
   volume: 1,
   isMuted: false,
-  sleep: { kind: 'off' },
+  sleep: { kind: "off" },
   problem: null,
 };
 
@@ -84,8 +84,8 @@ const watching = () => {
 
 const PLAYING = { book, tracks: TRACKS, durationSeconds: 3600, isPlaying: true };
 
-describe('watchNowListening', () => {
-  it('says straight away which book is playing, and from where', () => {
+describe("watchNowListening", () => {
+  it("says straight away which book is playing, and from where", () => {
     const { become, reports } = watching();
 
     become({ ...PLAYING, bookPositionSeconds: 120 });
@@ -102,7 +102,7 @@ describe('watchNowListening', () => {
     ]);
   });
 
-  it('says nothing new while it simply plays on, until a while has passed', () => {
+  it("says nothing new while it simply plays on, until a while has passed", () => {
     const { become, wait, reports } = watching();
 
     become({ ...PLAYING, bookPositionSeconds: 0 });
@@ -120,7 +120,7 @@ describe('watchNowListening', () => {
     expect(reports[1]?.positionSeconds).toBe(1);
   });
 
-  it('says at once when it pauses, moves to another track or jumps', () => {
+  it("says at once when it pauses, moves to another track or jumps", () => {
     const { become, wait, reports } = watching();
 
     become({ ...PLAYING, bookPositionSeconds: 0 });
@@ -133,7 +133,7 @@ describe('watchNowListening', () => {
     expect(reports.map((report) => report?.positionSeconds)).toEqual([0, 0.5, 1800, 2400]);
   });
 
-  it('says it is playing nothing once the book is closed, and only once', () => {
+  it("says it is playing nothing once the book is closed, and only once", () => {
     const { become, reports } = watching();
 
     become({ ...PLAYING });

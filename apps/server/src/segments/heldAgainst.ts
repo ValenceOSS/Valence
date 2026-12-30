@@ -1,4 +1,4 @@
-import type { Range } from '@ValenceCore/functions/findSharedAudio';
+import type { Range } from "@ValenceCore/functions/findSharedAudio";
 
 type HeldAgainstLimits = {
   enough: number;

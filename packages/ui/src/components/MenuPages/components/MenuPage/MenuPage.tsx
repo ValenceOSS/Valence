@@ -1,7 +1,7 @@
-import { motion, useIsPresent, useReducedMotionConfig } from 'motion/react';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import { stepSlide } from '@ValenceUI/animations/stepSlide';
-import type { MenuPageProps } from './MenuPage.types';
+import { motion, useIsPresent, useReducedMotionConfig } from "motion/react";
+import { revealTransition } from "@ValenceUI/animations/reveal";
+import { stepSlide } from "@ValenceUI/animations/stepSlide";
+import type { MenuPageProps } from "./MenuPage.types";
 
 /**
  * One page of a menu that goes deeper, arriving from the side it was reached from and leaving by the
@@ -34,6 +34,6 @@ const MenuPage = ({ direction, children, ref }: MenuPageProps) => {
   );
 };
 
-MenuPage.displayName = 'MenuPage';
+MenuPage.displayName = "MenuPage";
 
 export { MenuPage };

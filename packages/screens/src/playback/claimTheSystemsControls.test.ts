@@ -1,7 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { claimTheSystemsControls } from '@ValenceScreens/playback/claimTheSystemsControls';
-import { aFakeMediaSession } from '@ValenceScreens/testing/aFakeMediaSession';
-import type { Claim } from '@ValenceScreens/playback/claimTheSystemsControls';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { claimTheSystemsControls } from "@ValenceScreens/playback/claimTheSystemsControls";
+import { aFakeMediaSession } from "@ValenceScreens/testing/aFakeMediaSession";
+import type { Claim } from "@ValenceScreens/playback/claimTheSystemsControls";
 
 let session = aFakeMediaSession();
 
@@ -16,7 +16,7 @@ afterEach(() => {
     claim.release();
   });
   vi.unstubAllGlobals();
-  Reflect.deleteProperty(navigator, 'mediaSession');
+  Reflect.deleteProperty(navigator, "mediaSession");
 });
 
 /**
@@ -31,7 +31,7 @@ const claimFor = (title: string, pressed: (title: string) => void): Claim => {
     metadata: { title },
     handlers: [
       [
-        'play',
+        "play",
         () => {
           pressed(title);
         },
@@ -44,29 +44,29 @@ const claimFor = (title: string, pressed: (title: string) => void): Claim => {
   return claim;
 };
 
-describe('claimTheSystemsControls', () => {
-  it('puts the latest claim on the controls', () => {
+describe("claimTheSystemsControls", () => {
+  it("puts the latest claim on the controls", () => {
     const pressed = vi.fn();
 
-    claimFor('Kid A', pressed);
-    claimFor('Red Rising', pressed);
-    session.press('play');
+    claimFor("Kid A", pressed);
+    claimFor("Red Rising", pressed);
+    session.press("play");
 
-    expect(session.metadata?.title).toBe('Red Rising');
-    expect(pressed).toHaveBeenCalledWith('Red Rising');
+    expect(session.metadata?.title).toBe("Red Rising");
+    expect(pressed).toHaveBeenCalledWith("Red Rising");
   });
 
-  it('hands the controls back to the claim beneath as one lets go', () => {
+  it("hands the controls back to the claim beneath as one lets go", () => {
     const pressed = vi.fn();
-    const music = claimFor('Kid A', pressed);
+    const music = claimFor("Kid A", pressed);
 
     music.setPlaying(true);
-    claimFor('Red Rising', pressed).release();
-    session.press('play');
+    claimFor("Red Rising", pressed).release();
+    session.press("play");
 
-    expect(session.metadata?.title).toBe('Kid A');
-    expect(session.playbackState).toBe('playing');
-    expect(pressed).toHaveBeenCalledWith('Kid A');
+    expect(session.metadata?.title).toBe("Kid A");
+    expect(session.playbackState).toBe("playing");
+    expect(pressed).toHaveBeenCalledWith("Kid A");
 
     music.release();
 
@@ -74,59 +74,59 @@ describe('claimTheSystemsControls', () => {
     expect(session.handlers.size).toBe(0);
   });
 
-  it('gives the controls back to a claim beneath as it starts playing', () => {
+  it("gives the controls back to a claim beneath as it starts playing", () => {
     const pressed = vi.fn();
-    const music = claimFor('Kid A', pressed);
-    const book = claimFor('Red Rising', pressed);
+    const music = claimFor("Kid A", pressed);
+    const book = claimFor("Red Rising", pressed);
 
     book.setPlaying(false);
     music.setPlaying(true);
 
-    expect(session.metadata?.title).toBe('Kid A');
+    expect(session.metadata?.title).toBe("Kid A");
 
     music.setPlaying(false);
 
-    expect(session.metadata?.title).toBe('Kid A');
-    expect(session.playbackState).toBe('paused');
+    expect(session.metadata?.title).toBe("Kid A");
+    expect(session.playbackState).toBe("paused");
   });
 
-  it('leaves the controls alone as a claim beneath lets go or pauses', () => {
+  it("leaves the controls alone as a claim beneath lets go or pauses", () => {
     const pressed = vi.fn();
-    const music = claimFor('Kid A', pressed);
+    const music = claimFor("Kid A", pressed);
 
-    claimFor('Red Rising', pressed).setPlaying(true);
+    claimFor("Red Rising", pressed).setPlaying(true);
     music.setPlaying(false);
     music.release();
 
-    expect(session.metadata?.title).toBe('Red Rising');
-    expect(session.playbackState).toBe('playing');
+    expect(session.metadata?.title).toBe("Red Rising");
+    expect(session.playbackState).toBe("playing");
   });
 
-  it('shows what a claim on the controls says instead, and keeps it for a claim beneath', () => {
+  it("shows what a claim on the controls says instead, and keeps it for a claim beneath", () => {
     const pressed = vi.fn();
-    const below = claimFor('A song', pressed);
-    const above = claimFor('A film', pressed);
+    const below = claimFor("A song", pressed);
+    const above = claimFor("A film", pressed);
 
-    below.update({ metadata: { title: 'Another song' }, handlers: [] });
+    below.update({ metadata: { title: "Another song" }, handlers: [] });
 
-    expect(session.metadata?.title).toBe('A film');
+    expect(session.metadata?.title).toBe("A film");
 
-    above.update({ metadata: { title: 'A film, with its poster' }, handlers: [] });
+    above.update({ metadata: { title: "A film, with its poster" }, handlers: [] });
 
-    expect(session.metadata?.title).toBe('A film, with its poster');
+    expect(session.metadata?.title).toBe("A film, with its poster");
 
     above.release();
 
-    expect(session.metadata?.title).toBe('Another song');
+    expect(session.metadata?.title).toBe("Another song");
   });
 
-  it('says where a claim is up to, and says nothing of it once a claim with no position is back', () => {
-    const placed = vi.spyOn(navigator.mediaSession, 'setPositionState');
+  it("says where a claim is up to, and says nothing of it once a claim with no position is back", () => {
+    const placed = vi.spyOn(navigator.mediaSession, "setPositionState");
     const pressed = vi.fn();
 
-    claimFor('A song', pressed);
+    claimFor("A song", pressed);
 
-    const film = claimFor('A film', pressed);
+    const film = claimFor("A film", pressed);
 
     film.setPosition({ duration: 1200, position: 30, playbackRate: 1 });
 

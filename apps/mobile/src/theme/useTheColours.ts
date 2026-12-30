@@ -1,12 +1,12 @@
-import { useMemo } from 'react';
-import { useColorScheme } from 'react-native';
-import { useTheme } from '@ValenceClient/shell/useTheme';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { theThemeToDrawIn } from '@ValenceMobile/theme/theThemeToDrawIn';
-import { coloursWithTheme } from '@ValenceMobile/plugins/coloursWithTheme';
-import { keptPluginTheme } from '@ValenceClient/plugins/keptPluginTheme';
-import { usePluginThemeChoice } from '@ValenceClient/plugins/usePluginThemeChoice';
-import type { Colours } from '@ValenceMobile/theme/theColours';
+import { useMemo } from "react";
+import { useColorScheme } from "react-native";
+import { useTheme } from "@ValenceClient/shell/useTheme";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { theThemeToDrawIn } from "@ValenceMobile/theme/theThemeToDrawIn";
+import { coloursWithTheme } from "@ValenceMobile/plugins/coloursWithTheme";
+import { keptPluginTheme } from "@ValenceClient/plugins/keptPluginTheme";
+import { usePluginThemeChoice } from "@ValenceClient/plugins/usePluginThemeChoice";
+import type { Colours } from "@ValenceMobile/theme/theColours";
 
 /**
  * The colours to draw with.

@@ -1,6 +1,6 @@
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
-import { BookTextLineSchema } from '@ValenceContracts/schemas/BookText';
-import type { BookTextLine } from '@ValenceContracts/schemas/BookText';
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
+import { BookTextLineSchema } from "@ValenceContracts/schemas/BookText";
+import type { BookTextLine } from "@ValenceContracts/schemas/BookText";
 
 /**
  * Reads a book that reflows as the server streams it, a line at a time as each arrives: how many
@@ -22,27 +22,27 @@ const readBookText = async (
   isWithHtml: boolean,
   onLine: (line: BookTextLine) => void,
   ask: (path: string, init?: RequestInit) => Promise<Response> = fetch,
-): Promise<'read' | 'missing'> => {
-  const path = `/api/books/${bookId}/chapters/${chapterId}/text?from=${from.toString()}${isWithHtml ? '&html=true' : ''}`;
-  const response = await ask(path, { headers: { accept: 'application/x-ndjson' } });
+): Promise<"read" | "missing"> => {
+  const path = `/api/books/${bookId}/chapters/${chapterId}/text?from=${from.toString()}${isWithHtml ? "&html=true" : ""}`;
+  const response = await ask(path, { headers: { accept: "application/x-ndjson" } });
 
   if (response.status === 404) {
-    return 'missing';
+    return "missing";
   }
 
   if (!response.ok) {
     throw new RequestFailed(path, response.status);
   }
 
-  let held = '';
+  let held = "";
 
   const take = (text: string, isLast: boolean) => {
-    const lines = `${held}${text}`.split('\n');
+    const lines = `${held}${text}`.split("\n");
 
-    held = isLast ? '' : (lines.pop() ?? '');
+    held = isLast ? "" : (lines.pop() ?? "");
 
     for (const line of lines) {
-      if (line.trim() !== '') {
+      if (line.trim() !== "") {
         const read = BookTextLineSchema.safeParse(JSON.parse(line));
 
         if (read.success) {
@@ -58,7 +58,7 @@ const readBookText = async (
   if (reader === undefined) {
     take(await response.text(), true);
 
-    return 'read';
+    return "read";
   }
 
   const decoder = new TextDecoder();
@@ -75,7 +75,7 @@ const readBookText = async (
 
   take(decoder.decode(), true);
 
-  return 'read';
+  return "read";
 };
 
 export { readBookText };

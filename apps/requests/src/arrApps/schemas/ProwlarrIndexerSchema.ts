@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const ProwlarrIndexerSchema = z.object({
   id: z.number().int(),
@@ -6,7 +6,7 @@ const ProwlarrIndexerSchema = z.object({
   enable: z.boolean().default(true),
   protocol: z.string(),
   priority: z.number().int().default(25),
-  privacy: z.enum(['public', 'semiPrivate', 'private']).nullish().catch(null),
+  privacy: z.enum(["public", "semiPrivate", "private"]).nullish().catch(null),
   capabilities: z
     .object({
       categories: z

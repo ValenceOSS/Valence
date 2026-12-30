@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   CaptionsOff,
   Cast,
@@ -20,47 +20,47 @@ import {
   Tv,
   TypeOutline,
   VolumePlus,
-} from '@keyline-icons/react';
+} from "@keyline-icons/react";
 import {
   Captions as CaptionsFilled,
   Cast as CastFilled,
   PictureInPicture as PictureInPictureFilled,
-} from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { DropdownSubmenu } from '@ValenceLabs/core/components/DropdownSubmenu/DropdownSubmenu';
-import { DropdownSwitchItem } from '@ValenceLabs/core/components/DropdownSwitchItem/DropdownSwitchItem';
-import { MediaPlayerControls } from '@ValenceLabs/core/components/MediaPlayerControls/MediaPlayerControls';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
-import { SUBTITLES_OFF } from '@ValenceClient/playback/fetchSubtitles';
-import { qualityStepDetail } from '@ValenceClient/playback/qualityStepDetail';
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import { isAboveQuality } from '@ValenceContracts/functions/isAboveQuality';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import { CaptionSettings } from '@ValenceScreens/components/VideoPlayer/components/CaptionSettings/CaptionSettings';
-import { ChapterMenu } from '@ValenceScreens/components/VideoPlayer/components/ChapterMenu/ChapterMenu';
-import { chapterAt } from '@ValenceClient/playback/chapterAt';
-import { nameOfChapter } from '@ValenceClient/playback/nameOfChapter';
-import { EpisodeMenu } from '@ValenceScreens/components/VideoPlayer/components/EpisodeMenu/EpisodeMenu';
-import { SKIP_SECONDS, BOOST_STEPS } from './PlayerControls.types';
-import { resolutionIconOf } from './resolutionIconOf';
-import { PLAYBACK_RATES } from '@ValenceClient/playback/PLAYBACK_RATES';
-import { SUBTITLE_STEP_SECONDS } from '@ValenceClient/playback/SUBTITLE_STEP_SECONDS';
-import { describePlaybackRate } from '@ValenceClient/playback/describePlaybackRate';
-import { describeSubtitleOffset } from '@ValenceClient/playback/describeSubtitleOffset';
-import type { PlayerControlsProps } from './PlayerControls.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { DropdownSubmenu } from "@ValenceLabs/core/components/DropdownSubmenu/DropdownSubmenu";
+import { DropdownSwitchItem } from "@ValenceLabs/core/components/DropdownSwitchItem/DropdownSwitchItem";
+import { MediaPlayerControls } from "@ValenceLabs/core/components/MediaPlayerControls/MediaPlayerControls";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import { nextEpisode } from "@ValenceCore/functions/nextEpisode";
+import { SUBTITLES_OFF } from "@ValenceClient/playback/fetchSubtitles";
+import { qualityStepDetail } from "@ValenceClient/playback/qualityStepDetail";
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import { isAboveQuality } from "@ValenceContracts/functions/isAboveQuality";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import { CaptionSettings } from "@ValenceScreens/components/VideoPlayer/components/CaptionSettings/CaptionSettings";
+import { ChapterMenu } from "@ValenceScreens/components/VideoPlayer/components/ChapterMenu/ChapterMenu";
+import { chapterAt } from "@ValenceClient/playback/chapterAt";
+import { nameOfChapter } from "@ValenceClient/playback/nameOfChapter";
+import { EpisodeMenu } from "@ValenceScreens/components/VideoPlayer/components/EpisodeMenu/EpisodeMenu";
+import { SKIP_SECONDS, BOOST_STEPS } from "./PlayerControls.types";
+import { resolutionIconOf } from "./resolutionIconOf";
+import { PLAYBACK_RATES } from "@ValenceClient/playback/PLAYBACK_RATES";
+import { SUBTITLE_STEP_SECONDS } from "@ValenceClient/playback/SUBTITLE_STEP_SECONDS";
+import { describePlaybackRate } from "@ValenceClient/playback/describePlaybackRate";
+import { describeSubtitleOffset } from "@ValenceClient/playback/describeSubtitleOffset";
+import type { PlayerControlsProps } from "./PlayerControls.types";
+import { t } from "@ValenceI18n/t";
 
-const FETCH = 'fetch:';
+const FETCH = "fetch:";
 
 const HDR_BRIGHTNESS_PERCENT = [50, 75, 100, 125, 150, 200, 250, 300] as const;
 
@@ -178,12 +178,12 @@ const PlayerControls = ({
   selectedAudioIndex,
   availableQualitySteps,
   qualityLimit = null,
-  originalLabel = t('common.original'),
+  originalLabel = t("common.original"),
   originalStep = null,
   qualityStepsSavingNothing = [],
   qualityStepCosts = {},
   selectedQuality,
-  autoRung = 'original',
+  autoRung = "original",
   isDisabled = false,
   isLive = false,
   liveDetail,
@@ -213,7 +213,7 @@ const PlayerControls = ({
   onToggleFullscreen,
   onPopOut,
   isPoppedOut = false,
-  castState = 'unavailable',
+  castState = "unavailable",
   onCast,
   onPlayOnTv,
   onToggleStats,
@@ -272,7 +272,7 @@ const PlayerControls = ({
       size="lg"
       shape="pill"
       icon={Settings}
-      label={t('common.settings')}
+      label={t("common.settings")}
       disabled={isDisabled}
     >
       <ButtonMenu
@@ -284,11 +284,11 @@ const PlayerControls = ({
           <DropdownSubmenu
             label={
               <>
-                {t('screens.videoPlayer.playerControls.audioTrack')}
+                {t("screens.videoPlayer.playerControls.audioTrack")}
                 <span className="ms-auto ps-3 text-muted">
                   {audioTracks.find(
                     (track) => track.index === (selectedAudioIndex ?? audioTracks[0]?.index),
-                  )?.label ?? ''}
+                  )?.label ?? ""}
                 </span>
               </>
             }
@@ -313,11 +313,11 @@ const PlayerControls = ({
           <DropdownSubmenu
             label={
               <>
-                {t('screens.videoPlayer.playerControls.subtitlesAndCaptions')}
+                {t("screens.videoPlayer.playerControls.subtitlesAndCaptions")}
                 <span className="ms-auto ps-3 text-muted">
                   {isSubtitled
-                    ? (subtitleTracks.find((track) => track.id === selectedSubtitleId)?.label ?? '')
-                    : t('common.off')}
+                    ? (subtitleTracks.find((track) => track.id === selectedSubtitleId)?.label ?? "")
+                    : t("common.off")}
                 </span>
               </>
             }
@@ -335,12 +335,12 @@ const PlayerControls = ({
                 onSubtitleChange(id);
               }}
             >
-              <DropdownRadioItem value={SUBTITLES_OFF}>{t('common.off')}</DropdownRadioItem>
+              <DropdownRadioItem value={SUBTITLES_OFF}>{t("common.off")}</DropdownRadioItem>
               {subtitleTracks.map((track) => (
                 <DropdownRadioItem
                   key={track.id}
                   value={track.id}
-                  {...(track.format === '' ? {} : { detail: track.format.toUpperCase() })}
+                  {...(track.format === "" ? {} : { detail: track.format.toUpperCase() })}
                 >
                   {track.label}
                 </DropdownRadioItem>
@@ -351,8 +351,8 @@ const PlayerControls = ({
                   value={`${FETCH}${language.code}`}
                   detail={
                     fetchingSubtitle === language.code
-                      ? t('screens.videoPlayer.playerControls.fetchingSubtitle')
-                      : t('screens.videoPlayer.playerControls.fetchSubtitle')
+                      ? t("screens.videoPlayer.playerControls.fetchingSubtitle")
+                      : t("screens.videoPlayer.playerControls.fetchSubtitle")
                   }
                 >
                   {language.label}
@@ -364,13 +364,13 @@ const PlayerControls = ({
 
         {onFindSubtitles === undefined ? null : (
           <DropdownItem icon={Search} onClick={onFindSubtitles}>
-            {t('screens.videoPlayer.playerControls.findSubtitles')}
+            {t("screens.videoPlayer.playerControls.findSubtitles")}
           </DropdownItem>
         )}
 
         {!isSubtitled || onSubtitleOffsetChange === undefined ? null : (
           <DropdownSubmenu
-            label={`${t('common.subtitleTiming')} · ${describeSubtitleOffset(subtitleOffsetSeconds)}`}
+            label={`${t("common.subtitleTiming")} · ${describeSubtitleOffset(subtitleOffsetSeconds)}`}
             icon={Clock}
           >
             <DropdownItem
@@ -380,7 +380,7 @@ const PlayerControls = ({
                 onSubtitleOffsetChange(subtitleOffsetSeconds - SUBTITLE_STEP_SECONDS);
               }}
             >
-              {t('screens.videoPlayer.playerControls.subtitlesEarlier')}
+              {t("screens.videoPlayer.playerControls.subtitlesEarlier")}
             </DropdownItem>
             <DropdownItem
               icon={RefreshCw}
@@ -389,7 +389,7 @@ const PlayerControls = ({
                 onSubtitleOffsetChange(0);
               }}
             >
-              {t('screens.videoPlayer.playerControls.subtitlesInTime')}
+              {t("screens.videoPlayer.playerControls.subtitlesInTime")}
             </DropdownItem>
             <DropdownItem
               icon={Plus}
@@ -398,7 +398,7 @@ const PlayerControls = ({
                 onSubtitleOffsetChange(subtitleOffsetSeconds + SUBTITLE_STEP_SECONDS);
               }}
             >
-              {t('screens.videoPlayer.playerControls.subtitlesLater')}
+              {t("screens.videoPlayer.playerControls.subtitlesLater")}
             </DropdownItem>
           </DropdownSubmenu>
         )}
@@ -410,14 +410,14 @@ const PlayerControls = ({
               setIsStyling(true);
             }}
           >
-            {t('common.captionSettings')}
+            {t("common.captionSettings")}
           </DropdownItem>
         )}
 
         <DropdownSubmenu
           label={
             <>
-              {t('screens.videoPlayer.playerControls.playbackSpeed')}
+              {t("screens.videoPlayer.playerControls.playbackSpeed")}
               <span className="ms-auto ps-3 text-muted">{describePlaybackRate(playbackRate)}</span>
             </>
           }
@@ -441,9 +441,9 @@ const PlayerControls = ({
           <DropdownSubmenu
             label={
               <>
-                {t('screens.videoPlayer.playerControls.volumeBoost')}
+                {t("screens.videoPlayer.playerControls.volumeBoost")}
                 <span className="ms-auto ps-3 text-muted">
-                  {boost === 1 ? t('common.off') : rateLabel(boost)}
+                  {boost === 1 ? t("common.off") : rateLabel(boost)}
                 </span>
               </>
             }
@@ -457,7 +457,7 @@ const PlayerControls = ({
             >
               {BOOST_STEPS.map((step) => (
                 <DropdownRadioItem key={step} value={step.toString()}>
-                  {step === 1 ? t('common.off') : rateLabel(step)}
+                  {step === 1 ? t("common.off") : rateLabel(step)}
                 </DropdownRadioItem>
               ))}
             </DropdownRadioGroup>
@@ -468,7 +468,7 @@ const PlayerControls = ({
           <DropdownSubmenu
             label={
               <>
-                {t('screens.videoPlayer.playerControls.hdrBrightness')}
+                {t("screens.videoPlayer.playerControls.hdrBrightness")}
                 <span className="ms-auto ps-3 text-muted">
                   {`${Math.round(hdrBrightness * 100).toString()}%`}
                 </span>
@@ -495,11 +495,11 @@ const PlayerControls = ({
           <DropdownSubmenu
             label={
               <>
-                {t('common.quality')}
+                {t("common.quality")}
                 <span className="ms-auto ps-3 text-muted">
-                  {selectedQuality === 'auto'
-                    ? t('common.auto')
-                    : selectedQuality === 'original'
+                  {selectedQuality === "auto"
+                    ? t("common.auto")
+                    : selectedQuality === "original"
                       ? originalName
                       : (QUALITY_STEPS.find((entry) => entry.id === selectedQuality)?.label ??
                         selectedQuality)}
@@ -512,28 +512,28 @@ const PlayerControls = ({
               value={selectedQuality}
               onValueChange={(id: string) => {
                 onQualityChange(
-                  id === 'auto'
-                    ? 'auto'
-                    : (availableQualitySteps.find((step) => step === id) ?? 'original'),
+                  id === "auto"
+                    ? "auto"
+                    : (availableQualitySteps.find((step) => step === id) ?? "original"),
                 );
               }}
             >
               <DropdownRadioItem
                 value="auto"
-                {...tierOf(autoRung === 'original' ? originalStep : autoRung)}
+                {...tierOf(autoRung === "original" ? originalStep : autoRung)}
                 detail={
-                  autoRung === 'original'
+                  autoRung === "original"
                     ? originalName
                     : (QUALITY_STEPS.find((entry) => entry.id === autoRung)?.label ?? autoRung)
                 }
               >
-                {t('common.auto')}
+                {t("common.auto")}
               </DropdownRadioItem>
               <DropdownRadioItem
                 value="original"
                 {...tierOf(originalStep)}
                 {...(originalStep !== null && isAboveQuality(originalStep, qualityLimit)
-                  ? { disabled: true, detail: t('common.aboveYourLimit') }
+                  ? { disabled: true, detail: t("common.aboveYourLimit") }
                   : qualityStepCosts.original === undefined
                     ? {}
                     : { detail: qualityStepCosts.original })}
@@ -552,7 +552,7 @@ const PlayerControls = ({
                     {...tierOf(id)}
                     disabled={isNoSmaller || isLocked}
                     {...(isLocked
-                      ? { detail: t('common.aboveYourLimit') }
+                      ? { detail: t("common.aboveYourLimit") }
                       : detail === undefined
                         ? {}
                         : { detail })}
@@ -570,7 +570,7 @@ const PlayerControls = ({
           checked={isShowingStats}
           onCheckedChange={onToggleStats}
         >
-          {t('common.statsForNerds')}
+          {t("common.statsForNerds")}
         </DropdownSwitchItem>
       </ButtonMenu>
     </Button>
@@ -616,23 +616,23 @@ const PlayerControls = ({
         onToggleRemaining={onToggleTimeDisplay}
         timeOf={formatDuration}
         labels={{
-          play: t('common.play'),
-          pause: t('common.pause'),
-          mute: t('common.mute'),
-          unmute: t('common.unmute'),
-          volume: t('common.volume'),
-          seek: t('common.moveThroughTitle', { title }),
-          back: t('screens.videoPlayer.playerControls.backSKIPSECONDSSeconds', {
+          play: t("common.play"),
+          pause: t("common.pause"),
+          mute: t("common.mute"),
+          unmute: t("common.unmute"),
+          volume: t("common.volume"),
+          seek: t("common.moveThroughTitle", { title }),
+          back: t("screens.videoPlayer.playerControls.backSKIPSECONDSSeconds", {
             SKIP_SECONDS: SKIP_SECONDS.toString(),
           }),
-          ahead: t('screens.videoPlayer.playerControls.forwardSKIPSECONDSSeconds', {
+          ahead: t("screens.videoPlayer.playerControls.forwardSKIPSECONDSSeconds", {
             SKIP_SECONDS: SKIP_SECONDS.toString(),
           }),
-          fullScreen: t('screens.readerChrome.fillTheScreen'),
-          leaveFullScreen: t('screens.readerChrome.leaveFullScreen'),
-          live: t('common.live'),
-          showRemaining: t('screens.videoPlayer.playerControls.showTheTimeRemaining'),
-          showPlayed: t('screens.videoPlayer.playerControls.showTheTimePlayed'),
+          fullScreen: t("screens.readerChrome.fillTheScreen"),
+          leaveFullScreen: t("screens.readerChrome.leaveFullScreen"),
+          live: t("common.live"),
+          showRemaining: t("screens.videoPlayer.playerControls.showTheTimeRemaining"),
+          showPlayed: t("screens.videoPlayer.playerControls.showTheTimePlayed"),
         }}
         className="static p-0 [background:none]"
         actions={
@@ -643,7 +643,7 @@ const PlayerControls = ({
                 size="lg"
                 shape="pill"
                 icon={Shuffle}
-                label={shuffle.isOn ? t('common.stopShuffling') : t('common.shuffleEpisodes')}
+                label={shuffle.isOn ? t("common.stopShuffling") : t("common.shuffleEpisodes")}
                 pressed={shuffle.isOn}
                 onClick={shuffle.onToggle}
                 disabled={isDisabled}
@@ -658,10 +658,10 @@ const PlayerControls = ({
                 icon={SkipForward}
                 label={
                   following.episodeNumber === null || following.episodeNumber === undefined
-                    ? t('screens.videoPlayer.playerControls.nextEpisodeTitle', {
+                    ? t("screens.videoPlayer.playerControls.nextEpisodeTitle", {
                         title: following.title,
                       })
-                    : t('screens.videoPlayer.playerControls.nextEpisodeNumberTitle', {
+                    : t("screens.videoPlayer.playerControls.nextEpisodeNumberTitle", {
                         number: describeEpisodeNumbers(
                           following.episodeNumber,
                           following.episodeNumberEnd,
@@ -712,8 +712,8 @@ const PlayerControls = ({
                 icon={isSubtitled ? CaptionsFilled : CaptionsOff}
                 label={
                   isSubtitled
-                    ? t('screens.videoPlayer.playerControls.turnSubtitlesOff')
-                    : t('screens.videoPlayer.playerControls.turnSubtitlesOn')
+                    ? t("screens.videoPlayer.playerControls.turnSubtitlesOff")
+                    : t("screens.videoPlayer.playerControls.turnSubtitlesOn")
                 }
                 pressed={isSubtitled}
                 onClick={() => {
@@ -733,24 +733,24 @@ const PlayerControls = ({
                 size="lg"
                 shape="pill"
                 icon={Tv}
-                label={t('common.playOnTV')}
+                label={t("common.playOnTV")}
                 onClick={onPlayOnTv}
               />
             )}
 
-            {onCast === undefined || castState === 'unavailable' ? null : (
+            {onCast === undefined || castState === "unavailable" ? null : (
               <Button
                 variant="ghost"
                 size="lg"
                 shape="pill"
-                icon={castState === 'connected' ? CastFilled : Cast}
+                icon={castState === "connected" ? CastFilled : Cast}
                 label={
-                  castState === 'connected'
-                    ? t('common.playingOnAnotherDevice')
-                    : t('screens.videoPlayer.playerControls.playOnADeviceYourBrowser')
+                  castState === "connected"
+                    ? t("common.playingOnAnotherDevice")
+                    : t("screens.videoPlayer.playerControls.playOnADeviceYourBrowser")
                 }
-                pressed={castState === 'connected'}
-                disabled={castState === 'connecting'}
+                pressed={castState === "connected"}
+                disabled={castState === "connecting"}
                 onClick={onCast}
               />
             )}
@@ -761,7 +761,7 @@ const PlayerControls = ({
                 size="lg"
                 shape="pill"
                 icon={isPoppedOut ? PictureInPictureFilled : PictureInPicture}
-                label={t('screens.videoPlayer.playerControls.popOut')}
+                label={t("screens.videoPlayer.playerControls.popOut")}
                 pressed={isPoppedOut}
                 onClick={onPopOut}
               />
@@ -776,10 +776,10 @@ const PlayerControls = ({
           setIsStyling(open);
           onMenuOpenChange?.(open);
         }}
-        label={t('common.captionSettings')}
+        label={t("common.captionSettings")}
       >
-        <DialogHeader close closeLabel={t('common.close')}>
-          <DialogTitle>{t('common.captionSettings')}</DialogTitle>
+        <DialogHeader close closeLabel={t("common.close")}>
+          <DialogTitle>{t("common.captionSettings")}</DialogTitle>
         </DialogHeader>
         <DialogContent>
           <CaptionSettings
@@ -793,6 +793,6 @@ const PlayerControls = ({
   );
 };
 
-PlayerControls.displayName = 'PlayerControls';
+PlayerControls.displayName = "PlayerControls";
 
 export { PlayerControls };

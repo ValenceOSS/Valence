@@ -1,7 +1,7 @@
-import { sendToLinking } from './sendToLinking';
-import { LinkSharingSchema } from '@ValenceContracts/schemas/LinkSharing';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
-import type { LinkSharing, LinkSharingChange } from '@ValenceContracts/schemas/LinkSharing';
+import { sendToLinking } from "./sendToLinking";
+import { LinkSharingSchema } from "@ValenceContracts/schemas/LinkSharing";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
+import type { LinkSharing, LinkSharingChange } from "@ValenceContracts/schemas/LinkSharing";
 
 /**
  * Changes what this server shares with a linked server.
@@ -14,6 +14,6 @@ const changeLinkSharing = (
   id: string,
   change: LinkSharingChange,
 ): Promise<Sent<LinkSharing | null>> =>
-  sendToLinking(`/${encodeURIComponent(id)}/sharing`, 'PATCH', LinkSharingSchema, change);
+  sendToLinking(`/${encodeURIComponent(id)}/sharing`, "PATCH", LinkSharingSchema, change);
 
 export { changeLinkSharing };

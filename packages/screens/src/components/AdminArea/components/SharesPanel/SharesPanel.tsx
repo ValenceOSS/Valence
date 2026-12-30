@@ -1,34 +1,34 @@
-import { useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Unlink as UnlinkIcon } from '@keyline-icons/react/fill';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { shareStanding } from '@ValenceClient/sharing/shareStanding';
-import { revokeAnybodysShare } from '@ValenceClient/sharing/fetchShares';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { nameOfAsker } from '@ValenceContracts/functions/nameOfAsker';
-import type { Account } from '@ValenceContracts/schemas/Account';
-import type { AdminShare } from '@ValenceContracts/schemas/Share';
-import { t } from '@ValenceI18n/t';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { failureOfAnswer } from '@ValenceScreens/admin/failureOf';
-import { describeShareOpens } from './describeShareOpens';
-import { describeShareStatus } from './describeShareStatus';
-import { shareStatusTone } from './shareStatusTone';
+import { useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Unlink as UnlinkIcon } from "@keyline-icons/react/fill";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { shareStanding } from "@ValenceClient/sharing/shareStanding";
+import { revokeAnybodysShare } from "@ValenceClient/sharing/fetchShares";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { nameOfAsker } from "@ValenceContracts/functions/nameOfAsker";
+import type { Account } from "@ValenceContracts/schemas/Account";
+import type { AdminShare } from "@ValenceContracts/schemas/Share";
+import { t } from "@ValenceI18n/t";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import { AccountFace } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { failureOfAnswer } from "@ValenceScreens/admin/failureOf";
+import { describeShareOpens } from "./describeShareOpens";
+import { describeShareStatus } from "./describeShareStatus";
+import { shareStatusTone } from "./shareStatusTone";
 
 type ShareRow = AdminShare & { account: Account | undefined };
 
@@ -41,9 +41,9 @@ type ShareRow = AdminShare & { account: Account | undefined };
 const pictureOf = (share: AdminShare): string =>
   share.bookId !== null
     ? bookCoverUrl(share.bookId)
-    : artworkUrl(share.seriesId ?? share.mediaId ?? '', 'poster', {
+    : artworkUrl(share.seriesId ?? share.mediaId ?? "", "poster", {
         isOfTitle: true,
-        size: 'small',
+        size: "small",
       });
 
 /**
@@ -59,7 +59,7 @@ const SharesPanel = () => {
   const asked = useQuery(adminQueries.shares());
   const [withdrawing, setWithdrawing] = useState<AdminShare | null>(null);
   const [isWorking, setIsWorking] = useState(false);
-  const [view, setView] = useState('active');
+  const [view, setView] = useState("active");
   const live = (asked.data ?? []).filter((share) => shareStanding(share, Date.now()).isLive);
   const endedShares = (asked.data ?? []).filter(
     (share) => !shareStanding(share, Date.now()).isLive,
@@ -74,8 +74,8 @@ const SharesPanel = () => {
 
     return [
       {
-        id: 'title',
-        header: t('common.title'),
+        id: "title",
+        header: t("common.title"),
         accessorFn: (share) => share.title,
         cell: ({ row }) => (
           <span className="flex min-w-0 items-center gap-3">
@@ -87,26 +87,26 @@ const SharesPanel = () => {
             />
             <span className="flex min-w-0 max-w-[22rem] flex-col">
               <span className="truncate font-medium text-text">{row.original.title}</span>
-              {row.original.kind === 'series' ? (
-                <span className="text-xs text-muted">{t('common.wholeSeries')}</span>
-              ) : row.original.kind === 'book' ? (
-                <span className="text-xs text-muted">{t('common.book')}</span>
+              {row.original.kind === "series" ? (
+                <span className="text-xs text-muted">{t("common.wholeSeries")}</span>
+              ) : row.original.kind === "book" ? (
+                <span className="text-xs text-muted">{t("common.book")}</span>
               ) : row.original.episode === null ? (
-                <span className="text-xs text-muted">{t('common.film')}</span>
+                <span className="text-xs text-muted">{t("common.film")}</span>
               ) : (
                 <span className="truncate text-xs text-muted">
                   {[
                     row.original.episode.seasonNumber === null ||
                     row.original.episode.episodeNumber === null
                       ? null
-                      : t('client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber', {
+                      : t("client.calendar.describeCalendarEntry.sSeasonNumberEEpisodeNumber", {
                           seasonNumber: row.original.episode.seasonNumber,
                           episodeNumber: row.original.episode.episodeNumber,
                         }),
                     row.original.episode.title,
                   ]
-                    .filter((part) => part !== null && part !== '')
-                    .join(' · ')}
+                    .filter((part) => part !== null && part !== "")
+                    .join(" · ")}
                 </span>
               )}
             </span>
@@ -114,9 +114,9 @@ const SharesPanel = () => {
         ),
       },
       {
-        id: 'createdBy',
+        id: "createdBy",
         meta: { hidesOnPhones: true },
-        header: t('screens.adminArea.sharesPanel.handedOutBy'),
+        header: t("screens.adminArea.sharesPanel.handedOutBy"),
         accessorFn: (share) =>
           nameOfAsker({ profileName: share.createdByProfileName, household: share.createdByName }),
         cell: ({ row }) => {
@@ -140,8 +140,8 @@ const SharesPanel = () => {
         },
       },
       {
-        id: 'status',
-        header: t('common.status'),
+        id: "status",
+        header: t("common.status"),
         accessorFn: (share) => describeShareStatus(share, at),
         cell: ({ row }) => (
           <Badge size="sm" tone={shareStatusTone(row.original, at)}>
@@ -150,8 +150,8 @@ const SharesPanel = () => {
         ),
       },
       {
-        id: 'opened',
-        header: t('common.opened'),
+        id: "opened",
+        header: t("common.opened"),
         accessorFn: (share) => share.views,
         cell: ({ row }) => (
           <span className="flex items-center gap-2.5 whitespace-nowrap tabular-nums text-muted">
@@ -159,7 +159,7 @@ const SharesPanel = () => {
             {row.original.viewCap === null ? null : (
               <span className="w-14">
                 <Progress
-                  label={t('common.opened')}
+                  label={t("common.opened")}
                   value={Math.min(row.original.views, row.original.viewCap)}
                   max={row.original.viewCap}
                   thin
@@ -170,16 +170,16 @@ const SharesPanel = () => {
         ),
       },
       {
-        id: 'created',
+        id: "created",
         meta: { hidesOnPhones: true },
-        header: t('screens.adminArea.sharesPanel.created'),
+        header: t("screens.adminArea.sharesPanel.created"),
         accessorFn: (share) => share.createdAt,
         cell: ({ row }) => (
           <span
             className="whitespace-nowrap text-muted"
             title={new Date(row.original.createdAt).toLocaleString(undefined, {
-              dateStyle: 'medium',
-              timeStyle: 'short',
+              dateStyle: "medium",
+              timeStyle: "short",
             })}
           >
             {describeSince(row.original.createdAt, at)}
@@ -187,8 +187,8 @@ const SharesPanel = () => {
         ),
       },
       {
-        id: 'act',
-        header: '',
+        id: "act",
+        header: "",
         enableSorting: false,
         meta: { end: true },
         cell: ({ row }) =>
@@ -199,12 +199,12 @@ const SharesPanel = () => {
               variant="secondary"
               size="xs"
               icon={UnlinkIcon}
-              aria-label={t('common.withdrawTheLinkToTitle', { title: row.original.title })}
+              aria-label={t("common.withdrawTheLinkToTitle", { title: row.original.title })}
               onClick={() => {
                 setWithdrawing(row.original);
               }}
             >
-              {t('common.withdraw')}
+              {t("common.withdraw")}
             </Button>
           ),
       },
@@ -212,17 +212,17 @@ const SharesPanel = () => {
   }, [minute]);
   const accounts = new Map((accountsAsked.data ?? []).map((account) => [account.id, account]));
   const shown = (
-    view === 'active' ? live : view === 'ended' ? endedShares : (asked.data ?? [])
+    view === "active" ? live : view === "ended" ? endedShares : (asked.data ?? [])
   ).map((share): ShareRow => ({ ...share, account: accounts.get(share.createdBy) }));
 
   return (
     <Card
-      title={t('common.sharedLinks')}
+      title={t("common.sharedLinks")}
       padding="none"
       actions={
         <>
           <ToggleGroup
-            label={t('common.show')}
+            label={t("common.show")}
             size="xs"
             value={view}
             onValueChange={(picked) => {
@@ -230,26 +230,26 @@ const SharesPanel = () => {
             }}
           >
             <Toggle value="active">
-              {t('screens.adminArea.sharesPanel.activeCount', { count: live.length })}
+              {t("screens.adminArea.sharesPanel.activeCount", { count: live.length })}
             </Toggle>
             <Toggle value="ended">
-              {t('screens.adminArea.sharesPanel.endedCount', { count: endedShares.length })}
+              {t("screens.adminArea.sharesPanel.endedCount", { count: endedShares.length })}
             </Toggle>
-            <Toggle value="all">{t('common.all')}</Toggle>
+            <Toggle value="all">{t("common.all")}</Toggle>
           </ToggleGroup>
           <PanelCardInfo
-            label={t('screens.adminArea.sharesPanel.aboutSharedLinks')}
-            detail={t('screens.adminArea.sharesPanel.anybodyHoldingOneOfTheseCan')}
+            label={t("screens.adminArea.sharesPanel.aboutSharedLinks")}
+            detail={t("screens.adminArea.sharesPanel.anybodyHoldingOneOfTheseCan")}
           />
         </>
       }
     >
       <AlertDialog
-        title={t('common.withdrawThisLink')}
+        title={t("common.withdrawThisLink")}
         detail={
           withdrawing === null
-            ? ''
-            : t('screens.adminArea.sharesPanel.createdByNameSLinkToTitleStops', {
+            ? ""
+            : t("screens.adminArea.sharesPanel.createdByNameSLinkToTitleStops", {
                 createdByName: nameOfAsker({
                   profileName: withdrawing.createdByProfileName,
                   household: withdrawing.createdByName,
@@ -257,7 +257,7 @@ const SharesPanel = () => {
                 title: withdrawing.title,
               })
         }
-        confirmLabel={t('common.withdrawIt')}
+        confirmLabel={t("common.withdrawIt")}
         destructive
         busy={isWorking}
         open={withdrawing !== null}
@@ -278,8 +278,8 @@ const SharesPanel = () => {
           void revokeAnybodysShare(share.id)
             .then(async (revoked) => {
               tellOutcome(
-                t('screens.adminArea.sharesPanel.withdrewTheLink'),
-                failureOfAnswer(revoked, t('common.thatLinkCouldNotBeWithdrawn')),
+                t("screens.adminArea.sharesPanel.withdrewTheLink"),
+                failureOfAnswer(revoked, t("common.thatLinkCouldNotBeWithdrawn")),
               );
 
               return cache.invalidateQueries({ queryKey: adminQueries.shares().queryKey });
@@ -294,8 +294,8 @@ const SharesPanel = () => {
       {asked.isError ? (
         <ErrorState
           size="compact"
-          title={t('screens.adminArea.sharesPanel.theLinksCouldNotBeRead')}
-          tryAgainLabel={t('common.tryAgain')}
+          title={t("screens.adminArea.sharesPanel.theLinksCouldNotBeRead")}
+          tryAgainLabel={t("common.tryAgain")}
           tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -304,12 +304,12 @@ const SharesPanel = () => {
       ) : asked.isPending ? (
         <Spinner
           center="area"
-          label={t('screens.adminArea.sharesPanel.readingTheLinks')}
+          label={t("screens.adminArea.sharesPanel.readingTheLinks")}
           size="sm"
         />
       ) : (
         <DataTable
-          label={t('common.sharedLinks')}
+          label={t("common.sharedLinks")}
           columns={columns}
           rows={shown}
           getRowId={(share) => share.id}
@@ -317,9 +317,9 @@ const SharesPanel = () => {
           height="fill"
           look="flush"
           empty={
-            view === 'active' && endedShares.length > 0
-              ? t('screens.adminArea.sharesPanel.noActiveLinks')
-              : t('screens.adminArea.sharesPanel.nobodyHasHandedOutALink')
+            view === "active" && endedShares.length > 0
+              ? t("screens.adminArea.sharesPanel.noActiveLinks")
+              : t("screens.adminArea.sharesPanel.nobodyHasHandedOutALink")
           }
         />
       )}
@@ -327,6 +327,6 @@ const SharesPanel = () => {
   );
 };
 
-SharesPanel.displayName = 'SharesPanel';
+SharesPanel.displayName = "SharesPanel";
 
 export { SharesPanel };

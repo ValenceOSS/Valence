@@ -1,6 +1,6 @@
-import type { ProfileLook } from '@ValenceContracts/schemas/ProfileLook';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { FaceChoice } from '@ValenceScreens/components/FaceEditor/FaceEditor.types';
+import type { ProfileLook } from "@ValenceContracts/schemas/ProfileLook";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { FaceChoice } from "@ValenceScreens/components/FaceEditor/FaceEditor.types";
 
 type ProfileDraft = {
   look: ProfileLook;

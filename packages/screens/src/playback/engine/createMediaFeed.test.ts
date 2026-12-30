@@ -1,7 +1,7 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createMediaFeed } from '@ValenceScreens/playback/engine/createMediaFeed';
-import { BufferSource, Input, Quality } from 'mediabunny';
-import type { InputAudioTrack } from 'mediabunny';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { createMediaFeed } from "@ValenceScreens/playback/engine/createMediaFeed";
+import { BufferSource, Input, Quality } from "mediabunny";
+import type { InputAudioTrack } from "mediabunny";
 
 type ConversionAsked = { audio?: (candidate: { id: number }) => object };
 
@@ -9,11 +9,11 @@ const init = vi.fn<(options: ConversionAsked) => Promise<object>>();
 
 const targets = vi.hoisted((): WritableStream<{ data: Uint8Array }>[] => []);
 
-vi.mock('mediabunny', () => ({
+vi.mock("mediabunny", () => ({
   AudioSample: class {},
   AudioSampleSource: class {},
   BufferSource: class {},
-  canEncodeAudio: (codec: string) => Promise.resolve(codec === 'flac'),
+  canEncodeAudio: (codec: string) => Promise.resolve(codec === "flac"),
   Input: class {},
   Conversion: { init: (options: ConversionAsked) => init(options) },
   ConversionCanceledError: class extends Error {},
@@ -29,11 +29,11 @@ vi.mock('mediabunny', () => ({
   },
 }));
 
-vi.mock('@ValenceScreens/playback/engine/registerCodecExtensions', () => ({
+vi.mock("@ValenceScreens/playback/engine/registerCodecExtensions", () => ({
   registerCodecExtensions: () => Promise.resolve(),
 }));
 
-vi.mock('@ValenceScreens/playback/engine/loadBrowserDecoders', () => ({
+vi.mock("@ValenceScreens/playback/engine/loadBrowserDecoders", () => ({
   loadBrowserDecoders: () => Promise.resolve(null),
 }));
 
@@ -58,7 +58,7 @@ const aMediaSource = (plays: (mimeType: string) => boolean) => {
     buffered: nothingBuffered,
     abort: vi.fn(),
     remove(this: EventTarget) {
-      queueMicrotask(() => this.dispatchEvent(new Event('updateend')));
+      queueMicrotask(() => this.dispatchEvent(new Event("updateend")));
     },
   });
 
@@ -68,7 +68,7 @@ const aMediaSource = (plays: (mimeType: string) => boolean) => {
     ended,
     MediaSource: class extends EventTarget {
       static isTypeSupported = plays;
-      readyState = 'open';
+      readyState = "open";
       duration = 0;
       endOfStream() {
         ended.times += 1;
@@ -94,7 +94,7 @@ const aMediaSource = (plays: (mimeType: string) => boolean) => {
  */
 const aTrack = (
   codec: string,
-): Pick<InputAudioTrack, 'id' | 'codec' | 'getCodecParameterString' | 'getNumberOfChannels'> => ({
+): Pick<InputAudioTrack, "id" | "codec" | "getCodecParameterString" | "getNumberOfChannels"> => ({
   id: 2,
   codec: null,
   getCodecParameterString: () => Promise.resolve(codec),
@@ -116,38 +116,38 @@ afterEach(() => {
   targets.length = 0;
 });
 
-describe('createMediaFeed', () => {
-  it('copies the picture alongside the sound where it is given one', async () => {
+describe("createMediaFeed", () => {
+  it("copies the picture alongside the sound where it is given one", async () => {
     const source = aMediaSource(() => true);
 
-    vi.stubGlobal('MediaSource', source.MediaSource);
-    vi.stubGlobal('URL', { ...URL, createObjectURL: () => 'blob:film', revokeObjectURL: vi.fn() });
+    vi.stubGlobal("MediaSource", source.MediaSource);
+    vi.stubGlobal("URL", { ...URL, createObjectURL: () => "blob:film", revokeObjectURL: vi.fn() });
 
     await createMediaFeed({
-      element: document.createElement('video'),
+      element: document.createElement("video"),
       input: anInput(),
       duration: 60,
-      track: aTrack('mp4a.40.2'),
-      picture: { id: 1, getCodecParameterString: () => Promise.resolve('hvc1.2.4.L153.B0') },
+      track: aTrack("mp4a.40.2"),
+      picture: { id: 1, getCodecParameterString: () => Promise.resolve("hvc1.2.4.L153.B0") },
       onFault: vi.fn(),
     });
 
     expect(source.asked).toEqual(['video/mp4; codecs="hvc1.2.4.L153.B0, mp4a.40.2"']);
   });
 
-  it('hands the element the track as it is where the element plays it, placed at the start', async () => {
-    const source = aMediaSource((mimeType) => mimeType.includes('mp4a'));
+  it("hands the element the track as it is where the element plays it, placed at the start", async () => {
+    const source = aMediaSource((mimeType) => mimeType.includes("mp4a"));
 
-    vi.stubGlobal('MediaSource', source.MediaSource);
-    vi.stubGlobal('URL', { ...URL, createObjectURL: () => 'blob:sound', revokeObjectURL: vi.fn() });
+    vi.stubGlobal("MediaSource", source.MediaSource);
+    vi.stubGlobal("URL", { ...URL, createObjectURL: () => "blob:sound", revokeObjectURL: vi.fn() });
     init.mockResolvedValue({ isValid: true, execute: () => Promise.resolve(), cancel: vi.fn() });
 
-    const element = document.createElement('video');
+    const element = document.createElement("video");
     const feed = await createMediaFeed({
       element,
       input: anInput(),
       duration: 60,
-      track: aTrack('mp4a.40.2'),
+      track: aTrack("mp4a.40.2"),
       onFault: vi.fn(),
     });
 
@@ -158,16 +158,16 @@ describe('createMediaFeed', () => {
     expect(init).toHaveBeenCalledWith(expect.objectContaining({ trim: { start: 12 } }));
   });
 
-  it('encodes the sound again as Opus where the element does not play it', async () => {
-    const source = aMediaSource((mimeType) => mimeType.includes('opus'));
+  it("encodes the sound again as Opus where the element does not play it", async () => {
+    const source = aMediaSource((mimeType) => mimeType.includes("opus"));
 
-    vi.stubGlobal('MediaSource', source.MediaSource);
-    vi.stubGlobal('URL', { ...URL, createObjectURL: () => 'blob:sound', revokeObjectURL: vi.fn() });
+    vi.stubGlobal("MediaSource", source.MediaSource);
+    vi.stubGlobal("URL", { ...URL, createObjectURL: () => "blob:sound", revokeObjectURL: vi.fn() });
     init.mockResolvedValue({ isValid: true, execute: () => Promise.resolve(), cancel: vi.fn() });
 
-    const track = aTrack('dtsc');
+    const track = aTrack("dtsc");
     const feed = await createMediaFeed({
-      element: document.createElement('video'),
+      element: document.createElement("video"),
       input: anInput(),
       duration: 60,
       track,
@@ -179,86 +179,86 @@ describe('createMediaFeed', () => {
     expect(source.asked).toEqual(['audio/mp4; codecs="opus"']);
 
     expect(init.mock.calls[0]?.[0].audio?.(track)).toMatchObject({
-      codec: 'opus',
+      codec: "opus",
       quality: new Quality({ bitrate: 192_000 }),
     });
   });
 
-  it('keeps the sound lossless as FLAC where the element takes FLAC', async () => {
-    const source = aMediaSource((mimeType) => mimeType.includes('flac'));
+  it("keeps the sound lossless as FLAC where the element takes FLAC", async () => {
+    const source = aMediaSource((mimeType) => mimeType.includes("flac"));
 
-    vi.stubGlobal('MediaSource', source.MediaSource);
-    vi.stubGlobal('URL', { ...URL, createObjectURL: () => 'blob:sound', revokeObjectURL: vi.fn() });
+    vi.stubGlobal("MediaSource", source.MediaSource);
+    vi.stubGlobal("URL", { ...URL, createObjectURL: () => "blob:sound", revokeObjectURL: vi.fn() });
 
     await createMediaFeed({
-      element: document.createElement('video'),
+      element: document.createElement("video"),
       input: anInput(),
       duration: 60,
-      track: aTrack('dtsc'),
+      track: aTrack("dtsc"),
       onFault: vi.fn(),
     });
 
     expect(source.asked).toEqual(['audio/mp4; codecs="flac"']);
   });
 
-  it('says a fault where the element refuses what it was given', async () => {
+  it("says a fault where the element refuses what it was given", async () => {
     const source = aMediaSource(() => true);
     const onFault = vi.fn();
 
-    vi.stubGlobal('MediaSource', source.MediaSource);
-    vi.stubGlobal('URL', { ...URL, createObjectURL: () => 'blob:film', revokeObjectURL: vi.fn() });
+    vi.stubGlobal("MediaSource", source.MediaSource);
+    vi.stubGlobal("URL", { ...URL, createObjectURL: () => "blob:film", revokeObjectURL: vi.fn() });
 
-    const element = document.createElement('video');
+    const element = document.createElement("video");
 
     await createMediaFeed({
       element,
       input: anInput(),
       duration: 60,
-      track: aTrack('mp4a.40.2'),
+      track: aTrack("mp4a.40.2"),
       onFault,
     });
-    element.dispatchEvent(new Event('error'));
+    element.dispatchEvent(new Event("error"));
 
     expect(onFault).toHaveBeenCalledOnce();
-    expect(onFault).toHaveBeenCalledWith({ stage: 'refused', detail: null });
+    expect(onFault).toHaveBeenCalledWith({ stage: "refused", detail: null });
   });
 
-  it('says nothing of the element once the feed has stopped', async () => {
+  it("says nothing of the element once the feed has stopped", async () => {
     const source = aMediaSource(() => true);
     const onFault = vi.fn();
 
-    vi.stubGlobal('MediaSource', source.MediaSource);
-    vi.stubGlobal('URL', { ...URL, createObjectURL: () => 'blob:film', revokeObjectURL: vi.fn() });
+    vi.stubGlobal("MediaSource", source.MediaSource);
+    vi.stubGlobal("URL", { ...URL, createObjectURL: () => "blob:film", revokeObjectURL: vi.fn() });
 
-    const element = document.createElement('video');
+    const element = document.createElement("video");
     const feed = await createMediaFeed({
       element,
       input: anInput(),
       duration: 60,
-      track: aTrack('mp4a.40.2'),
+      track: aTrack("mp4a.40.2"),
       onFault,
     });
 
     await feed.stop();
-    element.dispatchEvent(new Event('error'));
+    element.dispatchEvent(new Event("error"));
 
     expect(onFault).not.toHaveBeenCalled();
   });
 
-  it('says a fault rather than ending where the file stopped being readable part of the way in', async () => {
+  it("says a fault rather than ending where the file stopped being readable part of the way in", async () => {
     const source = aMediaSource(() => true);
     const onFault = vi.fn();
 
-    vi.stubGlobal('MediaSource', source.MediaSource);
-    vi.stubGlobal('URL', { ...URL, createObjectURL: () => 'blob:sound', revokeObjectURL: vi.fn() });
+    vi.stubGlobal("MediaSource", source.MediaSource);
+    vi.stubGlobal("URL", { ...URL, createObjectURL: () => "blob:sound", revokeObjectURL: vi.fn() });
     init.mockResolvedValue({ isValid: true, execute: () => Promise.resolve(), cancel: vi.fn() });
     source.buffer.buffered = { length: 1, start: () => 0, end: () => 12 };
 
     const feed = await createMediaFeed({
-      element: document.createElement('video'),
+      element: document.createElement("video"),
       input: anInput(),
       duration: 60,
-      track: aTrack('mp4a.40.2'),
+      track: aTrack("mp4a.40.2"),
       onFault,
     });
 
@@ -266,26 +266,26 @@ describe('createMediaFeed', () => {
 
     expect(onFault).toHaveBeenCalledOnce();
     expect(onFault).toHaveBeenCalledWith({
-      stage: 'repackaging',
-      detail: 'The file stopped being readable before its end.',
+      stage: "repackaging",
+      detail: "The file stopped being readable before its end.",
     });
     expect(source.ended.times).toBe(0);
   });
 
-  it('ends the stream where the file was read to its end', async () => {
+  it("ends the stream where the file was read to its end", async () => {
     const source = aMediaSource(() => true);
     const onFault = vi.fn();
 
-    vi.stubGlobal('MediaSource', source.MediaSource);
-    vi.stubGlobal('URL', { ...URL, createObjectURL: () => 'blob:sound', revokeObjectURL: vi.fn() });
+    vi.stubGlobal("MediaSource", source.MediaSource);
+    vi.stubGlobal("URL", { ...URL, createObjectURL: () => "blob:sound", revokeObjectURL: vi.fn() });
     init.mockResolvedValue({ isValid: true, execute: () => Promise.resolve(), cancel: vi.fn() });
     source.buffer.buffered = { length: 1, start: () => 0, end: () => 59.5 };
 
     const feed = await createMediaFeed({
-      element: document.createElement('video'),
+      element: document.createElement("video"),
       input: anInput(),
       duration: 60,
-      track: aTrack('mp4a.40.2'),
+      track: aTrack("mp4a.40.2"),
       onFault,
     });
 
@@ -295,8 +295,8 @@ describe('createMediaFeed', () => {
     expect(source.ended.times).toBe(1);
   });
 
-  it('waits for the element to move on when its memory is full and nothing has been played', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout'] });
+  it("waits for the element to move on when its memory is full and nothing has been played", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout"] });
 
     const source = aMediaSource(() => true);
     const appended = vi.fn();
@@ -311,18 +311,18 @@ describe('createMediaFeed', () => {
         if (full.times > 0) {
           full.times -= 1;
 
-          throw new DOMException('full', 'QuotaExceededError');
+          throw new DOMException("full", "QuotaExceededError");
         }
 
-        queueMicrotask(() => this.dispatchEvent(new Event('updateend')));
+        queueMicrotask(() => this.dispatchEvent(new Event("updateend")));
       },
       remove(this: EventTarget) {
         removed();
-        queueMicrotask(() => this.dispatchEvent(new Event('updateend')));
+        queueMicrotask(() => this.dispatchEvent(new Event("updateend")));
       },
     });
-    vi.stubGlobal('MediaSource', source.MediaSource);
-    vi.stubGlobal('URL', { ...URL, createObjectURL: () => 'blob:sound', revokeObjectURL: vi.fn() });
+    vi.stubGlobal("MediaSource", source.MediaSource);
+    vi.stubGlobal("URL", { ...URL, createObjectURL: () => "blob:sound", revokeObjectURL: vi.fn() });
     init.mockResolvedValue({
       isValid: true,
       execute: async () => {
@@ -334,10 +334,10 @@ describe('createMediaFeed', () => {
     });
 
     const feed = await createMediaFeed({
-      element: document.createElement('video'),
+      element: document.createElement("video"),
       input: anInput(),
       duration: 60,
-      track: aTrack('mp4a.40.2'),
+      track: aTrack("mp4a.40.2"),
       onFault: vi.fn(),
     });
 

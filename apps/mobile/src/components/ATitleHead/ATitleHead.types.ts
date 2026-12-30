@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type ATitleHeadProps = {
   title: string;
@@ -10,7 +10,7 @@ type ATitleHeadProps = {
       lettering: string | null;
       drawn?: ReactNode;
       clip?: string | null;
-      onFinding?: (finding: 'finding' | 'found' | 'none') => void;
+      onFinding?: (finding: "finding" | "found" | "none") => void;
     }
 );
 

@@ -1,4 +1,4 @@
-import type { TemplateVariables } from '@ValenceRequests/cardigann/TemplateVariables';
+import type { TemplateVariables } from "@ValenceRequests/cardigann/TemplateVariables";
 
 type FilterContext = {
   variables: TemplateVariables;

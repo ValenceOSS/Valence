@@ -1,13 +1,13 @@
-import { basename, dirname, extname } from 'node:path';
-import { audiobookTitleOf } from '@ValenceContracts/functions/audiobookTitleOf';
-import { AUDIOBOOK_FILE_EXTENSIONS } from '@ValenceContracts/constants/AUDIOBOOK_FILE_EXTENSIONS';
-import { BOOK_FILE_FORMATS } from '@ValenceContracts/constants/BOOK_FILE_FORMATS';
-import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
-import { bookFolderInDownload } from '@ValenceRequests/mediaRequests/bookFolderInDownload';
-import { extensionOf } from '@ValenceRequests/mediaRequests/extensionOf';
-import { titleFromFolderName } from '@ValenceRequests/mediaRequests/seriesOfPack';
-import type { DownloadedFile } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
-import type { SoundTags } from '@ValenceRequests/mediaRequests/readSoundTags';
+import { basename, dirname, extname } from "node:path";
+import { audiobookTitleOf } from "@ValenceContracts/functions/audiobookTitleOf";
+import { AUDIOBOOK_FILE_EXTENSIONS } from "@ValenceContracts/constants/AUDIOBOOK_FILE_EXTENSIONS";
+import { BOOK_FILE_FORMATS } from "@ValenceContracts/constants/BOOK_FILE_FORMATS";
+import { isAudiobookFormat } from "@ValenceContracts/schemas/Book";
+import { bookFolderInDownload } from "@ValenceRequests/mediaRequests/bookFolderInDownload";
+import { extensionOf } from "@ValenceRequests/mediaRequests/extensionOf";
+import { titleFromFolderName } from "@ValenceRequests/mediaRequests/seriesOfPack";
+import type { DownloadedFile } from "@ValenceRequests/mediaRequests/findDownloadedFiles";
+import type { SoundTags } from "@ValenceRequests/mediaRequests/readSoundTags";
 
 type BookInDownload = {
   texts: DownloadedFile[];
@@ -18,7 +18,7 @@ type BookInDownload = {
   year: number | null;
 };
 
-const IN_ORDER = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+const IN_ORDER = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
 const MOST_EDITIONS_OF_ONE_BOOK = 2;
 
@@ -81,7 +81,7 @@ const booksInDownload = async (
     const tags = await readTags(track.path);
     const title = tags === null ? null : audiobookTitleOf(tags);
     const folder = bookFolderInDownload(track);
-    const key = `${folder}\u0000${(tags?.album ?? '').toLowerCase()}`;
+    const key = `${folder}\u0000${(tags?.album ?? "").toLowerCase()}`;
     const book: BookInDownload = heard.get(key) ?? {
       folder,
       texts: [],
@@ -106,7 +106,7 @@ const booksInDownload = async (
   if (
     books.length === 0 &&
     named.length > MOST_EDITIONS_OF_ONE_BOOK &&
-    named.every((group) => NUMBERED.test(group[0]?.name ?? ''))
+    named.every((group) => NUMBERED.test(group[0]?.name ?? ""))
   ) {
     return named.flatMap((group) => {
       const [first] = group;
@@ -135,7 +135,7 @@ const booksInDownload = async (
             tracks,
             title: books[0]?.title ?? null,
             author: books[0]?.author ?? null,
-            folder: books[0]?.folder ?? dirname(texts[0]?.path ?? ''),
+            folder: books[0]?.folder ?? dirname(texts[0]?.path ?? ""),
             year: books[0]?.year ?? null,
           },
         ];

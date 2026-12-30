@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { readDefinition } from './readDefinition';
+import { describe, expect, it } from "vitest";
+import { readDefinition } from "./readDefinition";
 
 const YAML = `---
 id: example
@@ -48,35 +48,35 @@ search:
           args: ["/", 0]
 `;
 
-describe('readDefinition', () => {
-  it('reads a definition, keeping fields in order with any name repeated', () => {
+describe("readDefinition", () => {
+  it("reads a definition, keeping fields in order with any name repeated", () => {
     const definition = readDefinition(YAML);
 
     expect(definition?.search.fields.map(([name]) => name)).toEqual([
-      'title_default',
-      'title',
-      'size',
-      'title',
-      'seeders',
+      "title_default",
+      "title",
+      "size",
+      "title",
+      "seeders",
     ]);
   });
 
-  it('writes scalars as text, whatever type YAML gave them', () => {
+  it("writes scalars as text, whatever type YAML gave them", () => {
     const definition = readDefinition(YAML);
 
     expect(definition?.search.inputs).toEqual({
-      $raw: '{{ range .Categories }}c[]={{.}}&{{end}}',
-      keep: '1',
+      $raw: "{{ range .Categories }}c[]={{.}}&{{end}}",
+      keep: "1",
     });
-    expect(definition?.search.paths?.[0]?.categories).toEqual(['!', '9']);
-    expect(definition?.caps.categorymappings?.[0]?.id).toBe('1');
+    expect(definition?.search.paths?.[0]?.categories).toEqual(["!", "9"]);
+    expect(definition?.caps.categorymappings?.[0]?.id).toBe("1");
     expect(definition?.search.fields[4]?.[1].filters).toEqual([
-      { name: 're_replace', args: ['\\D', ''] },
-      { name: 'split', args: ['/', '0'] },
+      { name: "re_replace", args: ["\\D", ""] },
+      { name: "split", args: ["/", "0"] },
     ]);
   });
 
-  it('fills in what a definition leaves out', () => {
+  it("fills in what a definition leaves out", () => {
     const definition = readDefinition(YAML);
 
     expect(definition?.settings).toEqual([]);
@@ -85,22 +85,22 @@ describe('readDefinition', () => {
     expect(definition?.testlinktorrent).toBe(true);
   });
 
-  it('reads no settings as none given, which means a username and password', () => {
-    expect(readDefinition(YAML.replace('settings: []\n', ''))?.settings).toBeNull();
+  it("reads no settings as none given, which means a username and password", () => {
+    expect(readDefinition(YAML.replace("settings: []\n", ""))?.settings).toBeNull();
   });
 
-  it('refuses a definition missing what it must have', () => {
-    expect(readDefinition(YAML.replace(/links:\n {2}- https:\/\/example.org\/\n/, ''))).toBeNull();
+  it("refuses a definition missing what it must have", () => {
+    expect(readDefinition(YAML.replace(/links:\n {2}- https:\/\/example.org\/\n/, ""))).toBeNull();
   });
 
-  it('refuses what is not YAML at all, or not a mapping', () => {
-    expect(readDefinition('id: [unclosed')).toBeNull();
-    expect(readDefinition('- just\n- a list\n')).toBeNull();
+  it("refuses what is not YAML at all, or not a mapping", () => {
+    expect(readDefinition("id: [unclosed")).toBeNull();
+    expect(readDefinition("- just\n- a list\n")).toBeNull();
   });
 
-  it('reads a definition whose fields are not a mapping as having none', () => {
+  it("reads a definition whose fields are not a mapping as having none", () => {
     expect(
-      readDefinition(YAML.replace(/ {2}fields:[\s\S]*$/, '  fields: []\n'))?.search.fields,
+      readDefinition(YAML.replace(/ {2}fields:[\s\S]*$/, "  fields: []\n"))?.search.fields,
     ).toEqual([]);
   });
 });

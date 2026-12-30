@@ -1,6 +1,6 @@
-import type { SongRule, TitleHolds, TitleRule } from '@ValenceContracts/schemas/SmartRules';
+import type { SongRule, TitleHolds, TitleRule } from "@ValenceContracts/schemas/SmartRules";
 
-type SmartRuleKind = SongRule['kind'] | TitleRule['kind'];
+type SmartRuleKind = SongRule["kind"] | TitleRule["kind"];
 
 type RuleDraft = {
   key: string;

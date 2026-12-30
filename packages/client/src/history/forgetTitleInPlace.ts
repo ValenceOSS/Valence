@@ -1,10 +1,10 @@
-import type { InfiniteData, QueryClient } from '@tanstack/react-query';
-import { A_PAGE, fetchHistory, forgetViewing } from '@ValenceClient/history/fetchHistory';
-import { forgetWatchedTitle } from '@ValenceClient/history/forgetWatchedTitle';
-import { titleKeyOfViewing } from '@ValenceClient/history/titleKeyOfViewing';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import type { WatchedTitle } from '@ValenceClient/history/groupHistory';
-import type { Viewing } from '@ValenceContracts/schemas/Viewing';
+import type { InfiniteData, QueryClient } from "@tanstack/react-query";
+import { A_PAGE, fetchHistory, forgetViewing } from "@ValenceClient/history/fetchHistory";
+import { forgetWatchedTitle } from "@ValenceClient/history/forgetWatchedTitle";
+import { titleKeyOfViewing } from "@ValenceClient/history/titleKeyOfViewing";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import type { WatchedTitle } from "@ValenceClient/history/groupHistory";
+import type { Viewing } from "@ValenceContracts/schemas/Viewing";
 
 /**
  * Reads every viewing of one title in this profile's whole history, a page at a time, for a server

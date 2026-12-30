@@ -11,7 +11,7 @@ type DrawingContext = {
 type DrawingSurface = {
   width: number;
   height: number;
-  getContext: (kind: '2d') => DrawingContext | null;
+  getContext: (kind: "2d") => DrawingContext | null;
   toDataURL: (type: string, quality: number) => string;
 };
 
@@ -32,7 +32,7 @@ const captureFrame = (element: HTMLVideoElement, canvas: DrawingSurface): string
   canvas.width = element.videoWidth;
   canvas.height = element.videoHeight;
 
-  const context = canvas.getContext('2d');
+  const context = canvas.getContext("2d");
 
   if (context === null) {
     return null;
@@ -41,7 +41,7 @@ const captureFrame = (element: HTMLVideoElement, canvas: DrawingSurface): string
   try {
     context.drawImage(element, 0, 0, canvas.width, canvas.height);
 
-    return canvas.toDataURL('image/jpeg', 0.7);
+    return canvas.toDataURL("image/jpeg", 0.7);
   } catch {
     return null;
   }

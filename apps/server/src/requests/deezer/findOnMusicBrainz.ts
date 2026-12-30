@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { findNamedOnMusicBrainz } from '@ValenceServer/requests/musicBrainz/findNamedOnMusicBrainz';
-import type { MusicCatalogueKind } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { findNamedOnMusicBrainz } from "@ValenceServer/requests/musicBrainz/findNamedOnMusicBrainz";
+import type { MusicCatalogueKind } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const DeezerAlbumSchema = z.object({ title: z.string(), artist: z.object({ name: z.string() }) });
 
@@ -23,13 +23,13 @@ const findOnMusicBrainz = async (
   deezerId: number,
 ): Promise<string | null> => {
   const described = await web.json(
-    `https://api.deezer.com/${kind === 'artist' ? 'artist' : 'album'}/${deezerId.toString()}`,
+    `https://api.deezer.com/${kind === "artist" ? "artist" : "album"}/${deezerId.toString()}`,
   );
 
-  if (kind === 'artist') {
+  if (kind === "artist") {
     const artist = DeezerArtistSchema.safeParse(described);
 
-    return artist.success ? findNamedOnMusicBrainz(web, 'artist', artist.data.name, null) : null;
+    return artist.success ? findNamedOnMusicBrainz(web, "artist", artist.data.name, null) : null;
   }
 
   const album = DeezerAlbumSchema.safeParse(described);

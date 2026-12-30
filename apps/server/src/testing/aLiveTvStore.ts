@@ -2,11 +2,11 @@ import type {
   LiveTvStore,
   StoredLiveChannel,
   StoredLiveSource,
-} from '@ValenceServer/live/LiveTvStore';
+} from "@ValenceServer/live/LiveTvStore";
 
 type HeldLiveTvStore = {
   store: LiveTvStore;
-  changes: Parameters<LiveTvStore['changeSource']>[1][];
+  changes: Parameters<LiveTvStore["changeSource"]>[1][];
   channels: StoredLiveChannel[][];
 };
 
@@ -18,8 +18,8 @@ type HeldLiveTvStore = {
  * @returns The store, and what was written to it.
  */
 const aLiveTvStore = (source: StoredLiveSource): HeldLiveTvStore => {
-  const changes: HeldLiveTvStore['changes'] = [];
-  const channels: HeldLiveTvStore['channels'] = [];
+  const changes: HeldLiveTvStore["changes"] = [];
+  const channels: HeldLiveTvStore["channels"] = [];
   const store: LiveTvStore = {
     listSources: () => Promise.resolve([source]),
     readSource: (id) => Promise.resolve(id === source.id ? source : null),

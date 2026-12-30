@@ -2,9 +2,9 @@ import {
   QUALITY_STEPS,
   COMPRESSED_AUDIO_THRESHOLD_HEIGHT,
   COMPRESSED_AUDIO_MAX_BITRATE_KBPS,
-} from '@ValenceContracts/schemas/QualityStep';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
+} from "@ValenceContracts/schemas/QualityStep";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 
 type QualityClamp = {
   maxWidth: number;
@@ -35,7 +35,7 @@ const HIGH_FRAME_RATE_ALLOWANCES = [
  * @returns The multiplier for the ceiling, one where the rate is standard or unknown.
  */
 const frameRateAllowance = (frameRate: number | null | undefined): number => {
-  if (typeof frameRate !== 'number' || !Number.isFinite(frameRate)) {
+  if (typeof frameRate !== "number" || !Number.isFinite(frameRate)) {
     return 1;
   }
 
@@ -53,10 +53,10 @@ const frameRateAllowance = (frameRate: number | null | undefined): number => {
  * @returns The ceiling to encode under, or null where the file should be left alone.
  */
 const resolveQualityStep = (
-  media: Pick<MediaItem, 'height' | 'bitrateKbps' | 'videoFrameRate'>,
-  requested: QualityStepId | 'original',
+  media: Pick<MediaItem, "height" | "bitrateKbps" | "videoFrameRate">,
+  requested: QualityStepId | "original",
 ): QualityClamp | null => {
-  if (requested === 'original') {
+  if (requested === "original") {
     return null;
   }
 

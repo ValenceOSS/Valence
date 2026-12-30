@@ -1,8 +1,8 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import type { PluginManifestInput } from '@ValenceSDK/manifest/PluginManifestSchema';
-import { aManifest } from './aManifest';
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import type { PluginManifestInput } from "@ValenceSDK/manifest/PluginManifestSchema";
+import { aManifest } from "./aManifest";
 
 /**
  * A plugin's working folder on disk, holding a manifest, its bundled code and an icon, for the
@@ -12,17 +12,17 @@ import { aManifest } from './aManifest';
  * @returns The folder.
  */
 const aPluginFolder = (changes: Partial<PluginManifestInput> = {}): string => {
-  const folder = mkdtempSync(join(tmpdir(), 'valence-plugin-'));
+  const folder = mkdtempSync(join(tmpdir(), "valence-plugin-"));
 
-  mkdirSync(join(folder, 'dist'));
-  mkdirSync(join(folder, 'assets'));
+  mkdirSync(join(folder, "dist"));
+  mkdirSync(join(folder, "assets"));
   writeFileSync(
-    join(folder, 'manifest.json'),
-    JSON.stringify(aManifest({ icon: 'icon.png', ...changes })),
+    join(folder, "manifest.json"),
+    JSON.stringify(aManifest({ icon: "icon.png", ...changes })),
   );
-  writeFileSync(join(folder, 'dist', 'plugin.js'), 'globalThis.valencePlugin = {};');
-  writeFileSync(join(folder, 'assets', 'icon.png'), 'png');
-  writeFileSync(join(folder, 'assets', 'notes.txt'), 'ignored');
+  writeFileSync(join(folder, "dist", "plugin.js"), "globalThis.valencePlugin = {};");
+  writeFileSync(join(folder, "assets", "icon.png"), "png");
+  writeFileSync(join(folder, "assets", "notes.txt"), "ignored");
 
   return folder;
 };

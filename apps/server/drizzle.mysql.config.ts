@@ -1,13 +1,13 @@
-import { defineConfig } from 'drizzle-kit';
-import { loadRootEnvironment } from '@ValenceDatabase/drizzle/loadRootEnvironment';
+import { defineConfig } from "drizzle-kit";
+import { loadRootEnvironment } from "@ValenceDatabase/drizzle/loadRootEnvironment";
 
 loadRootEnvironment();
 
 export default defineConfig({
-  schema: './src/db/mysql/Schema.ts',
-  out: './drizzle/mysql',
-  dialect: 'mysql',
+  schema: "./src/db/mysql/Schema.ts",
+  out: "./drizzle/mysql",
+  dialect: "mysql",
   dbCredentials: {
-    url: process.env.DATABASE_URL ?? 'mysql://valence:valence@localhost:3306/valence',
+    url: process.env.DATABASE_URL ?? "mysql://valence:valence@localhost:3306/valence",
   },
 });

@@ -1,19 +1,19 @@
-import { describeArtistForRequest } from '@ValenceServer/requests/musicBrainz/describeArtistForRequest';
-import { releaseGroupCoverUrl } from '@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { findArtistBio } from './findArtistBio';
-import { findArtistOnMusicBrainz } from './findArtistOnMusicBrainz';
-import { tidyAlbumTitle } from './tidyAlbumTitle';
-import type { ArtistStory } from '@ValenceContracts/schemas/ArtistStory';
-import type { CatalogueAlbum } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicWeb } from './createMusicWeb';
-import { createAnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
+import { describeArtistForRequest } from "@ValenceServer/requests/musicBrainz/describeArtistForRequest";
+import { releaseGroupCoverUrl } from "@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { findArtistBio } from "./findArtistBio";
+import { findArtistOnMusicBrainz } from "./findArtistOnMusicBrainz";
+import { tidyAlbumTitle } from "./tidyAlbumTitle";
+import type { ArtistStory } from "@ValenceContracts/schemas/ArtistStory";
+import type { CatalogueAlbum } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicWeb } from "./createMusicWeb";
+import { createAnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
 
 const LASTS_MS = 24 * 60 * 60 * 1000;
 
 const PAGES_READ = 2;
 
-const WANTED_TYPES = new Set(['album', 'ep']);
+const WANTED_TYPES = new Set(["album", "ep"]);
 
 type Known = {
   bio: string | null;
@@ -103,7 +103,7 @@ const createArtistStories = (
         missing: known.albums
           .filter((album) => !owned.has(matchable(album.title)))
           .toSorted((left, right) =>
-            (right.firstReleased ?? '').localeCompare(left.firstReleased ?? ''),
+            (right.firstReleased ?? "").localeCompare(left.firstReleased ?? ""),
           )
           .map((album) => ({
             releaseGroupId: album.id,

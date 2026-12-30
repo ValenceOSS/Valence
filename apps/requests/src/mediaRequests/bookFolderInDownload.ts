@@ -1,5 +1,5 @@
-import { basename, dirname } from 'node:path';
-import type { DownloadedFile } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
+import { basename, dirname } from "node:path";
+import type { DownloadedFile } from "@ValenceRequests/mediaRequests/findDownloadedFiles";
 
 const DISC = /^(cd|dis[ck]|part)\s*\d+$/i;
 

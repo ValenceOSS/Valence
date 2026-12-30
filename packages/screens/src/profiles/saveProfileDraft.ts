@@ -1,9 +1,9 @@
-import { saveProfile, uploadProfilePhoto } from '@ValenceClient/profiles/fetchProfiles';
-import { t } from '@ValenceI18n/t';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { chooseLanguageHere } from '@ValenceClient/language/chooseLanguageHere';
-import { keepDeviceChoices } from './keepDeviceChoices';
-import type { ProfileDraft } from '@ValenceScreens/profiles/ProfileDraft';
+import { saveProfile, uploadProfilePhoto } from "@ValenceClient/profiles/fetchProfiles";
+import { t } from "@ValenceI18n/t";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { chooseLanguageHere } from "@ValenceClient/language/chooseLanguageHere";
+import { keepDeviceChoices } from "./keepDeviceChoices";
+import type { ProfileDraft } from "@ValenceScreens/profiles/ProfileDraft";
 
 /**
  * Writes a profile editor's draft: any new photograph first, then the name, colour, face and the
@@ -27,7 +27,7 @@ const saveProfileDraft = async (
 
   const saved = await saveProfile(
     profile.id,
-    draft.name.trim() === '' ? profile.name : draft.name.trim(),
+    draft.name.trim() === "" ? profile.name : draft.name.trim(),
     draft.colour,
     draft.avatar,
     draft.askStillWatchingAfter,
@@ -40,7 +40,7 @@ const saveProfileDraft = async (
   );
 
   if (!saved) {
-    return t('common.thoseChangesWereNotSaved');
+    return t("common.thoseChangesWereNotSaved");
   }
 
   if (draft.language !== profile.language) {

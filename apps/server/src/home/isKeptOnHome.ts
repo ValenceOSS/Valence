@@ -1,5 +1,5 @@
-import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Whether a title belongs on a profile's home page: not from a library it left off, and without a
@@ -10,7 +10,7 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  * @returns Whether to show it.
  */
 const isKeptOnHome = (
-  title: Pick<MediaSummary, 'libraryId' | 'genres'>,
+  title: Pick<MediaSummary, "libraryId" | "genres">,
   homeLeavesOut: HomePreferences | undefined,
 ): boolean =>
   homeLeavesOut === undefined ||

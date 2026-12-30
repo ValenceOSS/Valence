@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { TextField } from '@ValenceUI/TextField';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { t } from '@ValenceI18n/t';
-import type { ServiceKeyRowProps } from './ServiceKeyRow.types';
+import { useState } from "react";
+import { Badge } from "@ValenceUI/Badge";
+import { Button } from "@ValenceUI/Button";
+import { SettingRow } from "@ValenceUI/SettingRow";
+import { TextField } from "@ValenceUI/TextField";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { t } from "@ValenceI18n/t";
+import type { ServiceKeyRowProps } from "./ServiceKeyRow.types";
 
 /**
  * An online service that needs a key: whether one is saved, and a button that opens a field to set
@@ -35,7 +35,7 @@ const ServiceKeyRow = ({
   onSaved,
 }: ServiceKeyRowProps) => {
   const [isEditing, setIsEditing] = useState(false);
-  const [key, setKey] = useState('');
+  const [key, setKey] = useState("");
   const [isSaving, setIsSaving] = useState(false);
 
   return (
@@ -43,7 +43,7 @@ const ServiceKeyRow = ({
       title={title}
       info={
         <PanelCardInfo
-          label={t('screens.adminArea.statStrip.aboutLabel', { label: title })}
+          label={t("screens.adminArea.statStrip.aboutLabel", { label: title })}
           detail={about}
           align="start"
         />
@@ -57,21 +57,21 @@ const ServiceKeyRow = ({
               variant="link"
               size="sm"
               onClick={() => {
-                window.open(freeKeyAt, '_blank', 'noopener,noreferrer');
+                window.open(freeKeyAt, "_blank", "noopener,noreferrer");
               }}
             >
-              {t('common.getAFreeKey')}
+              {t("common.getAFreeKey")}
             </Button>
           )}
           <TextField
-            label={t('screens.adminArea.serviceKeyRow.titleKey', { title })}
+            label={t("screens.adminArea.serviceKeyRow.titleKey", { title })}
             isLabelHidden
             type="password"
             size="sm"
             autoComplete="off"
             value={key}
             onValueChange={setKey}
-            placeholder={t('screens.adminArea.settingsPanel.pasteAKey')}
+            placeholder={t("screens.adminArea.settingsPanel.pasteAKey")}
             className="w-56 max-w-full"
           />
           <Button
@@ -79,15 +79,15 @@ const ServiceKeyRow = ({
             size="sm"
             onClick={() => {
               setIsEditing(false);
-              setKey('');
+              setKey("");
             }}
           >
-            {t('common.cancel')}
+            {t("common.cancel")}
           </Button>
           <Button
             variant="confirm"
             size="sm"
-            disabled={key.trim() === ''}
+            disabled={key.trim() === ""}
             isLoading={isSaving}
             onClick={() => {
               setIsSaving(true);
@@ -97,21 +97,21 @@ const ServiceKeyRow = ({
 
                 if (tellOutcome(done, isSaved ? null : failed)) {
                   setIsEditing(false);
-                  setKey('');
+                  setKey("");
                   onSaved();
                 }
               });
             }}
           >
-            {t('common.save')}
+            {t("common.save")}
           </Button>
         </>
       ) : (
         <>
           {isSet ? (
-            <Badge tone="success">{t('screens.adminArea.serviceKeyRow.keySet')}</Badge>
+            <Badge tone="success">{t("screens.adminArea.serviceKeyRow.keySet")}</Badge>
           ) : (
-            <Badge tone="quiet">{t('screens.adminArea.serviceKeyRow.noKey')}</Badge>
+            <Badge tone="quiet">{t("screens.adminArea.serviceKeyRow.noKey")}</Badge>
           )}
           <Button
             variant="secondary"
@@ -122,8 +122,8 @@ const ServiceKeyRow = ({
             }}
           >
             {isSet
-              ? t('screens.adminArea.serviceKeyRow.changeKey')
-              : t('screens.adminArea.serviceKeyRow.addKey')}
+              ? t("screens.adminArea.serviceKeyRow.changeKey")
+              : t("screens.adminArea.serviceKeyRow.addKey")}
           </Button>
         </>
       )}
@@ -131,6 +131,6 @@ const ServiceKeyRow = ({
   );
 };
 
-ServiceKeyRow.displayName = 'ServiceKeyRow';
+ServiceKeyRow.displayName = "ServiceKeyRow";
 
 export { ServiceKeyRow };

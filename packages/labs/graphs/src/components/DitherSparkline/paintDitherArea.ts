@@ -1,4 +1,4 @@
-import { BAYER } from './BAYER';
+import { BAYER } from "./BAYER";
 
 const DENSEST = 0.6;
 

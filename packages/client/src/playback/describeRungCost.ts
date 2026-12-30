@@ -1,4 +1,4 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 const KBPS_IN_MBPS = 1000;
 
@@ -40,11 +40,11 @@ const describeRungCost = ({
     maxBitrateKbps >= KBPS_IN_MBPS
       ? t(
           isCeiling
-            ? 'client.playback.describeRungCost.upToMbps'
-            : 'client.playback.describeRungCost.valueMbps',
+            ? "client.playback.describeRungCost.upToMbps"
+            : "client.playback.describeRungCost.valueMbps",
           { value: (maxBitrateKbps / KBPS_IN_MBPS).toFixed(1) },
         )
-      : t(isCeiling ? 'client.playback.describeRungCost.upToKbps' : 'common.valueKbps', {
+      : t(isCeiling ? "client.playback.describeRungCost.upToKbps" : "common.valueKbps", {
           value: maxBitrateKbps.toString(),
         });
 

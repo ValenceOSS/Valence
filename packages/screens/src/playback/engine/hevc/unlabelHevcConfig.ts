@@ -1,6 +1,6 @@
-import { HEVC_SPS } from './HEVC_SPS';
-import { unlabelHevcSps } from './unlabelHevcSps';
-import type { HevcColour } from './readHevcColour';
+import { HEVC_SPS } from "./HEVC_SPS";
+import { unlabelHevcSps } from "./unlabelHevcSps";
+import type { HevcColour } from "./readHevcColour";
 
 const ARRAYS_AT = 22;
 

@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const PREVIEW_QUALITIES = ['low', 'standard', 'high'] as const;
+const PREVIEW_QUALITIES = ["low", "standard", "high"] as const;
 
 const PreviewQualitySchema = z.enum(PREVIEW_QUALITIES);
 

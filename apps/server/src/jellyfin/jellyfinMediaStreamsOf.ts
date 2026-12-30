@@ -1,29 +1,29 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Jellyfin's own field values and kinds, which its apps match on and no person reads */
-import { jellyfinStreamIndexOf } from '@ValenceServer/jellyfin/jellyfinStreamIndexOf';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { JellyfinMediaStream } from '@ValenceServer/jellyfin/JellyfinDtos';
+import { jellyfinStreamIndexOf } from "@ValenceServer/jellyfin/jellyfinStreamIndexOf";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { JellyfinMediaStream } from "@ValenceServer/jellyfin/JellyfinDtos";
 
-const TEXT_FORMATS: ReadonlySet<string> = new Set(['srt', 'webvtt', 'ass', 'ssa']);
+const TEXT_FORMATS: ReadonlySet<string> = new Set(["srt", "webvtt", "ass", "ssa"]);
 
 const RANGE_TYPES: Readonly<Record<string, string>> = {
-  SDR: 'SDR',
-  HDR10: 'HDR10',
-  HDR10Plus: 'HDR10Plus',
-  HLG: 'HLG',
-  DolbyVision: 'DOVI',
+  SDR: "SDR",
+  HDR10: "HDR10",
+  HDR10Plus: "HDR10Plus",
+  HLG: "HLG",
+  DolbyVision: "DOVI",
 };
 
 const SUBTITLE_CODECS: Readonly<Record<string, string>> = {
-  srt: 'subrip',
-  webvtt: 'webvtt',
-  ass: 'ass',
-  ssa: 'ssa',
-  vobsub: 'dvd_subtitle',
-  pgs: 'PGSSUB',
-  dvbsub: 'dvb_subtitle',
+  srt: "subrip",
+  webvtt: "webvtt",
+  ass: "ass",
+  ssa: "ssa",
+  vobsub: "dvd_subtitle",
+  pgs: "PGSSUB",
+  dvbsub: "dvb_subtitle",
 };
 
-const LAYOUTS: Readonly<Record<number, string>> = { 1: 'mono', 2: 'stereo', 6: '5.1', 8: '7.1' };
+const LAYOUTS: Readonly<Record<number, string>> = { 1: "mono", 2: "stereo", 6: "5.1", 8: "7.1" };
 
 /**
  * A stream's name as Jellyfin's apps show it in their track menus: its own title where it has one,
@@ -33,7 +33,7 @@ const LAYOUTS: Readonly<Record<number, string>> = { 1: 'mono', 2: 'stereo', 6: '
  * @returns The name.
  */
 const displayTitleOf = (parts: readonly (string | null | undefined)[]): string =>
-  parts.filter((part) => part !== null && part !== undefined && part !== '').join(' - ');
+  parts.filter((part) => part !== null && part !== undefined && part !== "").join(" - ");
 
 /**
  * Every stream in a file as Jellyfin describes them: the picture, each audio track and each
@@ -43,7 +43,7 @@ const displayTitleOf = (parts: readonly (string | null | undefined)[]): string =
  * @returns Its streams.
  */
 const jellyfinMediaStreamsOf = (item: MediaItem): JellyfinMediaStream[] => {
-  const range = RANGE_TYPES[item.videoRange] ?? 'SDR';
+  const range = RANGE_TYPES[item.videoRange] ?? "SDR";
   const video: JellyfinMediaStream = {
     Codec: item.videoCodec,
     DisplayTitle: displayTitleOf([
@@ -54,13 +54,13 @@ const jellyfinMediaStreamsOf = (item: MediaItem): JellyfinMediaStream[] => {
     IsDefault: true,
     IsForced: false,
     IsExternal: false,
-    Type: 'Video',
+    Type: "Video",
     Index: 0,
     Height: item.height,
     Width: item.width,
     BitRate: item.bitrateKbps * 1000,
     BitDepth: item.videoBitDepth,
-    VideoRange: item.videoRange === 'SDR' ? 'SDR' : 'HDR',
+    VideoRange: item.videoRange === "SDR" ? "SDR" : "HDR",
     VideoRangeType: range,
     IsInterlaced: item.videoIsInterlaced,
     ...(item.videoFrameRate === null || item.videoFrameRate === undefined
@@ -84,7 +84,7 @@ const jellyfinMediaStreamsOf = (item: MediaItem): JellyfinMediaStream[] => {
     IsDefault: stream.isDefault,
     IsForced: false,
     IsExternal: false,
-    Type: 'Audio',
+    Type: "Audio",
     Index: jellyfinStreamIndexOf(stream.index),
     Channels: stream.channels,
     ChannelLayout: LAYOUTS[stream.channels] ?? stream.channels.toString(),
@@ -103,7 +103,7 @@ const jellyfinMediaStreamsOf = (item: MediaItem): JellyfinMediaStream[] => {
     IsDefault: false,
     IsForced: stream.isForced,
     IsExternal: false,
-    Type: 'Subtitle',
+    Type: "Subtitle",
     Index: jellyfinStreamIndexOf(stream.index),
     IsTextSubtitleStream: TEXT_FORMATS.has(stream.format),
     SupportsExternalStream: false,

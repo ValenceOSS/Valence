@@ -1,7 +1,7 @@
-import '@ValenceLabs/core/components/DataTable/data-table.css';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import type { SelectionBarProps } from '@ValenceLabs/core/components/DataTable/DataTable.types';
+import "@ValenceLabs/core/components/DataTable/data-table.css";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import type { SelectionBarProps } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 
 /** What can be done to the ticked rows all at once, standing where the table's own controls stand and at their height, so the rows beneath don't move. */
 const SelectionBar = ({
@@ -13,14 +13,14 @@ const SelectionBar = ({
   onClear,
   countLabel = `${count.toLocaleString()} selected`,
   selectAllLabel = `Select all ${(total ?? 0).toLocaleString()}`,
-  clearLabel = 'Clear',
+  clearLabel = "Clear",
   className,
 }: SelectionBarProps) => (
   <div
     role="toolbar"
     aria-label={countLabel}
     className={cn(
-      'flex min-h-8 flex-1 animate-[v-table-in_0.18s_var(--ease-out)] flex-wrap items-center gap-1.5 ps-1.5 motion-reduce:animate-none motion-reduce:[transition:none]',
+      "flex min-h-8 flex-1 animate-[v-table-in_0.18s_var(--ease-out)] flex-wrap items-center gap-1.5 ps-1.5 motion-reduce:animate-none motion-reduce:[transition:none]",
       className,
     )}
   >
@@ -36,6 +36,6 @@ const SelectionBar = ({
     </Button>
   </div>
 );
-SelectionBar.displayName = 'SelectionBar';
+SelectionBar.displayName = "SelectionBar";
 
 export { SelectionBar };

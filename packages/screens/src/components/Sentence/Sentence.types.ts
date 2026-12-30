@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import type { CountedKey } from '@ValenceI18n/CountedKey';
-import type { StringKey } from '@ValenceI18n/StringKey';
+import type { ReactNode } from "react";
+import type { CountedKey } from "@ValenceI18n/CountedKey";
+import type { StringKey } from "@ValenceI18n/StringKey";
 
 type SentenceProps =
   | {

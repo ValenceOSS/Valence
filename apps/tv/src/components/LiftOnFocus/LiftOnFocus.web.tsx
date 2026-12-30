@@ -1,13 +1,13 @@
-import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { useDrawnElement } from '@ValenceTv/web/useDrawnElement';
-import type { LiftOnFocusProps } from './LiftOnFocus.types';
+import { useEffect } from "react";
+import { StyleSheet, View } from "react-native";
+import { useDrawnElement } from "@ValenceTv/web/useDrawnElement";
+import type { LiftOnFocusProps } from "./LiftOnFocus.types";
 
 const RING_WIDTH = 3;
 
 const RING_GAP = 2;
 
-const RING_COLOUR = '#ffffff';
+const RING_COLOUR = "#ffffff";
 
 /**
  * Marks what the remote is on, for a television's browser. A card gets a white ring around its
@@ -49,13 +49,13 @@ const LiftOnFocus = ({
      */
     const mark = (isHere: boolean) => {
       if (ring !== null) {
-        ring.style.opacity = isHere ? '1' : '0';
+        ring.style.opacity = isHere ? "1" : "0";
 
         return;
       }
 
-      element.style.transform = isHere ? `scale(${scale.toString()})` : '';
-      element.style.zIndex = isHere ? '1' : '';
+      element.style.transform = isHere ? `scale(${scale.toString()})` : "";
+      element.style.zIndex = isHere ? "1" : "";
     };
     const landed = () => {
       mark(true);
@@ -66,19 +66,19 @@ const LiftOnFocus = ({
       }
     };
 
-    element.addEventListener('focusin', landed);
-    element.addEventListener('focusout', left);
+    element.addEventListener("focusin", landed);
+    element.addEventListener("focusout", left);
 
     return () => {
-      element.removeEventListener('focusin', landed);
-      element.removeEventListener('focusout', left);
+      element.removeEventListener("focusin", landed);
+      element.removeEventListener("focusout", left);
     };
   }, [element, ring, scale]);
 
   return (
     <View
       ref={drawn}
-      style={[style, { transformOrigin: isAnchoredLeft ? 'left center' : 'center' }]}
+      style={[style, { transformOrigin: isAnchoredLeft ? "left center" : "center" }]}
     >
       {children}
       {isCard ? (
@@ -95,11 +95,11 @@ const LiftOnFocus = ({
   );
 };
 
-LiftOnFocus.displayName = 'LiftOnFocus';
+LiftOnFocus.displayName = "LiftOnFocus";
 
 const styles = StyleSheet.create({
   ring: {
-    position: 'absolute',
+    position: "absolute",
     top: -RING_GAP,
     left: -RING_GAP,
     right: -RING_GAP,

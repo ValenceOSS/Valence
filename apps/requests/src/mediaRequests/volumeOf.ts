@@ -12,13 +12,13 @@ const EDITION = /\s*\(?(?:[\p{L}\p{N}-]+\s+)?edition\)?\s*$/iu;
  */
 const volumeOf = (title: string): { series: string; volume: number } | null => {
   const found = NUMBERED.exec(title);
-  const series = (found?.[1] ?? '')
-    .replace(EDITION, '')
-    .replace(/[\s,:;.\-–]+$/u, '')
+  const series = (found?.[1] ?? "")
+    .replace(EDITION, "")
+    .replace(/[\s,:;.\-–]+$/u, "")
     .trim();
   const volume = Number(found?.[2]);
 
-  return found === null || series === '' || !Number.isInteger(volume) || volume < 1
+  return found === null || series === "" || !Number.isInteger(volume) || volume < 1
     ? null
     : { series, volume };
 };

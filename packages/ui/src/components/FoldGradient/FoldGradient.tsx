@@ -1,16 +1,16 @@
-import { useMemo, useState } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { useFadingStops } from './useFadingStops';
-import { ShaderMount } from '@paper-design/shaders-react';
-import { canDrawShaders } from '@ValenceUI/canDrawShaders';
-import { cn } from '@ValenceUI/cn';
+import { useMemo, useState } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { useFadingStops } from "./useFadingStops";
+import { ShaderMount } from "@paper-design/shaders-react";
+import { canDrawShaders } from "@ValenceUI/canDrawShaders";
+import { cn } from "@ValenceUI/cn";
 import {
   DEFAULT_FOLD_GRADIENT_BACKGROUND,
   DEFAULT_FOLD_GRADIENT_COLORS,
   DEFAULT_FOLD_GRADIENT_SHADOW,
   fragmentShader,
-} from './foldGradientShader';
-import type { FoldGradientProps } from './FoldGradient.types';
+} from "./foldGradientShader";
+import type { FoldGradientProps } from "./FoldGradient.types";
 
 const FADE_MS = 700;
 
@@ -112,11 +112,11 @@ const FoldGradient = ({
       speed={speed}
       maxPixelCount={pixelBudget}
       minPixelRatio={1}
-      className={cn('block h-full w-full', className)}
+      className={cn("block h-full w-full", className)}
     />
   );
 };
 
-FoldGradient.displayName = 'FoldGradient';
+FoldGradient.displayName = "FoldGradient";
 
 export { FoldGradient };

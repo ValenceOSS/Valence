@@ -5,7 +5,7 @@
  * @returns How many items share the first item's line, at least one.
  */
 const perRowOf = (container: HTMLElement | null): number => {
-  const items = container?.querySelectorAll<HTMLElement>('[data-entry]') ?? [];
+  const items = container?.querySelectorAll<HTMLElement>("[data-entry]") ?? [];
   const first = items[0]?.offsetTop;
   let count = 0;
 

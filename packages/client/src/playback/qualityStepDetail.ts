@@ -1,6 +1,6 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
-const NO_SMALLER = t('client.playback.qualityStepDetail.noSmallerThanTheOriginal');
+const NO_SMALLER = t("client.playback.qualityStepDetail.noSmallerThanTheOriginal");
 
 type QualityStepDetailOptions = {
   cost: string | undefined;
@@ -21,7 +21,7 @@ const qualityStepDetail = ({ cost, isNoSmaller }: QualityStepDetailOptions): str
 
   return cost === undefined
     ? NO_SMALLER
-    : t('client.playback.qualityStepDetail.costNoSmallerThanTheOriginal', { cost });
+    : t("client.playback.qualityStepDetail.costNoSmallerThanTheOriginal", { cost });
 };
 
 export type { QualityStepDetailOptions };

@@ -1,8 +1,8 @@
-import { bodyLimit } from 'hono/body-limit';
-import { bodyOf } from '@ValenceI18n/bodyOf';
-import { describePictureFault } from '@ValenceServer/profiles/describePictureFault';
-import { FACE_LIMITS } from '@ValenceServer/profiles/whatIsWrongWithThePicture';
-import type { PictureLimits } from '@ValenceServer/profiles/whatIsWrongWithThePicture';
+import { bodyLimit } from "hono/body-limit";
+import { bodyOf } from "@ValenceI18n/bodyOf";
+import { describePictureFault } from "@ValenceServer/profiles/describePictureFault";
+import { FACE_LIMITS } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
+import type { PictureLimits } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
 
 /**
  * Builds the guard that turns away a picture too big to keep before it has been read rather than
@@ -18,7 +18,7 @@ import type { PictureLimits } from '@ValenceServer/profiles/whatIsWrongWithThePi
 const tooBigToRead = (limits: PictureLimits = FACE_LIMITS) =>
   bodyLimit({
     maxSize: limits.mostBytes,
-    onError: (context) => context.json(bodyOf(describePictureFault('tooLarge', limits)), 413),
+    onError: (context) => context.json(bodyOf(describePictureFault("tooLarge", limits)), 413),
   });
 
 export { tooBigToRead };

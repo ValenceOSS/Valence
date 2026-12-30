@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { Key as KeyIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { registerPasskey } from '@ValenceClient/session/auth';
-import { t } from '@ValenceI18n/t';
-import { describePasskeyUnavailability } from '@ValenceScreens/passkeys/isPasskeySupported';
-import type { PasskeyOfferProps } from './PasskeyOffer.types';
+import { useState } from "react";
+import { Key as KeyIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { registerPasskey } from "@ValenceClient/session/auth";
+import { t } from "@ValenceI18n/t";
+import { describePasskeyUnavailability } from "@ValenceScreens/passkeys/isPasskeySupported";
+import type { PasskeyOfferProps } from "./PasskeyOffer.types";
 
 /**
  * The offer of a passkey for the account signed in, as something to take or leave: a way to make one
@@ -24,11 +24,11 @@ const PasskeyOffer = ({ onMade, className }: PasskeyOfferProps) => {
   const make = async (): Promise<void> => {
     setIsMaking(true);
 
-    const outcome = await registerPasskey(t('common.thisDevice'));
+    const outcome = await registerPasskey(t("common.thisDevice"));
 
     setIsMaking(false);
 
-    if (outcome.kind === 'registered') {
+    if (outcome.kind === "registered") {
       setHasPasskey(true);
       setWrong(null);
       onMade?.();
@@ -37,28 +37,28 @@ const PasskeyOffer = ({ onMade, className }: PasskeyOfferProps) => {
     }
 
     setWrong(
-      outcome.kind === 'cancelled'
+      outcome.kind === "cancelled"
         ? null
-        : outcome.kind === 'unconfirmed'
-          ? t('screens.householdOnboarding.youSignedInAWhileAgo')
+        : outcome.kind === "unconfirmed"
+          ? t("screens.householdOnboarding.youSignedInAWhileAgo")
           : outcome.reason,
     );
   };
 
   if (noPasskeys !== null) {
-    return <p className={cn('text-sm text-muted', className)}>{noPasskeys}</p>;
+    return <p className={cn("text-sm text-muted", className)}>{noPasskeys}</p>;
   }
 
   if (hasPasskey) {
     return (
-      <p className={cn('text-sm text-text', className)}>
-        {t('screens.householdOnboarding.thatIsSetYouCanSign')}
+      <p className={cn("text-sm text-text", className)}>
+        {t("screens.householdOnboarding.thatIsSetYouCanSign")}
       </p>
     );
   }
 
   return (
-    <div className={cn('flex flex-col gap-2', className)}>
+    <div className={cn("flex flex-col gap-2", className)}>
       <Button
         variant="glass"
         shape="pill"
@@ -70,7 +70,7 @@ const PasskeyOffer = ({ onMade, className }: PasskeyOfferProps) => {
           void make();
         }}
       >
-        {t('common.addAPasskey')}
+        {t("common.addAPasskey")}
       </Button>
 
       {wrong === null ? null : (
@@ -82,6 +82,6 @@ const PasskeyOffer = ({ onMade, className }: PasskeyOfferProps) => {
   );
 };
 
-PasskeyOffer.displayName = 'PasskeyOffer';
+PasskeyOffer.displayName = "PasskeyOffer";
 
 export { PasskeyOffer };

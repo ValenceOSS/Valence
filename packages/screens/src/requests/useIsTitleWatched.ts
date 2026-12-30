@@ -1,9 +1,9 @@
-import { useCallback, useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { byMediaId } from '@ValenceClient/playback/watchProgress';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { isTitleWatched } from '@ValenceClient/requests/isTitleWatched';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
+import { useCallback, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { byMediaId } from "@ValenceClient/playback/watchProgress";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { isTitleWatched } from "@ValenceClient/requests/isTitleWatched";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**
  * Tells whether whoever is watching has seen a catalogue title to the end, from the progress this

@@ -1,6 +1,6 @@
-import { randomUUID } from 'node:crypto';
-import { and, eq, inArray, isNotNull, isNull, like, lt, ne, notExists, or, sql } from 'drizzle-orm';
-import { truth } from '@ValenceDatabase/truth';
+import { randomUUID } from "node:crypto";
+import { and, eq, inArray, isNotNull, isNull, like, lt, ne, notExists, or, sql } from "drizzle-orm";
+import { truth } from "@ValenceDatabase/truth";
 import {
   library,
   mediaItem,
@@ -9,22 +9,22 @@ import {
   musicArtistAlias,
   musicTrack,
   musicTrackArtist,
-} from '#dialect/Schema';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { upsert } from '@ValenceDatabase/upsert';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
-import { isMisreadOf, REPLACEMENT } from './isMisreadOf';
-import { nameKey } from './nameKey';
-import { partsOfCredit } from '@ValenceCore/functions/partsOfCredit';
-import { sortNameFor } from './sortNameFor';
-import { isStillThere } from '@ValenceServer/music/isStillThere';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { MusicStore } from './scanMusicLibrary';
-import type { EnrichingStore } from './web/EnrichingStore';
-import type { AlbumCorrectingStore } from './web/AlbumCorrectingStore';
-import type { ArtistMergingStore } from './ArtistMergingStore';
-import { mergeArtists } from './mergeArtists';
+} from "#dialect/Schema";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { upsert } from "@ValenceDatabase/upsert";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
+import { isMisreadOf, REPLACEMENT } from "./isMisreadOf";
+import { nameKey } from "./nameKey";
+import { partsOfCredit } from "@ValenceCore/functions/partsOfCredit";
+import { sortNameFor } from "./sortNameFor";
+import { isStillThere } from "@ValenceServer/music/isStillThere";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { MusicStore } from "./scanMusicLibrary";
+import type { EnrichingStore } from "./web/EnrichingStore";
+import type { AlbumCorrectingStore } from "./web/AlbumCorrectingStore";
+import type { ArtistMergingStore } from "./ArtistMergingStore";
+import { mergeArtists } from "./mergeArtists";
 
 /**
  * Deletes the albums a scan left with no tracks and the artists left with neither an album nor a
@@ -81,7 +81,7 @@ const misreadArtist = async (
   name: string,
 ): Promise<{ id: string; imagePath: string | null; mbid: string | null } | null> => {
   const isMisread = name.includes(REPLACEMENT);
-  const [longest = ''] = nameKey(name)
+  const [longest = ""] = nameKey(name)
     .split(REPLACEMENT)
     .toSorted((one, other) => other.length - one.length);
 
@@ -142,9 +142,9 @@ const createDatabaseMusicStore = (
   EnrichingStore &
   AlbumCorrectingStore &
   ArtistMergingStore & {
-    setAside: NonNullable<MusicStore['setAside']>;
-    markFound: NonNullable<MusicStore['markFound']>;
-    listMissingSince: NonNullable<MusicStore['listMissingSince']>;
+    setAside: NonNullable<MusicStore["setAside"]>;
+    markFound: NonNullable<MusicStore["markFound"]>;
+    listMissingSince: NonNullable<MusicStore["listMissingSince"]>;
   } => ({
   listStored: (libraryId) =>
     db
@@ -297,7 +297,7 @@ const createDatabaseMusicStore = (
     const [made] = await found();
 
     return {
-      id: made?.id ?? '',
+      id: made?.id ?? "",
       hasImage: made?.imagePath !== null && made?.imagePath !== undefined,
     };
   },
@@ -368,7 +368,7 @@ const createDatabaseMusicStore = (
     const [made] = await found();
 
     return {
-      id: made?.id ?? '',
+      id: made?.id ?? "",
       hasArtwork: made?.artworkPath !== null && made?.artworkPath !== undefined,
       isCorrected: made?.isCorrected === true,
     };
@@ -399,8 +399,8 @@ const createDatabaseMusicStore = (
           libraryId: row.libraryId,
           path: row.path,
           ...described,
-          videoCodec: 'none',
-          videoRange: 'none',
+          videoCodec: "none",
+          videoRange: "none",
           width: 0,
           height: 0,
           audioStreams: [],
@@ -487,13 +487,13 @@ const createDatabaseMusicStore = (
     const lostArtists = new Set<string>();
 
     for (const album of albums) {
-      if (!(await isStillThere(album.path ?? ''))) {
+      if (!(await isStillThere(album.path ?? ""))) {
         lostAlbums.push(album.id);
       }
     }
 
     for (const artist of artists) {
-      if (!(await isStillThere(artist.path ?? ''))) {
+      if (!(await isStillThere(artist.path ?? ""))) {
         lostArtists.add(artist.id);
       }
     }
@@ -698,16 +698,16 @@ const createDatabaseMusicStore = (
 
     return [
       ...albums.flatMap((row) =>
-        row.path === null ? [] : [{ kind: 'album' as const, id: row.id, path: row.path }],
+        row.path === null ? [] : [{ kind: "album" as const, id: row.id, path: row.path }],
       ),
       ...artists.flatMap((row) =>
-        row.path === null ? [] : [{ kind: 'artist' as const, id: row.id, path: row.path }],
+        row.path === null ? [] : [{ kind: "artist" as const, id: row.id, path: row.path }],
       ),
     ];
   },
 
   forgetPicture: async (kind, id) => {
-    if (kind === 'album') {
+    if (kind === "album") {
       await db
         .update(musicAlbum)
         .set({ artworkPath: null, lookedUpAt: null })

@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { sendToServer } from './sendToServer';
+import { z } from "zod";
+import { sendToServer } from "./sendToServer";
 
 const QueuedSchema = z.object({ jobId: z.string().nullable() });
 
@@ -15,7 +15,7 @@ const QueuedSchema = z.object({ jobId: z.string().nullable() });
 const readLibraryFilesAgain = (libraryId: string, paths: readonly string[]) =>
   sendToServer(
     `/api/libraries/${encodeURIComponent(libraryId)}/read-again`,
-    { method: 'POST', body: { paths } },
+    { method: "POST", body: { paths } },
     QueuedSchema,
   );
 

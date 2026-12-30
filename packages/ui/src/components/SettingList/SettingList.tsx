@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import type { SettingListProps } from './SettingList.types';
+import { cn } from "@ValenceUI/cn";
+import type { SettingListProps } from "./SettingList.types";
 
 /**
  * Stacks settings with a hairline between them and nothing around them, so a panel of settings
@@ -17,11 +17,11 @@ const SettingList = ({ children, isInset = false, className }: SettingListProps)
   <div
     data-slot="setting-list"
     className={cn(
-      'flex flex-col divide-y divide-[var(--surface-line)]',
-      '[&>[data-marked]]:border-transparent',
+      "flex flex-col divide-y divide-[var(--surface-line)]",
+      "[&>[data-marked]]:border-transparent",
       isInset
-        ? '[&>*]:px-5'
-        : '[&>*:first-child:not([data-marked])]:pt-0 [&>*:last-child:not([data-marked])]:pb-0',
+        ? "[&>*]:px-5"
+        : "[&>*:first-child:not([data-marked])]:pt-0 [&>*:last-child:not([data-marked])]:pb-0",
       className,
     )}
   >
@@ -29,6 +29,6 @@ const SettingList = ({ children, isInset = false, className }: SettingListProps)
   </div>
 );
 
-SettingList.displayName = 'SettingList';
+SettingList.displayName = "SettingList";
 
 export { SettingList };

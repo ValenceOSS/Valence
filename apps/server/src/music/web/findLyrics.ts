@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { MusicWeb } from './createMusicWeb';
+import { z } from "zod";
+import type { MusicWeb } from "./createMusicWeb";
 
 const LyricsSchema = z.object({
   syncedLyrics: z.string().nullable().catch(null),
@@ -42,7 +42,7 @@ const findLyrics = async (web: MusicWeb, song: SongToFind): Promise<string | nul
 
   const words = found.data.syncedLyrics ?? found.data.plainLyrics;
 
-  return words === null || words.trim() === '' ? null : words;
+  return words === null || words.trim() === "" ? null : words;
 };
 
 export type { SongToFind };

@@ -1,8 +1,8 @@
-import { Menu } from '@base-ui/react/menu';
-import { Children, type ReactNode } from 'react';
-import { cn } from '@ValenceLabs/core/functions/cn';
+import { Menu } from "@base-ui/react/menu";
+import { Children, type ReactNode } from "react";
+import { cn } from "@ValenceLabs/core/functions/cn";
 
-const COLUMNS = ['auto-cols-[100%]', 'auto-cols-[50%]', 'auto-cols-[calc(100%/3)]'];
+const COLUMNS = ["auto-cols-[100%]", "auto-cols-[50%]", "auto-cols-[calc(100%/3)]"];
 
 /**
  * A row of tiles across the top of a menu, a face over a name, edge to edge on a band of fine
@@ -22,14 +22,14 @@ const DropdownTiles = ({ label, children }: { label: string; children: ReactNode
     />
     <div
       className={cn(
-        'dd-tiles grid min-w-[17.5rem] snap-x snap-mandatory grid-flow-col overflow-x-auto pt-2 pb-1.5 [scrollbar-width:none]',
-        COLUMNS[Children.count(children) - 1] ?? 'auto-cols-[25%]',
+        "dd-tiles grid min-w-[17.5rem] snap-x snap-mandatory grid-flow-col overflow-x-auto pt-2 pb-1.5 [scrollbar-width:none]",
+        COLUMNS[Children.count(children) - 1] ?? "auto-cols-[25%]",
       )}
     >
       {children}
     </div>
   </Menu.Group>
 );
-DropdownTiles.displayName = 'DropdownTiles';
+DropdownTiles.displayName = "DropdownTiles";
 
 export { DropdownTiles };

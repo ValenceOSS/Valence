@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { BookRow } from '@ValenceScreens/components/BookRow/BookRow';
-import { SeriesDialog } from '@ValenceScreens/components/SeriesDialog/SeriesDialog';
-import type { BookSeries } from '@ValenceClient/books/gatherSeries';
-import type { BookRailProps } from './BookRail.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
+import { SeriesDialog } from "@ValenceScreens/components/SeriesDialog/SeriesDialog";
+import type { BookSeries } from "@ValenceClient/books/gatherSeries";
+import type { BookRailProps } from "./BookRail.types";
+import { t } from "@ValenceI18n/t";
 
 const WAITING = 6;
 
@@ -30,7 +30,7 @@ const BookRail = ({ libraryId, title, onOpen }: BookRailProps) => {
       <Rail title={title} cards="poster">
         <ErrorState
           size="compact"
-          title={t('screens.bookRail.thatShelfCouldNotBeRead')}
+          title={t("screens.bookRail.thatShelfCouldNotBeRead")}
           tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -72,6 +72,6 @@ const BookRail = ({ libraryId, title, onOpen }: BookRailProps) => {
   );
 };
 
-BookRail.displayName = 'BookRail';
+BookRail.displayName = "BookRail";
 
 export { BookRail };

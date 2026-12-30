@@ -1,7 +1,7 @@
-import { useSyncExternalStore } from 'react';
-import { playersReplaced } from '@ValenceClient/players/playersReplaced';
-import { thePhonesAudiobookPlayer } from '@ValenceMobile/books/thePhonesAudiobookPlayer';
-import type { AudiobookPlayer } from '@ValenceClient/books/createAudiobookPlayer';
+import { useSyncExternalStore } from "react";
+import { playersReplaced } from "@ValenceClient/players/playersReplaced";
+import { thePhonesAudiobookPlayer } from "@ValenceMobile/books/thePhonesAudiobookPlayer";
+import type { AudiobookPlayer } from "@ValenceClient/books/createAudiobookPlayer";
 
 /**
  * The phone's audiobook player, read so that a screen drawing it is drawn again with the next one

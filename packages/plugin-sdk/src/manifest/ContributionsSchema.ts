@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { IconNameSchema } from '@ValenceSDK/surface/IconNameSchema';
-import { PluginThemeSchema } from '@ValenceSDK/theme/PluginThemeSchema';
-import { EVENT_TOPICS } from './EVENT_TOPICS';
-import { LocalIdSchema } from './LocalIdSchema';
-import { RouteSignInSchema } from './RouteSignInSchema';
-import { PANEL_PLACES } from './PANEL_PLACES';
+import { z } from "zod";
+import { IconNameSchema } from "@ValenceSDK/surface/IconNameSchema";
+import { PluginThemeSchema } from "@ValenceSDK/theme/PluginThemeSchema";
+import { EVENT_TOPICS } from "./EVENT_TOPICS";
+import { LocalIdSchema } from "./LocalIdSchema";
+import { RouteSignInSchema } from "./RouteSignInSchema";
+import { PANEL_PLACES } from "./PANEL_PLACES";
 
 const ContributionsSchema = z.object({
   pages: z
@@ -12,7 +12,7 @@ const ContributionsSchema = z.object({
       z.object({
         id: LocalIdSchema,
         title: z.string().min(1).max(40),
-        placement: z.enum(['account', 'admin']),
+        placement: z.enum(["account", "admin"]),
         icon: IconNameSchema.optional(),
         requires: LocalIdSchema.optional(),
       }),
@@ -55,7 +55,7 @@ const ContributionsSchema = z.object({
       z.object({
         id: LocalIdSchema,
         title: z.string().min(1).max(60),
-        protocol: z.enum(['torrent', 'usenet', 'soulseek']),
+        protocol: z.enum(["torrent", "usenet", "soulseek"]),
       }),
     )
     .max(4)
@@ -66,7 +66,7 @@ const ContributionsSchema = z.object({
         id: LocalIdSchema,
         title: z.string().min(1).max(60),
         kinds: z
-          .array(z.enum(['film']))
+          .array(z.enum(["film"]))
           .min(1)
           .max(1),
       }),
@@ -87,7 +87,7 @@ const ContributionsSchema = z.object({
         id: LocalIdSchema,
         title: z.string().min(1).max(60),
         methods: z
-          .array(z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']))
+          .array(z.enum(["GET", "POST", "PUT", "PATCH", "DELETE"]))
           .min(1)
           .max(5),
         signIn: z.array(RouteSignInSchema).min(1).max(4),

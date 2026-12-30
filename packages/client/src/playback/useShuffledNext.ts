@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { randomEpisode } from '@ValenceCore/functions/randomEpisode';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { useEffect, useState } from "react";
+import { randomEpisode } from "@ValenceCore/functions/randomEpisode";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 type Shuffled = { played: readonly string[]; after: string | null; next: MediaSummary | null };
 

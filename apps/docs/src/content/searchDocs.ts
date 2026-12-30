@@ -42,8 +42,8 @@ const searchDocs = (entries: readonly SearchEntry[], query: string): readonly Se
         return [];
       }
 
-      const phrase = text.indexOf(words.join(' '));
-      const first = text.indexOf(words.find((word) => text.includes(word)) ?? '');
+      const phrase = text.indexOf(words.join(" "));
+      const first = text.indexOf(words.find((word) => text.includes(word)) ?? "");
       const at = Math.max(phrase === -1 ? first : phrase, 0);
       const score =
         words.filter((word) => title.includes(word)).length * 10 + (phrase === -1 ? 0 : 5) + 1;

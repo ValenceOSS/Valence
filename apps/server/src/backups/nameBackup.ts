@@ -1,4 +1,4 @@
-import { SNAPSHOT_SUFFIX } from '#dialect/SNAPSHOT_SUFFIX';
+import { SNAPSHOT_SUFFIX } from "#dialect/SNAPSHOT_SUFFIX";
 
 /**
  * Names a backup taken outside an upgrade, in the same shape as the snapshots taken before one, so
@@ -8,7 +8,7 @@ import { SNAPSHOT_SUFFIX } from '#dialect/SNAPSHOT_SUFFIX';
  * @param kind - Whether somebody asked for it or the schedule did.
  * @returns The file name.
  */
-const nameBackup = (at: Date, kind: 'byHand' | 'onSchedule'): string =>
-  `valence-${at.toISOString().replace(/[:.]/g, '-')}-${kind === 'byHand' ? 'by-hand' : 'on-schedule'}${SNAPSHOT_SUFFIX}`;
+const nameBackup = (at: Date, kind: "byHand" | "onSchedule"): string =>
+  `valence-${at.toISOString().replace(/[:.]/g, "-")}-${kind === "byHand" ? "by-hand" : "on-schedule"}${SNAPSHOT_SUFFIX}`;
 
 export { nameBackup };

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
-const WATCHING = 'data-valence-watching';
+const WATCHING = "data-valence-watching";
 
 /**
  * Whether a film is playing across the whole window, which is what the player marks the document

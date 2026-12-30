@@ -1,23 +1,23 @@
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { AreaChart } from '@ValenceLabs/graphs/components/AreaChart/AreaChart';
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { AreaChart } from "@ValenceLabs/graphs/components/AreaChart/AreaChart";
 
 const DAYS = [
-  '1 Dec',
-  '2 Dec',
-  '3 Dec',
-  '4 Dec',
-  '5 Dec',
-  '6 Dec',
-  '7 Dec',
-  '8 Dec',
-  '9 Dec',
-  '10 Dec',
-  '11 Dec',
-  '12 Dec',
-  '13 Dec',
-  '14 Dec',
+  "1 Dec",
+  "2 Dec",
+  "3 Dec",
+  "4 Dec",
+  "5 Dec",
+  "6 Dec",
+  "7 Dec",
+  "8 Dec",
+  "9 Dec",
+  "10 Dec",
+  "11 Dec",
+  "12 Dec",
+  "13 Dec",
+  "14 Dec",
 ];
 
 const PLAYS = [42, 51, 47, 63, 58, 72, 94, 88, 61, 57, 66, 79, 101, 96].map((value, at) => ({
@@ -53,6 +53,6 @@ const AreaChartPage = () => (
     </Section>
   </>
 );
-AreaChartPage.displayName = 'AreaChartPage';
+AreaChartPage.displayName = "AreaChartPage";
 
 export { AreaChartPage };

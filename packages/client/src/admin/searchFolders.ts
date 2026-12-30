@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { FolderSearchSchema } from '@ValenceContracts/schemas/Folder';
-import type { FolderSearch } from '@ValenceContracts/schemas/Folder';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { FolderSearchSchema } from "@ValenceContracts/schemas/Folder";
+import type { FolderSearch } from "@ValenceContracts/schemas/Folder";
 
 /**
  * Finds folders on the machine running Valence whose names hold some words, a few levels below a

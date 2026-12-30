@@ -1,20 +1,20 @@
-import { MoreHorizontal as MoreHorizontalIcon } from '@keyline-icons/react';
-import { Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useRailCardClose } from '@ValenceLabs/core/components/RailCard/useRailCardClose';
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { showSlug } from '@ValenceCore/functions/showSlug';
-import { MediaFacts } from '@ValenceScreens/components/MediaFacts/MediaFacts';
-import { PlayWithRestart } from '@ValenceScreens/components/PlayWithRestart/PlayWithRestart';
-import { TitleBadges } from '@ValenceScreens/components/TitleBadges/TitleBadges';
-import { t } from '@ValenceI18n/t';
-import type { RailCardDetailsProps } from './RailCardDetails.types';
+import { MoreHorizontal as MoreHorizontalIcon } from "@keyline-icons/react";
+import { Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useRailCardClose } from "@ValenceLabs/core/components/RailCard/useRailCardClose";
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { showSlug } from "@ValenceCore/functions/showSlug";
+import { MediaFacts } from "@ValenceScreens/components/MediaFacts/MediaFacts";
+import { PlayWithRestart } from "@ValenceScreens/components/PlayWithRestart/PlayWithRestart";
+import { TitleBadges } from "@ValenceScreens/components/TitleBadges/TitleBadges";
+import { t } from "@ValenceI18n/t";
+import type { RailCardDetailsProps } from "./RailCardDetails.types";
 
 const GENRE_LIMIT = 3;
 
@@ -45,10 +45,10 @@ const RailCardDetails = ({
   onOpenShow,
 }: RailCardDetailsProps) => {
   const close = useRailCardClose();
-  const named = media.seriesId ?? showSlug(media.seriesTitle ?? '');
+  const named = media.seriesId ?? showSlug(media.seriesTitle ?? "");
   const asked = useQuery({ ...libraryQueries.detail(media.id), enabled: !isSeries });
   const asking = useQuery({
-    ...libraryQueries.show(media.libraryId, named === '' ? null : named),
+    ...libraryQueries.show(media.libraryId, named === "" ? null : named),
     enabled: isSeries,
   });
   const detail = isSeries ? null : (asked.data ?? null);
@@ -59,7 +59,7 @@ const RailCardDetails = ({
     rated === null ||
     rated.certification === null ||
     rated.certification === undefined ||
-    rated.certification === '' ||
+    rated.certification === "" ||
     rated.certificationRegion === null ||
     rated.certificationRegion === undefined
       ? null
@@ -76,16 +76,16 @@ const RailCardDetails = ({
     ? show === null
       ? null
       : [
-          show.seasonCount === 1 ? null : t('common.count.seasons', { count: show.seasonCount }),
-          t('common.count.episodes', { count: show.episodeCount }),
+          show.seasonCount === 1 ? null : t("common.count.seasons", { count: show.seasonCount }),
+          t("common.count.episodes", { count: show.episodeCount }),
           unwatchedCount === undefined || (unwatchedCount === 0 && !isSeenThrough)
             ? null
             : unwatchedCount === 0
-              ? t('screens.railCard.allWatched')
-              : t('screens.railCard.episodesLeft', { count: unwatchedCount }),
+              ? t("screens.railCard.allWatched")
+              : t("screens.railCard.episodesLeft", { count: unwatchedCount }),
         ]
           .filter((part) => part !== null)
-          .join(' · ')
+          .join(" · ")
     : media.seriesTitle === null || media.seriesTitle === undefined
       ? null
       : media.title;
@@ -105,7 +105,7 @@ const RailCardDetails = ({
           variant="plain"
           morph={false}
           tooltip={false}
-          aria-label={t('screens.railCard.aboutSeriesTitle', { seriesTitle: media.seriesTitle })}
+          aria-label={t("screens.railCard.aboutSeriesTitle", { seriesTitle: media.seriesTitle })}
           onClick={(event) => {
             event.stopPropagation();
             onOpenShow(media);
@@ -135,7 +135,7 @@ const RailCardDetails = ({
 
         {isSeries ? null : <TitleBadges detail={detail} />}
 
-        {told === null || told === '' ? null : (
+        {told === null || told === "" ? null : (
           <span className="line-clamp-3 min-h-0 shrink overflow-hidden text-xs leading-relaxed text-muted">
             {told}
           </span>
@@ -164,8 +164,8 @@ const RailCardDetails = ({
                       variant="plain"
                       morph={false}
                       icon={MoreHorizontalIcon}
-                      label={t('screens.railCard.moreToDoWithTitle', { title: media.title })}
-                      className={cn(shape, '[--h:40px]')}
+                      label={t("screens.railCard.moreToDoWithTitle", { title: media.title })}
+                      className={cn(shape, "[--h:40px]")}
                     >
                       <ButtonMenu>
                         {extras.map((extra) => (
@@ -189,7 +189,7 @@ const RailCardDetails = ({
                         morph={false}
                         icon={extra.icon}
                         label={extra.label}
-                        className={cn(shape, '[--h:40px]')}
+                        className={cn(shape, "[--h:40px]")}
                         onClick={(event) => {
                           event.stopPropagation();
                           choose(extra);
@@ -213,15 +213,15 @@ const RailCardDetails = ({
             className="[--h:40px]"
             {...(resumeSeconds === undefined || shownFraction === undefined
               ? {}
-              : { progress: shownFraction * 100, progressLabel: t('common.watched') })}
+              : { progress: shownFraction * 100, progressLabel: t("common.watched") })}
             onClick={(event) => {
               event.stopPropagation();
               onPlay(media, resumeSeconds ?? 0);
             }}
           >
             {resumeSeconds === undefined
-              ? t('common.play')
-              : t('screens.railCard.resumeFromResumeSeconds', {
+              ? t("common.play")
+              : t("screens.railCard.resumeFromResumeSeconds", {
                   resumeSeconds: formatDuration(resumeSeconds),
                 })}
           </Button>
@@ -231,6 +231,6 @@ const RailCardDetails = ({
   );
 };
 
-RailCardDetails.displayName = 'RailCardDetails';
+RailCardDetails.displayName = "RailCardDetails";
 
 export { RailCardDetails };

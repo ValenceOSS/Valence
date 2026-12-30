@@ -9,7 +9,7 @@ type RichTextInputProps = {
   disabled?: boolean | undefined;
   readOnly?: boolean | undefined;
   className?: string | undefined;
-  'aria-label'?: string;
+  "aria-label"?: string;
 };
 
 export type { RichTextInputProps };

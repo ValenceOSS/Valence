@@ -1,4 +1,4 @@
-import type { ArrApp, ArrAppKind } from '@ValenceContracts/schemas/ArrApp';
+import type { ArrApp, ArrAppKind } from "@ValenceContracts/schemas/ArrApp";
 
 type ArrAppForm = {
   kind: ArrAppKind;
@@ -11,10 +11,10 @@ type ArrAppForm = {
 };
 
 const USUAL_ADDRESSES: Readonly<Record<ArrAppKind, string>> = {
-  radarr: 'http://radarr:7878',
-  sonarr: 'http://sonarr:8989',
-  lidarr: 'http://lidarr:8686',
-  prowlarr: 'http://prowlarr:9696',
+  radarr: "http://radarr:7878",
+  sonarr: "http://sonarr:8989",
+  lidarr: "http://lidarr:8686",
+  prowlarr: "http://prowlarr:9696",
 };
 
 /**
@@ -31,19 +31,19 @@ const arrAppFormFor = (
 ): ArrAppForm =>
   app === null
     ? {
-        kind: 'radarr',
+        kind: "radarr",
         name: names.radarr,
         url: USUAL_ADDRESSES.radarr,
-        apiKey: '',
-        remotePath: '',
-        localPath: '',
+        apiKey: "",
+        remotePath: "",
+        localPath: "",
         isEnabled: true,
       }
     : {
         kind: app.kind,
         name: app.name,
         url: app.url,
-        apiKey: '',
+        apiKey: "",
         remotePath: app.remotePath,
         localPath: app.localPath,
         isEnabled: app.isEnabled,
@@ -62,9 +62,9 @@ const choosingArrKind = (
   form: ArrAppForm,
   kind: ArrAppKind,
   names: Readonly<Record<ArrAppKind, string>>,
-): Pick<ArrAppForm, 'kind' | 'name' | 'url'> => {
+): Pick<ArrAppForm, "kind" | "name" | "url"> => {
   const isUntouched = (value: string, known: readonly string[]) =>
-    value.trim() === '' || known.includes(value.trim());
+    value.trim() === "" || known.includes(value.trim());
 
   return {
     kind,

@@ -1,13 +1,13 @@
-import { useEffect, useRef } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
+import { useEffect, useRef } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
 import {
   letterArrival,
   revealTransition,
   revealVariants,
   staggerVariants,
-} from '@ValenceUI/animations/reveal';
-import { cn } from '@ValenceUI/cn';
-import type { SetupStepFrameProps } from './SetupStepFrame.types';
+} from "@ValenceUI/animations/reveal";
+import { cn } from "@ValenceUI/cn";
+import type { SetupStepFrameProps } from "./SetupStepFrame.types";
 
 const WORD_STEP = 0.035;
 
@@ -53,7 +53,7 @@ const SetupStepFrame = ({
       variants={staggerVariants}
       initial="hidden"
       animate="shown"
-      className={cn('flex w-full flex-col gap-9', isWide ? 'max-w-4xl' : 'max-w-2xl')}
+      className={cn("flex w-full flex-col gap-9", isWide ? "max-w-4xl" : "max-w-2xl")}
     >
       <header className="flex flex-col gap-4">
         <h1
@@ -62,9 +62,9 @@ const SetupStepFrame = ({
           className="text-[clamp(2rem,4.4vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-text outline-none"
         >
           <span className="sr-only">{title}</span>
-          {title.split(' ').map((word, at) => (
+          {title.split(" ").map((word, at) => (
             <span key={`${word}-${at.toString()}`} aria-hidden>
-              {at === 0 ? null : ' '}
+              {at === 0 ? null : " "}
               <motion.span
                 className="inline-block"
                 {...letterArrival(WORDS_LEAD + at * WORD_STEP, isStill)}
@@ -90,8 +90,8 @@ const SetupStepFrame = ({
         <motion.footer
           {...part}
           className={cn(
-            'flex items-center gap-3 pt-1',
-            back === undefined ? 'justify-start' : 'justify-between',
+            "flex items-center gap-3 pt-1",
+            back === undefined ? "justify-start" : "justify-between",
           )}
         >
           {back === undefined ? null : <span className="-ms-3 flex">{back}</span>}
@@ -104,6 +104,6 @@ const SetupStepFrame = ({
   );
 };
 
-SetupStepFrame.displayName = 'SetupStepFrame';
+SetupStepFrame.displayName = "SetupStepFrame";
 
 export { SetupStepFrame };

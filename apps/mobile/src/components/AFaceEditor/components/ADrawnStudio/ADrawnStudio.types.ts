@@ -1,4 +1,4 @@
-import type { AVATAR_STYLES, ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
+import type { AVATAR_STYLES, ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
 
 type ADrawnStudioProps = {
   style: (typeof AVATAR_STYLES)[number];

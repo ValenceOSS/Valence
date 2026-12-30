@@ -1,31 +1,31 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { ArtworkChooser } from './ArtworkChooser';
-import type { ReactNode } from 'react';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ArtworkChooser } from "./ArtworkChooser";
+import type { ReactNode } from "react";
 
-Object.defineProperty(URL, 'createObjectURL', {
+Object.defineProperty(URL, "createObjectURL", {
   configurable: true,
-  value: () => 'blob:chosen',
+  value: () => "blob:chosen",
 });
-Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: () => undefined });
+Object.defineProperty(URL, "revokeObjectURL", { configurable: true, value: () => undefined });
 
 const fetchArtworkChoicesMock = vi.hoisted(() => vi.fn());
 const chooseArtworkMock = vi.hoisted(() => vi.fn());
 const bumpMock = vi.hoisted(() => vi.fn());
 const uploadArtworkMock = vi.hoisted(() => vi.fn());
 
-vi.mock('@ValenceClient/library/fetchArtworkChoices', () => ({
+vi.mock("@ValenceClient/library/fetchArtworkChoices", () => ({
   fetchArtworkChoices: fetchArtworkChoicesMock,
 }));
-vi.mock('@ValenceClient/library/chooseArtwork', () => ({ chooseArtwork: chooseArtworkMock }));
-vi.mock('@ValenceClient/library/uploadArtwork', () => ({ uploadArtwork: uploadArtworkMock }));
-vi.mock('@ValenceClient/library/artworkRevisions', () => ({
+vi.mock("@ValenceClient/library/chooseArtwork", () => ({ chooseArtwork: chooseArtworkMock }));
+vi.mock("@ValenceClient/library/uploadArtwork", () => ({ uploadArtwork: uploadArtworkMock }));
+vi.mock("@ValenceClient/library/artworkRevisions", () => ({
   artworkRevisions: { bump: bumpMock, of: () => 0 },
 }));
 
-const BASE = 'https://image.tmdb.org/t/p';
+const BASE = "https://image.tmdb.org/t/p";
 
 const option = (path: string, language: string | null) => ({
   url: `${BASE}/original${path}`,
@@ -37,22 +37,22 @@ const option = (path: string, language: string | null) => ({
 });
 
 const CHOICES = {
-  kind: 'tv',
+  kind: "tv",
   options: {
-    poster: [option('/en.jpg', 'en'), option('/ja.jpg', 'ja')],
+    poster: [option("/en.jpg", "en"), option("/ja.jpg", "ja")],
     backdrop: [],
-    logo: [option('/logo.png', null)],
+    logo: [option("/logo.png", null)],
   },
-  onDisk: [{ url: 'valence-disk:cG9zdGVyLmpwZw', name: 'poster.jpg' }],
+  onDisk: [{ url: "valence-disk:cG9zdGVyLmpwZw", name: "poster.jpg" }],
   chosen: { poster: `${BASE}/original/ja.jpg`, backdrop: null, logo: null },
   defaults: { poster: `${BASE}/w342/own.jpg`, backdrop: null, logo: null },
 };
 
 const SUBJECT = {
-  mediaId: 'ep-1',
-  name: 'A show',
+  mediaId: "ep-1",
+  name: "A show",
   isSeries: true,
-  mediaIds: ['ep-1', 'ep-2'],
+  mediaIds: ["ep-1", "ep-2"],
 };
 
 const inAQueryClient = (element: ReactNode) =>
@@ -71,167 +71,167 @@ beforeEach(() => {
   uploadArtworkMock.mockReset().mockResolvedValue({ jobId: null });
 });
 
-describe('ArtworkChooser', () => {
-  it('offers the catalogue’s posters, with the one chosen marked', async () => {
+describe("ArtworkChooser", () => {
+  it("offers the catalogue’s posters, with the one chosen marked", async () => {
     inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={vi.fn()} />);
 
     expect(
-      await screen.findByRole('button', { name: 'Use poster 1, English' }),
+      await screen.findByRole("button", { name: "Use poster 1, English" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Use poster 2, Japanese' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
+    expect(screen.getByRole("button", { name: "Use poster 2, Japanese" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
     );
-    expect(screen.getByRole('button', { name: 'Use the default poster' })).not.toHaveAttribute(
-      'aria-pressed',
+    expect(screen.getByRole("button", { name: "Use the default poster" })).not.toHaveAttribute(
+      "aria-pressed",
     );
   });
 
-  it('shows the picture the catalogue picks on the tile that goes back to it', async () => {
+  it("shows the picture the catalogue picks on the tile that goes back to it", async () => {
     inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={vi.fn()} />);
 
-    const own = await screen.findByRole('button', { name: 'Use the default poster' });
+    const own = await screen.findByRole("button", { name: "Use the default poster" });
 
-    expect(own.querySelector('img')).toHaveAttribute('src', `${BASE}/w342/own.jpg`);
-    expect(own).toHaveTextContent('Catalogue default');
+    expect(own.querySelector("img")).toHaveAttribute("src", `${BASE}/w342/own.jpg`);
+    expect(own).toHaveTextContent("Catalogue default");
   });
 
-  it('chooses a picture for every episode and asks for it anew', async () => {
+  it("chooses a picture for every episode and asks for it anew", async () => {
     const onChanged = vi.fn();
 
     inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={onChanged} />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Use poster 1, English' }));
+    await userEvent.click(await screen.findByRole("button", { name: "Use poster 1, English" }));
 
     await waitFor(() => {
       expect(onChanged).toHaveBeenCalledWith(null);
     });
     expect(chooseArtworkMock).toHaveBeenCalledWith(
-      'ep-1',
-      'poster',
+      "ep-1",
+      "poster",
       `${BASE}/original/en.jpg`,
       undefined,
     );
-    expect(bumpMock).toHaveBeenCalledWith(['ep-1', 'ep-1', 'ep-2']);
+    expect(bumpMock).toHaveBeenCalledWith(["ep-1", "ep-1", "ep-2"]);
   });
 
-  it('goes back to the catalogue’s pick', async () => {
+  it("goes back to the catalogue’s pick", async () => {
     inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={vi.fn()} />);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Use the default poster' }));
+    await userEvent.click(await screen.findByRole("button", { name: "Use the default poster" }));
 
     await waitFor(() => {
-      expect(chooseArtworkMock).toHaveBeenCalledWith('ep-1', 'poster', null, undefined);
+      expect(chooseArtworkMock).toHaveBeenCalledWith("ep-1", "poster", null, undefined);
     });
   });
 
-  it('shows the logos when asked, labelled by whether they carry lettering', async () => {
+  it("shows the logos when asked, labelled by whether they carry lettering", async () => {
     inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={vi.fn()} />);
 
-    await screen.findByRole('button', { name: 'Use poster 1, English' });
-    await userEvent.click(screen.getByRole('button', { name: 'Logo' }));
+    await screen.findByRole("button", { name: "Use poster 1, English" });
+    await userEvent.click(screen.getByRole("button", { name: "Logo" }));
 
-    expect(screen.getByRole('button', { name: 'Use logo 1, No text' })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Use logo 1, No text" })).toBeInTheDocument();
   });
 
-  it('says there is nothing of a kind, rather than showing an empty grid', async () => {
+  it("says there is nothing of a kind, rather than showing an empty grid", async () => {
     inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={vi.fn()} />);
 
-    await screen.findByRole('button', { name: 'Use poster 1, English' });
-    await userEvent.click(screen.getByRole('button', { name: 'Backdrop' }));
+    await screen.findByRole("button", { name: "Use poster 1, English" });
+    await userEvent.click(screen.getByRole("button", { name: "Backdrop" }));
 
-    expect(screen.getByText('No backdrops are available for this title.')).toBeInTheDocument();
+    expect(screen.getByText("No backdrops are available for this title.")).toBeInTheDocument();
   });
 
-  it('passes on why nothing could be offered', async () => {
+  it("passes on why nothing could be offered", async () => {
     fetchArtworkChoicesMock.mockResolvedValue({
-      problem: 'This isn’t matched to the catalogue yet. Fix the match first.',
+      problem: "This isn’t matched to the catalogue yet. Fix the match first.",
     });
 
     inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={vi.fn()} />);
 
     expect(
-      await screen.findByText('This isn’t matched to the catalogue yet. Fix the match first.'),
+      await screen.findByText("This isn’t matched to the catalogue yet. Fix the match first."),
     ).toBeInTheDocument();
   });
-  it('says which picture is in use, and goes back to the catalogue’s pick in one press', async () => {
+  it("says which picture is in use, and goes back to the catalogue’s pick in one press", async () => {
     inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={vi.fn()} />);
 
-    expect(await screen.findByText('In use: one chosen from the catalogue')).toBeInTheDocument();
+    expect(await screen.findByText("In use: one chosen from the catalogue")).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: 'Go back to the catalogue’s pick' }));
+    await userEvent.click(screen.getByRole("button", { name: "Go back to the catalogue’s pick" }));
 
     await waitFor(() => {
-      expect(chooseArtworkMock).toHaveBeenCalledWith('ep-1', 'poster', null, undefined);
+      expect(chooseArtworkMock).toHaveBeenCalledWith("ep-1", "poster", null, undefined);
     });
   });
 
-  it('shows the picture in use beside the catalogue’s pick', async () => {
+  it("shows the picture in use beside the catalogue’s pick", async () => {
     inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={vi.fn()} />);
 
-    const inUse = await screen.findByRole('button', {
-      name: 'In use: one chosen from the catalogue',
+    const inUse = await screen.findByRole("button", {
+      name: "In use: one chosen from the catalogue",
     });
 
-    expect(inUse.querySelector('img')).toHaveAttribute('src', `${BASE}/w342/ja.jpg`);
+    expect(inUse.querySelector("img")).toHaveAttribute("src", `${BASE}/w342/ja.jpg`);
   });
 
-  it('offers the pictures beside the title’s files, drawn through the server', async () => {
+  it("offers the pictures beside the title’s files, drawn through the server", async () => {
     inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={vi.fn()} />);
 
-    const onDisk = await screen.findByRole('button', { name: 'Use poster.jpg from the disk' });
+    const onDisk = await screen.findByRole("button", { name: "Use poster.jpg from the disk" });
 
-    expect(onDisk.querySelector('img')).toHaveAttribute(
-      'src',
-      '/api/media/ep-1/artwork/picture?url=valence-disk%3AcG9zdGVyLmpwZw',
+    expect(onDisk.querySelector("img")).toHaveAttribute(
+      "src",
+      "/api/media/ep-1/artwork/picture?url=valence-disk%3AcG9zdGVyLmpwZw",
     );
 
     await userEvent.click(onDisk);
 
     await waitFor(() => {
       expect(chooseArtworkMock).toHaveBeenCalledWith(
-        'ep-1',
-        'poster',
-        'valence-disk:cG9zdGVyLmpwZw',
+        "ep-1",
+        "poster",
+        "valence-disk:cG9zdGVyLmpwZw",
         undefined,
       );
     });
   });
 
-  it('shows each picture’s size and votes, and puts the ones with no lettering first when asked', async () => {
+  it("shows each picture’s size and votes, and puts the ones with no lettering first when asked", async () => {
     inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={vi.fn()} />);
 
-    expect((await screen.findAllByText('1000 × 1500 · 2 votes')).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText("1000 × 1500 · 2 votes")).length).toBeGreaterThan(0);
   });
 
-  it('says which pictures come from fanart.tv', async () => {
+  it("says which pictures come from fanart.tv", async () => {
     fetchArtworkChoicesMock.mockResolvedValue({
       ...CHOICES,
       options: {
         ...CHOICES.options,
-        poster: [{ ...option('/fan.jpg', null), source: 'fanart' }],
+        poster: [{ ...option("/fan.jpg", null), source: "fanart" }],
       },
     });
     inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={vi.fn()} />);
 
-    expect(await screen.findByText('1000 × 1500 · From fanart.tv')).toBeInTheDocument();
+    expect(await screen.findByText("1000 × 1500 · From fanart.tv")).toBeInTheDocument();
   });
 
-  it('uploads a picture for the kind shown and uses it', async () => {
+  it("uploads a picture for the kind shown and uses it", async () => {
     const onChanged = vi.fn();
-    const picture = new File(['x'], 'mine.png', { type: 'image/png' });
+    const picture = new File(["x"], "mine.png", { type: "image/png" });
 
     inAQueryClient(<ArtworkChooser subject={SUBJECT} onChanged={onChanged} />);
 
-    await screen.findByRole('button', { name: 'Use poster 1, English' });
-    await userEvent.click(screen.getByRole('button', { name: 'Backdrop' }));
+    await screen.findByRole("button", { name: "Use poster 1, English" });
+    await userEvent.click(screen.getByRole("button", { name: "Backdrop" }));
     await userEvent.upload(await screen.findByLabelText(/Upload from this computer/u), picture);
-    await userEvent.click(await screen.findByRole('button', { name: 'Use this picture' }));
+    await userEvent.click(await screen.findByRole("button", { name: "Use this picture" }));
 
     await waitFor(() => {
       expect(onChanged).toHaveBeenCalledWith(null);
     });
-    expect(uploadArtworkMock).toHaveBeenCalledWith('ep-1', 'backdrop', picture, {
+    expect(uploadArtworkMock).toHaveBeenCalledWith("ep-1", "backdrop", picture, {
       zoom: 1,
       x: 0,
       y: 0,

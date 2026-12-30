@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createVideoDevices } from '@ValenceServer/video/createVideoDevices';
-import type { VideoNowWatching } from '@ValenceContracts/schemas/VideoRemote';
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
-import type { PresenceEntry } from '@ValenceServer/presence/PresenceService';
+import { describe, expect, it, vi } from "vitest";
+import { createVideoDevices } from "@ValenceServer/video/createVideoDevices";
+import type { VideoNowWatching } from "@ValenceContracts/schemas/VideoRemote";
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
+import type { PresenceEntry } from "@ValenceServer/presence/PresenceService";
 
 const entry = (
   clientId: string,
@@ -10,9 +10,9 @@ const entry = (
   clientKind: ClientKind | null = null,
 ): PresenceEntry => ({
   clientId,
-  accountId: 'acc',
+  accountId: "acc",
   profileId,
-  profileName: 'Marques',
+  profileName: "Marques",
   guestOf: null,
   fromServer: null,
   viaShare: null,
@@ -30,8 +30,8 @@ const entry = (
 });
 
 const NOW_WATCHING: VideoNowWatching = {
-  mediaId: '00000000-0000-4000-8000-000000000001',
-  title: 'Arrival',
+  mediaId: "00000000-0000-4000-8000-000000000001",
+  title: "Arrival",
   subtitle: null,
   hasBackdrop: true,
   positionSeconds: 60,
@@ -53,51 +53,51 @@ const presenceWith = (entries: PresenceEntry[]) => ({
   watch: () => () => {},
 });
 
-const ME = { accountId: 'acc', profileId: 'me' };
+const ME = { accountId: "acc", profileId: "me" };
 
-describe('createVideoDevices', () => {
-  it('lists the person’s devices, what kind each is and what each is watching', () => {
+describe("createVideoDevices", () => {
+  it("lists the person’s devices, what kind each is and what each is watching", () => {
     const presence = presenceWith([
-      entry('laptop', 'me', 'browser'),
-      entry('tv', 'me', 'tv'),
-      entry('theirs', 'them', 'tv'),
+      entry("laptop", "me", "browser"),
+      entry("tv", "me", "tv"),
+      entry("theirs", "them", "tv"),
     ]);
     const devices = createVideoDevices({ presence });
 
-    devices.report(ME, 'tv', NOW_WATCHING);
+    devices.report(ME, "tv", NOW_WATCHING);
 
     expect(devices.list(ME)).toEqual([
-      { clientId: 'laptop', label: 'laptop label', kind: 'browser', nowWatching: null },
-      { clientId: 'tv', label: 'tv label', kind: 'tv', nowWatching: NOW_WATCHING },
+      { clientId: "laptop", label: "laptop label", kind: "browser", nowWatching: null },
+      { clientId: "tv", label: "tv label", kind: "tv", nowWatching: NOW_WATCHING },
     ]);
   });
 
-  it('lists a device that never said what kind it is as of no kind', () => {
-    const devices = createVideoDevices({ presence: presenceWith([entry('old-tab', 'me')]) });
+  it("lists a device that never said what kind it is as of no kind", () => {
+    const devices = createVideoDevices({ presence: presenceWith([entry("old-tab", "me")]) });
 
     expect(devices.list(ME)[0]?.kind).toBeNull();
   });
 
-  it('will not take a report from somebody else’s device', () => {
-    const devices = createVideoDevices({ presence: presenceWith([entry('theirs', 'them')]) });
+  it("will not take a report from somebody else’s device", () => {
+    const devices = createVideoDevices({ presence: presenceWith([entry("theirs", "them")]) });
 
-    expect(devices.report(ME, 'theirs', NOW_WATCHING)).toBe(false);
+    expect(devices.report(ME, "theirs", NOW_WATCHING)).toBe(false);
   });
 
-  it('tells whoever is listening when a device starts or stops watching', () => {
+  it("tells whoever is listening when a device starts or stops watching", () => {
     const onChanged = vi.fn();
-    const devices = createVideoDevices({ presence: presenceWith([entry('tv', 'me')]), onChanged });
+    const devices = createVideoDevices({ presence: presenceWith([entry("tv", "me")]), onChanged });
 
-    devices.report(ME, 'tv', null);
+    devices.report(ME, "tv", null);
 
-    expect(onChanged).toHaveBeenCalledWith('acc');
+    expect(onChanged).toHaveBeenCalledWith("acc");
   });
 
-  it('passes a film command to another of the person’s devices, saying where it came from', () => {
-    const presence = presenceWith([entry('laptop', 'me'), entry('tv', 'me', 'tv')]);
+  it("passes a film command to another of the person’s devices, saying where it came from", () => {
+    const presence = presenceWith([entry("laptop", "me"), entry("tv", "me", "tv")]);
 
-    const sent = createVideoDevices({ presence }).command(ME, 'laptop', 'tv', {
-      kind: 'play',
+    const sent = createVideoDevices({ presence }).command(ME, "laptop", "tv", {
+      kind: "play",
       mediaId: NOW_WATCHING.mediaId,
       startSeconds: 30,
       subtitleLanguage: null,
@@ -105,24 +105,24 @@ describe('createVideoDevices', () => {
     });
 
     expect(sent).toBe(true);
-    expect(presence.tell).toHaveBeenCalledWith('tv', {
-      kind: 'video',
+    expect(presence.tell).toHaveBeenCalledWith("tv", {
+      kind: "video",
       command: {
-        kind: 'play',
+        kind: "play",
         mediaId: NOW_WATCHING.mediaId,
         startSeconds: 30,
         subtitleLanguage: null,
         audioLanguage: null,
       },
-      fromClientId: 'laptop',
-      fromLabel: 'laptop label',
+      fromClientId: "laptop",
+      fromLabel: "laptop label",
     });
   });
 
-  it('will not command somebody else’s device', () => {
-    const presence = presenceWith([entry('laptop', 'me'), entry('theirs', 'them', 'tv')]);
+  it("will not command somebody else’s device", () => {
+    const presence = presenceWith([entry("laptop", "me"), entry("theirs", "them", "tv")]);
 
-    expect(createVideoDevices({ presence }).command(ME, 'laptop', 'theirs', { kind: 'stop' })).toBe(
+    expect(createVideoDevices({ presence }).command(ME, "laptop", "theirs", { kind: "stop" })).toBe(
       false,
     );
     expect(presence.tell).not.toHaveBeenCalled();

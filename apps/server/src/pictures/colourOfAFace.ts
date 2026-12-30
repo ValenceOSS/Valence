@@ -1,6 +1,6 @@
-import sharp from 'sharp';
-import { colourfulAverageOf } from '@ValenceCore/functions/colourfulAverageOf';
-import { profileColourOf } from '@ValenceCore/functions/profileColourOf';
+import sharp from "sharp";
+import { colourfulAverageOf } from "@ValenceCore/functions/colourfulAverageOf";
+import { profileColourOf } from "@ValenceCore/functions/profileColourOf";
 
 const ACROSS = 32;
 
@@ -14,7 +14,7 @@ const ACROSS = 32;
  */
 const colourOfAFace = async (picture: Uint8Array): Promise<string | null> => {
   const pixels = await sharp(picture)
-    .resize(ACROSS, ACROSS, { fit: 'fill' })
+    .resize(ACROSS, ACROSS, { fit: "fill" })
     .ensureAlpha()
     .raw()
     .toBuffer()

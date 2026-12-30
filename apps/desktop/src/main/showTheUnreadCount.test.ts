@@ -1,16 +1,16 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const setBadgeCount = vi.fn();
 const createFromDataURL = vi.fn((url: string) => ({ url }));
 
-vi.mock('electron', () => ({
+vi.mock("electron", () => ({
   app: { setBadgeCount },
   nativeImage: { createFromDataURL },
 }));
 
-const { showTheUnreadCount } = await import('./showTheUnreadCount');
+const { showTheUnreadCount } = await import("./showTheUnreadCount");
 
-const PICTURE = 'data:image/png;base64,AAAA';
+const PICTURE = "data:image/png;base64,AAAA";
 
 const setOverlayIcon = vi.fn();
 
@@ -27,7 +27,7 @@ const aWindow = () => ({ isDestroyed: () => false, setOverlayIcon });
  * @param platform - The system.
  */
 const runningOn = (platform: NodeJS.Platform): void => {
-  Object.defineProperty(process, 'platform', { value: platform, configurable: true });
+  Object.defineProperty(process, "platform", { value: platform, configurable: true });
 };
 
 const REAL_PLATFORM = process.platform;
@@ -42,9 +42,9 @@ afterEach(() => {
   runningOn(REAL_PLATFORM);
 });
 
-describe('showTheUnreadCount', () => {
-  it('gives the count to the dock on macOS', () => {
-    runningOn('darwin');
+describe("showTheUnreadCount", () => {
+  it("gives the count to the dock on macOS", () => {
+    runningOn("darwin");
 
     showTheUnreadCount(aWindow(), 3, null);
 
@@ -52,26 +52,26 @@ describe('showTheUnreadCount', () => {
     expect(setOverlayIcon).not.toHaveBeenCalled();
   });
 
-  it('lays the drawn picture over the taskbar button on Windows, and says what it means', () => {
-    runningOn('win32');
+  it("lays the drawn picture over the taskbar button on Windows, and says what it means", () => {
+    runningOn("win32");
 
     showTheUnreadCount(aWindow(), 3, PICTURE);
 
     expect(createFromDataURL).toHaveBeenCalledWith(PICTURE);
-    expect(setOverlayIcon).toHaveBeenCalledWith({ url: PICTURE }, '3 unread');
+    expect(setOverlayIcon).toHaveBeenCalledWith({ url: PICTURE }, "3 unread");
     expect(setBadgeCount).not.toHaveBeenCalled();
   });
 
-  it('takes the picture away on Windows once nothing is unread', () => {
-    runningOn('win32');
+  it("takes the picture away on Windows once nothing is unread", () => {
+    runningOn("win32");
 
     showTheUnreadCount(aWindow(), 0, null);
 
-    expect(setOverlayIcon).toHaveBeenCalledWith(null, '');
+    expect(setOverlayIcon).toHaveBeenCalledWith(null, "");
   });
 
-  it('leaves a window that is gone alone', () => {
-    runningOn('win32');
+  it("leaves a window that is gone alone", () => {
+    runningOn("win32");
 
     showTheUnreadCount(null, 3, PICTURE);
 

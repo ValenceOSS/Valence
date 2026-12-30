@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import type { MetricsSectionProps } from './MetricsSection.types';
+import { cn } from "@ValenceUI/cn";
+import type { MetricsSectionProps } from "./MetricsSection.types";
 
 /**
  * A full-width band of a statistics page, set like a section of getvalence.app's home page: the
@@ -16,14 +16,14 @@ const MetricsSection = ({
   id,
   title,
   description,
-  ground = 'back',
+  ground = "back",
   children,
 }: MetricsSectionProps) => (
   <section
     aria-labelledby={id}
     className={cn(
-      'flex flex-col gap-8 p-6 sm:p-8',
-      ground === 'features' ? 'bg-[var(--home-features)]' : 'bg-[var(--home-back)]',
+      "flex flex-col gap-8 p-6 sm:p-8",
+      ground === "features" ? "bg-[var(--home-features)]" : "bg-[var(--home-back)]",
     )}
   >
     <div className="flex flex-col gap-2">
@@ -43,6 +43,6 @@ const MetricsSection = ({
   </section>
 );
 
-MetricsSection.displayName = 'MetricsSection';
+MetricsSection.displayName = "MetricsSection";
 
 export { MetricsSection };

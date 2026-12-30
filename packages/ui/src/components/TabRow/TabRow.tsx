@@ -1,10 +1,10 @@
-import * as RadixTabs from '@radix-ui/react-tabs';
-import { useEffect, useRef } from 'react';
-import { cn } from '@ValenceUI/cn';
-import { SlidingMark } from '@ValenceUI/SlidingMark';
-import { SEGMENTED } from '@ValenceUI/tokens/segmented';
-import { UNDERLINED } from '@ValenceUI/tokens/underlined';
-import type { TabRowProps } from './TabRow.types';
+import * as RadixTabs from "@radix-ui/react-tabs";
+import { useEffect, useRef } from "react";
+import { cn } from "@ValenceUI/cn";
+import { SlidingMark } from "@ValenceUI/SlidingMark";
+import { SEGMENTED } from "@ValenceUI/tokens/segmented";
+import { UNDERLINED } from "@ValenceUI/tokens/underlined";
+import type { TabRowProps } from "./TabRow.types";
 
 /**
  * A row of places, for a set of destinations rather than a set of panels — the distinction being
@@ -26,15 +26,15 @@ import type { TabRowProps } from './TabRow.types';
  * @param tone - Whether it is a track of pills, labels along a rule, or plain words on a mark.
  * @param className - Extra classes for the caller's own layout.
  */
-const TabRow = ({ label, groups, value, size = 'md', tone = 'track', className }: TabRowProps) => {
-  const isUnderlined = tone === 'underlined';
-  const isPlain = tone === 'plain';
+const TabRow = ({ label, groups, value, size = "md", tone = "track", className }: TabRowProps) => {
+  const isUnderlined = tone === "underlined";
+  const isPlain = tone === "plain";
   const row = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     row.current
       ?.querySelector('[data-state="active"]')
-      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [value]);
 
   return (
@@ -45,7 +45,7 @@ const TabRow = ({ label, groups, value, size = 'md', tone = 'track', className }
         isUnderlined
           ? UNDERLINED.track
           : isPlain
-            ? 'valence-rail relative isolate flex max-w-full items-center gap-1 overflow-x-auto'
+            ? "valence-rail relative isolate flex max-w-full items-center gap-1 overflow-x-auto"
             : cn(SEGMENTED.track, SEGMENTED.tones.inverted.track, SEGMENTED.trackSizes[size]),
         className,
       )}
@@ -53,14 +53,14 @@ const TabRow = ({ label, groups, value, size = 'md', tone = 'track', className }
       {groups.map((group, index) => (
         <div
           key={group.label ?? `group-${index.toString()}`}
-          className={cn('flex shrink-0 items-center', isUnderlined ? 'gap-6' : 'gap-1')}
+          className={cn("flex shrink-0 items-center", isUnderlined ? "gap-6" : "gap-1")}
         >
           {index === 0 ? null : (
             <span
               aria-hidden
               className={cn(
-                'w-px shrink-0 bg-[var(--surface-divider)]',
-                isUnderlined ? 'my-2 h-5 self-center' : 'mx-1 h-5',
+                "w-px shrink-0 bg-[var(--surface-divider)]",
+                isUnderlined ? "my-2 h-5 self-center" : "mx-1 h-5",
               )}
             />
           )}
@@ -74,13 +74,13 @@ const TabRow = ({ label, groups, value, size = 'md', tone = 'track', className }
                 isUnderlined
                   ? UNDERLINED.itemSizes[size]
                   : isPlain
-                    ? 'h-9 gap-2 rounded-lg px-3 text-sm font-medium'
+                    ? "h-9 gap-2 rounded-lg px-3 text-sm font-medium"
                     : SEGMENTED.itemSizes[size],
                 isUnderlined
-                  ? 'data-[state=active]:font-semibold data-[state=active]:text-text'
+                  ? "data-[state=active]:font-semibold data-[state=active]:text-text"
                   : cn(
-                      'data-[state=active]:font-semibold data-[state=active]:text-text',
-                      'data-[state=active]:hover:text-text data-[state=active]:focus-visible:text-text',
+                      "data-[state=active]:font-semibold data-[state=active]:text-text",
+                      "data-[state=active]:hover:text-text data-[state=active]:focus-visible:text-text",
                     ),
               )}
             >
@@ -91,7 +91,7 @@ const TabRow = ({ label, groups, value, size = 'md', tone = 'track', className }
                     isUnderlined
                       ? UNDERLINED.mark
                       : isPlain
-                        ? 'rounded-lg bg-[var(--surface-active)]'
+                        ? "rounded-lg bg-[var(--surface-active)]"
                         : SEGMENTED.tones.inverted.mark
                   }
                 />
@@ -108,6 +108,6 @@ const TabRow = ({ label, groups, value, size = 'md', tone = 'track', className }
   );
 };
 
-TabRow.displayName = 'TabRow';
+TabRow.displayName = "TabRow";
 
 export { TabRow };

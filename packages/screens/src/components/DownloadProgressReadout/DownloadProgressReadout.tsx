@@ -1,7 +1,7 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { describeDownloadHold } from '@ValenceClient/requests/describeDownloadHold';
-import { describeDownloadProgress } from '@ValenceScreens/components/RequestsPage/components/RequestsList/describeDownloadProgress';
-import type { DownloadProgressReadoutProps } from './DownloadProgressReadout.types';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { describeDownloadHold } from "@ValenceClient/requests/describeDownloadHold";
+import { describeDownloadProgress } from "@ValenceScreens/components/RequestsPage/components/RequestsList/describeDownloadProgress";
+import type { DownloadProgressReadoutProps } from "./DownloadProgressReadout.types";
 
 /**
  * How far a download has got, for whoever is waiting on it: the percentage, whether it is paused,
@@ -16,7 +16,7 @@ const DownloadProgressReadout = ({ progress, className }: DownloadProgressReadou
   const hold = describeDownloadHold(progress.state);
 
   return (
-    <span className={cn('text-xs tabular-nums', className)}>
+    <span className={cn("text-xs tabular-nums", className)}>
       {`${new Intl.NumberFormat().format(Math.floor(progress.progress * 100))}%`}
       {hold === null ? null : <> · {hold}</>}
       {facts === null ? null : <> · {facts}</>}
@@ -24,6 +24,6 @@ const DownloadProgressReadout = ({ progress, className }: DownloadProgressReadou
   );
 };
 
-DownloadProgressReadout.displayName = 'DownloadProgressReadout';
+DownloadProgressReadout.displayName = "DownloadProgressReadout";
 
 export { DownloadProgressReadout };

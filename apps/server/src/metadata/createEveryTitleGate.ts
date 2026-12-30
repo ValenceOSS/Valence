@@ -1,11 +1,11 @@
-import type { Permission } from '@ValenceContracts/schemas/Permission';
-import type { LibraryService } from '@ValenceServer/library/LibraryService';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import type { Permission } from "@ValenceContracts/schemas/Permission";
+import type { LibraryService } from "@ValenceServer/library/LibraryService";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type EveryTitleGateOptions = {
   requires: (headers: Headers, permission: Permission) => Promise<boolean>;
   viewerOf: (headers: Headers) => Promise<Viewer | null>;
-  library: Pick<LibraryService, 'refusedLibraries' | 'ceilingsFor'>;
+  library: Pick<LibraryService, "refusedLibraries" | "ceilingsFor">;
 };
 
 /**
@@ -19,13 +19,13 @@ type EveryTitleGateOptions = {
 const createEveryTitleGate =
   ({ requires, viewerOf, library }: EveryTitleGateOptions) =>
   async (headers: Headers): Promise<boolean> => {
-    if (!(await requires(headers, 'media.override'))) {
+    if (!(await requires(headers, "media.override"))) {
       return false;
     }
 
     const viewer = await viewerOf(headers);
 
-    if (viewer === null || viewer.kind !== 'account') {
+    if (viewer === null || viewer.kind !== "account") {
       return false;
     }
 

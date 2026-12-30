@@ -1,10 +1,10 @@
-import type { ReaderSurround } from '@ValenceClient/books/readerPreferences';
+import type { ReaderSurround } from "@ValenceClient/books/readerPreferences";
 
 type APageSettingsProps = {
   isRightToLeft: boolean;
   onRightToLeft?: (isRightToLeft: boolean) => void;
-  layout: 'one' | 'two' | null;
-  onLayout: (layout: 'one' | 'two') => void;
+  layout: "one" | "two" | null;
+  onLayout: (layout: "one" | "two") => void;
   isCoverAlone: boolean;
   onCoverAlone: (isCoverAlone: boolean) => void;
   isTapToTurn: boolean;

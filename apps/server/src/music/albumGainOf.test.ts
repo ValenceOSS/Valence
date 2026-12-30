@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { albumGainOf } from './albumGainOf';
+import { describe, expect, it } from "vitest";
+import { albumGainOf } from "./albumGainOf";
 
-describe('albumGainOf', () => {
-  it('gives an album of equally loud songs the same gain as each song', () => {
+describe("albumGainOf", () => {
+  it("gives an album of equally loud songs the same gain as each song", () => {
     expect(
       albumGainOf([
         { durationSeconds: 200, trackGainDb: -6, trackPeak: 0.9 },
@@ -11,7 +11,7 @@ describe('albumGainOf', () => {
     ).toBeCloseTo(-6, 6);
   });
 
-  it('lets a short quiet song move the album less than a long loud one', () => {
+  it("lets a short quiet song move the album less than a long loud one", () => {
     const gainDb =
       albumGainOf([
         { durationSeconds: 300, trackGainDb: -8, trackPeak: null },
@@ -22,7 +22,7 @@ describe('albumGainOf', () => {
     expect(gainDb).toBeGreaterThan(-8);
   });
 
-  it('takes the loudest song’s peak as the album’s', () => {
+  it("takes the loudest song’s peak as the album’s", () => {
     expect(
       albumGainOf([
         { durationSeconds: 200, trackGainDb: -6, trackPeak: 0.9 },
@@ -32,13 +32,13 @@ describe('albumGainOf', () => {
     ).toBe(1.1);
   });
 
-  it('has no peak where no song’s peak is known', () => {
+  it("has no peak where no song’s peak is known", () => {
     expect(
       albumGainOf([{ durationSeconds: 200, trackGainDb: -6, trackPeak: null }])?.peak,
     ).toBeNull();
   });
 
-  it('says nothing for an album with nothing to weigh', () => {
+  it("says nothing for an album with nothing to weigh", () => {
     expect(albumGainOf([])).toBeNull();
     expect(albumGainOf([{ durationSeconds: 0, trackGainDb: -6, trackPeak: 1 }])).toBeNull();
   });

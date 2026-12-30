@@ -1,17 +1,17 @@
-import { describe, expect, it } from 'vitest';
-import { aMediaSummary } from '@ValenceClient/testing/aMediaSummary';
-import { isShowMissingEpisodes } from './isShowMissingEpisodes';
+import { describe, expect, it } from "vitest";
+import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
+import { isShowMissingEpisodes } from "./isShowMissingEpisodes";
 
-const TODAY = '2026-10-09';
+const TODAY = "2026-10-09";
 
 const anEpisode = (episodeNumber: number, airDate: string) => ({
   episodeNumber,
-  title: '',
+  title: "",
   airDate,
 });
 
-describe('isShowMissingEpisodes', () => {
-  it('finds an aired episode the library does not hold', () => {
+describe("isShowMissingEpisodes", () => {
+  it("finds an aired episode the library does not hold", () => {
     expect(
       isShowMissingEpisodes(
         {
@@ -20,7 +20,7 @@ describe('isShowMissingEpisodes', () => {
             {
               seasonNumber: 1,
               episodeCount: 2,
-              episodes: [anEpisode(1, '2022-02-18'), anEpisode(2, '2022-02-25')],
+              episodes: [anEpisode(1, "2022-02-18"), anEpisode(2, "2022-02-25")],
             },
           ],
         },
@@ -29,12 +29,12 @@ describe('isShowMissingEpisodes', () => {
     ).toBe(true);
   });
 
-  it('matches what the library holds by episode number, not by how many', () => {
+  it("matches what the library holds by episode number, not by how many", () => {
     const shape = [
       {
         seasonNumber: 1,
         episodeCount: 2,
-        episodes: [anEpisode(1, '2022-02-18'), anEpisode(2, '2022-02-25')],
+        episodes: [anEpisode(1, "2022-02-18"), anEpisode(2, "2022-02-25")],
       },
     ];
     const holding = (numbers: number[]) => [
@@ -50,7 +50,7 @@ describe('isShowMissingEpisodes', () => {
     expect(isShowMissingEpisodes({ seasons: holding([1, 2]), shape }, TODAY)).toBe(false);
   });
 
-  it('misses nothing still to air, nothing among the specials, and nothing where the shape is unknown', () => {
+  it("misses nothing still to air, nothing among the specials, and nothing where the shape is unknown", () => {
     expect(
       isShowMissingEpisodes(
         {
@@ -62,7 +62,7 @@ describe('isShowMissingEpisodes', () => {
             {
               seasonNumber: 1,
               episodeCount: 2,
-              episodes: [anEpisode(1, '2022-02-18'), anEpisode(2, '2027-01-01')],
+              episodes: [anEpisode(1, "2022-02-18"), anEpisode(2, "2027-01-01")],
             },
           ],
         },

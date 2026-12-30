@@ -1,9 +1,9 @@
-import { Check as CheckIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { SlidingList } from '@ValenceScreens/components/SlidingList/SlidingList';
-import type { ChapterListProps } from './ChapterList.types';
-import { t } from '@ValenceI18n/t';
+import { Check as CheckIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { SlidingList } from "@ValenceScreens/components/SlidingList/SlidingList";
+import type { ChapterListProps } from "./ChapterList.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A book's chapters, in order, numbered in their titles: what each is called, how many pages it runs to, and how much of it
@@ -16,7 +16,7 @@ import { t } from '@ValenceI18n/t';
  */
 const ChapterList = ({ chapters, read, onOpen }: ChapterListProps) => (
   <SlidingList
-    label={t('common.chapters')}
+    label={t("common.chapters")}
     items={chapters}
     keyOf={(chapter) => chapter.id}
     renderItem={(chapter) => {
@@ -28,7 +28,7 @@ const ChapterList = ({ chapters, read, onOpen }: ChapterListProps) => (
           variant="plain"
           morph={false}
           tooltip={false}
-          aria-label={t('common.readTitle', { title: chapter.title })}
+          aria-label={t("common.readTitle", { title: chapter.title })}
           onClick={() => {
             onOpen(chapter.id);
           }}
@@ -42,14 +42,14 @@ const ChapterList = ({ chapters, read, onOpen }: ChapterListProps) => (
             <span className="flex items-center gap-3 font-body text-xs text-muted">
               <span className="shrink-0">
                 {chapter.pageCount === null
-                  ? t('screens.bookDialog.chapterList.reflowsToFit')
-                  : t('common.count.pages', { count: chapter.pageCount })}
+                  ? t("screens.bookDialog.chapterList.reflowsToFit")
+                  : t("common.count.pages", { count: chapter.pageCount })}
               </span>
 
               {fraction > 0 && !isRead ? (
                 <span
                   role="progressbar"
-                  aria-label={t('common.howFarThroughTitle', { title: chapter.title })}
+                  aria-label={t("common.howFarThroughTitle", { title: chapter.title })}
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={Math.round(fraction * 100)}
@@ -64,14 +64,14 @@ const ChapterList = ({ chapters, read, onOpen }: ChapterListProps) => (
 
               {fraction > 0 && !isRead ? (
                 <span className="tabular-nums">
-                  {t('common.percentRead', { percent: Math.round(fraction * 100).toString() })}
+                  {t("common.percentRead", { percent: Math.round(fraction * 100).toString() })}
                 </span>
               ) : null}
             </span>
           </span>
 
           {isRead ? (
-            <span role="img" aria-label={t('common.read')} className="shrink-0 text-muted">
+            <span role="img" aria-label={t("common.read")} className="shrink-0 text-muted">
               <Icon of={CheckIcon} size={16} />
             </span>
           ) : null}
@@ -81,6 +81,6 @@ const ChapterList = ({ chapters, read, onOpen }: ChapterListProps) => (
   />
 );
 
-ChapterList.displayName = 'ChapterList';
+ChapterList.displayName = "ChapterList";
 
 export { ChapterList };

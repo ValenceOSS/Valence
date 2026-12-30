@@ -1,5 +1,5 @@
-import { Toaster as SonnerToaster } from 'sonner';
-import type { ToasterProps } from './Toaster.types';
+import { Toaster as SonnerToaster } from "sonner";
+import type { ToasterProps } from "./Toaster.types";
 
 /**
  * Where everything the application has to say arrives. Mounted once, near the root; a second one
@@ -23,7 +23,7 @@ import type { ToasterProps } from './Toaster.types';
  * @param position - Which corner they arrive in, since a toast over a film wants to be clear of the controls.
  * @returns Where toasts are drawn.
  */
-const Toaster = ({ theme = 'system', id, position = 'bottom-right' }: ToasterProps) => (
+const Toaster = ({ theme = "system", id, position = "bottom-right" }: ToasterProps) => (
   <SonnerToaster
     {...(id === undefined ? {} : { id })}
     theme={theme}
@@ -37,6 +37,6 @@ const Toaster = ({ theme = 'system', id, position = 'bottom-right' }: ToasterPro
   />
 );
 
-Toaster.displayName = 'Toaster';
+Toaster.displayName = "Toaster";
 
 export { Toaster };

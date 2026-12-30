@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { chooseEpisodeOrder } from '@ValenceClient/admin/chooseEpisodeOrder';
-import { fetchEpisodeOrders } from '@ValenceClient/admin/fetchEpisodeOrders';
-import type { EpisodeOrderPickerProps } from './EpisodeOrderPicker.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { chooseEpisodeOrder } from "@ValenceClient/admin/chooseEpisodeOrder";
+import { fetchEpisodeOrders } from "@ValenceClient/admin/fetchEpisodeOrders";
+import type { EpisodeOrderPickerProps } from "./EpisodeOrderPicker.types";
+import { t } from "@ValenceI18n/t";
 
-const OWN = 'tmdb';
+const OWN = "tmdb";
 
 /**
  * Chooses which of TMDB's orders a show's episodes are numbered in, such as its DVD order or
@@ -26,7 +26,7 @@ const EpisodeOrderPicker = ({ mediaId, onChanged }: EpisodeOrderPickerProps) => 
   const [asking, setAsking] = useState<{ id: string; name: string } | null>(null);
   const [isBusy, setIsBusy] = useState(false);
   const orders = useQuery({
-    queryKey: ['episode-orders', mediaId],
+    queryKey: ["episode-orders", mediaId],
     queryFn: () => fetchEpisodeOrders(mediaId),
     staleTime: 60_000,
   });
@@ -36,7 +36,7 @@ const EpisodeOrderPicker = ({ mediaId, onChanged }: EpisodeOrderPickerProps) => 
   }
 
   const options = [
-    { id: OWN, label: t('screens.adminArea.episodeOrderPicker.tmdbsOwnOrder') },
+    { id: OWN, label: t("screens.adminArea.episodeOrderPicker.tmdbsOwnOrder") },
     ...orders.data.orders.map((order) => ({ id: order.id, label: order.name })),
   ];
 
@@ -48,24 +48,24 @@ const EpisodeOrderPicker = ({ mediaId, onChanged }: EpisodeOrderPickerProps) => 
     setIsBusy(false);
     setAsking(null);
 
-    if (answer.kind === 'refused') {
+    if (answer.kind === "refused") {
       failed(answer.reason);
 
       return;
     }
 
-    await cache.invalidateQueries({ queryKey: ['episode-orders', mediaId] });
+    await cache.invalidateQueries({ queryKey: ["episode-orders", mediaId] });
     onChanged(answer.jobId);
   };
 
   return (
-    <Card title={t('screens.adminArea.episodeOrderPicker.episodeOrder')}>
+    <Card title={t("screens.adminArea.episodeOrderPicker.episodeOrder")}>
       <div className="flex flex-col gap-2">
         <p className="font-body text-xs text-muted">
-          {t('screens.adminArea.episodeOrderPicker.whichOrderTheFilesFollow')}
+          {t("screens.adminArea.episodeOrderPicker.whichOrderTheFilesFollow")}
         </p>
         <Field
-          label={t('screens.adminArea.episodeOrderPicker.episodeOrder')}
+          label={t("screens.adminArea.episodeOrderPicker.episodeOrder")}
           hideLabel
           className="max-w-xs"
         >
@@ -93,11 +93,11 @@ const EpisodeOrderPicker = ({ mediaId, onChanged }: EpisodeOrderPickerProps) => 
         </Field>
       </div>
       <AlertDialog
-        title={t('screens.adminArea.episodeOrderPicker.numberByName', {
-          order: asking?.name ?? '',
+        title={t("screens.adminArea.episodeOrderPicker.numberByName", {
+          order: asking?.name ?? "",
         })}
-        detail={t('screens.adminArea.episodeOrderPicker.everyEpisodeIsReadAgain')}
-        confirmLabel={t('screens.adminArea.episodeOrderPicker.useThisOrder')}
+        detail={t("screens.adminArea.episodeOrderPicker.everyEpisodeIsReadAgain")}
+        confirmLabel={t("screens.adminArea.episodeOrderPicker.useThisOrder")}
         busy={isBusy}
         open={asking !== null}
         onOpenChange={(open) => {
@@ -115,6 +115,6 @@ const EpisodeOrderPicker = ({ mediaId, onChanged }: EpisodeOrderPickerProps) => 
   );
 };
 
-EpisodeOrderPicker.displayName = 'EpisodeOrderPicker';
+EpisodeOrderPicker.displayName = "EpisodeOrderPicker";
 
 export { EpisodeOrderPicker };

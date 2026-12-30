@@ -1,19 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
-import { fetchImportPeople } from '@ValenceClient/imports/fetchImportPeople';
-import { givePlexPin } from '@ValenceClient/imports/givePlexPin';
-import type { MediaImportPerson } from '@ValenceContracts/schemas/MediaImport';
-import { t } from '@ValenceI18n/t';
-import { Choice } from '@ValenceScreens/components/Choice/Choice';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import type { PeopleStepProps } from './PeopleStep.types';
+import { useCallback, useEffect, useState } from "react";
+import { Badge } from "@ValenceUI/Badge";
+import { Button } from "@ValenceUI/Button";
+import { Checkbox } from "@ValenceUI/Checkbox";
+import { CouldNotRead } from "@ValenceUI/CouldNotRead";
+import { Spinner } from "@ValenceUI/Spinner";
+import { TextField } from "@ValenceUI/TextField";
+import { fetchImportPeople } from "@ValenceClient/imports/fetchImportPeople";
+import { givePlexPin } from "@ValenceClient/imports/givePlexPin";
+import type { MediaImportPerson } from "@ValenceContracts/schemas/MediaImport";
+import { t } from "@ValenceI18n/t";
+import { Choice } from "@ValenceScreens/components/Choice/Choice";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import type { PeopleStepProps } from "./PeopleStep.types";
 
-const NOBODY = '';
+const NOBODY = "";
 
 /**
  * Who comes across: everybody on the old server, each of whom can be left out, which of them is the
@@ -37,8 +37,8 @@ const PeopleStep = ({ source, onContinue, onBack }: PeopleStepProps) => {
 
     const answer = await fetchImportPeople(source.id);
 
-    if (answer.kind === 'refused') {
-      setProblem(answer.refusal?.message ?? t('error.common.thatCouldNotBeDone'));
+    if (answer.kind === "refused") {
+      setProblem(answer.refusal?.message ?? t("error.common.thatCouldNotBeDone"));
 
       return;
     }
@@ -65,36 +65,36 @@ const PeopleStep = ({ source, onContinue, onBack }: PeopleStepProps) => {
 
   if (people === null) {
     return (
-      <Spinner isCentered size="sm" label={t('screens.importWizard.peopleStep.readingWhoIsOnIt')} />
+      <Spinner isCentered size="sm" label={t("screens.importWizard.peopleStep.readingWhoIsOnIt")} />
     );
   }
 
   const giveTheirPin = async (person: MediaImportPerson) => {
-    const answer = await givePlexPin(source.id, { userId: person.id, pin: pins[person.id] ?? '' });
+    const answer = await givePlexPin(source.id, { userId: person.id, pin: pins[person.id] ?? "" });
 
-    if (answer.kind === 'refused') {
+    if (answer.kind === "refused") {
       setPinProblems((held) => ({
         ...held,
-        [person.id]: answer.refusal?.message ?? t('error.common.thatCouldNotBeDone'),
+        [person.id]: answer.refusal?.message ?? t("error.common.thatCouldNotBeDone"),
       }));
 
       return;
     }
 
-    setPinProblems((held) => ({ ...held, [person.id]: '' }));
+    setPinProblems((held) => ({ ...held, [person.id]: "" }));
     await read();
   };
 
   return (
     <div className="flex flex-col gap-6">
       <PanelCard
-        title={t('screens.importWizard.peopleStep.everybodyOnSource', { source: source.name })}
+        title={t("screens.importWizard.peopleStep.everybodyOnSource", { source: source.name })}
       >
         <div className="flex flex-col gap-5">
           <Choice
-            label={t('screens.importWizard.peopleStep.whichOfThemIsYou')}
+            label={t("screens.importWizard.peopleStep.whichOfThemIsYou")}
             options={[
-              { id: NOBODY, label: t('screens.importWizard.peopleStep.noneOfThem') },
+              { id: NOBODY, label: t("screens.importWizard.peopleStep.noneOfThem") },
               ...people.map((person) => ({ id: person.id, label: person.name })),
             ]}
             value={me ?? NOBODY}
@@ -104,7 +104,7 @@ const PeopleStep = ({ source, onContinue, onBack }: PeopleStepProps) => {
           />
 
           <p className="text-sm text-text-muted">
-            {t('screens.importWizard.peopleStep.yourOwnAccountIsUsedForYou')}
+            {t("screens.importWizard.peopleStep.yourOwnAccountIsUsedForYou")}
           </p>
 
           <ul className="flex flex-col gap-4">
@@ -131,50 +131,50 @@ const PeopleStep = ({ source, onContinue, onBack }: PeopleStepProps) => {
 
                   {person.isAdministrator ? (
                     <Badge size="sm" tone="quiet">
-                      {t('common.administrator')}
+                      {t("common.administrator")}
                     </Badge>
                   ) : null}
 
                   {person.isDisabled ? (
                     <Badge size="sm" tone="quiet">
-                      {t('screens.importWizard.peopleStep.disabled')}
+                      {t("screens.importWizard.peopleStep.disabled")}
                     </Badge>
                   ) : null}
                 </div>
 
-                {person.access === 'needsPin' ? (
+                {person.access === "needsPin" ? (
                   <div className="flex flex-wrap items-end gap-2 ps-7">
                     <TextField
-                      label={t('screens.importWizard.peopleStep.theirPin')}
+                      label={t("screens.importWizard.peopleStep.theirPin")}
                       type="password"
-                      value={pins[person.id] ?? ''}
+                      value={pins[person.id] ?? ""}
                       onValueChange={(pin) => {
                         setPins((held) => ({ ...held, [person.id]: pin }));
                       }}
                       description={t(
-                        'screens.importWizard.peopleStep.withoutTheirPinTheyAreLeftOut',
+                        "screens.importWizard.peopleStep.withoutTheirPinTheyAreLeftOut",
                       )}
                       autoComplete="new-password"
-                      {...(pinProblems[person.id] === undefined || pinProblems[person.id] === ''
+                      {...(pinProblems[person.id] === undefined || pinProblems[person.id] === ""
                         ? {}
                         : { error: pinProblems[person.id] })}
                     />
 
                     <Button
                       variant="secondary"
-                      disabled={!/^\d{4}$/.test(pins[person.id] ?? '')}
+                      disabled={!/^\d{4}$/.test(pins[person.id] ?? "")}
                       onClick={() => {
                         void giveTheirPin(person);
                       }}
                     >
-                      {t('screens.importWizard.peopleStep.usePin')}
+                      {t("screens.importWizard.peopleStep.usePin")}
                     </Button>
                   </div>
                 ) : null}
 
-                {person.access === 'unreadable' ? (
+                {person.access === "unreadable" ? (
                   <p className="ps-7 text-sm text-text-muted">
-                    {t('screens.importWizard.peopleStep.plexWillNotShareTheirWatching')}
+                    {t("screens.importWizard.peopleStep.plexWillNotShareTheirWatching")}
                   </p>
                 ) : null}
               </li>
@@ -185,7 +185,7 @@ const PeopleStep = ({ source, onContinue, onBack }: PeopleStepProps) => {
 
       <div className="flex items-center justify-between gap-3">
         <Button variant="ghost" className="-ms-3" onClick={onBack}>
-          {t('common.back')}
+          {t("common.back")}
         </Button>
 
         <Button
@@ -195,13 +195,13 @@ const PeopleStep = ({ source, onContinue, onBack }: PeopleStepProps) => {
             onContinue({ skipUserIds: [...left], meUserId: me });
           }}
         >
-          {t('common.continue')}
+          {t("common.continue")}
         </Button>
       </div>
     </div>
   );
 };
 
-PeopleStep.displayName = 'PeopleStep';
+PeopleStep.displayName = "PeopleStep";
 
 export { PeopleStep };

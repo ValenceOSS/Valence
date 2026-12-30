@@ -7,7 +7,7 @@
 const theBrowsersListeningAudio = (): HTMLAudioElement => {
   const audio = new Audio();
 
-  audio.preload = 'auto';
+  audio.preload = "auto";
 
   return audio;
 };

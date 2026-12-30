@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { ListOrdered as ListOrderedIcon } from '@keyline-icons/react';
-import { ListOrdered as ListOrderedFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { ReaderContentsProps } from './ReaderContents.types';
-import { t } from '@ValenceI18n/t';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ListOrdered as ListOrderedIcon } from "@keyline-icons/react";
+import { ListOrdered as ListOrderedFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { ReaderContentsProps } from "./ReaderContents.types";
+import { t } from "@ValenceI18n/t";
 
 const INDENT_REM = 0.875;
 
@@ -33,7 +33,7 @@ const ReaderContents = ({
 
   const holdCurrent = useCallback((element: HTMLLIElement | null) => {
     if (element !== null && element !== currentRef.current) {
-      element.scrollIntoView({ block: 'center' });
+      element.scrollIntoView({ block: "center" });
     }
 
     currentRef.current = element;
@@ -41,7 +41,7 @@ const ReaderContents = ({
 
   useEffect(() => {
     if (isOpen) {
-      currentRef.current?.scrollIntoView({ block: 'center' });
+      currentRef.current?.scrollIntoView({ block: "center" });
     }
   }, [isOpen]);
 
@@ -83,18 +83,18 @@ const ReaderContents = ({
                   variant="plain"
                   morph={false}
                   tooltip={false}
-                  aria-label={t('screens.readerContents.goToTitle', { title: entry.label })}
-                  aria-current={isCurrent ? 'true' : undefined}
+                  aria-label={t("screens.readerContents.goToTitle", { title: entry.label })}
+                  aria-current={isCurrent ? "true" : undefined}
                   onClick={() => {
                     show(false);
                     onSelect(entry.id);
                   }}
                   className={cn(
-                    'flex h-auto w-full items-baseline justify-start gap-3 rounded-lg px-2 py-2.5 text-start',
-                    'transition-[background-color,opacity] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none',
+                    "flex h-auto w-full items-baseline justify-start gap-3 rounded-lg px-2 py-2.5 text-start",
+                    "transition-[background-color,opacity] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none",
                     isCurrent
-                      ? 'bg-wash'
-                      : 'opacity-60 hover:bg-wash hover:opacity-100 focus-visible:opacity-100',
+                      ? "bg-wash"
+                      : "opacity-60 hover:bg-wash hover:opacity-100 focus-visible:opacity-100",
                   )}
                   style={{
                     paddingLeft: `${(0.5 + (entry.depth ?? 0) * INDENT_REM).toString()}rem`,
@@ -102,8 +102,8 @@ const ReaderContents = ({
                 >
                   <span
                     className={cn(
-                      'min-w-0 flex-1 text-sm text-text',
-                      isCurrent ? 'font-semibold' : 'font-medium',
+                      "min-w-0 flex-1 text-sm text-text",
+                      isCurrent ? "font-semibold" : "font-medium",
                     )}
                   >
                     {entry.label}
@@ -122,6 +122,6 @@ const ReaderContents = ({
   );
 };
 
-ReaderContents.displayName = 'ReaderContents';
+ReaderContents.displayName = "ReaderContents";
 
 export { ReaderContents };

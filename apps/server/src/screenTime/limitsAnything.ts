@@ -1,4 +1,4 @@
-import type { ScreenTimeRules } from '@ValenceContracts/schemas/ScreenTime';
+import type { ScreenTimeRules } from "@ValenceContracts/schemas/ScreenTime";
 
 /**
  * Whether screen-time rules hold a profile to anything: an allowance on weekdays or at weekends, or

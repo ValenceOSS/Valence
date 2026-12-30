@@ -12,11 +12,11 @@ type Quantifier = { length: number; repeats: boolean };
 const quantifierAt = (pattern: string, at: number): Quantifier | null => {
   const char = pattern[at];
 
-  if (char === '*' || char === '+') {
+  if (char === "*" || char === "+") {
     return { length: 1, repeats: true };
   }
 
-  if (char !== '{') {
+  if (char !== "{") {
     return null;
   }
 
@@ -30,7 +30,7 @@ const quantifierAt = (pattern: string, at: number): Quantifier | null => {
 
   return {
     length: text.length,
-    repeats: comma !== undefined && (most === '' || Number(most) > 1),
+    repeats: comma !== undefined && (most === "" || Number(most) > 1),
   };
 };
 
@@ -45,9 +45,9 @@ const afterClass = (pattern: string, at: number): number => {
   let place = at + 1;
 
   while (place < pattern.length) {
-    if (pattern[place] === '\\') {
+    if (pattern[place] === "\\") {
       place += 2;
-    } else if (pattern[place] === ']') {
+    } else if (pattern[place] === "]") {
       return place + 1;
     } else {
       place += 1;
@@ -76,17 +76,17 @@ const repeatsARepeat = (pattern: string): boolean => {
   while (at < pattern.length) {
     const char = pattern[at];
 
-    if (char === '\\') {
+    if (char === "\\") {
       at += 2;
-    } else if (char === '[') {
+    } else if (char === "[") {
       at = afterClass(pattern, at);
-    } else if (char === '(') {
+    } else if (char === "(") {
       groups.push(false);
       at += 1;
-    } else if (char === '|') {
+    } else if (char === "|") {
       markOuter();
       at += 1;
-    } else if (char === ')') {
+    } else if (char === ")") {
       const varies = groups.pop() === true;
       const after = quantifierAt(pattern, at + 1);
 

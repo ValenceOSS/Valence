@@ -1,5 +1,5 @@
-import { askForSong } from '@ValenceClient/requests/askForSong';
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
+import { askForSong } from "@ValenceClient/requests/askForSong";
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
 
 type EverySongAsked = {
   asked: number;
@@ -26,9 +26,9 @@ const askForEverySong = async (
   for (const song of songs) {
     const asked = await askForSong(song).catch(() => null);
 
-    if (asked?.kind === 'asked') {
+    if (asked?.kind === "asked") {
       outcome.asked += 1;
-    } else if (asked?.kind === 'notAlone') {
+    } else if (asked?.kind === "notAlone") {
       outcome.notAlone.push(song);
     } else {
       outcome.refused += 1;

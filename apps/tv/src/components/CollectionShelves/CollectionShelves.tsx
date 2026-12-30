@@ -1,10 +1,10 @@
-import { memo } from 'react';
-import { useQueries, useQuery } from '@tanstack/react-query';
-import { arrangeCollection } from '@ValenceClient/collections/arrangeCollection';
-import { collectionQueries } from '@ValenceClient/query/collectionQueries';
-import { collectionsHolding } from '@ValenceClient/collections/collectionsHolding';
-import { Shelf } from '@ValenceTv/components/Shelf/Shelf';
-import type { CollectionShelvesProps } from './CollectionShelves.types';
+import { memo } from "react";
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { arrangeCollection } from "@ValenceClient/collections/arrangeCollection";
+import { collectionQueries } from "@ValenceClient/query/collectionQueries";
+import { collectionsHolding } from "@ValenceClient/collections/collectionsHolding";
+import { Shelf } from "@ValenceTv/components/Shelf/Shelf";
+import type { CollectionShelvesProps } from "./CollectionShelves.types";
 
 /**
  * A shelf for each collection of films, or of programmes, that holds something this viewer may
@@ -34,7 +34,7 @@ const CollectionShelvesDrawn = ({ holds, progress, onOpen, onFocus }: Collection
             title={data.collection.name}
             items={arrangeCollection(
               data.entries,
-              data.collection.isOrdered ? 'position' : 'year',
+              data.collection.isOrdered ? "position" : "year",
             ).map((entry) => entry.media)}
             progress={progress}
             onOpen={onOpen}
@@ -48,6 +48,6 @@ const CollectionShelvesDrawn = ({ holds, progress, onOpen, onFocus }: Collection
 
 const CollectionShelves = memo(CollectionShelvesDrawn);
 
-CollectionShelves.displayName = 'CollectionShelves';
+CollectionShelves.displayName = "CollectionShelves";
 
 export { CollectionShelves };

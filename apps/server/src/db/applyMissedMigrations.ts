@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto';
-import { z } from 'zod';
+import { createHash } from "node:crypto";
+import { z } from "zod";
 
 const JournalSchema = z.object({
   entries: z.array(z.object({ tag: z.string().min(1), when: z.number().int() })),
@@ -14,7 +14,7 @@ type ApplyMissedMigrationsOptions = {
   applyOne: (migration: MissedMigration) => Promise<void>;
 };
 
-const BREAKPOINT = '--> statement-breakpoint';
+const BREAKPOINT = "--> statement-breakpoint";
 
 /**
  * Applies the migrations drizzle left behind, in the order the journal lists them.
@@ -56,11 +56,11 @@ const applyMissedMigrations = async ({
     await applyOne({
       tag: entry.tag,
       when: entry.when,
-      hash: createHash('sha256').update(text).digest('hex'),
+      hash: createHash("sha256").update(text).digest("hex"),
       statements: text
         .split(BREAKPOINT)
         .map((statement) => statement.trim())
-        .filter((statement) => statement !== ''),
+        .filter((statement) => statement !== ""),
     });
 
     applying.push(entry.tag);

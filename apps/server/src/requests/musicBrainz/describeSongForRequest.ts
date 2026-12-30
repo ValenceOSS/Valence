@@ -1,16 +1,16 @@
-import { MusicBrainzIdSchema } from '@ValenceContracts/schemas/MediaRequest';
-import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
-import { describeAlbumForRequest } from '@ValenceServer/requests/musicBrainz/describeAlbumForRequest';
-import { findSongOnMusicBrainz } from '@ValenceServer/requests/musicBrainz/findSongOnMusicBrainz';
-import type { RequestCatalogue, SongFacts } from '@ValenceContracts/schemas/MediaRequest';
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { MusicBrainzIdSchema } from "@ValenceContracts/schemas/MediaRequest";
+import { reduceTitle } from "@ValenceCore/releases/reduceTitle";
+import { describeAlbumForRequest } from "@ValenceServer/requests/musicBrainz/describeAlbumForRequest";
+import { findSongOnMusicBrainz } from "@ValenceServer/requests/musicBrainz/findSongOnMusicBrainz";
+import type { RequestCatalogue, SongFacts } from "@ValenceContracts/schemas/MediaRequest";
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 type SongAsked = {
   musicBrainzId?: string | null | undefined;
   albumMusicBrainzId?: string | null | undefined;
   named?: PlaylistMissingSong | null | undefined;
-  song?: Pick<SongFacts, 'albumMusicBrainzId'> | null | undefined;
+  song?: Pick<SongFacts, "albumMusicBrainzId"> | null | undefined;
 };
 
 /**

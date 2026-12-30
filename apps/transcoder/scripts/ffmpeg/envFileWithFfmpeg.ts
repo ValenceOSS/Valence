@@ -25,19 +25,19 @@ const envFileWithFfmpeg = ({
     return undefined;
   }
 
-  const separator = existing.length === 0 || existing.endsWith('\n') ? '' : '\n';
+  const separator = existing.length === 0 || existing.endsWith("\n") ? "" : "\n";
 
   const added = [
-    '',
+    "",
     "# Valence's own FFmpeg, fetched by pnpm ffmpeg:sync.",
-    '#',
-    '# Left unset, the media service falls back to whatever ffmpeg is on PATH, which on a Mac is',
+    "#",
+    "# Left unset, the media service falls back to whatever ffmpeg is on PATH, which on a Mac is",
     "# Homebrew's — and that build has no overlay_videotoolbox and no tonemap_videotoolbox, so",
-    '# subtitles and HDR quietly leave the hardware.',
+    "# subtitles and HDR quietly leave the hardware.",
     `VALENCE_FFMPEG=${ffmpeg}`,
     `VALENCE_FFPROBE=${ffprobe}`,
-    '',
-  ].join('\n');
+    "",
+  ].join("\n");
 
   return `${existing}${separator}${added}`;
 };

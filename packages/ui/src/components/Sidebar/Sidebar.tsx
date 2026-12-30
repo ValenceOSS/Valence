@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { riseDelay } from '@ValenceUI/animations/riseDelay';
-import { SidebarToggle } from '@ValenceUI/SidebarToggle';
-import { SidebarGroup } from '@ValenceUI/SidebarGroup';
-import { cn } from '@ValenceUI/cn';
-import { scrollDeltaToReveal } from './scrollDeltaToReveal';
-import type { SidebarProps } from './Sidebar.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { riseDelay } from "@ValenceUI/animations/riseDelay";
+import { SidebarToggle } from "@ValenceUI/SidebarToggle";
+import { SidebarGroup } from "@ValenceUI/SidebarGroup";
+import { cn } from "@ValenceUI/cn";
+import { scrollDeltaToReveal } from "./scrollDeltaToReveal";
+import type { SidebarProps } from "./Sidebar.types";
+import { t } from "@ValenceI18n/t";
 
 const REVEAL_MARGIN = 56;
 
@@ -57,13 +57,13 @@ const Sidebar = ({
   value,
   onSelect,
   isCollapsed = false,
-  collapsedVariant = 'hidden',
+  collapsedVariant = "hidden",
   onCollapsedChange,
   onGroupOpenChange,
   areGroupsFoldable = true,
   footer,
   lead,
-  variant = 'flush',
+  variant = "flush",
   risesIn = false,
   className,
 }: SidebarProps) => {
@@ -72,8 +72,8 @@ const Sidebar = ({
   const chosenHere = useRef<string | null>(null);
   const prefersReducedMotion = useReducedMotionConfig();
   const markGroup = `sidebar-mark-${label}`;
-  const isFloating = variant === 'floating';
-  const isRail = isCollapsed && collapsedVariant === 'rail';
+  const isFloating = variant === "floating";
+  const isRail = isCollapsed && collapsedVariant === "rail";
   const [hidden, setHidden] = useState({ isAbove: false, isBelow: false });
   const risingAt = (step: number) => (risesIn ? { style: riseDelay(step) } : {});
 
@@ -97,7 +97,7 @@ const Sidebar = ({
   useEffect(() => {
     const list = scroller.current;
 
-    if (list === null || typeof ResizeObserver === 'undefined') {
+    if (list === null || typeof ResizeObserver === "undefined") {
       return;
     }
 
@@ -140,7 +140,7 @@ const Sidebar = ({
     );
 
     if (delta !== 0) {
-      list.scrollBy({ top: delta, behavior: prefersReducedMotion === true ? 'auto' : 'smooth' });
+      list.scrollBy({ top: delta, behavior: prefersReducedMotion === true ? "auto" : "smooth" });
     }
   }, [value, prefersReducedMotion]);
 
@@ -149,26 +149,26 @@ const Sidebar = ({
       aria-label={label}
       aria-hidden={isCollapsed && !isRail}
       className={cn(
-        'flex flex-col overflow-clip py-3',
-        'transition-[width,margin] duration-200 ease-out in-data-resizing:transition-none',
-        isFloating ? 'self-stretch' : 'h-full',
+        "flex flex-col overflow-clip py-3",
+        "transition-[width,margin] duration-200 ease-out in-data-resizing:transition-none",
+        isFloating ? "self-stretch" : "h-full",
         isRail
           ? isFloating
-            ? 'my-6 ms-6 w-16 rounded-2xl border border-[var(--surface-line)] shadow-[var(--shadow-lifted)]'
-            : 'w-16'
+            ? "my-6 ms-6 w-16 rounded-2xl border border-[var(--surface-line)] shadow-[var(--shadow-lifted)]"
+            : "w-16"
           : isCollapsed
-            ? 'm-0 w-0'
+            ? "m-0 w-0"
             : isFloating
-              ? 'my-6 ms-6 w-[var(--panel-width,15rem)] rounded-2xl border border-[var(--surface-line)] shadow-[var(--shadow-lifted)]'
-              : 'w-[var(--panel-width,15rem)]',
+              ? "my-6 ms-6 w-[var(--panel-width,15rem)] rounded-2xl border border-[var(--surface-line)] shadow-[var(--shadow-lifted)]"
+              : "w-[var(--panel-width,15rem)]",
         className,
       )}
     >
       {brand === undefined && onCollapsedChange === undefined ? null : (
         <div
           className={cn(
-            'flex h-10 shrink-0 items-center justify-between gap-2',
-            isRail ? 'w-16 px-3' : 'w-[var(--panel-width,15rem)] px-4',
+            "flex h-10 shrink-0 items-center justify-between gap-2",
+            isRail ? "w-16 px-3" : "w-[var(--panel-width,15rem)] px-4",
           )}
         >
           {brand === undefined || (isRail && onCollapsedChange !== undefined) ? null : (
@@ -178,7 +178,7 @@ const Sidebar = ({
           {onCollapsedChange === undefined ? null : (
             <SidebarToggle
               isOpen={!isRail}
-              label={isRail ? t('common.openTheSidebar') : t('common.closeTheSidebar')}
+              label={isRail ? t("common.openTheSidebar") : t("common.closeTheSidebar")}
               onToggle={() => {
                 onCollapsedChange(!isRail);
               }}
@@ -191,9 +191,9 @@ const Sidebar = ({
         <div
           {...risingAt(0)}
           className={cn(
-            'shrink-0 pt-4',
-            isRail ? 'flex w-16 justify-center' : 'w-[var(--panel-width,15rem)] px-3',
-            risesIn && 'valence-rise',
+            "shrink-0 pt-4",
+            isRail ? "flex w-16 justify-center" : "w-[var(--panel-width,15rem)] px-3",
+            risesIn && "valence-rise",
           )}
         >
           {lead}
@@ -203,10 +203,10 @@ const Sidebar = ({
       <div
         ref={scroller}
         onScroll={measure}
-        {...(hidden.isAbove ? { 'data-more-above': '' } : {})}
-        {...(hidden.isBelow ? { 'data-more-below': '' } : {})}
+        {...(hidden.isAbove ? { "data-more-above": "" } : {})}
+        {...(hidden.isBelow ? { "data-more-below": "" } : {})}
         style={{
-          maskImage: `linear-gradient(to bottom, ${hidden.isAbove ? 'transparent' : 'black'} 0, black ${(hidden.isAbove ? FADE / 2 : 0).toString()}px, black calc(100% - ${(hidden.isBelow ? FADE : 0).toString()}px), ${hidden.isBelow ? 'transparent' : 'black'} 100%)`,
+          maskImage: `linear-gradient(to bottom, ${hidden.isAbove ? "transparent" : "black"} 0, black ${(hidden.isAbove ? FADE / 2 : 0).toString()}px, black calc(100% - ${(hidden.isBelow ? FADE : 0).toString()}px), ${hidden.isBelow ? "transparent" : "black"} 100%)`,
         }}
         onPointerLeave={() => {
           setPointedAt(null);
@@ -217,14 +217,14 @@ const Sidebar = ({
           }
         }}
         className={cn(
-          'valence-rail flex min-h-0 flex-1 flex-col overflow-y-auto pt-5',
-          isRail ? 'w-16 items-center gap-2 px-3' : 'w-[var(--panel-width,15rem)] gap-5 px-3',
+          "valence-rail flex min-h-0 flex-1 flex-col overflow-y-auto pt-5",
+          isRail ? "w-16 items-center gap-2 px-3" : "w-[var(--panel-width,15rem)] gap-5 px-3",
         )}
       >
         {groups.map((group, index) => (
           <SidebarGroup
             {...risingAt(index + 1)}
-            {...(risesIn ? { className: 'valence-rise' } : {})}
+            {...(risesIn ? { className: "valence-rise" } : {})}
             key={group.id ?? group.label ?? `group-${index.toString()}`}
             {...(group.label === undefined ? {} : { label: group.label })}
             {...(group.count === undefined ? {} : { count: group.count })}
@@ -257,9 +257,9 @@ const Sidebar = ({
         <div
           {...risingAt(groups.length + 1)}
           className={cn(
-            'flex shrink-0 flex-col gap-2 pt-3',
-            risesIn && 'valence-rise',
-            isRail ? 'w-16 items-center px-3' : 'w-[var(--panel-width,15rem)] px-3',
+            "flex shrink-0 flex-col gap-2 pt-3",
+            risesIn && "valence-rise",
+            isRail ? "w-16 items-center px-3" : "w-[var(--panel-width,15rem)] px-3",
           )}
         >
           {footer}
@@ -269,6 +269,6 @@ const Sidebar = ({
   );
 };
 
-Sidebar.displayName = 'Sidebar';
+Sidebar.displayName = "Sidebar";
 
 export { Sidebar };

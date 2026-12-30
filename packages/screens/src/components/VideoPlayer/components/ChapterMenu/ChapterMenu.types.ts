@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
+import type { ReactNode } from "react";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
 
 type ChapterMenuProps = {
   chapters: readonly VideoChapter[];

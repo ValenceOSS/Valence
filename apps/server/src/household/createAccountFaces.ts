@@ -1,14 +1,14 @@
-import { NAME_MAX } from '@ValenceContracts/schemas/ViewerProfile';
-import { faceOfAccount } from './faceOfAccount';
-import type { AccountFaces } from './AccountFaces';
-import type { HouseholdService } from './HouseholdService';
-import type { ProfileService } from '@ValenceServer/profiles/ProfileService';
+import { NAME_MAX } from "@ValenceContracts/schemas/ViewerProfile";
+import { faceOfAccount } from "./faceOfAccount";
+import type { AccountFaces } from "./AccountFaces";
+import type { HouseholdService } from "./HouseholdService";
+import type { ProfileService } from "@ValenceServer/profiles/ProfileService";
 
-const NO_PROFILES: Pick<ProfileService, 'list' | 'rename' | 'readAvatar' | 'savePhoto'> = {
+const NO_PROFILES: Pick<ProfileService, "list" | "rename" | "readAvatar" | "savePhoto"> = {
   list: () => Promise.resolve([]),
   rename: () => Promise.resolve(false),
   readAvatar: () => Promise.resolve(null),
-  savePhoto: () => Promise.resolve('notYours'),
+  savePhoto: () => Promise.resolve("notYours"),
 };
 
 /**
@@ -29,7 +29,7 @@ const createAccountFaces = ({
   profiles = NO_PROFILES,
 }: {
   households: HouseholdService;
-  profiles?: Pick<ProfileService, 'list' | 'rename' | 'readAvatar' | 'savePhoto'> | undefined;
+  profiles?: Pick<ProfileService, "list" | "rename" | "readAvatar" | "savePhoto"> | undefined;
 }): AccountFaces => ({
   read: async (accountId, accountName) => {
     const [stored, everyone] = await Promise.all([
@@ -53,11 +53,11 @@ const createAccountFaces = ({
     const [owner] = everyone;
 
     if (owner === undefined) {
-      return (await households.change(accountId, request)) ? 'changed' : 'gone';
+      return (await households.change(accountId, request)) ? "changed" : "gone";
     }
 
     if (request.name !== undefined && request.name !== null && request.name.length > NAME_MAX) {
-      return 'tooLong';
+      return "tooLong";
     }
 
     const changed = await profiles.rename(accountId, owner.id, {
@@ -68,7 +68,7 @@ const createAccountFaces = ({
         : { avatar: request.avatar }),
     });
 
-    return changed ? 'changed' : 'gone';
+    return changed ? "changed" : "gone";
   },
 
   savePhoto: async (accountId, photo, frame) => {
@@ -86,8 +86,8 @@ const createAccountFaces = ({
         name: owner.name,
         colour: owner.colour,
         avatar: {
-          kind: 'photo',
-          isVideo: photo.contentType.startsWith('video/'),
+          kind: "photo",
+          isVideo: photo.contentType.startsWith("video/"),
           frame: frame ?? null,
           hasFramedPicture: true,
         },

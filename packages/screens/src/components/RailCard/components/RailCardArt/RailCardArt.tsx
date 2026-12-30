@@ -1,8 +1,8 @@
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { RailCardPress } from '@ValenceScreens/components/RailCard/components/RailCardPress/RailCardPress';
-import { t } from '@ValenceI18n/t';
-import { useState } from 'react';
-import type { RailCardArtProps } from './RailCardArt.types';
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { RailCardPress } from "@ValenceScreens/components/RailCard/components/RailCardPress/RailCardPress";
+import { t } from "@ValenceI18n/t";
+import { useState } from "react";
+import type { RailCardArtProps } from "./RailCardArt.types";
 
 /**
  * A title resting as its picture alone, the way a home page lays one out: its backdrop lying flat
@@ -29,7 +29,7 @@ const RailCardArt = ({
   isLazy = false,
 }: RailCardArtProps) => {
   const [isLogoMissing, setIsLogoMissing] = useState(false);
-  const lazy = isLazy ? ({ loading: 'lazy' } as const) : {};
+  const lazy = isLazy ? ({ loading: "lazy" } as const) : {};
 
   return (
     <RailCardPress
@@ -82,7 +82,7 @@ const RailCardArt = ({
 
       {watchedFraction === undefined || watchedFraction <= 0 ? null : (
         <Progress
-          label={t('common.watched')}
+          label={t("common.watched")}
           value={Math.round(Math.min(watchedFraction, 1) * 100)}
           thin
           full
@@ -93,6 +93,6 @@ const RailCardArt = ({
   );
 };
 
-RailCardArt.displayName = 'RailCardArt';
+RailCardArt.displayName = "RailCardArt";
 
 export { RailCardArt };

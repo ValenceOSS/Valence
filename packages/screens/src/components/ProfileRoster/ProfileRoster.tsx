@@ -1,24 +1,24 @@
-import { List } from '@ValenceLabs/core/components/List/List';
-import { setAddingAProfile, useAddingAProfile } from '@ValenceClient/profiles/addingAProfile';
-import { useEffect, useRef, useState } from 'react';
+import { List } from "@ValenceLabs/core/components/List/List";
+import { setAddingAProfile, useAddingAProfile } from "@ValenceClient/profiles/addingAProfile";
+import { useEffect, useRef, useState } from "react";
 import {
   Plus as PlusFilledIcon,
   TriangleAlert as TriangleAlertFilledIcon,
-} from '@keyline-icons/react/fill';
-import { AnimatedHeight } from '@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { MOST_PROFILES } from '@ValenceContracts/constants/MOST_PROFILES';
-import { colourOfTheNextProfile } from '@ValenceContracts/functions/colourOfTheNextProfile';
-import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
-import type { ProfileRosterProps } from './ProfileRoster.types';
-import { marksOf } from '@ValenceClient/profiles/marksOf';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { AnimatedHeight } from "@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { MOST_PROFILES } from "@ValenceContracts/constants/MOST_PROFILES";
+import { colourOfTheNextProfile } from "@ValenceContracts/functions/colourOfTheNextProfile";
+import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace";
+import type { ProfileRosterProps } from "./ProfileRoster.types";
+import { marksOf } from "@ValenceClient/profiles/marksOf";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The profiles on an account, each with what it is — a child or an adult, the owner, a PIN, no
@@ -34,7 +34,7 @@ import { t } from '@ValenceI18n/t';
  *   saying whether it was added.
  */
 const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: ProfileRosterProps) => {
-  const [newcomer, setNewcomer] = useState('');
+  const [newcomer, setNewcomer] = useState("");
   const [isKids, setIsKids] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -50,7 +50,7 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
 
   const close = () => {
     isComingBack.current = true;
-    setNewcomer('');
+    setNewcomer("");
     setIsKids(false);
     setIsOpen(false);
   };
@@ -58,7 +58,7 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
   const add = async () => {
     const wanted = newcomer.trim();
 
-    if (wanted === '') {
+    if (wanted === "") {
       return;
     }
 
@@ -84,7 +84,7 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
             media={<ProfileFace profile={profile} showsPin className="size-12 text-base" />}
             description={
               <span className="flex min-w-0 items-center gap-1">
-                <span className="truncate">{marksOf(profile).join(' · ')}</span>
+                <span className="truncate">{marksOf(profile).join(" · ")}</span>
 
                 {profile.needsAPin === true ? (
                   <span
@@ -94,7 +94,7 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
                     <span aria-hidden className="font-normal text-muted">
                       ·
                     </span>
-                    {t('screens.profileFace.pinSetupRequired')}
+                    {t("screens.profileFace.pinSetupRequired")}
                     <Icon of={TriangleAlertFilledIcon} size={12} />
                   </span>
                 ) : null}
@@ -108,7 +108,7 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
 
       {profiles.length >= MOST_PROFILES ? (
         <p className="text-xs text-muted">
-          {t('screens.householdProfiles.anAccountHoldsSixProfiles')}
+          {t("screens.householdProfiles.anAccountHoldsSixProfiles")}
         </p>
       ) : (
         <AnimatedHeight>
@@ -123,14 +123,14 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
             >
               <div className="flex items-center gap-2">
                 <Field
-                  label={t('screens.setupWizard.householdStep.addSomebody')}
+                  label={t("screens.setupWizard.householdStep.addSomebody")}
                   hideLabel
                   className="min-w-0 flex-1"
                 >
                   <Input
                     value={newcomer}
                     onValueChange={setNewcomer}
-                    placeholder={t('common.name')}
+                    placeholder={t("common.name")}
                     autoComplete="off"
                     autoFocus
                   />
@@ -138,22 +138,22 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
 
                 {mayMakeKids ? (
                   <ToggleGroup
-                    label={t('screens.householdProfiles.ageGroup')}
+                    label={t("screens.householdProfiles.ageGroup")}
                     size="sm"
-                    value={isKids ? 'child' : 'adult'}
+                    value={isKids ? "child" : "adult"}
                     onValueChange={(id) => {
-                      setIsKids(id === 'child');
+                      setIsKids(id === "child");
                     }}
                   >
-                    <Toggle value="adult">{t('screens.householdProfiles.adult')}</Toggle>
-                    <Toggle value="child">{t('screens.householdProfiles.child')}</Toggle>
+                    <Toggle value="adult">{t("screens.householdProfiles.adult")}</Toggle>
+                    <Toggle value="child">{t("screens.householdProfiles.child")}</Toggle>
                   </ToggleGroup>
                 ) : null}
               </div>
 
               <div className="flex justify-end gap-2">
                 <Button variant="ghost" onClick={close}>
-                  {t('common.cancel')}
+                  {t("common.cancel")}
                 </Button>
 
                 <Button
@@ -161,9 +161,9 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
                   variant="primary"
                   icon={PlusFilledIcon}
                   loading={isAdding}
-                  disabled={newcomer.trim() === ''}
+                  disabled={newcomer.trim() === ""}
                 >
-                  {t('common.add')}
+                  {t("common.add")}
                 </Button>
               </div>
             </form>
@@ -181,7 +181,7 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
                 setIsOpen(true);
               }}
             >
-              {t('screens.setupWizard.householdStep.addSomebody')}
+              {t("screens.setupWizard.householdStep.addSomebody")}
             </Button>
           )}
         </AnimatedHeight>
@@ -190,6 +190,6 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
   );
 };
 
-ProfileRoster.displayName = 'ProfileRoster';
+ProfileRoster.displayName = "ProfileRoster";
 
 export { ProfileRoster };

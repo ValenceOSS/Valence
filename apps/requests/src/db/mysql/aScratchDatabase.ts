@@ -1,9 +1,9 @@
-import { join } from 'node:path';
-import { onTestFinished } from 'vitest';
-import { createScratchDatabase } from '@ValenceDatabase/mysql/createScratchDatabase';
-import { applyMigrations } from '@ValenceRequests/db/mysql/applyMigrations';
-import { createDatabase } from '@ValenceRequests/db/mysql/createDatabase';
-import type { RequestsDatabase } from '@ValenceRequests/db/mysql/RequestsDatabase';
+import { join } from "node:path";
+import { onTestFinished } from "vitest";
+import { createScratchDatabase } from "@ValenceDatabase/mysql/createScratchDatabase";
+import { applyMigrations } from "@ValenceRequests/db/mysql/applyMigrations";
+import { createDatabase } from "@ValenceRequests/db/mysql/createDatabase";
+import type { RequestsDatabase } from "@ValenceRequests/db/mysql/RequestsDatabase";
 
 /**
  * A MySQL or MariaDB database of its own on the server `MYSQL_TEST_URL` names, migrated exactly as
@@ -22,7 +22,7 @@ const aScratchDatabase = async (): Promise<RequestsDatabase> => {
     await drop();
   });
 
-  await applyMigrations(db, join(import.meta.dirname, '..', '..', '..', 'drizzle', 'mysql'));
+  await applyMigrations(db, join(import.meta.dirname, "..", "..", "..", "drizzle", "mysql"));
 
   return db;
 };

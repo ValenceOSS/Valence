@@ -1,11 +1,11 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const IptvOrgCatalogueSchema = z.object({
   countries: z.array(
     z.object({
       code: z.string().min(2).max(8),
       name: z.string(),
-      flag: z.string().default(''),
+      flag: z.string().default(""),
       playlistUrl: z.string().url(),
     }),
   ),

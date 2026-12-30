@@ -1,6 +1,6 @@
-import type { ImportedList, ImportedSong } from './ImportedSong';
-import { secondsOf } from './secondsOf';
-import { seconds } from './seconds';
+import type { ImportedList, ImportedSong } from "./ImportedSong";
+import { secondsOf } from "./secondsOf";
+import { seconds } from "./seconds";
 
 const BY = /\s+[-–—]\s+/u;
 
@@ -15,7 +15,7 @@ const songNamed = (named: string): ImportedSong | null => {
   const clean = named.trim();
   const split = clean.search(BY);
 
-  if (clean === '') {
+  if (clean === "") {
     return null;
   }
 
@@ -23,7 +23,7 @@ const songNamed = (named: string): ImportedSong | null => {
     ? null
     : {
         artist: clean.slice(0, split).trim(),
-        title: clean.slice(split).replace(BY, '').trim(),
+        title: clean.slice(split).replace(BY, "").trim(),
         album: null,
       };
 };
@@ -35,12 +35,12 @@ const songNamed = (named: string): ImportedSong | null => {
  * @returns The song, or null where its name says too little.
  */
 const songAt = (path: string): ImportedSong | null => {
-  const name = decodeURIComponent(path.split(/[\\/]/u).at(-1) ?? '').replace(
+  const name = decodeURIComponent(path.split(/[\\/]/u).at(-1) ?? "").replace(
     /\.[a-z0-9]{2,5}$/iu,
-    '',
+    "",
   );
 
-  return songNamed(name.replace(/^\d{1,3}[\s.-]+/u, ''));
+  return songNamed(name.replace(/^\d{1,3}[\s.-]+/u, ""));
 };
 
 /**
@@ -59,13 +59,13 @@ const readM3u = (lines: readonly string[]): ImportedList => {
     const info = /^#EXTINF:([^,]*),(.*)$/iu.exec(line);
 
     if (info !== null) {
-      const named = songNamed(info[2] ?? '');
+      const named = songNamed(info[2] ?? "");
 
       described =
         named === null
           ? null
-          : { ...named, ...seconds(secondsOf(Number.parseFloat(info[1] ?? ''))) };
-    } else if (line !== '' && !line.startsWith('#')) {
+          : { ...named, ...seconds(secondsOf(Number.parseFloat(info[1] ?? ""))) };
+    } else if (line !== "" && !line.startsWith("#")) {
       const song = described ?? songAt(line);
 
       if (song === null) {
@@ -125,17 +125,17 @@ const readPls = (lines: readonly string[]): ImportedList => {
  * @returns Its text, or null.
  */
 const textOf = (xml: string, name: string): string | null => {
-  const found = new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, 'iu').exec(xml)?.[1];
+  const found = new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, "iu").exec(xml)?.[1];
   const text = found
-    ?.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gu, '$1')
-    .replace(/&amp;/gu, '&')
-    .replace(/&lt;/gu, '<')
-    .replace(/&gt;/gu, '>')
+    ?.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gu, "$1")
+    .replace(/&amp;/gu, "&")
+    .replace(/&lt;/gu, "<")
+    .replace(/&gt;/gu, ">")
     .replace(/&quot;/gu, '"')
     .replace(/&apos;/gu, "'")
     .trim();
 
-  return text === undefined || text === '' ? null : text;
+  return text === undefined || text === "" ? null : text;
 };
 
 /**
@@ -147,25 +147,25 @@ const textOf = (xml: string, name: string): string | null => {
  */
 const readXspf = (xml: string): ImportedList => {
   const tracks = [...xml.matchAll(/<track[\s>][\s\S]*?<\/track>/giu)].map(([track]) => {
-    const title = textOf(track, 'title');
-    const artist = textOf(track, 'creator');
-    const location = textOf(track, 'location');
+    const title = textOf(track, "title");
+    const artist = textOf(track, "creator");
+    const location = textOf(track, "location");
 
     return title !== null && artist !== null
       ? {
           title,
           artist,
-          album: textOf(track, 'album'),
-          ...seconds(secondsOf(Number.parseFloat(textOf(track, 'duration') ?? ''), 1000)),
+          album: textOf(track, "album"),
+          ...seconds(secondsOf(Number.parseFloat(textOf(track, "duration") ?? ""), 1000)),
         }
       : location === null
         ? null
         : songAt(location);
   });
-  const head = xml.split(/<trackList[\s>]/iu)[0] ?? '';
+  const head = xml.split(/<trackList[\s>]/iu)[0] ?? "";
 
   return {
-    name: textOf(head, 'title'),
+    name: textOf(head, "title"),
     songs: tracks.flatMap((song) => (song === null ? [] : [song])),
     skipped: tracks.filter((song) => song === null).length,
   };
@@ -179,7 +179,7 @@ const readXspf = (xml: string): ImportedList => {
  */
 const fieldsOf = (line: string): string[] => {
   const fields: string[] = [];
-  let field = '';
+  let field = "";
   let isQuoted = false;
 
   for (let at = 0; at < line.length; at += 1) {
@@ -190,11 +190,11 @@ const fieldsOf = (line: string): string[] => {
       at += 1;
     } else if (char === '"') {
       isQuoted = !isQuoted;
-    } else if (char === ',' && !isQuoted) {
+    } else if (char === "," && !isQuoted) {
       fields.push(field);
-      field = '';
+      field = "";
     } else {
-      field += char ?? '';
+      field += char ?? "";
     }
   }
 
@@ -211,21 +211,21 @@ const fieldsOf = (line: string): string[] => {
  * @returns The list.
  */
 const readCsv = (lines: readonly string[]): ImportedList => {
-  const [head = '', ...rows] = lines.filter((line) => line.trim() !== '');
-  const headings = fieldsOf(head).map((heading) => heading.toLowerCase().replace(/[^a-z]/gu, ''));
+  const [head = "", ...rows] = lines.filter((line) => line.trim() !== "");
+  const headings = fieldsOf(head).map((heading) => heading.toLowerCase().replace(/[^a-z]/gu, ""));
   const column = (...names: string[]) =>
     headings.findIndex((heading) =>
       names.some((name) => heading === name || heading.startsWith(name)),
     );
-  const title = column('trackname', 'title', 'song', 'name');
-  const artist = column('artistname', 'artist');
-  const album = column('albumname', 'album');
+  const title = column("trackname", "title", "song", "name");
+  const artist = column("artistname", "artist");
+  const album = column("albumname", "album");
   const read = rows.map((row) => {
     const fields = fieldsOf(row);
-    const named = fields[title]?.trim() ?? '';
-    const by = (fields[artist] ?? '').split(/[,;]/u)[0]?.trim() ?? '';
+    const named = fields[title]?.trim() ?? "";
+    const by = (fields[artist] ?? "").split(/[,;]/u)[0]?.trim() ?? "";
 
-    return title === -1 || artist === -1 || named === '' || by === ''
+    return title === -1 || artist === -1 || named === "" || by === ""
       ? null
       : { title: named, artist: by, album: album === -1 ? null : (fields[album] ?? null) || null };
   });
@@ -247,19 +247,19 @@ const readCsv = (lines: readonly string[]): ImportedList => {
  * @returns The list, named for the file where it names itself nothing.
  */
 const readPlaylistFile = (fileName: string, text: string): ImportedList => {
-  const clean = text.replace(/^﻿/u, '');
+  const clean = text.replace(/^﻿/u, "");
   const lines = clean.split(/\r?\n/u).map((line) => line.trim());
-  const extension = /\.([a-z0-9]+)$/iu.exec(fileName)?.[1]?.toLowerCase() ?? '';
+  const extension = /\.([a-z0-9]+)$/iu.exec(fileName)?.[1]?.toLowerCase() ?? "";
   const read =
-    extension === 'xspf' || /<playlist[\s>][\s\S]*<trackList/iu.test(clean)
+    extension === "xspf" || /<playlist[\s>][\s\S]*<trackList/iu.test(clean)
       ? readXspf(clean)
-      : extension === 'pls' || lines.some((line) => /^\[playlist\]$/iu.test(line))
+      : extension === "pls" || lines.some((line) => /^\[playlist\]$/iu.test(line))
         ? readPls(lines)
-        : extension === 'csv'
+        : extension === "csv"
           ? readCsv(lines)
           : readM3u(lines);
 
-  return { ...read, name: read.name ?? fileName.replace(/\.[a-z0-9]+$/iu, '') };
+  return { ...read, name: read.name ?? fileName.replace(/\.[a-z0-9]+$/iu, "") };
 };
 
 export { readPlaylistFile };

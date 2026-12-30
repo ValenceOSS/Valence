@@ -1,17 +1,17 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { Spinner } from '@ValenceUI/Spinner';
-import { cancelMediaImport } from '@ValenceClient/imports/cancelMediaImport';
-import { planMediaImport } from '@ValenceClient/imports/planMediaImport';
-import { startMediaImport } from '@ValenceClient/imports/startMediaImport';
-import type { MediaImportRun } from '@ValenceContracts/schemas/MediaImport';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { ImportReportView } from '@ValenceScreens/components/ImportWizard/components/ImportReportView/ImportReportView';
-import { RunProgress } from '@ValenceScreens/components/ImportWizard/components/RunProgress/RunProgress';
-import { useImportRun } from '@ValenceScreens/components/ImportWizard/useImportRun';
-import type { PlanStepProps } from './PlanStep.types';
+import { useCallback, useEffect, useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { Callout } from "@ValenceUI/Callout";
+import { Spinner } from "@ValenceUI/Spinner";
+import { cancelMediaImport } from "@ValenceClient/imports/cancelMediaImport";
+import { planMediaImport } from "@ValenceClient/imports/planMediaImport";
+import { startMediaImport } from "@ValenceClient/imports/startMediaImport";
+import type { MediaImportRun } from "@ValenceContracts/schemas/MediaImport";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { ImportReportView } from "@ValenceScreens/components/ImportWizard/components/ImportReportView/ImportReportView";
+import { RunProgress } from "@ValenceScreens/components/ImportWizard/components/RunProgress/RunProgress";
+import { useImportRun } from "@ValenceScreens/components/ImportWizard/useImportRun";
+import type { PlanStepProps } from "./PlanStep.types";
 
 /**
  * The dry run: everything on the old server read and matched without anything written, followed
@@ -34,8 +34,8 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
 
     const answer = await planMediaImport(source.id, choice);
 
-    if (answer.kind === 'refused') {
-      setProblem(answer.refusal?.message ?? t('error.common.thatCouldNotBeDone'));
+    if (answer.kind === "refused") {
+      setProblem(answer.refusal?.message ?? t("error.common.thatCouldNotBeDone"));
 
       return;
     }
@@ -54,8 +54,8 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
 
     setIsStarting(false);
 
-    if (answer.kind === 'refused') {
-      setProblem(answer.refusal?.message ?? t('error.common.thatCouldNotBeDone'));
+    if (answer.kind === "refused") {
+      setProblem(answer.refusal?.message ?? t("error.common.thatCouldNotBeDone"));
 
       return;
     }
@@ -65,7 +65,7 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
 
   const back = (
     <Button variant="ghost" className="-ms-3" onClick={onBack}>
-      {t('common.back')}
+      {t("common.back")}
     </Button>
   );
 
@@ -81,7 +81,7 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
               void plan();
             }}
           >
-            {t('screens.importWizard.planStep.planAgain')}
+            {t("screens.importWizard.planStep.planAgain")}
           </Button>
         </div>
       </div>
@@ -90,15 +90,15 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
 
   if (run === null) {
     return (
-      <Spinner isCentered size="sm" label={t('screens.importWizard.planStep.startingTheDryRun')} />
+      <Spinner isCentered size="sm" label={t("screens.importWizard.planStep.startingTheDryRun")} />
     );
   }
 
-  if (run.state === 'planning') {
+  if (run.state === "planning") {
     return (
       <div className="flex flex-col gap-4">
         <p className="text-sm text-text-muted">
-          {t('screens.importWizard.planStep.readingEverythingWritingNothing', {
+          {t("screens.importWizard.planStep.readingEverythingWritingNothing", {
             source: source.name,
           })}
         </p>
@@ -106,7 +106,7 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
           run={run}
           onCancel={() => {
             void cancelMediaImport(run.id).then((answer) => {
-              if (answer.kind === 'answered') {
+              if (answer.kind === "answered") {
                 setStarted(answer.value);
               }
             });
@@ -116,14 +116,14 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
     );
   }
 
-  if (run.state === 'failed' || run.state === 'cancelled' || run.report === null) {
+  if (run.state === "failed" || run.state === "cancelled" || run.report === null) {
     return (
       <div className="flex flex-col gap-4">
         <Callout
-          tone={run.state === 'failed' ? 'danger' : 'quiet'}
+          tone={run.state === "failed" ? "danger" : "quiet"}
           title={
             run.failure === null
-              ? t('screens.importWizard.planStep.theDryRunStopped')
+              ? t("screens.importWizard.planStep.theDryRunStopped")
               : translateMessage(run.failure)
           }
         />
@@ -135,7 +135,7 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
               void plan();
             }}
           >
-            {t('screens.importWizard.planStep.planAgain')}
+            {t("screens.importWizard.planStep.planAgain")}
           </Button>
         </div>
       </div>
@@ -145,7 +145,7 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
   return (
     <div className="flex flex-col gap-6">
       <p className="text-sm text-text-muted">
-        {t('screens.importWizard.planStep.nothingHasBeenWrittenYet')}
+        {t("screens.importWizard.planStep.nothingHasBeenWrittenYet")}
       </p>
 
       <ImportReportView report={run.report} />
@@ -160,7 +160,7 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
               void plan();
             }}
           >
-            {t('screens.importWizard.planStep.planAgain')}
+            {t("screens.importWizard.planStep.planAgain")}
           </Button>
 
           <Button
@@ -171,7 +171,7 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
               void bringAcross(run);
             }}
           >
-            {t('screens.importWizard.planStep.importEverything')}
+            {t("screens.importWizard.planStep.importEverything")}
           </Button>
         </span>
       </div>
@@ -179,6 +179,6 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
   );
 };
 
-PlanStep.displayName = 'PlanStep';
+PlanStep.displayName = "PlanStep";
 
 export { PlanStep };

@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
-import { PageDot } from '@ValenceTv/components/PageDots/components/PageDot/PageDot';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { PAGE_DOT } from '@ValenceTv/components/PageDots/PAGE_DOT';
-import { placeOfDot } from '@ValenceTv/components/PageDots/placeOfDot';
-import type { PageDotsProps } from './PageDots.types';
+import { useEffect, useRef, useState } from "react";
+import { Animated, Easing, StyleSheet, View } from "react-native";
+import { PageDot } from "@ValenceTv/components/PageDots/components/PageDot/PageDot";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { PAGE_DOT } from "@ValenceTv/components/PageDots/PAGE_DOT";
+import { placeOfDot } from "@ValenceTv/components/PageDots/placeOfDot";
+import type { PageDotsProps } from "./PageDots.types";
 
 /**
  * The dots that say how many things take turns in a space, which one it is now and how long it has
@@ -95,23 +95,23 @@ const PageDots = ({ count, current, turnMs, isRunning, onTurnDone }: PageDotsPro
   );
 };
 
-PageDots.displayName = 'PageDots';
+PageDots.displayName = "PageDots";
 
 const styles = StyleSheet.create({
   row: { height: PAGE_DOT.size },
   dots: { ...StyleSheet.absoluteFill, opacity: 0.35 },
   filling: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     width: PAGE_DOT.currentWidth,
     height: PAGE_DOT.size,
     borderRadius: PAGE_DOT.size / 2,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   filled: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: '#ffffff',
-    transformOrigin: 'left center',
+    backgroundColor: "#ffffff",
+    transformOrigin: "left center",
   },
 });
 

@@ -1,5 +1,5 @@
-import type { AMenuItem } from '@ValenceMobile/components/AMenu/AMenu.types';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
+import type { AMenuItem } from "@ValenceMobile/components/AMenu/AMenu.types";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
 
 type ATrackRowProps = {
   track: MusicTrack;

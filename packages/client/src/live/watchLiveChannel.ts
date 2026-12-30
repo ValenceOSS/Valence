@@ -1,7 +1,7 @@
-import { sendToLiveTv } from './sendToLiveTv';
-import { LiveStreamSchema } from '@ValenceContracts/schemas/LiveTv';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
-import type { LiveLeaving, LiveStream } from '@ValenceContracts/schemas/LiveTv';
+import { sendToLiveTv } from "./sendToLiveTv";
+import { LiveStreamSchema } from "@ValenceContracts/schemas/LiveTv";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
+import type { LiveLeaving, LiveStream } from "@ValenceContracts/schemas/LiveTv";
 
 /**
  * Asks where to play a channel from, through the server.
@@ -17,7 +17,7 @@ const watchLiveChannel = (
 ): Promise<Sent<LiveStream | null>> =>
   sendToLiveTv(
     `/channels/${encodeURIComponent(id)}/watch`,
-    'POST',
+    "POST",
     LiveStreamSchema,
     leaving === null ? undefined : { leaving },
   );

@@ -1,16 +1,16 @@
-import { describe, expect, it } from 'vitest';
-import { buildSearchRequests } from './buildSearchRequests';
-import { createCategoryMap } from './createCategoryMap';
-import { queryVariables } from './queryVariables';
-import { readDefinition } from './readDefinition';
-import type { ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
+import { describe, expect, it } from "vitest";
+import { buildSearchRequests } from "./buildSearchRequests";
+import { createCategoryMap } from "./createCategoryMap";
+import { queryVariables } from "./queryVariables";
+import { readDefinition } from "./readDefinition";
+import type { ReleaseSearch } from "@ValenceContracts/schemas/Indexer";
 
-const NOW = Date.parse('2026-09-19T12:00:00.000Z');
+const NOW = Date.parse("2026-09-19T12:00:00.000Z");
 
 /**
  * A definition with the search block given.
  */
-const aDefinition = (search: string, encoding = 'UTF-8') => {
+const aDefinition = (search: string, encoding = "UTF-8") => {
   const definition = readDefinition(`id: x
 name: X
 links: [https://x.example/]
@@ -32,7 +32,7 @@ ${search}
 `);
 
   if (definition === null) {
-    throw new Error('The test definition does not read.');
+    throw new Error("The test definition does not read.");
   }
 
   return definition;
@@ -48,15 +48,15 @@ const build = (
 ) =>
   buildSearchRequests({
     definition,
-    variables: { ...queryVariables(search), '.Config.sitelink': 'https://x.example/' },
+    variables: { ...queryVariables(search), ".Config.sitelink": "https://x.example/" },
     categories: createCategoryMap(definition.caps),
     asked,
-    siteLink: 'https://x.example/',
+    siteLink: "https://x.example/",
     nowMs: NOW,
   });
 
-describe('buildSearchRequests', () => {
-  it('builds a request with the inputs as a query string', () => {
+describe("buildSearchRequests", () => {
+  it("builds a request with the inputs as a query string", () => {
     const [request] = build(
       aDefinition(`  paths:
     - path: browse.php
@@ -64,27 +64,27 @@ describe('buildSearchRequests', () => {
     search: "{{ .Keywords }}"
     incldead: 1
     empty: "{{ .Query.Album }}"`),
-      { query: 'dune part two' },
+      { query: "dune part two" },
     );
 
     expect(request).toMatchObject({
-      url: 'https://x.example/browse.php?search=dune+part+two&incldead=1',
-      method: 'GET',
+      url: "https://x.example/browse.php?search=dune+part+two&incldead=1",
+      method: "GET",
       body: null,
     });
   });
 
-  it('writes values into the path encoded for a path', () => {
+  it("writes values into the path encoded for a path", () => {
     const [request] = build(
       aDefinition(`  paths:
     - path: "search/{{ .Keywords }}/1/"`),
-      { query: 'dune & co' },
+      { query: "dune & co" },
     );
 
-    expect(request?.url).toBe('https://x.example/search/dune%20%26%20co/1/');
+    expect(request?.url).toBe("https://x.example/search/dune%20%26%20co/1/");
   });
 
-  it('applies the keyword filters to .Keywords', () => {
+  it("applies the keyword filters to .Keywords", () => {
     const [request] = build(
       aDefinition(`  paths:
     - path: s.php
@@ -94,13 +94,13 @@ describe('buildSearchRequests', () => {
   inputs:
     q: "{{ .Keywords }}"
     raw: "{{ .Query.Keywords }}"`),
-      { query: 'dune part two' },
+      { query: "dune part two" },
     );
 
-    expect(request?.url).toBe('https://x.example/s.php?q=dune%25part%25two&raw=dune+part+two');
+    expect(request?.url).toBe("https://x.example/s.php?q=dune%25part%25two&raw=dune+part+two");
   });
 
-  it('sends nothing for words the keyword filters leave without a letter', () => {
+  it("sends nothing for words the keyword filters leave without a letter", () => {
     const dotting = aDefinition(`  paths:
     - path: q.php
   keywordsfilters:
@@ -109,40 +109,40 @@ describe('buildSearchRequests', () => {
   inputs:
     q: "{{ .Keywords }}"`);
 
-    expect(build(dotting, { query: '涼宮ハルヒの憂鬱' })).toEqual([]);
-    expect(build(dotting, { query: 'Haruhi Suzumiya' }).map((one) => one.url)).toEqual([
-      'https://x.example/q.php?q=Haruhi.Suzumiya',
+    expect(build(dotting, { query: "涼宮ハルヒの憂鬱" })).toEqual([]);
+    expect(build(dotting, { query: "Haruhi Suzumiya" }).map((one) => one.url)).toEqual([
+      "https://x.example/q.php?q=Haruhi.Suzumiya",
     ]);
-    expect(build(dotting, { query: '' })).toHaveLength(1);
+    expect(build(dotting, { query: "" })).toHaveLength(1);
   });
 
-  it('writes $raw inputs as they are, encoding only the values in them', () => {
+  it("writes $raw inputs as they are, encoding only the values in them", () => {
     const [request] = build(
       aDefinition(`  paths:
     - path: b.php
   inputs:
     $raw: "{{ range .Categories }}cat[]={{.}}&{{end}}q={{ .Keywords }}"`),
-      { query: 'a b' },
+      { query: "a b" },
       [2000, 5000],
     );
 
-    expect(request?.url).toBe('https://x.example/b.php?cat[]=1&cat[]=2&q=a+b');
+    expect(request?.url).toBe("https://x.example/b.php?cat[]=1&cat[]=2&q=a+b");
   });
 
-  it('searches the default categories where the search asks for none it has', () => {
+  it("searches the default categories where the search asks for none it has", () => {
     const [request] = build(
       aDefinition(`  paths:
     - path: b.php
   inputs:
     c: "{{ join .Categories \\",\\" }}"`),
-      { query: 'x' },
+      { query: "x" },
       [7000],
     );
 
-    expect(request?.url).toBe('https://x.example/b.php?c=1');
+    expect(request?.url).toBe("https://x.example/b.php?c=1");
   });
 
-  it('uses a path only for the categories it names, or all but those after !', () => {
+  it("uses a path only for the categories it names, or all but those after !", () => {
     const definition = aDefinition(`  paths:
     - path: normal.php
       categories: ["!", 9]
@@ -151,19 +151,19 @@ describe('buildSearchRequests', () => {
   inputs:
     c: "{{ join .Categories \\",\\" }}"`);
 
-    expect(build(definition, { query: 'x' }, [2000, 5000]).map((request) => request.url)).toEqual([
-      'https://x.example/normal.php?c=1%2C2',
+    expect(build(definition, { query: "x" }, [2000, 5000]).map((request) => request.url)).toEqual([
+      "https://x.example/normal.php?c=1%2C2",
     ]);
-    expect(build(definition, { query: 'x' }, [6000]).map((request) => request.url)).toEqual([
-      'https://x.example/adult.php?c=9',
+    expect(build(definition, { query: "x" }, [6000]).map((request) => request.url)).toEqual([
+      "https://x.example/adult.php?c=9",
     ]);
-    expect(build(definition, { query: 'x' }, [2000, 6000]).map((request) => request.url)).toEqual([
-      'https://x.example/normal.php?c=1',
-      'https://x.example/adult.php?c=9',
+    expect(build(definition, { query: "x" }, [2000, 6000]).map((request) => request.url)).toEqual([
+      "https://x.example/normal.php?c=1",
+      "https://x.example/adult.php?c=9",
     ]);
   });
 
-  it('posts where the path says so, in the site’s character set, with its headers', () => {
+  it("posts where the path says so, in the site’s character set, with its headers", () => {
     const [request] = build(
       aDefinition(
         `  paths:
@@ -174,20 +174,20 @@ describe('buildSearchRequests', () => {
     referer: "{{ .Config.sitelink }}"
   inputs:
     q: "{{ .Keywords }}"`,
-        'windows-1251',
+        "windows-1251",
       ),
-      { query: 'Мир' },
+      { query: "Мир" },
     );
 
     expect(request).toMatchObject({
-      url: 'https://x.example/search',
-      method: 'POST',
-      body: 'q=%CC%E8%F0',
-      headers: { 'x-requested-with': 'XMLHttpRequest', referer: 'https://x.example/' },
+      url: "https://x.example/search",
+      method: "POST",
+      body: "q=%CC%E8%F0",
+      headers: { "x-requested-with": "XMLHttpRequest", referer: "https://x.example/" },
     });
   });
 
-  it('keeps empty inputs where the definition says they matter, and adds to an existing query', () => {
+  it("keeps empty inputs where the definition says they matter, and adds to an existing query", () => {
     const [request] = build(
       aDefinition(`  allowEmptyInputs: true
   paths:
@@ -200,33 +200,33 @@ describe('buildSearchRequests', () => {
       {},
     );
 
-    expect(request?.url).toBe('https://x.example/b.php?view=list&q=');
+    expect(request?.url).toBe("https://x.example/b.php?view=list&q=");
   });
 
-  it('asks the same address once', () => {
+  it("asks the same address once", () => {
     const requests = build(
       aDefinition(`  paths:
     - path: b.php
     - path: b.php`),
-      { query: 'x' },
+      { query: "x" },
     );
 
     expect(requests).toHaveLength(1);
   });
 
-  it('falls back to the single path of an older definition', () => {
-    expect(build(aDefinition(`  path: old.php`), {})[0]?.url).toBe('https://x.example/old.php');
+  it("falls back to the single path of an older definition", () => {
+    expect(build(aDefinition(`  path: old.php`), {})[0]?.url).toBe("https://x.example/old.php");
     expect(build(aDefinition(`  inputs: {}`), {})).toEqual([]);
   });
 
-  it('carries the variables each request is read with', () => {
+  it("carries the variables each request is read with", () => {
     const [request] = build(
       aDefinition(`  paths:
     - path: b.php`),
-      { query: 'dune' },
+      { query: "dune" },
       [5000],
     );
 
-    expect(request?.variables).toMatchObject({ '.Keywords': 'dune', '.Categories': ['2'] });
+    expect(request?.variables).toMatchObject({ ".Keywords": "dune", ".Categories": ["2"] });
   });
 });

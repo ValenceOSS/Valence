@@ -1,11 +1,11 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { PICTURE_FOLDERS } from './PICTURE_FOLDERS';
-import { handedOutCopyOf } from './handedOutCopyOf';
-import { isThere } from './isThere';
-import { moveFile } from './moveFile';
-import { processedNameOf } from './processedNameOf';
-import type { PictureCrop } from './PictureCrop';
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { PICTURE_FOLDERS } from "./PICTURE_FOLDERS";
+import { handedOutCopyOf } from "./handedOutCopyOf";
+import { isThere } from "./isThere";
+import { moveFile } from "./moveFile";
+import { processedNameOf } from "./processedNameOf";
+import type { PictureCrop } from "./PictureCrop";
 
 /**
  * Brings pictures kept before they were cleaned up to date: each upload still loose in the folder is

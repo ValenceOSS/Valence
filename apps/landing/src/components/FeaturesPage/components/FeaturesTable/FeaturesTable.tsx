@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { Check as CheckIcon, ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { FEATURE_GROUPS } from '@ValenceLanding/content/features/FEATURE_GROUPS';
+import { useState } from "react";
+import { Check as CheckIcon, ChevronDown as ChevronDownIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
+import { FEATURE_GROUPS } from "@ValenceLanding/content/features/FEATURE_GROUPS";
 
 const FOLD =
-  'grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none';
+  "grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none";
 
-const OPEN = 'grid-rows-[1fr] opacity-100';
+const OPEN = "grid-rows-[1fr] opacity-100";
 
-const SHUT = 'grid-rows-[0fr] opacity-0';
+const SHUT = "grid-rows-[0fr] opacity-0";
 
 /**
  * Every feature in one compact table under area headings that open and close, the first open to
@@ -73,8 +73,8 @@ const FeaturesTable = () => {
                       of={ChevronDownIcon}
                       size={14}
                       className={cn(
-                        'transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]',
-                        isOpen ? '' : '-rotate-90',
+                        "transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                        isOpen ? "" : "-rotate-90",
                       )}
                     />
                     {group.title}
@@ -90,8 +90,8 @@ const FeaturesTable = () => {
                   inert={!isOpen}
                   aria-hidden={!isOpen}
                   className={cn(
-                    'border-t transition-colors duration-300 motion-reduce:transition-none',
-                    isOpen ? 'border-border/50' : 'border-transparent',
+                    "border-t transition-colors duration-300 motion-reduce:transition-none",
+                    isOpen ? "border-border/50" : "border-transparent",
                   )}
                 >
                   <th scope="row" className="p-0 text-start align-top font-medium text-text">
@@ -136,6 +136,6 @@ const FeaturesTable = () => {
   );
 };
 
-FeaturesTable.displayName = 'FeaturesTable';
+FeaturesTable.displayName = "FeaturesTable";
 
 export { FeaturesTable };

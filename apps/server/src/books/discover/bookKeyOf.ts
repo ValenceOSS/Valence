@@ -10,13 +10,13 @@ const bookKeyOf = (title: string, author: string | null | undefined): string => 
   const words = (text: string) =>
     text
       .toLowerCase()
-      .normalize('NFKD')
-      .replace(/\p{M}/gu, '')
-      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, "")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
       .trim();
   const titled = words(title.split(/[:(]/u)[0] ?? title);
   const surname =
-    author === null || author === undefined ? '' : (words(author).split(' ').at(-1) ?? '');
+    author === null || author === undefined ? "" : (words(author).split(" ").at(-1) ?? "");
 
   return `${titled}|${surname}`;
 };

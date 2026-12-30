@@ -7,6 +7,6 @@ const SEPARATOR_RUNS = /(?<=[^\s._]{2})[._]+|[._]+(?=[^\s._]{2})/gu;
  * @param name - The name as a file or folder gives it.
  * @returns It with spaces between its words.
  */
-const spaceOutName = (name: string): string => name.replace(SEPARATOR_RUNS, ' ').trim();
+const spaceOutName = (name: string): string => name.replace(SEPARATOR_RUNS, " ").trim();
 
 export { spaceOutName };

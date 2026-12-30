@@ -1,7 +1,7 @@
 name: Documentation
 description: Something in the docs is wrong, missing or hard to follow.
-title: '[Docs]: '
-labels: ['documentation']
+title: "[Docs]: "
+labels: ["documentation"]
 body:
   - type: input
     id: page

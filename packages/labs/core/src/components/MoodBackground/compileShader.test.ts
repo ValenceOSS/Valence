@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { compileShader } from './compileShader';
+import { describe, expect, it, vi } from "vitest";
+import { compileShader } from "./compileShader";
 
 const gl = (made: WebGLShader | null, ok: boolean) => ({
   COMPILE_STATUS: 0x8b81 as const,
@@ -9,14 +9,14 @@ const gl = (made: WebGLShader | null, ok: boolean) => ({
   getShaderParameter: vi.fn(() => ok),
 });
 
-describe('compileShader', () => {
-  it('gives back the shader once it compiles', () => {
+describe("compileShader", () => {
+  it("gives back the shader once it compiles", () => {
     const shader = {};
-    expect(compileShader(gl(shader, true), 1, 'void main(){}')).toBe(shader);
+    expect(compileShader(gl(shader, true), 1, "void main(){}")).toBe(shader);
   });
 
-  it('gives nothing back when it cannot be made or will not compile', () => {
-    expect(compileShader(gl(null, true), 1, '')).toBeNull();
-    expect(compileShader(gl({}, false), 1, '')).toBeNull();
+  it("gives nothing back when it cannot be made or will not compile", () => {
+    expect(compileShader(gl(null, true), 1, "")).toBeNull();
+    expect(compileShader(gl({}, false), 1, "")).toBeNull();
   });
 });

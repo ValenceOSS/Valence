@@ -16,7 +16,7 @@ const SPINE = /<spine\b[^>]{0,2000}>/i;
 
 const REFINING_META = /<meta\b([^>]{0,2000})>([^<]*)<\/meta>/gi;
 
-const NCX_TYPE = 'application/x-dtbncx+xml';
+const NCX_TYPE = "application/x-dtbncx+xml";
 
 type EpubPackage = {
   title: string | null;
@@ -38,7 +38,7 @@ type EpubPackage = {
  * @returns Its value, or nothing where the tag does not carry it.
  */
 const attribute = (tag: string, name: string): string | null => {
-  const found = new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`, 'i').exec(tag);
+  const found = new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`, "i").exec(tag);
 
   return found?.[1] ?? null;
 };
@@ -56,16 +56,16 @@ const attribute = (tag: string, name: string): string | null => {
  * @returns The path inside the archive, or nothing where it named somewhere it may not.
  */
 const insideTheBook = (base: string, href: string): string | null => {
-  const at = href.split(/[#?]/)[0] ?? '';
-  const parts = base === '' ? [] : base.split('/');
+  const at = href.split(/[#?]/)[0] ?? "";
+  const parts = base === "" ? [] : base.split("/");
   const resolved: string[] = [...parts];
 
-  for (const step of at.split('/')) {
-    if (step === '' || step === '.') {
+  for (const step of at.split("/")) {
+    if (step === "" || step === ".") {
       continue;
     }
 
-    if (step === '..') {
+    if (step === "..") {
       if (resolved.length === 0) {
         return null;
       }
@@ -78,7 +78,7 @@ const insideTheBook = (base: string, href: string): string | null => {
     resolved.push(step);
   }
 
-  return resolved.length === 0 ? null : resolved.join('/');
+  return resolved.length === 0 ? null : resolved.join("/");
 };
 
 /**
@@ -102,7 +102,7 @@ const insideTheBook = (base: string, href: string): string | null => {
  * @returns What the book says about itself.
  */
 const readEpubPackage = (packageAt: string, packageXml: string): EpubPackage => {
-  const base = packageAt.includes('/') ? packageAt.slice(0, packageAt.lastIndexOf('/')) : '';
+  const base = packageAt.includes("/") ? packageAt.slice(0, packageAt.lastIndexOf("/")) : "";
   const manifest = new Map<string, string>();
   const byId = new Map<string, { href: string; mediaType: string }>();
   let coverHref: string | null = null;
@@ -110,9 +110,9 @@ const readEpubPackage = (packageAt: string, packageXml: string): EpubPackage => 
   let ncxHref: string | null = null;
 
   for (const [tag] of packageXml.matchAll(MANIFEST_ITEM)) {
-    const id = attribute(tag, 'id');
-    const href = attribute(tag, 'href');
-    const mediaType = attribute(tag, 'media-type') ?? 'application/octet-stream';
+    const id = attribute(tag, "id");
+    const href = attribute(tag, "href");
+    const mediaType = attribute(tag, "media-type") ?? "application/octet-stream";
 
     if (id === null || href === null) {
       continue;
@@ -127,13 +127,13 @@ const readEpubPackage = (packageAt: string, packageXml: string): EpubPackage => 
     manifest.set(inside, mediaType);
     byId.set(id, { href: inside, mediaType });
 
-    const properties = (attribute(tag, 'properties') ?? '').split(/\s+/);
+    const properties = (attribute(tag, "properties") ?? "").split(/\s+/);
 
-    if (properties.includes('cover-image')) {
+    if (properties.includes("cover-image")) {
       coverHref = inside;
     }
 
-    if (properties.includes('nav')) {
+    if (properties.includes("nav")) {
       navHref = inside;
     }
 
@@ -143,14 +143,14 @@ const readEpubPackage = (packageAt: string, packageXml: string): EpubPackage => 
   }
 
   for (const [tag] of packageXml.matchAll(META)) {
-    const content = attribute(tag, 'content');
+    const content = attribute(tag, "content");
 
-    if (coverHref === null && attribute(tag, 'name') === 'cover' && content !== null) {
+    if (coverHref === null && attribute(tag, "name") === "cover" && content !== null) {
       coverHref = byId.get(content)?.href ?? null;
     }
   }
 
-  const tocId = attribute(SPINE.exec(packageXml)?.[0] ?? '', 'toc');
+  const tocId = attribute(SPINE.exec(packageXml)?.[0] ?? "", "toc");
   const namedToc = tocId === null ? undefined : byId.get(tocId);
 
   if (namedToc !== undefined) {
@@ -160,7 +160,7 @@ const readEpubPackage = (packageAt: string, packageXml: string): EpubPackage => 
   const spine: { href: string; mediaType: string }[] = [];
 
   for (const [tag] of packageXml.matchAll(SPINE_ITEM)) {
-    const id = attribute(tag, 'idref');
+    const id = attribute(tag, "idref");
     const found = id === null ? undefined : byId.get(id);
 
     if (found !== undefined) {
@@ -171,7 +171,7 @@ const readEpubPackage = (packageAt: string, packageXml: string): EpubPackage => 
   const authors: string[] = [];
 
   for (const [, name] of packageXml.matchAll(CREATOR)) {
-    if (name !== undefined && name.trim() !== '') {
+    if (name !== undefined && name.trim() !== "") {
       authors.push(name.trim());
     }
   }
@@ -181,10 +181,10 @@ const readEpubPackage = (packageAt: string, packageXml: string): EpubPackage => 
   const description = DESCRIPTION.exec(packageXml)?.[1]?.trim();
 
   return {
-    title: title === undefined || title === '' ? null : title,
+    title: title === undefined || title === "" ? null : title,
     series,
     authors,
-    description: description === undefined || description === '' ? null : description,
+    description: description === undefined || description === "" ? null : description,
     spine,
     manifest,
     coverHref,
@@ -200,9 +200,9 @@ const readEpubPackage = (packageAt: string, packageXml: string): EpubPackage => 
  * @returns The number, or nothing.
  */
 const positionOf = (said: string | null | undefined): number | null => {
-  const position = Number((said ?? '').trim());
+  const position = Number((said ?? "").trim());
 
-  return (said ?? '').trim() === '' || !Number.isFinite(position) ? null : position;
+  return (said ?? "").trim() === "" || !Number.isFinite(position) ? null : position;
 };
 
 /**
@@ -214,34 +214,34 @@ const positionOf = (said: string | null | undefined): number | null => {
  */
 const seriesIn = (packageXml: string): { name: string; position: number | null } | null => {
   const refining = [...packageXml.matchAll(REFINING_META)].map(
-    ([, attributes = '', text = '']) => ({
+    ([, attributes = "", text = ""]) => ({
       tag: `<meta${attributes}>`,
       text: text.trim(),
     }),
   );
   const collection = refining.find(
-    ({ tag, text }) => attribute(tag, 'property') === 'belongs-to-collection' && text !== '',
+    ({ tag, text }) => attribute(tag, "property") === "belongs-to-collection" && text !== "",
   );
 
   if (collection !== undefined) {
-    const id = attribute(collection.tag, 'id');
+    const id = attribute(collection.tag, "id");
     const place = refining.find(
       ({ tag }) =>
         id !== null &&
-        attribute(tag, 'refines') === `#${id}` &&
-        attribute(tag, 'property') === 'group-position',
+        attribute(tag, "refines") === `#${id}` &&
+        attribute(tag, "property") === "group-position",
     );
 
     return { name: collection.text, position: positionOf(place?.text) };
   }
 
   const tags = [...packageXml.matchAll(META)].map(([tag]) => tag);
-  const named = (name: string) => tags.find((tag) => attribute(tag, 'name') === name) ?? null;
-  const name = attribute(named('calibre:series') ?? '', 'content')?.trim() ?? '';
+  const named = (name: string) => tags.find((tag) => attribute(tag, "name") === name) ?? null;
+  const name = attribute(named("calibre:series") ?? "", "content")?.trim() ?? "";
 
-  return name === ''
+  return name === ""
     ? null
-    : { name, position: positionOf(attribute(named('calibre:series_index') ?? '', 'content')) };
+    : { name, position: positionOf(attribute(named("calibre:series_index") ?? "", "content")) };
 };
 
 /**

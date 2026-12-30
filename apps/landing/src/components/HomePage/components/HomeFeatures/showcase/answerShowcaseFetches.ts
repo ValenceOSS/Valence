@@ -1,5 +1,5 @@
-import { answerShowcase } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/answerShowcase';
-import { SHOWCASE_TUNING } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_TUNING';
+import { answerShowcase } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/answerShowcase";
+import { SHOWCASE_TUNING } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_TUNING";
 
 const TUNING = /^\/api\/live\/channels\/[^/]+\/watch$/u;
 
@@ -18,7 +18,7 @@ const answerShowcaseFetches = (): void => {
       window.location.href,
     );
 
-    if (!asked.pathname.startsWith('/api/')) {
+    if (!asked.pathname.startsWith("/api/")) {
       return passOn(input, init);
     }
 
@@ -28,7 +28,7 @@ const answerShowcaseFetches = (): void => {
       window.dispatchEvent(new Event(SHOWCASE_TUNING));
     }
 
-    if (isTuning || asked.pathname.endsWith('/preview')) {
+    if (isTuning || asked.pathname.endsWith("/preview")) {
       return new Promise<Response>(() => {});
     }
 

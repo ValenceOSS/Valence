@@ -1,6 +1,6 @@
-import { audioStreamInLanguage } from '@ValenceCore/functions/audioStreamInLanguage';
-import { readLanguage } from '@ValenceCore/functions/describeTrack';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
+import { audioStreamInLanguage } from "@ValenceCore/functions/audioStreamInLanguage";
+import { readLanguage } from "@ValenceCore/functions/describeTrack";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
 /**
  * The language to pick one file's sound track in: the one a listener asked to hear where the file

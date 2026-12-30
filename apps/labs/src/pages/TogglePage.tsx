@@ -13,7 +13,7 @@ import {
   Strikethrough,
   Sun,
   Underline,
-} from '@keyline-icons/react';
+} from "@keyline-icons/react";
 import {
   AlignCenter as AlignCenterFill,
   AlignLeft as AlignLeftFill,
@@ -29,12 +29,12 @@ import {
   Strikethrough as StrikethroughFill,
   Sun as SunFill,
   Underline as UnderlineFill,
-} from '@keyline-icons/react/fill';
-import { useState } from 'react';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+} from "@keyline-icons/react/fill";
+import { useState } from "react";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const ToggleSection = () => {
   const [shuffle, setShuffle] = useState(false);
@@ -67,15 +67,15 @@ const ToggleSection = () => {
           </Toggle>
           <Toggle disabled icon={Repeat} pressedIcon={RepeatFill} label="Repeat (disabled)" />
         </div>
-        <p className="muted">Shuffle is {shuffle ? 'on' : 'off'}.</p>
+        <p className="muted">Shuffle is {shuffle ? "on" : "off"}.</p>
       </Demo>
     </Section>
   );
 };
-ToggleSection.displayName = 'ToggleSection';
+ToggleSection.displayName = "ToggleSection";
 
 const SegmentedSection = () => {
-  const [view, setView] = useState('albums');
+  const [view, setView] = useState("albums");
   return (
     <Section
       title="Segmented"
@@ -94,7 +94,7 @@ const SegmentedSection = () => {
       </Demo>
       <Demo title="Sizes and icons" wide>
         <div className="in-stack">
-          {(['xs', 'sm', 'md'] as const).map((s) => (
+          {(["xs", "sm", "md"] as const).map((s) => (
             <ToggleGroup key={s} label={`Layout, ${s}`} size={s} defaultValue="grid">
               <Toggle value="grid" icon={Grid2x2} pressedIcon={Grid2x2Fill}>
                 Grid
@@ -129,10 +129,10 @@ const SegmentedSection = () => {
     </Section>
   );
 };
-SegmentedSection.displayName = 'SegmentedSection';
+SegmentedSection.displayName = "SegmentedSection";
 
 const ToolsSection = () => {
-  const [marks, setMarks] = useState<string[]>(['bold']);
+  const [marks, setMarks] = useState<string[]>(["bold"]);
   return (
     <Section
       title="Tools"
@@ -163,7 +163,7 @@ const ToolsSection = () => {
               label="Strikethrough"
             />
           </ToggleGroup>
-          <p className="muted">On: {marks.length === 0 ? 'none' : marks.join(', ')}.</p>
+          <p className="muted">On: {marks.length === 0 ? "none" : marks.join(", ")}.</p>
         </div>
       </Demo>
       <Demo title="One of them, icons only" wide>
@@ -186,7 +186,7 @@ const ToolsSection = () => {
     </Section>
   );
 };
-ToolsSection.displayName = 'ToolsSection';
+ToolsSection.displayName = "ToolsSection";
 
 const TogglePage = () => (
   <>
@@ -195,6 +195,6 @@ const TogglePage = () => (
     <ToolsSection />
   </>
 );
-TogglePage.displayName = 'TogglePage';
+TogglePage.displayName = "TogglePage";
 
 export { TogglePage };

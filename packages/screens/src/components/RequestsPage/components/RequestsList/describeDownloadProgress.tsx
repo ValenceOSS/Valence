@@ -1,9 +1,9 @@
-import { Fragment } from 'react';
-import type { ReactNode } from 'react';
-import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
-import { describeTimeLeft } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft';
-import type { RequestProgress } from '@ValenceContracts/schemas/CatalogueTitle';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
+import { Fragment } from "react";
+import type { ReactNode } from "react";
+import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
+import { describeTimeLeft } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft";
+import type { RequestProgress } from "@ValenceContracts/schemas/CatalogueTitle";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 
 /**
  * Says how a download is coming along, for whoever is waiting on it: how much has arrived, how
@@ -50,7 +50,7 @@ const describeDownloadProgress = (progress: RequestProgress): ReactNode => {
 
   return parts.map((part, at) => (
     <Fragment key={at.toString()}>
-      {at === 0 ? null : ' · '}
+      {at === 0 ? null : " · "}
       {part}
     </Fragment>
   ));

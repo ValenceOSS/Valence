@@ -1,44 +1,44 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { saveChapterTitles } from '@ValenceClient/admin/saveChapterTitles';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { playbackQueries } from '@ValenceClient/query/playbackQueries';
-import { tracksOf } from '@ValenceClient/books/tracksOf';
-import { useTrackPreview } from '@ValenceScreens/listening/useTrackPreview';
-import { CHAPTER_USES } from '@ValenceContracts/schemas/ChapterTitles';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { saveChapterTitles } from "@ValenceClient/admin/saveChapterTitles";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { playbackQueries } from "@ValenceClient/query/playbackQueries";
+import { tracksOf } from "@ValenceClient/books/tracksOf";
+import { useTrackPreview } from "@ValenceScreens/listening/useTrackPreview";
+import { CHAPTER_USES } from "@ValenceContracts/schemas/ChapterTitles";
 import type {
   ChapterTitles,
   ChapterUse,
   SaveChapterTitles,
-} from '@ValenceContracts/schemas/ChapterTitles';
-import { t } from '@ValenceI18n/t';
-import type { ChapterDraft } from './ChapterDraft.types';
-import type { ChapterTitlesDialogProps } from './ChapterTitlesDialog.types';
-import { ChapterRow } from './components/ChapterRow/ChapterRow';
-import { draftsOf } from './draftsOf';
-import { isOutOfPlace } from './isOutOfPlace';
-import { movedBy } from './movedBy';
+} from "@ValenceContracts/schemas/ChapterTitles";
+import { t } from "@ValenceI18n/t";
+import type { ChapterDraft } from "./ChapterDraft.types";
+import type { ChapterTitlesDialogProps } from "./ChapterTitlesDialog.types";
+import { ChapterRow } from "./components/ChapterRow/ChapterRow";
+import { draftsOf } from "./draftsOf";
+import { isOutOfPlace } from "./isOutOfPlace";
+import { movedBy } from "./movedBy";
 
 const USE_LABELS: Record<ChapterUse, string> = {
-  automatic: t('common.automatic'),
-  files: t('screens.adminArea.chapterTitles.fromTheFiles'),
-  found: t('screens.adminArea.chapterTitles.foundByValence'),
+  automatic: t("common.automatic"),
+  files: t("screens.adminArea.chapterTitles.fromTheFiles"),
+  found: t("screens.adminArea.chapterTitles.foundByValence"),
 };
 
 const USES = CHAPTER_USES.map((id) => ({ id, label: USE_LABELS[id] }));
@@ -51,18 +51,18 @@ const USES = CHAPTER_USES.map((id) => ({ id, label: USE_LABELS[id] }));
  */
 const wordsForFound = (foundBy: string | null): string => {
   switch (foundBy) {
-    case 'contents':
-      return t('screens.adminArea.chapterTitles.foundInTheEbook');
-    case 'catalogue':
-      return t('screens.adminArea.chapterTitles.foundOnAudible');
-    case 'heard':
-      return t('screens.adminArea.chapterTitles.heardByWhisper');
-    case 'scenes':
-      return t('screens.adminArea.chapterTitles.splitWhereScenesChange');
+    case "contents":
+      return t("screens.adminArea.chapterTitles.foundInTheEbook");
+    case "catalogue":
+      return t("screens.adminArea.chapterTitles.foundOnAudible");
+    case "heard":
+      return t("screens.adminArea.chapterTitles.heardByWhisper");
+    case "scenes":
+      return t("screens.adminArea.chapterTitles.splitWhereScenesChange");
     case null:
-      return t('screens.adminArea.chapterTitles.nothingFoundYet');
+      return t("screens.adminArea.chapterTitles.nothingFoundYet");
     default:
-      return t('screens.adminArea.chapterTitles.foundSomeOtherWay');
+      return t("screens.adminArea.chapterTitles.foundSomeOtherWay");
   }
 };
 
@@ -79,28 +79,28 @@ const wordsForFound = (foundBy: string | null): string => {
 const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) => {
   const cache = useQueryClient();
   const asked = useQuery({
-    ...adminQueries.chapterTitles(of ?? { kind: 'media', id: '' }),
+    ...adminQueries.chapterTitles(of ?? { kind: "media", id: "" }),
     enabled: of !== null,
   });
   const [drafted, setDrafted] = useState<ChapterDraft[] | null>(null);
   const [addedKey, setAddedKey] = useState<string | null>(null);
-  const [moveBy, setMoveBy] = useState('');
+  const [moveBy, setMoveBy] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const held = asked.data;
-  const heading = t('screens.adminArea.chapterTitles.editTitles');
-  const bookId = of?.kind === 'books' ? of.id : '';
-  const book = useQuery({ ...bookQueries.one(bookId), enabled: bookId !== '' });
+  const heading = t("screens.adminArea.chapterTitles.editTitles");
+  const bookId = of?.kind === "books" ? of.id : "";
+  const book = useQuery({ ...bookQueries.one(bookId), enabled: bookId !== "" });
   const tracks = tracksOf(book.data?.chapters ?? []);
   const preview = useTrackPreview(bookId, tracks);
   const rows = drafted ?? draftsOf(held?.chapters ?? []);
   const lastsSeconds = held?.lastsSeconds ?? 0;
   const areInPlace = rows.every((_row, at) => !isOutOfPlace(rows, at, lastsSeconds));
-  const seconds = moveBy.trim() === '' ? 0 : Number(moveBy);
+  const seconds = moveBy.trim() === "" ? 0 : Number(moveBy);
 
   const forgetDrafts = () => {
     setDrafted(null);
     setAddedKey(null);
-    setMoveBy('');
+    setMoveBy("");
     preview.stop();
   };
 
@@ -117,8 +117,8 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
     const key = crypto.randomUUID();
     const added: ChapterDraft =
       at === 0
-        ? { key, title: '', clock: '0:00', startSeconds: 0 }
-        : { key, title: '', clock: '', startSeconds: null };
+        ? { key, title: "", clock: "0:00", startSeconds: 0 }
+        : { key, title: "", clock: "", startSeconds: null };
 
     setDrafted([...rows.slice(0, at), added, ...rows.slice(at)]);
     setAddedKey(key);
@@ -128,7 +128,7 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
     setDrafted(
       rows
         .filter((_row, one) => one !== at)
-        .map((row, one) => (one === 0 ? { ...row, clock: '0:00', startSeconds: 0 } : row)),
+        .map((row, one) => (one === 0 ? { ...row, clock: "0:00", startSeconds: 0 } : row)),
     );
     preview.stop();
   };
@@ -146,16 +146,16 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
       cache.setQueryData(adminQueries.chapterTitles(of).queryKey, answer);
       forgetDrafts();
       void cache.invalidateQueries({
-        queryKey: of.kind === 'books' ? bookQueries.key : playbackQueries.chapters(of.id).queryKey,
+        queryKey: of.kind === "books" ? bookQueries.key : playbackQueries.chapters(of.id).queryKey,
       });
-      worked(t('screens.adminArea.chapterTitles.chapterTitlesSaved'));
+      worked(t("screens.adminArea.chapterTitles.chapterTitlesSaved"));
 
       return answer;
     } catch (error) {
       failed(
         error instanceof Error
           ? error.message
-          : t('client.admin.saveChapterTitles.theChapterTitlesCouldNotBeSaved'),
+          : t("client.admin.saveChapterTitles.theChapterTitlesCouldNotBeSaved"),
       );
 
       void cache.invalidateQueries({ queryKey: adminQueries.chapterTitles(of).queryKey });
@@ -176,7 +176,7 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
         }
       }}
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
+      <DialogHeader compact close closeLabel={t("common.close")}>
         <DialogTitle>{heading}</DialogTitle>
         <DialogSubtitle>{name}</DialogSubtitle>
       </DialogHeader>
@@ -185,8 +185,8 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
         {asked.isError ? (
           <ErrorState
             size="compact"
-            title={t('screens.adminArea.chapterTitles.theChapterTitlesCouldNotBeRead')}
-            tryAgainLabel={t('common.tryAgain')}
+            title={t("screens.adminArea.chapterTitles.theChapterTitlesCouldNotBeRead")}
+            tryAgainLabel={t("common.tryAgain")}
             tryingAgain={asked.isFetching}
             onTryAgain={() => {
               void asked.refetch();
@@ -196,14 +196,14 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
           <Spinner
             center="area"
             size="sm"
-            label={t('screens.adminArea.chapterTitles.readingTheChapterTitles')}
+            label={t("screens.adminArea.chapterTitles.readingTheChapterTitles")}
           />
         ) : (
           <div className="flex flex-col gap-4">
             {held.isEdited ? (
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-sm text-muted">
-                  {t('screens.adminArea.chapterTitles.someWereTypedByHand')}
+                  {t("screens.adminArea.chapterTitles.someWereTypedByHand")}
                 </p>
                 <Button
                   variant="secondary"
@@ -213,13 +213,13 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
                     void save({ use: held.use, chapters: null });
                   }}
                 >
-                  {t('screens.adminArea.chapterTitles.forgetTypedTitles')}
+                  {t("screens.adminArea.chapterTitles.forgetTypedTitles")}
                 </Button>
               </div>
             ) : (
               <div className="flex flex-col gap-2">
                 <ToggleGroup
-                  label={t('screens.adminArea.chapterTitles.titlesToUse')}
+                  label={t("screens.adminArea.chapterTitles.titlesToUse")}
                   size="sm"
                   value={held.use}
                   disabled={isSaving || drafted !== null}
@@ -238,8 +238,8 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
                   ))}
                 </ToggleGroup>
                 <p className="text-xs text-muted">
-                  {held.use === 'found' && held.foundBy === null
-                    ? t('screens.adminArea.chapterTitles.lookingForTitles')
+                  {held.use === "found" && held.foundBy === null
+                    ? t("screens.adminArea.chapterTitles.lookingForTitles")
                     : wordsForFound(held.foundBy)}
                 </p>
               </div>
@@ -247,21 +247,21 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
 
             {rows.length === 0 ? (
               <p className="text-sm text-muted">
-                {t('screens.adminArea.chapterTitles.noChapters')}
+                {t("screens.adminArea.chapterTitles.noChapters")}
               </p>
             ) : (
               <>
                 {rows.length < 2 ? null : (
                   <div className="flex items-end gap-2">
                     <Field
-                      label={t('screens.adminArea.chapterTitles.moveEveryChapterBy')}
+                      label={t("screens.adminArea.chapterTitles.moveEveryChapterBy")}
                       className="w-56"
                     >
                       <Input
                         size="sm"
                         inputMode="text"
                         placeholder="0"
-                        unit={t('screens.adminArea.chapterTitles.seconds')}
+                        unit={t("screens.adminArea.chapterTitles.seconds")}
                         disabled={isSaving}
                         value={moveBy}
                         onValueChange={setMoveBy}
@@ -273,11 +273,11 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
                       disabled={isSaving || !Number.isFinite(seconds) || seconds === 0}
                       onClick={() => {
                         setDrafted(movedBy(rows, seconds));
-                        setMoveBy('');
+                        setMoveBy("");
                         preview.stop();
                       }}
                     >
-                      {t('common.move')}
+                      {t("common.move")}
                     </Button>
                   </div>
                 )}
@@ -336,16 +336,16 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
                 addAt(rows.length);
               }}
             >
-              {t('screens.adminArea.chapterTitles.addAChapter')}
+              {t("screens.adminArea.chapterTitles.addAChapter")}
             </Button>
           </div>
         )}
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: t('common.cancel'), onChoose: close, disabled: isSaving }}
+        dismiss={{ label: t("common.cancel"), onChoose: close, disabled: isSaving }}
         confirm={{
-          label: t('common.save'),
+          label: t("common.save"),
           loading: isSaving,
           disabled: drafted === null || !areInPlace,
           onChoose: () => {
@@ -371,6 +371,6 @@ const ChapterTitlesDialog = ({ of, name, onClose }: ChapterTitlesDialogProps) =>
   );
 };
 
-ChapterTitlesDialog.displayName = 'ChapterTitlesDialog';
+ChapterTitlesDialog.displayName = "ChapterTitlesDialog";
 
 export { ChapterTitlesDialog };

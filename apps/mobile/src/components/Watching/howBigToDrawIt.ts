@@ -3,7 +3,7 @@ type ABox = {
   height: number;
 };
 
-type HowClose = 'fit' | 'fill';
+type HowClose = "fit" | "fill";
 
 /**
  * How much to scale a picture that is already fitted to the screen, to draw it either way.
@@ -26,7 +26,7 @@ type HowClose = 'fit' | 'fill';
  */
 const howBigToDrawIt = (howClose: HowClose, screen: ABox, picture: ABox | null): number => {
   if (
-    howClose === 'fit' ||
+    howClose === "fit" ||
     picture === null ||
     screen.width <= 0 ||
     screen.height <= 0 ||

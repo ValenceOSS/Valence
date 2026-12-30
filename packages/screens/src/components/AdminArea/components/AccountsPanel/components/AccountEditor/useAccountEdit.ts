@@ -1,6 +1,6 @@
-import { useCallback } from 'react';
-import { notify } from '@ValenceUI/notify';
-import { editAccount } from '@ValenceClient/admin/fetchAccounts';
+import { useCallback } from "react";
+import { notify } from "@ValenceUI/notify";
+import { editAccount } from "@ValenceClient/admin/fetchAccounts";
 
 type AccountEdit = {
   name?: string;

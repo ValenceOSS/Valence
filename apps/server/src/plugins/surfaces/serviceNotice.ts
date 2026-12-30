@@ -1,4 +1,4 @@
-import type { Surface } from '@ValenceSDK/surface/SurfaceSchema';
+import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
 
 /**
  * The notice Valence draws in place of a plugin's page or panel when the plugin cannot be drawn.
@@ -8,7 +8,7 @@ import type { Surface } from '@ValenceSDK/surface/SurfaceSchema';
  * @returns The notice.
  */
 const serviceNotice = (title: string, text: string): Surface => ({
-  blocks: [{ type: 'notice', tone: 'warning', title, text }],
+  blocks: [{ type: "notice", tone: "warning", title, text }],
 });
 
 export { serviceNotice };

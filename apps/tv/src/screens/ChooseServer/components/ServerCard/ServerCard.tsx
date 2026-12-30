@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Image } from 'expo-image';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { ServerCardProps } from './ServerCard.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { Image } from "expo-image";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { ServerCardProps } from "./ServerCard.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const TILE = { width: 320, height: 300 };
 
@@ -91,14 +91,14 @@ const ServerCard = ({
                     width={MARK.width}
                     height={MARK.height}
                     ink={ink}
-                    label={t('common.valence')}
+                    label={t("common.valence")}
                   />
                 ) : (
                   <Image
                     source={{ uri: logo }}
                     style={styles.logo}
                     contentFit="contain"
-                    accessibilityLabel={t('common.logoOfName', {
+                    accessibilityLabel={t("common.logoOfName", {
                       name,
                     })}
                     onError={isMissing(logo)}
@@ -118,7 +118,7 @@ const ServerCard = ({
                 <View style={styles.detail}>
                   {isAvailable ? <View style={styles.dot} /> : null}
                   <Text numberOfLines={1} style={[styles.address, { color: quiet }]}>
-                    {address ?? t('common.available')}
+                    {address ?? t("common.available")}
                   </Text>
                 </View>
               )}
@@ -130,42 +130,42 @@ const ServerCard = ({
   );
 };
 
-ServerCard.displayName = 'ServerCard';
+ServerCard.displayName = "ServerCard";
 
 const styles = StyleSheet.create({
   tile: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     gap: tokens.space.md,
     padding: tokens.space.md,
     borderRadius: tokens.radii.xxl,
-    overflow: 'hidden',
-    backgroundColor: 'rgba(255,255,255,0.07)',
+    overflow: "hidden",
+    backgroundColor: "rgba(255,255,255,0.07)",
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: "rgba(255,255,255,0.08)",
   },
-  focused: { backgroundColor: '#ffffff', borderColor: '#ffffff' },
-  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: '#000000' },
-  picture: { position: 'absolute', top: -24, right: -24, bottom: -24, left: -24, opacity: 0.55 },
-  dims: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0, 0, 0, 0.4)' },
+  focused: { backgroundColor: "#ffffff", borderColor: "#ffffff" },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: "#000000" },
+  picture: { position: "absolute", top: -24, right: -24, bottom: -24, left: -24, opacity: 0.55 },
+  dims: { ...StyleSheet.absoluteFill, backgroundColor: "rgba(0, 0, 0, 0.4)" },
   badge: {
     width: BADGE,
     height: BADGE,
     borderRadius: BADGE / 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.1)',
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "rgba(255,255,255,0.1)",
   },
-  badgeFocused: { backgroundColor: 'rgba(0,0,0,0.07)' },
+  badgeFocused: { backgroundColor: "rgba(0,0,0,0.07)" },
   logo: { width: LOGO, height: LOGO },
-  words: { alignItems: 'center', gap: 6, alignSelf: 'stretch' },
+  words: { alignItems: "center", gap: 6, alignSelf: "stretch" },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     fontSize: tokens.type.body,
     lineHeight: lineFor(tokens.type.body),
-    fontWeight: '700',
+    fontWeight: "700",
   },
-  detail: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.xs },
+  detail: { flexDirection: "row", alignItems: "center", gap: tokens.space.xs },
   dot: { width: 12, height: 12, borderRadius: 6, backgroundColor: tokens.colours.success },
   address: {
     fontFamily: FONT_FAMILIES.sans,

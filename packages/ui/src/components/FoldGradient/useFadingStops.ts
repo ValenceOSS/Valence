@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 type Stop = [number, number, number, number];
 
@@ -25,7 +25,7 @@ const padStops = (stops: readonly Stop[]): Stop[] =>
  */
 const useFadingStops = (target: readonly Stop[], durationMs: number, isStill: boolean): Stop[] => {
   const padded = padStops(target);
-  const key = padded.map((stop) => stop.join(',')).join('|');
+  const key = padded.map((stop) => stop.join(",")).join("|");
   const [shown, setShown] = useState<Stop[]>(padded);
   const shownRef = useRef(shown);
   const goalRef = useRef(padded);

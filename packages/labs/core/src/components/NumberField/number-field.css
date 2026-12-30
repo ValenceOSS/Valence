@@ -1,5 +1,5 @@
 @property --share {
-  syntax: '<number>';
+  syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }

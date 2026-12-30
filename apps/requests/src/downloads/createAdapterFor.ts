@@ -1,22 +1,22 @@
-import { createDirectAdapter } from '@ValenceRequests/downloads/createDirectAdapter';
-import { createNzbgetAdapter } from '@ValenceRequests/downloads/createNzbgetAdapter';
-import { createPluginAdapter } from '@ValenceRequests/downloads/createPluginAdapter';
-import { createQbittorrentAdapter } from '@ValenceRequests/downloads/createQbittorrentAdapter';
-import { createSabnzbdAdapter } from '@ValenceRequests/downloads/createSabnzbdAdapter';
-import { createTransmissionAdapter } from '@ValenceRequests/downloads/createTransmissionAdapter';
+import { createDirectAdapter } from "@ValenceRequests/downloads/createDirectAdapter";
+import { createNzbgetAdapter } from "@ValenceRequests/downloads/createNzbgetAdapter";
+import { createPluginAdapter } from "@ValenceRequests/downloads/createPluginAdapter";
+import { createQbittorrentAdapter } from "@ValenceRequests/downloads/createQbittorrentAdapter";
+import { createSabnzbdAdapter } from "@ValenceRequests/downloads/createSabnzbdAdapter";
+import { createTransmissionAdapter } from "@ValenceRequests/downloads/createTransmissionAdapter";
 import type {
   ClientFetch,
   DownloadClientAdapter,
-} from '@ValenceRequests/downloads/DownloadClientAdapter';
-import type { DownloadClientRecord } from '@ValenceRequests/downloads/DownloadClientRecord';
-import type { LinkFetcher } from '@ValenceRequests/downloads/createLinkFetcher';
-import type { SentToPlugin } from '@ValenceRequests/downloads/createPluginAdapter';
-import type { PluginCallChannel } from '@ValenceRequests/pluginCalls/createPluginCallChannel';
+} from "@ValenceRequests/downloads/DownloadClientAdapter";
+import type { DownloadClientRecord } from "@ValenceRequests/downloads/DownloadClientRecord";
+import type { LinkFetcher } from "@ValenceRequests/downloads/createLinkFetcher";
+import type { SentToPlugin } from "@ValenceRequests/downloads/createPluginAdapter";
+import type { PluginCallChannel } from "@ValenceRequests/pluginCalls/createPluginCallChannel";
 
 type AdapterNeeds = {
   fetch: ClientFetch;
   plugins: {
-    channel: Pick<PluginCallChannel, 'call'>;
+    channel: Pick<PluginCallChannel, "call">;
     fetcher: LinkFetcher;
     sent: (clientId: string) => Promise<SentToPlugin[]>;
   };
@@ -37,21 +37,21 @@ const createAdapterFor = (
   const settings = { ...record, categories: Object.values(record.categories) };
 
   switch (record.kind) {
-    case 'qbittorrent':
+    case "qbittorrent":
       return createQbittorrentAdapter(settings, fetch);
-    case 'transmission':
+    case "transmission":
       return createTransmissionAdapter(settings, fetch);
-    case 'sabnzbd':
+    case "sabnzbd":
       return createSabnzbdAdapter(settings, fetch);
-    case 'nzbget':
+    case "nzbget":
       return createNzbgetAdapter(settings, fetch);
-    case 'direct':
+    case "direct":
       return createDirectAdapter({
         client: record,
         fetcher: plugins.fetcher,
         sent: () => plugins.sent(record.id),
       });
-    case 'plugin':
+    case "plugin":
       return createPluginAdapter({
         client: record,
         channel: plugins.channel,

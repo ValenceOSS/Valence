@@ -1,4 +1,4 @@
-const REPLACEMENT = '�';
+const REPLACEMENT = "�";
 
 /**
  * Puts a name in the one form two spellings of it are compared in.
@@ -6,7 +6,7 @@ const REPLACEMENT = '�';
  * @param name - The name.
  * @returns The name composed, trimmed and single-spaced.
  */
-const tidied = (name: string): string => name.normalize('NFC').replace(/\s+/g, ' ').trim();
+const tidied = (name: string): string => name.normalize("NFC").replace(/\s+/g, " ").trim();
 
 /**
  * Whether a name read with a replacement character is another name misread: a tag written in
@@ -24,10 +24,10 @@ const isMisreadOf = (misread: string, name: string): boolean => {
 
   const pattern = tidied(misread)
     .split(REPLACEMENT)
-    .map((piece) => piece.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-    .join('\\P{ASCII}+');
+    .map((piece) => piece.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("\\P{ASCII}+");
 
-  return new RegExp(`^${pattern}$`, 'iu').test(tidied(name));
+  return new RegExp(`^${pattern}$`, "iu").test(tidied(name));
 };
 
 export { isMisreadOf, REPLACEMENT };

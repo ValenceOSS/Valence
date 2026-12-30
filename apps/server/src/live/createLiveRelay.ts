@@ -1,7 +1,7 @@
-import { mediaTypeOf } from './mediaTypeOf';
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
-import { headersFor } from './headersFor';
-import { FINAL_ADDRESS } from './FINAL_ADDRESS';
+import { mediaTypeOf } from "./mediaTypeOf";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { headersFor } from "./headersFor";
+import { FINAL_ADDRESS } from "./FINAL_ADDRESS";
 
 const LINKS_LAST_MS = 6 * 60 * 60 * 1000;
 
@@ -37,14 +37,14 @@ const createLiveRelay = (now: () => number = Date.now) => {
   const secret = randomBytes(32);
 
   const signatureOf = (channelId: string, address: string, until: number): string =>
-    createHmac('sha256', secret)
+    createHmac("sha256", secret)
       .update(`${channelId}\n${address}\n${until.toString()}`)
-      .digest('base64url');
+      .digest("base64url");
 
   const linkFor = (channelId: string, address: string): string => {
     const until = now() + LINKS_LAST_MS;
     const query = new URLSearchParams({
-      u: Buffer.from(address).toString('base64url'),
+      u: Buffer.from(address).toString("base64url"),
       e: until.toString(),
       s: signatureOf(channelId, address, until),
     });
@@ -56,17 +56,17 @@ const createLiveRelay = (now: () => number = Date.now) => {
     const until = now() + LINKS_LAST_MS;
     const signature = signatureOf(channelId, `directory:${directory}`, until);
 
-    return `/api/live/relayed/${encodeURIComponent(channelId)}/${Buffer.from(directory).toString('base64url')}.${until.toString()}.${signature}/`;
+    return `/api/live/relayed/${encodeURIComponent(channelId)}/${Buffer.from(directory).toString("base64url")}.${until.toString()}.${signature}/`;
   };
 
   const dashRewritten = (channelId: string, manifest: string, base: string): string => {
-    const directoryOf = (address: string) => new URL('.', new URL(address, base)).toString();
+    const directoryOf = (address: string) => new URL(".", new URL(address, base)).toString();
     const seen = new Set<string>();
     const deduplicated = manifest.replace(
       /<Representation\b[^>]*?\bid="([^"]*)"[^>]*?(?:\/>|>[\s\S]*?<\/Representation>)/gu,
       (whole: string, id: string) => {
         if (seen.has(id)) {
-          return '';
+          return "";
         }
 
         seen.add(id);
@@ -84,7 +84,7 @@ const createLiveRelay = (now: () => number = Date.now) => {
       return located.replace(
         /(<BaseURL[^>]*>)([^<]*)(<\/BaseURL>)/gu,
         (_, open: string, address: string, close: string) =>
-          `${open}${directoryLinkFor(channelId, directoryOf(address.trim() === '' ? base : address.trim()))}${close}`,
+          `${open}${directoryLinkFor(channelId, directoryOf(address.trim() === "" ? base : address.trim()))}${close}`,
       );
     }
 
@@ -107,11 +107,11 @@ const createLiveRelay = (now: () => number = Date.now) => {
       .map((line) => {
         const trimmed = line.trim();
 
-        if (trimmed === '') {
+        if (trimmed === "") {
           return line;
         }
 
-        if (trimmed.startsWith('#')) {
+        if (trimmed.startsWith("#")) {
           return line.replace(
             URI_ATTRIBUTE,
             (_, uri: string) => `URI="${linkFor(channelId, new URL(uri, base).toString())}"`,
@@ -120,7 +120,7 @@ const createLiveRelay = (now: () => number = Date.now) => {
 
         return linkFor(channelId, new URL(trimmed, base).toString());
       })
-      .join('\n');
+      .join("\n");
 
   const answer = async (
     channelId: string,
@@ -128,12 +128,12 @@ const createLiveRelay = (now: () => number = Date.now) => {
     asking: { userAgent: string | null; referrer: string | null },
     fetcher: typeof fetch = fetch,
   ): Promise<Response | null> => {
-    const address = query.u === undefined ? '' : Buffer.from(query.u, 'base64url').toString();
+    const address = query.u === undefined ? "" : Buffer.from(query.u, "base64url").toString();
     const until = Number(query.e ?? 0);
 
     if (
       !/^https?:\/\//iu.test(address) ||
-      !isSigned({ channelId, address, until, signature: query.s ?? '' })
+      !isSigned({ channelId, address, until, signature: query.s ?? "" })
     ) {
       return null;
     }
@@ -153,13 +153,13 @@ const createLiveRelay = (now: () => number = Date.now) => {
       return new Response(null, { status: response.status >= 400 ? response.status : 502 });
     }
 
-    const type = response.headers.get('content-type') ?? '';
+    const type = response.headers.get("content-type") ?? "";
     const base = response.headers.get(FINAL_ADDRESS) ?? (response.url || address);
 
     if (/dash\+xml/iu.test(type) || /\.mpd(\?|$)/iu.test(new URL(address).pathname)) {
       return new Response(dashRewritten(channelId, await response.text(), base), {
         status: 200,
-        headers: { 'content-type': 'application/dash+xml', 'cache-control': 'no-store' },
+        headers: { "content-type": "application/dash+xml", "cache-control": "no-store" },
       });
     }
 
@@ -171,8 +171,8 @@ const createLiveRelay = (now: () => number = Date.now) => {
       return new Response(rewritten(channelId, text, base), {
         status: 200,
         headers: {
-          'content-type': 'application/vnd.apple.mpegurl',
-          'cache-control': 'no-store',
+          "content-type": "application/vnd.apple.mpegurl",
+          "cache-control": "no-store",
         },
       });
     }
@@ -180,10 +180,10 @@ const createLiveRelay = (now: () => number = Date.now) => {
     return new Response(response.body, {
       status: 200,
       headers: {
-        'content-type': mediaTypeOf(type, 'video/mp2t'),
-        'content-security-policy': 'sandbox',
-        'content-disposition': 'attachment',
-        'cache-control': 'private, max-age=60',
+        "content-type": mediaTypeOf(type, "video/mp2t"),
+        "content-security-policy": "sandbox",
+        "content-disposition": "attachment",
+        "cache-control": "private, max-age=60",
       },
     });
   };
@@ -195,12 +195,12 @@ const createLiveRelay = (now: () => number = Date.now) => {
     asking: { userAgent: string | null; referrer: string | null },
     fetcher: typeof fetch = fetch,
   ): Promise<Response | null> => {
-    const [encoded = '', until = '0', signature = ''] = token.split('.');
-    const directory = Buffer.from(encoded, 'base64url').toString();
-    const address = /^https?:\/\//iu.test(directory) ? new URL(path, directory).toString() : '';
+    const [encoded = "", until = "0", signature = ""] = token.split(".");
+    const directory = Buffer.from(encoded, "base64url").toString();
+    const address = /^https?:\/\//iu.test(directory) ? new URL(path, directory).toString() : "";
 
     if (
-      address === '' ||
+      address === "" ||
       !address.startsWith(directory) ||
       !isSigned({ channelId, address: `directory:${directory}`, until: Number(until), signature })
     ) {
@@ -225,10 +225,10 @@ const createLiveRelay = (now: () => number = Date.now) => {
     return new Response(response.body, {
       status: 200,
       headers: {
-        'content-type': mediaTypeOf(response.headers.get('content-type'), 'video/mp4'),
-        'content-security-policy': 'sandbox',
-        'content-disposition': 'attachment',
-        'cache-control': 'private, max-age=60',
+        "content-type": mediaTypeOf(response.headers.get("content-type"), "video/mp4"),
+        "content-security-policy": "sandbox",
+        "content-disposition": "attachment",
+        "cache-control": "private, max-age=60",
       },
     });
   };

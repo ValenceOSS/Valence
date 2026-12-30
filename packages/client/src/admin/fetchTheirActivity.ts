@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { TheirActivitySchema } from '@ValenceContracts/schemas/LinkSharing';
-import type { TheirActivity } from '@ValenceContracts/schemas/LinkSharing';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { TheirActivitySchema } from "@ValenceContracts/schemas/LinkSharing";
+import type { TheirActivity } from "@ValenceContracts/schemas/LinkSharing";
 
 /**
  * Asks a linked server, through this one, for its record of this server's people.

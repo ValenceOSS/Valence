@@ -1,5 +1,5 @@
-import type { StoredGuideOffset } from './LiveTvStore';
-import { guideOffsetKeyOf } from './guideOffsetKeyOf';
+import type { StoredGuideOffset } from "./LiveTvStore";
+import { guideOffsetKeyOf } from "./guideOffsetKeyOf";
 
 /**
  * How many minutes a channel's guide is moved by to line up with what is on: its own correction
@@ -13,7 +13,7 @@ const guideOffsetOf = (
   channel: { id: string; sourceId: string; guideId: string | null },
   offsets: readonly StoredGuideOffset[],
 ): number => {
-  const minutesOf = (scope: StoredGuideOffset['scope']) => {
+  const minutesOf = (scope: StoredGuideOffset["scope"]) => {
     const key = guideOffsetKeyOf(channel, scope);
 
     return key === null
@@ -21,7 +21,7 @@ const guideOffsetOf = (
       : offsets.find((offset) => offset.scope === scope && offset.key === key)?.minutes;
   };
 
-  return minutesOf('channel') ?? minutesOf('guide') ?? minutesOf('source') ?? 0;
+  return minutesOf("channel") ?? minutesOf("guide") ?? minutesOf("source") ?? 0;
 };
 
 export { guideOffsetOf };

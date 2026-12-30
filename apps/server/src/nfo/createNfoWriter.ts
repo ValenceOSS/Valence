@@ -1,17 +1,17 @@
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
-import { writeFile } from 'node:fs/promises';
-import { join, parse } from 'node:path';
-import { z } from 'zod';
-import { and, eq, inArray, isNull } from 'drizzle-orm';
-import { library, mediaItem } from '#dialect/Schema';
-import { titleFolderOf } from '@ValenceCore/functions/titleFolderOf';
-import { nfoOf } from './nfoOf';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { NfoTitle } from './NfoTitle.types';
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
+import { writeFile } from "node:fs/promises";
+import { join, parse } from "node:path";
+import { z } from "zod";
+import { and, eq, inArray, isNull } from "drizzle-orm";
+import { library, mediaItem } from "#dialect/Schema";
+import { titleFolderOf } from "@ValenceCore/functions/titleFolderOf";
+import { nfoOf } from "./nfoOf";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { NfoTitle } from "./NfoTitle.types";
 
 const WordsSchema = z.array(z.string()).catch([]);
 
-const CastSchema = z.array(z.object({ name: z.string(), role: z.string().catch('') })).catch([]);
+const CastSchema = z.array(z.object({ name: z.string(), role: z.string().catch("") })).catch([]);
 
 /**
  * Writes the NFO files of a library that keeps its metadata beside its media: an NFO for each film
@@ -26,7 +26,7 @@ const CastSchema = z.array(z.object({ name: z.string(), role: z.string().catch('
 const createNfoWriter = (
   db: AnyValenceDatabase,
   write: (path: string, text: string) => Promise<void> = (path, text) =>
-    writeFile(path, text, 'utf8'),
+    writeFile(path, text, "utf8"),
   onProblem: (path: string, reason: string) => void = () => {},
 ) => {
   /**
@@ -95,7 +95,7 @@ const createNfoWriter = (
       const beside = join(parse(row.path).dir, `${parse(row.path).name}.nfo`);
 
       await put(beside, {
-        kind: isEpisode ? 'episodedetails' : 'movie',
+        kind: isEpisode ? "episodedetails" : "movie",
         title: row.title,
         originalTitle: isEpisode ? null : row.originalTitle,
         sortTitle: isEpisode ? null : row.sortTitle,
@@ -136,8 +136,8 @@ const createNfoWriter = (
         continue;
       }
 
-      await put(join(folder, 'tvshow.nfo'), {
-        kind: 'tvshow',
+      await put(join(folder, "tvshow.nfo"), {
+        kind: "tvshow",
         title: show.seriesTitle ?? show.title,
         originalTitle: show.originalTitle,
         sortTitle: show.seriesSortTitle,

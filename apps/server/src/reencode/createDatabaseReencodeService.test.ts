@@ -1,38 +1,38 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { asc, eq } from 'drizzle-orm';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { nullsLast } from '@ValenceDatabase/nullsLast';
-import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
-import { library, mediaItem, mediaRendition, reencodeRequest } from '#dialect/Schema';
-import { createDatabaseReencodeService } from './createDatabaseReencodeService';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
-import type { MediaProbe, Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
-import type { ReencodeSubject } from './createDatabaseReencodeService';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { asc, eq } from "drizzle-orm";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { nullsLast } from "@ValenceDatabase/nullsLast";
+import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { library, mediaItem, mediaRendition, reencodeRequest } from "#dialect/Schema";
+import { createDatabaseReencodeService } from "./createDatabaseReencodeService";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
+import type { MediaProbe, Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
+import type { ReencodeSubject } from "./createDatabaseReencodeService";
 
 const STARTING_POSTGRES_MS = 60_000;
 
-const FILM_ID = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
+const FILM_ID = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";
 
-const LIBRARY_ID = '9c858901-8a57-4791-81fe-4c455b099bc9';
+const LIBRARY_ID = "9c858901-8a57-4791-81fe-4c455b099bc9";
 
 const REPLACING: ReencodeSettings = {
-  mode: 'replace',
-  quality: '1080p',
-  videoCodec: 'hevc',
-  audio: 'keep',
+  mode: "replace",
+  quality: "1080p",
+  videoCodec: "hevc",
+  audio: "keep",
 };
 
 const REMUX: MediaItem = {
   id: FILM_ID,
-  title: 'The Film',
-  container: 'mkv',
+  title: "The Film",
+  container: "mkv",
   durationSeconds: 8520,
-  videoCodec: 'h264',
-  videoRange: 'SDR',
+  videoCodec: "h264",
+  videoRange: "SDR",
   videoBitDepth: 8,
   canCopySegments: true,
   videoIsInterlaced: false,
@@ -41,24 +41,24 @@ const REMUX: MediaItem = {
   bitrateKbps: 66000,
   sizeBytes: 70_000_000_000,
   audioStreams: [
-    { index: 1, codec: 'truehd', channels: 8, language: 'eng', isDefault: true, isAtmos: true },
+    { index: 1, codec: "truehd", channels: 8, language: "eng", isDefault: true, isAtmos: true },
   ],
   subtitleStreams: [],
 };
 
 const PROBE: MediaProbe = {
-  container: 'mkv',
+  container: "mkv",
   durationSeconds: 8520,
   bitrateKbps: 66000,
   canCopySegments: true,
   video: {
     index: 0,
-    codec: 'h264',
+    codec: "h264",
     codecTag: null,
     width: 3840,
     height: 2160,
-    range: 'SDR',
-    rangeBase: 'SDR',
+    range: "SDR",
+    rangeBase: "SDR",
     bitrateKbps: 60000,
     bitDepth: 8,
     level: 51,
@@ -76,38 +76,38 @@ const PROBE: MediaProbe = {
 const TRANSCODER: Transcoder = {
   isReachable: () => Promise.resolve(true),
   measureCache: () => Promise.resolve(null),
-  sweepPreviews: () => Promise.reject(new Error('not used')),
-  forgetPreview: () => Promise.reject(new Error('not used')),
-  requestDownload: () => Promise.reject(new Error('not used')),
-  requestRendition: () => Promise.reject(new Error('not used')),
+  sweepPreviews: () => Promise.reject(new Error("not used")),
+  forgetPreview: () => Promise.reject(new Error("not used")),
+  requestDownload: () => Promise.reject(new Error("not used")),
+  requestRendition: () => Promise.reject(new Error("not used")),
   stopRendition: () => Promise.resolve(false),
   forgetRendition: () => Promise.resolve(false),
-  readDownloadFile: () => Promise.reject(new Error('not used')),
-  stopDownload: () => Promise.reject(new Error('not used')),
-  forgetDownload: () => Promise.reject(new Error('not used')),
-  forgetTrickplay: () => Promise.reject(new Error('not used')),
-  sweepTrickplay: () => Promise.reject(new Error('not used')),
+  readDownloadFile: () => Promise.reject(new Error("not used")),
+  stopDownload: () => Promise.reject(new Error("not used")),
+  forgetDownload: () => Promise.reject(new Error("not used")),
+  forgetTrickplay: () => Promise.reject(new Error("not used")),
+  sweepTrickplay: () => Promise.reject(new Error("not used")),
   probe: () => Promise.resolve(PROBE),
-  startSession: () => Promise.reject(new Error('not used')),
+  startSession: () => Promise.reject(new Error("not used")),
   readSessionFile: () => Promise.resolve(null),
   readFile: () => Promise.resolve(null),
   readAudioRendition: () => Promise.resolve(null),
-  fingerprint: () => Promise.reject(new Error('not used')),
-  requestTrickplay: () => Promise.reject(new Error('not used')),
+  fingerprint: () => Promise.reject(new Error("not used")),
+  requestTrickplay: () => Promise.reject(new Error("not used")),
   readTrickplayFile: () => Promise.resolve(null),
   stopSession: () => Promise.resolve(true),
   heartbeatSession: () => Promise.resolve(true),
   listFonts: () => Promise.resolve([]),
   readFont: () => Promise.resolve(new ArrayBuffer(0)),
-  readSubtitle: () => Promise.reject(new Error('not used')),
-  readFrame: () => Promise.reject(new Error('not used')),
-  requestPreview: () => Promise.reject(new Error('not used')),
+  readSubtitle: () => Promise.reject(new Error("not used")),
+  readFrame: () => Promise.reject(new Error("not used")),
+  requestPreview: () => Promise.reject(new Error("not used")),
   readPreviewFile: () => Promise.resolve(null),
   readMonitor: () => Promise.resolve({}),
   openMonitorSocket: () => Promise.resolve(null),
   capabilities: () =>
     Promise.resolve({
-      ffmpegVersion: 'test',
+      ffmpegVersion: "test",
       probeVersion: 1,
       ffmpegSupported: true,
       encoders: [],
@@ -116,7 +116,7 @@ const TRANSCODER: Transcoder = {
       hardwareOverlays: [],
       hardwareToneMaps: [],
       rejected: [],
-      toneMapping: 'unavailable' as const,
+      toneMapping: "unavailable" as const,
       canBurnTextSubtitles: true,
       canBurnImageSubtitles: true,
       canWriteSubtitles: false,
@@ -144,27 +144,27 @@ const aReencoder = async (
   } = {},
 ) => {
   const db = await aMigratedDatabase();
-  const libraryPath = await mkdtemp(join(tmpdir(), 'valence-reencode-'));
+  const libraryPath = await mkdtemp(join(tmpdir(), "valence-reencode-"));
   const onProblem = vi.fn<(what: string, reason: Message) => void>();
 
-  await writeFile(join(libraryPath, 'film.mkv'), 'a film');
+  await writeFile(join(libraryPath, "film.mkv"), "a film");
   await db.insert(library).values({
     id: LIBRARY_ID,
-    name: 'Films',
-    kind: 'movies',
+    name: "Films",
+    kind: "movies",
     path: libraryPath,
   });
   await db.insert(mediaItem).values({
     id: FILM_ID,
     libraryId: LIBRARY_ID,
-    path: join(libraryPath, 'film.mkv'),
-    title: 'The Film',
+    path: join(libraryPath, "film.mkv"),
+    title: "The Film",
     sizeBytes: 1,
     modifiedAtMs: 1,
-    container: 'mkv',
+    container: "mkv",
     durationSeconds: 60,
-    videoCodec: 'h264',
-    videoRange: 'sdr',
+    videoCodec: "h264",
+    videoRange: "sdr",
     width: 1920,
     height: 1080,
     audioStreams: [],
@@ -177,7 +177,7 @@ const aReencoder = async (
     media: { findForReencode: () => Promise.resolve(findForReencode(libraryPath)) },
     transcoder,
     capabilities: transcoder.capabilities,
-    forcedAccel: () => Promise.resolve('none'),
+    forcedAccel: () => Promise.resolve("none"),
     isBeingWatched: overrides.isBeingWatched ?? (() => false),
     awaitingReviewCap: () => Promise.resolve(awaitingReviewCap),
     afterChange: () => Promise.resolve(),
@@ -189,13 +189,13 @@ const aReencoder = async (
 };
 
 const KEEPING_BESIDE: ReencodeSettings = {
-  mode: 'keep',
-  quality: '1080p',
-  videoCodec: 'h264',
-  audio: 'keep',
-  container: 'mp4',
+  mode: "keep",
+  quality: "1080p",
+  videoCodec: "h264",
+  audio: "keep",
+  container: "mp4",
   maxBitrateKbps: 3000,
-  placement: 'beside',
+  placement: "beside",
 };
 
 /**
@@ -206,9 +206,9 @@ const KEEPING_BESIDE: ReencodeSettings = {
  */
 const theFilm = (libraryPath: string): ReencodeSubject => ({
   item: REMUX,
-  title: 'The Film',
+  title: "The Film",
   seriesTitle: null,
-  path: join(libraryPath, 'film.mkv'),
+  path: join(libraryPath, "film.mkv"),
   libraryId: LIBRARY_ID,
   libraryPath,
 });
@@ -228,24 +228,24 @@ const aWorkingTranscoder = (
   capabilities: async () => ({
     ...(await TRANSCODER.capabilities()),
     encoders: [
-      { codec: 'h264', encoder: 'libx264', accel: 'none', verified: true },
-      { codec: 'hevc', encoder: 'libx265', accel: 'none', verified: true },
-      { codec: 'eac3', encoder: 'eac3', accel: 'none', verified: true },
+      { codec: "h264", encoder: "libx264", accel: "none", verified: true },
+      { codec: "hevc", encoder: "libx265", accel: "none", verified: true },
+      { codec: "eac3", encoder: "eac3", accel: "none", verified: true },
     ],
   }),
   probe: () =>
     Promise.resolve({
       ...PROBE,
-      container: 'mov,mp4,m4a,3gp,3g2,mj2',
+      container: "mov,mp4,m4a,3gp,3g2,mj2",
       video: PROBE.video === null ? null : { ...PROBE.video, width: 1920, height: 1080 },
       audioStreams: [
         {
           index: 1,
-          codec: 'eac3',
+          codec: "eac3",
           channels: 6,
           sampleRate: 48000,
           profile: null,
-          language: 'eng',
+          language: "eng",
           title: null,
           isDefault: true,
           isAtmos: false,
@@ -259,7 +259,7 @@ const aWorkingTranscoder = (
     const isReady = isReadyAt(written.length - 1);
 
     if (isReady) {
-      await writeFile(request.outputPath, 'a copy');
+      await writeFile(request.outputPath, "a copy");
     }
 
     return { id: request.outputPath, isReady, progress: isReady ? 100 : 10 };
@@ -278,11 +278,11 @@ const aRequest = (id: string, state: string, askedAt: Date) => ({
   id,
   mediaItemId: FILM_ID,
   libraryId: LIBRARY_ID,
-  mode: 'replace',
+  mode: "replace",
   state,
-  quality: '1080p',
-  videoCodec: 'hevc',
-  audio: 'keep',
+  quality: "1080p",
+  videoCodec: "hevc",
+  audio: "keep",
   originalPath: `/films/${id}.mkv`,
   originalSizeBytes: 1,
   originalProbe: {},
@@ -301,17 +301,17 @@ const aTickingProgress = () =>
     vi.setSystemTime(Date.now() + 1000);
   });
 
-describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () => {
+describe("createDatabaseReencodeService", { timeout: STARTING_POSTGRES_MS }, () => {
   afterEach(() => {
     vi.useRealTimers();
   });
 
-  it('hands back each request it queues, as it was stored', async () => {
+  it("hands back each request it queues, as it was stored", async () => {
     const { service } = await aReencoder((libraryPath) => ({
       item: REMUX,
-      title: 'The Film',
+      title: "The Film",
       seriesTitle: null,
-      path: join(libraryPath, 'film.mkv'),
+      path: join(libraryPath, "film.mkv"),
       libraryId: LIBRARY_ID,
       libraryPath,
     }));
@@ -320,11 +320,11 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
 
     expect(refused).toEqual([]);
     expect(started).toHaveLength(1);
-    expect(started[0]).toMatchObject({ mediaId: FILM_ID, state: 'queued', mode: 'replace' });
+    expect(started[0]).toMatchObject({ mediaId: FILM_ID, state: "queued", mode: "replace" });
     await expect(service.list()).resolves.toMatchObject([{ id: started[0]?.id }]);
   });
 
-  it('refuses to replace a film split across several files, and keeps its whole size', async () => {
+  it("refuses to replace a film split across several files, and keeps its whole size", async () => {
     const split = (libraryPath: string): ReencodeSubject => ({
       ...theFilm(libraryPath),
       item: { ...REMUX, sizeBytes: 90 },
@@ -335,30 +335,30 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
     const replacing = await service.start([FILM_ID], REPLACING, null);
     const keeping = await service.start([FILM_ID], KEEPING_BESIDE, null);
 
-    expect(replacing.refused).toMatchObject([{ refusal: { code: 'SplitFilm' } }]);
+    expect(replacing.refused).toMatchObject([{ refusal: { code: "SplitFilm" } }]);
     expect(keeping.started).toMatchObject([{ originalSizeBytes: 90 }]);
   });
 
-  it('takes back what a stopped server left half done, then works through the queue oldest first', async () => {
+  it("takes back what a stopped server left half done, then works through the queue oldest first", async () => {
     const { db, service, onProblem } = await aReencoder(() => null);
 
     await db
       .insert(reencodeRequest)
       .values([
-        aRequest('stranded', 'encoding', new Date(1000)),
-        aRequest('older', 'queued', new Date(2000)),
-        aRequest('newer', 'queued', new Date(3000)),
-        aRequest('judged', 'finished', new Date(500)),
+        aRequest("stranded", "encoding", new Date(1000)),
+        aRequest("older", "queued", new Date(2000)),
+        aRequest("newer", "queued", new Date(3000)),
+        aRequest("judged", "finished", new Date(500)),
       ]);
 
     const onProgress = aTickingProgress();
 
-    vi.useFakeTimers({ toFake: ['Date'], shouldAdvanceTime: true });
+    vi.useFakeTimers({ toFake: ["Date"], shouldAdvanceTime: true });
     await service.work(onProgress, () => false);
 
     expect(onProblem).toHaveBeenCalledWith(
-      'reencode',
-      'restored /films/stranded.mkv from its backup because the server stopped during the re-encode',
+      "reencode",
+      "restored /films/stranded.mkv from its backup because the server stopped during the re-encode",
     );
     expect(onProgress.mock.calls).toEqual([
       [0, 3],
@@ -369,24 +369,24 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
     const rows = await db
       .select({ id: reencodeRequest.id, state: reencodeRequest.state })
       .from(reencodeRequest)
-      .orderBy(nullsLast(reencodeRequest.startedAt, 'asc'), asc(reencodeRequest.id));
+      .orderBy(nullsLast(reencodeRequest.startedAt, "asc"), asc(reencodeRequest.id));
 
     expect(rows).toEqual([
-      { id: 'stranded', state: 'failed' },
-      { id: 'older', state: 'failed' },
-      { id: 'newer', state: 'failed' },
-      { id: 'judged', state: 'finished' },
+      { id: "stranded", state: "failed" },
+      { id: "older", state: "failed" },
+      { id: "newer", state: "failed" },
+      { id: "judged", state: "finished" },
     ]);
   });
 
-  it('takes nothing on while as many as may wait to be judged already are', async () => {
+  it("takes nothing on while as many as may wait to be judged already are", async () => {
     const { db, service } = await aReencoder(() => null, 1);
 
     await db
       .insert(reencodeRequest)
       .values([
-        aRequest('waiting', 'queued', new Date(2000)),
-        aRequest('judging', 'awaitingReview', new Date(1000)),
+        aRequest("waiting", "queued", new Date(2000)),
+        aRequest("judging", "awaitingReview", new Date(1000)),
       ]);
 
     await service.work(
@@ -400,13 +400,13 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
       .orderBy(asc(reencodeRequest.id));
 
     expect(rows).toEqual([
-      { id: 'judging', state: 'awaitingReview' },
-      { id: 'waiting', state: 'queued' },
+      { id: "judging", state: "awaitingReview" },
+      { id: "waiting", state: "queued" },
     ]);
   });
 
-  it('replaces nothing of a film that became split across several files while it was queued', async () => {
-    for (const becomesSplit of ['before it is encoded', 'while it is encoded'] as const) {
+  it("replaces nothing of a film that became split across several files while it was queued", async () => {
+    for (const becomesSplit of ["before it is encoded", "while it is encoded"] as const) {
       const written: string[] = [];
       let isSplit = false;
       const working = aWorkingTranscoder(written);
@@ -417,7 +417,7 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
           transcoder: {
             ...working,
             requestRendition: async (request) => {
-              isSplit = becomesSplit === 'while it is encoded' || isSplit;
+              isSplit = becomesSplit === "while it is encoded" || isSplit;
 
               return working.requestRendition(request);
             },
@@ -426,7 +426,7 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
       );
 
       await service.start([FILM_ID], REPLACING, null);
-      isSplit = becomesSplit === 'before it is encoded';
+      isSplit = becomesSplit === "before it is encoded";
       await service.work(
         () => undefined,
         () => false,
@@ -434,12 +434,12 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
 
       const [request] = await db.select().from(reencodeRequest);
 
-      expect(request?.state).toBe('failed');
-      await expect(readFile(join(libraryPath, 'film.mkv'), 'utf8')).resolves.toBe('a film');
+      expect(request?.state).toBe("failed");
+      await expect(readFile(join(libraryPath, "film.mkv"), "utf8")).resolves.toBe("a film");
     }
   });
 
-  it('keeps a copy beside the film under its readable name, and remembers it as a rendition', async () => {
+  it("keeps a copy beside the film under its readable name, and remembers it as a rendition", async () => {
     const written: string[] = [];
     const { db, service, libraryPath } = await aReencoder(theFilm, 10, {
       transcoder: aWorkingTranscoder(written),
@@ -452,36 +452,36 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
       () => false,
     );
 
-    const expected = join(libraryPath, 'film - 1080p H264 3000kbps.valence.mp4');
+    const expected = join(libraryPath, "film - 1080p H264 3000kbps.valence.mp4");
     const [request] = await db.select().from(reencodeRequest);
     const kept = await service.renditionsFor(FILM_ID);
 
     expect(started[0]).toMatchObject({
-      container: 'mp4',
+      container: "mp4",
       maxBitrateKbps: 3000,
-      placement: 'beside',
+      placement: "beside",
     });
     expect(written).toEqual([expected]);
-    expect(request).toMatchObject({ state: 'finished', workingPath: expected, origin: 'admin' });
+    expect(request).toMatchObject({ state: "finished", workingPath: expected, origin: "admin" });
     expect(kept).toMatchObject([
-      { id: request?.renditionId, fileName: 'film - 1080p H264 3000kbps.valence.mp4' },
+      { id: request?.renditionId, fileName: "film - 1080p H264 3000kbps.valence.mp4" },
     ]);
   });
 
-  it('refuses a copy just like one already kept, and a name a file Valence did not make has taken', async () => {
+  it("refuses a copy just like one already kept, and a name a file Valence did not make has taken", async () => {
     const written: string[] = [];
     const { db, service, libraryPath } = await aReencoder(theFilm, 10, {
       transcoder: aWorkingTranscoder(written),
     });
 
-    await writeFile(join(libraryPath, 'film - 1080p H264.valence.mp4'), 'somebody else');
+    await writeFile(join(libraryPath, "film - 1080p H264.valence.mp4"), "somebody else");
 
     const taken = await service.estimate([FILM_ID], {
       ...KEEPING_BESIDE,
       maxBitrateKbps: undefined,
     });
 
-    expect(taken.candidates[0]?.refusal?.code).toBe('NameIsTaken');
+    expect(taken.candidates[0]?.refusal?.code).toBe("NameIsTaken");
 
     await service.start([FILM_ID], KEEPING_BESIDE, null);
     await service.work(
@@ -491,11 +491,11 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
 
     const again = await service.estimate([FILM_ID], KEEPING_BESIDE);
 
-    expect(again.candidates[0]?.refusal?.code).toBe('AlreadyKept');
+    expect(again.candidates[0]?.refusal?.code).toBe("AlreadyKept");
     await expect(db.select().from(mediaRendition)).resolves.toHaveLength(1);
   });
 
-  it('works through what an administrator asked for before what pre-transcoding queued', async () => {
+  it("works through what an administrator asked for before what pre-transcoding queued", async () => {
     const written: string[] = [];
     const { db, service } = await aReencoder(theFilm, 10, {
       transcoder: aWorkingTranscoder(written),
@@ -503,16 +503,16 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
 
     await service.start(
       [FILM_ID],
-      { ...KEEPING_BESIDE, placement: 'hidden' },
+      { ...KEEPING_BESIDE, placement: "hidden" },
       null,
-      'preTranscode',
+      "preTranscode",
     );
     await db.update(reencodeRequest).set({ askedAt: new Date(1000) });
     await db
       .insert(reencodeRequest)
-      .values({ ...aRequest('asked', 'queued', new Date(5000)), mediaItemId: FILM_ID });
+      .values({ ...aRequest("asked", "queued", new Date(5000)), mediaItemId: FILM_ID });
 
-    vi.useFakeTimers({ toFake: ['Date'], shouldAdvanceTime: true });
+    vi.useFakeTimers({ toFake: ["Date"], shouldAdvanceTime: true });
     await service.work(aTickingProgress(), () => false);
 
     const rows = await db
@@ -520,10 +520,10 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
       .from(reencodeRequest)
       .orderBy(asc(reencodeRequest.startedAt));
 
-    expect(rows.map((row) => row.origin)).toEqual(['admin', 'preTranscode']);
+    expect(rows.map((row) => row.origin)).toEqual(["admin", "preTranscode"]);
   });
 
-  it('puts a pre-transcode back rather than failing it while somebody watches the film', async () => {
+  it("puts a pre-transcode back rather than failing it while somebody watches the film", async () => {
     const written: string[] = [];
     let isWatched = false;
     const { db, service } = await aReencoder(theFilm, 10, {
@@ -531,7 +531,7 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
       isBeingWatched: () => isWatched,
     });
 
-    await service.start([FILM_ID], KEEPING_BESIDE, null, 'preTranscode');
+    await service.start([FILM_ID], KEEPING_BESIDE, null, "preTranscode");
     isWatched = true;
 
     await service.work(
@@ -543,11 +543,11 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
       db
         .select({ state: reencodeRequest.state, origin: reencodeRequest.origin })
         .from(reencodeRequest),
-    ).resolves.toEqual([{ state: 'queued', origin: 'preTranscode' }]);
+    ).resolves.toEqual([{ state: "queued", origin: "preTranscode" }]);
     expect(written).toEqual([]);
   });
 
-  it('stops an encode that was cancelled while it ran, and leaves it cancelled', async () => {
+  it("stops an encode that was cancelled while it ran, and leaves it cancelled", async () => {
     const written: string[] = [];
     const stopped: string[] = [];
     const transcoder: Transcoder = {
@@ -565,7 +565,7 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
     });
 
     const { started } = await service.start([FILM_ID], KEEPING_BESIDE, null);
-    const id = started[0]?.id ?? '';
+    const id = started[0]?.id ?? "";
 
     cancelling = async () => {
       await service.cancel(id);
@@ -581,12 +581,12 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
         .select({ state: reencodeRequest.state })
         .from(reencodeRequest)
         .where(eq(reencodeRequest.id, id)),
-    ).resolves.toEqual([{ state: 'cancelled' }]);
-    expect(stopped).toContain(join(libraryPath, 'film - 1080p H264 3000kbps.valence.mp4'));
-    expect((await readdir(libraryPath)).filter((name) => name.includes('.valence.'))).toEqual([]);
+    ).resolves.toEqual([{ state: "cancelled" }]);
+    expect(stopped).toContain(join(libraryPath, "film - 1080p H264 3000kbps.valence.mp4"));
+    expect((await readdir(libraryPath)).filter((name) => name.includes(".valence."))).toEqual([]);
   });
 
-  it('puts the film back once however often its replacement is turned down at once', async () => {
+  it("puts the film back once however often its replacement is turned down at once", async () => {
     const written: string[] = [];
     const { db, service, libraryPath } = await aReencoder(theFilm, 10, {
       transcoder: aWorkingTranscoder(written),
@@ -600,18 +600,18 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
 
     const [waiting] = await db.select().from(reencodeRequest);
 
-    expect(waiting?.state).toBe('awaitingReview');
+    expect(waiting?.state).toBe("awaitingReview");
 
     const answers = await Promise.all([
-      service.reject(waiting?.id ?? ''),
-      service.reject(waiting?.id ?? ''),
+      service.reject(waiting?.id ?? ""),
+      service.reject(waiting?.id ?? ""),
     ]);
 
     expect(answers.filter(Boolean)).toHaveLength(1);
-    expect(await readFile(join(libraryPath, 'film.mkv'), 'utf8')).toBe('a film');
+    expect(await readFile(join(libraryPath, "film.mkv"), "utf8")).toBe("a film");
   });
 
-  it('lets only one of a confirm and a reject made at once have its way', async () => {
+  it("lets only one of a confirm and a reject made at once have its way", async () => {
     const written: string[] = [];
     const { db, service, libraryPath } = await aReencoder(theFilm, 10, {
       transcoder: aWorkingTranscoder(written),
@@ -625,21 +625,21 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
 
     const [waiting] = await db.select().from(reencodeRequest);
     const [confirmed, rejected] = await Promise.all([
-      service.confirm(waiting?.id ?? ''),
-      service.reject(waiting?.id ?? ''),
+      service.confirm(waiting?.id ?? ""),
+      service.reject(waiting?.id ?? ""),
     ]);
 
     expect([confirmed, rejected].filter(Boolean)).toHaveLength(1);
-    expect(await readFile(join(libraryPath, 'film.mkv'), 'utf8')).toBe(
-      confirmed ? 'a copy' : 'a film',
+    expect(await readFile(join(libraryPath, "film.mkv"), "utf8")).toBe(
+      confirmed ? "a copy" : "a film",
     );
   });
 
-  it('waits for whoever is watching to finish before swapping the replacement in', async () => {
+  it("waits for whoever is watching to finish before swapping the replacement in", async () => {
     const written: string[] = [];
     const filmOnDisk: string[] = [];
     let asked = 0;
-    let libraryAt = '';
+    let libraryAt = "";
     const { db, service, libraryPath } = await aReencoder(theFilm, 10, {
       transcoder: aWorkingTranscoder(written),
       isBeingWatched: () => {
@@ -652,7 +652,7 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
         return asked <= 2;
       },
       wait: async () => {
-        filmOnDisk.push(await readFile(join(libraryAt, 'film.mkv'), 'utf8'));
+        filmOnDisk.push(await readFile(join(libraryAt, "film.mkv"), "utf8"));
       },
     });
 
@@ -664,10 +664,10 @@ describe('createDatabaseReencodeService', { timeout: STARTING_POSTGRES_MS }, () 
       () => false,
     );
 
-    expect(filmOnDisk).toEqual(['a film', 'a film']);
-    expect(await readFile(join(libraryPath, 'film.mkv'), 'utf8')).toBe('a copy');
+    expect(filmOnDisk).toEqual(["a film", "a film"]);
+    expect(await readFile(join(libraryPath, "film.mkv"), "utf8")).toBe("a copy");
     await expect(
       db.select({ state: reencodeRequest.state }).from(reencodeRequest),
-    ).resolves.toEqual([{ state: 'awaitingReview' }]);
+    ).resolves.toEqual([{ state: "awaitingReview" }]);
   });
 });

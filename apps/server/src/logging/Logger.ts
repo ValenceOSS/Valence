@@ -8,7 +8,7 @@ import type {
   LogQuery,
   LogRecord,
   LogSource,
-} from '@ValenceContracts/schemas/Log';
+} from "@ValenceContracts/schemas/Log";
 
 type LogAside = {
   detail?: string;

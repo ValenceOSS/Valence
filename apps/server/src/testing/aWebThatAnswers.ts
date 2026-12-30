@@ -1,6 +1,6 @@
-import { vi } from 'vitest';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { vi } from "vitest";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 /**
  * A way out to the web that answers each address with what it is given for the first path found in

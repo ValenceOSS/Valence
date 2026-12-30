@@ -1,11 +1,11 @@
-import { saveFanartKey } from '@ValenceClient/admin/saveFanartKey';
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceUI/Button';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
+import { saveFanartKey } from "@ValenceClient/admin/saveFanartKey";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Button } from "@ValenceUI/Button";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { SettingList } from "@ValenceUI/SettingList";
+import { SettingRow } from "@ValenceUI/SettingRow";
+import { Switch } from "@ValenceUI/Switch";
 import {
   saveAudioDbKey,
   saveLastFmKey,
@@ -17,24 +17,24 @@ import {
   saveOmdbKey,
   saveTelemetryEnabled,
   saveUsesPushRelay,
-} from '@ValenceClient/admin/fetchAdmin';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { useSavedSetting } from '@ValenceScreens/admin/useSavedSetting';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { saveKlipyKey } from '@ValenceClient/admin/saveKlipyKey';
-import { ServiceKeyRow } from '@ValenceScreens/components/AdminArea/components/SettingsPanel/components/ServiceKeyRow/ServiceKeyRow';
-import { MusicBrainzServerRows } from '@ValenceScreens/components/AdminArea/components/SettingsPanel/components/MusicBrainzServerRows/MusicBrainzServerRows';
-import { MUSICBRAINZ_SERVER_DEFAULTS } from '@ValenceContracts/schemas/MusicBrainzServer';
-import { TelemetryPreviewDialog } from './components/TelemetryPreviewDialog/TelemetryPreviewDialog';
-import { t } from '@ValenceI18n/t';
-import type { ReactNode } from 'react';
-import type { OnlineServicesCardProps } from './OnlineServicesCard.types';
+} from "@ValenceClient/admin/fetchAdmin";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { useSavedSetting } from "@ValenceScreens/admin/useSavedSetting";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { saveKlipyKey } from "@ValenceClient/admin/saveKlipyKey";
+import { ServiceKeyRow } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/ServiceKeyRow/ServiceKeyRow";
+import { MusicBrainzServerRows } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/MusicBrainzServerRows/MusicBrainzServerRows";
+import { MUSICBRAINZ_SERVER_DEFAULTS } from "@ValenceContracts/schemas/MusicBrainzServer";
+import { TelemetryPreviewDialog } from "./components/TelemetryPreviewDialog/TelemetryPreviewDialog";
+import { t } from "@ValenceI18n/t";
+import type { ReactNode } from "react";
+import type { OnlineServicesCardProps } from "./OnlineServicesCard.types";
 
-const OMDB_FREE_KEY = 'https://www.omdbapi.com/apikey.aspx';
+const OMDB_FREE_KEY = "https://www.omdbapi.com/apikey.aspx";
 
-const FANART_FREE_KEY = 'https://fanart.tv/get-an-api-key/';
+const FANART_FREE_KEY = "https://fanart.tv/get-an-api-key/";
 
-const KLIPY_FREE_KEY = 'https://partner.klipy.com/';
+const KLIPY_FREE_KEY = "https://partner.klipy.com/";
 
 /**
  * Everything Valence reaches outside this server, in three groups: the services that need a key, each
@@ -58,8 +58,8 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
     settings?.fetchesCatalogueTrailers ?? false,
     saveFetchesCatalogueTrailers,
     {
-      done: t('screens.adminArea.settingsPanel.trailerSettingSaved'),
-      failed: t('screens.adminArea.settingsPanel.theTrailerSettingCouldNotBe'),
+      done: t("screens.adminArea.settingsPanel.trailerSettingSaved"),
+      failed: t("screens.adminArea.settingsPanel.theTrailerSettingCouldNotBe"),
       onSaved: reread,
     },
   );
@@ -68,8 +68,8 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
     settings?.fetchesMusicDetails ?? false,
     saveFetchesMusicDetails,
     {
-      done: t('screens.adminArea.settingsPanel.musicDetailsSettingSaved'),
-      failed: t('screens.adminArea.settingsPanel.theMusicDetailsSettingCouldNot'),
+      done: t("screens.adminArea.settingsPanel.musicDetailsSettingSaved"),
+      failed: t("screens.adminArea.settingsPanel.theMusicDetailsSettingCouldNot"),
       onSaved: reread,
     },
   );
@@ -78,8 +78,8 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
     settings?.usesPushRelay ?? false,
     saveUsesPushRelay,
     {
-      done: t('screens.adminArea.phoneNotificationsRow.phoneNotificationsSettingSaved'),
-      failed: t('screens.adminArea.phoneNotificationsRow.thePhoneNotificationsSettingCouldNotBe'),
+      done: t("screens.adminArea.phoneNotificationsRow.phoneNotificationsSettingSaved"),
+      failed: t("screens.adminArea.phoneNotificationsRow.thePhoneNotificationsSettingCouldNotBe"),
       onSaved: reread,
     },
   );
@@ -88,15 +88,15 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
     settings?.telemetryEnabled ?? true,
     saveTelemetryEnabled,
     {
-      done: t('screens.adminArea.usageStatisticsRow.usageStatisticsSettingSaved'),
-      failed: t('screens.adminArea.usageStatisticsRow.theUsageStatisticsSettingCouldNotBe'),
+      done: t("screens.adminArea.usageStatisticsRow.usageStatisticsSettingSaved"),
+      failed: t("screens.adminArea.usageStatisticsRow.theUsageStatisticsSettingCouldNotBe"),
       onSaved: reread,
     },
   );
 
   const about = (title: string, detail: string) => (
     <PanelCardInfo
-      label={t('screens.adminArea.statStrip.aboutLabel', { label: title })}
+      label={t("screens.adminArea.statStrip.aboutLabel", { label: title })}
       detail={detail}
       align="start"
     />
@@ -116,109 +116,109 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
   );
 
   return (
-    <PanelCard title={t('screens.adminArea.onlineServicesCard.onlineServices')} isFlush>
+    <PanelCard title={t("screens.adminArea.onlineServicesCard.onlineServices")} isFlush>
       <p className="px-5 pt-4 pb-1 font-body text-[0.8125rem] text-text-muted">
-        {t('screens.adminArea.onlineServicesCard.everythingValenceConnectsTo')}
+        {t("screens.adminArea.onlineServicesCard.everythingValenceConnectsTo")}
       </p>
 
       <h3 className="px-5 pt-4 text-xs font-medium text-text-muted">
-        {t('screens.accountArea.aPIKeys')}
+        {t("screens.accountArea.aPIKeys")}
       </h3>
       <SettingList isInset>
         <ServiceKeyRow
-          title={t('screens.adminArea.onlineServicesCard.theMovieDatabase')}
-          about={t('screens.adminArea.onlineServicesCard.theMovieDatabaseAbout')}
-          description={t('screens.adminArea.onlineServicesCard.theMovieDatabaseDetail')}
+          title={t("screens.adminArea.onlineServicesCard.theMovieDatabase")}
+          about={t("screens.adminArea.onlineServicesCard.theMovieDatabaseAbout")}
+          description={t("screens.adminArea.onlineServicesCard.theMovieDatabaseDetail")}
           isSet={settings?.hasCatalogueKey ?? false}
           save={saveCatalogueKey}
-          done={t('screens.adminArea.settingsPanel.catalogueKeySaved')}
-          failed={t('screens.adminArea.settingsPanel.theCatalogueKeyCouldNotBe')}
+          done={t("screens.adminArea.settingsPanel.catalogueKeySaved")}
+          failed={t("screens.adminArea.settingsPanel.theCatalogueKeyCouldNotBe")}
           onSaved={reread}
         />
 
         <ServiceKeyRow
-          title={t('screens.adminArea.onlineServicesCard.omdb')}
-          about={t('screens.adminArea.onlineServicesCard.omdbAbout')}
-          description={t('screens.adminArea.onlineServicesCard.omdbDetail')}
+          title={t("screens.adminArea.onlineServicesCard.omdb")}
+          about={t("screens.adminArea.onlineServicesCard.omdbAbout")}
+          description={t("screens.adminArea.onlineServicesCard.omdbDetail")}
           isSet={settings?.hasOmdbKey ?? false}
           freeKeyAt={OMDB_FREE_KEY}
           save={saveOmdbKey}
-          done={t('screens.adminArea.settingsPanel.oMDbKeySaved')}
-          failed={t('screens.adminArea.settingsPanel.theOMDbKeyCouldNotBe')}
+          done={t("screens.adminArea.settingsPanel.oMDbKeySaved")}
+          failed={t("screens.adminArea.settingsPanel.theOMDbKeyCouldNotBe")}
           onSaved={reread}
         />
 
         <ServiceKeyRow
-          title={t('screens.adminArea.onlineServicesCard.fanartTv')}
-          about={t('screens.adminArea.onlineServicesCard.fanartTvAbout')}
-          description={t('screens.adminArea.onlineServicesCard.fanartTvDetail')}
+          title={t("screens.adminArea.onlineServicesCard.fanartTv")}
+          about={t("screens.adminArea.onlineServicesCard.fanartTvAbout")}
+          description={t("screens.adminArea.onlineServicesCard.fanartTvDetail")}
           isSet={settings?.hasFanartKey ?? false}
           freeKeyAt={FANART_FREE_KEY}
           save={saveFanartKey}
-          done={t('screens.adminArea.settingsPanel.fanartTvKeySaved')}
-          failed={t('screens.adminArea.settingsPanel.theFanartTvKeyCouldNotBe')}
+          done={t("screens.adminArea.settingsPanel.fanartTvKeySaved")}
+          failed={t("screens.adminArea.settingsPanel.theFanartTvKeyCouldNotBe")}
           onSaved={reread}
         />
 
         <ServiceKeyRow
-          title={t('screens.adminArea.onlineServicesCard.klipy')}
-          about={t('screens.adminArea.onlineServicesCard.klipyAbout')}
-          description={t('screens.adminArea.onlineServicesCard.klipyDetail')}
+          title={t("screens.adminArea.onlineServicesCard.klipy")}
+          about={t("screens.adminArea.onlineServicesCard.klipyAbout")}
+          description={t("screens.adminArea.onlineServicesCard.klipyDetail")}
           isSet={settings?.hasKlipyKey ?? false}
           freeKeyAt={KLIPY_FREE_KEY}
           save={saveKlipyKey}
-          done={t('screens.adminArea.onlineServicesCard.klipyKeySaved')}
-          failed={t('screens.adminArea.onlineServicesCard.klipyKeyCouldNotBeSaved')}
+          done={t("screens.adminArea.onlineServicesCard.klipyKeySaved")}
+          failed={t("screens.adminArea.onlineServicesCard.klipyKeyCouldNotBeSaved")}
           onSaved={reread}
         />
 
         <ServiceKeyRow
-          title={t('common.lastFm')}
-          about={t('screens.adminArea.onlineServicesCard.lastFmAbout')}
-          description={t('screens.adminArea.onlineServicesCard.lastFmDetail')}
+          title={t("common.lastFm")}
+          about={t("screens.adminArea.onlineServicesCard.lastFmAbout")}
+          description={t("screens.adminArea.onlineServicesCard.lastFmDetail")}
           isSet={settings?.hasLastFmKey ?? false}
           save={saveLastFmKey}
-          done={t('screens.adminArea.onlineServicesCard.lastFmKeySaved')}
-          failed={t('screens.adminArea.onlineServicesCard.lastFmKeyCouldNotBeSaved')}
+          done={t("screens.adminArea.onlineServicesCard.lastFmKeySaved")}
+          failed={t("screens.adminArea.onlineServicesCard.lastFmKeyCouldNotBeSaved")}
           onSaved={reread}
         />
 
         <ServiceKeyRow
-          title={t('screens.adminArea.onlineServicesCard.youTube')}
-          about={t('screens.adminArea.onlineServicesCard.youTubeAbout')}
-          description={t('screens.adminArea.onlineServicesCard.youTubeDetail')}
+          title={t("screens.adminArea.onlineServicesCard.youTube")}
+          about={t("screens.adminArea.onlineServicesCard.youTubeAbout")}
+          description={t("screens.adminArea.onlineServicesCard.youTubeDetail")}
           isSet={settings?.hasYouTubeKey ?? false}
           save={saveYouTubeKey}
-          done={t('screens.adminArea.onlineServicesCard.youTubeKeySaved')}
-          failed={t('screens.adminArea.onlineServicesCard.youTubeKeyCouldNotBeSaved')}
+          done={t("screens.adminArea.onlineServicesCard.youTubeKeySaved")}
+          failed={t("screens.adminArea.onlineServicesCard.youTubeKeyCouldNotBeSaved")}
           onSaved={reread}
         />
 
         <ServiceKeyRow
-          title={t('screens.adminArea.onlineServicesCard.hardcover')}
-          about={t('screens.adminArea.onlineServicesCard.hardcoverAbout')}
-          description={t('screens.adminArea.onlineServicesCard.hardcoverDetail')}
+          title={t("screens.adminArea.onlineServicesCard.hardcover")}
+          about={t("screens.adminArea.onlineServicesCard.hardcoverAbout")}
+          description={t("screens.adminArea.onlineServicesCard.hardcoverDetail")}
           isSet={settings?.hasHardcoverKey ?? false}
           save={saveHardcoverKey}
-          done={t('screens.adminArea.onlineServicesCard.hardcoverKeySaved')}
-          failed={t('screens.adminArea.onlineServicesCard.hardcoverKeyCouldNotBeSaved')}
+          done={t("screens.adminArea.onlineServicesCard.hardcoverKeySaved")}
+          failed={t("screens.adminArea.onlineServicesCard.hardcoverKeyCouldNotBeSaved")}
           onSaved={reread}
         />
 
         <ServiceKeyRow
-          title={t('screens.adminArea.onlineServicesCard.theAudioDb')}
-          about={t('screens.adminArea.onlineServicesCard.theAudioDbAbout')}
-          description={t('screens.adminArea.onlineServicesCard.theAudioDbDetail')}
+          title={t("screens.adminArea.onlineServicesCard.theAudioDb")}
+          about={t("screens.adminArea.onlineServicesCard.theAudioDbAbout")}
+          description={t("screens.adminArea.onlineServicesCard.theAudioDbDetail")}
           isSet={settings?.hasAudioDbKey ?? false}
           save={saveAudioDbKey}
-          done={t('screens.adminArea.settingsPanel.theAudioDBKeySaved')}
-          failed={t('screens.adminArea.settingsPanel.theTheAudioDBKeyCouldNotBe')}
+          done={t("screens.adminArea.settingsPanel.theAudioDBKeySaved")}
+          failed={t("screens.adminArea.settingsPanel.theTheAudioDBKeyCouldNotBe")}
           onSaved={reread}
         />
       </SettingList>
 
       <h3 className="border-t border-[var(--surface-line)] px-5 pt-4 text-xs font-medium text-text-muted">
-        {t('screens.adminArea.onlineServicesCard.musicBrainz')}
+        {t("screens.adminArea.onlineServicesCard.musicBrainz")}
       </h3>
       <SettingList isInset>
         <MusicBrainzServerRows
@@ -228,13 +228,13 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
       </SettingList>
 
       <h3 className="border-t border-[var(--surface-line)] px-5 pt-4 text-xs font-medium text-text-muted">
-        {t('ui.siteNav.features')}
+        {t("ui.siteNav.features")}
       </h3>
       <SettingList isInset>
         {feature(
-          t('screens.adminArea.describeLibraryPart.trailers'),
-          t('screens.adminArea.onlineServicesCard.trailersAbout'),
-          t('screens.adminArea.onlineServicesCard.trailersDetail'),
+          t("screens.adminArea.describeLibraryPart.trailers"),
+          t("screens.adminArea.onlineServicesCard.trailersAbout"),
+          t("screens.adminArea.onlineServicesCard.trailersDetail"),
           fetchesTrailers,
           () => {
             changeFetchesTrailers(!fetchesTrailers);
@@ -242,9 +242,9 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
         )}
 
         {feature(
-          t('screens.adminArea.onlineServicesCard.musicDetails'),
-          t('screens.adminArea.onlineServicesCard.musicDetailsAbout'),
-          t('screens.adminArea.onlineServicesCard.musicDetailsDetail'),
+          t("screens.adminArea.onlineServicesCard.musicDetails"),
+          t("screens.adminArea.onlineServicesCard.musicDetailsAbout"),
+          t("screens.adminArea.onlineServicesCard.musicDetailsDetail"),
           fetchesMusic,
           () => {
             changeFetchesMusic(!fetchesMusic);
@@ -252,9 +252,9 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
         )}
 
         {feature(
-          t('screens.adminArea.phoneNotificationsRow.phoneNotifications'),
-          t('screens.adminArea.onlineServicesCard.phoneNotificationsAbout'),
-          t('screens.adminArea.onlineServicesCard.phoneNotificationsDetail'),
+          t("screens.adminArea.phoneNotificationsRow.phoneNotifications"),
+          t("screens.adminArea.onlineServicesCard.phoneNotificationsAbout"),
+          t("screens.adminArea.onlineServicesCard.phoneNotificationsDetail"),
           usesPushRelay,
           () => {
             changeUsesPushRelay(!usesPushRelay);
@@ -262,13 +262,13 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
         )}
 
         {feature(
-          t('screens.adminArea.onlineServicesCard.usageStatistics'),
-          t('screens.adminArea.onlineServicesCard.usageStatisticsAbout'),
+          t("screens.adminArea.onlineServicesCard.usageStatistics"),
+          t("screens.adminArea.onlineServicesCard.usageStatisticsAbout"),
           isTelemetryForbidden ? (
-            t('common.anonymousStatisticsAreTurnedOffByTheEnvironment')
+            t("common.anonymousStatisticsAreTurnedOffByTheEnvironment")
           ) : (
             <>
-              {t('screens.adminArea.onlineServicesCard.usageStatisticsDetail')}{' '}
+              {t("screens.adminArea.onlineServicesCard.usageStatisticsDetail")}{" "}
               <Button
                 variant="link"
                 size="none"
@@ -277,7 +277,7 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
                   setIsShowingReport(true);
                 }}
               >
-                {t('screens.adminArea.onlineServicesCard.seeWhatsSent')}
+                {t("screens.adminArea.onlineServicesCard.seeWhatsSent")}
               </Button>
             </>
           ),
@@ -299,6 +299,6 @@ const OnlineServicesCard = ({ overview }: OnlineServicesCardProps) => {
   );
 };
 
-OnlineServicesCard.displayName = 'OnlineServicesCard';
+OnlineServicesCard.displayName = "OnlineServicesCard";
 
 export { OnlineServicesCard };

@@ -1,9 +1,9 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { forgetPlatform, platformInUse } from '@ValenceClient/platform/installPlatform';
-import { filesOfKeptListening } from '@ValenceClient/downloads/filesOfKeptListening';
-import { forgetTheKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { aKeptListening } from '@ValenceClient/testing/aKeptListening';
-import { installDesktopPlatform } from './installDesktopPlatform';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { forgetPlatform, platformInUse } from "@ValenceClient/platform/installPlatform";
+import { filesOfKeptListening } from "@ValenceClient/downloads/filesOfKeptListening";
+import { forgetTheKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { aKeptListening } from "@ValenceClient/testing/aKeptListening";
+import { installDesktopPlatform } from "./installDesktopPlatform";
 
 const onDisk = new Map<string, string>();
 
@@ -15,17 +15,17 @@ const fetchedToListen = vi.fn((_from: string, _name: string) =>
   Promise.resolve({ bytes: 6, isComplete: true, failure: null }),
 );
 
-const KEPT = aKeptListening({ quality: 'high', artworkFrom: null });
+const KEPT = aKeptListening({ quality: "high", artworkFrom: null });
 
-const aBridge = (isReachable = true, computerName: string | null = 'Studio Mac') => ({
+const aBridge = (isReachable = true, computerName: string | null = "Studio Mac") => ({
   about: {
-    version: '1.2.0',
+    version: "1.2.0",
     isADevBuild: true,
     computerName,
-    commit: '2ae1bc1',
-    arch: 'arm64',
-    electron: '33.0.0',
-    chrome: '130.0.0.0',
+    commit: "2ae1bc1",
+    arch: "arm64",
+    electron: "33.0.0",
+    chrome: "130.0.0.0",
   },
   preferences: {
     held: Object.freeze(Object.fromEntries(onDisk)),
@@ -66,13 +66,13 @@ const aBridge = (isReachable = true, computerName: string | null = 'Studio Mac')
 });
 
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
   forgetPlatform();
   forgetTheKeptListening();
   fetchedToListen.mockClear();
   onDisk.clear();
   thisLaunch.clear();
-  vi.stubGlobal('valence', aBridge());
+  vi.stubGlobal("valence", aBridge());
 });
 
 afterEach(() => {
@@ -83,8 +83,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('installDesktopPlatform', () => {
-  it('leaves the application able to say what it is running on', () => {
+describe("installDesktopPlatform", () => {
+  it("leaves the application able to say what it is running on", () => {
     expect(() => platformInUse()).toThrow();
 
     installDesktopPlatform();
@@ -92,27 +92,27 @@ describe('installDesktopPlatform', () => {
     expect(() => platformInUse()).not.toThrow();
   });
 
-  it('says whether it is a build still being worked on, so the Discord preview wears the right logo', () => {
+  it("says whether it is a build still being worked on, so the Discord preview wears the right logo", () => {
     installDesktopPlatform();
 
     expect(platformInUse().buildInfo()?.isADevBuild).toBe(true);
   });
 
-  it('writes the address down where the process that owns the window will read it', () => {
+  it("writes the address down where the process that owns the window will read it", () => {
     installDesktopPlatform();
 
-    platformInUse().store.write('valence.server.address', 'https://valence.example.com');
+    platformInUse().store.write("valence.server.address", "https://valence.example.com");
 
-    expect(onDisk.get('valence.server.address')).toBe('https://valence.example.com');
+    expect(onDisk.get("valence.server.address")).toBe("https://valence.example.com");
   });
 
-  it('names the machine rather than the engine, so a sessions list reads like a household', () => {
+  it("names the machine rather than the engine, so a sessions list reads like a household", () => {
     installDesktopPlatform();
 
-    expect(platformInUse().describeThisClient()).toContain('Valence');
+    expect(platformInUse().describeThisClient()).toContain("Valence");
   });
 
-  it('opens no socket, since this page is gone before anything live would matter', () => {
+  it("opens no socket, since this page is gone before anything live would matter", () => {
     installDesktopPlatform();
 
     const link = platformInUse().openSocket({
@@ -122,80 +122,80 @@ describe('installDesktopPlatform', () => {
     });
 
     expect(() => {
-      link.send('anything');
+      link.send("anything");
       link.close();
     }).not.toThrow();
   });
 
-  it('is the same running client however often it is asked', () => {
+  it("is the same running client however often it is asked", () => {
     installDesktopPlatform();
 
     expect(platformInUse().thisClientId()).toBe(platformInUse().thisClientId());
   });
 
-  it('is the desktop client whatever Electron says its user agent is', () => {
+  it("is the desktop client whatever Electron says its user agent is", () => {
     installDesktopPlatform();
 
-    expect(platformInUse().thisClientKind()).toBe('desktop');
+    expect(platformInUse().thisClientKind()).toBe("desktop");
   });
 
-  it('can be trusted with a file somebody means to keep, unlike a browser', () => {
+  it("can be trusted with a file somebody means to keep, unlike a browser", () => {
     installDesktopPlatform();
 
     expect(platformInUse().canKeepFiles()).toBe(true);
   });
 
-  it('asks the process that owns the disk what is on it', async () => {
+  it("asks the process that owns the disk what is on it", async () => {
     installDesktopPlatform();
 
     await expect(platformInUse().held.all()).resolves.toEqual([]);
   });
 
-  it('points the player at this client rather than at a server', () => {
+  it("points the player at this client rather than at a server", () => {
     installDesktopPlatform();
 
-    expect(platformInUse().held.sourceFor('a-download')).toBe('/held/a-download');
+    expect(platformInUse().held.sourceFor("a-download")).toBe("/held/a-download");
   });
 
-  it('reads the thumbnails kept beside a film from this client', async () => {
+  it("reads the thumbnails kept beside a film from this client", async () => {
     const fetching = vi.fn((address: string) =>
       Promise.resolve(
         new Response(
-          address.endsWith('thumbnails.vtt')
-            ? 'WEBVTT\n\n00:00:00.000 --> 00:00:10.000\nsheet-001.jpg#xywh=0,0,320,180\n'
-            : 'gone',
+          address.endsWith("thumbnails.vtt")
+            ? "WEBVTT\n\n00:00:00.000 --> 00:00:10.000\nsheet-001.jpg#xywh=0,0,320,180\n"
+            : "gone",
         ),
       ),
     );
 
-    vi.stubGlobal('fetch', fetching);
+    vi.stubGlobal("fetch", fetching);
     installDesktopPlatform();
 
-    const kept = await platformInUse().held.trickplayFor('a-download');
+    const kept = await platformInUse().held.trickplayFor("a-download");
 
-    expect(fetching.mock.calls[0]?.[0]).toBe('/held/a-download/trickplay/thumbnails.vtt');
-    expect(kept?.thumbnails[0]?.sheetUrl).toBe('/held/a-download/trickplay/sheet-001.jpg');
+    expect(fetching.mock.calls[0]?.[0]).toBe("/held/a-download/trickplay/thumbnails.vtt");
+    expect(kept?.thumbnails[0]?.sheetUrl).toBe("/held/a-download/trickplay/sheet-001.jpg");
   });
 
-  it('finds no thumbnails where none were kept', async () => {
-    vi.stubGlobal('fetch', () => Promise.resolve(new Response('gone', { status: 404 })));
+  it("finds no thumbnails where none were kept", async () => {
+    vi.stubGlobal("fetch", () => Promise.resolve(new Response("gone", { status: 404 })));
     installDesktopPlatform();
 
-    await expect(platformInUse().held.trickplayFor('a-download')).resolves.toBeNull();
+    await expect(platformInUse().held.trickplayFor("a-download")).resolves.toBeNull();
   });
 
-  it('takes what the process that does the asking says about reach', () => {
-    vi.stubGlobal('valence', aBridge(false));
+  it("takes what the process that does the asking says about reach", () => {
+    vi.stubGlobal("valence", aBridge(false));
 
     installDesktopPlatform();
 
     expect(platformInUse().reachability.isReachable()).toBe(false);
   });
 
-  it('asks again rather than answering from what it was told first', () => {
+  it("asks again rather than answering from what it was told first", () => {
     let isReachable = false;
 
-    vi.stubGlobal('valence', {
+    vi.stubGlobal("valence", {
       ...aBridge(),
       reach: { now: () => isReachable, whenChanged: () => () => {} },
     });
@@ -209,28 +209,28 @@ describe('installDesktopPlatform', () => {
     expect(platformInUse().reachability.isReachable()).toBe(true);
   });
 
-  it('keeps a choice for this launch with the process that owns the window, since its scheme keeps no cookies', () => {
+  it("keeps a choice for this launch with the process that owns the window, since its scheme keeps no cookies", () => {
     installDesktopPlatform();
 
-    platformInUse().thisLaunch?.write('valence.chosenThisLaunch', 'account-1');
+    platformInUse().thisLaunch?.write("valence.chosenThisLaunch", "account-1");
 
     expect([
-      platformInUse().thisLaunch?.read('valence.chosenThisLaunch'),
-      thisLaunch.get('valence.chosenThisLaunch'),
-    ]).toEqual(['account-1', 'account-1']);
+      platformInUse().thisLaunch?.read("valence.chosenThisLaunch"),
+      thisLaunch.get("valence.chosenThisLaunch"),
+    ]).toEqual(["account-1", "account-1"]);
   });
 
-  it('picks up music left downloading a few seconds after the window opens, not at once', async () => {
+  it("picks up music left downloading a few seconds after the window opens, not at once", async () => {
     const [file] = filesOfKeptListening(KEPT, () => true);
 
     onDisk.set(
-      'valence.kept.listening',
+      "valence.kept.listening",
       JSON.stringify({
         kept: [KEPT],
-        files: [{ ...file, state: 'fetching', bytes: 0, ofBytes: null, failure: null }],
+        files: [{ ...file, state: "fetching", bytes: 0, ofBytes: null, failure: null }],
       }),
     );
-    vi.stubGlobal('valence', aBridge());
+    vi.stubGlobal("valence", aBridge());
     installDesktopPlatform();
 
     expect(fetchedToListen).not.toHaveBeenCalled();
@@ -240,25 +240,25 @@ describe('installDesktopPlatform', () => {
     expect(fetchedToListen).toHaveBeenCalledWith(file?.from, file?.name);
   });
 
-  it('keeps music and audiobooks through the process that owns the disk', () => {
+  it("keeps music and audiobooks through the process that owns the disk", () => {
     installDesktopPlatform();
 
-    expect(platformInUse().listeningFiles.addressOf('track-a-high.m4a')).toBe(
-      '/held/listening/track-a-high.m4a',
+    expect(platformInUse().listeningFiles.addressOf("track-a-high.m4a")).toBe(
+      "/held/listening/track-a-high.m4a",
     );
   });
 
-  it('says this is the desktop app, on a computer called what its owner named it', () => {
+  it("says this is the desktop app, on a computer called what its owner named it", () => {
     installDesktopPlatform();
 
-    expect(platformInUse().describeThisDevice()).toEqual({ app: 'desktop', name: 'Studio Mac' });
+    expect(platformInUse().describeThisDevice()).toEqual({ app: "desktop", name: "Studio Mac" });
   });
 
-  it('says only that this is the desktop app where the computer gives no name', () => {
-    vi.stubGlobal('valence', aBridge(true, null));
+  it("says only that this is the desktop app where the computer gives no name", () => {
+    vi.stubGlobal("valence", aBridge(true, null));
 
     installDesktopPlatform();
 
-    expect(platformInUse().describeThisDevice()).toEqual({ app: 'desktop' });
+    expect(platformInUse().describeThisDevice()).toEqual({ app: "desktop" });
   });
 });

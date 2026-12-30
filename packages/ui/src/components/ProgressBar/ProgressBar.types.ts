@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-type ProgressTone = 'primary' | 'quiet' | 'success' | 'warning' | 'danger';
+type ProgressTone = "primary" | "quiet" | "success" | "warning" | "danger";
 
 type ProgressBarProps = {
   label: string;

@@ -1,10 +1,10 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { MusicNote } from '@keyline-icons/react-native';
-import { CastPortrait } from '@ValenceTv/components/CastRow/components/CastPortrait/CastPortrait';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
-import type { OnScreenStripProps } from './OnScreenStrip.types';
+import { StyleSheet, Text, View } from "react-native";
+import { MusicNote } from "@keyline-icons/react-native";
+import { CastPortrait } from "@ValenceTv/components/CastRow/components/CastPortrait/CastPortrait";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
+import type { OnScreenStripProps } from "./OnScreenStrip.types";
 
 const AT_MOST = 5;
 
@@ -51,23 +51,23 @@ const OnScreenStrip = ({ now }: OnScreenStripProps) => (
   </View>
 );
 
-OnScreenStrip.displayName = 'OnScreenStrip';
+OnScreenStrip.displayName = "OnScreenStrip";
 
 const styles = StyleSheet.create({
-  strip: { flexDirection: 'row', gap: tokens.space.lg },
-  one: { alignItems: 'center', flexDirection: 'row', flexShrink: 1, gap: tokens.space.sm },
+  strip: { flexDirection: "row", gap: tokens.space.lg },
+  one: { alignItems: "center", flexDirection: "row", flexShrink: 1, gap: tokens.space.sm },
   note: {
-    alignItems: 'center',
+    alignItems: "center",
     backgroundColor: tokens.colours.raised,
     borderRadius: tokens.radii.lg,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   said: { flexShrink: 1, maxWidth: 220 },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   role: {
     fontFamily: FONT_FAMILIES.sans,

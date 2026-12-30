@@ -1,4 +1,4 @@
-import type { DescribedBookmark } from '@ValenceClient/books/describeBookmark';
+import type { DescribedBookmark } from "@ValenceClient/books/describeBookmark";
 
 type ABookmarksPageProps = {
   bookmarks: readonly DescribedBookmark[];

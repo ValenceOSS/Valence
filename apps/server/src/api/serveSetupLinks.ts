@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
-import { refuseWith } from '@ValenceI18n/refuseWith';
-import { realEmailOf } from '@ValenceContracts/functions/realEmailOf';
-import { DEFAULT_SETUP_LINK_LIFETIME, UsernameSchema } from '@ValenceContracts/schemas/SetupLink';
-import { checkAccountAction } from '@ValenceServer/auth/checkAccountAction';
-import { linkOriginOf } from '@ValenceServer/accounts/setupLinks/linkOriginOf';
-import { hashSetupToken } from '@ValenceServer/accounts/setupLinks/hashSetupToken';
+import { z } from "zod";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
+import { refuseWith } from "@ValenceI18n/refuseWith";
+import { realEmailOf } from "@ValenceContracts/functions/realEmailOf";
+import { DEFAULT_SETUP_LINK_LIFETIME, UsernameSchema } from "@ValenceContracts/schemas/SetupLink";
+import { checkAccountAction } from "@ValenceServer/auth/checkAccountAction";
+import { linkOriginOf } from "@ValenceServer/accounts/setupLinks/linkOriginOf";
+import { hashSetupToken } from "@ValenceServer/accounts/setupLinks/hashSetupToken";
 import {
   emailSetupLinkRoute,
   firstPasswordRoute,
@@ -15,8 +15,8 @@ import {
   redeemSetupLinkRoute,
   revokeSetupLinkRoute,
   usernameAvailableRoute,
-} from '@ValenceServer/routes/SetupLinkRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
+} from "@ValenceServer/routes/SetupLinkRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
 
 const FinishedSchema = z.object({ isSignedIn: z.boolean() });
 
@@ -66,9 +66,9 @@ const serveSetupLinks = (app: OpenAPIHono, context: AppContext): void => {
 
     if (
       actor === null ||
-      !(actor.permissions.has('account.invite') || actor.permissions.has('account.manage'))
+      !(actor.permissions.has("account.invite") || actor.permissions.has("account.manage"))
     ) {
-      return { refusal: refuse('common.thatIsForAdministrators') };
+      return { refusal: refuse("common.thatIsForAdministrators") };
     }
 
     if (actor.id !== userId) {
@@ -87,8 +87,8 @@ const serveSetupLinks = (app: OpenAPIHono, context: AppContext): void => {
       }
     }
 
-    if (!actor.permissions.has('account.manage') && !(await isWaitingToBeSetUp(userId))) {
-      return { refusal: refuse('common.thatIsForAdministrators') };
+    if (!actor.permissions.has("account.manage") && !(await isWaitingToBeSetUp(userId))) {
+      return { refusal: refuse("common.thatIsForAdministrators") };
     }
 
     return { actorId: actor.id };
@@ -116,40 +116,40 @@ const serveSetupLinks = (app: OpenAPIHono, context: AppContext): void => {
     ((await listUsers?.()) ?? []).find((one) => one.id === userId) ?? null;
 
   app.openapi(issueSetupLinkRoute, async (context) => {
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
     const allowed = await mayHandOut(context.req.raw.headers, userId);
 
-    if ('refusal' in allowed) {
+    if ("refusal" in allowed) {
       return context.json(allowed.refusal, 403);
     }
 
     if (setupLinks === undefined || (await findAccount(userId)) === null) {
-      return context.json(refuse('error.account.noSuchAccount'), 404);
+      return context.json(refuse("error.account.noSuchAccount"), 404);
     }
 
     const issued = await setupLinks.issue(userId, {
-      lifetimeDays: context.req.valid('json').lifetimeDays,
+      lifetimeDays: context.req.valid("json").lifetimeDays,
       by: allowed.actorId,
       origin: await originFor(context.req.raw.headers),
     });
 
-    await recordAudit(context, 'account.invited', (await findAccount(userId))?.name ?? null);
+    await recordAudit(context, "account.invited", (await findAccount(userId))?.name ?? null);
 
     return context.json({ url: issued.url, expiresAt: issued.expiresAt.toISOString() }, 201);
   });
 
   app.openapi(revokeSetupLinkRoute, async (context) => {
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
     const allowed = await mayHandOut(context.req.raw.headers, userId);
 
-    if ('refusal' in allowed) {
+    if ("refusal" in allowed) {
       return context.json(allowed.refusal, 403);
     }
 
     await setupLinks?.revoke(userId);
     await recordAudit(
       context,
-      'account.inviteWithdrawn',
+      "account.inviteWithdrawn",
       (await findAccount(userId))?.name ?? null,
     );
 
@@ -157,30 +157,30 @@ const serveSetupLinks = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(emailSetupLinkRoute, async (context) => {
-    const { userId } = context.req.valid('param');
+    const { userId } = context.req.valid("param");
     const allowed = await mayHandOut(context.req.raw.headers, userId);
 
-    if ('refusal' in allowed) {
+    if ("refusal" in allowed) {
       return context.json(allowed.refusal, 403);
     }
 
     const found = await findAccount(userId);
 
     if (setupLinks === undefined || found === null) {
-      return context.json(refuse('error.account.noSuchAccount'), 404);
+      return context.json(refuse("error.account.noSuchAccount"), 404);
     }
 
-    if (!(await email.isOn('setupLinks'))) {
-      return context.json(refuse('error.account.setupLinksAreNotSentByEmail'), 400);
+    if (!(await email.isOn("setupLinks"))) {
+      return context.json(refuse("error.account.setupLinksAreNotSentByEmail"), 400);
     }
 
     const to = realEmailOf(found.email);
 
     if (to === null) {
-      return context.json(refuse('error.account.thatAccountHasNoAddress'), 400);
+      return context.json(refuse("error.account.thatAccountHasNoAddress"), 400);
     }
 
-    const body = context.req.valid('json');
+    const body = context.req.valid("json");
     const origin = await originFor(context.req.raw.headers);
     const given = body.token === undefined ? null : await setupLinks.inspect(body.token);
     const link =
@@ -204,11 +204,11 @@ const serveSetupLinks = (app: OpenAPIHono, context: AppContext): void => {
       idempotencyKey: `setup-link:${hashSetupToken(link.token)}`,
     });
 
-    if (sent.kind === 'off') {
-      return context.json(refuse('error.account.setupLinksAreNotSentByEmail'), 400);
+    if (sent.kind === "off") {
+      return context.json(refuse("error.account.setupLinksAreNotSentByEmail"), 400);
     }
 
-    if (sent.kind === 'failed') {
+    if (sent.kind === "failed") {
       return context.json(refuseWith(sent.problem), 502);
     }
 
@@ -216,11 +216,11 @@ const serveSetupLinks = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(usernameAvailableRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'account.manage'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (!(await requires(context.req.raw.headers, "account.manage"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    const { username, userId } = context.req.valid('query');
+    const { username, userId } = context.req.valid("query");
     const wanted = UsernameSchema.safeParse(username);
 
     if (!wanted.success) {
@@ -235,11 +235,11 @@ const serveSetupLinks = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(readSetupLinkRoute, async (context) => {
-    const { token } = context.req.valid('param');
+    const { token } = context.req.valid("param");
     const found = await setupLinks?.inspect(token);
 
     if (found === undefined || found === null) {
-      return context.json(refuse('error.setupLink.thatLinkNoLongerWorks'), 404);
+      return context.json(refuse("error.setupLink.thatLinkNoLongerWorks"), 404);
     }
 
     return context.json(
@@ -249,7 +249,7 @@ const serveSetupLinks = (app: OpenAPIHono, context: AppContext): void => {
         suggestedUsername: found.suggestedUsername,
         hasEmail: found.email !== null,
         hasPassword: found.hasPassword,
-        canResetPassword: await email.isOn('passwordResets'),
+        canResetPassword: await email.isOn("passwordResets"),
         expiresAt: found.expiresAt.toISOString(),
       },
       200,
@@ -257,35 +257,35 @@ const serveSetupLinks = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(firstPasswordRoute, async (context) => {
-    const { password } = context.req.valid('json');
+    const { password } = context.req.valid("json");
     const set = await auth.api
       .setPassword({ body: { newPassword: password }, headers: context.req.raw.headers })
-      .then(() => 'set' as const)
-      .catch(() => 'refused' as const);
+      .then(() => "set" as const)
+      .catch(() => "refused" as const);
 
-    if (set === 'refused') {
+    if (set === "refused") {
       const session = await auth.api
         .getSession({ headers: context.req.raw.headers })
         .catch(() => null);
 
       return session === null
-        ? context.json(refuse('error.common.nobodyIsSignedIn'), 401)
-        : context.json(refuse('error.setupLink.thatAccountAlreadyHasAPassword'), 400);
+        ? context.json(refuse("error.common.nobodyIsSignedIn"), 401)
+        : context.json(refuse("error.setupLink.thatAccountAlreadyHasAPassword"), 400);
     }
 
     return context.body(null, 204);
   });
 
   app.openapi(redeemSetupLinkRoute, async (context) => {
-    const { token } = context.req.valid('param');
-    const body = context.req.valid('json');
+    const { token } = context.req.valid("param");
+    const body = context.req.valid("json");
 
     if (setupLinks === undefined) {
-      return context.json(refuse('error.setupLink.thatLinkNoLongerWorks'), 404);
+      return context.json(refuse("error.setupLink.thatLinkNoLongerWorks"), 404);
     }
 
     if (body.email !== undefined && realEmailOf(body.email) === null) {
-      return context.json(refuse('error.account.thatAddressCannotBeUsed'), 400);
+      return context.json(refuse("error.account.thatAddressCannotBeUsed"), 400);
     }
 
     const redeemed = await setupLinks.redeem(token, {
@@ -293,20 +293,20 @@ const serveSetupLinks = (app: OpenAPIHono, context: AppContext): void => {
       ...(body.email === undefined ? {} : { email: body.email }),
     });
 
-    if (redeemed.kind === 'gone') {
-      return context.json(refuse('error.setupLink.thatLinkNoLongerWorks'), 404);
+    if (redeemed.kind === "gone") {
+      return context.json(refuse("error.setupLink.thatLinkNoLongerWorks"), 404);
     }
 
-    if (redeemed.kind === 'needsUsername') {
-      return context.json(refuse('error.setupLink.chooseAUsernameToSignInWith'), 400);
+    if (redeemed.kind === "needsUsername") {
+      return context.json(refuse("error.setupLink.chooseAUsernameToSignInWith"), 400);
     }
 
-    if (redeemed.kind === 'taken') {
+    if (redeemed.kind === "taken") {
       return context.json(
         refuse(
-          redeemed.field === 'username'
-            ? 'error.account.thatUsernameIsAlreadyInUse'
-            : 'error.account.thatAddressIsAlreadyInUse',
+          redeemed.field === "username"
+            ? "error.account.thatUsernameIsAlreadyInUse"
+            : "error.account.thatAddressIsAlreadyInUse",
         ),
         400,
       );
@@ -332,7 +332,7 @@ const serveSetupLinks = (app: OpenAPIHono, context: AppContext): void => {
     );
 
     for (const cookie of finished.headers.getSetCookie()) {
-      answer.headers.append('set-cookie', cookie);
+      answer.headers.append("set-cookie", cookie);
     }
 
     return answer;

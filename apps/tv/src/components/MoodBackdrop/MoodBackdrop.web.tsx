@@ -1,8 +1,8 @@
-import { memo, useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { readPictureTint } from '@ValenceTv/platform/readPictureTint';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { MoodBackdropProps } from './MoodBackdrop.types';
+import { memo, useEffect, useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { readPictureTint } from "@ValenceTv/platform/readPictureTint";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { MoodBackdropProps } from "./MoodBackdrop.types";
 
 const SETTLES_AFTER_MS = 350;
 
@@ -55,10 +55,10 @@ const MoodTinted = ({ path }: MoodBackdropProps) => {
   );
 };
 
-const styles = StyleSheet.create({ still: { pointerEvents: 'none' } });
+const styles = StyleSheet.create({ still: { pointerEvents: "none" } });
 
 const MoodBackdrop = memo(MoodTinted);
 
-MoodBackdrop.displayName = 'MoodBackdrop';
+MoodBackdrop.displayName = "MoodBackdrop";
 
 export { MoodBackdrop };

@@ -1,61 +1,61 @@
-import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import * as Brightness from 'expo-brightness';
-import { Check, SunDim, Sun } from '@keyline-icons/react-native';
-import { READING_THEME_IDS } from '@ValenceCore/tokens/READING_THEME_IDS';
-import { READING_THEMES } from '@ValenceCore/tokens/READING_THEMES';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { READING_SERIF } from '@ValenceMobile/theme/READING_SERIF';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AReadingLookProps } from './AReadingLook.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import * as Brightness from "expo-brightness";
+import { Check, SunDim, Sun } from "@keyline-icons/react-native";
+import { READING_THEME_IDS } from "@ValenceCore/tokens/READING_THEME_IDS";
+import { READING_THEMES } from "@ValenceCore/tokens/READING_THEMES";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { READING_SERIF } from "@ValenceMobile/theme/READING_SERIF";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { AReadingLookProps } from "./AReadingLook.types";
+import { t } from "@ValenceI18n/t";
 
 const BRIGHTNESS_STEP = 0.1;
 
-const NAMES: Readonly<Record<AReadingLookProps['theme'], string>> = {
-  original: t('common.original'),
-  quiet: t('phone.aReader.aReadingLook.quiet'),
-  paper: t('phone.aReader.aReadingLook.paper'),
-  bold: t('client.playback.nameCaptionWeight.bold'),
-  calm: t('phone.aReader.aReadingLook.calm'),
-  focus: t('phone.aReader.aReadingLook.focus'),
+const NAMES: Readonly<Record<AReadingLookProps["theme"], string>> = {
+  original: t("common.original"),
+  quiet: t("phone.aReader.aReadingLook.quiet"),
+  paper: t("phone.aReader.aReadingLook.paper"),
+  bold: t("client.playback.nameCaptionWeight.bold"),
+  calm: t("phone.aReader.aReadingLook.calm"),
+  focus: t("phone.aReader.aReadingLook.focus"),
 };
 
 const styles = StyleSheet.create({
   badge: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 12,
     height: 24,
-    justifyContent: 'center',
-    position: 'absolute',
+    justifyContent: "center",
+    position: "absolute",
     right: 8,
     top: 8,
     width: 24,
   },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   half: {
-    alignItems: 'center',
+    alignItems: "center",
     flex: 1,
     height: 46,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
-  pair: { borderRadius: 23, flex: 1, flexDirection: 'row', overflow: 'hidden' },
-  pairs: { flexDirection: 'row', gap: 12 },
+  pair: { borderRadius: 23, flex: 1, flexDirection: "row", overflow: "hidden" },
+  pairs: { flexDirection: "row", gap: 12 },
   section: { gap: 10 },
   sample: { fontSize: 26, lineHeight: 32 },
   seam: { width: StyleSheet.hairlineWidth },
   named: { gap: 6 },
   tile: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 12,
     height: 84,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
   },
-  tileReach: { width: '31%', flexGrow: 1 },
+  tileReach: { width: "31%", flexGrow: 1 },
   whole: { gap: 18 },
 });
 
@@ -106,14 +106,14 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
           <View style={styles.half}>
             <Button
               tone="bare"
-              label={t('phone.aReader.aReadingLook.smallerText')}
+              label={t("phone.aReader.aReadingLook.smallerText")}
               isDisabled={onSmaller === null}
               onPress={() => {
                 onSmaller?.();
               }}
             >
               <Words size="small" colour={colours.text}>
-                {t('phone.aReader.aReadingLook.letter')}
+                {t("phone.aReader.aReadingLook.letter")}
               </Words>
             </Button>
           </View>
@@ -121,14 +121,14 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
           <View style={styles.half}>
             <Button
               tone="bare"
-              label={t('phone.aReader.aReadingLook.largerText')}
+              label={t("phone.aReader.aReadingLook.largerText")}
               isDisabled={onLarger === null}
               onPress={() => {
                 onLarger?.();
               }}
             >
               <Words size="heading" colour={colours.text}>
-                {t('phone.aReader.aReadingLook.letter')}
+                {t("phone.aReader.aReadingLook.letter")}
               </Words>
             </Button>
           </View>
@@ -138,7 +138,7 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
           <View style={styles.half}>
             <Button
               tone="bare"
-              label={t('phone.aReader.aReadingLook.dimmer')}
+              label={t("phone.aReader.aReadingLook.dimmer")}
               isDisabled={level === null || level <= 0}
               onPress={() => {
                 brighten(-1);
@@ -151,7 +151,7 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
           <View style={styles.half}>
             <Button
               tone="bare"
-              label={t('phone.aReader.aReadingLook.brighter')}
+              label={t("phone.aReader.aReadingLook.brighter")}
               isDisabled={level === null || level >= 1}
               onPress={() => {
                 brighten(1);
@@ -165,9 +165,9 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
 
       <View style={styles.section}>
         <Words size="small" tone="muted" isStrong>
-          {t('phone.aReader.aReadingLook.themes')}
+          {t("phone.aReader.aReadingLook.themes")}
         </Words>
-        <View style={styles.grid} accessibilityLabel={t('phone.aReader.aReadingLook.themes')}>
+        <View style={styles.grid} accessibilityLabel={t("phone.aReader.aReadingLook.themes")}>
           {READING_THEME_IDS.map((id) => {
             const look = READING_THEMES[id];
             const isChosen = id === theme;
@@ -176,7 +176,7 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
               <View key={id} style={styles.tileReach}>
                 <Button
                   tone="bare"
-                  label={t('phone.aReader.aReadingLook.useNameTheme', { name: NAMES[id] })}
+                  label={t("phone.aReader.aReadingLook.useNameTheme", { name: NAMES[id] })}
                   isChosen={isChosen}
                   onPress={() => {
                     onTheme(id);
@@ -202,11 +202,11 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
                           },
                         ]}
                       >
-                        {t('phone.aReader.aReadingLook.sample')}
+                        {t("phone.aReader.aReadingLook.sample")}
                       </Text>
                       {isChosen ? (
                         <View
-                          style={[styles.badge, { backgroundColor: withAlpha('#000000', 0.6) }]}
+                          style={[styles.badge, { backgroundColor: withAlpha("#000000", 0.6) }]}
                         >
                           <Icon of={Check} size={14} colour="#ffffff" />
                         </View>
@@ -231,6 +231,6 @@ const AReadingLook = ({ theme, onTheme, onSmaller, onLarger }: AReadingLookProps
   );
 };
 
-AReadingLook.displayName = 'AReadingLook';
+AReadingLook.displayName = "AReadingLook";
 
 export { AReadingLook };

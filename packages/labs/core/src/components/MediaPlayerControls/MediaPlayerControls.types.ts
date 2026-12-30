@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 import type {
   MediaPlayerChapter,
   MediaPlayerLive,
   MediaPlayerStretch,
-} from '@ValenceLabs/core/components/MediaPlayer/MediaPlayer.types';
+} from "@ValenceLabs/core/components/MediaPlayer/MediaPlayer.types";
 
 type MediaPlayerLabels = {
   play: string;

@@ -1,14 +1,14 @@
-import { useCallback, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { useRemote } from '@ValenceTv/remote/useRemote';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { useRemoteRing } from '@ValenceTv/remote/useRemoteRing';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { HWEvent } from 'react-native';
-import type { ScrubberProps } from './Scrubber.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useCallback, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { useRemote } from "@ValenceTv/remote/useRemote";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { useRemoteRing } from "@ValenceTv/remote/useRemoteRing";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { HWEvent } from "react-native";
+import type { ScrubberProps } from "./Scrubber.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const MOVES_BY = 10;
 
@@ -47,11 +47,11 @@ const Scrubber = ({ position, duration, onSeek, onFocus, ref }: ScrubberProps) =
         return;
       }
 
-      if (event.eventType === 'left') {
+      if (event.eventType === "left") {
         moveBy(-MOVES_BY);
       }
 
-      if (event.eventType === 'right') {
+      if (event.eventType === "right") {
         moveBy(MOVES_BY);
       }
     },
@@ -66,7 +66,7 @@ const Scrubber = ({ position, duration, onSeek, onFocus, ref }: ScrubberProps) =
   return (
     <Focusable
       ref={ref}
-      label={t('tv.scrubber.positionOfDuration', {
+      label={t("tv.scrubber.positionOfDuration", {
         position: formatDuration(position),
         duration: formatDuration(duration),
       })}
@@ -96,26 +96,26 @@ const Scrubber = ({ position, duration, onSeek, onFocus, ref }: ScrubberProps) =
   );
 };
 
-Scrubber.displayName = 'Scrubber';
+Scrubber.displayName = "Scrubber";
 
 const styles = StyleSheet.create({
   bar: { gap: tokens.space.xs, paddingVertical: tokens.space.xs },
-  slot: { height: THICK, justifyContent: 'center' },
+  slot: { height: THICK, justifyContent: "center" },
   track: {
     height: 8,
-    flexDirection: 'row',
+    flexDirection: "row",
     borderRadius: 4,
-    overflow: 'hidden',
-    backgroundColor: 'rgba(255,255,255,0.25)',
+    overflow: "hidden",
+    backgroundColor: "rgba(255,255,255,0.25)",
   },
   thick: { height: THICK, borderRadius: THICK / 2 },
-  gone: { backgroundColor: '#ffffff' },
-  times: { flexDirection: 'row', justifyContent: 'space-between' },
+  gone: { backgroundColor: "#ffffff" },
+  times: { flexDirection: "row", justifyContent: "space-between" },
   time: {
     fontFamily: FONT_FAMILIES.sans,
-    color: 'rgba(255,255,255,0.7)',
+    color: "rgba(255,255,255,0.7)",
     fontSize: tokens.type.small,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
   },
 });
 

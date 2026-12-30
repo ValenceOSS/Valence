@@ -1,6 +1,6 @@
-import type { ReactNode, RefObject } from 'react';
-import type { BrandMarkName } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph.types';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { ReactNode, RefObject } from "react";
+import type { BrandMarkName } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph.types";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type SidebarItemData = {
   value: string;
@@ -11,7 +11,7 @@ type SidebarItemData = {
   brand?: BrandMarkName | undefined;
   count?: number | undefined;
   urgent?: boolean | undefined;
-  tone?: 'error' | undefined;
+  tone?: "error" | undefined;
 };
 
 type SidebarGroupData = {
@@ -23,7 +23,7 @@ type SidebarGroupData = {
   items: readonly SidebarItemData[];
 };
 
-type SidebarState = 'open' | 'rail' | 'hidden';
+type SidebarState = "open" | "rail" | "hidden";
 
 type SidebarProps = {
   label: string;
@@ -32,9 +32,9 @@ type SidebarProps = {
   onNavigate: (value: string) => void;
   state?: SidebarState | undefined;
   onStateChange?: ((state: SidebarState) => void) | undefined;
-  look?: 'flush' | 'floating' | undefined;
-  layout?: 'list' | 'cards' | undefined;
-  placement?: 'side' | 'top' | undefined;
+  look?: "flush" | "floating" | undefined;
+  layout?: "list" | "cards" | undefined;
+  placement?: "side" | "top" | undefined;
   header?: ReactNode | undefined;
   lead?: ReactNode | undefined;
   footer?: ReactNode | undefined;

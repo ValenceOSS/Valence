@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { TwoFactorChallenge } from '@ValenceScreens/components/TwoFactorChallenge/TwoFactorChallenge';
-import { ShowcaseScope } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope';
-import { nothing } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing';
-import type { AuthPictureProps } from './AuthPicture.types';
+import { useEffect, useRef } from "react";
+import { TwoFactorChallenge } from "@ValenceScreens/components/TwoFactorChallenge/TwoFactorChallenge";
+import { ShowcaseScope } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope";
+import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
+import type { AuthPictureProps } from "./AuthPicture.types";
 
 /**
  * Types into a field the way a person does, so the component holding it hears the change.
@@ -15,8 +15,8 @@ const typeInto = (field: HTMLInputElement, text: string) => {
     return;
   }
 
-  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set?.call(field, text);
-  field.dispatchEvent(new Event('input', { bubbles: true }));
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(field, text);
+  field.dispatchEvent(new Event("input", { bubbles: true }));
 };
 
 /**
@@ -24,11 +24,11 @@ const typeInto = (field: HTMLInputElement, text: string) => {
  *
  * @param typed - How much of the code has been typed so far.
  */
-const AuthPicture = ({ typed = '' }: AuthPictureProps) => {
+const AuthPicture = ({ typed = "" }: AuthPictureProps) => {
   const holder = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const field = holder.current?.querySelector('input');
+    const field = holder.current?.querySelector("input");
 
     if (field !== null && field !== undefined) {
       typeInto(field, typed);
@@ -47,6 +47,6 @@ const AuthPicture = ({ typed = '' }: AuthPictureProps) => {
   );
 };
 
-AuthPicture.displayName = 'AuthPicture';
+AuthPicture.displayName = "AuthPicture";
 
 export { AuthPicture };

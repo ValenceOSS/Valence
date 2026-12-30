@@ -1,6 +1,6 @@
-import { useWindowDimensions } from 'react-native';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
+import { useWindowDimensions } from "react-native";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 
 const NARROW_AT_MOST = 480;
 

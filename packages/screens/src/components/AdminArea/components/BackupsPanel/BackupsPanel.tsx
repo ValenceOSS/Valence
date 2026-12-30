@@ -1,43 +1,43 @@
-import { useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Archive as ArchiveFilledIcon,
   Bin as BinFilledIcon,
   Calendar as CalendarFilledIcon,
   Download as DownloadFilledIcon,
   History as HistoryFilledIcon,
-} from '@keyline-icons/react/fill';
-import { Callout } from '@ValenceUI/Callout';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Icon } from '@ValenceUI/Icon';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { rowActionsColumn } from '@ValenceUI/DataTable/rowActionsColumn';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { backupAddress, removeBackup, takeBackup } from '@ValenceClient/admin/fetchBackups';
-import type { Backup, BackupKind } from '@ValenceContracts/schemas/Backup';
-import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { notify } from '@ValenceUI/notify';
-import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
-import { useTicking } from '@ValenceScreens/clock/useTicking';
-import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
-import { t } from '@ValenceI18n/t';
-import { RestoreBackupDialog } from './components/RestoreBackupDialog/RestoreBackupDialog';
-import type { BackupsPanelProps } from './BackupsPanel.types';
+} from "@keyline-icons/react/fill";
+import { Callout } from "@ValenceUI/Callout";
+import { ConfirmDialog } from "@ValenceUI/ConfirmDialog";
+import { CouldNotRead } from "@ValenceUI/CouldNotRead";
+import { DataTable } from "@ValenceUI/DataTable";
+import { Icon } from "@ValenceUI/Icon";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { Spinner } from "@ValenceUI/Spinner";
+import { Tooltip } from "@ValenceUI/Tooltip";
+import { rowActionsColumn } from "@ValenceUI/DataTable/rowActionsColumn";
+import type { DataTableColumn } from "@ValenceUI/DataTable.types";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { backupAddress, removeBackup, takeBackup } from "@ValenceClient/admin/fetchBackups";
+import type { Backup, BackupKind } from "@ValenceContracts/schemas/Backup";
+import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
+import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { notify } from "@ValenceUI/notify";
+import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";
+import { useTicking } from "@ValenceScreens/clock/useTicking";
+import { A_CAPTION_AGES_EVERY } from "@ValenceScreens/clock/A_CAPTION_AGES_EVERY";
+import { t } from "@ValenceI18n/t";
+import { RestoreBackupDialog } from "./components/RestoreBackupDialog/RestoreBackupDialog";
+import type { BackupsPanelProps } from "./BackupsPanel.types";
 
 const KIND_NAMES: Readonly<Record<BackupKind, string>> = {
-  beforeUpgrade: t('screens.adminArea.backupsPanel.beforeAnUpgrade'),
-  byHand: t('screens.adminArea.backupsPanel.byHand'),
-  onSchedule: t('screens.adminArea.backupsPanel.onTheSchedule'),
+  beforeUpgrade: t("screens.adminArea.backupsPanel.beforeAnUpgrade"),
+  byHand: t("screens.adminArea.backupsPanel.byHand"),
+  onSchedule: t("screens.adminArea.backupsPanel.onTheSchedule"),
 };
 
 /**
@@ -64,14 +64,14 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
     setIsTaking(true);
 
     void notify
-      .during(t('screens.adminArea.backupsPanel.backingUpTheDatabase'), takeBackup(), (answer) =>
-        answer.kind === 'refused'
+      .during(t("screens.adminArea.backupsPanel.backingUpTheDatabase"), takeBackup(), (answer) =>
+        answer.kind === "refused"
           ? {
               failed:
                 answer.refusal?.message ??
-                t('screens.adminArea.backupsPanel.theBackupCouldNotBeTaken'),
+                t("screens.adminArea.backupsPanel.theBackupCouldNotBeTaken"),
             }
-          : { worked: t('screens.adminArea.backupsPanel.backedUpTheDatabase') },
+          : { worked: t("screens.adminArea.backupsPanel.backedUpTheDatabase") },
       )
       .then(reread)
       .finally(() => {
@@ -79,19 +79,19 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
       });
   };
 
-  useAdminCommand('takeBackup', takeOne);
+  useAdminCommand("takeBackup", takeOne);
 
   const columns = useMemo<DataTableColumn<Backup>[]>(
     () => [
       {
-        id: 'takenAt',
-        header: t('common.date'),
+        id: "takenAt",
+        header: t("common.date"),
         accessorFn: (backup) => backup.takenAt,
         cell: ({ row }) => (
           <Tooltip
             label={new Date(row.original.takenAt).toLocaleString(undefined, {
-              dateStyle: 'medium',
-              timeStyle: 'short',
+              dateStyle: "medium",
+              timeStyle: "short",
             })}
           >
             <span className="truncate text-text">
@@ -102,9 +102,9 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
         ),
       },
       {
-        id: 'kind',
+        id: "kind",
         meta: { hidesOnPhones: true },
-        header: t('screens.adminArea.addLibraryDialog.type'),
+        header: t("screens.adminArea.addLibraryDialog.type"),
         accessorFn: (backup) => KIND_NAMES[backup.kind],
         cell: ({ row }) => (
           <span className="flex min-w-0 flex-col items-start gap-1">
@@ -117,8 +117,8 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
         ),
       },
       {
-        id: 'size',
-        header: t('common.size'),
+        id: "size",
+        header: t("common.size"),
         accessorFn: (backup) => backup.sizeBytes,
         cell: ({ row }) => (
           <span className="tabular-nums text-text-muted">
@@ -134,8 +134,8 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
               ...(mayAdminister
                 ? [
                     {
-                      id: 'download',
-                      label: t('common.download'),
+                      id: "download",
+                      label: t("common.download"),
                       icon: <Icon of={DownloadFilledIcon} size={15} />,
                       onChoose: () => {
                         window.location.assign(backupAddress(backup.name));
@@ -144,8 +144,8 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
                   ]
                 : []),
               {
-                id: 'restore',
-                label: t('common.bringBack'),
+                id: "restore",
+                label: t("common.bringBack"),
                 icon: <Icon of={HistoryFilledIcon} size={15} />,
                 onChoose: () => {
                   setRestoring(backup);
@@ -156,8 +156,8 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
           {
             items: [
               {
-                id: 'remove',
-                label: t('common.delete'),
+                id: "remove",
+                label: t("common.delete"),
                 icon: <Icon of={BinFilledIcon} size={15} />,
                 isDestructive: true,
                 onChoose: () => {
@@ -174,12 +174,12 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
 
   return (
     <PanelCard
-      title={t('screens.adminArea.adminSections.backups')}
+      title={t("screens.adminArea.adminSections.backups")}
       isFlush
       actions={
         <>
           <PanelCardAction icon={CalendarFilledIcon} onClick={onOpenSchedule}>
-            {t('screens.observabilityPage.schedule')}
+            {t("screens.observabilityPage.schedule")}
           </PanelCardAction>
           <PanelCardAction
             icon={ArchiveFilledIcon}
@@ -187,14 +187,14 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
             isLoading={isTaking}
             isDisabled={isTaking || list?.isToolInstalled === false}
           >
-            {t('screens.adminArea.backupsPanel.backUpNow')}
+            {t("screens.adminArea.backupsPanel.backUpNow")}
           </PanelCardAction>
           <PanelCardInfo
-            label={t('screens.adminArea.backupsPanel.aboutBackups')}
+            label={t("screens.adminArea.backupsPanel.aboutBackups")}
             detail={
               list === undefined
-                ? t('screens.adminArea.backupsPanel.aCopyOfTheWholeDatabase')
-                : t('screens.adminArea.backupsPanel.aCopyOfTheWholeDatabaseKeptIn', {
+                ? t("screens.adminArea.backupsPanel.aCopyOfTheWholeDatabase")
+                : t("screens.adminArea.backupsPanel.aCopyOfTheWholeDatabaseKeptIn", {
                     folder: list.folder,
                     kept: list.kept.toString(),
                   })
@@ -204,9 +204,9 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
       }
     >
       <ConfirmDialog
-        title={t('screens.adminArea.backupsPanel.deleteThisBackup')}
-        detail={t('screens.adminArea.backupsPanel.itIsRemovedFromTheBackupFolder')}
-        confirmLabel={t('common.delete')}
+        title={t("screens.adminArea.backupsPanel.deleteThisBackup")}
+        detail={t("screens.adminArea.backupsPanel.itIsRemovedFromTheBackupFolder")}
+        confirmLabel={t("common.delete")}
         isDestructive
         isOpen={removing !== null}
         onClose={() => {
@@ -221,8 +221,8 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
             void removeBackup(doomed.name)
               .then((isRemoved) => {
                 tellOutcome(
-                  t('screens.adminArea.backupsPanel.deletedTheBackup'),
-                  isRemoved ? null : t('screens.adminArea.backupsPanel.theBackupCouldNotBeDeleted'),
+                  t("screens.adminArea.backupsPanel.deletedTheBackup"),
+                  isRemoved ? null : t("screens.adminArea.backupsPanel.theBackupCouldNotBeDeleted"),
                 );
               })
               .then(reread);
@@ -232,7 +232,7 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
 
       <RestoreBackupDialog
         backup={restoring}
-        restoreCommand={list?.restoreCommand ?? ''}
+        restoreCommand={list?.restoreCommand ?? ""}
         onClose={() => {
           setRestoring(null);
         }}
@@ -242,16 +242,16 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
         <div className="px-4 pt-4">
           <Callout
             tone="warning"
-            title={t('screens.adminArea.backupsPanel.backupsCannotBeTakenHere')}
+            title={t("screens.adminArea.backupsPanel.backupsCannotBeTakenHere")}
           >
-            {t('screens.adminArea.backupsPanel.installToolWhereValenceRuns', { tool: list.tool })}
+            {t("screens.adminArea.backupsPanel.installToolWhereValenceRuns", { tool: list.tool })}
           </Callout>
         </div>
       )}
 
       {asked.isError ? (
         <CouldNotRead
-          said={t('screens.adminArea.backupsPanel.theBackupsCouldNotBeRead')}
+          said={t("screens.adminArea.backupsPanel.theBackupsCouldNotBeRead")}
           isTryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -261,18 +261,18 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
         <Spinner
           isCentered
           size="sm"
-          label={t('screens.adminArea.backupsPanel.readingTheBackups')}
+          label={t("screens.adminArea.backupsPanel.readingTheBackups")}
         />
       ) : (
         <DataTable
-          label={t('screens.adminArea.adminSections.backups')}
+          label={t("screens.adminArea.adminSections.backups")}
           columns={columns}
           rows={[...list.backups]}
           getRowId={(backup) => backup.name}
           emptyMessage={
             list.isToolInstalled === false
-              ? t('screens.adminArea.backupsPanel.noBackupsTakenYet')
-              : t('screens.adminArea.backupsPanel.noBackupsYetScheduled')
+              ? t("screens.adminArea.backupsPanel.noBackupsTakenYet")
+              : t("screens.adminArea.backupsPanel.noBackupsYetScheduled")
           }
         />
       )}
@@ -280,6 +280,6 @@ const BackupsPanel = ({ onOpenSchedule }: BackupsPanelProps) => {
   );
 };
 
-BackupsPanel.displayName = 'BackupsPanel';
+BackupsPanel.displayName = "BackupsPanel";
 
 export { BackupsPanel };

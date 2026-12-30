@@ -1,20 +1,20 @@
-import { KeyRound as KeyIcon } from '@keyline-icons/react';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
-import { useCallback, useEffect, useState } from 'react';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { KeyRound as KeyIcon } from "@keyline-icons/react";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
+import { useCallback, useEffect, useState } from "react";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
 import {
   fetchApiKeys,
   createApiKey,
   setApiKeyEnabled,
   revokeApiKey,
-} from '@ValenceClient/account/fetchApiKeys';
-import type { ApiKey } from '@ValenceContracts/schemas/ApiKey';
-import { ApiKeyList } from '@ValenceScreens/components/ApiKeyPanel/components/ApiKeyList/ApiKeyList';
-import type { ApiKeyPanelProps } from './ApiKeyPanel.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceClient/account/fetchApiKeys";
+import type { ApiKey } from "@ValenceContracts/schemas/ApiKey";
+import { ApiKeyList } from "@ValenceScreens/components/ApiKeyPanel/components/ApiKeyList/ApiKeyList";
+import type { ApiKeyPanelProps } from "./ApiKeyPanel.types";
+import { t } from "@ValenceI18n/t";
 
 const NOT_ALLOWED = 403;
 /**
@@ -26,7 +26,7 @@ const NOT_ALLOWED = 403;
 const ApiKeyPanel = ({ showKeyForMilliseconds }: ApiKeyPanelProps) => {
   const [keys, setKeys] = useState<ApiKey[] | null>(null);
   const [isReading, setIsReading] = useState(true);
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
   const [isMaking, setIsMaking] = useState(false);
   const [made, setMade] = useState<{ name: string; key: string } | null>(null);
   const [hasCopied, setHasCopied] = useState(false);
@@ -68,13 +68,13 @@ const ApiKeyPanel = ({ showKeyForMilliseconds }: ApiKeyPanelProps) => {
   }, [made, showKeyForMilliseconds]);
 
   if (isReading) {
-    return <Spinner center="area" label={t('screens.apiKeyPanel.readingYourKeys')} size="sm" />;
+    return <Spinner center="area" label={t("screens.apiKeyPanel.readingYourKeys")} size="sm" />;
   }
 
   if (couldNotRead) {
     return (
       <ErrorState
-        title={t('screens.apiKeyPanel.yourKeysCouldNotBeRead')}
+        title={t("screens.apiKeyPanel.yourKeysCouldNotBeRead")}
         onTryAgain={() => {
           setIsReading(true);
           void read();
@@ -87,7 +87,7 @@ const ApiKeyPanel = ({ showKeyForMilliseconds }: ApiKeyPanelProps) => {
     return (
       <EmptyState
         icon={KeyIcon}
-        title={t('screens.apiKeyPanel.thisAccountIsNotAllowedTo')}
+        title={t("screens.apiKeyPanel.thisAccountIsNotAllowedTo")}
         size="compact"
       />
     );
@@ -96,9 +96,9 @@ const ApiKeyPanel = ({ showKeyForMilliseconds }: ApiKeyPanelProps) => {
   return (
     <>
       <AlertDialog
-        title={t('screens.apiKeyPanel.revokeNameQuestion', { name: revoking?.name ?? '' })}
-        detail={t('screens.apiKeyPanel.anythingUsingNameStops', { name: revoking?.name ?? '' })}
-        confirmLabel={t('screens.apiKeyPanel.revokeKey')}
+        title={t("screens.apiKeyPanel.revokeNameQuestion", { name: revoking?.name ?? "" })}
+        detail={t("screens.apiKeyPanel.anythingUsingNameStops", { name: revoking?.name ?? "" })}
+        confirmLabel={t("screens.apiKeyPanel.revokeKey")}
         destructive
         open={revoking !== null}
         onOpenChange={(open) => {
@@ -125,7 +125,7 @@ const ApiKeyPanel = ({ showKeyForMilliseconds }: ApiKeyPanelProps) => {
         isMaking={isMaking}
         onNameChange={setName}
         onCreate={() => {
-          if (name.trim() === '' || isMaking) {
+          if (name.trim() === "" || isMaking) {
             return;
           }
 
@@ -141,7 +141,7 @@ const ApiKeyPanel = ({ showKeyForMilliseconds }: ApiKeyPanelProps) => {
             .then(async (key) => {
               if (key !== null) {
                 setMade({ name: key.name, key: key.key });
-                setName('');
+                setName("");
               }
 
               await read();
@@ -168,6 +168,6 @@ const ApiKeyPanel = ({ showKeyForMilliseconds }: ApiKeyPanelProps) => {
   );
 };
 
-ApiKeyPanel.displayName = 'ApiKeyPanel';
+ApiKeyPanel.displayName = "ApiKeyPanel";
 
 export { ApiKeyPanel };

@@ -1,10 +1,10 @@
-import { Alert } from 'react-native';
-import { renderHook } from '@testing-library/react-native';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { useConfirmHiding } from './useConfirmHiding';
-import type { Hiding } from '@ValenceClient/library/useHidden';
+import { Alert } from "react-native";
+import { renderHook } from "@testing-library/react-native";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { useConfirmHiding } from "./useConfirmHiding";
+import type { Hiding } from "@ValenceClient/library/useHidden";
 
 const aHiding = (overrides: Partial<Hiding> = {}): Hiding => ({
   entries: [],
@@ -22,9 +22,9 @@ beforeEach(() => {
   installPlatform(aFakePlatform());
 });
 
-describe('useConfirmHiding', () => {
-  it('asks nothing until something is to be hidden', async () => {
-    const asking = jest.spyOn(Alert, 'alert');
+describe("useConfirmHiding", () => {
+  it("asks nothing until something is to be hidden", async () => {
+    const asking = jest.spyOn(Alert, "alert");
 
     await renderHook(
       () => {
@@ -36,10 +36,10 @@ describe('useConfirmHiding', () => {
     expect(asking).not.toHaveBeenCalled();
   });
 
-  it('asks first, and hides it only once somebody says so', async () => {
-    const asking = jest.spyOn(Alert, 'alert');
+  it("asks first, and hides it only once somebody says so", async () => {
+    const asking = jest.spyOn(Alert, "alert");
     const hiding = aHiding({
-      asking: { kind: 'item', subjectId: 'arrival', title: 'Arrival' },
+      asking: { kind: "item", subjectId: "arrival", title: "Arrival" },
     });
     const onHidden = jest.fn();
 
@@ -52,15 +52,15 @@ describe('useConfirmHiding', () => {
 
     const buttons = asking.mock.calls[0]?.[2] ?? [];
 
-    buttons.find((button) => button.text === 'Hide it')?.onPress?.();
+    buttons.find((button) => button.text === "Hide it")?.onPress?.();
 
     expect(hiding.confirm).toHaveBeenCalled();
     expect(onHidden).toHaveBeenCalled();
   });
 
-  it('asks once however often the page is drawn again with new answers', async () => {
-    const asking = jest.spyOn(Alert, 'alert').mockClear();
-    const thing = { kind: 'item', subjectId: 'arrival', title: 'Arrival' } as const;
+  it("asks once however often the page is drawn again with new answers", async () => {
+    const asking = jest.spyOn(Alert, "alert").mockClear();
+    const thing = { kind: "item", subjectId: "arrival", title: "Arrival" } as const;
     const latest = aHiding({ asking: thing });
     const { rerender } = await renderHook(
       ({ hiding }: { hiding: Hiding }) => {
@@ -76,7 +76,7 @@ describe('useConfirmHiding', () => {
 
     const buttons = asking.mock.calls[0]?.[2] ?? [];
 
-    buttons.find((button) => button.text === 'Hide it')?.onPress?.();
+    buttons.find((button) => button.text === "Hide it")?.onPress?.();
 
     expect(latest.confirm).toHaveBeenCalled();
   });

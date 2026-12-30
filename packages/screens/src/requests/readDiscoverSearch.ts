@@ -1,4 +1,4 @@
-const PREFIX = 'find:';
+const PREFIX = "find:";
 
 /**
  * Reads the words Discover is searching for, out of what the address carries, as `find:dune`.

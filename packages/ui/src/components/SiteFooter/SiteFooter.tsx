@@ -1,22 +1,22 @@
-import { useReducedMotionConfig } from 'motion/react';
-import { ArrowUp as ArrowUpIcon } from '@keyline-icons/react/fill';
-import { DISCORD_URL } from '@ValenceCore/project/DISCORD_URL';
-import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
-import { t } from '@ValenceI18n/t';
-import { BrandGlyph } from '@ValenceUI/BrandGlyph';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Link } from '@ValenceUI/Link';
-import { StackingMark } from '@ValenceUI/StackingMark';
-import { thePageScroller } from '@ValenceUI/thePageScroller';
-import { FOOTER_GROUPS } from '@ValenceUI/SiteFooter/FOOTER_GROUPS';
-import { NavLink } from '@ValenceUI/SiteNav/NavLink';
-import type { FooterLink, SiteFooterProps } from './SiteFooter.types';
+import { useReducedMotionConfig } from "motion/react";
+import { ArrowUp as ArrowUpIcon } from "@keyline-icons/react/fill";
+import { DISCORD_URL } from "@ValenceCore/project/DISCORD_URL";
+import { VALENCE_REPOSITORY_URL } from "@ValenceCore/project/VALENCE_REPOSITORY_URL";
+import { t } from "@ValenceI18n/t";
+import { BrandGlyph } from "@ValenceUI/BrandGlyph";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { Link } from "@ValenceUI/Link";
+import { StackingMark } from "@ValenceUI/StackingMark";
+import { thePageScroller } from "@ValenceUI/thePageScroller";
+import { FOOTER_GROUPS } from "@ValenceUI/SiteFooter/FOOTER_GROUPS";
+import { NavLink } from "@ValenceUI/SiteNav/NavLink";
+import type { FooterLink, SiteFooterProps } from "./SiteFooter.types";
 
 const LINK =
-  'text-[0.9375rem] font-normal text-text/60 no-underline transition-colors duration-[var(--duration-fast)] hover:text-text focus-visible:focus-ring';
+  "text-[0.9375rem] font-normal text-text/60 no-underline transition-colors duration-[var(--duration-fast)] hover:text-text focus-visible:focus-ring";
 
-const SMALL_LINK = 'text-sm text-text/60 no-underline hover:text-text';
+const SMALL_LINK = "text-sm text-text/60 no-underline hover:text-text";
 
 const YEAR = new Date().getFullYear();
 
@@ -33,7 +33,7 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
   const isStill = useReducedMotionConfig() === true;
 
   const linkTo = (link: FooterLink) =>
-    'href' in link ? (
+    "href" in link ? (
       <Link href={link.href} look="bare" className={LINK}>
         {t(link.label)}
       </Link>
@@ -49,17 +49,17 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
         <div className="grid gap-12 py-6 sm:py-8 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
           <div className="flex flex-col gap-5">
             <p className="max-w-xs text-pretty text-[0.9375rem] leading-relaxed text-text/60">
-              {t('ui.siteFooter.whatValenceIs')}
+              {t("ui.siteFooter.whatValenceIs")}
             </p>
             <div className="-ms-2 flex items-center gap-1">
               <Button
                 variant="ghost"
                 size="lg"
                 isIconOnly
-                label={t('ui.siteFooter.viewTheSourceOnGitHub')}
+                label={t("ui.siteFooter.viewTheSourceOnGitHub")}
                 className="size-9 opacity-60 transition-opacity hover:opacity-100"
                 onClick={() => {
-                  window.open(VALENCE_REPOSITORY_URL, '_blank', 'noopener,noreferrer');
+                  window.open(VALENCE_REPOSITORY_URL, "_blank", "noopener,noreferrer");
                 }}
               >
                 <BrandGlyph of="github" size={18} />
@@ -68,10 +68,10 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
                 variant="ghost"
                 size="lg"
                 isIconOnly
-                label={t('ui.siteFooter.joinTheDiscord')}
+                label={t("ui.siteFooter.joinTheDiscord")}
                 className="size-9 opacity-60 transition-opacity hover:opacity-100"
                 onClick={() => {
-                  window.open(DISCORD_URL, '_blank', 'noopener,noreferrer');
+                  window.open(DISCORD_URL, "_blank", "noopener,noreferrer");
                 }}
               >
                 <BrandGlyph of="discord" size={18} />
@@ -101,28 +101,28 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
 
         <div className="flex flex-col gap-3 border-t border-border/60 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-text/60">
-            {t('ui.siteFooter.copyright', { year: YEAR.toString() })}
+            {t("ui.siteFooter.copyright", { year: YEAR.toString() })}
             <span aria-hidden className="mx-2 text-text/25">
               |
             </span>
             <NavLink
-              target={{ site: 'landing', path: '/privacy' }}
+              target={{ site: "landing", path: "/privacy" }}
               here={here}
               InSiteLink={InSiteLink}
               className={SMALL_LINK}
             >
-              {t('ui.siteFooter.privacyPolicy')}
+              {t("ui.siteFooter.privacyPolicy")}
             </NavLink>
             <span aria-hidden className="mx-2 text-text/25">
               |
             </span>
             <NavLink
-              target={{ site: 'landing', path: '/terms' }}
+              target={{ site: "landing", path: "/terms" }}
               here={here}
               InSiteLink={InSiteLink}
               className={SMALL_LINK}
             >
-              {t('ui.siteFooter.termsOfService')}
+              {t("ui.siteFooter.termsOfService")}
             </NavLink>
           </p>
           <Button
@@ -132,11 +132,11 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
             onClick={() => {
               (thePageScroller() ?? window).scrollTo({
                 top: 0,
-                behavior: isStill ? 'auto' : 'smooth',
+                behavior: isStill ? "auto" : "smooth",
               });
             }}
           >
-            {t('ui.backToTop.backToTop')}
+            {t("ui.backToTop.backToTop")}
             <Icon of={ArrowUpIcon} size={16} />
           </Button>
         </div>
@@ -145,6 +145,6 @@ const SiteFooter = ({ here, InSiteLink }: SiteFooterProps) => {
   );
 };
 
-SiteFooter.displayName = 'SiteFooter';
+SiteFooter.displayName = "SiteFooter";
 
 export { SiteFooter };

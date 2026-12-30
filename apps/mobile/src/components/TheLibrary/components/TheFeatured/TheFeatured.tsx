@@ -1,25 +1,25 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Animated, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { THE_SPLASH_LANDS } from '@ValenceMobile/components/ASplash/THE_SPLASH_LANDS';
-import { useHeroShape } from '@ValenceMobile/hooks/useHeroShape';
-import type { ARectOnScreen } from '@ValenceMobile/carrying/makeTheCarried.types';
-import type { ComponentRef } from 'react';
-import type { NativeScrollEvent, NativeSyntheticEvent, ScrollView } from 'react-native';
-import { showIdOf } from '@ValenceClient/library/showIdOf';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { byMediaId } from '@ValenceClient/playback/watchProgress';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { AFeature } from '@ValenceMobile/components/TheLibrary/components/TheFeatured/components/AFeature/AFeature';
-import { TheDots } from '@ValenceMobile/components/TheLibrary/components/TheFeatured/components/TheDots/TheDots';
-import { useTheSideStrip } from '@ValenceMobile/hooks/useTheSideStrip';
-import { useIsInTheForeground } from '@ValenceMobile/hooks/useIsInTheForeground';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { useClipPlayer } from '@ValenceMobile/components/APreview/useClipPlayer';
-import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
-import type { VideoPlayer } from 'expo-video';
-import type { TheFeaturedProps } from './TheFeatured.types';
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Animated, StyleSheet, View, useWindowDimensions } from "react-native";
+import { THE_SPLASH_LANDS } from "@ValenceMobile/components/ASplash/THE_SPLASH_LANDS";
+import { useHeroShape } from "@ValenceMobile/hooks/useHeroShape";
+import type { ARectOnScreen } from "@ValenceMobile/carrying/makeTheCarried.types";
+import type { ComponentRef } from "react";
+import type { NativeScrollEvent, NativeSyntheticEvent, ScrollView } from "react-native";
+import { showIdOf } from "@ValenceClient/library/showIdOf";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { byMediaId } from "@ValenceClient/playback/watchProgress";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { AFeature } from "@ValenceMobile/components/TheLibrary/components/TheFeatured/components/AFeature/AFeature";
+import { TheDots } from "@ValenceMobile/components/TheLibrary/components/TheFeatured/components/TheDots/TheDots";
+import { useTheSideStrip } from "@ValenceMobile/hooks/useTheSideStrip";
+import { useIsInTheForeground } from "@ValenceMobile/hooks/useIsInTheForeground";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { useClipPlayer } from "@ValenceMobile/components/APreview/useClipPlayer";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import type { VideoPlayer } from "expo-video";
+import type { TheFeaturedProps } from "./TheFeatured.types";
 
 const GAP = 12;
 
@@ -214,28 +214,28 @@ const TheFeaturedTitles = ({
         nearness: scrolled.interpolate({
           inputRange,
           outputRange: [0, 1, 0],
-          extrapolate: 'clamp',
+          extrapolate: "clamp",
         }),
         transform: [
           {
             translateX: scrolled.interpolate({
               inputRange,
               outputRange: [-inward, 0, inward],
-              extrapolate: 'clamp',
+              extrapolate: "clamp",
             }),
           },
           {
             translateY: scrolled.interpolate({
               inputRange,
               outputRange: [down, 0, down],
-              extrapolate: 'clamp',
+              extrapolate: "clamp",
             }),
           },
           {
             scale: scrolled.interpolate({
               inputRange,
               outputRange: [ASIDE, 1, ASIDE],
-              extrapolate: 'clamp',
+              extrapolate: "clamp",
             }),
           },
         ],
@@ -462,6 +462,6 @@ const TheFeaturedTitles = ({
 
 const TheFeatured = memo(TheFeaturedTitles);
 
-TheFeatured.displayName = 'TheFeatured';
+TheFeatured.displayName = "TheFeatured";
 
 export { TheFeatured };

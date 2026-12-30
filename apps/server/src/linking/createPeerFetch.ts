@@ -1,8 +1,8 @@
-import { isAcceptableEndpoint } from '@ValenceServer/buckets/isAcceptableEndpoint';
-import { isLinkLocal } from '@ValenceServer/buckets/isLinkLocal';
-import { httpsUpgradeOf } from '@ValenceServer/linking/httpsUpgradeOf';
-import { createPinnedFetch } from '@ValenceServer/web/createPinnedFetch';
-import type { Resolve } from '@ValenceServer/live/isPublicWebAddress';
+import { isAcceptableEndpoint } from "@ValenceServer/buckets/isAcceptableEndpoint";
+import { isLinkLocal } from "@ValenceServer/buckets/isLinkLocal";
+import { httpsUpgradeOf } from "@ValenceServer/linking/httpsUpgradeOf";
+import { createPinnedFetch } from "@ValenceServer/web/createPinnedFetch";
+import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
 
 type Send = (address: string, init: RequestInit) => Promise<Response>;
 
@@ -34,7 +34,7 @@ const createPeerFetch = (
 ): ((address: string, init: RequestInit) => Promise<Response>) => {
   const pinned = createPinnedFetch(
     (address) => !isLinkLocal(address),
-    (addresses) => new Error(`${addresses.join(', ')} is not an address another server can be at`),
+    (addresses) => new Error(`${addresses.join(", ")} is not an address another server can be at`),
     resolve,
   );
   const send: Send =
@@ -44,22 +44,22 @@ const createPeerFetch = (
         headers: Object.fromEntries(new Headers(init.headers)),
         ...(init.method === undefined ? {} : { method: init.method }),
         ...(init.signal === null || init.signal === undefined ? {} : { signal: init.signal }),
-        ...(typeof init.body === 'string' || init.body instanceof ArrayBuffer
+        ...(typeof init.body === "string" || init.body instanceof ArrayBuffer
           ? { body: init.body }
           : {}),
-        redirect: 'manual',
+        redirect: "manual",
       }));
   const judged = new Map<string, { isAcceptable: boolean; until: number }>();
 
   const isAcceptable = async (address: string): Promise<boolean> => {
-    const origin = URL.parse(address)?.origin ?? '';
+    const origin = URL.parse(address)?.origin ?? "";
     const known = judged.get(origin);
 
     if (known !== undefined && known.until > now()) {
       return known.isAcceptable;
     }
 
-    const verdict = origin !== '' && (await isAcceptableEndpoint(address, resolve));
+    const verdict = origin !== "" && (await isAcceptableEndpoint(address, resolve));
 
     if (judged.size >= MOST_REMEMBERED) {
       judged.clear();
@@ -71,20 +71,20 @@ const createPeerFetch = (
   };
 
   const isARedirect = (response: Response): boolean =>
-    response.type === 'opaqueredirect' || (response.status >= 300 && response.status < 400);
+    response.type === "opaqueredirect" || (response.status >= 300 && response.status < 400);
 
   return async (address, init) => {
     if (!(await isAcceptable(address))) {
       throw new Error(`${address} is not an address another server can be at`);
     }
 
-    const response = await send(address, { ...init, redirect: 'manual' });
+    const response = await send(address, { ...init, redirect: "manual" });
 
     if (!isARedirect(response)) {
       return response;
     }
 
-    const upgrade = httpsUpgradeOf(address, response.headers.get('location'));
+    const upgrade = httpsUpgradeOf(address, response.headers.get("location"));
 
     await response.body?.cancel();
 
@@ -92,7 +92,7 @@ const createPeerFetch = (
       throw new Error(`${address} sent this server somewhere else`);
     }
 
-    const upgraded = await send(upgrade, { ...init, redirect: 'manual' });
+    const upgraded = await send(upgrade, { ...init, redirect: "manual" });
 
     if (isARedirect(upgraded)) {
       await upgraded.body?.cancel();

@@ -1,4 +1,4 @@
-import type { CurlMatrix, CurlPoint } from '@ValenceCore/functions/pageCurl.types';
+import type { CurlMatrix, CurlPoint } from "@ValenceCore/functions/pageCurl.types";
 
 /**
  * Where an affine matrix carries a point.

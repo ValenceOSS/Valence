@@ -1,4 +1,4 @@
-import type { SeerrArrServer } from '@ValenceRequests/arrImport/schemas/SeerrArrServerSchema';
+import type { SeerrArrServer } from "@ValenceRequests/arrImport/schemas/SeerrArrServerSchema";
 
 /**
  * Where a Radarr or Sonarr that Overseerr or Jellyseerr sends requests to answers, from the host,
@@ -8,10 +8,10 @@ import type { SeerrArrServer } from '@ValenceRequests/arrImport/schemas/SeerrArr
  * @returns Its address.
  */
 const seerrServerAddressOf = (server: SeerrArrServer): string => {
-  const host = server.hostname.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
-  const base = (server.baseUrl ?? '').replace(/^\/+|\/+$/g, '');
+  const host = server.hostname.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+  const base = (server.baseUrl ?? "").replace(/^\/+|\/+$/g, "");
 
-  return `${server.useSsl ? 'https' : 'http'}://${host}:${server.port.toString()}${base === '' ? '' : `/${base}`}`;
+  return `${server.useSsl ? "https" : "http"}://${host}:${server.port.toString()}${base === "" ? "" : `/${base}`}`;
 };
 
 export { seerrServerAddressOf };

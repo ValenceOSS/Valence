@@ -1,24 +1,24 @@
-import { count, eq, lt, min, sql } from 'drizzle-orm';
-import { logRecord } from '#dialect/Schema';
-import { binHistogram } from './binHistogram';
-import { buildLogFacetQuery } from './buildLogFacetQuery';
-import { buildLogHistogramQuery } from './buildLogHistogramQuery';
-import { buildLogReadQuery } from './buildLogReadQuery';
-import { histogramWindow } from './histogramWindow';
-import { logFilterFor } from './logFilterFor';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { LogLevelSchema, LogSourceSchema } from '@ValenceContracts/schemas/Log';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { LogQuery, LogRecord } from '@ValenceContracts/schemas/Log';
-import type { LogStore, StoredLog } from './Logger';
+import { count, eq, lt, min, sql } from "drizzle-orm";
+import { logRecord } from "#dialect/Schema";
+import { binHistogram } from "./binHistogram";
+import { buildLogFacetQuery } from "./buildLogFacetQuery";
+import { buildLogHistogramQuery } from "./buildLogHistogramQuery";
+import { buildLogReadQuery } from "./buildLogReadQuery";
+import { histogramWindow } from "./histogramWindow";
+import { logFilterFor } from "./logFilterFor";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { LogLevelSchema, LogSourceSchema } from "@ValenceContracts/schemas/Log";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { LogQuery, LogRecord } from "@ValenceContracts/schemas/Log";
+import type { LogStore, StoredLog } from "./Logger";
 
 type Row = typeof logRecord.$inferSelect;
 
 const asRecord = (row: Row): LogRecord => ({
   id: row.id,
   atMs: row.at.getTime(),
-  level: LogLevelSchema.catch('info').parse(row.level),
-  source: LogSourceSchema.catch('server').parse(row.source),
+  level: LogLevelSchema.catch("info").parse(row.level),
+  source: LogSourceSchema.catch("server").parse(row.source),
   message: row.message,
   detail: row.detail,
   count: row.count,

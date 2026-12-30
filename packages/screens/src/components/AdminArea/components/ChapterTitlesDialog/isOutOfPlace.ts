@@ -1,4 +1,4 @@
-import type { ChapterDraft } from './ChapterDraft.types';
+import type { ChapterDraft } from "./ChapterDraft.types";
 
 /**
  * Whether a chapter being edited cannot start where it says: its time does not read as one, does not

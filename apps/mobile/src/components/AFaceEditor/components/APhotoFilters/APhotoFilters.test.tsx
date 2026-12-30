@@ -1,8 +1,8 @@
-import { fireEvent, render, screen } from '@testing-library/react-native';
-import { APhotoFilters } from './APhotoFilters';
+import { fireEvent, render, screen } from "@testing-library/react-native";
+import { APhotoFilters } from "./APhotoFilters";
 
-describe('APhotoFilters', () => {
-  it('offers every filter, the chosen one marked, and tells which is pressed', async () => {
+describe("APhotoFilters", () => {
+  it("offers every filter, the chosen one marked, and tells which is pressed", async () => {
     const onChoose = jest.fn();
 
     await render(
@@ -14,10 +14,10 @@ describe('APhotoFilters', () => {
       />,
     );
 
-    expect(screen.getByRole('button', { name: 'Original' })).toBeSelected();
+    expect(screen.getByRole("button", { name: "Original" })).toBeSelected();
 
-    await fireEvent.press(screen.getByRole('button', { name: 'Neon' }));
+    await fireEvent.press(screen.getByRole("button", { name: "Neon" }));
 
-    expect(onChoose).toHaveBeenCalledWith('neon');
+    expect(onChoose).toHaveBeenCalledWith("neon");
   });
 });

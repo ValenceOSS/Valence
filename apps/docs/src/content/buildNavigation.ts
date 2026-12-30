@@ -1,5 +1,5 @@
-import { DOC_SECTIONS } from '@ValenceDocs/content/DOC_SECTIONS';
-import type { DocPage, NavItem, NavSection } from '@ValenceDocs/content/DocPage.types';
+import { DOC_SECTIONS } from "@ValenceDocs/content/DOC_SECTIONS";
+import type { DocPage, NavItem, NavSection } from "@ValenceDocs/content/DocPage.types";
 
 type ExtraLink = NavItem & { section: string };
 

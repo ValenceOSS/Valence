@@ -1,13 +1,13 @@
-import { TITLE_FILTER_KINDS } from '@ValenceContracts/schemas/TitleList';
-import { compareSorted } from './compareSorted';
-import { valueOfSort } from './valueOfSort';
-import type { ListedTitle } from './listedTitlesOf';
+import { TITLE_FILTER_KINDS } from "@ValenceContracts/schemas/TitleList";
+import { compareSorted } from "./compareSorted";
+import { valueOfSort } from "./valueOfSort";
+import type { ListedTitle } from "./listedTitlesOf";
 import type {
   TitleCounts,
   TitleFilterKind,
   TitleListQuery,
   TitleShow,
-} from '@ValenceContracts/schemas/TitleList';
+} from "@ValenceContracts/schemas/TitleList";
 
 const DAY_MS = 86_400_000;
 
@@ -22,15 +22,15 @@ const YEARS = /^(\d{4})-(\d{4})$/u;
  */
 const isShown = (title: ListedTitle, show: TitleShow): boolean => {
   switch (show) {
-    case 'all':
+    case "all":
       return true;
-    case 'look':
+    case "look":
       return title.needsALook;
-    case 'twice':
+    case "twice":
       return title.isTwice;
-    case 'unreadable':
+    case "unreadable":
       return title.isUnreadable;
-    case 'edited':
+    case "edited":
       return title.row.isEdited;
   }
 };
@@ -48,31 +48,31 @@ const passes = (title: ListedTitle, kind: TitleFilterKind, value: string, now: n
   const { row } = title;
 
   switch (kind) {
-    case 'missing':
-      return value === 'overview'
+    case "missing":
+      return value === "overview"
         ? !title.hasOverview
-        : value === 'poster'
+        : value === "poster"
           ? row.posterFrom === null
-          : value === 'backdrop'
+          : value === "backdrop"
             ? !title.hasBackdrop
-            : value === 'logo'
+            : value === "logo"
               ? !title.hasLogo
-              : value === 'episodes'
+              : value === "episodes"
                 ? row.episodeTotal !== null &&
                   row.episodeTotal !== undefined &&
                   row.episodes < row.episodeTotal
                 : true;
-    case 'resolution':
-      return row.looks.isStepMixed ? false : (row.looks.step ?? '') === value;
-    case 'range':
+    case "resolution":
+      return row.looks.isStepMixed ? false : (row.looks.step ?? "") === value;
+    case "range":
       return title.files.some((file) => file.summary.videoRange === value);
-    case 'codec':
+    case "codec":
       return title.files.some((file) => file.summary.videoCodec.toLowerCase() === value);
-    case 'genre':
+    case "genre":
       return title.genres.has(value);
-    case 'tag':
+    case "tag":
       return title.tags.has(value);
-    case 'year': {
+    case "year": {
       const range = YEARS.exec(value);
 
       return (
@@ -82,12 +82,12 @@ const passes = (title: ListedTitle, kind: TitleFilterKind, value: string, now: n
         row.year <= Number(range[2])
       );
     }
-    case 'rating':
-      return (title.certification ?? '') === value;
-    case 'added':
+    case "rating":
+      return (title.certification ?? "") === value;
+    case "added":
       return now - Date.parse(row.latestAddedAt) <= Number(value) * DAY_MS;
-    case 'subtitles':
-      return value === 'yes' ? title.hasSubtitles : !title.hasSubtitles;
+    case "subtitles":
+      return value === "yes" ? title.hasSubtitles : !title.hasSubtitles;
   }
 };
 
@@ -102,12 +102,12 @@ const passes = (title: ListedTitle, kind: TitleFilterKind, value: string, now: n
  */
 const narrowed = (
   titles: readonly ListedTitle[],
-  query: Pick<TitleListQuery, 'search' | 'filter'>,
+  query: Pick<TitleListQuery, "search" | "filter">,
   now: number,
 ): ListedTitle[] => {
-  const words = (query.search ?? '').trim().toLocaleLowerCase();
+  const words = (query.search ?? "").trim().toLocaleLowerCase();
   const chips = query.filter.flatMap((one) => {
-    const cut = one.indexOf(':');
+    const cut = one.indexOf(":");
     const kind = one.slice(0, cut);
     const found = TITLE_FILTER_KINDS.find((candidate) => candidate === kind);
 
@@ -121,7 +121,7 @@ const narrowed = (
 
   return titles.filter(
     (title) =>
-      (words === '' || title.haystack.includes(words)) &&
+      (words === "" || title.haystack.includes(words)) &&
       [...byKind.entries()].every(([kind, values]) =>
         values.some((value) => passes(title, kind, value, now)),
       ),
@@ -138,7 +138,7 @@ const narrowed = (
  */
 const ordered = (
   titles: readonly ListedTitle[],
-  query: Pick<TitleListQuery, 'sort' | 'desc'>,
+  query: Pick<TitleListQuery, "sort" | "desc">,
 ): ListedTitle[] =>
   [...titles].sort((left, right) => {
     const byValue = compareSorted(valueOfSort(left, query.sort), valueOfSort(right, query.sort));
@@ -166,10 +166,10 @@ const titlesAsked = (
   return {
     counts: {
       all: searched.length,
-      look: searched.filter((title) => isShown(title, 'look')).length,
-      twice: searched.filter((title) => isShown(title, 'twice')).length,
-      unreadable: searched.filter((title) => isShown(title, 'unreadable')).length,
-      edited: searched.filter((title) => isShown(title, 'edited')).length,
+      look: searched.filter((title) => isShown(title, "look")).length,
+      twice: searched.filter((title) => isShown(title, "twice")).length,
+      unreadable: searched.filter((title) => isShown(title, "unreadable")).length,
+      edited: searched.filter((title) => isShown(title, "edited")).length,
     },
     shown: ordered(
       searched.filter((title) => isShown(title, query.show)),

@@ -1,4 +1,4 @@
-import { calendarDateOf } from '@ValenceServer/requests/musicBrainz/calendarDateOf';
+import { calendarDateOf } from "@ValenceServer/requests/musicBrainz/calendarDateOf";
 
 /**
  * The year a MusicBrainz date falls in.

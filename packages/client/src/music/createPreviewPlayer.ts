@@ -1,4 +1,4 @@
-import type { PreviewAudio } from './PreviewAudio';
+import type { PreviewAudio } from "./PreviewAudio";
 
 type PreviewState = {
   src: string | null;
@@ -98,13 +98,13 @@ const createPreviewPlayer = (
     }
   };
 
-  audio.addEventListener('timeupdate', follow);
-  audio.addEventListener('playing', follow);
-  audio.addEventListener('durationchange', follow);
-  audio.addEventListener('ended', () => {
+  audio.addEventListener("timeupdate", follow);
+  audio.addEventListener("playing", follow);
+  audio.addEventListener("durationchange", follow);
+  audio.addEventListener("ended", () => {
     stop();
   });
-  audio.addEventListener('error', () => {
+  audio.addEventListener("error", () => {
     stop();
   });
 

@@ -1,8 +1,8 @@
-import { seededShuffle } from '@ValenceServer/music/mixes/seededShuffle';
-import { t } from '@ValenceI18n/t';
-import type { CatalogueSong } from '@ValenceServer/music/MusicService';
-import type { Mix } from '@ValenceServer/music/mixes/Mix';
-import type { PlayCount } from '@ValenceServer/music/mixes/MusicPlays';
+import { seededShuffle } from "@ValenceServer/music/mixes/seededShuffle";
+import { t } from "@ValenceI18n/t";
+import type { CatalogueSong } from "@ValenceServer/music/MusicService";
+import type { Mix } from "@ValenceServer/music/mixes/Mix";
+import type { PlayCount } from "@ValenceServer/music/mixes/MusicPlays";
 
 type BlendMaterial = {
   songs: readonly CatalogueSong[];
@@ -73,9 +73,9 @@ const buildBlends = ({ songs, mine, others, seed }: BlendMaterial): Mix[] => {
     return [
       {
         id: `blend-${other.id}`,
-        kind: 'blend' as const,
-        title: t('server.music.mixes.blend', { name: other.name }),
-        detail: t('server.music.mixes.blendDetail', { name: other.name }),
+        kind: "blend" as const,
+        title: t("server.music.mixes.blend", { name: other.name }),
+        detail: t("server.music.mixes.blendDetail", { name: other.name }),
         trackIds: order.map((song) => song.id),
         coverAlbumIds: [...new Set(order.map((song) => song.albumId))].slice(0, MOST_COVERS),
         faces: [],

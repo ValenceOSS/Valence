@@ -1,8 +1,8 @@
-import { eq, isNull } from 'drizzle-orm';
-import { mediaItem, musicAlbum, musicArtist, musicTrack, series } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { titleKey } from './titleKey';
+import { eq, isNull } from "drizzle-orm";
+import { mediaItem, musicAlbum, musicArtist, musicTrack, series } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { titleKey } from "./titleKey";
 
 type ValenceIndex = {
   filmsByTmdb: Map<string, string[]>;
@@ -18,7 +18,7 @@ type ValenceIndex = {
   artistsByMusicBrainz: Map<string, string>;
   artistsByName: Map<string, string[]>;
   durations: Map<string, number>;
-  kinds: Map<string, 'film' | 'episode' | 'track'>;
+  kinds: Map<string, "film" | "episode" | "track">;
 };
 
 /**
@@ -79,7 +79,7 @@ const readValenceIndex = async (db: AnyValenceDatabase): Promise<ValenceIndex> =
 
   for (const track of tracks) {
     trackIds.add(track.mediaItemId);
-    index.kinds.set(track.mediaItemId, 'track');
+    index.kinds.set(track.mediaItemId, "track");
 
     if (track.trackNumber === null) {
       continue;
@@ -88,7 +88,7 @@ const readValenceIndex = async (db: AnyValenceDatabase): Promise<ValenceIndex> =
     const position = `${(track.discNumber ?? 1).toString()}|${track.trackNumber.toString()}`;
 
     for (const albumId of [track.albumId, track.releaseGroupId]) {
-      if (albumId !== null && albumId !== '') {
+      if (albumId !== null && albumId !== "") {
         index.tracksByAlbumId.set(`${albumId.toLowerCase()}|${position}`, track.mediaItemId);
       }
     }
@@ -122,7 +122,7 @@ const readValenceIndex = async (db: AnyValenceDatabase): Promise<ValenceIndex> =
     }
 
     if (item.seasonNumber !== null && item.episodeNumber !== null) {
-      index.kinds.set(item.id, 'episode');
+      index.kinds.set(item.id, "episode");
 
       const last = Math.max(item.episodeNumberEnd ?? item.episodeNumber, item.episodeNumber);
 
@@ -141,7 +141,7 @@ const readValenceIndex = async (db: AnyValenceDatabase): Promise<ValenceIndex> =
       continue;
     }
 
-    index.kinds.set(item.id, 'film');
+    index.kinds.set(item.id, "film");
 
     if (item.externalId !== null) {
       addTo(index.filmsByTmdb, item.externalId, item.id);
@@ -151,7 +151,7 @@ const readValenceIndex = async (db: AnyValenceDatabase): Promise<ValenceIndex> =
       addTo(index.filmsByImdb, item.imdbId.toLowerCase(), item.id);
     }
 
-    addTo(index.filmsByTitle, `${titleKey(item.title)}|${(item.year ?? '').toString()}`, item.id);
+    addTo(index.filmsByTitle, `${titleKey(item.title)}|${(item.year ?? "").toString()}`, item.id);
   }
 
   const shows = await db

@@ -1,19 +1,19 @@
-import { plainly } from '@ValenceServer/text/plainly';
-import { CHAPTER_WORDS } from './CHAPTER_WORDS';
-import { numberAt } from './numberAt';
+import { plainly } from "@ValenceServer/text/plainly";
+import { CHAPTER_WORDS } from "./CHAPTER_WORDS";
+import { numberAt } from "./numberAt";
 
 const SAYS_NOTHING: ReadonlySet<string> = new Set([
   ...CHAPTER_WORDS,
-  'track',
-  'part',
-  'pt',
-  'disc',
-  'disk',
-  'cd',
-  'file',
-  'section',
-  'of',
-  'unabridged',
+  "track",
+  "part",
+  "pt",
+  "disc",
+  "disk",
+  "cd",
+  "file",
+  "section",
+  "of",
+  "unabridged",
 ]);
 
 const NUMBERED_WORD = /^(?:ch|chap|track|part|pt|disc|disk|cd|file)?\d+$/u;
@@ -29,13 +29,13 @@ const NUMBERED_WORD = /^(?:ch|chap|track|part|pt|disc|disk|cd|file)?\d+$/u;
 const isUnnamedChapter = (title: string | null, bookNames: readonly string[]): boolean => {
   const said = bookNames
     .map(plainly)
-    .filter((name) => name !== '')
+    .filter((name) => name !== "")
     .toSorted((one, other) => other.length - one.length)
     .reduce(
-      (left, name) => left.replaceAll(` ${name} `, ' '),
-      ` ${plainly((title ?? '').replaceAll(/[()[\]]/gu, ' '))} `,
+      (left, name) => left.replaceAll(` ${name} `, " "),
+      ` ${plainly((title ?? "").replaceAll(/[()[\]]/gu, " "))} `,
     );
-  let words = said.split(' ').filter((word) => word !== '');
+  let words = said.split(" ").filter((word) => word !== "");
 
   while (words[0] !== undefined) {
     const used =

@@ -1,5 +1,5 @@
-import { whereTheRoomIs } from '@ValenceCore/functions/whereTheRoomIs';
-import type { PartyMember } from '@ValenceContracts/schemas/WatchParty';
+import { whereTheRoomIs } from "@ValenceCore/functions/whereTheRoomIs";
+import type { PartyMember } from "@ValenceContracts/schemas/WatchParty";
 
 /**
  * How far behind whoever keeps time somebody in a party is, in seconds, with both carried forward

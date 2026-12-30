@@ -1,4 +1,4 @@
-import { OWNED } from '@ValenceClient/plugins/pluginThemeProperties';
+import { OWNED } from "@ValenceClient/plugins/pluginThemeProperties";
 
 /**
  * Puts a plugin theme's colours and corners on the document, or takes them all off again. Each is
@@ -13,13 +13,13 @@ const applyPluginTheme = (
   root: HTMLElement = document.documentElement,
 ): void => {
   for (const property of OWNED) {
-    if (property !== '--radius-scale') {
+    if (property !== "--radius-scale") {
       root.style.removeProperty(property);
     }
   }
 
   if (properties === null) {
-    delete root.dataset['pluginTheme'];
+    delete root.dataset["pluginTheme"];
 
     return;
   }
@@ -30,7 +30,7 @@ const applyPluginTheme = (
     }
   }
 
-  root.dataset['pluginTheme'] = 'on';
+  root.dataset["pluginTheme"] = "on";
 };
 
 export { applyPluginTheme };

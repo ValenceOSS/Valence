@@ -1,4 +1,4 @@
-name: 'Deploy: Apple TV app to TestFlight'
+name: "Deploy: Apple TV app to TestFlight"
 
 # Builds the television app for tvOS on one of GitHub's macOS runners and uploads it to TestFlight,
 # the same way phone-testflight.yml sends the phone app. The build profile in apps/tv/eas.json sets
@@ -42,7 +42,7 @@ on:
       ref:
         type: string
         required: false
-        default: ''
+        default: ""
       profile:
         type: string
         required: false
@@ -50,13 +50,13 @@ on:
       version:
         type: string
         required: false
-        default: ''
+        default: ""
   workflow_dispatch:
     inputs:
       ref:
         description: Branch or commit to build, where it should not be the one this is started from
         required: false
-        default: ''
+        default: ""
       profile:
         description: Which EAS build profile to build with
         type: choice
@@ -67,7 +67,7 @@ on:
       version:
         description: Empty for a build of the code as it is, or a release for the App Store, such as 1.12.0-release
         required: false
-        default: ''
+        default: ""
 
 concurrency:
   group: tv-testflight
@@ -156,9 +156,9 @@ jobs:
           --output "$RUNNER_TEMP/valence-tv.ipa"
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-          EXPO_TV: '1'
+          EXPO_TV: "1"
           PROFILE: ${{ inputs.profile }}
-          EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: '1'
+          EAS_BUILD_DISABLE_EXPO_DOCTOR_STEP: "1"
 
       - name: Send to TestFlight
         run: >

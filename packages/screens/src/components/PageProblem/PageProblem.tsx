@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
-import { reloadOnceForNewCode } from '@ValenceLabs/core/functions/reloadOnceForNewCode';
-import { SplashProblem } from '@ValenceScreens/components/SplashProblem/SplashProblem';
-import { z } from 'zod';
-import { describeProblem } from './describeProblem';
-import { isNewCodeProblem } from './isNewCodeProblem';
-import type { PageProblemProps } from './PageProblem.types';
+import { useEffect } from "react";
+import { reloadOnceForNewCode } from "@ValenceLabs/core/functions/reloadOnceForNewCode";
+import { SplashProblem } from "@ValenceScreens/components/SplashProblem/SplashProblem";
+import { z } from "zod";
+import { describeProblem } from "./describeProblem";
+import { isNewCodeProblem } from "./isNewCodeProblem";
+import type { PageProblemProps } from "./PageProblem.types";
 
 const ThrownSchema = z.object({ message: z.string() });
 
@@ -44,6 +44,6 @@ const PageProblem = ({ error }: PageProblemProps) => {
   );
 };
 
-PageProblem.displayName = 'PageProblem';
+PageProblem.displayName = "PageProblem";
 
 export { PageProblem };

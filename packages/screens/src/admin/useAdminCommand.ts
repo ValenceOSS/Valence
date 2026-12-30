@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 import {
   listenForAdminCommands,
   takeAdminCommand,
-} from '@ValenceScreens/admin/pendingAdminCommand';
-import type { AdminCommandId } from '@ValenceScreens/components/AdminArea/adminCommands';
+} from "@ValenceScreens/admin/pendingAdminCommand";
+import type { AdminCommandId } from "@ValenceScreens/components/AdminArea/adminCommands";
 
 /**
  * Lets the command palette carry out one of a page's actions: when the page opens because the action

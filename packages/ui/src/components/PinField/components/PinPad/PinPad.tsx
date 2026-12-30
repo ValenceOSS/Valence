@@ -1,13 +1,13 @@
-import type { PointerEvent } from 'react';
-import { Delete as DeleteIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { t } from '@ValenceI18n/t';
-import type { PinPadProps } from './PinPad.types';
+import type { PointerEvent } from "react";
+import { Delete as DeleteIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { t } from "@ValenceI18n/t";
+import type { PinPadProps } from "./PinPad.types";
 
-const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const;
+const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 
-const KEY = 'size-14 text-xl font-medium tabular-nums';
+const KEY = "size-14 text-xl font-medium tabular-nums";
 
 /**
  * Keeps the focus where it was when a key is pressed, so the PIN's own field goes on taking the
@@ -59,13 +59,13 @@ const PinPad = ({ onDigit, onDelete, isDisabled }: PinPadProps) => {
     >
       {DIGITS.map(digitKey)}
       <span aria-hidden />
-      {digitKey('0')}
+      {digitKey("0")}
       <Button
         variant="ghost"
         size="none"
         isPill
         isIconOnly
-        label={t('common.delete')}
+        label={t("common.delete")}
         className={KEY}
         disabled={isDisabled}
         onPointerDown={keepsTheFocus}
@@ -77,6 +77,6 @@ const PinPad = ({ onDigit, onDelete, isDisabled }: PinPadProps) => {
   );
 };
 
-PinPad.displayName = 'PinPad';
+PinPad.displayName = "PinPad";
 
 export { PinPad };

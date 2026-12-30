@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type ResizableProps = {
   label: string;
   defaultWidth: number;
   minWidth: number;
   maxWidth: number;
-  edge?: 'start' | 'end' | undefined;
+  edge?: "start" | "end" | undefined;
   disabled?: boolean | undefined;
   canFold?: boolean | undefined;
   children: ReactNode;

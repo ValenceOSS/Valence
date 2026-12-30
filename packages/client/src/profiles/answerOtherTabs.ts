@@ -1,5 +1,5 @@
-import { TABS_SAY } from './TABS_SAY';
-import type { TabsChannel } from './TabsChannel';
+import { TABS_SAY } from "./TABS_SAY";
+import type { TabsChannel } from "./TabsChannel";
 
 const SETTLED_AFTER_MS = 1500;
 

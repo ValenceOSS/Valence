@@ -1,8 +1,8 @@
-import { Fragment } from 'react';
-import type { ReactNode } from 'react';
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { partsOfTimeLeft } from '@ValenceCore/functions/partsOfTimeLeft';
-import { t } from '@ValenceI18n/t';
+import { Fragment } from "react";
+import type { ReactNode } from "react";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { partsOfTimeLeft } from "@ValenceCore/functions/partsOfTimeLeft";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says how long a download has left the way somebody would say it, to the nearest useful unit
@@ -15,12 +15,12 @@ const describeTimeLeft = (seconds: number): ReactNode => {
   const parts = partsOfTimeLeft(seconds);
 
   if (parts === null) {
-    return t('common.underAMinute');
+    return t("common.underAMinute");
   }
 
   return parts.map((part, at) => (
     <Fragment key={part.unit}>
-      {at === 0 ? null : ' '}
+      {at === 0 ? null : " "}
       <FormattedNumber value={part.value} suffix={` ${part.unit}`} />
     </Fragment>
   ));

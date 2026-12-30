@@ -51,13 +51,13 @@ Both need the [`links` permission](/plugins/permissions#links), which lists wher
 Give a handler for each download client the manifest declares, under the same `id`:
 
 ```ts
-import { definePlugin } from '@ValenceSDK/host/definePlugin';
+import { definePlugin } from "@ValenceSDK/host/definePlugin";
 
 definePlugin({
   downloadClients: {
     files: {
-      test: async ({ valence }) => ({ version: '1.0' }),
-      add: async ({ valence }, release) => ({ id: 'abc123' }),
+      test: async ({ valence }) => ({ version: "1.0" }),
+      add: async ({ valence }, release) => ({ id: "abc123" }),
       status: async ({ valence }, { ids }) => ({ items: [] }),
       files: async ({ valence }, { id }) => ({ files: [] }),
       remove: async ({ valence }, { id }) => {},
@@ -130,7 +130,7 @@ definePlugin({
   sources: {
     files: {
       streams: async ({ valence }, { title, candidates }) => ({ streams: [] }),
-      resolve: async ({ valence }, { title, stream }) => ({ kind: 'preparing', progress: null }),
+      resolve: async ({ valence }, { title, stream }) => ({ kind: "preparing", progress: null }),
     },
   },
 });

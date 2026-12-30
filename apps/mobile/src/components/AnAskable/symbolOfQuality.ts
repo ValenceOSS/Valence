@@ -1,4 +1,4 @@
-import type { ASymbol } from '@ValenceMobile/components/AMenu/AMenu.types';
+import type { ASymbol } from "@ValenceMobile/components/AMenu/AMenu.types";
 
 /**
  * The symbol beside a quality somebody may ask for, read from its name, since a quality is only
@@ -10,11 +10,11 @@ import type { ASymbol } from '@ValenceMobile/components/AMenu/AMenu.types';
  */
 const symbolOfQuality = (name: string): ASymbol =>
   /\b(4k|2160p?|uhd)\b/iu.test(name)
-    ? '4k.tv'
+    ? "4k.tv"
     : /\b(1080p?|720p?|hd)\b/iu.test(name)
-      ? 'tv'
+      ? "tv"
       : /\b(576p?|480p?|sd)\b/iu.test(name)
-        ? 'iphone'
-        : 'square.stack';
+        ? "iphone"
+        : "square.stack";
 
 export { symbolOfQuality };

@@ -1,6 +1,6 @@
-import type { SQL } from 'drizzle-orm';
-import type { IndexColumn, PgInsertValue, PgTable } from 'drizzle-orm/pg-core';
-import type { AnyDatabase } from '#dialect/AnyDatabase';
+import type { SQL } from "drizzle-orm";
+import type { IndexColumn, PgInsertValue, PgTable } from "drizzle-orm/pg-core";
+import type { AnyDatabase } from "#dialect/AnyDatabase";
 
 /**
  * Writes a row unless one already holds its unique key, leaving that one as it was. Never

@@ -1,6 +1,6 @@
-import { vi } from 'vitest';
-import { readLinkedAddress } from '@ValenceServer/linking/catalogue/readLinkedAddress';
-import type { Asking, LinkedAsker } from '@ValenceServer/linking/content/createLinkedAsker';
+import { vi } from "vitest";
+import { readLinkedAddress } from "@ValenceServer/linking/catalogue/readLinkedAddress";
+import type { Asking, LinkedAsker } from "@ValenceServer/linking/content/createLinkedAsker";
 
 type Asked = { serverId: string; route: string; asking: Asking };
 

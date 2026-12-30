@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { TitleRowSchema } from '@ValenceContracts/schemas/TitleList';
-import { changesOfSheet } from './changesOfSheet';
+import { describe, expect, it } from "vitest";
+import { TitleRowSchema } from "@ValenceContracts/schemas/TitleList";
+import { changesOfSheet } from "./changesOfSheet";
 
 const LOOKS = {
   step: null,
@@ -24,22 +24,22 @@ const aFilm = (id: string, name: string) =>
   TitleRowSchema.parse({
     id: `movie:${id}`,
     key: `movie:${id}`,
-    kind: 'film',
-    libraryId: '00000000-0000-4000-8000-000000000002',
+    kind: "film",
+    libraryId: "00000000-0000-4000-8000-000000000002",
     lead: {
       id: `00000000-0000-4000-8000-00000000000${id}`,
-      libraryId: '00000000-0000-4000-8000-000000000002',
+      libraryId: "00000000-0000-4000-8000-000000000002",
       title: name,
       year: 2001,
       durationSeconds: 6000,
       width: 1920,
       height: 1080,
-      videoCodec: 'h264',
-      videoRange: 'SDR',
-      addedAt: '2026-01-02T03:04:05.000Z',
-      genres: ['Drama'],
+      videoCodec: "h264",
+      videoRange: "SDR",
+      addedAt: "2026-01-02T03:04:05.000Z",
+      genres: ["Drama"],
       externalId: id,
-      releaseDate: '2001-05-04',
+      releaseDate: "2001-05-04",
     },
     name,
     order: name,
@@ -50,7 +50,7 @@ const aFilm = (id: string, name: string) =>
     episodes: 0,
     sizeBytes: 100,
     durationSeconds: 6000,
-    latestAddedAt: '2026-01-02T03:04:05.000Z',
+    latestAddedAt: "2026-01-02T03:04:05.000Z",
     isMatched: true,
     posterFrom: null,
     folder: null,
@@ -60,35 +60,35 @@ const aFilm = (id: string, name: string) =>
     isEdited: false,
   });
 
-const HEADING = ['kind', 'title', 'sort_title', 'year', 'release_date', 'genres', 'tmdb_id'];
+const HEADING = ["kind", "title", "sort_title", "year", "release_date", "genres", "tmdb_id"];
 
-describe('changesOfSheet', () => {
-  it('finds each row by its TMDB id and keeps only what differs', () => {
+describe("changesOfSheet", () => {
+  it("finds each row by its TMDB id and keeps only what differs", () => {
     const { changes, unfound } = changesOfSheet(
       [
         HEADING,
-        ['film', 'One Renamed', 'One', '2001', '2001-05-04', 'Drama; War', '1'],
-        ['film', 'Two', '', '2001', '2001-05-04', 'Drama', '2'],
-        ['film', 'Nowhere', '', '', '', '', '9'],
+        ["film", "One Renamed", "One", "2001", "2001-05-04", "Drama; War", "1"],
+        ["film", "Two", "", "2001", "2001-05-04", "Drama", "2"],
+        ["film", "Nowhere", "", "", "", "", "9"],
       ],
-      [aFilm('1', 'One'), aFilm('2', 'Two')],
+      [aFilm("1", "One"), aFilm("2", "Two")],
     );
 
     expect(unfound).toBe(1);
     expect(changes.map(({ row, set }) => ({ id: row.lead.externalId, set }))).toEqual([
-      { id: '1', set: { title: 'One Renamed', sortTitle: 'One', genres: ['Drama', 'War'] } },
+      { id: "1", set: { title: "One Renamed", sortTitle: "One", genres: ["Drama", "War"] } },
     ]);
   });
 
-  it('finds a row with no TMDB id by its title and year, never renaming it', () => {
+  it("finds a row with no TMDB id by its title and year, never renaming it", () => {
     const { changes } = changesOfSheet(
       [
-        ['kind', 'title', 'year', 'release_date'],
-        ['film', 'two', '2001', '2002-01-01'],
+        ["kind", "title", "year", "release_date"],
+        ["film", "two", "2001", "2002-01-01"],
       ],
-      [aFilm('2', 'Two')],
+      [aFilm("2", "Two")],
     );
 
-    expect(changes[0]?.set).toEqual({ releaseDate: '2002-01-01' });
+    expect(changes[0]?.set).toEqual({ releaseDate: "2002-01-01" });
   });
 });

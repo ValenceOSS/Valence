@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import type { MoodLight } from '@ValenceLabs/core/components/MoodBackground/MoodBackground.types';
-type PreviewAbsence = 'pending' | 'absent' | null;
+import type { ReactNode } from "react";
+import type { MoodLight } from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
+type PreviewAbsence = "pending" | "absent" | null;
 
 type MediaPreviewProps = {
   mediaId: string;

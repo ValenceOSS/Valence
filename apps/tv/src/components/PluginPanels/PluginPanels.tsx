@@ -1,9 +1,9 @@
-import { StyleSheet, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { PluginPanel } from '@ValenceTv/components/PluginPanels/components/PluginPanel/PluginPanel';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { PluginPanelsProps } from './PluginPanels.types';
+import { StyleSheet, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { PluginPanel } from "@ValenceTv/components/PluginPanels/components/PluginPanel/PluginPanel";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { PluginPanelsProps } from "./PluginPanels.types";
 
 const styles = StyleSheet.create({
   panels: {
@@ -45,6 +45,6 @@ const PluginPanels = ({ on, subjectId }: PluginPanelsProps) => {
   );
 };
 
-PluginPanels.displayName = 'PluginPanels';
+PluginPanels.displayName = "PluginPanels";
 
 export { PluginPanels };

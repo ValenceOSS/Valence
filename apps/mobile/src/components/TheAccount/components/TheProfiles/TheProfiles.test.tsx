@@ -1,33 +1,33 @@
-import { fireEvent, render, screen, userEvent, waitFor } from '@testing-library/react-native';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { addProfile } from '@ValenceClient/profiles/addProfile';
-import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
-import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
-import { MOST_PROFILES } from '@ValenceContracts/constants/MOST_PROFILES';
-import { colourOfTheNextProfile } from '@ValenceContracts/functions/colourOfTheNextProfile';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { t } from '@ValenceI18n/t';
-import { aProfile } from '@ValenceMobile/testing/aProfile';
-import { typeOnThePad } from '@ValenceMobile/testing/typeOnThePad';
-import { Alert } from 'react-native';
-import { TheProfiles } from './TheProfiles';
+import { fireEvent, render, screen, userEvent, waitFor } from "@testing-library/react-native";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { addProfile } from "@ValenceClient/profiles/addProfile";
+import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
+import { fetchProfileList } from "@ValenceClient/profiles/fetchProfileList";
+import { MOST_PROFILES } from "@ValenceContracts/constants/MOST_PROFILES";
+import { colourOfTheNextProfile } from "@ValenceContracts/functions/colourOfTheNextProfile";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { t } from "@ValenceI18n/t";
+import { aProfile } from "@ValenceMobile/testing/aProfile";
+import { typeOnThePad } from "@ValenceMobile/testing/typeOnThePad";
+import { Alert } from "react-native";
+import { TheProfiles } from "./TheProfiles";
 
-jest.mock('@ValenceClient/profiles/fetchProfileList', () => ({ fetchProfileList: jest.fn() }));
+jest.mock("@ValenceClient/profiles/fetchProfileList", () => ({ fetchProfileList: jest.fn() }));
 
-jest.mock('@ValenceClient/profiles/changeProfiles', () => ({ changeProfiles: jest.fn() }));
+jest.mock("@ValenceClient/profiles/changeProfiles", () => ({ changeProfiles: jest.fn() }));
 
-jest.mock('@ValenceClient/profiles/addProfile', () => ({ addProfile: jest.fn() }));
+jest.mock("@ValenceClient/profiles/addProfile", () => ({ addProfile: jest.fn() }));
 
 const SAM = aProfile({
-  id: '00000000-0000-4000-8000-000000000003',
-  name: 'Sam',
-  colour: '#3a8ee8',
+  id: "00000000-0000-4000-8000-000000000003",
+  name: "Sam",
+  colour: "#3a8ee8",
   isOwner: false,
 });
 
-const ADD_SOMEBODY = t('screens.setupWizard.householdStep.addSomebody');
+const ADD_SOMEBODY = t("screens.setupWizard.householdStep.addSomebody");
 
 const SHEET_GONE_MS = 3000;
 
@@ -49,16 +49,16 @@ const holding = (profiles: ViewerProfile[]) => {
  * @param isChild - Whether they are a child.
  */
 const adding = async (name: string, isChild: boolean) => {
-  await userEvent.press(await screen.findByRole('button', { name: ADD_SOMEBODY }));
-  await fireEvent.changeText(screen.getByLabelText(t('common.name')), name);
+  await userEvent.press(await screen.findByRole("button", { name: ADD_SOMEBODY }));
+  await fireEvent.changeText(screen.getByLabelText(t("common.name")), name);
 
   if (isChild) {
     await userEvent.press(
-      screen.getByRole('button', { name: t('screens.householdProfiles.child') }),
+      screen.getByRole("button", { name: t("screens.householdProfiles.child") }),
     );
   }
 
-  await userEvent.press(screen.getByRole('button', { name: t('common.add') }));
+  await userEvent.press(screen.getByRole("button", { name: t("common.add") }));
 };
 
 beforeEach(() => {
@@ -68,30 +68,30 @@ beforeEach(() => {
   holding([aProfile({ hasPin: true }), SAM]);
 });
 
-describe('TheProfiles', () => {
-  it('lists every profile, and opens the one pressed', async () => {
+describe("TheProfiles", () => {
+  it("lists every profile, and opens the one pressed", async () => {
     const onOpen = jest.fn();
 
     await render(<TheProfiles onOpen={onOpen} />, { wrapper: CacheScope });
 
-    expect(await screen.findByRole('button', { name: aProfile().name })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: aProfile().name })).toBeTruthy();
 
-    await userEvent.press(screen.getByRole('button', { name: 'Sam' }));
+    await userEvent.press(screen.getByRole("button", { name: "Sam" }));
 
     expect(onOpen).toHaveBeenCalledWith(SAM.id);
   });
 
-  it('says the profiles could not be read', async () => {
-    jest.mocked(fetchProfileList).mockRejectedValue(new Error('offline'));
+  it("says the profiles could not be read", async () => {
+    jest.mocked(fetchProfileList).mockRejectedValue(new Error("offline"));
 
     await render(<TheProfiles onOpen={jest.fn()} />, { wrapper: CacheScope });
 
     expect(
-      await screen.findByText(t('screens.householdProfiles.theProfilesCouldNotBeRead')),
+      await screen.findByText(t("screens.householdProfiles.theProfilesCouldNotBeRead")),
     ).toBeTruthy();
   });
 
-  it('says the account is full rather than offering to add somebody once it is', async () => {
+  it("says the account is full rather than offering to add somebody once it is", async () => {
     holding(
       Array.from({ length: MOST_PROFILES }, (_, at) =>
         aProfile({ id: `00000000-0000-4000-8000-00000000010${at}`, name: `Person ${at}` }),
@@ -101,77 +101,77 @@ describe('TheProfiles', () => {
     await render(<TheProfiles onOpen={jest.fn()} />, { wrapper: CacheScope });
 
     expect(
-      await screen.findByText(t('screens.householdProfiles.anAccountHoldsSixProfiles')),
+      await screen.findByText(t("screens.householdProfiles.anAccountHoldsSixProfiles")),
     ).toBeTruthy();
-    expect(screen.queryByRole('button', { name: ADD_SOMEBODY })).toBeNull();
+    expect(screen.queryByRole("button", { name: ADD_SOMEBODY })).toBeNull();
   });
 
-  it('adds nobody until they are named', async () => {
+  it("adds nobody until they are named", async () => {
     await render(<TheProfiles onOpen={jest.fn()} />, { wrapper: CacheScope });
-    await userEvent.press(await screen.findByRole('button', { name: ADD_SOMEBODY }));
+    await userEvent.press(await screen.findByRole("button", { name: ADD_SOMEBODY }));
 
-    expect(screen.getByRole('button', { name: t('common.add') })).toBeDisabled();
+    expect(screen.getByRole("button", { name: t("common.add") })).toBeDisabled();
 
-    await fireEvent.changeText(screen.getByLabelText(t('common.name')), '   ');
+    await fireEvent.changeText(screen.getByLabelText(t("common.name")), "   ");
 
-    expect(screen.getByRole('button', { name: t('common.add') })).toBeDisabled();
+    expect(screen.getByRole("button", { name: t("common.add") })).toBeDisabled();
   });
 
-  it('adds somebody by name, in the next colour, as a grown-up unless told otherwise', async () => {
+  it("adds somebody by name, in the next colour, as a grown-up unless told otherwise", async () => {
     jest.mocked(addProfile).mockResolvedValue({
-      added: aProfile({ id: '00000000-0000-4000-8000-000000000004', name: 'Alex', isOwner: false }),
+      added: aProfile({ id: "00000000-0000-4000-8000-000000000004", name: "Alex", isOwner: false }),
     });
 
     await render(<TheProfiles onOpen={jest.fn()} />, { wrapper: CacheScope });
-    await adding('  Alex  ', false);
+    await adding("  Alex  ", false);
 
     await waitFor(() => {
-      expect(addProfile).toHaveBeenCalledWith({ name: 'Alex', colour: colourOfTheNextProfile(2) });
+      expect(addProfile).toHaveBeenCalledWith({ name: "Alex", colour: colourOfTheNextProfile(2) });
     });
     expect(changeProfiles).not.toHaveBeenCalled();
   });
 
-  it('says why somebody could not be added, and keeps the sheet open', async () => {
-    jest.mocked(addProfile).mockResolvedValue({ refused: 'That name is taken.' });
+  it("says why somebody could not be added, and keeps the sheet open", async () => {
+    jest.mocked(addProfile).mockResolvedValue({ refused: "That name is taken." });
 
     await render(<TheProfiles onOpen={jest.fn()} />, { wrapper: CacheScope });
-    await adding('Sam', false);
+    await adding("Sam", false);
 
-    expect(await screen.findByText('That name is taken.')).toBeTruthy();
-    expect(screen.getByDisplayValue('Sam')).toBeTruthy();
+    expect(await screen.findByText("That name is taken.")).toBeTruthy();
+    expect(screen.getByDisplayValue("Sam")).toBeTruthy();
   });
 
-  it('makes somebody added as a child a child’s profile, where the owner has a PIN', async () => {
+  it("makes somebody added as a child a child’s profile, where the owner has a PIN", async () => {
     jest.mocked(addProfile).mockResolvedValue({
-      added: aProfile({ id: '00000000-0000-4000-8000-000000000004', name: 'Alex', isOwner: false }),
+      added: aProfile({ id: "00000000-0000-4000-8000-000000000004", name: "Alex", isOwner: false }),
     });
 
     await render(<TheProfiles onOpen={jest.fn()} />, { wrapper: CacheScope });
-    await adding('Alex', true);
+    await adding("Alex", true);
 
     await waitFor(() => {
       expect(changeProfiles).toHaveBeenCalledWith({
-        path: '/00000000-0000-4000-8000-000000000004/controls',
-        method: 'PATCH',
+        path: "/00000000-0000-4000-8000-000000000004/controls",
+        method: "PATCH",
         body: { isKids: true },
       });
     });
   });
 
-  it('asks the owner for a PIN first, before adding somebody as a child', async () => {
+  it("asks the owner for a PIN first, before adding somebody as a child", async () => {
     const owner = aProfile();
 
     holding([owner, SAM]);
     jest.mocked(addProfile).mockResolvedValue({
-      added: aProfile({ id: '00000000-0000-4000-8000-000000000004', name: 'Alex', isOwner: false }),
+      added: aProfile({ id: "00000000-0000-4000-8000-000000000004", name: "Alex", isOwner: false }),
     });
 
     await render(<TheProfiles onOpen={jest.fn()} />, { wrapper: CacheScope });
-    await adding('Alex', true);
+    await adding("Alex", true);
 
     expect(
       await screen.findByText(
-        t('screens.householdProfiles.chooseYourPinFirst'),
+        t("screens.householdProfiles.chooseYourPinFirst"),
         {},
         { timeout: SHEET_GONE_MS },
       ),
@@ -179,76 +179,76 @@ describe('TheProfiles', () => {
     expect(changeProfiles).not.toHaveBeenCalled();
     expect(addProfile).not.toHaveBeenCalled();
 
-    await typeOnThePad('2468');
-    await screen.findByText(t('screens.whoIsWatching.typeThePinAgain'));
-    await typeOnThePad('2468');
+    await typeOnThePad("2468");
+    await screen.findByText(t("screens.whoIsWatching.typeThePinAgain"));
+    await typeOnThePad("2468");
 
     await waitFor(() => {
       expect(changeProfiles).toHaveBeenCalledWith({
-        path: '/00000000-0000-4000-8000-000000000004/controls',
-        method: 'PATCH',
+        path: "/00000000-0000-4000-8000-000000000004/controls",
+        method: "PATCH",
         body: { isKids: true },
       });
     });
     expect(changeProfiles).toHaveBeenNthCalledWith(1, {
       path: `/${owner.id}/pin`,
-      method: 'PUT',
-      body: { pin: '2468' },
+      method: "PUT",
+      body: { pin: "2468" },
     });
   });
 
-  it('adds nobody as a child where the owner puts the PIN sheet away', async () => {
+  it("adds nobody as a child where the owner puts the PIN sheet away", async () => {
     holding([aProfile(), SAM]);
 
     await render(<TheProfiles onOpen={jest.fn()} />, { wrapper: CacheScope });
-    await adding('Alex', true);
+    await adding("Alex", true);
 
     expect(
       await screen.findByText(
-        t('screens.householdProfiles.chooseYourPinFirst'),
+        t("screens.householdProfiles.chooseYourPinFirst"),
         {},
         { timeout: SHEET_GONE_MS },
       ),
     ).toBeTruthy();
 
     const close = screen
-      .getAllByRole('button', { name: t('common.close'), includeHiddenElements: true })
+      .getAllByRole("button", { name: t("common.close"), includeHiddenElements: true })
       .at(-1);
 
     if (close === undefined) {
-      throw new Error('There is no way to put the sheet away.');
+      throw new Error("There is no way to put the sheet away.");
     }
 
     await userEvent.press(close);
 
     await waitFor(() => {
-      expect(screen.queryByText(t('screens.householdProfiles.chooseYourPinFirst'))).toBeNull();
+      expect(screen.queryByText(t("screens.householdProfiles.chooseYourPinFirst"))).toBeNull();
     });
     expect(addProfile).not.toHaveBeenCalled();
     expect(changeProfiles).not.toHaveBeenCalled();
   });
 
-  it('says why somebody added could not be made a child’s profile', async () => {
-    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+  it("says why somebody added could not be made a child’s profile", async () => {
+    const alert = jest.spyOn(Alert, "alert").mockImplementation(() => undefined);
 
     jest.mocked(addProfile).mockResolvedValue({
-      added: aProfile({ id: '00000000-0000-4000-8000-000000000004', name: 'Alex', isOwner: false }),
+      added: aProfile({ id: "00000000-0000-4000-8000-000000000004", name: "Alex", isOwner: false }),
     });
-    jest.mocked(changeProfiles).mockResolvedValue('Only the owner can change that.');
+    jest.mocked(changeProfiles).mockResolvedValue("Only the owner can change that.");
 
     await render(<TheProfiles onOpen={jest.fn()} />, { wrapper: CacheScope });
-    await adding('Alex', true);
+    await adding("Alex", true);
 
     await waitFor(
       () => {
-        expect(alert).toHaveBeenCalledWith('Only the owner can change that.');
+        expect(alert).toHaveBeenCalledWith("Only the owner can change that.");
       },
       { timeout: SHEET_GONE_MS },
     );
     alert.mockRestore();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(TheProfiles.displayName).toBe('TheProfiles');
+  it("sets a display name so devtools can identify it", () => {
+    expect(TheProfiles.displayName).toBe("TheProfiles");
   });
 });

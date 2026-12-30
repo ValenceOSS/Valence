@@ -1,7 +1,7 @@
-import { join } from 'node:path';
-import { DISK_PICTURE } from '@ValenceServer/library/DISK_PICTURE';
-import { UPLOAD_PICTURE } from '@ValenceServer/library/UPLOAD_PICTURE';
-import { isCleanCopy } from './isCleanCopy';
+import { join } from "node:path";
+import { DISK_PICTURE } from "@ValenceServer/library/DISK_PICTURE";
+import { UPLOAD_PICTURE } from "@ValenceServer/library/UPLOAD_PICTURE";
+import { isCleanCopy } from "./isCleanCopy";
 
 /**
  * Lets go of the copies the image cache kept of pictures from this server — ones beside a title's

@@ -11,28 +11,28 @@ const readServerSentEvents = async (
   onData: (data: string) => void,
 ): Promise<void> => {
   const decoder = new TextDecoder();
-  let held = '';
+  let held = "";
 
   const hand = (block: string) => {
     const lines = block
-      .split('\n')
-      .filter((line) => line.startsWith('data:'))
-      .map((line) => line.slice(5).replace(/^ /, ''));
+      .split("\n")
+      .filter((line) => line.startsWith("data:"))
+      .map((line) => line.slice(5).replace(/^ /, ""));
 
     if (lines.length > 0) {
-      onData(lines.join('\n'));
+      onData(lines.join("\n"));
     }
   };
 
   for await (const chunk of body) {
-    held += decoder.decode(chunk, { stream: true }).replace(/\r\n?/g, '\n');
+    held += decoder.decode(chunk, { stream: true }).replace(/\r\n?/g, "\n");
 
-    let end = held.indexOf('\n\n');
+    let end = held.indexOf("\n\n");
 
     while (end !== -1) {
       hand(held.slice(0, end));
       held = held.slice(end + 2);
-      end = held.indexOf('\n\n');
+      end = held.indexOf("\n\n");
     }
   }
 

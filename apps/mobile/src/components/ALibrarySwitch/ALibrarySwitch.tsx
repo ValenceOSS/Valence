@@ -1,18 +1,18 @@
-import { StyleSheet, View } from 'react-native';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { libraryGlyphOf } from '@ValenceNative/library/libraryGlyphOf';
-import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ALibrarySwitchProps } from './ALibrarySwitch.types';
+import { StyleSheet, View } from "react-native";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { libraryGlyphOf } from "@ValenceNative/library/libraryGlyphOf";
+import { Toggle } from "@ValenceMobile/components/Toggle/Toggle";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ALibrarySwitchProps } from "./ALibrarySwitch.types";
 
 const ICON = 20;
 
 const styles = StyleSheet.create({
-  icon: { alignItems: 'center', width: ICON },
+  icon: { alignItems: "center", width: ICON },
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 14,
     minHeight: 52,
     paddingHorizontal: 16,
@@ -49,6 +49,6 @@ const ALibrarySwitch = ({ kind, name, label, isOn, onToggle }: ALibrarySwitchPro
   );
 };
 
-ALibrarySwitch.displayName = 'ALibrarySwitch';
+ALibrarySwitch.displayName = "ALibrarySwitch";
 
 export { ALibrarySwitch };

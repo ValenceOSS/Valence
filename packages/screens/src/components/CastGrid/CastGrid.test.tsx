@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { HrefOf } from '@ValenceScreens/navigation/HrefOf';
-import { CastGrid } from './CastGrid';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { HrefOf } from "@ValenceScreens/navigation/HrefOf";
+import { CastGrid } from "./CastGrid";
 
 const members = Array.from({ length: 14 }, (_, at) => ({
   name: `Player ${(at + 1).toString()}`,
@@ -15,11 +15,11 @@ const members = Array.from({ length: 14 }, (_, at) => ({
  * of it runs off the edge.
  */
 const rowOf = (visible: number, whole: number) => {
-  Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+  Object.defineProperty(HTMLElement.prototype, "clientWidth", {
     configurable: true,
     value: visible,
   });
-  Object.defineProperty(HTMLElement.prototype, 'scrollWidth', {
+  Object.defineProperty(HTMLElement.prototype, "scrollWidth", {
     configurable: true,
     value: whole,
   });
@@ -29,32 +29,32 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('CastGrid', () => {
-  it('draws everybody, since the row scrolls rather than swapping who is on it', () => {
+describe("CastGrid", () => {
+  it("draws everybody, since the row scrolls rather than swapping who is on it", () => {
     rowOf(1100, 2400);
     render(<CastGrid members={members} />);
 
     expect(screen.getAllByText(/Player /)).toHaveLength(14);
   });
 
-  it('keeps the last face in the document, where a swapped page would drop it', () => {
+  it("keeps the last face in the document, where a swapped page would drop it", () => {
     rowOf(1100, 2400);
     render(<CastGrid members={members} />);
 
-    expect(screen.getByText('Player 14')).toBeInTheDocument();
+    expect(screen.getByText("Player 14")).toBeInTheDocument();
   });
 
-  it('offers arrows to turn by, since a mouse cannot scroll a row sideways', () => {
+  it("offers arrows to turn by, since a mouse cannot scroll a row sideways", () => {
     rowOf(1100, 2400);
     render(<CastGrid members={members} />);
 
-    expect(screen.getAllByRole('button', { name: /a page of/ })).toHaveLength(2);
+    expect(screen.getAllByRole("button", { name: /a page of/ })).toHaveLength(2);
   });
 
-  it('takes the arrow as a request to scroll there', async () => {
+  it("takes the arrow as a request to scroll there", async () => {
     const scrollTo = vi.fn();
 
-    Object.defineProperty(HTMLElement.prototype, 'scrollTo', {
+    Object.defineProperty(HTMLElement.prototype, "scrollTo", {
       configurable: true,
       value: scrollTo,
     });
@@ -63,112 +63,112 @@ describe('CastGrid', () => {
     const user = userEvent.setup();
     render(<CastGrid members={members} />);
 
-    await user.click(screen.getByRole('button', { name: /Forward a page of/ }));
+    await user.click(screen.getByRole("button", { name: /Forward a page of/ }));
 
-    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'smooth' }));
+    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: "smooth" }));
   });
 
-  it('says how many there are in total, once there are more than one page of them', () => {
+  it("says how many there are in total, once there are more than one page of them", () => {
     rowOf(1100, 2400);
     render(<CastGrid members={members} />);
 
-    expect(screen.getByText('14')).toBeInTheDocument();
+    expect(screen.getByText("14")).toBeInTheDocument();
   });
 
-  it('offers nowhere to turn when everybody already fits', () => {
+  it("offers nowhere to turn when everybody already fits", () => {
     rowOf(1100, 1100);
     render(<CastGrid members={members.slice(0, 4)} />);
 
-    expect(screen.queryByRole('button', { name: /a page of/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /a page of/ })).not.toBeInTheDocument();
   });
 
-  it('draws a figure for a performer the catalogue has no photograph of', () => {
+  it("draws a figure for a performer the catalogue has no photograph of", () => {
     const { container } = render(
       <CastGrid
-        members={[{ personId: 1245, name: 'Amy Adams', role: 'Louise', imageUrl: null }]}
+        members={[{ personId: 1245, name: "Amy Adams", role: "Louise", imageUrl: null }]}
       />,
     );
 
-    expect(container.querySelector('img')).toBeNull();
-    expect(screen.getByText('A')).toBeInTheDocument();
+    expect(container.querySelector("img")).toBeNull();
+    expect(screen.getByText("A")).toBeInTheDocument();
   });
 
-  it('draws the photograph where there is one, rather than the figure', () => {
+  it("draws the photograph where there is one, rather than the figure", () => {
     const { container } = render(
       <CastGrid
         members={[
           {
             personId: 1245,
-            name: 'Amy Adams',
-            role: 'Louise',
-            imageUrl: 'http://localhost/amy.jpg',
+            name: "Amy Adams",
+            role: "Louise",
+            imageUrl: "http://localhost/amy.jpg",
           },
         ]}
       />,
     );
 
-    expect(container.querySelector('img')).toHaveAttribute('src', 'http://localhost/amy.jpg');
-    expect(container.querySelector('svg')).toBeNull();
+    expect(container.querySelector("img")).toHaveAttribute("src", "http://localhost/amy.jpg");
+    expect(container.querySelector("svg")).toBeNull();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(CastGrid.displayName).toBe('CastGrid');
+  it("sets a display name so devtools can identify it", () => {
+    expect(CastGrid.displayName).toBe("CastGrid");
   });
-  it('opens a performer the catalogue gave an identifier', async () => {
+  it("opens a performer the catalogue gave an identifier", async () => {
     const onOpenPerson = vi.fn();
 
     render(
       <CastGrid
-        members={[{ personId: 1245, name: 'Amy Adams', role: 'Louise', imageUrl: null }]}
+        members={[{ personId: 1245, name: "Amy Adams", role: "Louise", imageUrl: null }]}
         onOpenPerson={onOpenPerson}
       />,
     );
 
-    await userEvent.click(screen.getByRole('button', { name: 'About Amy Adams' }));
+    await userEvent.click(screen.getByRole("button", { name: "About Amy Adams" }));
 
     expect(onOpenPerson).toHaveBeenCalledWith(
-      expect.objectContaining({ personId: 1245, name: 'Amy Adams' }),
+      expect.objectContaining({ personId: 1245, name: "Amy Adams" }),
     );
   });
 
-  it('will not open a name the catalogue never matched', () => {
+  it("will not open a name the catalogue never matched", () => {
     const onOpenPerson = vi.fn();
 
     render(
       <CastGrid
-        members={[{ personId: null, name: 'Amy Adams', role: 'Louise', imageUrl: null }]}
+        members={[{ personId: null, name: "Amy Adams", role: "Louise", imageUrl: null }]}
         onOpenPerson={onOpenPerson}
       />,
     );
 
-    expect(screen.queryByRole('button', { name: 'About Amy Adams' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: 'About Amy Adams' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "About Amy Adams" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "About Amy Adams" })).not.toBeInTheDocument();
     expect(onOpenPerson).not.toHaveBeenCalled();
   });
 
-  it('still names everybody when there is nowhere to open them', () => {
-    render(<CastGrid members={[{ name: 'Amy Adams', role: 'Louise', imageUrl: null }]} />);
+  it("still names everybody when there is nowhere to open them", () => {
+    render(<CastGrid members={[{ name: "Amy Adams", role: "Louise", imageUrl: null }]} />);
 
-    expect(screen.getByText('Amy Adams')).toBeInTheDocument();
-    expect(screen.getByText('Louise')).toBeInTheDocument();
+    expect(screen.getByText("Amy Adams")).toBeInTheDocument();
+    expect(screen.getByText("Louise")).toBeInTheDocument();
   });
 
-  it('makes a performer who can be opened a link, which a plain click still opens here', async () => {
+  it("makes a performer who can be opened a link, which a plain click still opens here", async () => {
     const onOpenPerson = vi.fn();
     const user = userEvent.setup();
 
     render(
       <HrefOf.Provider value={(change) => `/home?person=${String(change.person)}`}>
         <CastGrid
-          members={[{ personId: 7, name: 'Amy Adams', role: 'Louise', imageUrl: null }]}
+          members={[{ personId: 7, name: "Amy Adams", role: "Louise", imageUrl: null }]}
           onOpenPerson={onOpenPerson}
         />
       </HrefOf.Provider>,
     );
 
-    const link = screen.getByRole('link', { name: 'About Amy Adams' });
+    const link = screen.getByRole("link", { name: "About Amy Adams" });
 
-    expect(link).toHaveAttribute('href', '/home?person=7');
+    expect(link).toHaveAttribute("href", "/home?person=7");
 
     await user.click(link);
 

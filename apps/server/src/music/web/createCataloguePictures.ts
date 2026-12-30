@@ -1,14 +1,14 @@
-import { createHash } from 'node:crypto';
-import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { findAppleAlbumCoverUrl } from './findAppleAlbumCoverUrl';
-import { findReleaseCoversByBarcode } from './findReleaseCoversByBarcode';
-import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
-import { findAppleArtistPictureUrl } from './findAppleArtistPictureUrl';
-import { findDeezerArtistPictureUrl } from './findDeezerArtistPictureUrl';
-import type { MusicWeb } from './createMusicWeb';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
+import { createHash } from "node:crypto";
+import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { findAppleAlbumCoverUrl } from "./findAppleAlbumCoverUrl";
+import { findReleaseCoversByBarcode } from "./findReleaseCoversByBarcode";
+import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
+import { findAppleArtistPictureUrl } from "./findAppleArtistPictureUrl";
+import { findDeezerArtistPictureUrl } from "./findDeezerArtistPictureUrl";
+import type { MusicWeb } from "./createMusicWeb";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
 
 const LISTS_WAITED_FOR_MS = 5000;
 
@@ -97,7 +97,7 @@ const createCataloguePictures = ({
       : `named-cover:${artist.toLowerCase()}\n${title.toLowerCase()}\n${type}`;
 
   const fileFor = (key: string): string =>
-    join(directory, createHash('sha256').update(key).digest('hex'));
+    join(directory, createHash("sha256").update(key).digest("hex"));
 
   /**
    * Removes the oldest answers, by the files' own times, so the newest have room.
@@ -123,13 +123,13 @@ const createCataloguePictures = ({
 
   const remembered = async (key: string): Promise<string | null | undefined> => {
     const file = fileFor(key);
-    const said = await readFile(file, 'utf8').catch(() => null);
+    const said = await readFile(file, "utf8").catch(() => null);
 
     if (said === null) {
       return undefined;
     }
 
-    if (said !== '') {
+    if (said !== "") {
       return said;
     }
 
@@ -181,7 +181,7 @@ const createCataloguePictures = ({
         kept = (kept >= mostKept ? await makeRoom() : kept) + 1;
       }
 
-      await writeFile(file, found ?? '');
+      await writeFile(file, found ?? "");
 
       return found;
     })().finally(() => {
@@ -235,7 +235,7 @@ const createCataloguePictures = ({
     }
   };
 
-  const namedCover: CataloguePictures['namedCover'] = async (named) => {
+  const namedCover: CataloguePictures["namedCover"] = async (named) => {
     const key = namedKey(named);
     const address = await whereIs(key, async () => {
       if (named.type === undefined || named.type === null) {
@@ -258,7 +258,7 @@ const createCataloguePictures = ({
     return address === null ? null : readImage(address);
   };
 
-  const cover: CataloguePictures['cover'] = async (releaseGroupId, hint) => {
+  const cover: CataloguePictures["cover"] = async (releaseGroupId, hint) => {
     const named = hint === null ? null : await namedCover(hint);
 
     if (named !== null) {
@@ -274,10 +274,10 @@ const createCataloguePictures = ({
     return archived === null ? null : readImage(archived);
   };
 
-  const knowsNamedCover: CataloguePictures['knowsNamedCover'] = async (named) =>
+  const knowsNamedCover: CataloguePictures["knowsNamedCover"] = async (named) =>
     (await remembered(namedKey(named))) !== undefined;
 
-  const knowsCover: CataloguePictures['knowsCover'] = async (releaseGroupId, hint) => {
+  const knowsCover: CataloguePictures["knowsCover"] = async (releaseGroupId, hint) => {
     const named = hint === null ? null : await remembered(namedKey(hint));
 
     return (
@@ -287,7 +287,7 @@ const createCataloguePictures = ({
     );
   };
 
-  const learnNamedCover: CataloguePictures['learnNamedCover'] = async (named, address) => {
+  const learnNamedCover: CataloguePictures["learnNamedCover"] = async (named, address) => {
     const key = namedKey(named);
 
     if (finding.has(key)) {
@@ -305,7 +305,7 @@ const createCataloguePictures = ({
     await whereIs(key, () => Promise.resolve(address));
   };
 
-  const whileListRead: CataloguePictures['whileListRead'] = async (reading) => {
+  const whileListRead: CataloguePictures["whileListRead"] = async (reading) => {
     const settled = reading.then(
       () => undefined,
       () => undefined,
@@ -320,7 +320,7 @@ const createCataloguePictures = ({
     }
   };
 
-  const findReleaseCovers: CataloguePictures['findReleaseCovers'] = async (releaseIds) => {
+  const findReleaseCovers: CataloguePictures["findReleaseCovers"] = async (releaseIds) => {
     const unknown = (
       await Promise.all(
         releaseIds.map(async (id) =>

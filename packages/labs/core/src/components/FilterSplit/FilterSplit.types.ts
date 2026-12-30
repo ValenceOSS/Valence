@@ -1,7 +1,7 @@
 import type {
   FilterGroup,
   FilterOption,
-} from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
+} from "@ValenceLabs/core/components/FilterMenu/FilterMenu.types";
 
 type FilterScope = {
   label: string;
@@ -17,7 +17,7 @@ type FilterSplitProps = {
   onChange: (next: ReadonlySet<string>) => void;
   scope?: FilterScope | undefined;
   countLabel?: ((count: number) => string) | undefined;
-  size?: 'sm' | 'md' | undefined;
+  size?: "sm" | "md" | undefined;
   className?: string | undefined;
 };
 

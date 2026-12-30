@@ -12,12 +12,12 @@ const httpsUpgradeOf = (address: string, location: string | null): string | null
 
   return asked !== null &&
     target !== null &&
-    asked.protocol === 'http:' &&
-    target.protocol === 'https:' &&
+    asked.protocol === "http:" &&
+    target.protocol === "https:" &&
     target.hostname === asked.hostname &&
-    target.username === '' &&
-    target.password === '' &&
-    (target.port === '' || target.port === asked.port)
+    target.username === "" &&
+    target.password === "" &&
+    (target.port === "" || target.port === asked.port)
     ? target.href
     : null;
 };

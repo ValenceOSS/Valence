@@ -1,5 +1,5 @@
-import type { GrantedPermission } from '@ValenceContracts/schemas/Permission';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type PluginViewer = {
   accountId: string;

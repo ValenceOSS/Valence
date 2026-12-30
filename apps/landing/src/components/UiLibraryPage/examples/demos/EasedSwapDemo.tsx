@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { EasedSwap } from '@ValenceUI/EasedSwap';
-import { TextField } from '@ValenceUI/TextField';
+import { useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { EasedSwap } from "@ValenceUI/EasedSwap";
+import { TextField } from "@ValenceUI/TextField";
 
 /**
  * A button that gives way to the form it stands for, and back, the space easing between the two.
  */
 const EasedSwapDemo = () => {
   const [isAdding, setIsAdding] = useState(false);
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
 
   return (
     <div className="w-full max-w-sm">
-      <EasedSwap showing={isAdding ? 'form' : 'button'}>
+      <EasedSwap showing={isAdding ? "form" : "button"}>
         {isAdding ? (
           <div className="flex flex-col gap-3">
             <TextField label="Name" value={name} onValueChange={setName} />
@@ -42,6 +42,6 @@ const EasedSwapDemo = () => {
   );
 };
 
-EasedSwapDemo.displayName = 'EasedSwapDemo';
+EasedSwapDemo.displayName = "EasedSwapDemo";
 
 export { EasedSwapDemo };

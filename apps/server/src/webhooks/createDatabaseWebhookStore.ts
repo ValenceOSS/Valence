@@ -1,25 +1,25 @@
-import { randomBytes, randomUUID } from 'node:crypto';
-import { and, asc, desc, eq, lt, sql } from 'drizzle-orm';
-import { z } from 'zod';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { upsert } from '@ValenceDatabase/upsert';
-import { toIso } from '@ValenceCore/functions/toIso';
-import { webhookDelivery, webhookSubscription } from '#dialect/Schema';
+import { randomBytes, randomUUID } from "node:crypto";
+import { and, asc, desc, eq, lt, sql } from "drizzle-orm";
+import { z } from "zod";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { upsert } from "@ValenceDatabase/upsert";
+import { toIso } from "@ValenceCore/functions/toIso";
+import { webhookDelivery, webhookSubscription } from "#dialect/Schema";
 import {
   CustomWebhookSchema,
   DEFAULT_WEBHOOK_FILTERS,
   WebhookEventSchema,
   WebhookFiltersSchema,
   WebhookPresetSchema,
-} from '@ValenceContracts/schemas/Webhook';
-import { blankSecretHeaders } from './blankSecretHeaders';
-import { keepSecretHeaders } from './keepSecretHeaders';
-import { subscriptionWants } from './subscriptionWants';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { CustomWebhook, WebhookSubscription } from '@ValenceContracts/schemas/Webhook';
-import type { WebhookStore } from './WebhookStore';
+} from "@ValenceContracts/schemas/Webhook";
+import { blankSecretHeaders } from "./blankSecretHeaders";
+import { keepSecretHeaders } from "./keepSecretHeaders";
+import { subscriptionWants } from "./subscriptionWants";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { CustomWebhook, WebhookSubscription } from "@ValenceContracts/schemas/Webhook";
+import type { WebhookStore } from "./WebhookStore";
 
-const WEBHOOK_SECRET_PREFIX = 'whsec_';
+const WEBHOOK_SECRET_PREFIX = "whsec_";
 
 const WEBHOOK_SECRET_BYTES = 32;
 
@@ -94,7 +94,7 @@ const createDatabaseWebhookStore = (db: AnyValenceDatabase): WebhookStore => {
       reachesLocalNetwork = false,
     }) => {
       const id = randomUUID();
-      const secret = `${WEBHOOK_SECRET_PREFIX}${randomBytes(WEBHOOK_SECRET_BYTES).toString('base64url')}`;
+      const secret = `${WEBHOOK_SECRET_PREFIX}${randomBytes(WEBHOOK_SECRET_BYTES).toString("base64url")}`;
       const createdAt = new Date();
 
       await db.insert(webhookSubscription).values({

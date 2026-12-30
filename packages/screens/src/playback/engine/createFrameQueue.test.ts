@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createFrameQueue } from '@ValenceScreens/playback/engine/createFrameQueue';
+import { describe, expect, it, vi } from "vitest";
+import { createFrameQueue } from "@ValenceScreens/playback/engine/createFrameQueue";
 
 type Frame = { timestamp: number; close: () => void; isClosed: boolean };
 
@@ -51,8 +51,8 @@ const settle = async () => {
   }
 };
 
-describe('createFrameQueue', () => {
-  it('decodes only a few frames ahead of what has been taken', async () => {
+describe("createFrameQueue", () => {
+  it("decodes only a few frames ahead of what has been taken", async () => {
     const { sink, made } = aSink();
     const queue = createFrameQueue(sink, vi.fn());
 
@@ -63,7 +63,7 @@ describe('createFrameQueue', () => {
     expect(queue.reaches()).toBe(0.3);
   });
 
-  it('hands over the newest frame due and closes the ones it skipped', async () => {
+  it("hands over the newest frame due and closes the ones it skipped", async () => {
     const { sink, made } = aSink();
     const queue = createFrameQueue(sink, vi.fn());
 
@@ -77,7 +77,7 @@ describe('createFrameQueue', () => {
     expect(taken?.close).toBeDefined();
   });
 
-  it('hands over nothing before the first frame is due', async () => {
+  it("hands over nothing before the first frame is due", async () => {
     const { sink } = aSink();
     const queue = createFrameQueue(sink, vi.fn());
 
@@ -87,7 +87,7 @@ describe('createFrameQueue', () => {
     expect(queue.take(0.5)).toBeNull();
   });
 
-  it('shows the newest frame it has but starts again at the clock when it has fallen far behind', async () => {
+  it("shows the newest frame it has but starts again at the clock when it has fallen far behind", async () => {
     const { sink, startedAt } = aSink();
     const queue = createFrameQueue(sink, vi.fn());
 
@@ -102,7 +102,7 @@ describe('createFrameQueue', () => {
     expect(startedAt).toEqual([0, 5]);
   });
 
-  it('drops what it held when started somewhere else', async () => {
+  it("drops what it held when started somewhere else", async () => {
     const { sink, made } = aSink();
     const queue = createFrameQueue(sink, vi.fn());
 
@@ -115,13 +115,13 @@ describe('createFrameQueue', () => {
     expect(queue.reaches()).toBe(8.3);
   });
 
-  it('says a decoder that fails, once', async () => {
+  it("says a decoder that fails, once", async () => {
     const onFault = vi.fn();
     const queue = createFrameQueue(
       {
         samples: async function* (): AsyncGenerator<Frame> {
           yield* [];
-          await Promise.reject(new Error('the decoder broke'));
+          await Promise.reject(new Error("the decoder broke"));
         },
       },
       onFault,
@@ -131,10 +131,10 @@ describe('createFrameQueue', () => {
     await settle();
 
     expect(onFault).toHaveBeenCalledTimes(1);
-    expect(onFault).toHaveBeenCalledWith({ stage: 'decoding', detail: 'the decoder broke' });
+    expect(onFault).toHaveBeenCalledWith({ stage: "decoding", detail: "the decoder broke" });
   });
 
-  it('closes everything it held when stopped', async () => {
+  it("closes everything it held when stopped", async () => {
     const { sink, made } = aSink();
     const queue = createFrameQueue(sink, vi.fn());
 

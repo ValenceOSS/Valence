@@ -1,7 +1,7 @@
-import type { ResourceSampleRecord } from '@ValenceContracts/schemas/ResourceSample';
-import type { LoadRange } from '@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadRangeToggle/LoadRangeToggle.types';
+import type { ResourceSampleRecord } from "@ValenceContracts/schemas/ResourceSample";
+import type { LoadRange } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadRangeToggle/LoadRangeToggle.types";
 
-type LoadReading = Omit<ResourceSampleRecord, 'id'>;
+type LoadReading = Omit<ResourceSampleRecord, "id">;
 
 type LoadChartProps = {
   readings: readonly LoadReading[];

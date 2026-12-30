@@ -1,6 +1,6 @@
-import { CatalogueSchema } from '@ValenceSDK/package/CatalogueSchema';
-import type { CatalogueEntry } from '@ValenceSDK/package/CatalogueSchema';
-import type { PluginCatalogueJson } from 'virtual:plugin-catalogue';
+import { CatalogueSchema } from "@ValenceSDK/package/CatalogueSchema";
+import type { CatalogueEntry } from "@ValenceSDK/package/CatalogueSchema";
+import type { PluginCatalogueJson } from "virtual:plugin-catalogue";
 
 /**
  * Reads the official plugins out of the catalogue the build fetched, by name, trusting nothing in

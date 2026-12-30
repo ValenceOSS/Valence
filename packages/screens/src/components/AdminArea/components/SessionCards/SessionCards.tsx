@@ -1,22 +1,22 @@
-import { useQuery } from '@tanstack/react-query';
-import { Tv as EmptyTvIcon, User as UserIcon } from '@keyline-icons/react/fill';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
-import { SessionCard } from '@ValenceScreens/components/AdminArea/components/SessionCard/SessionCard';
-import { SessionLane } from '@ValenceScreens/components/AdminArea/components/SessionCards/components/SessionLane/SessionLane';
-import { groupSessionsByViewer } from '@ValenceScreens/components/AdminArea/groupSessionsByViewer';
-import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
-import type { SessionCardsProps } from './SessionCards.types';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { Tv as EmptyTvIcon, User as UserIcon } from "@keyline-icons/react/fill";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { AccountFace } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace";
+import { SessionCard } from "@ValenceScreens/components/AdminArea/components/SessionCard/SessionCard";
+import { SessionLane } from "@ValenceScreens/components/AdminArea/components/SessionCards/components/SessionLane/SessionLane";
+import { groupSessionsByViewer } from "@ValenceScreens/components/AdminArea/groupSessionsByViewer";
+import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
+import type { SessionCardsProps } from "./SessionCards.types";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { t } from "@ValenceI18n/t";
 
 const CARD_WIDTHS: Readonly<Record<MediaGridSize, string>> = {
-  small: '15rem',
-  medium: '21.25rem',
-  large: '29.375rem',
+  small: "15rem",
+  medium: "21.25rem",
+  large: "29.375rem",
 };
 
 /**
@@ -35,7 +35,7 @@ const CARD_WIDTHS: Readonly<Record<MediaGridSize, string>> = {
  */
 const SessionCards = ({
   sessions,
-  size = 'medium',
+  size = "medium",
   busyClientId,
   onStop,
   onPause,
@@ -51,7 +51,7 @@ const SessionCards = ({
       <Card look="raised">
         <EmptyState
           icon={EmptyTvIcon}
-          title={t('screens.adminArea.activityPanel.nobodyHasTheAppOpenRight')}
+          title={t("screens.adminArea.activityPanel.nobodyHasTheAppOpenRight")}
           size="compact"
         />
       </Card>
@@ -61,7 +61,7 @@ const SessionCards = ({
   return groupSessionsByViewer(sessions).map((group) => {
     const [first] = group.sessions;
     const account =
-      first === undefined || first.isGuest ? undefined : accounts.get(first.accountId ?? '');
+      first === undefined || first.isGuest ? undefined : accounts.get(first.accountId ?? "");
 
     return (
       <SessionLane
@@ -115,6 +115,6 @@ const SessionCards = ({
   });
 };
 
-SessionCards.displayName = 'SessionCards';
+SessionCards.displayName = "SessionCards";
 
 export { SessionCards };

@@ -1,15 +1,15 @@
-import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import type { SeasonPickerProps } from './SeasonPicker.types';
-import { t } from '@ValenceI18n/t';
+import { nameSeason } from "@ValenceClient/library/nameSeason";
+import { ChevronDown as ChevronDownIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import type { SeasonPickerProps } from "./SeasonPicker.types";
+import { t } from "@ValenceI18n/t";
 
-const idOf = (seasonNumber: number | null): string => String(seasonNumber ?? 'specials');
+const idOf = (seasonNumber: number | null): string => String(seasonNumber ?? "specials");
 
 /**
  * Chooses which season of a programme to read, as a menu drawn as one part of a joined row of
@@ -22,11 +22,11 @@ const idOf = (seasonNumber: number | null): string => String(seasonNumber ?? 'sp
  */
 const SeasonPicker = ({ seasons, value, onChange }: SeasonPickerProps) => {
   const choose = (id: string) => {
-    onChange(id === 'specials' ? null : Number(id));
+    onChange(id === "specials" ? null : Number(id));
   };
 
   return (
-    <Button variant="secondary" aria-label={t('common.season')}>
+    <Button variant="secondary" aria-label={t("common.season")}>
       {nameSeason(value)}
       <Icon
         of={ChevronDownIcon}
@@ -35,13 +35,13 @@ const SeasonPicker = ({ seasons, value, onChange }: SeasonPickerProps) => {
         className="flex-none transition-[rotate] duration-200 ease-(--ease-out) in-data-popup-open:rotate-180 motion-reduce:transition-none"
       />
       <ButtonMenu align="end">
-        <DropdownGroup label={t('common.season')}>
+        <DropdownGroup label={t("common.season")}>
           <DropdownRadioGroup value={idOf(value)} onValueChange={choose}>
             {seasons.map((one) => (
               <DropdownRadioItem
                 key={idOf(one.seasonNumber)}
                 value={idOf(one.seasonNumber)}
-                {...(one.isHeld ? {} : { detail: t('common.notInTheLibrary') })}
+                {...(one.isHeld ? {} : { detail: t("common.notInTheLibrary") })}
                 closeOnClick
               >
                 {nameSeason(one.seasonNumber)}
@@ -54,6 +54,6 @@ const SeasonPicker = ({ seasons, value, onChange }: SeasonPickerProps) => {
   );
 };
 
-SeasonPicker.displayName = 'SeasonPicker';
+SeasonPicker.displayName = "SeasonPicker";
 
 export { SeasonPicker };

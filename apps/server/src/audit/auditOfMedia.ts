@@ -1,4 +1,4 @@
-import type { MediaDetail } from '@ValenceContracts/schemas/Library';
+import type { MediaDetail } from "@ValenceContracts/schemas/Library";
 
 /**
  * Names a film or an episode for the audit log the way somebody reading it would look for it: by

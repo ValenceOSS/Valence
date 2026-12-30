@@ -1,8 +1,8 @@
-import { StyleSheet } from 'react-native';
-import { render } from '@testing-library/react-native';
-import type { RenderResult } from '@testing-library/react-native';
-import { z } from 'zod';
-import { DotField } from '@ValenceTv/components/DotField/DotField';
+import { StyleSheet } from "react-native";
+import { render } from "@testing-library/react-native";
+import type { RenderResult } from "@testing-library/react-native";
+import { z } from "zod";
+import { DotField } from "@ValenceTv/components/DotField/DotField";
 
 const RowSchema = z.object({
   height: z.number(),
@@ -12,7 +12,7 @@ const RowSchema = z.object({
 
 const rows = (drawn: RenderResult) =>
   drawn.container
-    .queryAll((node) => node.type === 'View')
+    .queryAll((node) => node.type === "View")
     .flatMap((node) => {
       const row = RowSchema.safeParse(StyleSheet.flatten(node.props.style));
 
@@ -26,8 +26,8 @@ const rows = (drawn: RenderResult) =>
         : [];
     });
 
-describe('DotField', () => {
-  it('draws dots solid down to where they start to fade, then a fainter row of dots at a time', async () => {
+describe("DotField", () => {
+  it("draws dots solid down to where they start to fade, then a fainter row of dots at a time", async () => {
     const drawn = await render(<DotField high={120} fadesOver={60} />);
     const [solid, ...fading] = rows(drawn);
 
@@ -36,7 +36,7 @@ describe('DotField', () => {
     expect(fading.every((row) => row.height === 6)).toBe(true);
   });
 
-  it('fades each row a little more than the one above it, never to nothing', async () => {
+  it("fades each row a little more than the one above it, never to nothing", async () => {
     const drawn = await render(<DotField high={120} fadesOver={60} />);
     const shown = rows(drawn)
       .slice(1)
@@ -47,13 +47,13 @@ describe('DotField', () => {
     expect(shown[0]).toBeLessThan(1);
   });
 
-  it('fades over one row at least, however short the fade', async () => {
+  it("fades over one row at least, however short the fade", async () => {
     const drawn = await render(<DotField high={10} fadesOver={0} />);
 
     expect(rows(drawn).slice(1)).toHaveLength(1);
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(DotField.displayName).toBe('DotField');
+  it("sets a display name so devtools can identify it", () => {
+    expect(DotField.displayName).toBe("DotField");
   });
 });

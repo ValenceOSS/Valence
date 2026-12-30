@@ -3,7 +3,7 @@ type FakeXtreamCategory = { category_id: string; category_name: string; parent_i
 type FakeXtreamStream = {
   num: number;
   name: string;
-  stream_type: 'live';
+  stream_type: "live";
   stream_id: number;
   stream_icon: string;
   epg_channel_id: string;
@@ -19,22 +19,22 @@ type FakeXtreamStream = {
 
 type FakeXtreamLineup = { categories: FakeXtreamCategory[]; streams: FakeXtreamStream[] };
 
-const REGIONS = ['UK', 'US', 'DE', 'FR', 'ES', 'IT', 'NL', 'CA', 'AU', 'IE'] as const;
+const REGIONS = ["UK", "US", "DE", "FR", "ES", "IT", "NL", "CA", "AU", "IE"] as const;
 
 const GENRES = [
-  'News',
-  'Sport',
-  'Entertainment',
-  'Kids',
-  'Films',
-  'Music',
-  'Documentaries',
-  'Adult',
+  "News",
+  "Sport",
+  "Entertainment",
+  "Kids",
+  "Films",
+  "Music",
+  "Documentaries",
+  "Adult",
 ];
 
 const ARCHIVE_DAYS = 3;
 
-const ADDED = '1764547200';
+const ADDED = "1764547200";
 
 const FIRST_STREAM_ID = 10_000;
 
@@ -48,8 +48,8 @@ const STREAM_ID_STEP = 3;
  * @returns Its name.
  */
 const categoryNameOf = (at: number): string => {
-  const genre = GENRES[at % GENRES.length] ?? 'News';
-  const region = REGIONS[Math.floor(at / GENRES.length) % REGIONS.length] ?? 'UK';
+  const genre = GENRES[at % GENRES.length] ?? "News";
+  const region = REGIONS[Math.floor(at / GENRES.length) % REGIONS.length] ?? "UK";
   const round = Math.floor(at / (REGIONS.length * GENRES.length));
 
   return round === 0 ? `${region} | ${genre}` : `${region} | ${genre} ${(round + 1).toString()}`;
@@ -83,7 +83,7 @@ const fakeXtreamLineup = (
     const number = at + 1;
     const category = at % categories;
     const inCategory = (counted.get(category) ?? 0) + 1;
-    const name = `${categoryNameOf(category).replace(' | ', ' ')} ${inCategory.toString()}`;
+    const name = `${categoryNameOf(category).replace(" | ", " ")} ${inCategory.toString()}`;
     const streamId = FIRST_STREAM_ID + number * STREAM_ID_STEP;
 
     counted.set(category, inCategory);
@@ -91,7 +91,7 @@ const fakeXtreamLineup = (
     let icon = `${origin}/images/${streamId.toString()}.png`;
 
     if (number % 10 === 0) {
-      icon = '';
+      icon = "";
     } else if (number % 13 === 0) {
       icon = `${origin}/images/gone-${streamId.toString()}.png`;
     }
@@ -99,17 +99,17 @@ const fakeXtreamLineup = (
     return {
       num: number,
       name,
-      stream_type: 'live',
+      stream_type: "live",
       stream_id: streamId,
       stream_icon: icon,
-      epg_channel_id: number % 7 === 0 ? '' : `${name.toLowerCase().replaceAll(' ', '-')}.fake`,
+      epg_channel_id: number % 7 === 0 ? "" : `${name.toLowerCase().replaceAll(" ", "-")}.fake`,
       added: ADDED,
-      is_adult: categoryNameOf(category).includes('| Adult') ? '1' : '0',
+      is_adult: categoryNameOf(category).includes("| Adult") ? "1" : "0",
       category_id: (category + 1).toString(),
       category_ids: [category + 1],
-      custom_sid: '',
+      custom_sid: "",
       tv_archive: number % 3 === 1 ? 1 : 0,
-      direct_source: '',
+      direct_source: "",
       tv_archive_duration: number % 3 === 1 ? ARCHIVE_DAYS : 0,
     };
   });

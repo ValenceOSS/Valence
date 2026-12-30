@@ -1,6 +1,6 @@
-import { instantOf } from '@ValenceClient/admin/instantOf';
-import { offsetAt } from '@ValenceClient/admin/offsetAt';
-import type { ScheduleTrigger } from '@ValenceClient/admin/fetchAdmin';
+import { instantOf } from "@ValenceClient/admin/instantOf";
+import { offsetAt } from "@ValenceClient/admin/offsetAt";
+import type { ScheduleTrigger } from "@ValenceClient/admin/fetchAdmin";
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
@@ -20,26 +20,26 @@ const nextWallOf = (trigger: ScheduleTrigger, wall: number): number | null => {
   const day = Math.floor(wall / DAY) * DAY;
 
   switch (trigger.kind) {
-    case 'startup':
+    case "startup":
       return null;
-    case 'everyMinutes': {
+    case "everyMinutes": {
       const next = new Date(minute + MINUTE).getUTCMinutes();
       const step = Math.ceil(next / trigger.minutes) * trigger.minutes;
 
       return step >= 60 ? hour + HOUR : hour + step * MINUTE;
     }
-    case 'everyHours': {
+    case "everyHours": {
       const next = new Date(hour + HOUR).getUTCHours();
       const step = Math.ceil(next / trigger.hours) * trigger.hours;
 
       return step >= 24 ? day + DAY : day + step * HOUR;
     }
-    case 'daily': {
+    case "daily": {
       const today = day + trigger.hour * HOUR + trigger.minute * MINUTE;
 
       return today > wall ? today : today + DAY;
     }
-    case 'weekly': {
+    case "weekly": {
       const ahead = (trigger.dayOfWeek - new Date(day).getUTCDay() + 7) % 7;
       const then = day + ahead * DAY + trigger.hour * HOUR + trigger.minute * MINUTE;
 

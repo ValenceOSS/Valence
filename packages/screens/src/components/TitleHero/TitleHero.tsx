@@ -1,6 +1,6 @@
-import type { TitleHeroProps } from './TitleHero.types';
+import type { TitleHeroProps } from "./TitleHero.types";
 
-const FADES_OUT = 'valence-fades-in-the-dark';
+const FADES_OUT = "valence-fades-in-the-dark";
 
 /**
  * The head of a title's dialog: the backdrop running to the dialog's edges, fading out into the
@@ -41,6 +41,6 @@ const TitleHero = ({ preview, children, lead, corner, ref }: TitleHeroProps) => 
   </div>
 );
 
-TitleHero.displayName = 'TitleHero';
+TitleHero.displayName = "TitleHero";
 
 export { TitleHero };

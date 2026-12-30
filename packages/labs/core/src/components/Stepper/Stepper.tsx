@@ -1,8 +1,8 @@
-import { StepperBar } from '@ValenceLabs/core/components/Stepper/components/StepperBar/StepperBar';
-import { StepperList } from '@ValenceLabs/core/components/Stepper/components/StepperList/StepperList';
-import type { StepperProps } from './Stepper.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import './stepper.css';
+import { StepperBar } from "@ValenceLabs/core/components/Stepper/components/StepperBar/StepperBar";
+import { StepperList } from "@ValenceLabs/core/components/Stepper/components/StepperList/StepperList";
+import type { StepperProps } from "./Stepper.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import "./stepper.css";
 
 const stepOf = (n: number, total: number) => `Step ${n} of ${total}`;
 
@@ -11,9 +11,9 @@ const Stepper = ({
   label,
   steps,
   current,
-  shape = 'fits',
+  shape = "fits",
   stepText = stepOf,
-  doneText = 'done',
+  doneText = "done",
   className,
 }: StepperProps) => {
   const at = Math.max(
@@ -23,14 +23,14 @@ const Stepper = ({
   return (
     <nav
       aria-label={label}
-      className={cn('group/stepper @container font-sans', className)}
+      className={cn("group/stepper @container font-sans", className)}
       data-shape={shape}
     >
-      {shape === 'list' ? null : <StepperBar steps={steps} at={at} stepText={stepText} />}
-      {shape === 'bar' ? null : <StepperList steps={steps} at={at} doneText={doneText} />}
+      {shape === "list" ? null : <StepperBar steps={steps} at={at} stepText={stepText} />}
+      {shape === "bar" ? null : <StepperList steps={steps} at={at} doneText={doneText} />}
     </nav>
   );
 };
-Stepper.displayName = 'Stepper';
+Stepper.displayName = "Stepper";
 
 export { Stepper };

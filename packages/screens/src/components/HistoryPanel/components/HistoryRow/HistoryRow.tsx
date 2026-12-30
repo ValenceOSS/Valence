@@ -1,14 +1,14 @@
-import { RotateCcw as RotateCcwIcon, Bin as BinIcon } from '@keyline-icons/react';
-import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { useState } from 'react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
-import { Play as PlayIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
-import { t } from '@ValenceI18n/t';
-import type { HistoryRowProps } from './HistoryRow.types';
+import { RotateCcw as RotateCcwIcon, Bin as BinIcon } from "@keyline-icons/react";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { useState } from "react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { STATUS_LOOK } from "@ValenceClient/status/STATUS_LOOK";
+import { Play as PlayIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/FramedPicture";
+import { t } from "@ValenceI18n/t";
+import type { HistoryRowProps } from "./HistoryRow.types";
 
 const POSTER_ASPECT = 2 / 3;
 
@@ -62,7 +62,7 @@ const HistoryRow = ({
           <span className="flex flex-col items-start gap-1">
             {under === null ? null : <span>{under}</span>}
             <span>{said}</span>
-            {isFinished ? <Badge tone={STATUS_LOOK.done.tone}>{t('common.finished')}</Badge> : null}
+            {isFinished ? <Badge tone={STATUS_LOOK.done.tone}>{t("common.finished")}</Badge> : null}
           </span>
         }
       >
@@ -75,13 +75,13 @@ const HistoryRow = ({
               icon={PlayIcon}
               {...(carryOn.fraction === null
                 ? {}
-                : { progress: carryOn.fraction * 100, progressLabel: t('common.watched') })}
+                : { progress: carryOn.fraction * 100, progressLabel: t("common.watched") })}
               onClick={carryOn.onPlay}
             >
               {carryOn.label}
               {carryOn.fraction === null ? null : (
                 <span className="sr-only">
-                  {t('ui.watchedBar.valueWatched', {
+                  {t("ui.watchedBar.valueWatched", {
                     value: Math.round(carryOn.fraction * 100).toString(),
                   })}
                 </span>
@@ -93,7 +93,7 @@ const HistoryRow = ({
               variant="secondary"
               size="sm"
               icon={RotateCcwIcon}
-              label={t('common.startAgain')}
+              label={t("common.startAgain")}
               onClick={carryOn.onStartAgain}
             />
           )}
@@ -101,7 +101,7 @@ const HistoryRow = ({
             variant="secondary"
             size="sm"
             icon={BinIcon}
-            label={t('common.forgetName', { name })}
+            label={t("common.forgetName", { name })}
             onClick={onForget}
           />
         </ButtonGroup>
@@ -110,6 +110,6 @@ const HistoryRow = ({
   );
 };
 
-HistoryRow.displayName = 'HistoryRow';
+HistoryRow.displayName = "HistoryRow";
 
 export { HistoryRow };

@@ -1,23 +1,23 @@
-import { useQueries } from '@tanstack/react-query';
-import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { AScrim } from '@ValenceMobile/components/AScrim/AScrim';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { useHeroShape } from '@ValenceMobile/hooks/useHeroShape';
-import { useLogoGrows } from '@ValenceMobile/components/ATitleLogo/useLogoGrows';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { ATitleLogo } from '@ValenceMobile/components/ATitleLogo/ATitleLogo';
-import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
-import { WIDEST_BUTTON } from '@ValenceMobile/theme/WIDEST_BUTTON';
-import type { CatalogueBrowseKind } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { ADiscoverHeroProps } from './ADiscoverHero.types';
-import { t } from '@ValenceI18n/t';
+import { useQueries } from "@tanstack/react-query";
+import { useState } from "react";
+import { ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { AScrim } from "@ValenceMobile/components/AScrim/AScrim";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { useHeroShape } from "@ValenceMobile/hooks/useHeroShape";
+import { useLogoGrows } from "@ValenceMobile/components/ATitleLogo/useLogoGrows";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { ATitleLogo } from "@ValenceMobile/components/ATitleLogo/ATitleLogo";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import { WIDEST_BUTTON } from "@ValenceMobile/theme/WIDEST_BUTTON";
+import type { CatalogueBrowseKind } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { ADiscoverHeroProps } from "./ADiscoverHero.types";
+import { t } from "@ValenceI18n/t";
 
 const GAP = 12;
 
@@ -29,29 +29,29 @@ const LOGO_AT_MOST = 0.72;
 
 const styles = StyleSheet.create({
   badge: {
-    alignSelf: 'flex-start',
-    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+    alignSelf: "flex-start",
+    backgroundColor: "rgba(255, 255, 255, 0.18)",
     borderRadius: 10,
-    color: '#ffffff',
+    color: "#ffffff",
     fontFamily: FONTS.sans.semibold,
     fontSize: 12,
-    overflow: 'hidden',
+    overflow: "hidden",
     paddingHorizontal: 8,
     paddingVertical: 3,
   },
   button: { maxWidth: DRAWN_LARGER === 1 ? undefined : WIDEST_BUTTON / DRAWN_LARGER },
-  card: { borderRadius: 22, overflow: 'hidden' },
+  card: { borderRadius: 22, overflow: "hidden" },
   dot: { borderRadius: 3, height: 6, width: 6 },
-  dots: { flexDirection: 'row', gap: 6, justifyContent: 'center', paddingTop: 12 },
-  facts: { color: 'rgba(255, 255, 255, 0.82)', fontFamily: FONTS.sans.semibold, fontSize: 13 },
+  dots: { flexDirection: "row", gap: 6, justifyContent: "center", paddingTop: 12 },
+  facts: { color: "rgba(255, 255, 255, 0.82)", fontFamily: FONTS.sans.semibold, fontSize: 13 },
   overview: {
-    color: 'rgba(255, 255, 255, 0.86)',
+    color: "rgba(255, 255, 255, 0.86)",
     fontFamily: FONTS.sans.regular,
     fontSize: 14,
     lineHeight: 19,
   },
-  picture: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
-  said: { bottom: 0, gap: 10, left: 0, padding: 20, position: 'absolute', right: 0 },
+  picture: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
+  said: { bottom: 0, gap: 10, left: 0, padding: 20, position: "absolute", right: 0 },
   whole: { marginHorizontal: -SCREEN_EDGE, paddingBottom: 18 },
 });
 
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
  * @returns Whether it is a film or a programme.
  */
 const isBrowsed = (kind: string): kind is CatalogueBrowseKind =>
-  kind === 'film' || kind === 'series';
+  kind === "film" || kind === "series";
 
 /**
  * The top of Discover, as the home page's hero is the top of the library: the films and programmes
@@ -113,7 +113,7 @@ const ADiscoverHero = ({ titles, onAsk }: ADiscoverHeroProps) => {
         {shown.map((featured) => {
           const key = `${featured.kind}:${featured.id}`;
           const status = featured.standing.status;
-          const kind = isBrowsed(featured.kind) ? featured.kind : 'film';
+          const kind = isBrowsed(featured.kind) ? featured.kind : "film";
 
           return (
             <Button
@@ -132,7 +132,7 @@ const ADiscoverHero = ({ titles, onAsk }: ADiscoverHeroProps) => {
               >
                 <ARemotePicture
                   style={styles.picture}
-                  uri={onThisServer(featured.backdropUrl ?? '')}
+                  uri={onThisServer(featured.backdropUrl ?? "")}
                 />
                 <AScrim blurReach={0.55} />
 
@@ -150,10 +150,10 @@ const ADiscoverHero = ({ titles, onAsk }: ADiscoverHeroProps) => {
                   <Text style={styles.facts}>
                     {[
                       featured.year?.toString() ?? null,
-                      kind === 'film' ? t('common.film') : t('common.series'),
+                      kind === "film" ? t("common.film") : t("common.series"),
                     ]
                       .filter((part) => part !== null)
-                      .join(' · ')}
+                      .join(" · ")}
                   </Text>
 
                   {featured.overview === null ? null : (
@@ -162,21 +162,21 @@ const ADiscoverHero = ({ titles, onAsk }: ADiscoverHeroProps) => {
                     </Text>
                   )}
 
-                  {status === 'askable' ? null : (
+                  {status === "askable" ? null : (
                     <Text style={styles.badge}>
-                      {status === 'requested' ? t('common.requested') : t('common.inTheLibrary')}
+                      {status === "requested" ? t("common.requested") : t("common.inTheLibrary")}
                     </Text>
                   )}
 
                   <View style={styles.button}>
                     <Button
                       tone="bright"
-                      label={status === 'askable' ? t('common.request') : t('common.moreInfo')}
+                      label={status === "askable" ? t("common.request") : t("common.moreInfo")}
                       onPress={() => {
                         onAsk(kind, featured.id);
                       }}
                     >
-                      {status === 'askable' ? t('common.request') : t('common.moreInfo')}
+                      {status === "askable" ? t("common.request") : t("common.moreInfo")}
                     </Button>
                   </View>
                 </View>
@@ -203,6 +203,6 @@ const ADiscoverHero = ({ titles, onAsk }: ADiscoverHeroProps) => {
   );
 };
 
-ADiscoverHero.displayName = 'ADiscoverHero';
+ADiscoverHero.displayName = "ADiscoverHero";
 
 export { ADiscoverHero };

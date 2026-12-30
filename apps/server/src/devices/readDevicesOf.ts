@@ -1,6 +1,6 @@
-import type { DeviceNotes, HeldSession } from '@ValenceServer/devices/DeviceNotes';
-import { groupIntoDevices } from '@ValenceServer/devices/groupIntoDevices';
-import type { HeldDevice } from '@ValenceServer/devices/groupIntoDevices';
+import type { DeviceNotes, HeldSession } from "@ValenceServer/devices/DeviceNotes";
+import { groupIntoDevices } from "@ValenceServer/devices/groupIntoDevices";
+import type { HeldDevice } from "@ValenceServer/devices/groupIntoDevices";
 
 type DeviceReading = {
   userId: string;

@@ -1,18 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
-import { useThePhonesAudiobookPlayer } from '@ValenceMobile/hooks/useThePhonesAudiobookPlayer';
-import { Animated, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useWhatIsHeard } from '@ValenceClient/books/useWhatIsHeard';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { TheNowPlayingBar } from '@ValenceMobile/components/TheNowPlayingBar/TheNowPlayingBar';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
-import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
-import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import type { TheFloatingPlayerProps } from './TheFloatingPlayer.types';
+import { useEffect, useMemo, useState } from "react";
+import { useThePhonesMusicPlayer } from "@ValenceMobile/hooks/useThePhonesMusicPlayer";
+import { useThePhonesAudiobookPlayer } from "@ValenceMobile/hooks/useThePhonesAudiobookPlayer";
+import { Animated, StyleSheet, View, useWindowDimensions } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useWhatIsHeard } from "@ValenceClient/books/useWhatIsHeard";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { TheNowPlayingBar } from "@ValenceMobile/components/TheNowPlayingBar/TheNowPlayingBar";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
+import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import type { TheFloatingPlayerProps } from "./TheFloatingPlayer.types";
 
 const ABOVE_THE_EDGE = 8;
 
@@ -23,8 +23,8 @@ const BELOW_THE_EDGE = 140;
 const MOVES = { ...SPRINGS.rise, overshootClamping: true, useNativeDriver: true } as const;
 
 const styles = StyleSheet.create({
-  place: { alignItems: 'center', left: 12, position: 'absolute', right: 12 },
-  widest: { maxWidth: WIDEST / DRAWN_LARGER, width: '100%' },
+  place: { alignItems: "center", left: 12, position: "absolute", right: 12 },
+  widest: { maxWidth: WIDEST / DRAWN_LARGER, width: "100%" },
 });
 
 /**
@@ -57,7 +57,7 @@ const TheFloatingPlayer = ({ isShown, liftedBy, beside, onOpen }: TheFloatingPla
   usePictureLights(
     track === null || !track.album.hasArtwork
       ? null
-      : onThisServer(albumArtworkUrl(track.album.id, 'small')),
+      : onThisServer(albumArtworkUrl(track.album.id, "small")),
   );
   const isUp = isShown && heard !== null;
   const [shown] = useState(() => new Animated.Value(isUp ? 1 : 0));
@@ -109,7 +109,7 @@ const TheFloatingPlayer = ({ isShown, liftedBy, beside, onOpen }: TheFloatingPla
 
   return (
     <Animated.View
-      pointerEvents={isUp ? 'box-none' : 'none'}
+      pointerEvents={isUp ? "box-none" : "none"}
       onLayout={(event) => {
         setHigh(event.nativeEvent.layout.height);
       }}
@@ -128,6 +128,6 @@ const TheFloatingPlayer = ({ isShown, liftedBy, beside, onOpen }: TheFloatingPla
   );
 };
 
-TheFloatingPlayer.displayName = 'TheFloatingPlayer';
+TheFloatingPlayer.displayName = "TheFloatingPlayer";
 
 export { TheFloatingPlayer };

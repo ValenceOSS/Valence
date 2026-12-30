@@ -1,4 +1,4 @@
-import type { ScreenTimeDay } from '@ValenceContracts/schemas/ScreenTime';
+import type { ScreenTimeDay } from "@ValenceContracts/schemas/ScreenTime";
 
 /**
  * A day nothing was played on, as one with no row of its own reads.

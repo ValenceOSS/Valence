@@ -1,6 +1,6 @@
-import type { HWEvent } from 'react-native';
+import type { HWEvent } from "react-native";
 
-const SAME_AS: Record<string, string> = { play: 'playPause', pause: 'playPause' };
+const SAME_AS: Record<string, string> = { play: "playPause", pause: "playPause" };
 
 /**
  * A button on an Android remote, read the way the Siri Remote would have said it, so a screen hears

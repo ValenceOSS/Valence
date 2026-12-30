@@ -1,76 +1,76 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { FaceFlight } from '@ValenceScreens/components/FaceFlight/FaceFlight';
-import { linkingQueries } from '@ValenceClient/query/linkingQueries';
-import type { FaceLeaving } from '@ValenceScreens/components/FaceFlight/FaceFlight.types';
-import { LayoutGroup } from 'motion/react';
-import { Outlet } from '@tanstack/react-router';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { FinishOnAnotherDevice } from '@ValenceScreens/components/FinishOnAnotherDevice/FinishOnAnotherDevice';
-import { HouseholdOnboarding } from '@ValenceScreens/components/HouseholdOnboarding/HouseholdOnboarding';
-import { AnnouncementBanner } from '@ValenceScreens/components/AnnouncementBanner/AnnouncementBanner';
-import { GetStartedHost } from '@ValenceScreens/components/GetStartedHost/GetStartedHost';
-import { ProfileGate } from '@ValenceScreens/components/ProfileGate/ProfileGate';
-import { WhoIsWatching } from '@ValenceScreens/components/WhoIsWatching/WhoIsWatching';
-import { useProfileChoice } from '@ValenceClient/profiles/useProfileChoice';
-import { SetupWizard } from '@ValenceScreens/components/SetupWizard/SetupWizard';
-import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
-import { shellContext } from '@ValenceClient/shell/shellContext';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { useWatchParty } from '@ValenceClient/party/useWatchParty';
-import { setHomeLights } from '@ValenceScreens/library/homeLights';
-import { PARTY_NOTICE_LINGERS_MS } from '@ValenceClient/party/PARTY_NOTICE_LINGERS_MS';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { useEndListeningWithTheProfile } from '@ValenceClient/profiles/useEndListeningWithTheProfile';
-import { householdQueries } from '@ValenceClient/query/householdQueries';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from "react";
+import { FaceFlight } from "@ValenceScreens/components/FaceFlight/FaceFlight";
+import { linkingQueries } from "@ValenceClient/query/linkingQueries";
+import type { FaceLeaving } from "@ValenceScreens/components/FaceFlight/FaceFlight.types";
+import { LayoutGroup } from "motion/react";
+import { Outlet } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { FinishOnAnotherDevice } from "@ValenceScreens/components/FinishOnAnotherDevice/FinishOnAnotherDevice";
+import { HouseholdOnboarding } from "@ValenceScreens/components/HouseholdOnboarding/HouseholdOnboarding";
+import { AnnouncementBanner } from "@ValenceScreens/components/AnnouncementBanner/AnnouncementBanner";
+import { GetStartedHost } from "@ValenceScreens/components/GetStartedHost/GetStartedHost";
+import { ProfileGate } from "@ValenceScreens/components/ProfileGate/ProfileGate";
+import { WhoIsWatching } from "@ValenceScreens/components/WhoIsWatching/WhoIsWatching";
+import { useProfileChoice } from "@ValenceClient/profiles/useProfileChoice";
+import { SetupWizard } from "@ValenceScreens/components/SetupWizard/SetupWizard";
+import { SplashScreenWithBrand } from "@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand";
+import { shellContext } from "@ValenceClient/shell/shellContext";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { useWatchParty } from "@ValenceClient/party/useWatchParty";
+import { setHomeLights } from "@ValenceScreens/library/homeLights";
+import { PARTY_NOTICE_LINGERS_MS } from "@ValenceClient/party/PARTY_NOTICE_LINGERS_MS";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useEndListeningWithTheProfile } from "@ValenceClient/profiles/useEndListeningWithTheProfile";
+import { householdQueries } from "@ValenceClient/query/householdQueries";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 import {
   allowRealtimeClientToStart,
   getRealtimeClient,
-} from '@ValenceClient/realtime/getRealtimeClient';
-import { aDormantRealtimeClient } from '@ValenceClient/realtime/aDormantRealtimeClient';
-import { useFreshFromTheSocket } from '@ValenceClient/query/useFreshFromTheSocket';
-import { watchPresence } from '@ValenceClient/presence/watchPresence';
-import { byMediaId } from '@ValenceClient/playback/watchProgress';
-import { summariseDetail } from '@ValenceClient/library/summariseDetail';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { useHomeForAnotherProfile } from '@ValenceScreens/profiles/useHomeForAnotherProfile';
-import { useBrowsingPresence } from '@ValenceScreens/playback/useBrowsingPresence';
-import { useTellTheServerWhatIsHeld } from '@ValenceClient/downloads/useTellTheServerWhatIsHeld';
-import { useFetchWhatThisDeviceAsked } from '@ValenceClient/downloads/useFetchWhatThisDeviceAsked';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
-import type { StartOverride } from '@ValenceClient/shell/shell.types';
-import { useMusicRemote } from '@ValenceClient/music/useMusicRemote';
-import { useAudiobookRemote } from '@ValenceClient/books/useAudiobookRemote';
-import { useListenAlong } from '@ValenceClient/party/useListenAlong';
-import { whereThePartyTakes } from '@ValenceClient/party/whereThePartyTakes';
-import { signedInOnThisPage } from '@ValenceScreens/phone/signedInOnThisPage';
-import type { SignedInProps } from './SignedIn.types';
-import { t } from '@ValenceI18n/t';
-import { say as labsSay } from '@ValenceLabs/core/components/Toast/say';
-import { useScreenTime } from '@ValenceClient/screenTime/useScreenTime';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import { switchProfile } from '@ValenceClient/profiles/switchProfile';
-import { ScreenTimeIsUp } from '@ValenceScreens/components/ScreenTimeIsUp/ScreenTimeIsUp';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { useFramesHaveSettled } from '@ValenceScreens/motion/useFramesHaveSettled';
-import { useSignOut } from '@ValenceScreens/session/useSignOut';
-import { isNewerThanTheServer } from '@ValenceClient/playback/isNewerThanTheServer';
+} from "@ValenceClient/realtime/getRealtimeClient";
+import { aDormantRealtimeClient } from "@ValenceClient/realtime/aDormantRealtimeClient";
+import { useFreshFromTheSocket } from "@ValenceClient/query/useFreshFromTheSocket";
+import { watchPresence } from "@ValenceClient/presence/watchPresence";
+import { byMediaId } from "@ValenceClient/playback/watchProgress";
+import { summariseDetail } from "@ValenceClient/library/summariseDetail";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { useHomeForAnotherProfile } from "@ValenceScreens/profiles/useHomeForAnotherProfile";
+import { useBrowsingPresence } from "@ValenceScreens/playback/useBrowsingPresence";
+import { useTellTheServerWhatIsHeld } from "@ValenceClient/downloads/useTellTheServerWhatIsHeld";
+import { useFetchWhatThisDeviceAsked } from "@ValenceClient/downloads/useFetchWhatThisDeviceAsked";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
+import type { StartOverride } from "@ValenceClient/shell/shell.types";
+import { useMusicRemote } from "@ValenceClient/music/useMusicRemote";
+import { useAudiobookRemote } from "@ValenceClient/books/useAudiobookRemote";
+import { useListenAlong } from "@ValenceClient/party/useListenAlong";
+import { whereThePartyTakes } from "@ValenceClient/party/whereThePartyTakes";
+import { signedInOnThisPage } from "@ValenceScreens/phone/signedInOnThisPage";
+import type { SignedInProps } from "./SignedIn.types";
+import { t } from "@ValenceI18n/t";
+import { say as labsSay } from "@ValenceLabs/core/components/Toast/say";
+import { useScreenTime } from "@ValenceClient/screenTime/useScreenTime";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import { switchProfile } from "@ValenceClient/profiles/switchProfile";
+import { ScreenTimeIsUp } from "@ValenceScreens/components/ScreenTimeIsUp/ScreenTimeIsUp";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { useFramesHaveSettled } from "@ValenceScreens/motion/useFramesHaveSettled";
+import { useSignOut } from "@ValenceScreens/session/useSignOut";
+import { isNewerThanTheServer } from "@ValenceClient/playback/isNewerThanTheServer";
 
 const SPLASH_LEAVES_AT_MOST_MS = 1500;
 
-const MARKS_PLACE = 'valence-mark';
+const MARKS_PLACE = "valence-mark";
 
 const ASKS_AGAIN_MS = 4000;
 
 const NOBODY: readonly ViewerProfile[] = [];
 
-const PHONE_SIGN_IN = '/phone-sign-in';
+const PHONE_SIGN_IN = "/phone-sign-in";
 
-const HANDED_ON = ['/device', PHONE_SIGN_IN];
+const HANDED_ON = ["/device", PHONE_SIGN_IN];
 
 /**
  * Everything behind the way in: who is watching, what they have seen, how far through it they are,
@@ -125,7 +125,7 @@ const SignedIn = ({ title }: SignedInProps) => {
     setIsPageReading(isHolding);
   }, []);
 
-  const isTelevision = platformInUse().thisClientKind() === 'tv';
+  const isTelevision = platformInUse().thisClientKind() === "tv";
 
   const settingUp = useQuery({
     ...householdQueries.onboarding(),
@@ -153,15 +153,15 @@ const SignedIn = ({ title }: SignedInProps) => {
 
   const watched = useQuery({
     ...viewingQueries.progress(),
-    enabled: user !== null && choice.state.kind === 'chosen',
+    enabled: user !== null && choice.state.kind === "chosen",
   });
 
   const warnTimeRunsLow = useCallback(() => {
-    labsSay(t('screens.screenTime.fiveMinutesOfScreenTimeLeft'));
+    labsSay(t("screens.screenTime.fiveMinutesOfScreenTimeLeft"));
   }, []);
 
   const screenTime = useScreenTime(
-    user !== null && choice.state.kind === 'chosen',
+    user !== null && choice.state.kind === "chosen",
     warnTimeRunsLow,
   );
 
@@ -172,33 +172,33 @@ const SignedIn = ({ title }: SignedInProps) => {
     isPageReading ||
     isSettling ||
     (user !== null &&
-      (choice.state.kind === 'reading' ||
+      (choice.state.kind === "reading" ||
         settingUp.isPending ||
         serverSetup.isPending ||
         (serverSetup.data?.isFlowOpen === true && mine.isPending)));
 
   const isReady = useFramesHaveSettled(!isWaiting);
 
-  const [phase, setPhase] = useState<'holding' | 'fading' | 'gone'>('holding');
+  const [phase, setPhase] = useState<"holding" | "fading" | "gone">("holding");
   const [hasIntroPlayed, setHasIntroPlayed] = useState(false);
   const introPlayed = useCallback(() => {
     setHasIntroPlayed(true);
   }, []);
   const splashLeft = useCallback(() => {
-    setPhase('gone');
+    setPhase("gone");
   }, []);
 
-  const isHoldingTheScreen = phase === 'holding';
+  const isHoldingTheScreen = phase === "holding";
 
   useEffect(() => {
-    if (phase === 'gone' || !isReady || !hasIntroPlayed) {
+    if (phase === "gone" || !isReady || !hasIntroPlayed) {
       return;
     }
 
-    setPhase('fading');
+    setPhase("fading");
 
     const goes = setTimeout(() => {
-      setPhase('gone');
+      setPhase("gone");
     }, SPLASH_LEAVES_AT_MOST_MS);
 
     return () => {
@@ -252,7 +252,7 @@ const SignedIn = ({ title }: SignedInProps) => {
     setReported(new Map());
   }, [watcher?.id]);
 
-  useHomeForAnotherProfile(choice.state.kind === 'chosen' ? (watcher?.id ?? null) : null, replace);
+  useHomeForAnotherProfile(choice.state.kind === "chosen" ? (watcher?.id ?? null) : null, replace);
 
   useEffect(() => {
     if (screenTime.isLockedOut) {
@@ -363,11 +363,11 @@ const SignedIn = ({ title }: SignedInProps) => {
 
       const missing = answers.filter((answer) => answer.detail === null).map((answer) => answer.id);
 
-      if (missing.includes(place.playing ?? '')) {
+      if (missing.includes(place.playing ?? "")) {
         replace({ playing: null });
       }
 
-      if (missing.includes(place.inspecting ?? '')) {
+      if (missing.includes(place.inspecting ?? "")) {
         replace({ inspecting: null });
       }
     });
@@ -462,8 +462,8 @@ const SignedIn = ({ title }: SignedInProps) => {
   if (session.isError) {
     return (
       <main className="mx-auto flex max-w-lg flex-col gap-2 p-8">
-        <h1 className="text-2xl font-semibold text-text">{t('common.valenceIsNotReachable')}</h1>
-        <p className="text-text-muted">{t('common.theServerDidNotRespondCheck')}</p>
+        <h1 className="text-2xl font-semibold text-text">{t("common.valenceIsNotReachable")}</h1>
+        <p className="text-text-muted">{t("common.theServerDidNotRespondCheck")}</p>
       </main>
     );
   }
@@ -480,7 +480,7 @@ const SignedIn = ({ title }: SignedInProps) => {
                 void refresh();
               }}
             />
-          ) : choice.state.kind === 'reading' ? null : choice.state.kind === 'choosing' ? (
+          ) : choice.state.kind === "reading" ? null : choice.state.kind === "choosing" ? (
             <WhoIsWatching
               name={title}
               profiles={choice.state.profiles}
@@ -520,28 +520,28 @@ const SignedIn = ({ title }: SignedInProps) => {
             />
           )}
         </shellContext.Provider>
-      ) : phase !== 'gone' ? null : (
+      ) : phase !== "gone" ? null : (
         <ProfileGate
           name={title}
           isTelevision={isTelevision}
           leadsWithPasskey={window.location.pathname.startsWith(PHONE_SIGN_IN)}
           startsAs={
             window.location.pathname.startsWith(PHONE_SIGN_IN)
-              ? new URLSearchParams(window.location.search).get('profile')
+              ? new URLSearchParams(window.location.search).get("profile")
               : null
           }
           onSignedIn={(face) => {
             setFaceLeaving(face ?? null);
 
             const path = window.location.pathname;
-            const challenge = new URLSearchParams(window.location.search).get('challenge') ?? '';
+            const challenge = new URLSearchParams(window.location.search).get("challenge") ?? "";
 
-            if (path.startsWith(PHONE_SIGN_IN) && challenge !== '') {
+            if (path.startsWith(PHONE_SIGN_IN) && challenge !== "") {
               signedInOnThisPage.mark();
             }
 
             if (!HANDED_ON.some((page) => path.startsWith(page))) {
-              go({ section: 'home', search: '', inspecting: null, playing: null });
+              go({ section: "home", search: "", inspecting: null, playing: null });
             }
 
             void refresh();
@@ -553,12 +553,12 @@ const SignedIn = ({ title }: SignedInProps) => {
         <FaceFlight profile={faceLeaving.profile} at={faceLeaving.at} onLanded={faceLanded} />
       )}
 
-      {phase === 'gone' ? null : (
+      {phase === "gone" ? null : (
         <SplashScreenWithBrand
           isReady={isReady}
           marksPlace={MARKS_PLACE}
-          hasMark={phase === 'holding'}
-          isLeaving={phase === 'fading'}
+          hasMark={phase === "holding"}
+          isLeaving={phase === "fading"}
           onIntroDone={introPlayed}
           onLeft={splashLeft}
         />
@@ -567,6 +567,6 @@ const SignedIn = ({ title }: SignedInProps) => {
   );
 };
 
-SignedIn.displayName = 'SignedIn';
+SignedIn.displayName = "SignedIn";
 
 export { SignedIn };

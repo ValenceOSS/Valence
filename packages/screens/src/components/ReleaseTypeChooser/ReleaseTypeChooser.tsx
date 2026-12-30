@@ -1,10 +1,10 @@
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
-import { RELEASE_TYPE_NAMES } from '@ValenceClient/requests/RELEASE_TYPE_NAMES';
-import type { ReleaseTypeChooserProps } from './ReleaseTypeChooser.types';
-import { t } from '@ValenceI18n/t';
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { RELEASE_TYPES } from "@ValenceContracts/schemas/MediaRequest";
+import { RELEASE_TYPE_NAMES } from "@ValenceClient/requests/RELEASE_TYPE_NAMES";
+import type { ReleaseTypeChooserProps } from "./ReleaseTypeChooser.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Which kinds of an artist's releases to fetch, now and as new ones come out — albums, EPs,
@@ -18,9 +18,9 @@ const ReleaseTypeChooser = ({ value, onChange }: ReleaseTypeChooserProps) => (
   <div className="flex items-center gap-1.5">
     <Select
       multiple
-      aria-label={t('common.releases')}
+      aria-label={t("common.releases")}
       size="sm"
-      placeholder={t('common.none')}
+      placeholder={t("common.none")}
       className="flex-1"
       value={[...value]}
       onValueChange={(next) => {
@@ -35,12 +35,12 @@ const ReleaseTypeChooser = ({ value, onChange }: ReleaseTypeChooserProps) => (
     </Select>
 
     <PanelCardInfo
-      label={t('screens.adminArea.statStrip.aboutLabel', { label: t('common.releases') })}
-      detail={t('screens.releaseTypeChooser.whichOfTheirReleasesAreFetched')}
+      label={t("screens.adminArea.statStrip.aboutLabel", { label: t("common.releases") })}
+      detail={t("screens.releaseTypeChooser.whichOfTheirReleasesAreFetched")}
     />
   </div>
 );
 
-ReleaseTypeChooser.displayName = 'ReleaseTypeChooser';
+ReleaseTypeChooser.displayName = "ReleaseTypeChooser";
 
 export { ReleaseTypeChooser };

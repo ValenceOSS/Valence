@@ -1,32 +1,32 @@
-import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import type { VideoPlayerProps } from '@ValenceScreens/components/VideoPlayer/VideoPlayer.types';
-import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
-import { VideoPlayer } from '@ValenceScreens/components/VideoPlayer/VideoPlayer';
-import { PreRoll } from '@ValenceScreens/components/PreRoll/PreRoll';
-import { usePreRoll } from '@ValenceClient/playback/usePreRoll';
-import { PartyMenu } from '@ValenceScreens/components/PartyMenu/PartyMenu';
-import { PartyPasswordDialog } from '@ValenceScreens/components/PartyPasswordDialog/PartyPasswordDialog';
-import { useWhereToBegin } from '@ValenceClient/party/useWhereToBegin';
-import { usePartyPlayback } from '@ValenceClient/party/usePartyPlayback';
-import { invitationTo } from '@ValenceClient/party/invitationTo';
-import { mayMoveTheParty } from '@ValenceClient/party/mayMoveTheParty';
-import { countCarriedOn } from '@ValenceClient/playback/countCarriedOn';
-import { decideWhatFollows } from '@ValenceClient/playback/decideWhatFollows';
-import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
-import { useShuffledNext } from '@ValenceClient/playback/useShuffledNext';
-import { useShowEpisodes } from '@ValenceScreens/library/useShowEpisodes';
-import { watchedFraction, hasWatchedToTheEnd } from '@ValenceContracts/schemas/WatchProgress';
-import { STILL_WATCHING_OFF } from '@ValenceContracts/schemas/StillWatching';
-import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
-import { writeMusicView } from '@ValenceClient/music/musicView';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { useShell } from '@ValenceClient/shell/useShell';
-import { useQuietMusic } from '@ValenceScreens/music/useQuietMusic';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { t } from '@ValenceI18n/t';
+import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import type { VideoPlayerProps } from "@ValenceScreens/components/VideoPlayer/VideoPlayer.types";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { SplashScreenWithBrand } from "@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand";
+import { VideoPlayer } from "@ValenceScreens/components/VideoPlayer/VideoPlayer";
+import { PreRoll } from "@ValenceScreens/components/PreRoll/PreRoll";
+import { usePreRoll } from "@ValenceClient/playback/usePreRoll";
+import { PartyMenu } from "@ValenceScreens/components/PartyMenu/PartyMenu";
+import { PartyPasswordDialog } from "@ValenceScreens/components/PartyPasswordDialog/PartyPasswordDialog";
+import { useWhereToBegin } from "@ValenceClient/party/useWhereToBegin";
+import { usePartyPlayback } from "@ValenceClient/party/usePartyPlayback";
+import { invitationTo } from "@ValenceClient/party/invitationTo";
+import { mayMoveTheParty } from "@ValenceClient/party/mayMoveTheParty";
+import { countCarriedOn } from "@ValenceClient/playback/countCarriedOn";
+import { decideWhatFollows } from "@ValenceClient/playback/decideWhatFollows";
+import { nextEpisode } from "@ValenceCore/functions/nextEpisode";
+import { useShuffledNext } from "@ValenceClient/playback/useShuffledNext";
+import { useShowEpisodes } from "@ValenceScreens/library/useShowEpisodes";
+import { watchedFraction, hasWatchedToTheEnd } from "@ValenceContracts/schemas/WatchProgress";
+import { STILL_WATCHING_OFF } from "@ValenceContracts/schemas/StillWatching";
+import { NOTHING_OPEN } from "@ValenceScreens/navigation/NOTHING_OPEN";
+import { writeMusicView } from "@ValenceClient/music/musicView";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { useShell } from "@ValenceClient/shell/useShell";
+import { useQuietMusic } from "@ValenceScreens/music/useQuietMusic";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { t } from "@ValenceI18n/t";
 
 const PROGRESS_EVERY_SECONDS = 5;
 
@@ -63,9 +63,9 @@ const WatchPage = () => {
   } = useShell();
 
   const { place, go, replace } = usePlace();
-  const mayJoinParties = useWatchingMay('mayJoinParties');
+  const mayJoinParties = useWatchingMay("mayJoinParties");
   const isKids = useIsWatchingKids();
-  const filmParty = watchParty.party?.kind === 'watch' ? watchParty.party : null;
+  const filmParty = watchParty.party?.kind === "watch" ? watchParty.party : null;
   const prefersReducedMotion = useReducedMotionConfig();
 
   const markedAtRef = useRef(0);
@@ -124,7 +124,7 @@ const WatchPage = () => {
   const mayMove = mayMoveTheParty(filmParty, watchParty.meConnectionId);
   const mayChooseWhatPlays = filmParty === null || mayMove;
   const moveThePartyTo = (mediaId: string) => {
-    watchParty.send({ kind: 'changeWhatIsPlaying', mediaId });
+    watchParty.send({ kind: "changeWhatIsPlaying", mediaId });
   };
   const carryOnTo = (episode: MediaSummary) => {
     if (filmParty !== null && !mayMove) {
@@ -180,7 +180,7 @@ const WatchPage = () => {
   const isWaiting =
     shown === null ||
     (!isCarryingOn && !isProgressReady && startOverride?.mediaId !== shown.id) ||
-    (!isCarryingOn && beginning.kind === 'wait');
+    (!isCarryingOn && beginning.kind === "wait");
 
   useEffect(() => {
     if (!isWaiting) {
@@ -193,7 +193,7 @@ const WatchPage = () => {
     playing !== null &&
       !isCarryingOn &&
       playing.id === openedOn &&
-      beginning.kind !== 'wait' &&
+      beginning.kind !== "wait" &&
       beginning.atSeconds === 0 &&
       filmParty === null &&
       place.party === null,
@@ -207,26 +207,26 @@ const WatchPage = () => {
     return <SplashScreenWithBrand hasMark={true} marksPlace="valence-mark" />;
   }
 
-  if (!isCarryingOn && beginning.kind === 'wait') {
+  if (!isCarryingOn && beginning.kind === "wait") {
     return (
       <SplashScreenWithBrand
-        label={t('common.joiningTheWatchParty')}
+        label={t("common.joiningTheWatchParty")}
         hasMark={true}
         marksPlace="valence-mark"
       />
     );
   }
 
-  if (preRoll.kind === 'asking') {
+  if (preRoll.kind === "asking") {
     return <SplashScreenWithBrand hasMark={true} marksPlace="valence-mark" />;
   }
 
-  if (preRoll.kind === 'clip') {
+  if (preRoll.kind === "clip") {
     return (
       <main className="valence-below-the-bar z-40 flex flex-col bg-shade">
         <PreRoll
           address={preRoll.address}
-          label={t('common.loadingTitle', { title: shown.title })}
+          label={t("common.loadingTitle", { title: shown.title })}
           onDone={preRoll.onDone}
         />
       </main>
@@ -242,7 +242,7 @@ const WatchPage = () => {
     >
       <VideoPlayer
         media={shown}
-        startSeconds={beginning.kind === 'wait' ? 0 : beginning.atSeconds}
+        startSeconds={beginning.kind === "wait" ? 0 : beginning.atSeconds}
         partyNotice={watchParty.notice}
         isImmersive
         onScreen={{
@@ -251,7 +251,7 @@ const WatchPage = () => {
           },
           onOpenAlbum: (id, atSeconds) => {
             leaveFor(
-              { section: 'music', listen: writeMusicView({ kind: 'album', id }) },
+              { section: "music", listen: writeMusicView({ kind: "album", id }) },
               atSeconds,
             );
           },
@@ -262,7 +262,7 @@ const WatchPage = () => {
                 isHidden,
                 isPlaying,
                 onOpenChange,
-              }: Parameters<NonNullable<VideoPlayerProps['renderPartyMenu']>>[0]) => (
+              }: Parameters<NonNullable<VideoPlayerProps["renderPartyMenu"]>>[0]) => (
                 <PartyMenu
                   party={filmParty}
                   durationSeconds={shown.durationSeconds}
@@ -272,7 +272,7 @@ const WatchPage = () => {
                   isHidden={isHidden}
                   onOpenChange={onOpenChange}
                   onOpen={() => {
-                    watchParty.open(shown.id, 'watch', isPlaying);
+                    watchParty.open(shown.id, "watch", isPlaying);
                   }}
                   onSetRole={watchParty.setRole}
                   onLoosen={watchParty.loosen}
@@ -312,7 +312,7 @@ const WatchPage = () => {
             moveThePartyTo(episode.id);
           }
         }}
-        willCarryOn={decided.kind === 'play' && mayChooseWhatPlays}
+        willCarryOn={decided.kind === "play" && mayChooseWhatPlays}
         {...(mayChooseWhatPlays && showEpisodes.length > 1
           ? {
               shuffle: {
@@ -361,17 +361,17 @@ const WatchPage = () => {
           });
         }}
         onEnded={() => {
-          if (filmParty !== null && (decided.kind === 'nothing' || !mayMove)) {
+          if (filmParty !== null && (decided.kind === "nothing" || !mayMove)) {
             return;
           }
 
-          if (decided.kind === 'nothing') {
+          if (decided.kind === "nothing") {
             go({ playing: null, inspecting: shown.id });
 
             return;
           }
 
-          if (decided.kind === 'ask') {
+          if (decided.kind === "ask") {
             setAskingAbout(decided.episode);
 
             return;
@@ -389,7 +389,7 @@ const WatchPage = () => {
         isOpen={watchParty.passwordWanted !== null}
         wasWrong={watchParty.passwordWanted?.wasWrong ?? false}
         onJoin={(password) => {
-          watchParty.join(watchParty.passwordWanted?.partyId ?? '', password);
+          watchParty.join(watchParty.passwordWanted?.partyId ?? "", password);
         }}
         onClose={() => {
           watchParty.stopAsking();
@@ -400,6 +400,6 @@ const WatchPage = () => {
   );
 };
 
-WatchPage.displayName = 'WatchPage';
+WatchPage.displayName = "WatchPage";
 
 export { WatchPage };

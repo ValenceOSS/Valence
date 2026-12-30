@@ -1,8 +1,8 @@
-import { createInertJobQueue } from './createInertJobQueue';
-import { createJobScheduleService } from './createJobScheduleService';
-import { createMemoryJobTriggerStore } from './createMemoryJobTriggerStore';
-import type { JobDefinition } from './jobDefinitions';
-import type { JobScheduleService } from './JobScheduleService';
+import { createInertJobQueue } from "./createInertJobQueue";
+import { createJobScheduleService } from "./createJobScheduleService";
+import { createMemoryJobTriggerStore } from "./createMemoryJobTriggerStore";
+import type { JobDefinition } from "./jobDefinitions";
+import type { JobScheduleService } from "./JobScheduleService";
 
 /**
  * Triggers held in memory and a queue that swallows what it is given, so the admin routes can be
@@ -17,7 +17,7 @@ const createMemoryJobScheduleService = (
   createJobScheduleService({
     store: createMemoryJobTriggerStore(),
     jobs: createInertJobQueue(),
-    readTimezone: () => Promise.resolve('UTC'),
+    readTimezone: () => Promise.resolve("UTC"),
     ...(definitions === undefined ? {} : { definitions }),
   });
 

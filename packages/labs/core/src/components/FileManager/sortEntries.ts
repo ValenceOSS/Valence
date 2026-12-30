@@ -1,6 +1,6 @@
-import type { FileColumn, FileEntry, FileSort } from './FileManager.types';
+import type { FileColumn, FileEntry, FileSort } from "./FileManager.types";
 
-const NAMES = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+const NAMES = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 
 /**
  * Puts a folder's entries in order, folders first as a file manager shows them, then by name,
@@ -19,20 +19,20 @@ const sortEntries = (
   const valueOf = columns.find((column) => column.id === sort.by)?.sortValue;
 
   return [...entries].sort((one, other) => {
-    const isFolder = (entry: FileEntry) => (entry.kind === 'folder' ? 0 : 1);
+    const isFolder = (entry: FileEntry) => (entry.kind === "folder" ? 0 : 1);
     const byKind = isFolder(one) - isFolder(other);
 
     if (byKind !== 0) return byKind;
 
-    const theirs = (entry: FileEntry) => valueOf?.(entry) ?? '';
+    const theirs = (entry: FileEntry) => valueOf?.(entry) ?? "";
     const by =
       valueOf !== undefined
-        ? typeof theirs(one) === 'number' && typeof theirs(other) === 'number'
+        ? typeof theirs(one) === "number" && typeof theirs(other) === "number"
           ? Number(theirs(one)) - Number(theirs(other))
           : NAMES.compare(String(theirs(one)), String(theirs(other)))
-        : sort.by === 'size'
+        : sort.by === "size"
           ? (one.sizeBytes ?? -1) - (other.sizeBytes ?? -1)
-          : sort.by === 'changed'
+          : sort.by === "changed"
             ? (one.changedAt ?? 0) - (other.changedAt ?? 0)
             : NAMES.compare(one.name, other.name);
     const tied = by === 0 ? NAMES.compare(one.name, other.name) : by;

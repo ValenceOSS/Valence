@@ -1,7 +1,7 @@
-import { createPeakLimiter } from '@ValenceScreens/playback/createPeakLimiter';
-import { foldIntoStereo } from '@ValenceScreens/playback/foldIntoStereo';
-import { stereoWeightsFor } from '@ValenceScreens/playback/stereoWeightsFor';
-import { VOLUME_BOOST_PROCESSOR } from '@ValenceScreens/playback/VOLUME_BOOST_PROCESSOR';
+import { createPeakLimiter } from "@ValenceScreens/playback/createPeakLimiter";
+import { foldIntoStereo } from "@ValenceScreens/playback/foldIntoStereo";
+import { stereoWeightsFor } from "@ValenceScreens/playback/stereoWeightsFor";
+import { VOLUME_BOOST_PROCESSOR } from "@ValenceScreens/playback/VOLUME_BOOST_PROCESSOR";
 
 const NO_BOOST = 1;
 
@@ -9,7 +9,7 @@ const STEREO = 2;
 
 class VolumeBoostProcessor extends AudioWorkletProcessor {
   static parameterDescriptors = [
-    { name: 'boost', defaultValue: NO_BOOST, minValue: NO_BOOST, automationRate: 'k-rate' },
+    { name: "boost", defaultValue: NO_BOOST, minValue: NO_BOOST, automationRate: "k-rate" },
   ] satisfies WorkletParamDescriptor[];
 
   private readonly limit = createPeakLimiter(sampleRate);
@@ -44,7 +44,7 @@ class VolumeBoostProcessor extends AudioWorkletProcessor {
     }
 
     foldIntoStereo(input, this.weights, left, right);
-    this.limit(left, right, parameters['boost']?.[0] ?? NO_BOOST);
+    this.limit(left, right, parameters["boost"]?.[0] ?? NO_BOOST);
 
     return true;
   }

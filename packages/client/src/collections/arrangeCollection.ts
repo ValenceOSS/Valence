@@ -1,4 +1,4 @@
-import type { CollectionEntry, CollectionOrder } from '@ValenceContracts/schemas/Collection';
+import type { CollectionEntry, CollectionOrder } from "@ValenceContracts/schemas/Collection";
 
 /**
  * What an entry is called: a programme by its own name rather than by the episode standing for it.
@@ -7,7 +7,7 @@ import type { CollectionEntry, CollectionOrder } from '@ValenceContracts/schemas
  * @returns Its name.
  */
 const nameOf = (entry: CollectionEntry): string =>
-  entry.kind === 'series' ? (entry.media.seriesTitle ?? entry.media.title) : entry.media.title;
+  entry.kind === "series" ? (entry.media.seriesTitle ?? entry.media.title) : entry.media.title;
 
 /**
  * Lays a collection's entries out in the order somebody asked for: as whoever made it placed them,
@@ -22,14 +22,14 @@ const arrangeCollection = (
   entries: readonly CollectionEntry[],
   order: CollectionOrder,
 ): CollectionEntry[] => {
-  if (order === 'position') {
+  if (order === "position") {
     return [...entries];
   }
 
   const byName = (left: CollectionEntry, right: CollectionEntry): number =>
-    nameOf(left).localeCompare(nameOf(right), undefined, { sensitivity: 'base', numeric: true });
+    nameOf(left).localeCompare(nameOf(right), undefined, { sensitivity: "base", numeric: true });
 
-  if (order === 'title') {
+  if (order === "title") {
     return [...entries].sort(byName);
   }
 

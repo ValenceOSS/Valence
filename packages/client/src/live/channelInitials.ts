@@ -6,9 +6,9 @@
  * @returns Up to two characters.
  */
 const channelInitials = (name: string): string => {
-  const letters = Array.from(name.replace(/[^\p{L}\p{N}]/gu, ''));
+  const letters = Array.from(name.replace(/[^\p{L}\p{N}]/gu, ""));
 
-  return (letters.length > 0 ? letters : Array.from(name.replace(/\s/gu, ''))).slice(0, 2).join('');
+  return (letters.length > 0 ? letters : Array.from(name.replace(/\s/gu, ""))).slice(0, 2).join("");
 };
 
 export { channelInitials };

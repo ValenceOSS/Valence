@@ -1,6 +1,6 @@
-import { useCallback, useState } from 'react';
-import { mergeObservabilitySearch } from '@ValenceClient/admin/mergeObservabilitySearch';
-import type { ObservabilitySearch } from '@ValenceClient/admin/ObservabilitySearchSchema';
+import { useCallback, useState } from "react";
+import { mergeObservabilitySearch } from "@ValenceClient/admin/mergeObservabilitySearch";
+import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
 
 /**
  * Holds what the jobs and logs page has narrowed itself to, in step with the address that carries it.

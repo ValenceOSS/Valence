@@ -1,5 +1,5 @@
-import { writeMarks } from '@ValenceCore/functions/writeMarks';
-import type { RunLine } from '@ValenceCore/functions/readMarks.types';
+import { writeMarks } from "@ValenceCore/functions/writeMarks";
+import type { RunLine } from "@ValenceCore/functions/readMarks.types";
 
 /**
  * Writes a message's lines as the marks every Valence app reads: a quote after `> `, a list item
@@ -13,14 +13,14 @@ const writeMessageLines = (lines: readonly RunLine[]): string =>
     .map(({ kind, runs }) => {
       const written = writeMarks(runs);
 
-      return kind === 'quote'
+      return kind === "quote"
         ? `> ${written}`
-        : kind === 'item'
+        : kind === "item"
           ? `- ${written}`
           : /^(?:>|-\s)/u.test(written)
             ? `\\${written}`
             : written;
     })
-    .join('\n');
+    .join("\n");
 
 export { writeMessageLines };

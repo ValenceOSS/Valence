@@ -1,6 +1,6 @@
-import { useCallback, useRef } from 'react';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { Surprise } from '@ValenceClient/library/pickAnything.types';
+import { useCallback, useRef } from "react";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { Surprise } from "@ValenceClient/library/pickAnything.types";
 
 /**
  * Chooses something at random for as long as it is asked to, but only one choice at a time. A pick

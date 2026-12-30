@@ -1,12 +1,12 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
-import { TooltipGroup } from './TooltipGroup';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it } from "vitest";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { TooltipGroup } from "./TooltipGroup";
 
-describe('TooltipGroup', () => {
-  it('shares one tooltip between its members', async () => {
+describe("TooltipGroup", () => {
+  it("shares one tooltip between its members", async () => {
     render(
       <TooltipGroup delay={0}>
         <Tooltip label="Back">
@@ -17,7 +17,7 @@ describe('TooltipGroup', () => {
         </Tooltip>
       </TooltipGroup>,
     );
-    await userEvent.hover(screen.getByRole('button', { name: '→' }));
-    expect(await screen.findByText('Forward')).toBeInTheDocument();
+    await userEvent.hover(screen.getByRole("button", { name: "→" }));
+    expect(await screen.findByText("Forward")).toBeInTheDocument();
   });
 });

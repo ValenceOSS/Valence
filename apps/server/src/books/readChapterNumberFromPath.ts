@@ -29,8 +29,8 @@ const BARE_NUMBER = /(\d{1,4}(?:\.\d{1,2})?)/g;
  * @returns Which chapter it is, or nothing where the name says nothing about it.
  */
 const readChapterNumberFromPath = (fileName: string): number | null => {
-  const withoutExtension = fileName.includes('.')
-    ? fileName.slice(0, fileName.lastIndexOf('.'))
+  const withoutExtension = fileName.includes(".")
+    ? fileName.slice(0, fileName.lastIndexOf("."))
     : fileName;
 
   for (const pattern of CHAPTER_PATTERNS) {

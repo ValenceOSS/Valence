@@ -1,9 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
-import { attachEngine } from '@ValenceScreens/playback/engine/attachEngine';
+import { describe, expect, it, vi } from "vitest";
+import { attachEngine } from "@ValenceScreens/playback/engine/attachEngine";
 
 const dispose = vi.fn();
 
-vi.mock('mediabunny', () => ({
+vi.mock("mediabunny", () => ({
   ALL_FORMATS: [],
   UrlSource: class {},
   VideoSampleSink: class {},
@@ -15,13 +15,13 @@ vi.mock('mediabunny', () => ({
   },
 }));
 
-describe('attachEngine', () => {
-  it('refuses a file with no picture to decode, and lets go of it', async () => {
+describe("attachEngine", () => {
+  it("refuses a file with no picture to decode, and lets go of it", async () => {
     await expect(
       attachEngine({
-        element: document.createElement('video'),
-        canvas: document.createElement('canvas'),
-        url: '/api/playback/film/stream',
+        element: document.createElement("video"),
+        canvas: document.createElement("canvas"),
+        url: "/api/playback/film/stream",
         startSeconds: 0,
         audioTrackAt: 0,
         brightness: 1,

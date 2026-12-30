@@ -1,22 +1,22 @@
-import { LikeTrackButton } from '@ValenceScreens/components/LikeTrackButton/LikeTrackButton';
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useDragControls, useReducedMotionConfig } from 'motion/react';
-import { Volume as VolumeIcon, VolumeLow as VolumeLowIcon, X as XIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { CoverGlow } from '@ValenceScreens/components/CoverGlow/CoverGlow';
-import { LyricLines } from '@ValenceScreens/components/LyricLines/LyricLines';
-import { QueuePanel } from '@ValenceScreens/components/MusicPage/components/QueuePanel/QueuePanel';
-import { MusicTransport } from '@ValenceScreens/components/MusicTransport/MusicTransport';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { setMusicImmersive, useMusicImmersive } from '@ValenceScreens/music/musicImmersive';
-import { useSongLyrics } from '@ValenceScreens/music/useSongLyrics';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import type { ImmersiveMusicProps } from './ImmersiveMusic.types';
-import { t } from '@ValenceI18n/t';
+import { LikeTrackButton } from "@ValenceScreens/components/LikeTrackButton/LikeTrackButton";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useDragControls, useReducedMotionConfig } from "motion/react";
+import { Volume as VolumeIcon, VolumeLow as VolumeLowIcon, X as XIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { CoverGlow } from "@ValenceScreens/components/CoverGlow/CoverGlow";
+import { LyricLines } from "@ValenceScreens/components/LyricLines/LyricLines";
+import { QueuePanel } from "@ValenceScreens/components/MusicPage/components/QueuePanel/QueuePanel";
+import { MusicTransport } from "@ValenceScreens/components/MusicTransport/MusicTransport";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { setMusicImmersive, useMusicImmersive } from "@ValenceScreens/music/musicImmersive";
+import { useSongLyrics } from "@ValenceScreens/music/useSongLyrics";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import type { ImmersiveMusicProps } from "./ImmersiveMusic.types";
+import { t } from "@ValenceI18n/t";
 
 const OPENING = { duration: 0.28, ease: [0.23, 1, 0.32, 1] } as const;
 
@@ -53,7 +53,7 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
   );
   const prefersReducedMotion = useReducedMotionConfig();
   const dragging = useDragControls();
-  const [showing, setShowing] = useState<'lyrics' | 'queue'>('lyrics');
+  const [showing, setShowing] = useState<"lyrics" | "queue">("lyrics");
   const cover = shown !== null && shown.hasArtwork ? albumArtworkUrl(shown.albumId) : null;
 
   useEffect(() => {
@@ -62,17 +62,17 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
     }
 
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         event.preventDefault();
         event.stopImmediatePropagation();
         setMusicImmersive(false);
       }
     };
 
-    window.addEventListener('keydown', onKey, { capture: true });
+    window.addEventListener("keydown", onKey, { capture: true });
 
     return () => {
-      window.removeEventListener('keydown', onKey, { capture: true });
+      window.removeEventListener("keydown", onKey, { capture: true });
     };
   }, [isOpen]);
 
@@ -89,12 +89,12 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
       {!isOpen || shown === null ? null : (
         <motion.section
           key="immersive"
-          aria-label={t('screens.immersiveMusic.titleImmersive', { title: shown.title })}
+          aria-label={t("screens.immersiveMusic.titleImmersive", { title: shown.title })}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: CLOSING }}
           transition={OPENING}
-          drag={isStill ? false : 'y'}
+          drag={isStill ? false : "y"}
           dragControls={dragging}
           dragListener={false}
           dragConstraints={{ top: 0, bottom: 0 }}
@@ -123,7 +123,7 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
               variant="glass"
               shape="pill"
               icon={XIcon}
-              label={t('common.close')}
+              label={t("common.close")}
               onClick={() => {
                 setMusicImmersive(false);
               }}
@@ -154,9 +154,9 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
                       {shown.title}
                     </h2>
                     <p className="truncate text-on-scrim/65">
-                      {[shown.artists.map((artist) => artist.name).join(', '), shown.albumTitle]
-                        .filter((part) => part !== null && part !== '')
-                        .join(' — ')}
+                      {[shown.artists.map((artist) => artist.name).join(", "), shown.albumTitle]
+                        .filter((part) => part !== null && part !== "")
+                        .join(" — ")}
                     </p>
                   </motion.div>
                 </AnimatePresence>
@@ -169,7 +169,7 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
               <div className="flex items-center gap-3 text-on-scrim/60">
                 <Icon of={VolumeLowIcon} size={16} />
                 <Slider
-                  aria-label={t('common.volume')}
+                  aria-label={t("common.volume")}
                   tone="overlay"
                   value={Math.round((state.isMuted ? 0 : shown.volume) * 100)}
                   max={100}
@@ -186,7 +186,7 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
 
             <div className="flex h-[75svh] min-h-0 flex-col gap-4 lg:h-[80svh]">
               <div className="flex shrink-0 gap-1">
-                {(['lyrics', 'queue'] as const).map((tab) => (
+                {(["lyrics", "queue"] as const).map((tab) => (
                   <Button
                     key={tab}
                     variant="plain"
@@ -194,21 +194,21 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
                     tooltip={false}
                     pressed={showing === tab}
                     className={cn(
-                      'h-auto rounded-[0.875rem] px-4 py-2 text-sm font-semibold transition-colors duration-150',
+                      "h-auto rounded-[0.875rem] px-4 py-2 text-sm font-semibold transition-colors duration-150",
                       showing === tab
-                        ? 'bg-on-scrim text-shade'
-                        : 'text-on-scrim/70 pointer-fine:hover:text-on-scrim',
+                        ? "bg-on-scrim text-shade"
+                        : "text-on-scrim/70 pointer-fine:hover:text-on-scrim",
                     )}
                     onClick={() => {
                       setShowing(tab);
                     }}
                   >
-                    {tab === 'lyrics' ? t('common.lyrics') : t('common.queue')}
+                    {tab === "lyrics" ? t("common.lyrics") : t("common.queue")}
                   </Button>
                 ))}
               </div>
 
-              {showing === 'queue' ? (
+              {showing === "queue" ? (
                 <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain text-on-scrim">
                   <QueuePanel />
                 </div>
@@ -216,7 +216,7 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
                 <div className="valence-rail min-h-0 flex-1 overflow-y-auto overscroll-contain py-[30vh] [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]">
                   <AnimatePresence mode="wait" initial={false}>
                     <motion.div
-                      key={`${shown.trackId}-${lyrics === null ? 'none' : 'some'}`}
+                      key={`${shown.trackId}-${lyrics === null ? "none" : "some"}`}
                       initial={isStill ? { opacity: 0 } : { opacity: 0, y: 16 }}
                       animate={isStill ? { opacity: 1 } : { opacity: 1, y: 0 }}
                       exit={isStill ? { opacity: 0 } : { opacity: 0, y: -16 }}
@@ -224,7 +224,7 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
                     >
                       {lyrics === null || lyrics.lines.length === 0 ? (
                         <p className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-on-scrim/60">
-                          {isReading ? '' : t('common.noLyricsFound')}
+                          {isReading ? "" : t("common.noLyricsFound")}
                         </p>
                       ) : (
                         <LyricLines
@@ -248,6 +248,6 @@ const ImmersiveMusic = ({ player: given }: ImmersiveMusicProps) => {
   );
 };
 
-ImmersiveMusic.displayName = 'ImmersiveMusic';
+ImmersiveMusic.displayName = "ImmersiveMusic";
 
 export { ImmersiveMusic };

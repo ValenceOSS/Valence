@@ -1,4 +1,4 @@
-import type { Animated } from 'react-native';
+import type { Animated } from "react-native";
 
 type TheDotsProps = {
   count: number;

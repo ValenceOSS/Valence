@@ -9,10 +9,10 @@ const playTime = (seconds: number): string => {
   const whole = Math.max(Math.floor(Number.isFinite(seconds) ? seconds : 0), 0);
   const hours = Math.floor(whole / 3600);
   const minutes = Math.floor((whole % 3600) / 60);
-  const rest = (whole % 60).toString().padStart(2, '0');
+  const rest = (whole % 60).toString().padStart(2, "0");
 
   return hours > 0
-    ? `${hours.toString()}:${minutes.toString().padStart(2, '0')}:${rest}`
+    ? `${hours.toString()}:${minutes.toString().padStart(2, "0")}:${rest}`
     : `${minutes.toString()}:${rest}`;
 };
 

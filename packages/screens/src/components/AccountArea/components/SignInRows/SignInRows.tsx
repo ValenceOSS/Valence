@@ -1,6 +1,6 @@
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { t } from '@ValenceI18n/t';
-import type { SignInRowsProps } from './SignInRows.types';
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { t } from "@ValenceI18n/t";
+import type { SignInRowsProps } from "./SignInRows.types";
 
 /**
  * The username and email an account signs in with, to read but not to change, since only an
@@ -11,8 +11,8 @@ import type { SignInRowsProps } from './SignInRows.types';
  */
 const SignInRows = ({ user }: SignInRowsProps) =>
   [
-    { id: 'username', title: t('common.username'), value: user.username ?? null },
-    { id: 'email', title: t('common.email'), value: user.email },
+    { id: "username", title: t("common.username"), value: user.username ?? null },
+    { id: "email", title: t("common.email"), value: user.email },
   ].map((detail) =>
     detail.value === null ? null : (
       <ListRow key={detail.id} title={detail.title}>
@@ -21,6 +21,6 @@ const SignInRows = ({ user }: SignInRowsProps) =>
     ),
   );
 
-SignInRows.displayName = 'SignInRows';
+SignInRows.displayName = "SignInRows";
 
 export { SignInRows };

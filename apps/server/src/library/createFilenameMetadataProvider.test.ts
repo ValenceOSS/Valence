@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { createFilenameMetadataProvider } from './createFilenameMetadataProvider';
-import type { MediaProbe } from '@ValenceServer/transcoder/TranscoderClient';
+import { describe, expect, it } from "vitest";
+import { createFilenameMetadataProvider } from "./createFilenameMetadataProvider";
+import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
 
 const probe: MediaProbe = {
-  container: 'mkv',
+  container: "mkv",
   durationSeconds: 7200,
   bitrateKbps: 8000,
   video: null,
@@ -12,21 +12,21 @@ const probe: MediaProbe = {
   chapters: [],
 };
 
-describe('createFilenameMetadataProvider', () => {
-  it('names a file by what the scan read from its path', async () => {
+describe("createFilenameMetadataProvider", () => {
+  it("names a file by what the scan read from its path", async () => {
     await expect(
       createFilenameMetadataProvider().describe({
-        path: '/movies/Arrival (2016)/movie.mkv',
+        path: "/movies/Arrival (2016)/movie.mkv",
         probe,
-        title: 'Arrival',
+        title: "Arrival",
         year: 2016,
       }),
-    ).resolves.toEqual({ title: 'Arrival', year: 2016 });
+    ).resolves.toEqual({ title: "Arrival", year: 2016 });
   });
 
-  it('reads the file name where the scan gave no title', async () => {
+  it("reads the file name where the scan gave no title", async () => {
     await expect(
-      createFilenameMetadataProvider().describe({ path: '/movies/Heat.1995.1080p.mkv', probe }),
-    ).resolves.toEqual({ title: 'Heat', year: 1995 });
+      createFilenameMetadataProvider().describe({ path: "/movies/Heat.1995.1080p.mkv", probe }),
+    ).resolves.toEqual({ title: "Heat", year: 1995 });
   });
 });

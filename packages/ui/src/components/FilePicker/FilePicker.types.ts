@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { ButtonSize, ButtonVariant } from '@ValenceUI/Button.types';
+import type { ReactNode } from "react";
+import type { ButtonSize, ButtonVariant } from "@ValenceUI/Button.types";
 
 type FilePickerChoice =
   | { onPick: (file: File) => void; onPickMany?: never; isFolder?: never; isDropZone?: never }

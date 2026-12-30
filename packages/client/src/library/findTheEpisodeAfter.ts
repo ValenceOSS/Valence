@@ -1,11 +1,11 @@
-import type { QueryClient } from '@tanstack/react-query';
-import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
-import { findAShow } from '@ValenceClient/library/findAShow';
-import { showIdOf } from '@ValenceClient/library/showIdOf';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { Viewing } from '@ValenceContracts/schemas/Viewing';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import type { QueryClient } from "@tanstack/react-query";
+import { nextEpisode } from "@ValenceCore/functions/nextEpisode";
+import { findAShow } from "@ValenceClient/library/findAShow";
+import { showIdOf } from "@ValenceClient/library/showIdOf";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { Viewing } from "@ValenceContracts/schemas/Viewing";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 /**
  * Finds the episode to watch after one somebody watched, passing over any they have already
@@ -18,7 +18,7 @@ import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
  */
 const findTheEpisodeAfter = async (
   cache: QueryClient,
-  watched: Pick<Viewing, 'mediaItemId' | 'seriesId' | 'seriesTitle'>,
+  watched: Pick<Viewing, "mediaItemId" | "seriesId" | "seriesTitle">,
   progress: ReadonlyMap<string, WatchProgress>,
 ): Promise<MediaSummary | null> => {
   const showId = showIdOf(watched);

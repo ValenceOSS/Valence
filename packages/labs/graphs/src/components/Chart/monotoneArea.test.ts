@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { monotoneArea } from './monotoneArea';
+import { describe, expect, it } from "vitest";
+import { monotoneArea } from "./monotoneArea";
 
-describe('monotoneArea', () => {
-  it('closes each run down to the baseline', () => {
+describe("monotoneArea", () => {
+  it("closes each run down to the baseline", () => {
     expect(
       monotoneArea(
         [
@@ -11,10 +11,10 @@ describe('monotoneArea', () => {
         ],
         10,
       ),
-    ).toBe('M0,0C1,1 2,2 3,3L3,10L0,10Z');
+    ).toBe("M0,0C1,1 2,2 3,3L3,10L0,10Z");
   });
 
-  it('draws nothing for no readings', () => {
-    expect(monotoneArea([null], 10)).toBe('');
+  it("draws nothing for no readings", () => {
+    expect(monotoneArea([null], 10)).toBe("");
   });
 });

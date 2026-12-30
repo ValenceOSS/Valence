@@ -1,7 +1,7 @@
 type BrandMarkProps = {
   hasMark: boolean;
   marksPlace: string;
-  size?: 'md' | 'sm';
+  size?: "md" | "sm";
 };
 
 export type { BrandMarkProps };

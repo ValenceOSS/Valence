@@ -1,7 +1,7 @@
-import { requireOptionalNativeModule } from 'expo';
-import { forgetThisPhone } from '@ValenceClient/notifications/forgetThisPhone';
-import { thisPhonesPushAddress } from './thisPhonesPushAddress';
-import type { NativeNotificationService } from './NativeNotificationService.types';
+import { requireOptionalNativeModule } from "expo";
+import { forgetThisPhone } from "@ValenceClient/notifications/forgetThisPhone";
+import { thisPhonesPushAddress } from "./thisPhonesPushAddress";
+import type { NativeNotificationService } from "./NativeNotificationService.types";
 
 /**
  * Stops this phone being woken: the server forgets it, and the notification service extension
@@ -28,7 +28,7 @@ const stopWakingThisPhone = async (isStillWanted: () => boolean = () => true): P
   }
 
   requireOptionalNativeModule<NativeNotificationService>(
-    'ValenceNotificationService',
+    "ValenceNotificationService",
   )?.forgetSignIn();
 };
 

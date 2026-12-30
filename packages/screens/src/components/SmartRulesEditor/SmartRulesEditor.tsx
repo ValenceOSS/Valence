@@ -1,50 +1,50 @@
-import { useRef } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { EditableList } from '@ValenceLabs/core/components/EditableList/EditableList';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { EditableList } from "@ValenceLabs/core/components/EditableList/EditableList";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
 import {
   MOST_SMART_ENTRIES,
   SONG_ORDERS,
   TITLE_ORDERS,
-} from '@ValenceContracts/schemas/SmartRules';
-import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
-import { blankRule } from '@ValenceClient/smart/blankRule';
-import { songRuleOf } from '@ValenceClient/smart/songRuleOf';
-import { titleRuleOf } from '@ValenceClient/smart/titleRuleOf';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { SmartRuleRow } from './components/SmartRuleRow/SmartRuleRow';
-import type { SongOrder, TitleOrder } from '@ValenceContracts/schemas/SmartRules';
-import type { SmartRuleKind } from '@ValenceClient/smart/SmartDraft';
-import type { SmartRulesEditorProps } from './SmartRulesEditor.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/SmartRules";
+import { isEpisodicKind } from "@ValenceContracts/functions/isEpisodicKind";
+import { blankRule } from "@ValenceClient/smart/blankRule";
+import { songRuleOf } from "@ValenceClient/smart/songRuleOf";
+import { titleRuleOf } from "@ValenceClient/smart/titleRuleOf";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { SmartRuleRow } from "./components/SmartRuleRow/SmartRuleRow";
+import type { SongOrder, TitleOrder } from "@ValenceContracts/schemas/SmartRules";
+import type { SmartRuleKind } from "@ValenceClient/smart/SmartDraft";
+import type { SmartRulesEditorProps } from "./SmartRulesEditor.types";
+import { t } from "@ValenceI18n/t";
 
 const SONG_RULE_KINDS = [
-  'liked',
-  'followedArtist',
-  'genre',
-  'released',
-  'plays',
-  'lastPlayed',
-  'added',
+  "liked",
+  "followedArtist",
+  "genre",
+  "released",
+  "plays",
+  "lastPlayed",
+  "added",
 ] as const satisfies readonly SmartRuleKind[];
 
 const TITLE_RULE_KINDS = [
-  'watched',
-  'genre',
-  'released',
-  'runtime',
-  'rating',
-  'yourStars',
-  'added',
-  'library',
-  'ageRating',
+  "watched",
+  "genre",
+  "released",
+  "runtime",
+  "rating",
+  "yourStars",
+  "added",
+  "library",
+  "ageRating",
 ] as const satisfies readonly SmartRuleKind[];
 
 /**
@@ -55,18 +55,18 @@ const TITLE_RULE_KINDS = [
  */
 const nameSongOrder = (order: SongOrder): string => {
   switch (order) {
-    case 'random':
-      return t('screens.smartRules.shuffledNewEachDay');
-    case 'mostPlayed':
-      return t('screens.smartRules.mostPlayedFirst');
-    case 'lastPlayed':
-      return t('screens.smartRules.playedMostRecentlyFirst');
-    case 'added':
-      return t('screens.smartRules.addedMostRecentlyFirst');
-    case 'released':
-      return t('screens.smartRules.releasedMostRecentlyFirst');
-    case 'title':
-      return t('screens.smartRules.byTitle');
+    case "random":
+      return t("screens.smartRules.shuffledNewEachDay");
+    case "mostPlayed":
+      return t("screens.smartRules.mostPlayedFirst");
+    case "lastPlayed":
+      return t("screens.smartRules.playedMostRecentlyFirst");
+    case "added":
+      return t("screens.smartRules.addedMostRecentlyFirst");
+    case "released":
+      return t("screens.smartRules.releasedMostRecentlyFirst");
+    case "title":
+      return t("screens.smartRules.byTitle");
   }
 };
 
@@ -78,18 +78,18 @@ const nameSongOrder = (order: SongOrder): string => {
  */
 const nameTitleOrder = (order: TitleOrder): string => {
   switch (order) {
-    case 'random':
-      return t('screens.smartRules.shuffledNewEachDay');
-    case 'added':
-      return t('screens.smartRules.addedMostRecentlyFirst');
-    case 'released':
-      return t('screens.smartRules.releasedMostRecentlyFirst');
-    case 'title':
-      return t('screens.smartRules.byTitle');
-    case 'rating':
-      return t('screens.smartRules.bestRatedFirst');
-    case 'yourStars':
-      return t('screens.smartRules.mostStarsFirst');
+    case "random":
+      return t("screens.smartRules.shuffledNewEachDay");
+    case "added":
+      return t("screens.smartRules.addedMostRecentlyFirst");
+    case "released":
+      return t("screens.smartRules.releasedMostRecentlyFirst");
+    case "title":
+      return t("screens.smartRules.byTitle");
+    case "rating":
+      return t("screens.smartRules.bestRatedFirst");
+    case "yourStars":
+      return t("screens.smartRules.mostStarsFirst");
   }
 };
 
@@ -106,18 +106,18 @@ const nameTitleOrder = (order: TitleOrder): string => {
  */
 const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRulesEditorProps) => {
   const made = useRef(0);
-  const isSongs = of === 'songs';
+  const isSongs = of === "songs";
   const songGenres = useQuery({ ...musicQueries.genres(), enabled: isSongs });
   const facets = useQuery({ ...libraryQueries.facets(), enabled: !isSongs });
   const libraries = useQuery({ ...libraryQueries.all(), enabled: !isSongs });
   const kinds = isSongs
     ? SONG_RULE_KINDS
-    : draft.holds === 'films'
+    : draft.holds === "films"
       ? TITLE_RULE_KINDS
-      : TITLE_RULE_KINDS.filter((kind) => kind !== 'runtime');
+      : TITLE_RULE_KINDS.filter((kind) => kind !== "runtime");
   const genres = (isSongs ? songGenres.data : facets.data?.genres) ?? [];
   const videoLibraries = (libraries.data ?? []).flatMap((one) =>
-    (draft.holds === 'films' ? one.kind === 'movies' : isEpisodicKind(one.kind))
+    (draft.holds === "films" ? one.kind === "movies" : isEpisodicKind(one.kind))
       ? [{ id: one.id, name: one.name }]
       : [],
   );
@@ -125,7 +125,7 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
   const limit = draft.limit.trim();
   const isLimitWrong =
     isChecked &&
-    limit !== '' &&
+    limit !== "" &&
     !(Number.isInteger(Number(limit)) && Number(limit) >= 1 && Number(limit) <= MOST_SMART_ENTRIES);
 
   const add = () => {
@@ -137,7 +137,7 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
       ...draft,
       rules: [
         ...draft.rules,
-        blankRule(unused ?? (isSongs ? 'liked' : 'watched'), `new-${String(made.current)}`),
+        blankRule(unused ?? (isSongs ? "liked" : "watched"), `new-${String(made.current)}`),
       ],
     });
   };
@@ -148,19 +148,19 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
         <List>
           {children}
           {isSongs ? null : (
-            <ListRow title={t('common.holds')}>
+            <ListRow title={t("common.holds")}>
               <ToggleGroup
-                label={t('common.holds')}
+                label={t("common.holds")}
                 size="sm"
                 value={draft.holds}
                 onValueChange={(next) => {
-                  if (next === 'films' || next === 'series') {
+                  if (next === "films" || next === "series") {
                     onChange({ ...draft, holds: next });
                   }
                 }}
               >
-                <Toggle value="films">{t('common.films')}</Toggle>
-                <Toggle value="series">{t('common.shows')}</Toggle>
+                <Toggle value="films">{t("common.films")}</Toggle>
+                <Toggle value="series">{t("common.shows")}</Toggle>
               </ToggleGroup>
             </ListRow>
           )}
@@ -169,17 +169,17 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
 
       <section className="flex flex-col gap-2.5">
         <h3 className="text-sm font-medium text-text" aria-hidden="true">
-          {t('screens.adminArea.downloadsPanel.rules')}
+          {t("screens.adminArea.downloadsPanel.rules")}
         </h3>
 
         <EditableList
-          label={t('screens.adminArea.downloadsPanel.rules')}
-          addLabel={t('screens.smartRules.addARule')}
+          label={t("screens.adminArea.downloadsPanel.rules")}
+          addLabel={t("screens.smartRules.addARule")}
           onAdd={add}
           empty={
             isSongs
-              ? t('screens.smartRules.withNoRulesSongs')
-              : t('screens.smartRules.withNoRulesTitles')
+              ? t("screens.smartRules.withNoRulesSongs")
+              : t("screens.smartRules.withNoRulesTitles")
           }
         >
           {draft.rules.map((rule) => {
@@ -193,11 +193,11 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
                 genres={genres}
                 libraries={videoLibraries}
                 note={
-                  !isSongs && rule.kind === 'runtime' && draft.holds === 'series'
-                    ? t('screens.smartRules.onlyFilmsHaveARuntime')
+                  !isSongs && rule.kind === "runtime" && draft.holds === "series"
+                    ? t("screens.smartRules.onlyFilmsHaveARuntime")
                     : null
                 }
-                problem={isChecked && !isComplete ? t('screens.smartRules.finishThisRule') : null}
+                problem={isChecked && !isComplete ? t("screens.smartRules.finishThisRule") : null}
                 onChange={(next) => {
                   onChange({
                     ...draft,
@@ -217,10 +217,10 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
       </section>
 
       <List>
-        <ListRow title={t('common.order')}>
+        <ListRow title={t("common.order")}>
           <Select
             size="sm"
-            aria-label={t('common.order')}
+            aria-label={t("common.order")}
             value={draft.order}
             onValueChange={(next) => {
               if (next !== null) {
@@ -244,12 +244,12 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
         </ListRow>
 
         <ListRow
-          title={t('screens.smartRules.limit')}
+          title={t("screens.smartRules.limit")}
           {...(isLimitWrong
             ? {
                 description: (
                   <span role="alert" className="text-error">
-                    {t('screens.smartRules.aWholeNumberUpTo', {
+                    {t("screens.smartRules.aWholeNumberUpTo", {
                       most: MOST_SMART_ENTRIES.toLocaleString(),
                     })}
                   </span>
@@ -260,9 +260,9 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
           <Input
             size="sm"
             inputMode="numeric"
-            aria-label={t('screens.smartRules.limit')}
+            aria-label={t("screens.smartRules.limit")}
             aria-invalid={isLimitWrong}
-            placeholder={t('common.noLimit')}
+            placeholder={t("common.noLimit")}
             value={draft.limit}
             onValueChange={(next) => {
               onChange({ ...draft, limit: next });
@@ -275,6 +275,6 @@ const SmartRulesEditor = ({ of, draft, onChange, isChecked, children }: SmartRul
   );
 };
 
-SmartRulesEditor.displayName = 'SmartRulesEditor';
+SmartRulesEditor.displayName = "SmartRulesEditor";
 
 export { SmartRulesEditor };

@@ -1,34 +1,34 @@
-import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
-import { useLayoutEffect, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
-import { loopLayer } from './loopLayer';
-import { settleLayer } from './settleLayer';
-import type { StackingMarkProps } from './StackingMark.types';
-import './stackingMark.css';
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useMatchesMedia } from "@ValenceLabs/core/functions/useMatchesMedia";
+import { useLayoutEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
+import { loopLayer } from "./loopLayer";
+import { settleLayer } from "./settleLayer";
+import type { StackingMarkProps } from "./StackingMark.types";
+import "./stackingMark.css";
 
 const BANDS = [
   {
-    src: '/valence-layers-base.svg',
+    src: "/valence-layers-base.svg",
     after: 0,
     takes: 0.56,
-    once: 'motion-safe:animate-[v-stacking-drop_var(--takes)_var(--after)_both]',
-    loop: 'motion-safe:animate-[v-stacking-loop-base_3.2s_var(--after)_infinite_both]',
+    once: "motion-safe:animate-[v-stacking-drop_var(--takes)_var(--after)_both]",
+    loop: "motion-safe:animate-[v-stacking-loop-base_3.2s_var(--after)_infinite_both]",
   },
   {
-    src: '/valence-layers-middle.svg',
+    src: "/valence-layers-middle.svg",
     after: 0.13,
     takes: 0.54,
-    once: 'motion-safe:animate-[v-stacking-drop_var(--takes)_var(--after)_both]',
-    loop: 'motion-safe:animate-[v-stacking-loop-middle_3.2s_var(--after)_infinite_both]',
+    once: "motion-safe:animate-[v-stacking-drop_var(--takes)_var(--after)_both]",
+    loop: "motion-safe:animate-[v-stacking-loop-middle_3.2s_var(--after)_infinite_both]",
   },
   {
-    src: '/valence-layers-top.svg',
+    src: "/valence-layers-top.svg",
     after: 0.24,
     takes: 0.52,
-    once: 'motion-safe:animate-[v-stacking-drop_var(--takes)_var(--after)_both]',
-    loop: 'motion-safe:animate-[v-stacking-loop-top_3.2s_var(--after)_infinite_both]',
+    once: "motion-safe:animate-[v-stacking-drop_var(--takes)_var(--after)_both]",
+    loop: "motion-safe:animate-[v-stacking-loop-top_3.2s_var(--after)_infinite_both]",
   },
 ] as const;
 
@@ -40,8 +40,8 @@ const BANDS = [
  * @returns The layer's style.
  */
 const timing = (after: number, takes: number): CSSProperties & Record<`--${string}`, string> => ({
-  '--after': `${after.toString()}s`,
-  '--takes': `${takes.toString()}s`,
+  "--after": `${after.toString()}s`,
+  "--takes": `${takes.toString()}s`,
 });
 
 /**
@@ -77,7 +77,7 @@ const StackingMark = ({
   const keepsTimeFrom = useRef<number | undefined>(undefined);
   const [hasLooped, setHasLooped] = useState(isLooping || wasLooping);
   const [isAtRest, setIsAtRest] = useState(false);
-  const prefersLessMotion = useMatchesMedia('(prefers-reduced-motion: reduce)');
+  const prefersLessMotion = useMatchesMedia("(prefers-reduced-motion: reduce)");
 
   if (isLooping && !hasLooped) {
     setHasLooped(true);
@@ -99,7 +99,7 @@ const StackingMark = ({
     keepsTimeFrom.current = startedAt;
 
     for (const layer of stack.current?.children ?? []) {
-      if (typeof layer.getAnimations === 'function') {
+      if (typeof layer.getAnimations === "function") {
         layer.getAnimations().forEach((dropping) => {
           dropping.startTime = startedAt;
         });
@@ -115,7 +115,7 @@ const StackingMark = ({
     hasSettled.current = !isLooping;
 
     for (const layer of stack.current?.children ?? []) {
-      if (typeof layer.getAnimations === 'function') {
+      if (typeof layer.getAnimations === "function") {
         layer.getAnimations().forEach(isLooping ? loopLayer : settleLayer);
       }
     }
@@ -124,17 +124,17 @@ const StackingMark = ({
   return (
     <span
       ref={stack}
-      {...(label === undefined ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label })}
+      {...(label === undefined ? { "aria-hidden": true } : { role: "img", "aria-label": label })}
       style={{ aspectRatio: (140 / 132).toString() }}
-      className={cn('relative inline-block shrink-0', className)}
+      className={cn("relative inline-block shrink-0", className)}
     >
       {BANDS.map((band) => (
         <span
           key={band.src}
           style={timing(delay + band.after, band.takes)}
           className={cn(
-            'absolute inset-0 origin-bottom',
-            isStacked || isAtRest ? '' : hasLooped ? band.loop : band.once,
+            "absolute inset-0 origin-bottom",
+            isStacked || isAtRest ? "" : hasLooped ? band.loop : band.once,
           )}
         >
           <Logo
@@ -149,6 +149,6 @@ const StackingMark = ({
   );
 };
 
-StackingMark.displayName = 'StackingMark';
+StackingMark.displayName = "StackingMark";
 
 export { StackingMark };

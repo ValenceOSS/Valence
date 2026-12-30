@@ -1,10 +1,10 @@
-import { and, eq } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { library } from '#dialect/Schema';
-import { librariesVisibleToViewer } from '@ValenceServer/visibility/librariesVisibleToViewer';
-import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { and, eq } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { library } from "#dialect/Schema";
+import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";
+import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**
  * A condition that holds for every song a viewer may hear, read from a query that joins the media
@@ -15,6 +15,6 @@ import type { Viewer } from '@ValenceServer/visibility/Viewer';
  * @returns The condition.
  */
 const trackVisibleTo = (db: AnyValenceDatabase, viewer: Viewer): SQL | undefined =>
-  and(visibleToViewer(db, viewer), librariesVisibleToViewer(db, viewer), eq(library.kind, 'music'));
+  and(visibleToViewer(db, viewer), librariesVisibleToViewer(db, viewer), eq(library.kind, "music"));
 
 export { trackVisibleTo };

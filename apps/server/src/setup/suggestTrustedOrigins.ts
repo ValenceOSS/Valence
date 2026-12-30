@@ -1,4 +1,4 @@
-const WEB_DEV_PORT = '5173';
+const WEB_DEV_PORT = "5173";
 
 /**
  * Suggests the addresses an operator most likely needs to trust, worked out from the one they

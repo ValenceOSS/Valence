@@ -1,8 +1,8 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { and, asc, eq, inArray } from 'drizzle-orm';
-import { mediaPart } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { MediaPart } from '@ValenceServer/transcoder/TranscoderClient';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { and, asc, eq, inArray } from "drizzle-orm";
+import { mediaPart } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { MediaPart } from "@ValenceServer/transcoder/TranscoderClient";
 
 /**
  * How the parts of films kept as several files are found from the paths of their first parts, in

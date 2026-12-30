@@ -1,5 +1,5 @@
-import { parseFile } from 'music-metadata';
-import type { AudioTags } from '@ValenceRequests/mediaRequests/AudioTags';
+import { parseFile } from "music-metadata";
+import type { AudioTags } from "@ValenceRequests/mediaRequests/AudioTags";
 
 /**
  * Reads what a downloaded track's tags say it is — its album's artist, the album, the year, and
@@ -13,7 +13,7 @@ const readAudioTags = async (path: string): Promise<AudioTags> => {
   const meta = await parseFile(path, { skipCovers: true, duration: false }).catch(() => null);
   const common = meta?.common;
   const text = (value: string | undefined): string | null =>
-    value === undefined || value.trim() === '' ? null : value.trim();
+    value === undefined || value.trim() === "" ? null : value.trim();
 
   return {
     artist: text(common?.albumArtist) ?? text(common?.artist),

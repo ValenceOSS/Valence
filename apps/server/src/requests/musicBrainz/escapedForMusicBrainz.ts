@@ -6,6 +6,6 @@
  * @returns Them escaped.
  */
 const escapedForMusicBrainz = (words: string): string =>
-  words.replace(/[+\-&|!(){}[\]^"~*?:\\/]/g, '\\$&');
+  words.replace(/[+\-&|!(){}[\]^"~*?:\\/]/g, "\\$&");
 
 export { escapedForMusicBrainz };

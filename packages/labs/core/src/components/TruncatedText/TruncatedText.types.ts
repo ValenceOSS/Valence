@@ -1,4 +1,4 @@
-import type { TooltipSide } from '@ValenceLabs/core/components/Tooltip/Tooltip.types';
+import type { TooltipSide } from "@ValenceLabs/core/components/Tooltip/Tooltip.types";
 
 type TruncatedTextProps = {
   text: string;

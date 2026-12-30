@@ -1,6 +1,6 @@
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import type { OnScreenPersonProps } from './OnScreenPerson.types';
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import type { OnScreenPersonProps } from "./OnScreenPerson.types";
 
 /**
  * Somebody in the scene, over the film: their face, their name and who they play, opening their
@@ -22,13 +22,13 @@ const OnScreenPerson = ({ person, onOpen }: OnScreenPersonProps) => (
 
     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
       <span className="truncate text-sm font-medium">{person.name}</span>
-      {person.role === '' ? null : (
+      {person.role === "" ? null : (
         <span className="truncate text-xs text-muted">{person.role}</span>
       )}
     </span>
   </Button>
 );
 
-OnScreenPerson.displayName = 'OnScreenPerson';
+OnScreenPerson.displayName = "OnScreenPerson";
 
 export { OnScreenPerson };

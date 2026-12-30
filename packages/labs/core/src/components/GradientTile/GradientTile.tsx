@@ -1,6 +1,6 @@
-import { ColourInput } from '@ValenceLabs/core/components/ColourInput/ColourInput';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { GradientTileProps } from './GradientTile.types';
+import { ColourInput } from "@ValenceLabs/core/components/ColourInput/ColourInput";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { GradientTileProps } from "./GradientTile.types";
 
 /**
  * Two colours chosen as one gradient: a tile painted from the first at its top to the second at
@@ -17,13 +17,13 @@ const GradientTile = ({
   from,
   to,
   onChange,
-  fromLabel = 'Top colour',
-  toLabel = 'Bottom colour',
+  fromLabel = "Top colour",
+  toLabel = "Bottom colour",
   className,
 }: GradientTileProps) => (
   <div
     className={cn(
-      'v-gradient-tile [corner-shape:round] flex aspect-square w-full flex-col items-center justify-between rounded-[calc(28px*var(--round))] p-3.5 [&_.v-colour-swatch]:[--h:1.5rem] [box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--color-text)_8%,transparent)]',
+      "v-gradient-tile [corner-shape:round] flex aspect-square w-full flex-col items-center justify-between rounded-[calc(28px*var(--round))] p-3.5 [&_.v-colour-swatch]:[--h:1.5rem] [box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--color-text)_8%,transparent)]",
       className,
     )}
     style={{ backgroundImage: `linear-gradient(to bottom, ${from}, ${to})` }}
@@ -48,6 +48,6 @@ const GradientTile = ({
   </div>
 );
 
-GradientTile.displayName = 'GradientTile';
+GradientTile.displayName = "GradientTile";
 
 export { GradientTile };

@@ -1,7 +1,7 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchBuckets } from '@ValenceClient/admin/fetchBuckets';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchBuckets } from "@ValenceClient/admin/fetchBuckets";
 
-const BUCKETS = ['buckets'] as const;
+const BUCKETS = ["buckets"] as const;
 
 const MOUNTING_LOOKS_EVERY_MS = 3000;
 
@@ -13,10 +13,10 @@ const MOUNTING_LOOKS_EVERY_MS = 3000;
  */
 const all = () =>
   queryOptions({
-    queryKey: [...BUCKETS, 'all'],
+    queryKey: [...BUCKETS, "all"],
     queryFn: () => fetchBuckets(),
     refetchInterval: (query) =>
-      query.state.data?.buckets.some((bucket) => bucket.status.state === 'mounting') === true
+      query.state.data?.buckets.some((bucket) => bucket.status.state === "mounting") === true
         ? MOUNTING_LOOKS_EVERY_MS
         : false,
   });

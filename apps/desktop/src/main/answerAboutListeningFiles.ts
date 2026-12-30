@@ -1,20 +1,20 @@
-import { mkdir, rm, stat } from 'node:fs/promises';
-import { dirname } from 'node:path';
-import { ipcMain } from 'electron';
-import { KeptListeningFileSchema } from '@ValenceContracts/schemas/KeptListening';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { keepADownload } from '@ValenceDesktop/main/keepADownload';
-import type { AskingTheServer, Fetching, Outcome } from '@ValenceDesktop/main/keepADownload';
+import { mkdir, rm, stat } from "node:fs/promises";
+import { dirname } from "node:path";
+import { ipcMain } from "electron";
+import { KeptListeningFileSchema } from "@ValenceContracts/schemas/KeptListening";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { keepADownload } from "@ValenceDesktop/main/keepADownload";
+import type { AskingTheServer, Fetching, Outcome } from "@ValenceDesktop/main/keepADownload";
 import {
   DROP_LISTENING,
   FETCH_LISTENING,
   HAS_LISTENING,
   LISTENING_PROGRESS,
   STOP_LISTENING,
-} from '@ValenceDesktop/main/listeningChannels';
-import { theListeningKept } from '@ValenceDesktop/main/theHeldFolder';
-import type { Telling } from '@ValenceDesktop/main/answerAboutHeldFiles';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceDesktop/main/listeningChannels";
+import { theListeningKept } from "@ValenceDesktop/main/theHeldFolder";
+import type { Telling } from "@ValenceDesktop/main/answerAboutHeldFiles";
+import { t } from "@ValenceI18n/t";
 
 const NameSchema = KeptListeningFileSchema.shape.name;
 
@@ -42,11 +42,11 @@ const answerAboutListeningFiles = (needs: WhatListeningNeeds): void => {
     const file = NameSchema.parse(name);
     const server = needs.where();
 
-    if (server === '') {
+    if (server === "") {
       return {
         bytes: 0,
         isComplete: false,
-        failure: t('common.noValenceHasBeenChosenYet'),
+        failure: t("common.noValenceHasBeenChosenYet"),
       } satisfies Outcome;
     }
 

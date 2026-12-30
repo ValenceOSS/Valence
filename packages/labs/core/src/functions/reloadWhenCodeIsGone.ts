@@ -1,4 +1,4 @@
-import { reloadOnceForNewCode } from '@ValenceLabs/core/functions/reloadOnceForNewCode';
+import { reloadOnceForNewCode } from "@ValenceLabs/core/functions/reloadOnceForNewCode";
 
 /**
  * Reloads a page whose code was replaced by a new release while it was open, once, when part of the
@@ -10,11 +10,11 @@ import { reloadOnceForNewCode } from '@ValenceLabs/core/functions/reloadOnceForN
  */
 const reloadWhenCodeIsGone = (
   target: Parameters<typeof reloadOnceForNewCode>[0] & {
-    addEventListener: (type: 'vite:preloadError', listener: (event: Event) => void) => void;
+    addEventListener: (type: "vite:preloadError", listener: (event: Event) => void) => void;
   },
   now: () => number = Date.now,
 ): void => {
-  target.addEventListener('vite:preloadError', (event) => {
+  target.addEventListener("vite:preloadError", (event) => {
     if (reloadOnceForNewCode(target, now)) {
       event.preventDefault();
     }

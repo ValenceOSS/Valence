@@ -1,7 +1,7 @@
-import type { MusicNowPlaying } from '@ValenceContracts/schemas/MusicRemote';
-import type { NowListening, NowReading } from '@ValenceContracts/schemas/BookRemote';
-import type { PresenceEntry } from '@ValenceServer/presence/PresenceService';
-import type { Activity } from './Activity';
+import type { MusicNowPlaying } from "@ValenceContracts/schemas/MusicRemote";
+import type { NowListening, NowReading } from "@ValenceContracts/schemas/BookRemote";
+import type { PresenceEntry } from "@ValenceServer/presence/PresenceService";
+import type { Activity } from "./Activity";
 
 type DeviceReaders = {
   musicOn: (clientId: string) => MusicNowPlaying | null;
@@ -30,7 +30,7 @@ const activityOf = (entry: PresenceEntry, readers: DeviceReaders): Activity | nu
   if (playback !== null) {
     return {
       clientId,
-      kind: 'video',
+      kind: "video",
       itemId: playback.mediaId,
       isPlaying: playback.isPlaying,
       transcoderSessionId: playback.transcoderSessionId,
@@ -42,7 +42,7 @@ const activityOf = (entry: PresenceEntry, readers: DeviceReaders): Activity | nu
   if (song !== null) {
     return {
       clientId,
-      kind: 'music',
+      kind: "music",
       itemId: song.trackId,
       isPlaying: song.isPlaying,
       transcoderSessionId: null,
@@ -54,7 +54,7 @@ const activityOf = (entry: PresenceEntry, readers: DeviceReaders): Activity | nu
   if (listening !== null) {
     return {
       clientId,
-      kind: 'books',
+      kind: "books",
       itemId: listening.chapterId,
       isPlaying: listening.isPlaying,
       transcoderSessionId: null,
@@ -64,7 +64,7 @@ const activityOf = (entry: PresenceEntry, readers: DeviceReaders): Activity | nu
   const episode = entry.profileId === null ? null : (readers.episodeOf?.(entry.profileId) ?? null);
 
   if (episode !== null) {
-    return { clientId, kind: 'music', itemId: episode, isPlaying: true, transcoderSessionId: null };
+    return { clientId, kind: "music", itemId: episode, isPlaying: true, transcoderSessionId: null };
   }
 
   const reading = readers.readingOn(clientId);
@@ -74,7 +74,7 @@ const activityOf = (entry: PresenceEntry, readers: DeviceReaders): Activity | nu
     ? null
     : {
         clientId,
-        kind: 'reading',
+        kind: "reading",
         itemId: reading.bookId,
         isPlaying: true,
         transcoderSessionId: null,

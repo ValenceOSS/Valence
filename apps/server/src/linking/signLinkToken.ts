@@ -1,8 +1,8 @@
-import { randomUUID } from 'node:crypto';
-import { importJWK, SignJWT } from 'jose';
-import { LINK_TOKEN_SECONDS } from './LINK_TOKEN_SECONDS';
-import { boundRouteOf } from './boundRouteOf';
-import type { LinkTokenPerson } from './LinkTokenPerson';
+import { randomUUID } from "node:crypto";
+import { importJWK, SignJWT } from "jose";
+import { LINK_TOKEN_SECONDS } from "./LINK_TOKEN_SECONDS";
+import { boundRouteOf } from "./boundRouteOf";
+import type { LinkTokenPerson } from "./LinkTokenPerson";
 
 type LinkTokenClaims = {
   from: string;
@@ -34,7 +34,7 @@ const signLinkToken = async ({
       ? {}
       : { htm: asking.method.toUpperCase(), htu: boundRouteOf(asking.route) }),
   })
-    .setProtectedHeader({ alg: 'EdDSA' })
+    .setProtectedHeader({ alg: "EdDSA" })
     .setIssuer(from)
     .setAudience(to)
     .setIssuedAt()
@@ -42,7 +42,7 @@ const signLinkToken = async ({
     .setJti(randomUUID());
 
   return (person === undefined ? signing : signing.setSubject(person.pseudonym)).sign(
-    await importJWK(JSON.parse(privateKey), 'EdDSA'),
+    await importJWK(JSON.parse(privateKey), "EdDSA"),
   );
 };
 

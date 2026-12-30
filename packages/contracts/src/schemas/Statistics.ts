@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { PLAYBACK_MODES } from '@ValenceContracts/functions/describePlaybackMode';
-import { ReasonCodeSchema } from './PlaybackPlan';
+import { z } from "zod";
+import { PLAYBACK_MODES } from "@ValenceContracts/functions/describePlaybackMode";
+import { ReasonCodeSchema } from "./PlaybackPlan";
 
-const STATISTICS_RANGES = ['week', 'month', 'quarter', 'year'] as const;
+const STATISTICS_RANGES = ["week", "month", "quarter", "year"] as const;
 
 const StatisticsRangeSchema = z.enum(STATISTICS_RANGES);
 

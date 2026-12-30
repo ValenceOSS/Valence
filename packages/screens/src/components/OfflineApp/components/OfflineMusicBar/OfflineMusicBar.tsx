@@ -1,7 +1,7 @@
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import { MusicMiniPlayer } from '@ValenceScreens/components/MusicMiniPlayer/MusicMiniPlayer';
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { useWhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
+import { MusicMiniPlayer } from "@ValenceScreens/components/MusicMiniPlayer/MusicMiniPlayer";
 
 /**
  * The song playing from what this device keeps, while there is no server: a way to pause it, carry
@@ -33,6 +33,6 @@ const OfflineMusicBar = () => {
   );
 };
 
-OfflineMusicBar.displayName = 'OfflineMusicBar';
+OfflineMusicBar.displayName = "OfflineMusicBar";
 
 export { OfflineMusicBar };

@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react';
-import { isTheDesktopClient, nowWatching } from '@ValenceScreens/desktop/theDesktopShell';
-import { theTracksArtworkUrl } from '@ValenceScreens/music/theTracksArtworkUrl';
-import { theListeningStatus } from '@ValenceScreens/playback/theListeningStatus';
-import { theIdleStatus } from '@ValenceScreens/playback/theIdleStatus';
-import { mayShowOnDiscord } from '@ValenceScreens/playback/mayShowOnDiscord';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import type { WhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
+import { useEffect, useRef } from "react";
+import { isTheDesktopClient, nowWatching } from "@ValenceScreens/desktop/theDesktopShell";
+import { theTracksArtworkUrl } from "@ValenceScreens/music/theTracksArtworkUrl";
+import { theListeningStatus } from "@ValenceScreens/playback/theListeningStatus";
+import { theIdleStatus } from "@ValenceScreens/playback/theIdleStatus";
+import { mayShowOnDiscord } from "@ValenceScreens/playback/mayShowOnDiscord";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import type { WhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
+import type { DiscordPresence } from "@ValenceContracts/schemas/DiscordPresence";
 
 const REFRESHED_EVERY = 15;
 
@@ -41,9 +41,9 @@ const useDiscordMusicPresence = ({
   party = null,
 }: DiscordMusicPresence): void => {
   const trackId = playing?.trackId ?? null;
-  const title = playing?.title ?? '';
+  const title = playing?.title ?? "";
   const artistNames = playing?.artists.map((artist) => artist.name) ?? [];
-  const artistsKey = artistNames.join(', ');
+  const artistsKey = artistNames.join(", ");
   const durationSeconds = playing?.durationSeconds ?? 0;
   const isPlaying = playing?.isPlaying ?? false;
   const positionSeconds = playing?.positionSeconds ?? 0;
@@ -53,7 +53,7 @@ const useDiscordMusicPresence = ({
     isAllowed &&
     isTheDesktopClient() &&
     playing !== null &&
-    mayShowOnDiscord({ kind: 'track', isPlaying }, settings);
+    mayShowOnDiscord({ kind: "track", isPlaying }, settings);
   const position = useRef(positionSeconds);
   const artists = useRef(artistNames);
   const refresh = Math.round(positionSeconds / REFRESHED_EVERY);

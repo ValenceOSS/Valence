@@ -1,11 +1,11 @@
 import {
   DEFAULT_SETUP_LINK_LIFETIME,
   IssuedSetupLinkSchema,
-} from '@ValenceContracts/schemas/SetupLink';
-import type { IssuedSetupLink, SetupLinkLifetime } from '@ValenceContracts/schemas/SetupLink';
-import { setupTokenOf } from '@ValenceContracts/functions/setupTokenOf';
-import { sendToServer } from './sendToServer';
-import type { Answer } from './sendToServer';
+} from "@ValenceContracts/schemas/SetupLink";
+import type { IssuedSetupLink, SetupLinkLifetime } from "@ValenceContracts/schemas/SetupLink";
+import { setupTokenOf } from "@ValenceContracts/functions/setupTokenOf";
+import { sendToServer } from "./sendToServer";
+import type { Answer } from "./sendToServer";
 
 /**
  * Emails an account its setup link: the one on screen, when there is one, or else a new one made
@@ -19,18 +19,18 @@ const emailSetupLink = (
   userId: string,
   link: { held: IssuedSetupLink } | { lifetimeDays: SetupLinkLifetime },
 ): Promise<Answer<IssuedSetupLink>> => {
-  const token = 'held' in link ? setupTokenOf(link.held.url) : null;
+  const token = "held" in link ? setupTokenOf(link.held.url) : null;
 
   return sendToServer(
     `/api/admin/accounts/${encodeURIComponent(userId)}/setup-link/email`,
     {
-      method: 'POST',
+      method: "POST",
       body:
         token !== null
           ? { token }
           : {
               lifetimeDays:
-                'lifetimeDays' in link ? link.lifetimeDays : DEFAULT_SETUP_LINK_LIFETIME,
+                "lifetimeDays" in link ? link.lifetimeDays : DEFAULT_SETUP_LINK_LIFETIME,
             },
     },
     IssuedSetupLinkSchema,

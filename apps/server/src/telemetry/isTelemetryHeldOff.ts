@@ -1,6 +1,6 @@
-const SAYS_OFF = new Set(['off', 'false', '0', 'no', 'disabled']);
+const SAYS_OFF = new Set(["off", "false", "0", "no", "disabled"]);
 
-const SAYS_ON = new Set(['1', 'true', 'yes', 'on']);
+const SAYS_ON = new Set(["1", "true", "yes", "on"]);
 
 type TelemetryEnvironment = {
   VALENCE_TELEMETRY: string;
@@ -26,7 +26,7 @@ const isTelemetryHeldOff = ({
   return (
     SAYS_OFF.has(says) ||
     SAYS_ON.has(DO_NOT_TRACK.trim().toLowerCase()) ||
-    (NODE_ENV !== 'production' && !SAYS_ON.has(says))
+    (NODE_ENV !== "production" && !SAYS_ON.has(says))
   );
 };
 

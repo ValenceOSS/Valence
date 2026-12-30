@@ -1,24 +1,24 @@
-import { flattenMarks } from '@ValenceCore/functions/flattenMarks';
-import { isWebAddress } from '@ValenceCore/functions/isWebAddress';
-import { readMarks } from '@ValenceCore/functions/readMarks';
-import type { Mark, MarkRun, MarkStyle } from '@ValenceCore/functions/readMarks.types';
+import { flattenMarks } from "@ValenceCore/functions/flattenMarks";
+import { isWebAddress } from "@ValenceCore/functions/isWebAddress";
+import { readMarks } from "@ValenceCore/functions/readMarks";
+import type { Mark, MarkRun, MarkStyle } from "@ValenceCore/functions/readMarks.types";
 
-type Paired = 'bold' | 'underline' | 'strike' | 'spoiler';
+type Paired = "bold" | "underline" | "strike" | "spoiler";
 
-type Wrapping = 'link' | MarkStyle;
+type Wrapping = "link" | MarkStyle;
 
 const PAIRS: Readonly<Record<Paired, string>> = {
-  bold: '**',
-  underline: '__',
-  strike: '~~',
-  spoiler: '||',
+  bold: "**",
+  underline: "__",
+  strike: "~~",
+  spoiler: "||",
 };
 
 const ORDERS: readonly (readonly Wrapping[])[] = [
-  ['link', 'bold', 'underline', 'strike', 'spoiler', 'italic', 'code'],
-  ['link', 'italic', 'bold', 'underline', 'strike', 'spoiler', 'code'],
-  ['link', 'spoiler', 'strike', 'underline', 'bold', 'italic', 'code'],
-  ['link', 'italic', 'spoiler', 'strike', 'underline', 'bold', 'code'],
+  ["link", "bold", "underline", "strike", "spoiler", "italic", "code"],
+  ["link", "italic", "bold", "underline", "strike", "spoiler", "code"],
+  ["link", "spoiler", "strike", "underline", "bold", "italic", "code"],
+  ["link", "italic", "spoiler", "strike", "underline", "bold", "code"],
 ];
 
 const ADDRESS = /https?:\/\/[^\s<]*[^\s<.,:;"')\]!?]/gu;
@@ -27,7 +27,7 @@ const ESCAPABLE = /[\\*_~|`[\]]/gu;
 
 const WORDISH = /[\p{L}\p{N}_]/u;
 
-const TICK = '`';
+const TICK = "`";
 
 /**
  * Whether a run wears a style.
@@ -63,7 +63,7 @@ const writeText = (text: string, isInLink: boolean): string => {
     return text.replace(ESCAPABLE, (mark) => `\\${mark}`);
   }
 
-  let written = '';
+  let written = "";
   let from = 0;
 
   for (const found of text.matchAll(ADDRESS)) {
@@ -86,17 +86,17 @@ const writeText = (text: string, isInLink: boolean): string => {
  */
 const tidy = (runs: readonly MarkRun[]): MarkRun[] => {
   const linked = runs
-    .filter((run) => run.text !== '')
+    .filter((run) => run.text !== "")
     .flatMap((run): MarkRun[] => {
       const href =
-        run.href?.replace(/\s/gu, (space) => encodeURIComponent(space)).replaceAll(')', '%29') ??
+        run.href?.replace(/\s/gu, (space) => encodeURIComponent(space)).replaceAll(")", "%29") ??
         null;
       const kept = {
-        ...(run.text.includes(TICK) ? without(run, 'code') : run),
+        ...(run.text.includes(TICK) ? without(run, "code") : run),
         href: href !== null && isWebAddress(href) ? href : null,
       };
 
-      if (kept.href !== null || wears(kept, 'code')) {
+      if (kept.href !== null || wears(kept, "code")) {
         return [kept];
       }
 
@@ -112,25 +112,25 @@ const tidy = (runs: readonly MarkRun[]): MarkRun[] => {
       }
 
       return [...pieces, { ...kept, text: kept.text.slice(from) }].filter(
-        (piece) => piece.text !== '',
+        (piece) => piece.text !== "",
       );
     });
 
   return linked.flatMap((run): MarkRun[] => {
-    if (!wears(run, 'italic') || wears(run, 'code')) {
+    if (!wears(run, "italic") || wears(run, "code")) {
       return [run];
     }
 
-    const leading = /^\s*/u.exec(run.text)?.[0] ?? '';
+    const leading = /^\s*/u.exec(run.text)?.[0] ?? "";
     const rest = run.text.slice(leading.length);
-    const trailing = /\s*$/u.exec(rest)?.[0] ?? '';
+    const trailing = /\s*$/u.exec(rest)?.[0] ?? "";
     const middle = rest.slice(0, rest.length - trailing.length);
 
     return [
-      { ...without(run, 'italic'), text: leading },
+      { ...without(run, "italic"), text: leading },
       { ...run, text: middle },
-      { ...without(run, 'italic'), text: trailing },
-    ].filter((piece) => piece.text !== '');
+      { ...without(run, "italic"), text: trailing },
+    ].filter((piece) => piece.text !== "");
   });
 };
 
@@ -146,11 +146,11 @@ const nest = (runs: readonly MarkRun[], order: readonly Wrapping[]): Mark[] => {
   const [outer, ...inner] = order;
 
   if (outer === undefined) {
-    return runs.map((run) => ({ kind: 'text', text: run.text }));
+    return runs.map((run) => ({ kind: "text", text: run.text }));
   }
 
   const keyOf = (run: MarkRun): string | null =>
-    outer === 'link' ? run.href : wears(run, outer) ? outer : null;
+    outer === "link" ? run.href : wears(run, outer) ? outer : null;
   const stretches: MarkRun[][] = [];
 
   for (const run of runs) {
@@ -172,12 +172,12 @@ const nest = (runs: readonly MarkRun[], order: readonly Wrapping[]): Mark[] => {
       return nest(stretch, inner);
     }
 
-    if (outer === 'code') {
-      return [{ kind: 'code', text: stretch.map((run) => run.text).join('') }];
+    if (outer === "code") {
+      return [{ kind: "code", text: stretch.map((run) => run.text).join("") }];
     }
 
-    if (outer === 'link') {
-      return [{ kind: 'link', href: key, marks: nest(stretch, inner) }];
+    if (outer === "link") {
+      return [{ kind: "link", href: key, marks: nest(stretch, inner) }];
     }
 
     return [{ kind: outer, marks: nest(stretch, inner) }];
@@ -194,18 +194,18 @@ const nest = (runs: readonly MarkRun[], order: readonly Wrapping[]): Mark[] => {
  */
 const lastOf = (mark: Mark, isInLink: boolean): string => {
   switch (mark.kind) {
-    case 'text':
-      return Array.from(writeText(mark.text, isInLink)).at(-1) ?? '';
-    case 'code':
+    case "text":
+      return Array.from(writeText(mark.text, isInLink)).at(-1) ?? "";
+    case "code":
       return TICK;
-    case 'italic':
-      return '*';
-    case 'link':
-      return ')';
-    case 'bold':
-    case 'underline':
-    case 'strike':
-    case 'spoiler':
+    case "italic":
+      return "*";
+    case "link":
+      return ")";
+    case "bold":
+    case "underline":
+    case "strike":
+    case "spoiler":
       return PAIRS[mark.kind].slice(-1);
   }
 };
@@ -225,7 +225,7 @@ const write = (
   after: string,
   isInLink: boolean,
 ): string => {
-  let written = '';
+  let written = "";
   let next = after;
 
   for (let at = marks.length - 1; at >= 0; at -= 1) {
@@ -260,42 +260,42 @@ const write = (
  */
 const writeOne = (mark: Mark, before: string, after: string, isInLink: boolean): string => {
   switch (mark.kind) {
-    case 'text':
+    case "text":
       return writeText(mark.text, isInLink);
-    case 'code':
+    case "code":
       return `${TICK}${mark.text}${TICK}`;
-    case 'link': {
+    case "link": {
       const [only] = mark.marks;
       const isBare =
         mark.marks.length === 1 &&
-        only?.kind === 'text' &&
+        only?.kind === "text" &&
         only.text === mark.href &&
-        (after === '' || /\s/u.test(after)) &&
+        (after === "" || /\s/u.test(after)) &&
         Array.from(mark.href.matchAll(ADDRESS))[0]?.[0] === mark.href;
 
-      return isBare ? mark.href : `[${write(mark.marks, '[', ']', true)}](${mark.href})`;
+      return isBare ? mark.href : `[${write(mark.marks, "[", "]", true)}](${mark.href})`;
     }
-    case 'italic': {
+    case "italic": {
       const choices = [
-        ...(after === '*' ? [] : ['*']),
-        ...(WORDISH.test(before) || WORDISH.test(after) ? [] : ['_']),
+        ...(after === "*" ? [] : ["*"]),
+        ...(WORDISH.test(before) || WORDISH.test(after) ? [] : ["_"]),
       ];
 
       for (const choice of choices) {
         const written = `${choice}${write(mark.marks, choice, choice, isInLink)}${choice}`;
         const [read, ...more] = readMarks(written);
 
-        if (read?.kind === 'italic' && more.length === 0) {
+        if (read?.kind === "italic" && more.length === 0) {
           return written;
         }
       }
 
-      return `*${write(mark.marks, '*', '*', isInLink)}*`;
+      return `*${write(mark.marks, "*", "*", isInLink)}*`;
     }
-    case 'bold':
-    case 'underline':
-    case 'strike':
-    case 'spoiler': {
+    case "bold":
+    case "underline":
+    case "strike":
+    case "spoiler": {
       const pair = PAIRS[mark.kind];
 
       return `${pair}${write(mark.marks, pair.slice(-1), pair.slice(0, 1), isInLink)}${pair}`;
@@ -323,20 +323,20 @@ const writeMarks = (runs: readonly MarkRun[]): string => {
   ];
 
   for (const way of ways) {
-    const written = write(way(), '', '', false);
+    const written = write(way(), "", "", false);
 
     if (JSON.stringify(flattenMarks(readMarks(written))) === wanted) {
       return written;
     }
   }
 
-  if (tidied.some((run) => wears(run, 'italic'))) {
-    return writeMarks(tidied.map((run) => without(run, 'italic')));
+  if (tidied.some((run) => wears(run, "italic"))) {
+    return writeMarks(tidied.map((run) => without(run, "italic")));
   }
 
   return tidied.some((run) => run.styles.length > 0)
     ? writeMarks(tidied.map((run) => ({ ...run, styles: [] })))
-    : write(nest(tidied, natural), '', '', false);
+    : write(nest(tidied, natural), "", "", false);
 };
 
 export { writeMarks };

@@ -1,11 +1,11 @@
-import { eq } from 'drizzle-orm';
-import { z } from 'zod';
-import { upsert } from '@ValenceDatabase/upsert';
-import { serverSetting } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { JobPauses, JobPauseStore } from '@ValenceServer/jobs/JobPauseStore';
+import { eq } from "drizzle-orm";
+import { z } from "zod";
+import { upsert } from "@ValenceDatabase/upsert";
+import { serverSetting } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { JobPauses, JobPauseStore } from "@ValenceServer/jobs/JobPauseStore";
 
-const PAUSES_KEY = 'jobPauses';
+const PAUSES_KEY = "jobPauses";
 
 const NOTHING_PAUSED: JobPauses = { isEverythingPaused: false, jobIds: [] };
 

@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
-import { endCoverFlight, readCoverFlight, useCoverFlight } from '@ValenceScreens/music/coverFlight';
+import { useEffect } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
+import { endCoverFlight, readCoverFlight, useCoverFlight } from "@ValenceScreens/music/coverFlight";
 
 const GIVE_UP_AFTER_MS = 400;
 
@@ -32,12 +32,12 @@ const CoverFlight = () => {
       endCoverFlight(id);
     };
 
-    window.addEventListener('wheel', land, { passive: true });
-    window.addEventListener('touchmove', land, { passive: true });
+    window.addEventListener("wheel", land, { passive: true });
+    window.addEventListener("touchmove", land, { passive: true });
 
     return () => {
-      window.removeEventListener('wheel', land);
-      window.removeEventListener('touchmove', land);
+      window.removeEventListener("wheel", land);
+      window.removeEventListener("touchmove", land);
     };
   }, [id]);
 
@@ -80,6 +80,6 @@ const CoverFlight = () => {
   );
 };
 
-CoverFlight.displayName = 'CoverFlight';
+CoverFlight.displayName = "CoverFlight";
 
 export { CoverFlight };

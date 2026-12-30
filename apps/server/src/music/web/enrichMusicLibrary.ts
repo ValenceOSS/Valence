@@ -1,14 +1,14 @@
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { findAlbumCover } from './findAlbumCover';
-import { findAppleAlbumCoverUrl } from './findAppleAlbumCoverUrl';
-import { findAppleArtistPictureUrl } from './findAppleArtistPictureUrl';
-import { findDeezerArtistPictureUrl } from './findDeezerArtistPictureUrl';
-import { findFanartArtistBannerUrl } from './findFanartArtistBannerUrl';
-import { findArtistLooks } from './findArtistLooks';
-import { findLyrics } from './findLyrics';
-import type { MusicArtwork } from '@ValenceServer/music/scanMusicLibrary';
-import type { MusicWeb } from './createMusicWeb';
-import type { EnrichingStore } from './EnrichingStore';
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { findAlbumCover } from "./findAlbumCover";
+import { findAppleAlbumCoverUrl } from "./findAppleAlbumCoverUrl";
+import { findAppleArtistPictureUrl } from "./findAppleArtistPictureUrl";
+import { findDeezerArtistPictureUrl } from "./findDeezerArtistPictureUrl";
+import { findFanartArtistBannerUrl } from "./findFanartArtistBannerUrl";
+import { findArtistLooks } from "./findArtistLooks";
+import { findLyrics } from "./findLyrics";
+import type { MusicArtwork } from "@ValenceServer/music/scanMusicLibrary";
+import type { MusicWeb } from "./createMusicWeb";
+import type { EnrichingStore } from "./EnrichingStore";
 
 type EnrichOptions = {
   libraryId: string;
@@ -41,8 +41,8 @@ const matchable = (title: string): string =>
   nameKey(
     title
       .slice(0, 300)
-      .replace(/\s+/g, ' ')
-      .replace(/ ?[([].*?[)\]] ?/g, ' '),
+      .replace(/\s+/g, " ")
+      .replace(/ ?[([].*?[)\]] ?/g, " "),
   );
 
 /**
@@ -76,7 +76,7 @@ const enrichMusicLibrary = async ({
   web,
   artwork,
   audioDbKey,
-  fanartKey = '',
+  fanartKey = "",
   looksUpArtwork = true,
   isAgain = false,
   onProgress,
@@ -130,7 +130,7 @@ const enrichMusicLibrary = async ({
     const failedBefore = failures();
     const cover =
       (await fromTheWeb(findAppleAlbumCoverUrl(web, album))) ?? (await findAlbumCover(web, album));
-    const kept = cover === null ? null : await artwork.keep('album', album.id, { bytes: cover });
+    const kept = cover === null ? null : await artwork.keep("album", album.id, { bytes: cover });
 
     if (kept !== null) {
       await store.setAlbumArtwork(album.id, kept);
@@ -163,7 +163,7 @@ const enrichMusicLibrary = async ({
           fromLooks);
 
     if (picture !== null) {
-      const kept = await artwork.keep('artist', artist.id, { bytes: picture.bytes });
+      const kept = await artwork.keep("artist", artist.id, { bytes: picture.bytes });
 
       if (kept !== null) {
         await store.setArtistImage(artist.id, kept, picture.address);
@@ -189,7 +189,7 @@ const enrichMusicLibrary = async ({
           (await fromTheWeb(findFanartArtistBannerUrl(web, fanartKey, looks.musicbrainzId))));
 
     if (banner !== null) {
-      const kept = await artwork.keep('banner', artist.id, { bytes: banner });
+      const kept = await artwork.keep("banner", artist.id, { bytes: banner });
 
       if (kept !== null) {
         await store.setArtistBanner(artist.id, kept);

@@ -1,31 +1,31 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { ChevronDown, ListVideo } from '@keyline-icons/react';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { ChevronDown, ListVideo } from "@keyline-icons/react";
 import {
   CircleCheck as CircleCheckFilled,
   ListVideo as ListVideoFilled,
-} from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { describeLength } from '@ValenceClient/books/describeLength';
-import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { Equaliser } from '@ValenceScreens/components/Equaliser/Equaliser';
-import { PLAYER_MENU_OFFSET } from '@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET';
-import { gatherSeasons } from './gatherSeasons';
-import type { EpisodeMenuProps } from './EpisodeMenu.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { describeLength } from "@ValenceClient/books/describeLength";
+import { nameSeason } from "@ValenceClient/library/nameSeason";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import { Equaliser } from "@ValenceScreens/components/Equaliser/Equaliser";
+import { PLAYER_MENU_OFFSET } from "@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET";
+import { gatherSeasons } from "./gatherSeasons";
+import type { EpisodeMenuProps } from "./EpisodeMenu.types";
+import { t } from "@ValenceI18n/t";
 
-const NO_SEASON = 'none';
+const NO_SEASON = "none";
 
 /**
  * Names a season for the switcher, falling back to a neutral name for anything the scanner could
@@ -35,7 +35,7 @@ const NO_SEASON = 'none';
  * @returns What to call it.
  */
 const headingOf = (seasonNumber: number | null): string =>
-  seasonNumber === null ? t('common.episodes') : nameSeason(seasonNumber);
+  seasonNumber === null ? t("common.episodes") : nameSeason(seasonNumber);
 
 /**
  * Offers every episode of the programme without leaving the player, one season at a time, laid
@@ -79,7 +79,7 @@ const EpisodeMenu = ({
 
   useEffect(() => {
     if (isOpen) {
-      playingRef.current?.scrollIntoView({ block: 'nearest' });
+      playingRef.current?.scrollIntoView({ block: "nearest" });
     }
   }, [isOpen]);
 
@@ -102,8 +102,8 @@ const EpisodeMenu = ({
 
   return (
     <Popover
-      label={t('common.episodes')}
-      title={playing?.seriesTitle ?? t('common.episodes')}
+      label={t("common.episodes")}
+      title={playing?.seriesTitle ?? t("common.episodes")}
       open={isOpen}
       onOpenChange={show}
       side="top"
@@ -117,7 +117,7 @@ const EpisodeMenu = ({
               <Button
                 variant="ghost"
                 size="sm"
-                aria-label={t('screens.seasonChooser.seasons')}
+                aria-label={t("screens.seasonChooser.seasons")}
                 tooltip={false}
               >
                 {headingOf(season?.seasonNumber ?? null)}
@@ -148,7 +148,7 @@ const EpisodeMenu = ({
           size="lg"
           shape="pill"
           icon={isOpen ? ListVideoFilled : ListVideo}
-          label={t('common.episodes')}
+          label={t("common.episodes")}
           pressed={isOpen}
           disabled={isDisabled}
         />
@@ -181,7 +181,7 @@ const EpisodeMenu = ({
                 <Button
                   variant="ghost"
                   tooltip={false}
-                  aria-current={isOn ? 'true' : undefined}
+                  aria-current={isOn ? "true" : undefined}
                   pressed={isOn}
                   onClick={() => {
                     show(false);
@@ -192,7 +192,7 @@ const EpisodeMenu = ({
                   <span className="relative block aspect-video w-22 shrink-0 overflow-hidden rounded-md bg-void">
                     {episode.hasBackdrop === true ? (
                       <img
-                        src={artworkUrl(episode.id, 'backdrop', { size: 'small' })}
+                        src={artworkUrl(episode.id, "backdrop", { size: "small" })}
                         alt=""
                         loading="lazy"
                         className="size-full object-cover"
@@ -202,12 +202,12 @@ const EpisodeMenu = ({
 
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span
-                      className={cn('truncate text-sm', isOn ? 'font-semibold' : 'font-medium')}
+                      className={cn("truncate text-sm", isOn ? "font-semibold" : "font-medium")}
                     >
                       {episode.title}
                     </span>
 
-                    {overview === null || overview === '' ? null : (
+                    {overview === null || overview === "" ? null : (
                       <span className="line-clamp-2 text-xs leading-snug font-normal text-muted">
                         {overview}
                       </span>
@@ -216,14 +216,14 @@ const EpisodeMenu = ({
                     <span className="flex items-center gap-1.5 truncate text-xs font-normal text-muted tabular-nums">
                       {isOn ? (
                         <Equaliser
-                          label={t('common.nowPlaying')}
+                          label={t("common.nowPlaying")}
                           isMoving={isPlaying}
                           className="text-text"
                         />
                       ) : null}
                       {number === null
                         ? null
-                        : t('screens.showDialog.missingRow.episodeEpisodeNumber', {
+                        : t("screens.showDialog.missingRow.episodeEpisodeNumber", {
                             episodeNumber: number,
                           })}
                     </span>
@@ -239,7 +239,7 @@ const EpisodeMenu = ({
                         of={CircleCheckFilled}
                         size={16}
                         tone="success"
-                        label={t('common.watched')}
+                        label={t("common.watched")}
                       />
                     ) : (
                       describeLength(episode.durationSeconds)
@@ -255,6 +255,6 @@ const EpisodeMenu = ({
   );
 };
 
-EpisodeMenu.displayName = 'EpisodeMenu';
+EpisodeMenu.displayName = "EpisodeMenu";
 
 export { EpisodeMenu };

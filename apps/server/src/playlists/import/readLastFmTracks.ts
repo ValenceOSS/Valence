@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { ImportedList } from './ImportedSong';
-import { secondsOf } from './secondsOf';
-import { seconds } from './seconds';
+import { z } from "zod";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { ImportedList } from "./ImportedSong";
+import { secondsOf } from "./secondsOf";
+import { seconds } from "./seconds";
 
 const MOST_LOVED = 1000;
 
@@ -35,22 +35,22 @@ const readLastFmTracks = async (
   web: MusicWeb,
   key: string,
   user: string,
-  list: 'loved' | 'top',
+  list: "loved" | "top",
 ): Promise<ImportedList | null> => {
   const answer = await web.json(
     `https://ws.audioscrobbler.com/2.0/?${new URLSearchParams({
-      method: list === 'loved' ? 'user.getlovedtracks' : 'user.gettoptracks',
+      method: list === "loved" ? "user.getlovedtracks" : "user.gettoptracks",
       user,
       api_key: key,
-      format: 'json',
-      period: 'overall',
-      limit: (list === 'loved' ? MOST_LOVED : MOST_TOP).toString(),
+      format: "json",
+      period: "overall",
+      limit: (list === "loved" ? MOST_LOVED : MOST_TOP).toString(),
     }).toString()}`,
   );
   const loved = LovedSchema.safeParse(answer);
   const top = TopSchema.safeParse(answer);
   const tracks =
-    list === 'loved'
+    list === "loved"
       ? loved.success
         ? loved.data.lovedtracks.track
         : null
@@ -70,7 +70,7 @@ const readLastFmTracks = async (
                   title: one.name,
                   artist: one.artist.name,
                   album: null,
-                  ...seconds(secondsOf(Number.parseFloat(String(one.duration ?? '')))),
+                  ...seconds(secondsOf(Number.parseFloat(String(one.duration ?? "")))),
                 },
               ],
         ),

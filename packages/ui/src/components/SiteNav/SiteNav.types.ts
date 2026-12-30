@@ -1,8 +1,8 @@
-import type { ComponentType, ReactNode } from 'react';
-import type { ValenceSite } from '@ValenceCore/project/ValenceSite';
-import type { StringKey } from '@ValenceI18n/StringKey';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
-import type { InSiteLinkProps } from '@ValenceUI/SiteFooter.types';
+import type { ComponentType, ReactNode } from "react";
+import type { ValenceSite } from "@ValenceCore/project/ValenceSite";
+import type { StringKey } from "@ValenceI18n/StringKey";
+import type { IconGlyph } from "@ValenceUI/Icon.types";
+import type { InSiteLinkProps } from "@ValenceUI/SiteFooter.types";
 
 type NavTarget = { site: ValenceSite; path: string } | { href: string };
 

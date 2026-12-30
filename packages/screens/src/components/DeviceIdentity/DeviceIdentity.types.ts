@@ -1,8 +1,8 @@
-import type { ReadDevice } from '@ValenceContracts/schemas/SignedInDevice';
+import type { ReadDevice } from "@ValenceContracts/schemas/SignedInDevice";
 
 type DeviceIdentityProps = {
   device: ReadDevice;
-  size?: 'sm' | 'md';
+  size?: "sm" | "md";
   hasMark?: boolean;
 };
 

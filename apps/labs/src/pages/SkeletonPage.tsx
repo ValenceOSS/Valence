@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
+import { useEffect, useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
 
 const FILMS = [
-  { title: 'Dune: Part Two', year: '2024', tint: 'linear-gradient(160deg,#c98a4b,#3b2414)' },
-  { title: 'Arrival', year: '2016', tint: 'linear-gradient(160deg,#8fa3b5,#1d2733)' },
-  { title: 'Blade Runner 2049', year: '2017', tint: 'linear-gradient(160deg,#e07b39,#2a1430)' },
-  { title: 'The Prestige', year: '2006', tint: 'linear-gradient(160deg,#9b8c6f,#1f1b14)' },
+  { title: "Dune: Part Two", year: "2024", tint: "linear-gradient(160deg,#c98a4b,#3b2414)" },
+  { title: "Arrival", year: "2016", tint: "linear-gradient(160deg,#8fa3b5,#1d2733)" },
+  { title: "Blade Runner 2049", year: "2017", tint: "linear-gradient(160deg,#e07b39,#2a1430)" },
+  { title: "The Prestige", year: "2006", tint: "linear-gradient(160deg,#9b8c6f,#1f1b14)" },
 ];
 
 const SkeletonPage = () => {
@@ -46,7 +46,7 @@ const SkeletonPage = () => {
                   <Skeleton
                     shape="soft"
                     className="sk-cover"
-                    label={film === FILMS[0] ? 'Loading recently added' : undefined}
+                    label={film === FILMS[0] ? "Loading recently added" : undefined}
                   />
                 )}
                 {ready ? (
@@ -91,6 +91,6 @@ const SkeletonPage = () => {
     </Section>
   );
 };
-SkeletonPage.displayName = 'SkeletonPage';
+SkeletonPage.displayName = "SkeletonPage";
 
 export { SkeletonPage };

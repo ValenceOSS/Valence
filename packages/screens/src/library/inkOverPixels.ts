@@ -1,6 +1,6 @@
 type InkRegion = { x: number; y: number; width: number; height: number };
 
-type Ink = 'light' | 'dark';
+type Ink = "light" | "dark";
 
 const BRIGHT = 0.6;
 
@@ -34,7 +34,7 @@ const inkOverPixels = (pixels: ArrayLike<number>, size: number, region: InkRegio
     }
   }
 
-  return count > 0 && sum / count > BRIGHT ? 'dark' : 'light';
+  return count > 0 && sum / count > BRIGHT ? "dark" : "light";
 };
 
 export type { Ink, InkRegion };

@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- the names of playback modes, which the sessions page shows as they are */
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
 
-const PLAYBACK_MODES = ['DirectPlay', 'Remux', 'DirectStream', 'Transcode'] as const;
+const PLAYBACK_MODES = ["DirectPlay", "Remux", "DirectStream", "Transcode"] as const;
 
 type PlaybackMode = (typeof PLAYBACK_MODES)[number];
 
@@ -15,19 +15,19 @@ type PlaybackMode = (typeof PLAYBACK_MODES)[number];
  * @returns The mode to show, from the most expensive case that applies.
  */
 const describePlaybackMode = (plan: PlaybackPlan): PlaybackMode => {
-  if (plan.video.kind === 'transcode' || plan.subtitles.kind === 'burnIn') {
-    return 'Transcode';
+  if (plan.video.kind === "transcode" || plan.subtitles.kind === "burnIn") {
+    return "Transcode";
   }
 
-  if (plan.audio.kind === 'transcode') {
-    return 'DirectStream';
+  if (plan.audio.kind === "transcode") {
+    return "DirectStream";
   }
 
-  if (plan.container.kind === 'remux') {
-    return 'Remux';
+  if (plan.container.kind === "remux") {
+    return "Remux";
   }
 
-  return 'DirectPlay';
+  return "DirectPlay";
 };
 
 export type { PlaybackMode };

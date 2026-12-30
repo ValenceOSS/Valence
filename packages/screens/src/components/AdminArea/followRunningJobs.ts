@@ -1,5 +1,5 @@
-import { watchJobs } from '@ValenceClient/admin/fetchAdmin';
-import { resumeRunning } from '@ValenceScreens/components/AdminArea/scanCoordinator';
+import { watchJobs } from "@ValenceClient/admin/fetchAdmin";
+import { resumeRunning } from "@ValenceScreens/components/AdminArea/scanCoordinator";
 
 /**
  * Keeps the page showing every job the server is running, including ones nobody on this page asked
@@ -12,7 +12,7 @@ const followRunningJobs = (): (() => void) => {
   void resumeRunning();
 
   return watchJobs((event) => {
-    if (event.event === 'started') {
+    if (event.event === "started") {
       void resumeRunning();
     }
   });

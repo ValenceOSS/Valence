@@ -1,11 +1,11 @@
-import '@testing-library/jest-dom/vitest';
-import { configure } from '@testing-library/react';
-import { afterEach } from 'vitest';
-import { tidyAfterATest } from './src/testing/tidyAfterATest';
-import '@valence/ui/src/testing/stubTheLight';
-import '@valence/ui/src/testing/stubMediaElements';
-import '@valence/ui/src/testing/stubLayout';
-import { MotionGlobalConfig } from 'motion/react';
+import "@testing-library/jest-dom/vitest";
+import { configure } from "@testing-library/react";
+import { afterEach } from "vitest";
+import { tidyAfterATest } from "./src/testing/tidyAfterATest";
+import "@valence/ui/src/testing/stubTheLight";
+import "@valence/ui/src/testing/stubMediaElements";
+import "@valence/ui/src/testing/stubLayout";
+import { MotionGlobalConfig } from "motion/react";
 
 class LayoutlessResizeObserver implements ResizeObserver {
   observe(): void {
@@ -21,26 +21,26 @@ class LayoutlessResizeObserver implements ResizeObserver {
   }
 }
 
-if (!('ResizeObserver' in globalThis)) {
+if (!("ResizeObserver" in globalThis)) {
   globalThis.ResizeObserver = LayoutlessResizeObserver;
 }
 
-if (!('getAnimations' in Element.prototype)) {
-  Object.defineProperty(Element.prototype, 'getAnimations', {
+if (!("getAnimations" in Element.prototype)) {
+  Object.defineProperty(Element.prototype, "getAnimations", {
     configurable: true,
     writable: true,
     value: () => [],
   });
 }
 
-if (!('scrollIntoView' in Element.prototype)) {
+if (!("scrollIntoView" in Element.prototype)) {
   Element.prototype.scrollIntoView = (): void => undefined;
 }
 
 class UnwatchedIntersectionObserver implements IntersectionObserver {
   root: Element | Document | null = null;
 
-  rootMargin = '';
+  rootMargin = "";
 
   thresholds: ReadonlyArray<number> = [];
 
@@ -61,7 +61,7 @@ class UnwatchedIntersectionObserver implements IntersectionObserver {
   }
 }
 
-if (!('IntersectionObserver' in globalThis)) {
+if (!("IntersectionObserver" in globalThis)) {
   globalThis.IntersectionObserver = UnwatchedIntersectionObserver;
 }
 

@@ -1,4 +1,4 @@
-import type { CustomWebhookHeader } from '@ValenceContracts/schemas/Webhook';
+import type { CustomWebhookHeader } from "@ValenceContracts/schemas/Webhook";
 
 type CustomHeadersCardProps = {
   saved: readonly CustomWebhookHeader[];

@@ -1,5 +1,5 @@
-import type { Account } from '@ValenceContracts/schemas/Account';
-import type { IssuedSetupLink } from '@ValenceContracts/schemas/SetupLink';
+import type { Account } from "@ValenceContracts/schemas/Account";
+import type { IssuedSetupLink } from "@ValenceContracts/schemas/SetupLink";
 
 type SetupLinkSectionProps = {
   account: Account;

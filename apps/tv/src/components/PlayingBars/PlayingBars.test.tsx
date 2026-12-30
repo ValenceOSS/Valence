@@ -1,9 +1,9 @@
-import { act, render } from '@testing-library/react-native';
-import { PlayingBars } from '@ValenceTv/components/PlayingBars/PlayingBars';
+import { act, render } from "@testing-library/react-native";
+import { PlayingBars } from "@ValenceTv/components/PlayingBars/PlayingBars";
 
 const mockListeners = new Set<(frames: readonly number[]) => void>();
 
-jest.mock('@ValenceTv/music/listenToTheSound', () => ({
+jest.mock("@ValenceTv/music/listenToTheSound", () => ({
   listenToTheSound: (listener: (frames: readonly number[]) => void) => {
     mockListeners.add(listener);
 
@@ -16,27 +16,27 @@ jest.mock('@ValenceTv/music/listenToTheSound', () => ({
 type Drawn = Awaited<ReturnType<typeof render>>;
 
 const barsOf = (drawn: Drawn) =>
-  drawn.root?.children.flatMap((bar) => (typeof bar === 'string' ? [] : [bar])) ?? [];
+  drawn.root?.children.flatMap((bar) => (typeof bar === "string" ? [] : [bar])) ?? [];
 
 const aHum = (): number[] =>
   Array.from({ length: 1024 }, (_, at) => Math.sin((2 * Math.PI * 3 * at) / 1024));
 
-describe('PlayingBars', () => {
+describe("PlayingBars", () => {
   beforeEach(() => {
     mockListeners.clear();
   });
 
-  it('stands four bars together at the size it is given', async () => {
+  it("stands four bars together at the size it is given", async () => {
     const drawn = await render(<PlayingBars isPlaying={false} colour="#ffffff" size={28} />);
 
     expect(barsOf(drawn)).toHaveLength(4);
     expect(drawn.root).toHaveStyle({ width: 28, height: 28 });
     barsOf(drawn).forEach((bar) => {
-      expect(bar).toHaveStyle({ backgroundColor: '#ffffff', width: 4 });
+      expect(bar).toHaveStyle({ backgroundColor: "#ffffff", width: 4 });
     });
   });
 
-  it('listens to the music only while it plays', async () => {
+  it("listens to the music only while it plays", async () => {
     const drawn = await render(<PlayingBars isPlaying={false} colour="#ffffff" />);
 
     expect(mockListeners.size).toBe(0);
@@ -50,7 +50,7 @@ describe('PlayingBars', () => {
     expect(mockListeners.size).toBe(0);
   });
 
-  it('stops listening once it is gone', async () => {
+  it("stops listening once it is gone", async () => {
     const drawn = await render(<PlayingBars isPlaying colour="#ffffff" />);
 
     await drawn.unmount();
@@ -58,7 +58,7 @@ describe('PlayingBars', () => {
     expect(mockListeners.size).toBe(0);
   });
 
-  it('rises with the music it hears', async () => {
+  it("rises with the music it hears", async () => {
     const drawn = await render(<PlayingBars isPlaying colour="#ffffff" />);
 
     expect(barsOf(drawn)[0]).toHaveStyle({ transform: [{ scaleY: 0.3 }] });

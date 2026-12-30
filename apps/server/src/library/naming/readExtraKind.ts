@@ -1,30 +1,30 @@
-import { EXTRA_FOLDERS } from './EXTRA_FOLDERS';
-import type { ExtraKind } from '@ValenceContracts/schemas/Library';
+import { EXTRA_FOLDERS } from "./EXTRA_FOLDERS";
+import type { ExtraKind } from "@ValenceContracts/schemas/Library";
 
 const BY_NAME = new Map<string, ExtraKind>([
-  ['trailer', 'trailer'],
-  ['sample', 'sample'],
+  ["trailer", "trailer"],
+  ["sample", "sample"],
 ]);
 
 const BY_SUFFIX: readonly (readonly [string, ExtraKind])[] = [
-  ['-trailer', 'trailer'],
-  ['.trailer', 'trailer'],
-  ['_trailer', 'trailer'],
-  ['- trailer', 'trailer'],
-  ['-sample', 'sample'],
-  ['.sample', 'sample'],
-  ['_sample', 'sample'],
-  ['- sample', 'sample'],
-  ['-scene', 'scene'],
-  ['-clip', 'clip'],
-  ['-interview', 'interview'],
-  ['-behindthescenes', 'behindTheScenes'],
-  ['-deleted', 'deletedScene'],
-  ['-deletedscene', 'deletedScene'],
-  ['-featurette', 'featurette'],
-  ['-short', 'short'],
-  ['-extra', 'other'],
-  ['-other', 'other'],
+  ["-trailer", "trailer"],
+  [".trailer", "trailer"],
+  ["_trailer", "trailer"],
+  ["- trailer", "trailer"],
+  ["-sample", "sample"],
+  [".sample", "sample"],
+  ["_sample", "sample"],
+  ["- sample", "sample"],
+  ["-scene", "scene"],
+  ["-clip", "clip"],
+  ["-interview", "interview"],
+  ["-behindthescenes", "behindTheScenes"],
+  ["-deleted", "deletedScene"],
+  ["-deletedscene", "deletedScene"],
+  ["-featurette", "featurette"],
+  ["-short", "short"],
+  ["-extra", "other"],
+  ["-other", "other"],
 ];
 
 /**
@@ -38,15 +38,15 @@ const BY_SUFFIX: readonly (readonly [string, ExtraKind])[] = [
  * @returns The kind of extra, or null where it is not one.
  */
 const readExtraKind = (path: string, libraryRoot: string): ExtraKind | null => {
-  const folder = path.slice(0, Math.max(0, path.lastIndexOf('/')));
-  const folderName = folder.slice(folder.lastIndexOf('/') + 1).toLowerCase();
-  const fileName = path.slice(path.lastIndexOf('/') + 1);
+  const folder = path.slice(0, Math.max(0, path.lastIndexOf("/")));
+  const folderName = folder.slice(folder.lastIndexOf("/") + 1).toLowerCase();
+  const fileName = path.slice(path.lastIndexOf("/") + 1);
   const stem = (
-    fileName.includes('.') ? fileName.slice(0, fileName.lastIndexOf('.')) : fileName
+    fileName.includes(".") ? fileName.slice(0, fileName.lastIndexOf(".")) : fileName
   ).toLowerCase();
-  const trimmed = stem.replace(/[0-9]+$/, '');
+  const trimmed = stem.replace(/[0-9]+$/, "");
   const byFolder =
-    folder.toLowerCase() === libraryRoot.replace(/\/+$/, '').toLowerCase()
+    folder.toLowerCase() === libraryRoot.replace(/\/+$/, "").toLowerCase()
       ? undefined
       : EXTRA_FOLDERS.get(folderName);
 

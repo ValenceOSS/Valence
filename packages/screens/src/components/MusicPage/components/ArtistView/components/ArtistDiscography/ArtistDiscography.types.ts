@@ -1,4 +1,4 @@
-import type { DiscographyRelease } from '@ValenceContracts/schemas/ArtistDiscography';
+import type { DiscographyRelease } from "@ValenceContracts/schemas/ArtistDiscography";
 
 type ArtistDiscographyProps = {
   releases: readonly DiscographyRelease[];

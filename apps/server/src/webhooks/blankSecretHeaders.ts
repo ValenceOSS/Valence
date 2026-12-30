@@ -1,4 +1,4 @@
-import type { CustomWebhook } from '@ValenceContracts/schemas/Webhook';
+import type { CustomWebhook } from "@ValenceContracts/schemas/Webhook";
 
 /**
  * Hides the value of every header marked secret, so a Custom webhook's setup can be shown without
@@ -13,7 +13,7 @@ const blankSecretHeaders = (custom: CustomWebhook | null): CustomWebhook | null 
     : {
         ...custom,
         headers: custom.headers.map((header) =>
-          header.isSecret ? { ...header, value: '' } : header,
+          header.isSecret ? { ...header, value: "" } : header,
         ),
       };
 

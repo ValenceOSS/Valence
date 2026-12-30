@@ -1,4 +1,4 @@
-import type { RefObject } from 'react';
+import type { RefObject } from "react";
 
 type RowHighlightProps = {
   containerRef: RefObject<HTMLDivElement | null>;

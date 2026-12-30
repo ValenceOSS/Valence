@@ -18,21 +18,21 @@ const cleanedOf = (name: string, authors: readonly string[]): string | null => {
   let left = name;
 
   for (const author of authors) {
-    if (author.trim() !== '') {
-      left = left.split(author).join(' ');
+    if (author.trim() !== "") {
+      left = left.split(author).join(" ");
     }
   }
 
   const cleaned = left
-    .replace(COUNTED, ' ')
-    .replace(RANGE, ' ')
-    .replace(PACKING, ' ')
-    .replace(/\b\d+\b/g, ' ')
-    .replace(/[[(]\s*[\])]/g, ' ')
-    .replace(SEPARATORS, ' ')
+    .replace(COUNTED, " ")
+    .replace(RANGE, " ")
+    .replace(PACKING, " ")
+    .replace(/\b\d+\b/g, " ")
+    .replace(/[[(]\s*[\])]/g, " ")
+    .replace(SEPARATORS, " ")
     .trim();
 
-  return cleaned === '' ? null : cleaned;
+  return cleaned === "" ? null : cleaned;
 };
 
 /**
@@ -121,7 +121,7 @@ const placesInSeries = (
 const titleFromFolderName = (name: string): string =>
   name
     .split(/\s*[-–]\s*/)
-    .filter((part) => part.trim() !== '' && !NUMBERED_PART.test(part.trim()))
+    .filter((part) => part.trim() !== "" && !NUMBERED_PART.test(part.trim()))
     .at(-1)
     ?.trim() ?? name;
 

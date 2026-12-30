@@ -1,6 +1,6 @@
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import type { ChoiceProps } from './Choice.types';
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import type { ChoiceProps } from "./Choice.types";
 
 /**
  * One decision in the form, as the platform's own menu. Written once here because the dialog asks
@@ -47,6 +47,6 @@ const Choice = ({ label, options, value, onSelect, isLabelHidden = false }: Choi
   </span>
 );
 
-Choice.displayName = 'Choice';
+Choice.displayName = "Choice";
 
 export { Choice };

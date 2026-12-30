@@ -1,13 +1,13 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { MONOSPACE } from '@ValenceMobile/theme/MONOSPACE';
-import type { ABackupCodesProps } from './ABackupCodes.types';
+import { StyleSheet, Text, View } from "react-native";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { MONOSPACE } from "@ValenceMobile/theme/MONOSPACE";
+import type { ABackupCodesProps } from "./ABackupCodes.types";
 
 const styles = StyleSheet.create({
   code: { fontFamily: MONOSPACE, fontSize: 16 },
-  codes: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 12 },
-  number: { fontSize: 13, fontVariant: ['tabular-nums'], minWidth: 22 },
-  one: { alignItems: 'baseline', flexDirection: 'row', gap: 6, width: '50%' },
+  codes: { flexDirection: "row", flexWrap: "wrap", rowGap: 12 },
+  number: { fontSize: 13, fontVariant: ["tabular-nums"], minWidth: 22 },
+  one: { alignItems: "baseline", flexDirection: "row", gap: 6, width: "50%" },
 });
 
 /**
@@ -35,6 +35,6 @@ const ABackupCodes = ({ codes }: ABackupCodesProps) => {
   );
 };
 
-ABackupCodes.displayName = 'ABackupCodes';
+ABackupCodes.displayName = "ABackupCodes";
 
 export { ABackupCodes };

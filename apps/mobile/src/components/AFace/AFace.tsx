@@ -1,36 +1,36 @@
-import { useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
-import { profileAvatarUrl, profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
-import { PICTURES_SEEN } from '@ValenceMobile/platform/PICTURES_SEEN';
-import { thePictureFor } from '@ValenceMobile/components/AFace/thePictureFor';
-import { drawingToShow } from '@ValenceClient/profiles/drawingToShow';
-import { useSettledValue } from '@ValenceClient/profiles/useSettledValue';
-import { APicture } from '@ValenceMobile/components/APicture/APicture';
-import { AMovingFace } from '@ValenceMobile/components/AMovingFace/AMovingFace';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { facePaint } from '@ValenceClient/profiles/facePaint';
-import { paintStyleOf } from '@ValenceNative/pictures/paintStyleOf';
-import { LETTER_INKS } from '@ValenceNative/library/LETTER_INKS';
-import { LETTER_FACES } from '@ValenceMobile/theme/LETTER_FACES';
-import type { ViewStyle } from 'react-native';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import { placedPicture } from '@ValenceCore/pictures/placedPicture';
-import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
-import { ATonedPicture } from '@ValenceMobile/components/ATonedPicture/ATonedPicture';
-import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
-import { t } from '@ValenceI18n/t';
-import type { AFaceProps } from './AFace.types';
-import { wallFaceSide } from '@ValenceMobile/components/AFace/wallFaceSide';
-import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
-import { backdropOfAFace } from '@ValenceMobile/components/AFace/backdropOfAFace';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { AGlassRing } from '@ValenceMobile/components/AGlassRing/AGlassRing';
-import { ringAround } from '@ValenceNative/pictures/ringAround';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
-import { AFaceMarks } from '@ValenceMobile/components/AFaceMarks/AFaceMarks';
-import { ACarried } from '@ValenceMobile/components/ACarried/ACarried';
-import { faceTag } from '@ValenceMobile/carrying/faceTag';
+import { useState } from "react";
+import { Animated, StyleSheet, Text, View } from "react-native";
+import { profileAvatarUrl, profileInitial } from "@ValenceContracts/schemas/ViewerProfile";
+import { PICTURES_SEEN } from "@ValenceMobile/platform/PICTURES_SEEN";
+import { thePictureFor } from "@ValenceMobile/components/AFace/thePictureFor";
+import { drawingToShow } from "@ValenceClient/profiles/drawingToShow";
+import { useSettledValue } from "@ValenceClient/profiles/useSettledValue";
+import { APicture } from "@ValenceMobile/components/APicture/APicture";
+import { AMovingFace } from "@ValenceMobile/components/AMovingFace/AMovingFace";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { facePaint } from "@ValenceClient/profiles/facePaint";
+import { paintStyleOf } from "@ValenceNative/pictures/paintStyleOf";
+import { LETTER_INKS } from "@ValenceNative/library/LETTER_INKS";
+import { LETTER_FACES } from "@ValenceMobile/theme/LETTER_FACES";
+import type { ViewStyle } from "react-native";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import { placedPicture } from "@ValenceCore/pictures/placedPicture";
+import { toneOfFilter } from "@ValenceContracts/functions/toneOfFilter";
+import { ATonedPicture } from "@ValenceMobile/components/ATonedPicture/ATonedPicture";
+import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";
+import { t } from "@ValenceI18n/t";
+import type { AFaceProps } from "./AFace.types";
+import { wallFaceSide } from "@ValenceMobile/components/AFace/wallFaceSide";
+import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
+import { backdropOfAFace } from "@ValenceMobile/components/AFace/backdropOfAFace";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { AGlassRing } from "@ValenceMobile/components/AGlassRing/AGlassRing";
+import { ringAround } from "@ValenceNative/pictures/ringAround";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
+import { AFaceMarks } from "@ValenceMobile/components/AFaceMarks/AFaceMarks";
+import { ACarried } from "@ValenceMobile/components/ACarried/ACarried";
+import { faceTag } from "@ValenceMobile/carrying/faceTag";
 
 const LARGE_SIDE = 136;
 
@@ -40,25 +40,25 @@ const LETTER_SHARE = 0.4;
 
 const SETTLES_AFTER = 250;
 
-const GREY = '#808080';
+const GREY = "#808080";
 
 const styles = StyleSheet.create({
-  face: { alignItems: 'center', gap: 8 },
-  picture: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
-  marked: { position: 'relative' },
+  face: { alignItems: "center", gap: 8 },
+  picture: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
+  marked: { position: "relative" },
   greyed: {
     bottom: 0,
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
     backgroundColor: GREY,
-    mixBlendMode: 'saturation',
+    mixBlendMode: "saturation",
   },
   tile: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
+    alignItems: "center",
+    justifyContent: "center",
+    overflow: "hidden",
   },
 });
 
@@ -88,7 +88,7 @@ const placedIn = (
     top: at.top * side,
     width: at.width * side,
     height: at.height * side,
-    position: 'absolute',
+    position: "absolute",
   };
 };
 
@@ -148,17 +148,17 @@ const AFace = ({
 }: AFaceProps) => {
   const colours = useTheColours();
   const larger = useHowLargeToDraw();
-  const [told, setTold] = useState<{ uri: string; seen: 'here' | 'missing' } | null>(null);
+  const [told, setTold] = useState<{ uri: string; seen: "here" | "missing" } | null>(null);
   const [measured, setMeasured] = useState<{
     uri: string;
     size: { width: number; height: number };
   } | null>(null);
   const { avatar } = profile;
-  const isOnColour = avatar.kind === 'drawn' && avatar.isOnColour === true;
+  const isOnColour = avatar.kind === "drawn" && avatar.isOnColour === true;
   const settledColour = useSettledValue(profile.colour, SETTLES_AFTER);
-  const ink = facePaint(profile.colour, avatar.kind === 'initial' ? avatar.colourTo : null).ink;
+  const ink = facePaint(profile.colour, avatar.kind === "initial" ? avatar.colourTo : null).ink;
   const found =
-    picked === null && avatar.kind === 'drawn'
+    picked === null && avatar.kind === "drawn"
       ? {
           uri: onThisServer(
             drawingToShow(avatar.style, avatar.seed, isOnColour ? settledColour : null),
@@ -168,8 +168,8 @@ const AFace = ({
       : thePictureFor(profile, picked);
   const seen =
     found === null ? undefined : told?.uri === found.uri ? told.seen : PICTURES_SEEN.get(found.uri);
-  const picture = found === null || seen === 'missing' ? null : found;
-  const isShowing = picture !== null && seen === 'here';
+  const picture = found === null || seen === "missing" ? null : found;
+  const isShowing = picture !== null && seen === "here";
 
   /**
    * Remembers what became of a picture, here and for every face drawn after, so one that could not
@@ -178,7 +178,7 @@ const AFace = ({
    * @param uri - The picture.
    * @param now - Whether it was read or could not be.
    */
-  const tell = (uri: string, now: 'here' | 'missing') => {
+  const tell = (uri: string, now: "here" | "missing") => {
     PICTURES_SEEN.set(uri, now);
     setTold((was) => (was?.uri === uri && was.seen === now ? was : { uri, seen: now }));
   };
@@ -191,7 +191,7 @@ const AFace = ({
    * @param size - How large it is, where that was told.
    */
   const loaded = (uri: string, size: { width: number; height: number } | undefined) => {
-    tell(uri, 'here');
+    tell(uri, "here");
 
     if (size !== undefined && size.width > 0 && size.height > 0) {
       setMeasured({ uri, size });
@@ -205,7 +205,7 @@ const AFace = ({
   const disc = isBare ? side : ring.disc;
   const isWaiting = showsPin && profile.needsAPin === true;
   const localTone =
-    profile.avatar.kind === 'photo' && (picked !== null || !profile.avatar.hasFramedPicture)
+    profile.avatar.kind === "photo" && (picked !== null || !profile.avatar.hasFramedPicture)
       ? toneOfFilter(profile.avatar.filter)
       : null;
   const isMarked =
@@ -228,7 +228,7 @@ const AFace = ({
                 ? profile.colour
                 : backdropOfAFace(profile.colour, true, colours.text),
             }
-          : paintStyleOf(profile.colour, avatar.kind === 'initial' ? avatar.colourTo : null),
+          : paintStyleOf(profile.colour, avatar.kind === "initial" ? avatar.colourTo : null),
         {
           borderRadius: disc / 2,
           height: disc,
@@ -236,7 +236,7 @@ const AFace = ({
         },
       ]}
     >
-      {profile.avatar.kind === 'photo' && profile.avatar.isVideo && picked === null ? (
+      {profile.avatar.kind === "photo" && profile.avatar.isVideo && picked === null ? (
         <View style={styles.picture}>
           <AMovingFace uri={onThisServer(profileAvatarUrl(profile))} />
         </View>
@@ -250,7 +250,7 @@ const AFace = ({
               color: LETTER_INKS[ink],
               fontFamily:
                 LETTER_FACES[
-                  profile.avatar.kind === 'initial'
+                  profile.avatar.kind === "initial"
                     ? profile.avatar.font
                     : PLUS_JAKARTA_SANS_AS_STORED
                 ],
@@ -266,7 +266,7 @@ const AFace = ({
           <View
             style={[
               placedIn(
-                profile.avatar.kind !== 'photo' ||
+                profile.avatar.kind !== "photo" ||
                   (picked === null && profile.avatar.hasFramedPicture)
                   ? null
                   : profile.avatar.frame,
@@ -282,7 +282,7 @@ const AFace = ({
                   loaded(picture.uri, size);
                 }}
                 onMissing={() => {
-                  tell(picture.uri, 'missing');
+                  tell(picture.uri, "missing");
                 }}
               />
             ) : (
@@ -294,7 +294,7 @@ const AFace = ({
                   loaded(picture.uri, size);
                 }}
                 onMissing={() => {
-                  tell(picture.uri, 'missing');
+                  tell(picture.uri, "missing");
                 }}
               />
             )}
@@ -352,7 +352,7 @@ const AFace = ({
 
       {isLarge || isSmall || sideAsked !== undefined ? null : (
         <Animated.View style={nameMotion}>
-          <Words tone="muted" size={larger === 1 ? 'body' : 'lead'} lines={1}>
+          <Words tone="muted" size={larger === 1 ? "body" : "lead"} lines={1}>
             {profile.name}
           </Words>
         </Animated.View>
@@ -361,7 +361,7 @@ const AFace = ({
       {profile.needsAPin === true && !isLarge && !isSmall && sideAsked === undefined ? (
         <Animated.View style={nameMotion}>
           <Words size="small" tone="muted" lines={1}>
-            {t('screens.profileFace.pinSetupRequired')}
+            {t("screens.profileFace.pinSetupRequired")}
           </Words>
         </Animated.View>
       ) : null}
@@ -369,6 +369,6 @@ const AFace = ({
   );
 };
 
-AFace.displayName = 'AFace';
+AFace.displayName = "AFace";
 
 export { AFace };

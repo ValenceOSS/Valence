@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from "react";
 
 /**
  * Listens for the page being hidden or shown again.
@@ -7,10 +7,10 @@ import { useSyncExternalStore } from 'react';
  * @returns How to stop listening.
  */
 const listen = (changed: () => void): (() => void) => {
-  document.addEventListener('visibilitychange', changed);
+  document.addEventListener("visibilitychange", changed);
 
   return () => {
-    document.removeEventListener('visibilitychange', changed);
+    document.removeEventListener("visibilitychange", changed);
   };
 };
 
@@ -29,7 +29,7 @@ const listen = (changed: () => void): (() => void) => {
 const usePageIsShown = (): boolean =>
   useSyncExternalStore(
     listen,
-    () => document.visibilityState === 'visible',
+    () => document.visibilityState === "visible",
     () => true,
   );
 

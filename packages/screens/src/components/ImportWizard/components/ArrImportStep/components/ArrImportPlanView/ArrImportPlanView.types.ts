@@ -1,4 +1,4 @@
-import type { ArrImportPlan, ArrLibraryChoice } from '@ValenceContracts/schemas/ArrImport';
+import type { ArrImportPlan, ArrLibraryChoice } from "@ValenceContracts/schemas/ArrImport";
 
 type ArrImportPlanViewProps = {
   plan: ArrImportPlan;

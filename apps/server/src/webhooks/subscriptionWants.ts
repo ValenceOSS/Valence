@@ -1,6 +1,6 @@
-import type { WebhookOccurrence } from '@ValenceServer/events/EventBus';
-import type { MediaKind } from '@ValenceContracts/schemas/MediaKind';
-import type { WebhookEvent, WebhookFilters } from '@ValenceContracts/schemas/Webhook';
+import type { WebhookOccurrence } from "@ValenceServer/events/EventBus";
+import type { MediaKind } from "@ValenceContracts/schemas/MediaKind";
+import type { WebhookEvent, WebhookFilters } from "@ValenceContracts/schemas/Webhook";
 
 type SubscriptionInterest = {
   events: WebhookEvent[];
@@ -33,7 +33,7 @@ const admits = <TValue extends string>(
  * @returns Each asker's account and profile, first asker first, or none.
  */
 const askersOf = (occurrence: WebhookOccurrence) =>
-  'request' in occurrence.data && occurrence.data.request !== null
+  "request" in occurrence.data && occurrence.data.request !== null
     ? occurrence.data.request.askers
     : [];
 
@@ -50,7 +50,7 @@ const accountsOf = (occurrence: WebhookOccurrence): string[] => {
     return askers.map((asker) => asker.accountId);
   }
 
-  return 'accountId' in occurrence.data && occurrence.data.accountId !== null
+  return "accountId" in occurrence.data && occurrence.data.accountId !== null
     ? [occurrence.data.accountId]
     : [];
 };
@@ -68,7 +68,7 @@ const profilesOf = (occurrence: WebhookOccurrence): string[] => {
     return askers.flatMap((asker) => (asker.profileId === null ? [] : [asker.profileId]));
   }
 
-  return 'profileId' in occurrence.data && occurrence.data.profileId !== null
+  return "profileId" in occurrence.data && occurrence.data.profileId !== null
     ? [occurrence.data.profileId]
     : [];
 };
@@ -84,11 +84,11 @@ const profilesOf = (occurrence: WebhookOccurrence): string[] => {
  * @returns The kind, or none where this event is about no one item.
  */
 const kindsOf = (occurrence: WebhookOccurrence): MediaKind[] => {
-  if (occurrence.event === 'media.added' || occurrence.event === 'media.removed') {
+  if (occurrence.event === "media.added" || occurrence.event === "media.removed") {
     return [occurrence.data.kind];
   }
 
-  if (occurrence.event === 'playback.started' || occurrence.event === 'playback.stopped') {
+  if (occurrence.event === "playback.started" || occurrence.event === "playback.stopped") {
     return [occurrence.data.item.kind];
   }
 
@@ -119,14 +119,14 @@ const subscriptionWants = (
     return false;
   }
 
-  if (occurrence.event === 'media.added' && subscription.filters.mediaAdded !== 'perItem') {
+  if (occurrence.event === "media.added" && subscription.filters.mediaAdded !== "perItem") {
     return false;
   }
 
   if (
-    (occurrence.event === 'playback.started' || occurrence.event === 'playback.stopped') &&
-    occurrence.data.item.kind === 'song' &&
-    !subscription.filters.itemTypes.includes('song')
+    (occurrence.event === "playback.started" || occurrence.event === "playback.stopped") &&
+    occurrence.data.item.kind === "song" &&
+    !subscription.filters.itemTypes.includes("song")
   ) {
     return false;
   }

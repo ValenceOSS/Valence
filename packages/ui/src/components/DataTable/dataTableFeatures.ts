@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 import {
   columnFilteringFeature,
   createExpandedRowModel,
@@ -9,7 +9,7 @@ import {
   rowPaginationFeature,
   rowSortingFeature,
   tableFeatures,
-} from '@tanstack/react-table';
+} from "@tanstack/react-table";
 
 type DataTableColumnMeta = {
   filterOptions?: readonly { id: string; label: string }[];

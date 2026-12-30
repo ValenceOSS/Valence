@@ -1,6 +1,6 @@
-import { videoQualityIdOf } from '@ValenceContracts/functions/videoQualityIdOf';
-import type { ReleaseSource, Resolution } from '@ValenceContracts/schemas/ParsedRelease';
-import type { VideoQualityId } from '@ValenceContracts/schemas/QualityProfile';
+import { videoQualityIdOf } from "@ValenceContracts/functions/videoQualityIdOf";
+import type { ReleaseSource, Resolution } from "@ValenceContracts/schemas/ParsedRelease";
+import type { VideoQualityId } from "@ValenceContracts/schemas/QualityProfile";
 
 type LegacyQualities = {
   resolutions: readonly Resolution[];
@@ -32,7 +32,7 @@ const legacyQualitiesOf = (
     kept.upgradeUntilResolution === null
       ? null
       : kept.upgradeUntilSource === null
-        ? (qualities.find((id) => id.endsWith(`-${kept.upgradeUntilResolution ?? ''}`)) ?? null)
+        ? (qualities.find((id) => id.endsWith(`-${kept.upgradeUntilResolution ?? ""}`)) ?? null)
         : videoQualityIdOf(kept.upgradeUntilSource, kept.upgradeUntilResolution);
 
   return { qualities: [...new Set(qualities)], cutoff };

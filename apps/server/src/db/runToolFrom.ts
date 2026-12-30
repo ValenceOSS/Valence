@@ -1,9 +1,9 @@
-import { spawn } from 'node:child_process';
-import { createReadStream } from 'node:fs';
-import { pipeline } from 'node:stream/promises';
-import { createGunzip } from 'node:zlib';
-import { awaitTool } from '@ValenceServer/db/awaitTool';
-import type { ToolRun } from '@ValenceServer/db/ToolRun';
+import { spawn } from "node:child_process";
+import { createReadStream } from "node:fs";
+import { pipeline } from "node:stream/promises";
+import { createGunzip } from "node:zlib";
+import { awaitTool } from "@ValenceServer/db/awaitTool";
+import type { ToolRun } from "@ValenceServer/db/ToolRun";
 
 /**
  * Runs a command-line tool with a gzipped file unpacked into its input, for a tool such as
@@ -21,10 +21,10 @@ const runToolFrom = async ({
   args,
   env = {},
   file,
-}: ToolRun): Promise<'ran' | 'missing'> => {
+}: ToolRun): Promise<"ran" | "missing"> => {
   const child = spawn(command, [...args], {
     env: { ...process.env, ...env },
-    stdio: ['pipe', 'ignore', 'pipe'],
+    stdio: ["pipe", "ignore", "pipe"],
   });
   const exited = awaitTool(child, command);
 

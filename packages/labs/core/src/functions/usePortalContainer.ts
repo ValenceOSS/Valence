@@ -1,9 +1,9 @@
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from "react";
 
 const follow = (onChange: () => void): (() => void) => {
-  document.addEventListener('fullscreenchange', onChange);
+  document.addEventListener("fullscreenchange", onChange);
   return () => {
-    document.removeEventListener('fullscreenchange', onChange);
+    document.removeEventListener("fullscreenchange", onChange);
   };
 };
 

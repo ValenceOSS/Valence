@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import type { HeldVersion } from './HeldVersion';
+import { z } from "zod";
+import type { HeldVersion } from "./HeldVersion";
 
-const API = 'https://api.appstoreconnect.apple.com/v1/';
+const API = "https://api.appstoreconnect.apple.com/v1/";
 
 const AppsSchema = z.object({ data: z.array(z.object({ id: z.string() })) });
 
@@ -37,7 +37,7 @@ const TrainsSchema = z.object({
 const fetchHeldVersions = async (
   token: string,
   bundleId: string,
-  platform: 'IOS' | 'TV_OS',
+  platform: "IOS" | "TV_OS",
 ): Promise<HeldVersion[]> => {
   const ask = async <Answer>(address: string, schema: z.ZodType<Answer>): Promise<Answer> => {
     if (!address.startsWith(API)) {
@@ -92,7 +92,7 @@ const fetchHeldVersions = async (
     (page) =>
       page.data.map(({ attributes }) => ({
         version: attributes.versionString,
-        state: attributes.appVersionState ?? attributes.appStoreState ?? 'UNKNOWN',
+        state: attributes.appVersionState ?? attributes.appStoreState ?? "UNKNOWN",
       })),
   );
   const trains = await everyPage(
@@ -101,7 +101,7 @@ const fetchHeldVersions = async (
     (page) =>
       page.data.map(({ attributes }) => ({
         version: attributes.version,
-        state: 'TESTFLIGHT_TRAIN',
+        state: "TESTFLIGHT_TRAIN",
       })),
   );
 

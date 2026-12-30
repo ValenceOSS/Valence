@@ -1,5 +1,5 @@
-import type { MusicMixSummary } from '@ValenceContracts/schemas/MusicMix';
-import type { Mix } from './Mix';
+import type { MusicMixSummary } from "@ValenceContracts/schemas/MusicMix";
+import type { Mix } from "./Mix";
 
 /**
  * A mix as it is listed, without its songs: how many it holds, how many of them are in the

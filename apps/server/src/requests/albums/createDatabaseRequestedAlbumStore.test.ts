@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { createDatabaseMusicStore } from '@ValenceServer/music/createDatabaseMusicStore';
-import { aHousehold } from '@ValenceServer/testing/aHousehold';
-import { aTrackRow } from '@ValenceServer/testing/aTrackRow';
-import { createDatabaseRequestedAlbumStore } from './createDatabaseRequestedAlbumStore';
+import { describe, expect, it } from "vitest";
+import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
+import { aHousehold } from "@ValenceServer/testing/aHousehold";
+import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
+import { createDatabaseRequestedAlbumStore } from "./createDatabaseRequestedAlbumStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 
@@ -15,45 +15,45 @@ const STARTING_POSTGRES_MS = 60_000;
 const anOldAndANewCopy = async () => {
   const { db } = await aHousehold();
   const music = createDatabaseMusicStore(db);
-  const artist = await music.keepArtist('music', 'Someone', null);
+  const artist = await music.keepArtist("music", "Someone", null);
   const album = async (title: string) =>
     (
       await music.keepAlbum({
-        libraryId: 'music',
+        libraryId: "music",
         artistId: artist.id,
         title,
         year: null,
         genres: [],
         isCompilation: false,
         musicbrainzId: null,
-        releaseGroupMusicbrainzId: 'group',
+        releaseGroupMusicbrainzId: "group",
       })
     ).id;
-  const old = await album('Old Pressing');
-  const fresh = await album('New Pressing');
+  const old = await album("Old Pressing");
+  const fresh = await album("New Pressing");
 
   await music.keepTrack(
-    aTrackRow({ albumId: old, path: '/music/old/1.flac', artistIds: [artist.id] }),
+    aTrackRow({ albumId: old, path: "/music/old/1.flac", artistIds: [artist.id] }),
   );
   await music.keepTrack(
-    aTrackRow({ albumId: fresh, path: '/music/new/1.flac', artistIds: [artist.id] }),
+    aTrackRow({ albumId: fresh, path: "/music/new/1.flac", artistIds: [artist.id] }),
   );
-  await music.setAside('music', ['/music/old/1.flac'], new Date('2026-10-01T00:00:00.000Z'));
+  await music.setAside("music", ["/music/old/1.flac"], new Date("2026-10-01T00:00:00.000Z"));
 
   return { store: createDatabaseRequestedAlbumStore(db), old, fresh };
 };
 
-describe('createDatabaseRequestedAlbumStore', { timeout: STARTING_POSTGRES_MS }, () => {
-  it('ties a request to the copy that is there, never one whose files have gone missing', async () => {
+describe("createDatabaseRequestedAlbumStore", { timeout: STARTING_POSTGRES_MS }, () => {
+  it("ties a request to the copy that is there, never one whose files have gone missing", async () => {
     const { store, fresh } = await anOldAndANewCopy();
 
-    await expect(store.findByReleaseGroup('music', 'group')).resolves.toBe(fresh);
+    await expect(store.findByReleaseGroup("music", "group")).resolves.toBe(fresh);
   });
 
-  it('finds nothing in a folder whose files have all gone missing', async () => {
+  it("finds nothing in a folder whose files have all gone missing", async () => {
     const { store, fresh } = await anOldAndANewCopy();
 
-    await expect(store.findUnder('music', '/music/old')).resolves.toBeNull();
-    await expect(store.findUnder('music', '/music/new')).resolves.toBe(fresh);
+    await expect(store.findUnder("music", "/music/old")).resolves.toBeNull();
+    await expect(store.findUnder("music", "/music/new")).resolves.toBe(fresh);
   });
 });

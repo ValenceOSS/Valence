@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import {
   AppWindow as AppWindowIcon,
   Earth as EarthIcon,
@@ -10,81 +10,81 @@ import {
   Play as PlayIcon,
   Server as ServerIcon,
   Signal as SignalIcon,
-} from '@keyline-icons/react';
-import { AnimatedHeight } from '@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { stepSlide } from '@ValenceLabs/core/animations/stepSlide';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+} from "@keyline-icons/react";
+import { AnimatedHeight } from "@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { stepSlide } from "@ValenceLabs/core/animations/stepSlide";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { FileInput } from "@ValenceLabs/core/components/FileInput/FileInput";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { accountInXtreamLink } from '@ValenceClient/live/accountInXtreamLink';
-import { addLiveSource } from '@ValenceClient/live/addLiveSource';
-import { changeLiveSourcePicture } from '@ValenceClient/live/changeLiveSourcePicture';
-import { describeXtreamAccount } from '@ValenceClient/live/describeXtreamAccount';
-import { readXtreamCategories } from '@ValenceClient/live/readXtreamCategories';
-import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { NewLiveSourceSchema, XtreamLoginSchema } from '@ValenceContracts/schemas/LiveTv';
-import { GuideSuggestions } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/GuideSuggestions/GuideSuggestions';
-import { XtreamUserAgentField } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamUserAgentField/XtreamUserAgentField';
-import { XtreamCategoryPicker } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoryPicker/XtreamCategoryPicker';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { t } from '@ValenceI18n/t';
-import { ChoiceRow } from '@ValenceScreens/components/ChoiceRow/ChoiceRow';
-import type { XtreamCategories } from '@ValenceContracts/schemas/LiveTv';
-import type { AddLiveSourceDialogProps } from './AddLiveSourceDialog.types';
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { accountInXtreamLink } from "@ValenceClient/live/accountInXtreamLink";
+import { addLiveSource } from "@ValenceClient/live/addLiveSource";
+import { changeLiveSourcePicture } from "@ValenceClient/live/changeLiveSourcePicture";
+import { describeXtreamAccount } from "@ValenceClient/live/describeXtreamAccount";
+import { readXtreamCategories } from "@ValenceClient/live/readXtreamCategories";
+import { liveQueries } from "@ValenceClient/query/liveQueries";
+import { NewLiveSourceSchema, XtreamLoginSchema } from "@ValenceContracts/schemas/LiveTv";
+import { GuideSuggestions } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/GuideSuggestions/GuideSuggestions";
+import { XtreamUserAgentField } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamUserAgentField/XtreamUserAgentField";
+import { XtreamCategoryPicker } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoryPicker/XtreamCategoryPicker";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
+import { t } from "@ValenceI18n/t";
+import { ChoiceRow } from "@ValenceScreens/components/ChoiceRow/ChoiceRow";
+import type { XtreamCategories } from "@ValenceContracts/schemas/LiveTv";
+import type { AddLiveSourceDialogProps } from "./AddLiveSourceDialog.types";
 
-type Way = 'stream' | 'embed' | 'playlistUrl' | 'playlistFile' | 'xtream' | 'tuner' | 'iptvOrg';
+type Way = "stream" | "embed" | "playlistUrl" | "playlistFile" | "xtream" | "tuner" | "iptvOrg";
 
 const WAYS: readonly { id: Way; label: string; about: string; icon: typeof ListIcon }[] = [
   {
-    id: 'xtream',
-    label: t('screens.adminArea.liveTvPanel.xtream'),
-    about: t('screens.adminArea.liveTvPanel.anIptvProvidersServerWithTheAccountItGaveYou'),
+    id: "xtream",
+    label: t("screens.adminArea.liveTvPanel.xtream"),
+    about: t("screens.adminArea.liveTvPanel.anIptvProvidersServerWithTheAccountItGaveYou"),
     icon: ServerIcon,
   },
   {
-    id: 'playlistUrl',
-    label: t('screens.adminArea.liveTvPanel.m3uPlaylist'),
-    about: t('screens.adminArea.liveTvPanel.aLinkToOneOrAPlaylistFileToUpload'),
+    id: "playlistUrl",
+    label: t("screens.adminArea.liveTvPanel.m3uPlaylist"),
+    about: t("screens.adminArea.liveTvPanel.aLinkToOneOrAPlaylistFileToUpload"),
     icon: ListIcon,
   },
   {
-    id: 'iptvOrg',
-    label: t('screens.adminArea.liveTvPanel.iptvOrg'),
-    about: t('screens.adminArea.liveTvPanel.freePubliclyAvailableChannelsByCountryOrCategory'),
+    id: "iptvOrg",
+    label: t("screens.adminArea.liveTvPanel.iptvOrg"),
+    about: t("screens.adminArea.liveTvPanel.freePubliclyAvailableChannelsByCountryOrCategory"),
     icon: EarthIcon,
   },
   {
-    id: 'tuner',
-    label: t('screens.adminArea.liveTvPanel.tuner'),
-    about: t('screens.adminArea.liveTvPanel.anHdhomerunOnYourNetworkOrAnythingThatWorksLikeOne'),
+    id: "tuner",
+    label: t("screens.adminArea.liveTvPanel.tuner"),
+    about: t("screens.adminArea.liveTvPanel.anHdhomerunOnYourNetworkOrAnythingThatWorksLikeOne"),
     icon: SignalIcon,
   },
   {
-    id: 'stream',
-    label: t('screens.adminArea.liveTvPanel.oneStream'),
-    about: t('screens.adminArea.liveTvPanel.aSingleChannelFromItsStreamAddress'),
+    id: "stream",
+    label: t("screens.adminArea.liveTvPanel.oneStream"),
+    about: t("screens.adminArea.liveTvPanel.aSingleChannelFromItsStreamAddress"),
     icon: PlayIcon,
   },
   {
-    id: 'embed',
-    label: t('screens.adminArea.liveTvPanel.embeddedPage'),
-    about: t('screens.adminArea.liveTvPanel.aWebPageWithItsOwnPlayerShownInAFrame'),
+    id: "embed",
+    label: t("screens.adminArea.liveTvPanel.embeddedPage"),
+    about: t("screens.adminArea.liveTvPanel.aWebPageWithItsOwnPlayerShownInAFrame"),
     icon: AppWindowIcon,
   },
 ];
@@ -128,36 +128,36 @@ const hostOf = (address: string): string => {
  * @param onAdded - Told once a source is added.
  */
 const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogProps) => {
-  const [way, setWay] = useState<Way>('stream');
+  const [way, setWay] = useState<Way>("stream");
   const [isChoosing, setIsChoosing] = useState(true);
   const [direction, setDirection] = useState(1);
   const prefersReducedMotion = useReducedMotionConfig();
-  const [name, setName] = useState('');
-  const [address, setAddress] = useState('');
-  const [logoUrl, setLogoUrl] = useState('');
-  const [guideUrl, setGuideUrl] = useState('');
+  const [name, setName] = useState("");
+  const [address, setAddress] = useState("");
+  const [logoUrl, setLogoUrl] = useState("");
+  const [guideUrl, setGuideUrl] = useState("");
   const [playlist, setPlaylist] = useState<{ name: string; text: string } | null>(null);
   const [picture, setPicture] = useState<File | null>(null);
-  const [iptvBy, setIptvBy] = useState<'country' | 'category'>('country');
-  const [iptvPick, setIptvPick] = useState('');
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
+  const [iptvBy, setIptvBy] = useState<"country" | "category">("country");
+  const [iptvPick, setIptvPick] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [userAgent, setUserAgent] = useState<string | null>(null);
   const [xtream, setXtream] = useState<XtreamCategories | null>(null);
   const [chosen, setChosen] = useState<ReadonlySet<string>>(new Set());
   const [problem, setProblem] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const stepKey = isChoosing
-    ? 'whatToAdd'
-    : way === 'xtream' && xtream !== null
-      ? 'categories'
-      : way === 'playlistFile'
-        ? 'playlistUrl'
+    ? "whatToAdd"
+    : way === "xtream" && xtream !== null
+      ? "categories"
+      : way === "playlistFile"
+        ? "playlistUrl"
         : way;
-  const catalogue = useQuery({ ...liveQueries.iptvOrg(), enabled: isOpen && way === 'iptvOrg' });
+  const catalogue = useQuery({ ...liveQueries.iptvOrg(), enabled: isOpen && way === "iptvOrg" });
 
   const iptvOptions =
-    iptvBy === 'country'
+    iptvBy === "country"
       ? (catalogue.data?.countries ?? []).map((country) => ({
           id: country.playlistUrl,
           label: `${country.flag} ${country.name}`.trim(),
@@ -169,15 +169,15 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
   const picked = iptvOptions.find((option) => option.id === iptvPick) ?? null;
 
   const close = () => {
-    setName('');
-    setAddress('');
-    setLogoUrl('');
-    setGuideUrl('');
+    setName("");
+    setAddress("");
+    setLogoUrl("");
+    setGuideUrl("");
     setPlaylist(null);
     setPicture(null);
-    setIptvPick('');
-    setUsername('');
-    setPassword('');
+    setIptvPick("");
+    setUsername("");
+    setPassword("");
     setUserAgent(null);
     setXtream(null);
     setChosen(new Set());
@@ -196,7 +196,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
     setProblem(null);
     setDirection(-1);
 
-    if (way === 'xtream' && xtream !== null) {
+    if (way === "xtream" && xtream !== null) {
       signInAgain();
 
       return;
@@ -208,7 +208,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
   const readCategories = () => {
     const linked = accountInXtreamLink(address);
     const signingInAs =
-      username.trim() === '' && password === '' && linked !== null
+      username.trim() === "" && password === "" && linked !== null
         ? linked
         : { username: username.trim(), password };
 
@@ -222,7 +222,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
     });
 
     if (!login.success) {
-      setProblem(t('screens.adminArea.liveTvPanel.fillInTheServerAndAccount'));
+      setProblem(t("screens.adminArea.liveTvPanel.fillInTheServerAndAccount"));
 
       return;
     }
@@ -233,7 +233,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
     void readXtreamCategories(login.data)
       .then((sent) => {
         if (sent.refusal !== null || sent.value === null) {
-          setProblem(failureOfRefusal(sent.refusal) ?? t('common.thatCouldNotBeRead'));
+          setProblem(failureOfRefusal(sent.refusal) ?? t("common.thatCouldNotBeRead"));
 
           return;
         }
@@ -248,45 +248,45 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
   };
 
   const asked = () => {
-    const guide = guideUrl.trim() === '' ? null : guideUrl;
+    const guide = guideUrl.trim() === "" ? null : guideUrl;
     const named = name.trim();
 
     switch (way) {
-      case 'stream':
-      case 'embed':
+      case "stream":
+      case "embed":
         return {
           kind: way,
           name: named,
           address: address.trim(),
-          logoUrl: logoUrl.trim() === '' ? null : logoUrl.trim(),
+          logoUrl: logoUrl.trim() === "" ? null : logoUrl.trim(),
           guideUrl: guide,
         };
-      case 'playlistUrl':
-      case 'tuner':
+      case "playlistUrl":
+      case "tuner":
         return { kind: way, name: named, address: address.trim(), guideUrl: guide };
-      case 'playlistFile':
+      case "playlistFile":
         return {
-          kind: 'playlistFile',
-          name: named === '' ? (playlist?.name ?? '') : named,
-          playlist: playlist?.text ?? '',
+          kind: "playlistFile",
+          name: named === "" ? (playlist?.name ?? "") : named,
+          playlist: playlist?.text ?? "",
           guideUrl: guide,
         };
-      case 'xtream':
+      case "xtream":
         return {
-          kind: 'xtream',
-          name: named === '' ? hostOf(address) : named,
+          kind: "xtream",
+          name: named === "" ? hostOf(address) : named,
           address: address.trim(),
           username: username.trim(),
           password,
           ...(userAgent === null ? {} : { userAgent }),
           categoryIds: xtream === null || xtream.categories.length === 0 ? null : [...chosen],
         };
-      case 'iptvOrg':
+      case "iptvOrg":
         return {
-          kind: 'playlistUrl',
+          kind: "playlistUrl",
           name:
-            named === ''
-              ? t('screens.adminArea.liveTvPanel.iptvOrgName', { name: picked?.label ?? '' })
+            named === ""
+              ? t("screens.adminArea.liveTvPanel.iptvOrgName", { name: picked?.label ?? "" })
               : named,
           address: iptvPick,
           guideUrl: guide,
@@ -295,14 +295,14 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
   };
 
   const save = () => {
-    if (way === 'xtream' && xtream === null) {
+    if (way === "xtream" && xtream === null) {
       readCategories();
 
       return;
     }
 
-    if (way === 'xtream' && xtream !== null && xtream.categories.length > 0 && chosen.size === 0) {
-      setProblem(t('screens.adminArea.liveTvPanel.chooseAtLeastOneCategory'));
+    if (way === "xtream" && xtream !== null && xtream.categories.length > 0 && chosen.size === 0) {
+      setProblem(t("screens.adminArea.liveTvPanel.chooseAtLeastOneCategory"));
 
       return;
     }
@@ -311,9 +311,9 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
 
     if (!parsed.success) {
       setProblem(
-        way === 'xtream'
-          ? t('screens.adminArea.liveTvPanel.fillInTheServerAndAccount')
-          : t('screens.adminArea.liveTvPanel.fillInANameAndAnAddress'),
+        way === "xtream"
+          ? t("screens.adminArea.liveTvPanel.fillInTheServerAndAccount")
+          : t("screens.adminArea.liveTvPanel.fillInANameAndAnAddress"),
       );
 
       return;
@@ -325,7 +325,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
     void addLiveSource(parsed.data)
       .then(async (sent) => {
         const pictured =
-          sent.value === null || picture === null || (way !== 'stream' && way !== 'embed')
+          sent.value === null || picture === null || (way !== "stream" && way !== "embed")
             ? null
             : await changeLiveSourcePicture(sent.value.id, picture);
 
@@ -334,7 +334,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
         }
 
         const isAdded = tellOutcome(
-          t('screens.adminArea.liveTvPanel.addedNameWithCountChannels', {
+          t("screens.adminArea.liveTvPanel.addedNameWithCountChannels", {
             name: sent.value?.name ?? parsed.data.name,
             count: String(sent.value?.channelCount ?? 0),
           }),
@@ -353,7 +353,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
 
   return (
     <Dialog
-      label={t('screens.adminArea.liveTvPanel.addALiveTvSource')}
+      label={t("screens.adminArea.liveTvPanel.addALiveTvSource")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -361,12 +361,12 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
         }
       }}
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
-        <DialogTitle>{t('screens.adminArea.liveTvPanel.addALiveTvSource')}</DialogTitle>
+      <DialogHeader compact close closeLabel={t("common.close")}>
+        <DialogTitle>{t("screens.adminArea.liveTvPanel.addALiveTvSource")}</DialogTitle>
       </DialogHeader>
 
       <Form
-        aria-label={t('screens.adminArea.liveTvPanel.addALiveTvSource')}
+        aria-label={t("screens.adminArea.liveTvPanel.addALiveTvSource")}
         onSubmit={(event) => {
           event.preventDefault();
 
@@ -391,7 +391,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                 {isChoosing ? (
                   <div
                     role="group"
-                    aria-label={t('screens.adminArea.liveTvPanel.whatToAdd')}
+                    aria-label={t("screens.adminArea.liveTvPanel.whatToAdd")}
                     className="flex flex-col gap-1"
                   >
                     {WAYS.map((one) => (
@@ -419,7 +419,7 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                       <Icon
                         of={
                           WAYS.find(
-                            (one) => one.id === (way === 'playlistFile' ? 'playlistUrl' : way),
+                            (one) => one.id === (way === "playlistFile" ? "playlistUrl" : way),
                           )?.icon ?? PlayIcon
                         }
                         size={18}
@@ -427,40 +427,40 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                       <span className="flex-1 text-sm font-medium text-text">
                         {
                           WAYS.find(
-                            (one) => one.id === (way === 'playlistFile' ? 'playlistUrl' : way),
+                            (one) => one.id === (way === "playlistFile" ? "playlistUrl" : way),
                           )?.label
                         }
                       </span>
                     </div>
 
-                    {way === 'playlistUrl' || way === 'playlistFile' ? (
+                    {way === "playlistUrl" || way === "playlistFile" ? (
                       <ToggleGroup
-                        label={t('screens.adminArea.liveTvPanel.whereThePlaylistIs')}
+                        label={t("screens.adminArea.liveTvPanel.whereThePlaylistIs")}
                         size="sm"
                         className="self-start"
                         value={way}
                         onValueChange={(next) => {
-                          if (next !== '') {
-                            setWay(next === 'playlistFile' ? 'playlistFile' : 'playlistUrl');
+                          if (next !== "") {
+                            setWay(next === "playlistFile" ? "playlistFile" : "playlistUrl");
                             setProblem(null);
                           }
                         }}
                       >
                         <Toggle value="playlistUrl">
-                          {t('screens.adminArea.liveTvPanel.fromALink')}
+                          {t("screens.adminArea.liveTvPanel.fromALink")}
                         </Toggle>
                         <Toggle value="playlistFile">
-                          {t('screens.adminArea.liveTvPanel.fromAFile')}
+                          {t("screens.adminArea.liveTvPanel.fromAFile")}
                         </Toggle>
                       </ToggleGroup>
                     ) : null}
 
-                    {way === 'xtream' && xtream !== null ? null : (
+                    {way === "xtream" && xtream !== null ? null : (
                       <Field
-                        label={t('common.name')}
+                        label={t("common.name")}
                         description={
-                          way === 'playlistFile' || way === 'iptvOrg' || way === 'xtream'
-                            ? t('screens.adminArea.liveTvPanel.leftEmptyItIsNamedForYou')
+                          way === "playlistFile" || way === "iptvOrg" || way === "xtream"
+                            ? t("screens.adminArea.liveTvPanel.leftEmptyItIsNamedForYou")
                             : undefined
                         }
                       >
@@ -468,20 +468,20 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                       </Field>
                     )}
 
-                    {way === 'xtream' && xtream === null ? (
+                    {way === "xtream" && xtream === null ? (
                       <>
                         <Field
-                          label={t('common.serverAddress')}
+                          label={t("common.serverAddress")}
                           description={t(
-                            'screens.adminArea.liveTvPanel.theAddressYourProviderGaveYou',
+                            "screens.adminArea.liveTvPanel.theAddressYourProviderGaveYou",
                           )}
                         >
                           <Input value={address} onValueChange={setAddress} type="url" />
                         </Field>
-                        <Field label={t('common.username')}>
+                        <Field label={t("common.username")}>
                           <Input value={username} onValueChange={setUsername} autoComplete="off" />
                         </Field>
-                        <Field label={t('common.password')}>
+                        <Field label={t("common.password")}>
                           <Input
                             value={password}
                             onValueChange={setPassword}
@@ -493,11 +493,11 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                       </>
                     ) : null}
 
-                    {way === 'xtream' && xtream !== null ? (
+                    {way === "xtream" && xtream !== null ? (
                       <div className="flex flex-col gap-6">
                         <span className="flex min-w-0 flex-col gap-0.5">
                           <span className="truncate text-sm font-medium text-text">
-                            {t('screens.adminArea.liveTvPanel.signedInAsUsername', {
+                            {t("screens.adminArea.liveTvPanel.signedInAsUsername", {
                               username: username.trim(),
                             })}
                           </span>
@@ -517,44 +517,44 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                       </div>
                     ) : null}
 
-                    {way === 'stream' ||
-                    way === 'embed' ||
-                    way === 'playlistUrl' ||
-                    way === 'tuner' ? (
+                    {way === "stream" ||
+                    way === "embed" ||
+                    way === "playlistUrl" ||
+                    way === "tuner" ? (
                       <Field
                         label={
-                          way === 'stream'
-                            ? t('screens.adminArea.liveTvPanel.streamAddress')
-                            : way === 'embed'
-                              ? t('screens.adminArea.liveTvPanel.pageAddress')
-                              : way === 'tuner'
-                                ? t('screens.adminArea.liveTvPanel.tunerAddress')
-                                : t('screens.adminArea.liveTvPanel.playlistAddress')
+                          way === "stream"
+                            ? t("screens.adminArea.liveTvPanel.streamAddress")
+                            : way === "embed"
+                              ? t("screens.adminArea.liveTvPanel.pageAddress")
+                              : way === "tuner"
+                                ? t("screens.adminArea.liveTvPanel.tunerAddress")
+                                : t("screens.adminArea.liveTvPanel.playlistAddress")
                         }
                         description={
-                          way === 'stream'
-                            ? t('screens.adminArea.liveTvPanel.anHlsAddressOrAnyStream')
-                            : way === 'embed'
-                              ? t('screens.adminArea.liveTvPanel.aPageWithItsOwnPlayer')
-                              : way === 'tuner'
-                                ? t('screens.adminArea.liveTvPanel.theHdHomeRunsAddress')
-                                : t('screens.adminArea.liveTvPanel.anM3uPlaylistEachStream')
+                          way === "stream"
+                            ? t("screens.adminArea.liveTvPanel.anHlsAddressOrAnyStream")
+                            : way === "embed"
+                              ? t("screens.adminArea.liveTvPanel.aPageWithItsOwnPlayer")
+                              : way === "tuner"
+                                ? t("screens.adminArea.liveTvPanel.theHdHomeRunsAddress")
+                                : t("screens.adminArea.liveTvPanel.anM3uPlaylistEachStream")
                         }
                       >
                         <Input value={address} onValueChange={setAddress} type="url" />
                       </Field>
                     ) : null}
 
-                    {way === 'stream' || way === 'embed' ? (
-                      <Field label={t('screens.adminArea.liveTvPanel.logoAddressOptional')}>
+                    {way === "stream" || way === "embed" ? (
+                      <Field label={t("screens.adminArea.liveTvPanel.logoAddressOptional")}>
                         <Input value={logoUrl} onValueChange={setLogoUrl} type="url" />
                       </Field>
                     ) : null}
 
-                    {way === 'stream' || way === 'embed' ? (
+                    {way === "stream" || way === "embed" ? (
                       <div className="flex items-center gap-3">
                         <FileInput
-                          aria-label={t('screens.adminArea.liveTvPanel.uploadAChannelPicture')}
+                          aria-label={t("screens.adminArea.liveTvPanel.uploadAChannelPicture")}
                           accept="image/png,image/jpeg,image/webp,image/avif,image/gif"
                           variant="secondary"
                           size="sm"
@@ -565,17 +565,17 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                           }}
                         >
                           {picture === null
-                            ? t('screens.adminArea.liveTvPanel.uploadAChannelPicture')
-                            : t('common.chooseAnother')}
+                            ? t("screens.adminArea.liveTvPanel.uploadAChannelPicture")
+                            : t("common.chooseAnother")}
                         </FileInput>
-                        <span className="truncate text-xs text-muted">{picture?.name ?? ''}</span>
+                        <span className="truncate text-xs text-muted">{picture?.name ?? ""}</span>
                       </div>
                     ) : null}
 
-                    {way === 'playlistFile' ? (
+                    {way === "playlistFile" ? (
                       <div className="flex items-center gap-3">
                         <FileInput
-                          aria-label={t('screens.adminArea.liveTvPanel.chooseAPlaylist')}
+                          aria-label={t("screens.adminArea.liveTvPanel.chooseAPlaylist")}
                           accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl"
                           variant="secondary"
                           size="sm"
@@ -586,57 +586,57 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
 
                             if (file !== undefined) {
                               void file.text().then((text) => {
-                                setPlaylist({ name: file.name.replace(/\.m3u8?$/iu, ''), text });
+                                setPlaylist({ name: file.name.replace(/\.m3u8?$/iu, ""), text });
                               });
                             }
                           }}
                         >
-                          {t('screens.adminArea.liveTvPanel.chooseAPlaylist')}
+                          {t("screens.adminArea.liveTvPanel.chooseAPlaylist")}
                         </FileInput>
-                        <span className="truncate text-xs text-muted">{playlist?.name ?? ''}</span>
+                        <span className="truncate text-xs text-muted">{playlist?.name ?? ""}</span>
                       </div>
                     ) : null}
 
-                    {way === 'iptvOrg' ? (
+                    {way === "iptvOrg" ? (
                       catalogue.isPending ? (
-                        <Spinner size="sm" label={t('common.reading')} />
+                        <Spinner size="sm" label={t("common.reading")} />
                       ) : catalogue.isError ? (
                         <p className="text-sm text-error">
-                          {t('error.live.iptvOrgCouldNotBeReached')}
+                          {t("error.live.iptvOrgCouldNotBeReached")}
                         </p>
                       ) : (
                         <div className="flex flex-col gap-3">
                           <ToggleGroup
-                            label={t('screens.adminArea.liveTvPanel.pickBy')}
+                            label={t("screens.adminArea.liveTvPanel.pickBy")}
                             size="sm"
                             className="self-start"
                             value={iptvBy}
                             onValueChange={(next) => {
-                              if (next !== '') {
-                                setIptvBy(next === 'category' ? 'category' : 'country');
-                                setIptvPick('');
+                              if (next !== "") {
+                                setIptvBy(next === "category" ? "category" : "country");
+                                setIptvPick("");
                               }
                             }}
                           >
                             <Toggle value="country">
-                              {t('screens.adminArea.liveTvPanel.byCountry')}
+                              {t("screens.adminArea.liveTvPanel.byCountry")}
                             </Toggle>
                             <Toggle value="category">
-                              {t('screens.adminArea.liveTvPanel.byCategory')}
+                              {t("screens.adminArea.liveTvPanel.byCategory")}
                             </Toggle>
                           </ToggleGroup>
                           <Field
                             label={
-                              iptvBy === 'country'
-                                ? t('screens.adminArea.settingsPanel.country')
-                                : t('screens.adminArea.indexerCatalogueDialog.category')
+                              iptvBy === "country"
+                                ? t("screens.adminArea.settingsPanel.country")
+                                : t("screens.adminArea.indexerCatalogueDialog.category")
                             }
                           >
                             <Select
-                              value={iptvPick === '' ? null : iptvPick}
-                              placeholder={t('screens.adminArea.librarySettingsDialog.chooseOne')}
+                              value={iptvPick === "" ? null : iptvPick}
+                              placeholder={t("screens.adminArea.librarySettingsDialog.chooseOne")}
                               onValueChange={(next) => {
-                                setIptvPick(next ?? '');
+                                setIptvPick(next ?? "");
                               }}
                             >
                               {iptvOptions.map((option) => (
@@ -647,17 +647,17 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
                             </Select>
                           </Field>
                           <p className="text-xs text-muted">
-                            {t('screens.adminArea.liveTvPanel.iptvOrgListsFreeChannels')}
+                            {t("screens.adminArea.liveTvPanel.iptvOrgListsFreeChannels")}
                           </p>
                         </div>
                       )
                     ) : null}
 
-                    {way === 'xtream' ? null : (
+                    {way === "xtream" ? null : (
                       <>
                         <Field
-                          label={t('screens.adminArea.liveTvPanel.guideAddressOptional')}
-                          description={t('screens.adminArea.liveTvPanel.anXmltvGuideSaysWhatsOn')}
+                          label={t("screens.adminArea.liveTvPanel.guideAddressOptional")}
+                          description={t("screens.adminArea.liveTvPanel.anXmltvGuideSaysWhatsOn")}
                         >
                           <Input value={guideUrl} onValueChange={setGuideUrl} />
                         </Field>
@@ -688,17 +688,17 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
               key="footer"
               className="shrink-0 overflow-hidden"
               initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
+              animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={revealTransition(prefersReducedMotion)}
             >
               <DialogFooter
-                dismiss={{ label: t('common.back'), onChoose: back }}
+                dismiss={{ label: t("common.back"), onChoose: back }}
                 confirm={{
                   label:
-                    way === 'xtream' && xtream === null
-                      ? t('screens.adminArea.liveTvPanel.chooseCategories')
-                      : t('common.add'),
+                    way === "xtream" && xtream === null
+                      ? t("screens.adminArea.liveTvPanel.chooseCategories")
+                      : t("common.add"),
                   submit: true,
                   loading: isSaving,
                 }}
@@ -711,6 +711,6 @@ const AddLiveSourceDialog = ({ isOpen, onClose, onAdded }: AddLiveSourceDialogPr
   );
 };
 
-AddLiveSourceDialog.displayName = 'AddLiveSourceDialog';
+AddLiveSourceDialog.displayName = "AddLiveSourceDialog";
 
 export { AddLiveSourceDialog };

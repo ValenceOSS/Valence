@@ -1,11 +1,11 @@
-import { addDays } from '@ValenceCore/functions/addDays';
-import type { ICalEvent } from '@ValenceServer/calendar/ICalEvent';
+import { addDays } from "@ValenceCore/functions/addDays";
+import type { ICalEvent } from "@ValenceServer/calendar/ICalEvent";
 
 const LINE_OCTETS = 75;
 
-const REFRESH_EVERY = 'PT6H';
+const REFRESH_EVERY = "PT6H";
 
-const PRODUCT = '-//Valence//Release calendar//EN';
+const PRODUCT = "-//Valence//Release calendar//EN";
 
 /**
  * Escapes text as iCalendar asks a text value to be written: backslashes, semicolons and commas
@@ -16,10 +16,10 @@ const PRODUCT = '-//Valence//Release calendar//EN';
  */
 const escaped = (text: string): string =>
   text
-    .replaceAll('\\', '\\\\')
-    .replaceAll(';', '\\;')
-    .replaceAll(',', '\\,')
-    .replaceAll(/\r\n|\r|\n/g, '\\n');
+    .replaceAll("\\", "\\\\")
+    .replaceAll(";", "\\;")
+    .replaceAll(",", "\\,")
+    .replaceAll(/\r\n|\r|\n/g, "\\n");
 
 /**
  * Folds a content line at 75 octets, as iCalendar requires, each continuation starting with a
@@ -31,16 +31,16 @@ const escaped = (text: string): string =>
  */
 const folded = (line: string): string => {
   const parts: string[] = [];
-  let current = '';
+  let current = "";
   let octets = 0;
 
   for (const character of line) {
-    const size = Buffer.byteLength(character, 'utf8');
+    const size = Buffer.byteLength(character, "utf8");
     const room = parts.length === 0 ? LINE_OCTETS : LINE_OCTETS - 1;
 
     if (octets + size > room) {
       parts.push(current);
-      current = '';
+      current = "";
       octets = 0;
     }
 
@@ -50,7 +50,7 @@ const folded = (line: string): string => {
 
   parts.push(current);
 
-  return parts.join('\r\n ');
+  return parts.join("\r\n ");
 };
 
 /**
@@ -59,7 +59,7 @@ const folded = (line: string): string => {
  * @param day - The day, as YYYY-MM-DD.
  * @returns It as iCalendar writes it.
  */
-const dateOf = (day: string): string => day.replaceAll('-', '');
+const dateOf = (day: string): string => day.replaceAll("-", "");
 
 /**
  * Writes the release calendar as an iCalendar file a calendar app can subscribe to: each thing out
@@ -74,18 +74,18 @@ const writeICalendar = (
   events: readonly ICalEvent[],
   options: { name: string; stamp: Date },
 ): string => {
-  const stamp = `${options.stamp.toISOString().replaceAll(/[-:]/g, '').slice(0, 15)}Z`;
+  const stamp = `${options.stamp.toISOString().replaceAll(/[-:]/g, "").slice(0, 15)}Z`;
   const lines = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
     `PRODID:${PRODUCT}`,
-    'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
     `X-WR-CALNAME:${escaped(options.name)}`,
     `REFRESH-INTERVAL;VALUE=DURATION:${REFRESH_EVERY}`,
     `X-PUBLISHED-TTL:${REFRESH_EVERY}`,
     ...events.flatMap((event) => [
-      'BEGIN:VEVENT',
+      "BEGIN:VEVENT",
       `UID:${escaped(event.uid)}`,
       `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${dateOf(event.date)}`,
@@ -93,13 +93,13 @@ const writeICalendar = (
       `SUMMARY:${escaped(event.summary)}`,
       ...(event.description === null ? [] : [`DESCRIPTION:${escaped(event.description)}`]),
       ...(event.url === null ? [] : [`URL:${event.url}`]),
-      'TRANSP:TRANSPARENT',
-      'END:VEVENT',
+      "TRANSP:TRANSPARENT",
+      "END:VEVENT",
     ]),
-    'END:VCALENDAR',
+    "END:VCALENDAR",
   ];
 
-  return `${lines.map(folded).join('\r\n')}\r\n`;
+  return `${lines.map(folded).join("\r\n")}\r\n`;
 };
 
 export { writeICalendar };

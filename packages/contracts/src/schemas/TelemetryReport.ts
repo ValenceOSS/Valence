@@ -1,19 +1,19 @@
-import { z } from 'zod';
-import { CLIENT_KINDS } from './ClientKind';
+import { z } from "zod";
+import { CLIENT_KINDS } from "./ClientKind";
 
-const TELEMETRY_COUNT_BUCKETS = ['0', '1-9', '10-99', '100-999', '1000-9999', '10000+'] as const;
+const TELEMETRY_COUNT_BUCKETS = ["0", "1-9", "10-99", "100-999", "1000-9999", "10000+"] as const;
 
-const TELEMETRY_MEMORY_BUCKETS = ['<4', '4-8', '8-16', '16-32', '32-64', '64-128', '128+'] as const;
+const TELEMETRY_MEMORY_BUCKETS = ["<4", "4-8", "8-16", "16-32", "32-64", "64-128", "128+"] as const;
 
-const TELEMETRY_INSTALL_METHODS = ['docker', 'native', 'desktop', 'other'] as const;
+const TELEMETRY_INSTALL_METHODS = ["docker", "native", "desktop", "other"] as const;
 
-const TELEMETRY_PLATFORMS = ['linux', 'darwin', 'win32', 'freebsd', 'other'] as const;
+const TELEMETRY_PLATFORMS = ["linux", "darwin", "win32", "freebsd", "other"] as const;
 
-const TELEMETRY_ARCHITECTURES = ['x64', 'arm64', 'arm', 'other'] as const;
+const TELEMETRY_ARCHITECTURES = ["x64", "arm64", "arm", "other"] as const;
 
-const TELEMETRY_GPU_VENDORS = ['nvidia', 'amd', 'intel', 'apple', 'qualcomm', 'other'] as const;
+const TELEMETRY_GPU_VENDORS = ["nvidia", "amd", "intel", "apple", "qualcomm", "other"] as const;
 
-const TELEMETRY_DATABASES = ['postgres', 'mysql', 'mariadb'] as const;
+const TELEMETRY_DATABASES = ["postgres", "mysql", "mariadb"] as const;
 
 const TelemetryCountBucketSchema = z.enum(TELEMETRY_COUNT_BUCKETS);
 

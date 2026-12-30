@@ -1,35 +1,35 @@
-import { useCallback, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Search } from '@keyline-icons/react-native';
-import { BookOpen, Broadcast, Film, Headphones, Home, Tv } from '@keyline-icons/react-native/fill';
-import { Face } from '@ValenceTv/components/Face/Face';
-import { Glass } from '@ValenceTv/components/Glass/Glass';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { TabBar } from '@ValenceTv/components/TabBar/TabBar';
-import { useReportSpot } from '@ValenceTv/layout/useReportSpot';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { LOCKUP } from '@ValenceTv/theme/LOCKUP';
-import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
-import type { Tab } from '@ValenceTv/navigation/Tab';
-import type { TopBarProps } from './TopBar.types';
-import { t } from '@ValenceI18n/t';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useCallback, useMemo, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { Search } from "@keyline-icons/react-native";
+import { BookOpen, Broadcast, Film, Headphones, Home, Tv } from "@keyline-icons/react-native/fill";
+import { Face } from "@ValenceTv/components/Face/Face";
+import { Glass } from "@ValenceTv/components/Glass/Glass";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { TabBar } from "@ValenceTv/components/TabBar/TabBar";
+import { useReportSpot } from "@ValenceTv/layout/useReportSpot";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { LOCKUP } from "@ValenceTv/theme/LOCKUP";
+import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
+import type { Tab } from "@ValenceTv/navigation/Tab";
+import type { TopBarProps } from "./TopBar.types";
+import { t } from "@ValenceI18n/t";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 type TopTab = { id: Tab; label: string; icon: typeof Home };
 
-const HOME: TopTab = { id: 'home', label: t('common.home'), icon: Home };
+const HOME: TopTab = { id: "home", label: t("common.home"), icon: Home };
 
-const FILMS: TopTab = { id: 'films', label: t('common.films'), icon: Film };
+const FILMS: TopTab = { id: "films", label: t("common.films"), icon: Film };
 
-const SHOWS: TopTab = { id: 'shows', label: t('common.shows'), icon: Tv };
+const SHOWS: TopTab = { id: "shows", label: t("common.shows"), icon: Tv };
 
-const MUSIC: TopTab = { id: 'music', label: t('common.audio'), icon: Headphones };
+const MUSIC: TopTab = { id: "music", label: t("common.audio"), icon: Headphones };
 
-const BOOKS: TopTab = { id: 'books', label: t('common.books'), icon: BookOpen };
+const BOOKS: TopTab = { id: "books", label: t("common.books"), icon: BookOpen };
 
-const LIVE: TopTab = { id: 'live', label: t('common.liveTv'), icon: Broadcast };
+const LIVE: TopTab = { id: "live", label: t("common.liveTv"), icon: Broadcast };
 
 const NAME_SIZE = tokens.type.heading;
 
@@ -108,13 +108,13 @@ const TopBar = ({
   const { ref: holdMark, onLayout: markLaidOut } = useReportSpot(onMarkAt);
   const searchRef = useCallback(
     (element: View | null) => {
-      itemRef('search', element);
+      itemRef("search", element);
     },
     [itemRef],
   );
   const faceRef = useCallback(
     (element: View | null) => {
-      itemRef('account', element);
+      itemRef("account", element);
       setFace(element);
     },
     [itemRef],
@@ -131,7 +131,7 @@ const TopBar = ({
         >
           <LayersMark width={MARK.width} height={MARK.height} isAnimated />
         </View>
-        <Text style={styles.name}>{t('common.valence')}</Text>
+        <Text style={styles.name}>{t("common.valence")}</Text>
       </View>
 
       <Glass cornerRadius={tokens.radii.round} style={styles.glass}>
@@ -139,20 +139,20 @@ const TopBar = ({
           <Focusable
             ref={searchRef}
             {...down}
-            label={t('common.search')}
+            label={t("common.search")}
             scale={1.08}
             onFocus={() => {
-              onChoose('search');
+              onChoose("search");
             }}
             onPress={() => {
-              onChoose('search');
+              onChoose("search");
             }}
           >
             {(isFocused) => (
               <View
                 style={[
                   styles.round,
-                  current === 'search' && styles.current,
+                  current === "search" && styles.current,
                   isFocused && styles.focused,
                 ]}
               >
@@ -180,17 +180,17 @@ const TopBar = ({
               ref={faceRef}
               nextFocusRight={rightOfTheBar ?? face}
               {...down}
-              label={t('tv.topBar.nameSProfile', { name: profile.name })}
+              label={t("tv.topBar.nameSProfile", { name: profile.name })}
               scale={1.08}
               onFocus={() => {
-                onChoose('account');
+                onChoose("account");
                 onTabFocus(true);
               }}
               onBlur={() => {
                 onTabFocus(false);
               }}
               onPress={() => {
-                onChoose('account');
+                onChoose("account");
               }}
             >
               {(isFocused) => (
@@ -211,34 +211,34 @@ const TopBar = ({
   );
 };
 
-TopBar.displayName = 'TopBar';
+TopBar.displayName = "TopBar";
 
 const styles = StyleSheet.create({
   bar: {
-    position: 'absolute',
+    position: "absolute",
     top: tokens.space.md,
     left: 0,
     right: 0,
-    alignItems: 'center',
+    alignItems: "center",
   },
   brand: {
-    position: 'absolute',
+    position: "absolute",
     left: tokens.space.edge,
     top: tokens.space.sm,
-    flexDirection: 'row',
-    alignItems: 'baseline',
+    flexDirection: "row",
+    alignItems: "baseline",
     gap: NAME_SIZE * LOCKUP.gapOfTheSize,
   },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: NAME_SIZE,
-    fontWeight: '800',
+    fontWeight: "800",
     letterSpacing: NAME_SIZE * LOCKUP.tracking,
   },
   capsule: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.xs,
     padding: tokens.space.xs,
   },
@@ -247,11 +247,11 @@ const styles = StyleSheet.create({
     width: ROUND_SIZE,
     height: ROUND_SIZE,
     borderRadius: ROUND_SIZE / 2,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
-  current: { backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: ROUND_SIZE / 2 },
-  focused: { backgroundColor: '#ffffff', borderRadius: ROUND_SIZE / 2 },
+  current: { backgroundColor: "rgba(255,255,255,0.16)", borderRadius: ROUND_SIZE / 2 },
+  focused: { backgroundColor: "#ffffff", borderRadius: ROUND_SIZE / 2 },
   face: { paddingHorizontal: 4 },
   hidden: { opacity: 0 },
 });

@@ -1,14 +1,14 @@
-import { withFrameQuery } from '@ValenceContracts/functions/withFrameQuery';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { readRefusal } from './readRefusal';
-import type { Refusal } from './readRefusal';
-import { AccountListSchema, AccountSchema } from '@ValenceContracts/schemas/Account';
-import type { Account } from '@ValenceContracts/schemas/Account';
-import type { Avatar, PhotoFrame, ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
-import { IssuedSetupLinkSchema } from '@ValenceContracts/schemas/SetupLink';
-import type { SetupLinkLifetime } from '@ValenceContracts/schemas/SetupLink';
-import { z } from 'zod';
-import { t } from '@ValenceI18n/t';
+import { withFrameQuery } from "@ValenceContracts/functions/withFrameQuery";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { readRefusal } from "./readRefusal";
+import type { Refusal } from "./readRefusal";
+import { AccountListSchema, AccountSchema } from "@ValenceContracts/schemas/Account";
+import type { Account } from "@ValenceContracts/schemas/Account";
+import type { Avatar, PhotoFrame, ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
+import { IssuedSetupLinkSchema } from "@ValenceContracts/schemas/SetupLink";
+import type { SetupLinkLifetime } from "@ValenceContracts/schemas/SetupLink";
+import { z } from "zod";
+import { t } from "@ValenceI18n/t";
 
 const AddedAccountSchema = z.object({
   account: AccountSchema,
@@ -22,7 +22,7 @@ type AddedAccount = z.infer<typeof AddedAccountSchema>;
  * the administration page needs to show them all in one table.
  */
 const fetchAccounts = async (): Promise<Account[]> =>
-  (await readFromServer('/api/admin/accounts', AccountListSchema)).accounts;
+  (await readFromServer("/api/admin/accounts", AccountListSchema)).accounts;
 
 /**
  * Bans an account, with a reason the person is shown when they next try to sign in. Their sessions
@@ -34,14 +34,14 @@ const fetchAccounts = async (): Promise<Account[]> =>
  */
 const banAccount = async (userId: string, reason: string): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}/ban`, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ reason }),
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -53,12 +53,12 @@ const banAccount = async (userId: string, reason: string): Promise<Refusal> => {
  */
 const unbanAccount = async (userId: string): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}/ban`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -71,12 +71,12 @@ const unbanAccount = async (userId: string): Promise<Refusal> => {
  */
 const removeAccount = async (userId: string): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -93,29 +93,29 @@ const inviteAccount = async (request: {
   email?: string;
   password?: string;
   lifetimeDays?: SetupLinkLifetime;
-}): Promise<{ kind: 'added'; added: AddedAccount } | { kind: 'refused'; refusal: Refusal }> => {
-  const response = await fetch('/api/admin/accounts', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+}): Promise<{ kind: "added"; added: AddedAccount } | { kind: "refused"; refusal: Refusal }> => {
+  const response = await fetch("/api/admin/accounts", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(request),
   }).catch(() => null);
 
   if (response === null) {
-    return { kind: 'refused', refusal: { message: t('common.theServerCouldNotBeReached') } };
+    return { kind: "refused", refusal: { message: t("common.theServerCouldNotBeReached") } };
   }
 
   if (!response.ok) {
-    return { kind: 'refused', refusal: await readRefusal(response) };
+    return { kind: "refused", refusal: await readRefusal(response) };
   }
 
   const read = AddedAccountSchema.safeParse(await response.json().catch(() => null));
 
   return read.success
-    ? { kind: 'added', added: read.data }
+    ? { kind: "added", added: read.data }
     : {
-        kind: 'refused',
-        refusal: { message: t('client.admin.readRefusal.thatCouldNotBeDoneTry') },
+        kind: "refused",
+        refusal: { message: t("client.admin.readRefusal.thatCouldNotBeDoneTry") },
       };
 };
 
@@ -132,14 +132,14 @@ const editAccount = async (
   changes: { name?: string; username?: string; email?: string | null; discordId?: string | null },
 ): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}`, {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(changes),
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -153,14 +153,14 @@ const editAccount = async (
  */
 const resetAccountPassword = async (userId: string, password: string): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}/password`, {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ password }),
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -178,14 +178,14 @@ const setAccountPhoto = async (
   frame: PhotoFrame | null = null,
 ): Promise<Refusal> => {
   const response = await fetch(withFrameQuery(`/api/admin/accounts/${userId}/photo`, frame), {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': photo.type },
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": photo.type },
     body: photo,
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -201,14 +201,14 @@ const setAccountAvatar = async (
   changes: { avatar?: Avatar; colour?: ProfileColour },
 ): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}/avatar`, {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(changes),
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 

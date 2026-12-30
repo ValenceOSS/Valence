@@ -1,49 +1,49 @@
-import { render, screen } from '@testing-library/react';
-import { Star } from '@keyline-icons/react';
-import { describe, expect, it } from 'vitest';
-import type { BadgeSize, BadgeTone } from './Badge.types';
-import { Badge } from './Badge';
+import { render, screen } from "@testing-library/react";
+import { Star } from "@keyline-icons/react";
+import { describe, expect, it } from "vitest";
+import type { BadgeSize, BadgeTone } from "./Badge.types";
+import { Badge } from "./Badge";
 
-describe('Badge', () => {
-  it('says its words in its tone', () => {
+describe("Badge", () => {
+  it("says its words in its tone", () => {
     render(<Badge tone="success">Ready</Badge>);
-    expect(screen.getByText('Ready').closest('.v-badge')).toHaveAttribute('data-tone', 'success');
+    expect(screen.getByText("Ready").closest(".v-badge")).toHaveAttribute("data-tone", "success");
   });
 
-  it('is read by its label when it has only a mark', () => {
+  it("is read by its label when it has only a mark", () => {
     render(<Badge tone="error" label="Failed" />);
-    expect(screen.getByRole('img', { name: 'Failed' })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Failed" })).toBeInTheDocument();
   });
 
-  it('spins while working and says so', () => {
+  it("spins while working and says so", () => {
     render(<Badge tone="working">Scanning</Badge>);
-    expect(screen.getByText('Scanning')).toBeInTheDocument();
-    expect(screen.getByLabelText('In progress')).toBeInTheDocument();
+    expect(screen.getByText("Scanning")).toBeInTheDocument();
+    expect(screen.getByLabelText("In progress")).toBeInTheDocument();
   });
 
-  it('takes a custom colour as its tone', () => {
+  it("takes a custom colour as its tone", () => {
     render(<Badge colour="#ff0000">Custom</Badge>);
-    const badge = screen.getByText('Custom').closest<HTMLElement>('.v-badge');
-    expect(badge).toHaveAttribute('data-tone', 'custom');
-    expect(badge?.style.getPropertyValue('--tone')).toBe('#ff0000');
+    const badge = screen.getByText("Custom").closest<HTMLElement>(".v-badge");
+    expect(badge).toHaveAttribute("data-tone", "custom");
+    expect(badge?.style.getPropertyValue("--tone")).toBe("#ff0000");
   });
-  it('takes every tone and size, softly or shining', () => {
+  it("takes every tone and size, softly or shining", () => {
     const tones: BadgeTone[] = [
-      'quiet',
-      'accent',
-      'success',
-      'warning',
-      'error',
-      'info',
-      'working',
-      'pending',
-      'ended',
-      'contrast',
-      'overlay',
-      'outline',
-      'dashed',
+      "quiet",
+      "accent",
+      "success",
+      "warning",
+      "error",
+      "info",
+      "working",
+      "pending",
+      "ended",
+      "contrast",
+      "overlay",
+      "outline",
+      "dashed",
     ];
-    const sizes: BadgeSize[] = ['xs', 'sm', 'md', 'count', 'tally'];
+    const sizes: BadgeSize[] = ["xs", "sm", "md", "count", "tally"];
     for (const tone of tones)
       for (const size of sizes)
         for (const soft of [false, true]) {
@@ -52,12 +52,12 @@ describe('Badge', () => {
               {tone}
             </Badge>,
           );
-          expect(container.firstElementChild).toHaveAttribute('data-size', size);
+          expect(container.firstElementChild).toHaveAttribute("data-size", size);
           unmount();
         }
   });
 
-  it('shines work under way by itself, and nothing else unless asked', () => {
+  it("shines work under way by itself, and nothing else unless asked", () => {
     const { container } = render(
       <>
         <Badge tone="working">Scanning</Badge>
@@ -67,36 +67,36 @@ describe('Badge', () => {
         <Badge tone="pending">Queued</Badge>
       </>,
     );
-    expect(container.querySelectorAll('[data-shine]')).toHaveLength(1);
+    expect(container.querySelectorAll("[data-shine]")).toHaveLength(1);
   });
 
-  it('shows a mark alone at either size, hidden from readers without a label', () => {
+  it("shows a mark alone at either size, hidden from readers without a label", () => {
     const { container, rerender } = render(<Badge tone="info" size="md" />);
-    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+    expect(container.firstElementChild).toHaveAttribute("aria-hidden", "true");
     rerender(<Badge tone="info" size="sm" icon={Star} label="Starred" />);
-    expect(screen.getByRole('img', { name: 'Starred' })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Starred" })).toBeInTheDocument();
     rerender(
       <Badge tone="success" icon={null}>
         Done
       </Badge>,
     );
-    expect(container.querySelector('svg')).toBeNull();
+    expect(container.querySelector("svg")).toBeNull();
     rerender(
       <Badge colour="#00ff00" shine>
         Custom
       </Badge>,
     );
-    expect(container.firstElementChild).toHaveAttribute('data-soft');
+    expect(container.firstElementChild).toHaveAttribute("data-soft");
   });
 
-  it('fills with its own colour when told not to be soft', () => {
+  it("fills with its own colour when told not to be soft", () => {
     const { container } = render(
       <Badge colour="#00ff00" soft={false}>
         Films
       </Badge>,
     );
 
-    expect(container.firstElementChild).not.toHaveAttribute('data-soft');
-    expect(container.firstElementChild).toHaveAttribute('data-tone', 'custom');
+    expect(container.firstElementChild).not.toHaveAttribute("data-soft");
+    expect(container.firstElementChild).toHaveAttribute("data-tone", "custom");
   });
 });

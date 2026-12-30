@@ -3,7 +3,7 @@ import type {
   MediaLink,
   MediaOrigin,
   RecordedSource,
-} from '@ValenceContracts/schemas/MediaOrigin';
+} from "@ValenceContracts/schemas/MediaOrigin";
 
 /**
  * Says where one file came from: what the requests service filed comes first, since it knows the
@@ -28,7 +28,7 @@ const originOf = (
     return { ...recorded, link };
   }
 
-  return { source: 'disk', via: null, link };
+  return { source: "disk", via: null, link };
 };
 
 export { originOf };

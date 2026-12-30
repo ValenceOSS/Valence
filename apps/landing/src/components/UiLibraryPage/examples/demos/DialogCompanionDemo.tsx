@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { Dialog } from "@ValenceUI/Dialog";
+import { DialogCompanion } from "@ValenceUI/DialogCompanion";
+import { DialogContent } from "@ValenceUI/DialogContent";
+import { DialogTitle } from "@ValenceUI/DialogTitle";
 
 /**
  * A dialog that opens a companion beside itself, the way a title's dialog opens a person's, so the
@@ -61,6 +61,6 @@ const DialogCompanionDemo = () => {
   );
 };
 
-DialogCompanionDemo.displayName = 'DialogCompanionDemo';
+DialogCompanionDemo.displayName = "DialogCompanionDemo";
 
 export { DialogCompanionDemo };

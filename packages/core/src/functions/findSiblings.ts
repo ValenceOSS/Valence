@@ -1,5 +1,5 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { isSameSeries } from '@ValenceCore/functions/isSameSeries';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { isSameSeries } from "@ValenceCore/functions/isSameSeries";
 
 /**
  * Finds the other episodes of the same season as one episode, which is what the player's episode

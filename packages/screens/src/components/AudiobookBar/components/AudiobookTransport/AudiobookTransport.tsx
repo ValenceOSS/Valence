@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import {
   Pause as PauseFilledIcon,
   Play as PlayFilledIcon,
@@ -7,22 +7,22 @@ import {
   RotateCw as RotateCwFilledIcon,
   SkipBack as SkipBackFilledIcon,
   SkipForward as SkipForwardFilledIcon,
-} from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
-import { spring } from '@ValenceLabs/core/animations/spring';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { BarButton } from '@ValenceScreens/components/BarButton/BarButton';
-import { chapterPlaying } from '@ValenceClient/books/chapterPlaying';
-import { goToChapterBeside } from '@ValenceClient/books/goToChapterBeside';
-import { LISTENING_CHOICES } from '@ValenceClient/books/LISTENING_CHOICES';
-import type { Variants } from 'motion/react';
-import type { AudiobookTransportProps } from './AudiobookTransport.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
+import { spring } from "@ValenceLabs/core/animations/spring";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { BarButton } from "@ValenceScreens/components/BarButton/BarButton";
+import { chapterPlaying } from "@ValenceClient/books/chapterPlaying";
+import { goToChapterBeside } from "@ValenceClient/books/goToChapterBeside";
+import { LISTENING_CHOICES } from "@ValenceClient/books/LISTENING_CHOICES";
+import type { Variants } from "motion/react";
+import type { AudiobookTransportProps } from "./AudiobookTransport.types";
+import { t } from "@ValenceI18n/t";
 
 const POPPING: Variants = {
   hidden: { opacity: 0, scale: 0.5 },
@@ -53,7 +53,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
     <div className="flex min-w-0 flex-col items-center gap-1">
       <div className="flex items-center gap-1 sm:gap-2">
         <BarButton
-          label={t('common.chapterBefore')}
+          label={t("common.chapterBefore")}
           glyph={SkipBackFilledIcon}
           isDisabled={state.chapters.length === 0}
           className="hidden sm:inline-flex"
@@ -63,7 +63,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
         />
 
         <BarButton
-          label={t('common.backBackSecondsSeconds', {
+          label={t("common.backBackSecondsSeconds", {
             backSeconds: LISTENING_CHOICES.backSeconds.toString(),
           })}
           glyph={RotateCcwFilledIcon}
@@ -78,7 +78,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
           shape="pill"
           morph={false}
           tooltip={false}
-          aria-label={state.isPlaying ? t('common.pause') : t('common.play')}
+          aria-label={state.isPlaying ? t("common.pause") : t("common.play")}
           className="relative size-9 px-0"
           onClick={() => {
             player.toggle();
@@ -86,7 +86,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
         >
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span
-              key={isWaiting ? 'loading' : state.isPlaying ? 'pause' : 'play'}
+              key={isWaiting ? "loading" : state.isPlaying ? "pause" : "play"}
               variants={isStill ? fadeVariants : POPPING}
               initial="hidden"
               animate="shown"
@@ -95,7 +95,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
               className="flex"
             >
               {isWaiting ? (
-                <Spinner size="sm" label={t('common.loading')} />
+                <Spinner size="sm" label={t("common.loading")} />
               ) : (
                 <Icon of={state.isPlaying ? PauseFilledIcon : PlayFilledIcon} size={18} />
               )}
@@ -104,7 +104,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
         </Button>
 
         <BarButton
-          label={t('common.onForwardSecondsSeconds', {
+          label={t("common.onForwardSecondsSeconds", {
             forwardSeconds: LISTENING_CHOICES.forwardSeconds.toString(),
           })}
           glyph={RotateCwFilledIcon}
@@ -114,7 +114,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
         />
 
         <BarButton
-          label={t('common.nextChapter')}
+          label={t("common.nextChapter")}
           glyph={SkipForwardFilledIcon}
           isDisabled={state.chapters.length === 0 || playing >= state.chapters.length - 1}
           className="hidden sm:inline-flex"
@@ -129,7 +129,7 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
           {formatDuration(position)}
         </span>
         <Slider
-          aria-label={t('screens.audiobookBar.whereTheBookIs')}
+          aria-label={t("screens.audiobookBar.whereTheBookIs")}
           value={Math.min(position, state.durationSeconds)}
           max={Math.max(state.durationSeconds, 1)}
           step={1}
@@ -151,6 +151,6 @@ const AudiobookTransport = ({ state, player }: AudiobookTransportProps) => {
   );
 };
 
-AudiobookTransport.displayName = 'AudiobookTransport';
+AudiobookTransport.displayName = "AudiobookTransport";
 
 export { AudiobookTransport };

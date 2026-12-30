@@ -1,20 +1,20 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { say as toast } from '@ValenceLabs/core/components/Toast/say';
-import { radioQueries } from '@ValenceClient/query/radioQueries';
-import { addOwnStation, importStations } from '@ValenceClient/radio/fetchRadio';
-import type { AddStationDialogProps } from './AddStationDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { FileInput } from "@ValenceLabs/core/components/FileInput/FileInput";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { say as toast } from "@ValenceLabs/core/components/Toast/say";
+import { radioQueries } from "@ValenceClient/query/radioQueries";
+import { addOwnStation, importStations } from "@ValenceClient/radio/fetchRadio";
+import type { AddStationDialogProps } from "./AddStationDialog.types";
+import { t } from "@ValenceI18n/t";
 
 const MOST_FILE_BYTES = 512 * 1024;
 
@@ -27,27 +27,27 @@ const MOST_FILE_BYTES = 512 * 1024;
  */
 const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
   const cache = useQueryClient();
-  const [name, setName] = useState('');
-  const [streamUrl, setStreamUrl] = useState('');
-  const [logoUrl, setLogoUrl] = useState('');
-  const [tags, setTags] = useState('');
+  const [name, setName] = useState("");
+  const [streamUrl, setStreamUrl] = useState("");
+  const [logoUrl, setLogoUrl] = useState("");
+  const [tags, setTags] = useState("");
   const [isSaving, setIsSaving] = useState(false);
 
   const finish = () => {
-    setName('');
-    setStreamUrl('');
-    setLogoUrl('');
-    setTags('');
+    setName("");
+    setStreamUrl("");
+    setLogoUrl("");
+    setTags("");
     void cache.invalidateQueries({ queryKey: radioQueries.key });
     onClose();
   };
 
   const isWeb = (address: string) => /^https?:\/\/\S+$/iu.test(address.trim());
-  const isReady = name.trim() !== '' && isWeb(streamUrl) && (logoUrl === '' || isWeb(logoUrl));
+  const isReady = name.trim() !== "" && isWeb(streamUrl) && (logoUrl === "" || isWeb(logoUrl));
 
   return (
     <Dialog
-      label={t('screens.radio.addAStation')}
+      label={t("screens.radio.addAStation")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -57,16 +57,16 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
       focusFirst
     >
       <DialogHeader>
-        <DialogTitle>{t('screens.radio.addAStation')}</DialogTitle>
-        <DialogSubtitle>{t('screens.radio.addAStationDetail')}</DialogSubtitle>
+        <DialogTitle>{t("screens.radio.addAStation")}</DialogTitle>
+        <DialogSubtitle>{t("screens.radio.addAStationDetail")}</DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-5">
-          <Field label={t('common.name')}>
+          <Field label={t("common.name")}>
             <Input value={name} onValueChange={setName} />
           </Field>
-          <Field label={t('screens.adminArea.liveTvPanel.streamAddress')}>
+          <Field label={t("screens.adminArea.liveTvPanel.streamAddress")}>
             <Input
               type="url"
               value={streamUrl}
@@ -74,10 +74,10 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
               placeholder="https://"
             />
           </Field>
-          <Field label={t('screens.adminArea.liveTvPanel.logoAddressOptional')}>
+          <Field label={t("screens.adminArea.liveTvPanel.logoAddressOptional")}>
             <Input type="url" value={logoUrl} onValueChange={setLogoUrl} placeholder="https://" />
           </Field>
-          <Field label={t('screens.radio.genres')} description={t('screens.radio.genresDetail')}>
+          <Field label={t("screens.radio.genres")} description={t("screens.radio.genresDetail")}>
             <Input value={tags} onValueChange={setTags} />
           </Field>
         </div>
@@ -99,7 +99,7 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
               }
 
               if (file.size > MOST_FILE_BYTES) {
-                failed(t('screens.radio.thatFileIsTooBig'));
+                failed(t("screens.radio.thatFileIsTooBig"));
 
                 return;
               }
@@ -109,8 +109,8 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
 
                 toast(
                   added === null || added === 0
-                    ? t('screens.radio.noStationsWereFoundInIt')
-                    : t('screens.radio.count.stationsAdded', { count: added }),
+                    ? t("screens.radio.noStationsWereFoundInIt")
+                    : t("screens.radio.count.stationsAdded", { count: added }),
                 );
 
                 if (added !== null && added > 0) {
@@ -119,12 +119,12 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
               });
             }}
           >
-            {t('screens.radio.importAFile')}
+            {t("screens.radio.importAFile")}
           </FileInput>
         }
-        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
-          label: t('screens.radio.addStation'),
+          label: t("screens.radio.addStation"),
           disabled: !isReady,
           loading: isSaving,
           onChoose: () => {
@@ -132,16 +132,16 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
             void addOwnStation({
               name: name.trim(),
               streamUrl: streamUrl.trim(),
-              logoUrl: logoUrl.trim() === '' ? null : logoUrl.trim(),
+              logoUrl: logoUrl.trim() === "" ? null : logoUrl.trim(),
               tags: tags
-                .split(',')
+                .split(",")
                 .map((tag) => tag.trim())
-                .filter((tag) => tag !== ''),
+                .filter((tag) => tag !== ""),
             }).then((added) => {
               setIsSaving(false);
 
               if (added === null) {
-                failed(t('common.thatCouldNotBeSavedTryAgain'));
+                failed(t("common.thatCouldNotBeSavedTryAgain"));
 
                 return;
               }
@@ -155,6 +155,6 @@ const AddStationDialog = ({ isOpen, onClose }: AddStationDialogProps) => {
   );
 };
 
-AddStationDialog.displayName = 'AddStationDialog';
+AddStationDialog.displayName = "AddStationDialog";
 
 export { AddStationDialog };

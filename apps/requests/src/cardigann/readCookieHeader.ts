@@ -1,17 +1,17 @@
 const ATTRIBUTES = new Set([
-  'comment',
-  'commenturl',
-  'domain',
-  'expires',
-  'max-age',
-  'path',
-  'port',
-  'secure',
-  'version',
-  'httponly',
-  'samesite',
-  'partitioned',
-  'priority',
+  "comment",
+  "commenturl",
+  "domain",
+  "expires",
+  "max-age",
+  "path",
+  "port",
+  "secure",
+  "version",
+  "httponly",
+  "samesite",
+  "partitioned",
+  "priority",
 ]);
 
 /**
@@ -24,7 +24,7 @@ const ATTRIBUTES = new Set([
 const readCookieHeader = (header: string): Record<string, string> =>
   Object.fromEntries(
     [...header.matchAll(/([^()<>@,;:\\"/[\]?={}\s]+)=([^,;\\"\s]*)/g)].flatMap(
-      ([, name = '', value = '']) => (ATTRIBUTES.has(name.toLowerCase()) ? [] : [[name, value]]),
+      ([, name = "", value = ""]) => (ATTRIBUTES.has(name.toLowerCase()) ? [] : [[name, value]]),
     ),
   );
 

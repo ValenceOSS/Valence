@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { cancelMediaImport } from '@ValenceClient/imports/cancelMediaImport';
-import { startMediaImport } from '@ValenceClient/imports/startMediaImport';
-import type { MediaImportRun } from '@ValenceContracts/schemas/MediaImport';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { RunProgress } from '@ValenceScreens/components/ImportWizard/components/RunProgress/RunProgress';
-import { useImportRun } from '@ValenceScreens/components/ImportWizard/useImportRun';
-import type { ImportStepProps } from './ImportStep.types';
+import { useEffect, useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { Callout } from "@ValenceUI/Callout";
+import { cancelMediaImport } from "@ValenceClient/imports/cancelMediaImport";
+import { startMediaImport } from "@ValenceClient/imports/startMediaImport";
+import type { MediaImportRun } from "@ValenceContracts/schemas/MediaImport";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { RunProgress } from "@ValenceScreens/components/ImportWizard/components/RunProgress/RunProgress";
+import { useImportRun } from "@ValenceScreens/components/ImportWizard/useImportRun";
+import type { ImportStepProps } from "./ImportStep.types";
 
 /**
  * The import itself, followed live until it is done, with a way to stop it and to carry on after a
@@ -22,18 +22,18 @@ const ImportStep = ({ started, onFinished }: ImportStepProps) => {
   const run = useImportRun(current) ?? current;
 
   useEffect(() => {
-    if (run.state === 'completed') {
+    if (run.state === "completed") {
       onFinished(run);
     }
   }, [run, onFinished]);
 
-  if (run.state === 'importing' || run.state === 'planning') {
+  if (run.state === "importing" || run.state === "planning") {
     return (
       <RunProgress
         run={run}
         onCancel={() => {
           void cancelMediaImport(run.id).then((answer) => {
-            if (answer.kind === 'answered') {
+            if (answer.kind === "answered") {
               setCurrent(answer.value);
             }
           });
@@ -42,21 +42,21 @@ const ImportStep = ({ started, onFinished }: ImportStepProps) => {
     );
   }
 
-  if (run.state === 'completed') {
+  if (run.state === "completed") {
     return null;
   }
 
   return (
     <div className="flex flex-col gap-4">
       <Callout
-        tone={run.state === 'failed' ? 'danger' : 'quiet'}
+        tone={run.state === "failed" ? "danger" : "quiet"}
         title={
           run.failure === null
-            ? t('screens.importWizard.importStep.theImportStopped')
+            ? t("screens.importWizard.importStep.theImportStopped")
             : translateMessage(run.failure)
         }
       >
-        {t('screens.importWizard.importStep.carryingOnPicksUpWhereItStopped')}
+        {t("screens.importWizard.importStep.carryingOnPicksUpWhereItStopped")}
       </Callout>
 
       <div className="flex justify-end">
@@ -65,19 +65,19 @@ const ImportStep = ({ started, onFinished }: ImportStepProps) => {
           size="lg"
           onClick={() => {
             void startMediaImport(run.id).then((answer) => {
-              if (answer.kind === 'answered') {
+              if (answer.kind === "answered") {
                 setCurrent(answer.value);
               }
             });
           }}
         >
-          {t('common.resume')}
+          {t("common.resume")}
         </Button>
       </div>
     </div>
   );
 };
 
-ImportStep.displayName = 'ImportStep';
+ImportStep.displayName = "ImportStep";
 
 export { ImportStep };

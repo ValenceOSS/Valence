@@ -1,9 +1,9 @@
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 type ProfileFaceProps = {
   profile: ViewerProfile;
   pending?: File | null;
-  shape?: 'circle' | 'tile';
+  shape?: "circle" | "tile";
   isLifted?: boolean;
   showsPin?: boolean;
   isUnmarked?: boolean;

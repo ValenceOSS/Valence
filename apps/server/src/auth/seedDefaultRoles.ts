@@ -2,9 +2,9 @@ import {
   ADMINISTRATOR_ROLE_NAME,
   DEFAULT_ROLES,
   DEFAULT_ROLE_NAME,
-} from '@ValenceCore/functions/defaultRoles';
-import type { SettingsStore } from '@ValenceServer/settings/ServerSettings';
-import type { PermissionService } from './PermissionService';
+} from "@ValenceCore/functions/defaultRoles";
+import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
+import type { PermissionService } from "./PermissionService";
 
 type SeedableAccount = {
   id: string;
@@ -77,14 +77,14 @@ const seedDefaultRoles = async ({
       continue;
     }
 
-    if (account.role === 'admin' && administrator !== undefined) {
+    if (account.role === "admin" && administrator !== undefined) {
       await permissions.assignRole(account.id, administrator.id);
       administratorsCarried += 1;
 
       continue;
     }
 
-    if (account.role !== 'admin' && member !== undefined) {
+    if (account.role !== "admin" && member !== undefined) {
       await permissions.assignRole(account.id, member.id);
       membersAssigned += 1;
     }

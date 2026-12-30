@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { SHEET_HOLD } from '@ValenceMobile/components/ASheet/SHEET_HOLD';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomSheet';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ASheetProps } from './ASheet.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { SHEET_HOLD } from "@ValenceMobile/components/ASheet/SHEET_HOLD";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { ABottomSheet } from "@ValenceMobile/components/ABottomSheet/ABottomSheet";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ASheetProps } from "./ASheet.types";
+import { t } from "@ValenceI18n/t";
 
 const PULLED_TO_CLOSE = 70;
 
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
 const ASheet = ({
   isOpen,
   title,
-  closeLabel = t('common.done'),
+  closeLabel = t("common.done"),
   onClose,
   footer,
   tallest,
@@ -93,6 +93,6 @@ const ASheet = ({
   );
 };
 
-ASheet.displayName = 'ASheet';
+ASheet.displayName = "ASheet";
 
 export { ASheet };

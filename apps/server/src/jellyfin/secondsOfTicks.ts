@@ -1,4 +1,4 @@
-import { TICKS_PER_SECOND } from '@ValenceServer/jellyfin/ticksOf';
+import { TICKS_PER_SECOND } from "@ValenceServer/jellyfin/ticksOf";
 
 /**
  * Turns Jellyfin's ticks back into seconds.

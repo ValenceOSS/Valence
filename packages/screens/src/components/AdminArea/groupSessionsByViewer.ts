@@ -1,5 +1,5 @@
-import { nameOfSession } from '@ValenceScreens/admin/nameOfSession';
-import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
+import { nameOfSession } from "@ValenceScreens/admin/nameOfSession";
+import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
 
 type SessionGroup = { key: string; label: string; sessions: ActiveSession[] };
 
@@ -30,12 +30,12 @@ const groupSessionsByViewer = (sessions: ActiveSession[]): SessionGroup[] => {
 
   for (const session of sessions) {
     const key = session.isGuest
-      ? `guest:${session.guestOf ?? 'unknown'}`
+      ? `guest:${session.guestOf ?? "unknown"}`
       : (session.profileId ??
         session.accountId ??
         (session.fromServer === null
-          ? 'unknown'
-          : `linked:${session.fromServer}:${session.profileName ?? ''}`));
+          ? "unknown"
+          : `linked:${session.fromServer}:${session.profileName ?? ""}`));
     const existing = groups.get(key);
 
     if (existing === undefined) {

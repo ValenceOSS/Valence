@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { TitleScope } from '@ValenceClient/admin/fetchTitleMetadata';
+import type { ReactNode } from "react";
+import type { TitleScope } from "@ValenceClient/admin/fetchTitleMetadata";
 
 type TitleDetailsProps = {
   mediaId: string;

@@ -1,6 +1,6 @@
-import { ADMINISTRATOR } from '@ValenceContracts/schemas/Permission';
-import type { GrantedPermission } from '@ValenceContracts/schemas/Permission';
-import type { PluginManifest } from '@ValenceSDK/manifest/PluginManifestSchema';
+import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
+import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
+import type { PluginManifest } from "@ValenceSDK/manifest/PluginManifestSchema";
 
 /**
  * Which of a plugin's own permission nodes somebody holds: every one for an administrator, and
@@ -11,7 +11,7 @@ import type { PluginManifest } from '@ValenceSDK/manifest/PluginManifestSchema';
  * @returns The ids of the nodes they hold, as the plugin names them.
  */
 const nodesHeldBy = (
-  manifest: Pick<PluginManifest, 'id' | 'contributes'>,
+  manifest: Pick<PluginManifest, "id" | "contributes">,
   grants: ReadonlySet<GrantedPermission>,
 ): string[] =>
   manifest.contributes.nodes

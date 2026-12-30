@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { PluginManifestSchema } from '@ValenceSDK/manifest/PluginManifestSchema';
-import { PACKAGE_LIMITS } from './PACKAGE_LIMITS';
+import { z } from "zod";
+import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
+import { PACKAGE_LIMITS } from "./PACKAGE_LIMITS";
 
 const PluginPackageSchema = z
   .object({
@@ -15,21 +15,21 @@ const PluginPackageSchema = z
           .regex(/^[A-Za-z0-9+/]+={0,2}$/)
           .max(Math.ceil(PACKAGE_LIMITS.assetBytes / 3) * 4),
       )
-      .refine((assets) => Object.keys(assets).length <= PACKAGE_LIMITS.assets, 'Too many assets')
+      .refine((assets) => Object.keys(assets).length <= PACKAGE_LIMITS.assets, "Too many assets")
       .refine(
         (assets) =>
           Object.values(assets).reduce((total, encoded) => total + encoded.length, 0) <=
           Math.ceil(PACKAGE_LIMITS.assetsBytes / 3) * 4,
-        'The assets together are too large',
+        "The assets together are too large",
       )
       .default({}),
   })
   .superRefine((plugin, context) => {
     if ((plugin.manifest.entry === undefined) !== (plugin.code === undefined)) {
       context.addIssue({
-        code: 'custom',
-        path: ['code'],
-        message: 'A package carries code exactly when its manifest names an entry',
+        code: "custom",
+        path: ["code"],
+        message: "A package carries code exactly when its manifest names an entry",
       });
     }
 
@@ -37,8 +37,8 @@ const PluginPackageSchema = z
 
     if (icon !== undefined && !(icon in plugin.assets)) {
       context.addIssue({
-        code: 'custom',
-        path: ['assets'],
+        code: "custom",
+        path: ["assets"],
         message: `The icon ${icon} is not packed`,
       });
     }

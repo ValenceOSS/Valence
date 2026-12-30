@@ -1,4 +1,4 @@
-import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
+import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
 
 type NowPlayingProps = {
   onEmpty: () => void;

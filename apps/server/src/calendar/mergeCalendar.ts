@@ -1,4 +1,4 @@
-import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
+import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 /**
  * Puts a library's episodes and the requested ones on one calendar, an episode that is both once.
@@ -34,7 +34,7 @@ const mergeCalendar = (
 
     return {
       ...entry,
-      state: entry.state === 'available' ? entry.state : request.state,
+      state: entry.state === "available" ? entry.state : request.state,
       requestedBy: request.requestedBy,
     };
   });

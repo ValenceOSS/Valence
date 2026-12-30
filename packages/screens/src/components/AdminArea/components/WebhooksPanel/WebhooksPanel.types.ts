@@ -1,11 +1,11 @@
-import type { WebhookDelivery, WebhookSubscription } from '@ValenceContracts/schemas/Webhook';
+import type { WebhookDelivery, WebhookSubscription } from "@ValenceContracts/schemas/Webhook";
 import type {
   CreatedWebhook,
   NewWebhook,
   Refusal,
   WebhookChange,
-} from '@ValenceClient/admin/fetchWebhooks';
-import type { WebhookFilterChoice } from './WebhookFilterChoice.types';
+} from "@ValenceClient/admin/fetchWebhooks";
+import type { WebhookFilterChoice } from "./WebhookFilterChoice.types";
 
 type WebhooksPanelProps = {
   webhooks: WebhookSubscription[];

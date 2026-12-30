@@ -1,8 +1,8 @@
-import { useLayoutEffect, useRef } from 'react';
-import { useTheme } from '@ValenceClient/shell/useTheme';
-import { applyTheme } from '@ValenceScreens/theme/applyTheme';
-import { revealTheme } from '@ValenceScreens/theme/revealTheme';
-import type { Theme } from '@ValenceClient/shell/theme';
+import { useLayoutEffect, useRef } from "react";
+import { useTheme } from "@ValenceClient/shell/useTheme";
+import { applyTheme } from "@ValenceScreens/theme/applyTheme";
+import { revealTheme } from "@ValenceScreens/theme/revealTheme";
+import type { Theme } from "@ValenceClient/shell/theme";
 
 /**
  * Keeps the document marked with whatever theme is in force, for as long as the caller is drawn.

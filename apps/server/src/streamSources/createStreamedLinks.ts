@@ -1,11 +1,11 @@
-import type { StreamTitle } from '@ValenceSDK/sources/StreamTitleSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { PluginSource } from '@ValenceServer/plugins/service/createContributionCalls';
-import type { RemoteFile } from '@ValenceServer/transcoder/TranscoderClient';
-import type { StreamedChoice } from './createDatabaseStreamedFilms';
-import { refusalOf } from './refusalOf';
-import { remoteKeyOf } from './remoteKeyOf';
-import { StreamRefusal } from './StreamRefusal';
+import type { StreamTitle } from "@ValenceSDK/sources/StreamTitleSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { PluginSource } from "@ValenceServer/plugins/service/createContributionCalls";
+import type { RemoteFile } from "@ValenceServer/transcoder/TranscoderClient";
+import type { StreamedChoice } from "./createDatabaseStreamedFilms";
+import { refusalOf } from "./refusalOf";
+import { remoteKeyOf } from "./remoteKeyOf";
+import { StreamRefusal } from "./StreamRefusal";
 
 type Link = RemoteFile & {
   key: string;
@@ -14,13 +14,13 @@ type Link = RemoteFile & {
   sourceId: string;
 };
 
-type Resolved = { kind: 'ready'; link: Link } | { kind: 'preparing'; progress: number | null };
+type Resolved = { kind: "ready"; link: Link } | { kind: "preparing"; progress: number | null };
 
 type CreateStreamedLinksOptions = {
   choiceOf: (mediaItemId: string) => Promise<StreamedChoice | null>;
   pathOf: (mediaItemId: string) => Promise<string | null>;
   titleOf: (mediaItemId: string) => Promise<StreamTitle | null>;
-  source: (pluginId: string, sourceId: string) => Pick<PluginSource, 'resolve'>;
+  source: (pluginId: string, sourceId: string) => Pick<PluginSource, "resolve">;
   sourceNameOf: (pluginId: string, sourceId: string) => Promise<string>;
   isOffered: (pluginId: string, sourceId: string) => Promise<boolean>;
   linkHostsOf: (pluginId: string) => Promise<string[]>;
@@ -69,8 +69,8 @@ const createStreamedLinks = ({
 
     if (choice === null || title === null || path === null) {
       throw new StreamRefusal(
-        toMessage('server.streamSources.createStreamedLinks.thisFilmHasNoSourceChosen'),
-        'sourceNoFile',
+        toMessage("server.streamSources.createStreamedLinks.thisFilmHasNoSourceChosen"),
+        "sourceNoFile",
       );
     }
 
@@ -84,12 +84,12 @@ const createStreamedLinks = ({
       },
     });
 
-    if (answer.kind === 'refused') {
+    if (answer.kind === "refused") {
       throw refusalOf(answer.reason, await sourceNameOf(choice.pluginId, choice.sourceId));
     }
 
-    if (answer.kind === 'preparing') {
-      return { kind: 'preparing', progress: answer.progress };
+    if (answer.kind === "preparing") {
+      return { kind: "preparing", progress: answer.progress };
     }
 
     const link: Link = {
@@ -105,7 +105,7 @@ const createStreamedLinks = ({
     await register(link.key, { url: link.url, hosts: link.hosts, sizeBytes: link.sizeBytes });
     held.set(mediaItemId, link);
 
-    return { kind: 'ready', link };
+    return { kind: "ready", link };
   };
 
   const resolve = (mediaItemId: string): Promise<Resolved> => {
@@ -152,8 +152,8 @@ const createStreamedLinks = ({
         held.delete(mediaItemId);
 
         throw new StreamRefusal(
-          toMessage('server.streamSources.createStreamedLinks.thePluginThisFilmPlaysFrom'),
-          'sourceNotSetUp',
+          toMessage("server.streamSources.createStreamedLinks.thePluginThisFilmPlaysFrom"),
+          "sourceNotSetUp",
         );
       }
 
@@ -163,10 +163,10 @@ const createStreamedLinks = ({
 
       const resolved = await resolve(mediaItemId);
 
-      if (resolved.kind === 'preparing') {
+      if (resolved.kind === "preparing") {
         throw new StreamRefusal(
-          toMessage('server.streamSources.createStreamedLinks.theSourceIsStillPreparingThis'),
-          'sourceNotReady',
+          toMessage("server.streamSources.createStreamedLinks.theSourceIsStillPreparingThis"),
+          "sourceNotReady",
         );
       }
 

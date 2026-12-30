@@ -1,7 +1,7 @@
-import { useSyncExternalStore } from 'react';
-import { playersReplaced } from '@ValenceClient/players/playersReplaced';
-import { thePhonesMusicPlayer } from '@ValenceMobile/music/thePhonesMusicPlayer';
-import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
+import { useSyncExternalStore } from "react";
+import { playersReplaced } from "@ValenceClient/players/playersReplaced";
+import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
+import type { MusicPlayer } from "@ValenceClient/music/createMusicPlayer";
 
 /**
  * The phone's music player, read so that a screen drawing it is drawn again with the next one when

@@ -4,26 +4,26 @@ import {
   RadioNowPlayingSchema,
   RadioStationReadSchema,
   RadioStationsReadSchema,
-} from '@ValenceContracts/schemas/RadioStation';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { withFrameQuery } from '@ValenceContracts/functions/withFrameQuery';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import { t } from '@ValenceI18n/t';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
+} from "@ValenceContracts/schemas/RadioStation";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { withFrameQuery } from "@ValenceContracts/functions/withFrameQuery";
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import { t } from "@ValenceI18n/t";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
 import type {
   MyRadio,
   NewRadioStation,
   RadioBrowse,
   RadioIconScope,
   RadioStation,
-} from '@ValenceContracts/schemas/RadioStation';
+} from "@ValenceContracts/schemas/RadioStation";
 
 type RadioSearch = {
   query?: string;
   country?: string;
   tag?: string;
-  order?: 'clickcount' | 'votes' | 'trend';
+  order?: "clickcount" | "votes" | "trend";
 };
 
 /**
@@ -34,11 +34,11 @@ type RadioSearch = {
  * @param body - What, if anything.
  * @returns The answer, or null where the server could not be reached or refused.
  */
-const send = async (path: string, method: 'POST' | 'PUT' | 'DELETE', body?: JsonValue) => {
+const send = async (path: string, method: "POST" | "PUT" | "DELETE", body?: JsonValue) => {
   const response = await fetch(path, {
     method,
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   }).catch(() => null);
 
@@ -50,7 +50,7 @@ const send = async (path: string, method: 'POST' | 'PUT' | 'DELETE', body?: Json
  *
  * @returns The stations.
  */
-const fetchMyRadio = (): Promise<MyRadio> => readFromServer('/api/radio/mine', MyRadioReadSchema);
+const fetchMyRadio = (): Promise<MyRadio> => readFromServer("/api/radio/mine", MyRadioReadSchema);
 
 /**
  * Searches the open directory of radio stations.
@@ -62,7 +62,7 @@ const searchRadio = async (search: RadioSearch): Promise<RadioStation[]> => {
   const asked = new URLSearchParams();
 
   for (const [key, value] of Object.entries(search)) {
-    if (typeof value === 'string' && value !== '') {
+    if (typeof value === "string" && value !== "") {
       asked.set(key, value);
     }
   }
@@ -77,7 +77,7 @@ const searchRadio = async (search: RadioSearch): Promise<RadioStation[]> => {
  * @returns The genres and countries.
  */
 const fetchRadioBrowse = (): Promise<RadioBrowse> =>
-  readFromServer('/api/radio/browse', RadioBrowseSchema);
+  readFromServer("/api/radio/browse", RadioBrowseSchema);
 
 /**
  * What a station playing through the server says is on.
@@ -101,7 +101,7 @@ const fetchRadioNowPlaying = async (streamUrl: string): Promise<string | null> =
  * @returns Whether it was saved.
  */
 const favouriteStation = async (station: RadioStation, isFavourite: boolean): Promise<boolean> =>
-  (await send('/api/radio/favourites', 'PUT', { station, isFavourite })) !== null;
+  (await send("/api/radio/favourites", "PUT", { station, isFavourite })) !== null;
 
 /**
  * Notes a station as played just now, for the recently played.
@@ -109,7 +109,7 @@ const favouriteStation = async (station: RadioStation, isFavourite: boolean): Pr
  * @param station - The station.
  */
 const notePlayedStation = async (station: RadioStation): Promise<void> => {
-  await send('/api/radio/played', 'POST', station);
+  await send("/api/radio/played", "POST", station);
 };
 
 /**
@@ -119,7 +119,7 @@ const notePlayedStation = async (station: RadioStation): Promise<void> => {
  * @returns The station as added, or null where it could not be.
  */
 const addOwnStation = async (station: NewRadioStation): Promise<RadioStation | null> => {
-  const answer = await send('/api/radio/own', 'POST', {
+  const answer = await send("/api/radio/own", "POST", {
     name: station.name,
     streamUrl: station.streamUrl,
     logoUrl: station.logoUrl ?? null,
@@ -137,7 +137,7 @@ const addOwnStation = async (station: NewRadioStation): Promise<RadioStation | n
  * @returns How many were added, or null where none could be.
  */
 const importStations = async (text: string): Promise<number | null> => {
-  const answer = await send('/api/radio/own/import', 'POST', { text });
+  const answer = await send("/api/radio/own/import", "POST", { text });
   const read = answer === null ? null : RadioStationsReadSchema.safeParse(await answer.json());
 
   return read?.success === true ? read.data.stations.length : null;
@@ -150,7 +150,7 @@ const importStations = async (text: string): Promise<number | null> => {
  * @returns Whether it was forgotten.
  */
 const forgetStation = async (key: string): Promise<boolean> =>
-  (await send(`/api/radio/stations/${encodeURIComponent(key)}`, 'DELETE')) !== null;
+  (await send(`/api/radio/stations/${encodeURIComponent(key)}`, "DELETE")) !== null;
 
 /**
  * Where a station's icon is changed, for this profile or for everyone.
@@ -175,7 +175,7 @@ const giveStationIconAddress = async (
   url: string,
   scope: RadioIconScope,
 ): Promise<boolean> =>
-  (await send(`/api/radio/stations/${encodeURIComponent(key)}/icon-address`, 'PUT', {
+  (await send(`/api/radio/stations/${encodeURIComponent(key)}/icon-address`, "PUT", {
     url,
     scope,
   })) !== null;
@@ -196,14 +196,14 @@ const uploadStationIcon = async (
   scope: RadioIconScope,
 ): Promise<string | null> => {
   const response = await fetch(withFrameQuery(iconAddressOf(key, scope), frame), {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': picture.type },
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": picture.type },
     body: picture,
   }).catch(() => null);
 
   if (response === null) {
-    return t('common.thatPictureCouldNotBeSent');
+    return t("common.thatPictureCouldNotBeSent");
   }
 
   if (response.ok) {
@@ -212,7 +212,7 @@ const uploadStationIcon = async (
 
   const said = RefusalSchema.safeParse(await response.json().catch(() => null));
 
-  return said.success ? said.data.error : t('common.thatPictureCouldNotBeUsed');
+  return said.success ? said.data.error : t("common.thatPictureCouldNotBeUsed");
 };
 
 /**
@@ -223,7 +223,7 @@ const uploadStationIcon = async (
  * @returns Whether it was put back.
  */
 const resetStationIcon = async (key: string, scope: RadioIconScope): Promise<boolean> =>
-  (await send(iconAddressOf(key, scope), 'DELETE')) !== null;
+  (await send(iconAddressOf(key, scope), "DELETE")) !== null;
 
 export type { RadioSearch };
 

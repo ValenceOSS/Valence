@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Platform } from 'react-native';
+import { useEffect, useState } from "react";
+import { AccessibilityInfo, Platform } from "react-native";
 
 let lastKnown = false;
 
@@ -35,13 +35,13 @@ const usePrefersStillness = (): boolean => {
       }
     });
 
-    if (Platform.OS === 'web') {
+    if (Platform.OS === "web") {
       return () => {
         isGone = true;
       };
     }
 
-    const listening = AccessibilityInfo.addEventListener('reduceMotionChanged', (still) => {
+    const listening = AccessibilityInfo.addEventListener("reduceMotionChanged", (still) => {
       lastKnown = still;
       setIsStill(still);
     });

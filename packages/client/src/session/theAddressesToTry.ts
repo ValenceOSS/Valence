@@ -17,9 +17,9 @@ const AN_ADDRESS_ON_THIS_NETWORK =
  * @returns The whole addresses to try, best first, or nothing where they wrote nothing.
  */
 const theAddressesToTry = (typed: string): string[] => {
-  const said = typed.trim().replace(/\/+$/u, '');
+  const said = typed.trim().replace(/\/+$/u, "");
 
-  if (said === '') {
+  if (said === "") {
     return [];
   }
 

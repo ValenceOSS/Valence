@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes } from "node:crypto";
 
 /**
  * Makes the secret this server turns its people into pseudonyms with, so that no other server can
@@ -6,6 +6,6 @@ import { randomBytes } from 'node:crypto';
  *
  * @returns The secret.
  */
-const makePseudonymSecret = (): string => randomBytes(32).toString('base64url');
+const makePseudonymSecret = (): string => randomBytes(32).toString("base64url");
 
 export { makePseudonymSecret };

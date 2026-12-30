@@ -1,12 +1,12 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { describe, expect, it } from 'vitest';
-import { aMediaRequest } from '@ValenceRequests/testing/aMediaRequest';
-import { aScratchDatabase } from '#dialect/aScratchDatabase';
-import { createDatabaseMediaRequestStore } from './createDatabaseMediaRequestStore';
-import { createDatabaseRequestLogStore } from './createDatabaseRequestLogStore';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { describe, expect, it } from "vitest";
+import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
+import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { createDatabaseMediaRequestStore } from "./createDatabaseMediaRequestStore";
+import { createDatabaseRequestLogStore } from "./createDatabaseRequestLogStore";
 
-describe('createDatabaseRequestLogStore', () => {
-  it('keeps what a request did, newest first, the last two hundred lines', async () => {
+describe("createDatabaseRequestLogStore", () => {
+  it("keeps what a request did, newest first, the last two hundred lines", async () => {
     const db = await aScratchDatabase();
     const log = createDatabaseRequestLogStore(db);
     const { id } = aMediaRequest();
@@ -20,8 +20,8 @@ describe('createDatabaseRequestLogStore', () => {
     const kept = await log.list(id);
 
     expect(kept).toHaveLength(200);
-    expect(kept[0]?.message).toEqual('Line 202');
-    expect(kept.at(-1)?.message).toEqual('Line 3');
-    expect(await log.list('6ba7b810-9dad-11d1-80b4-00c04fd430c8')).toEqual([]);
+    expect(kept[0]?.message).toEqual("Line 202");
+    expect(kept.at(-1)?.message).toEqual("Line 3");
+    expect(await log.list("6ba7b810-9dad-11d1-80b4-00c04fd430c8")).toEqual([]);
   });
 });

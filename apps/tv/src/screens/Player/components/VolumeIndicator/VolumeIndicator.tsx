@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { Volume, VolumeLow, VolumeX } from '@keyline-icons/react-native';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { BANNER_CARD } from '@ValenceTv/theme/BANNER_CARD';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { VolumeIndicatorProps } from './VolumeIndicator.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { Animated, StyleSheet, View } from "react-native";
+import { Volume, VolumeLow, VolumeX } from "@keyline-icons/react-native";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { BANNER_CARD } from "@ValenceTv/theme/BANNER_CARD";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { VolumeIndicatorProps } from "./VolumeIndicator.types";
+import { t } from "@ValenceI18n/t";
 
 const FADES_MS = 250;
 
@@ -70,7 +70,7 @@ const VolumeIndicator = ({ level, isShown }: VolumeIndicatorProps) => {
       <Animated.View
         style={[styles.card, { opacity: shown }]}
         accessible
-        accessibilityLabel={t('common.volume')}
+        accessibilityLabel={t("common.volume")}
         accessibilityValue={{ min: 0, max: 100, now: percent }}
         accessibilityLiveRegion="polite"
       >
@@ -88,31 +88,31 @@ const VolumeIndicator = ({ level, isShown }: VolumeIndicatorProps) => {
   );
 };
 
-VolumeIndicator.displayName = 'VolumeIndicator';
+VolumeIndicator.displayName = "VolumeIndicator";
 
 const styles = StyleSheet.create({
   top: {
-    position: 'absolute',
+    position: "absolute",
     top: tokens.space.xl,
     left: 0,
     right: 0,
-    alignItems: 'center',
+    alignItems: "center",
   },
   card: {
     height: HIGH,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.sm,
     paddingHorizontal: tokens.space.md,
     ...BANNER_CARD,
   },
   bar: {
-    flexDirection: 'row',
+    flexDirection: "row",
     width: BAR_WIDE,
     height: BAR_HIGH,
     borderRadius: tokens.radii.round,
     backgroundColor: tokens.colours.line,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   filled: {
     borderRadius: tokens.radii.round,

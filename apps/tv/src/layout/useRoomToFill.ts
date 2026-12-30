@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import type { LayoutChangeEvent } from 'react-native';
+import { useCallback, useState } from "react";
+import type { LayoutChangeEvent } from "react-native";
 
 /**
  * How tall the space a list is put in turned out to be, for a list that cannot find out itself.

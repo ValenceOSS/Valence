@@ -1,4 +1,4 @@
-import { Icon } from '@ValenceUI/Icon';
+import { Icon } from "@ValenceUI/Icon";
 import {
   ArrowDown as ArrowDownIcon,
   ArrowUp as ArrowUpIcon,
@@ -6,33 +6,33 @@ import {
   MoveLeft as MoveLeftIcon,
   MoveRight as MoveRightIcon,
   Filter as FilterIcon,
-} from '@keyline-icons/react';
-import { Fragment, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, Reorder, motion, useReducedMotionConfig } from 'motion/react';
-import { spring, stillTransition } from '@ValenceUI/animations/reveal';
-import { useRoomBelow } from '@ValenceUI/useRoomBelow';
-import { useTable } from '@tanstack/react-table';
-import { useVirtualizer } from '@tanstack/react-virtual';
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import { TABLE_LOOKS } from '@ValenceUI/tokens/tableLooks';
-import { OptionMenu } from '@ValenceUI/OptionMenu';
-import { RowHighlight } from './components/RowHighlight/RowHighlight';
-import { ScrollTrack } from '@ValenceUI/ScrollTrack';
-import { dataTableFeatures } from './dataTableFeatures';
-import { DrawnCell } from './DrawnCell';
-import { ReorderRow } from './components/ReorderRow/ReorderRow';
-import { ReorderGrip } from './components/ReorderGrip/ReorderGrip';
+} from "@keyline-icons/react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { AnimatePresence, Reorder, motion, useReducedMotionConfig } from "motion/react";
+import { spring, stillTransition } from "@ValenceUI/animations/reveal";
+import { useRoomBelow } from "@ValenceUI/useRoomBelow";
+import { useTable } from "@tanstack/react-table";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import { Button } from "@ValenceUI/Button";
+import { cn } from "@ValenceUI/cn";
+import { TABLE_LOOKS } from "@ValenceUI/tokens/tableLooks";
+import { OptionMenu } from "@ValenceUI/OptionMenu";
+import { RowHighlight } from "./components/RowHighlight/RowHighlight";
+import { ScrollTrack } from "@ValenceUI/ScrollTrack";
+import { dataTableFeatures } from "./dataTableFeatures";
+import { DrawnCell } from "./DrawnCell";
+import { ReorderRow } from "./components/ReorderRow/ReorderRow";
+import { ReorderGrip } from "./components/ReorderGrip/ReorderGrip";
 import type {
   ColumnFiltersState,
   ExpandedState,
   Renderable,
   RowData,
   SortingState,
-} from '@tanstack/react-table';
-import type { ReactNode } from 'react';
-import type { DataTableColumn, DataTableProps } from './DataTable.types';
-import { t } from '@ValenceI18n/t';
+} from "@tanstack/react-table";
+import type { ReactNode } from "react";
+import type { DataTableColumn, DataTableProps } from "./DataTable.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Whether a column draws something with a function of its own, rather than handing over something
@@ -43,7 +43,7 @@ import { t } from '@ValenceI18n/t';
  */
 const isDrawnByHand = <Props,>(
   drawing: Renderable<Props>,
-): drawing is (context: Props) => ReactNode => typeof drawing === 'function';
+): drawing is (context: Props) => ReactNode => typeof drawing === "function";
 
 /**
  * What a column says to draw, drawn: called where it draws with a function of its own, and taken as
@@ -58,7 +58,7 @@ const drawnBy = <Props,>(drawing: Renderable<Props>, context: Props): ReactNode 
     return drawing(context);
   }
 
-  return typeof drawing === 'function' ? null : drawing;
+  return typeof drawing === "function" ? null : drawing;
 };
 
 const ROWS_A_PAGE = 25;
@@ -73,25 +73,25 @@ const ROW_GUESS = 56;
 
 const DRAWN_BEYOND = 10;
 
-const SHRINKS = 'w-px whitespace-nowrap [&:not(:last-child)]:pe-0 sm:[&:not(:last-child)]:pe-0';
+const SHRINKS = "w-px whitespace-nowrap [&:not(:last-child)]:pe-0 sm:[&:not(:last-child)]:pe-0";
 
-const FILLS = 'w-full min-w-64 max-w-0';
+const FILLS = "w-full min-w-64 max-w-0";
 
 const BAND = TABLE_LOOKS.band;
 
 const LINE_BEFORE =
-  'border-s border-[var(--surface-line)] in-[.valence-card-face]:border-[var(--card-face-line)]';
+  "border-s border-[var(--surface-line)] in-[.valence-card-face]:border-[var(--card-face-line)]";
 
 const STRIPES =
-  '[&>tr:not(:last-child)>td]:border-b [&>tr>td]:border-[color-mix(in_oklab,var(--color-text)_6%,transparent)]';
+  "[&>tr:not(:last-child)>td]:border-b [&>tr>td]:border-[color-mix(in_oklab,var(--color-text)_6%,transparent)]";
 
 const HEIGHT_CLASSES = {
-  compact: 'max-h-[28rem]',
-  short: 'max-h-[12.5rem]',
-  fill: 'max-h-[calc(100dvh-16rem)]',
-  parent: 'min-h-0 flex-1',
-  fills: '',
-  whole: '',
+  compact: "max-h-[28rem]",
+  short: "max-h-[12.5rem]",
+  fill: "max-h-[calc(100dvh-16rem)]",
+  parent: "min-h-0 flex-1",
+  fills: "",
+  whole: "",
 } as const;
 
 /**
@@ -162,7 +162,7 @@ const DataTable = <Row extends RowData>({
   rows,
   totalRows,
   hasMoreRows = false,
-  emptyMessage = t('ui.dataTable.nothingHereYet'),
+  emptyMessage = t("ui.dataTable.nothingHereYet"),
   onChooseRow,
   expandsOnChoose = false,
   getRowId,
@@ -178,7 +178,7 @@ const DataTable = <Row extends RowData>({
   isVirtual = false,
   onReachEnd,
   canOpen,
-  height = 'compact',
+  height = "compact",
   sorting: givenSorting,
   onSortingChange,
   sortsHeldRows = false,
@@ -189,14 +189,14 @@ const DataTable = <Row extends RowData>({
   const [sorting, setSorting] = useState<SortingState>([]);
   const [dragged, setDragged] = useState<{ from: string; ids: string[] } | null>(null);
   const idOf = (row: Row, at: number): string => getRowId?.(row) ?? at.toString();
-  const givenOrder = rows.map(idOf).join('\n');
+  const givenOrder = rows.map(idOf).join("\n");
   const isReordering = onReorder !== undefined && getRowId !== undefined && !isVirtual;
   const dragOrder = dragged !== null && dragged.from === givenOrder ? dragged.ids : null;
   const orderedRows =
     dragOrder === null
       ? rows
       : dragOrder.flatMap((id) => rows.filter((row, at) => idOf(row, at) === id));
-  const [moved, setMoved] = useState('');
+  const [moved, setMoved] = useState("");
 
   const move = (id: string, by: -1 | 1): boolean => {
     const ids = orderedRows.map(idOf);
@@ -212,7 +212,7 @@ const DataTable = <Row extends RowData>({
     next.splice(to, 0, id);
     setDragged({ from: givenOrder, ids: next });
     setMoved(
-      t('ui.dataTable.movedToAtOfCount', {
+      t("ui.dataTable.movedToAtOfCount", {
         at: (to + 1).toLocaleString(),
         count: ids.length.toLocaleString(),
       }),
@@ -223,16 +223,16 @@ const DataTable = <Row extends RowData>({
   };
 
   const gripColumn: DataTableColumn<Row> = {
-    id: 'reorder',
-    header: '',
+    id: "reorder",
+    header: "",
     enableSorting: false,
     meta: { shrinks: true },
     cell: ({ row }) => (
       <ReorderGrip
         label={
           getRowName === undefined
-            ? t('common.move')
-            : t('screens.filesPanel.moveEntryDialog.moveName', { name: getRowName(row.original) })
+            ? t("common.move")
+            : t("screens.filesPanel.moveEntryDialog.moveName", { name: getRowName(row.original) })
         }
         onMove={(by) => move(row.id, by)}
       />
@@ -243,7 +243,7 @@ const DataTable = <Row extends RowData>({
   const [ownPage, setOwnPage] = useState(0);
   const [shown, setShown] = useState(pageSize);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const room = useRoomBelow(containerRef, height === 'fills');
+  const room = useRoomBelow(containerRef, height === "fills");
   const [beside, setBeside] = useState({
     isBefore: false,
     isAfter: false,
@@ -257,7 +257,7 @@ const DataTable = <Row extends RowData>({
     const next = {
       isBefore: travelled > 1,
       isAfter: travelled + box.clientWidth < box.scrollWidth - 1,
-      isRtl: getComputedStyle(box).direction === 'rtl',
+      isRtl: getComputedStyle(box).direction === "rtl",
       isAbove: box.scrollTop > 1,
       isBelow: box.scrollTop + box.clientHeight < box.scrollHeight - 1,
     };
@@ -276,7 +276,7 @@ const DataTable = <Row extends RowData>({
   useEffect(() => {
     const box = containerRef.current;
 
-    if (box === null || typeof ResizeObserver === 'undefined') {
+    if (box === null || typeof ResizeObserver === "undefined") {
       return;
     }
 
@@ -375,7 +375,7 @@ const DataTable = <Row extends RowData>({
     },
     autoResetPageIndex: false,
     onSortingChange: (next) => {
-      const resolved = typeof next === 'function' ? next(heldSorting) : next;
+      const resolved = typeof next === "function" ? next(heldSorting) : next;
       const [first] = resolved;
 
       setSorting(resolved);
@@ -383,21 +383,21 @@ const DataTable = <Row extends RowData>({
       setPage(0);
     },
     onColumnFiltersChange: (next) => {
-      const resolved = typeof next === 'function' ? next(heldFilters) : next;
+      const resolved = typeof next === "function" ? next(heldFilters) : next;
 
       setColumnFilters(resolved);
 
       for (const id of new Set([...heldFilters, ...resolved].map((one) => one.id))) {
         const value = resolved.find((one) => one.id === id)?.value;
 
-        onFiltersChange?.(id, typeof value === 'string' ? value : undefined);
+        onFiltersChange?.(id, typeof value === "string" ? value : undefined);
       }
 
       setPage(0);
     },
     onPaginationChange: (next) => {
       setPage(
-        typeof next === 'function' ? next({ pageIndex: page, pageSize }).pageIndex : next.pageIndex,
+        typeof next === "function" ? next({ pageIndex: page, pageSize }).pageIndex : next.pageIndex,
       );
     },
   });
@@ -464,22 +464,22 @@ const DataTable = <Row extends RowData>({
           reachEnd(event.currentTarget);
           measureBeside(event.currentTarget);
         }}
-        {...(beside.isBefore ? { 'data-more-before': '' } : {})}
-        {...(beside.isAfter ? { 'data-more-after': '' } : {})}
+        {...(beside.isBefore ? { "data-more-before": "" } : {})}
+        {...(beside.isAfter ? { "data-more-after": "" } : {})}
         style={{
           ...(room === null ? {} : { height: room }),
           ...(beside.isBefore || beside.isAfter || beside.isAbove || beside.isBelow
             ? {
                 maskImage: [
-                  `linear-gradient(to ${beside.isRtl ? 'left' : 'right'}, ${beside.isBefore ? 'transparent' : 'black'} 0, black ${(beside.isBefore ? SIDE_FADE : 0).toString()}px, black calc(100% - ${(beside.isAfter ? SIDE_FADE : 0).toString()}px), ${beside.isAfter ? 'transparent' : 'black'} 100%)`,
-                  `linear-gradient(to bottom, black 0, black ${headHeight.toString()}px, ${beside.isAbove ? 'transparent' : 'black'} ${headHeight.toString()}px, black ${(headHeight + (beside.isAbove ? SIDE_FADE : 0)).toString()}px, black calc(100% - ${(beside.isBelow ? SIDE_FADE : 0).toString()}px), ${beside.isBelow ? 'transparent' : 'black'} 100%)`,
-                ].join(', '),
-                maskComposite: 'intersect',
+                  `linear-gradient(to ${beside.isRtl ? "left" : "right"}, ${beside.isBefore ? "transparent" : "black"} 0, black ${(beside.isBefore ? SIDE_FADE : 0).toString()}px, black calc(100% - ${(beside.isAfter ? SIDE_FADE : 0).toString()}px), ${beside.isAfter ? "transparent" : "black"} 100%)`,
+                  `linear-gradient(to bottom, black 0, black ${headHeight.toString()}px, ${beside.isAbove ? "transparent" : "black"} ${headHeight.toString()}px, black ${(headHeight + (beside.isAbove ? SIDE_FADE : 0)).toString()}px, black calc(100% - ${(beside.isBelow ? SIDE_FADE : 0).toString()}px), ${beside.isBelow ? "transparent" : "black"} 100%)`,
+                ].join(", "),
+                maskComposite: "intersect",
               }
             : {}),
         }}
         className={cn(
-          'valence-rail relative overflow-x-auto overflow-y-auto',
+          "valence-rail relative overflow-x-auto overflow-y-auto",
           HEIGHT_CLASSES[height],
         )}
       >
@@ -500,16 +500,16 @@ const DataTable = <Row extends RowData>({
                       key={header.id}
                       scope="col"
                       className={cn(
-                        'group/th sticky top-0 z-20 border-b border-[var(--surface-line)] px-3 py-2 text-start text-xs font-medium text-text-muted in-[.valence-card-face]:border-[var(--card-face-line)] sm:px-5',
+                        "group/th sticky top-0 z-20 border-b border-[var(--surface-line)] px-3 py-2 text-start text-xs font-medium text-text-muted in-[.valence-card-face]:border-[var(--card-face-line)] sm:px-5",
                         TABLE_LOOKS.body,
-                        'in-[.valence-card-face]:bg-[var(--card-face)] in-[.valence-card-face]:bg-none',
-                        header.column.columnDef.meta?.shrinks === true ? SHRINKS : '',
-                        header.column.columnDef.meta?.hasLineBefore === true ? LINE_BEFORE : '',
-                        header.column.columnDef.meta?.hidesOnPhones === true ? 'max-sm:hidden' : '',
+                        "in-[.valence-card-face]:bg-[var(--card-face)] in-[.valence-card-face]:bg-none",
+                        header.column.columnDef.meta?.shrinks === true ? SHRINKS : "",
+                        header.column.columnDef.meta?.hasLineBefore === true ? LINE_BEFORE : "",
+                        header.column.columnDef.meta?.hidesOnPhones === true ? "max-sm:hidden" : "",
                         header.column.columnDef.meta?.showsOnlyWhenWide === true
-                          ? 'max-xl:hidden'
-                          : '',
-                        header.column.columnDef.meta?.width ?? '',
+                          ? "max-xl:hidden"
+                          : "",
+                        header.column.columnDef.meta?.width ?? "",
                       )}
                     >
                       <div className="flex items-center gap-1">
@@ -519,8 +519,8 @@ const DataTable = <Row extends RowData>({
                             size="none"
                             onClick={header.column.getToggleSortingHandler()}
                             className={cn(
-                              'inline-flex items-center gap-1.5 font-medium',
-                              direction === false ? '' : 'text-text',
+                              "inline-flex items-center gap-1.5 font-medium",
+                              direction === false ? "" : "text-text",
                             )}
                           >
                             <DrawnCell
@@ -529,9 +529,9 @@ const DataTable = <Row extends RowData>({
                               }
                             />
 
-                            {direction === 'asc' ? (
+                            {direction === "asc" ? (
                               <Icon of={ArrowUpIcon} size={12} />
-                            ) : direction === 'desc' ? (
+                            ) : direction === "desc" ? (
                               <Icon of={ArrowDownIcon} size={12} />
                             ) : (
                               <Icon
@@ -555,23 +555,23 @@ const DataTable = <Row extends RowData>({
                           <OptionMenu
                             label={
                               header.column.columnDef.meta?.filterLabel ??
-                              t('ui.dataTable.filterById', { id: header.column.id })
+                              t("ui.dataTable.filterById", { id: header.column.id })
                             }
                             align="start"
                             trigger={
                               <Icon
                                 of={FilterIcon}
                                 size={13}
-                                className={filterValue === undefined ? 'opacity-40' : 'text-text'}
+                                className={filterValue === undefined ? "opacity-40" : "text-text"}
                               />
                             }
                             groups={[
                               {
-                                name: t('ui.dataTable.filter'),
-                                options: [{ id: 'all', label: t('common.all') }, ...filterOptions],
-                                selectedId: typeof filterValue === 'string' ? filterValue : 'all',
+                                name: t("ui.dataTable.filter"),
+                                options: [{ id: "all", label: t("common.all") }, ...filterOptions],
+                                selectedId: typeof filterValue === "string" ? filterValue : "all",
                                 onSelect: (id) => {
-                                  header.column.setFilterValue(id === 'all' ? undefined : id);
+                                  header.column.setFilterValue(id === "all" ? undefined : id);
                                 },
                               },
                             ]}
@@ -594,7 +594,7 @@ const DataTable = <Row extends RowData>({
                 setDragged({ from: givenOrder, ids });
               }
             }}
-            className={cn('relative z-10', STRIPES)}
+            className={cn("relative z-10", STRIPES)}
           >
             {rows.length === 0 ? (
               <tr>
@@ -607,7 +607,7 @@ const DataTable = <Row extends RowData>({
               </tr>
             ) : (
               <Presence {...presenceProps}>
-                {isVirtual ? spacer(roomAbove, 'room-above') : null}
+                {isVirtual ? spacer(roomAbove, "room-above") : null}
                 {rowsToDraw.map(({ row, at: drawnAt }) => {
                   const cells = row
                     .getAllCells()
@@ -662,21 +662,21 @@ const DataTable = <Row extends RowData>({
                           })}
                       className={cn(
                         onChooseRow === undefined && !(expandsOnChoose && row.getCanExpand())
-                          ? ''
-                          : 'cursor-pointer',
-                        isReordering ? 'relative cursor-grab active:cursor-grabbing' : '',
+                          ? ""
+                          : "cursor-pointer",
+                        isReordering ? "relative cursor-grab active:cursor-grabbing" : "",
                       )}
                     >
                       {cells.map((drawn, at) => (
                         <td
                           key={drawn.key}
                           className={cn(
-                            'px-3 py-2.5 align-middle sm:px-5',
-                            shrinks[at] === true ? SHRINKS : '',
-                            lines[at] === true ? LINE_BEFORE : '',
-                            fills[at] === true ? FILLS : '',
-                            hides[at] === true ? 'max-sm:hidden' : '',
-                            wides[at] === true ? 'max-xl:hidden' : '',
+                            "px-3 py-2.5 align-middle sm:px-5",
+                            shrinks[at] === true ? SHRINKS : "",
+                            lines[at] === true ? LINE_BEFORE : "",
+                            fills[at] === true ? FILLS : "",
+                            hides[at] === true ? "max-sm:hidden" : "",
+                            wides[at] === true ? "max-xl:hidden" : "",
                           )}
                         >
                           {drawn}
@@ -687,7 +687,7 @@ const DataTable = <Row extends RowData>({
                     <motion.tr
                       key={row.id}
                       {...(isVirtual
-                        ? { ref: virtualiser.measureElement, 'data-index': drawnAt }
+                        ? { ref: virtualiser.measureElement, "data-index": drawnAt }
                         : {})}
                       data-highlight={row.id}
                       data-depth={row.depth}
@@ -706,23 +706,23 @@ const DataTable = <Row extends RowData>({
                               onChooseRow(row.original);
                             }
                       }
-                      className={cn(onChooseRow === undefined ? '' : 'cursor-pointer')}
+                      className={cn(onChooseRow === undefined ? "" : "cursor-pointer")}
                     >
                       {cells.map((drawn, at) => (
                         <td
                           key={drawn.key}
                           className={cn(
-                            'px-3 align-middle sm:px-5',
-                            shrinks[at] === true ? SHRINKS : '',
-                            lines[at] === true ? LINE_BEFORE : '',
-                            fills[at] === true ? FILLS : '',
-                            hides[at] === true ? 'max-sm:hidden' : '',
-                            wides[at] === true ? 'max-xl:hidden' : '',
+                            "px-3 align-middle sm:px-5",
+                            shrinks[at] === true ? SHRINKS : "",
+                            lines[at] === true ? LINE_BEFORE : "",
+                            fills[at] === true ? FILLS : "",
+                            hides[at] === true ? "max-sm:hidden" : "",
+                            wides[at] === true ? "max-xl:hidden" : "",
                           )}
                         >
                           <motion.div
                             initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
+                            animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
                             transition={slides}
                             className="overflow-hidden"
@@ -734,7 +734,7 @@ const DataTable = <Row extends RowData>({
                     </motion.tr>
                   );
                 })}
-                {isVirtual ? spacer(roomBelow, 'room-below') : null}
+                {isVirtual ? spacer(roomBelow, "room-below") : null}
               </Presence>
             )}
           </Reorder.Group>
@@ -753,11 +753,11 @@ const DataTable = <Row extends RowData>({
         totalRows === undefined || rows.length >= totalRows ? null : (
           <p
             className={cn(
-              'border-t border-[var(--surface-line)] px-5 py-2.5 font-body text-xs text-text-muted',
+              "border-t border-[var(--surface-line)] px-5 py-2.5 font-body text-xs text-text-muted",
               BAND,
             )}
           >
-            {t('ui.dataTable.showingHoldingOfLengthScrollFor', {
+            {t("ui.dataTable.showingHoldingOfLengthScrollFor", {
               holding: rows.length.toLocaleString(),
               length: totalRows.toLocaleString(),
             })}
@@ -767,11 +767,11 @@ const DataTable = <Row extends RowData>({
         holding >= rows.length ? null : (
           <p
             className={cn(
-              'border-t border-[var(--surface-line)] px-5 py-2.5 font-body text-xs text-text-muted',
+              "border-t border-[var(--surface-line)] px-5 py-2.5 font-body text-xs text-text-muted",
               BAND,
             )}
           >
-            {t('ui.dataTable.showingHoldingOfLengthScrollFor', {
+            {t("ui.dataTable.showingHoldingOfLengthScrollFor", {
               holding: holding.toString(),
               length: rows.length.toString(),
             })}
@@ -780,17 +780,17 @@ const DataTable = <Row extends RowData>({
       ) : pageCount <= 1 ? null : (
         <div
           className={cn(
-            'flex items-center justify-between gap-4 border-t border-[var(--surface-line)] py-1.5 pe-1.5 ps-5',
+            "flex items-center justify-between gap-4 border-t border-[var(--surface-line)] py-1.5 pe-1.5 ps-5",
             BAND,
           )}
         >
           <p className="font-body text-xs text-text-muted">
             {hasMoreRows
-              ? t('ui.dataTable.rowsFromTo', {
+              ? t("ui.dataTable.rowsFromTo", {
                   from: (page * pageSize + 1).toLocaleString(),
                   to: Math.min((page + 1) * pageSize, everyRow).toLocaleString(),
                 })
-              : t('ui.dataTable.rowsFromToOfCount', {
+              : t("ui.dataTable.rowsFromToOfCount", {
                   from: (page * pageSize + 1).toLocaleString(),
                   to: Math.min((page + 1) * pageSize, everyRow).toLocaleString(),
                   count: everyRow.toLocaleString(),
@@ -802,7 +802,7 @@ const DataTable = <Row extends RowData>({
               variant="secondary"
               size="sm"
               isIconOnly
-              label={t('common.previousPage')}
+              label={t("common.previousPage")}
               disabled={page === 0}
               onClick={() => {
                 setPage(Math.max(0, page - 1));
@@ -815,7 +815,7 @@ const DataTable = <Row extends RowData>({
               variant="secondary"
               size="sm"
               isIconOnly
-              label={t('common.nextPage')}
+              label={t("common.nextPage")}
               disabled={page >= pageCount - 1}
               onClick={() => {
                 setPage(Math.min(pageCount - 1, page + 1));
@@ -830,6 +830,6 @@ const DataTable = <Row extends RowData>({
   );
 };
 
-DataTable.displayName = 'DataTable';
+DataTable.displayName = "DataTable";
 
 export { DataTable };

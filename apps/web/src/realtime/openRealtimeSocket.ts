@@ -1,6 +1,6 @@
-import type { Connect } from '@ValenceClient/realtime/createRealtimeClient';
+import type { Connect } from "@ValenceClient/realtime/createRealtimeClient";
 
-const PATH = '/api/realtime';
+const PATH = "/api/realtime";
 
 /**
  * Opens the real socket, against the same origin the page was served from.
@@ -12,7 +12,7 @@ const PATH = '/api/realtime';
  * @returns The link the client drives.
  */
 const openRealtimeSocket: Connect = (handlers) => {
-  const scheme = globalThis.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const scheme = globalThis.location.protocol === "https:" ? "wss:" : "ws:";
   const socket = new WebSocket(`${scheme}//${globalThis.location.host}${PATH}`);
 
   socket.onopen = () => {

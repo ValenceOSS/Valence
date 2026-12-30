@@ -1,4 +1,4 @@
-import type { LogHistogram, LogLevel } from '@ValenceContracts/schemas/Log';
+import type { LogHistogram, LogLevel } from "@ValenceContracts/schemas/Log";
 
 type LevelTogglesProps = {
   histogram: LogHistogram | undefined;

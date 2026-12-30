@@ -1,7 +1,7 @@
-import type { Release } from '@ValenceContracts/schemas/Indexer';
-import { t } from '@ValenceI18n/t';
+import type { Release } from "@ValenceContracts/schemas/Indexer";
+import { t } from "@ValenceI18n/t";
 
-const ADDED_BY_HAND = '00000000-0000-4000-8000-000000000000';
+const ADDED_BY_HAND = "00000000-0000-4000-8000-000000000000";
 
 const HASH = /^urn:btih:(?<hash>[0-9a-f]{40}|[a-z2-7]{32})$/i;
 
@@ -16,18 +16,18 @@ const HASH = /^urn:btih:(?<hash>[0-9a-f]{40}|[a-z2-7]{32})$/i;
 const releaseFromMagnet = (magnet: string, name: string): Release | null => {
   const link = magnet.trim();
 
-  if (!link.toLowerCase().startsWith('magnet:?')) {
+  if (!link.toLowerCase().startsWith("magnet:?")) {
     return null;
   }
 
-  const parameters = new URLSearchParams(link.slice('magnet:?'.length));
+  const parameters = new URLSearchParams(link.slice("magnet:?".length));
   const hash = parameters
-    .getAll('xt')
-    .map((topic) => HASH.exec(topic)?.groups?.['hash'])
+    .getAll("xt")
+    .map((topic) => HASH.exec(topic)?.groups?.["hash"])
     .find((found) => found !== undefined);
-  const title = name.trim() === '' ? (parameters.get('dn') ?? '').trim() : name.trim();
+  const title = name.trim() === "" ? (parameters.get("dn") ?? "").trim() : name.trim();
 
-  if (hash === undefined || title === '') {
+  if (hash === undefined || title === "") {
     return null;
   }
 
@@ -35,8 +35,8 @@ const releaseFromMagnet = (magnet: string, name: string): Release | null => {
     id: `magnet:${hash.toLowerCase()}`,
     title,
     indexerId: ADDED_BY_HAND,
-    indexerName: t('client.requests.releaseFromMagnet.addedByHand'),
-    protocol: 'torrent',
+    indexerName: t("client.requests.releaseFromMagnet.addedByHand"),
+    protocol: "torrent",
     sizeBytes: null,
     seeders: null,
     leechers: null,

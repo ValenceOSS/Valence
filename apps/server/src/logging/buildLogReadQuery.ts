@@ -1,9 +1,9 @@
-import { asc, desc, sql } from 'drizzle-orm';
-import { logRecord } from '#dialect/Schema';
-import { logFilterFor } from './logFilterFor';
-import type { SQL } from 'drizzle-orm';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { LogQuery, LogSort } from '@ValenceContracts/schemas/Log';
+import { asc, desc, sql } from "drizzle-orm";
+import { logRecord } from "#dialect/Schema";
+import { logFilterFor } from "./logFilterFor";
+import type { SQL } from "drizzle-orm";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { LogQuery, LogSort } from "@ValenceContracts/schemas/Log";
 
 const SEVERITY = sql`case ${logRecord.level} when 'error' then 3 when 'warn' then 2 when 'info' then 1 else 0 end`;
 
@@ -16,13 +16,13 @@ const SEVERITY = sql`case ${logRecord.level} when 'error' then 3 when 'warn' the
  */
 const orderingFor = (sort: LogSort): SQL[] => {
   switch (sort) {
-    case 'oldest':
+    case "oldest":
       return [asc(logRecord.at), asc(logRecord.id)];
-    case 'severest':
+    case "severest":
       return [desc(SEVERITY), desc(logRecord.at), desc(logRecord.id)];
-    case 'busiest':
+    case "busiest":
       return [desc(logRecord.count), desc(logRecord.at), desc(logRecord.id)];
-    case 'newest':
+    case "newest":
       return [desc(logRecord.at), desc(logRecord.id)];
   }
 };

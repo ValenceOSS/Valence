@@ -1,6 +1,6 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
-type WhatIsPlaying = Partial<Pick<MediaSummary, 'seriesTitle' | 'extraKind'>>;
+type WhatIsPlaying = Partial<Pick<MediaSummary, "seriesTitle" | "extraKind">>;
 
 /**
  * What kind of thing is on screen, for the sentences that have to name it.
@@ -13,14 +13,14 @@ type WhatIsPlaying = Partial<Pick<MediaSummary, 'seriesTitle' | 'extraKind'>>;
  * @param media - What is playing.
  * @returns Whether it is an extra, an episode or a film, which picks the sentence that names it.
  */
-const whatIsPlaying = ({ seriesTitle, extraKind }: WhatIsPlaying): 'extra' | 'episode' | 'film' => {
+const whatIsPlaying = ({ seriesTitle, extraKind }: WhatIsPlaying): "extra" | "episode" | "film" => {
   if (extraKind !== null && extraKind !== undefined) {
-    return 'extra';
+    return "extra";
   }
 
-  return seriesTitle !== null && seriesTitle !== undefined && seriesTitle !== ''
-    ? 'episode'
-    : 'film';
+  return seriesTitle !== null && seriesTitle !== undefined && seriesTitle !== ""
+    ? "episode"
+    : "film";
 };
 
 export type { WhatIsPlaying };

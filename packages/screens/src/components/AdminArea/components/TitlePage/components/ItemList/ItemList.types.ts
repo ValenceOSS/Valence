@@ -1,4 +1,4 @@
-import type { MediaRequest, RequestItem } from '@ValenceContracts/schemas/MediaRequest';
+import type { MediaRequest, RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 type ItemListProps = {
   title: string;

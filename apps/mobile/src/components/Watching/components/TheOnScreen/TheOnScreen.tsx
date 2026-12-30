@@ -1,19 +1,19 @@
-import { useState } from 'react';
-import { ListPlus, User } from '@keyline-icons/react-native';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { onScreenAt } from '@ValenceClient/playback/onScreenAt';
-import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { APlayerAction } from '@ValenceMobile/components/Watching/components/APlayerAction/APlayerAction';
-import { APlayerPanel } from '@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { askWhichPlaylist } from '@ValenceMobile/music/askWhichPlaylist';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import type { TheOnScreenProps } from './TheOnScreen.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { ListPlus, User } from "@keyline-icons/react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { onScreenAt } from "@ValenceClient/playback/onScreenAt";
+import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { APlayerAction } from "@ValenceMobile/components/Watching/components/APlayerAction/APlayerAction";
+import { APlayerPanel } from "@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { askWhichPlaylist } from "@ValenceMobile/music/askWhichPlaylist";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import type { TheOnScreenProps } from "./TheOnScreen.types";
+import { t } from "@ValenceI18n/t";
 
 const PORTRAIT_WIDE = 92;
 
@@ -23,18 +23,18 @@ const styles = StyleSheet.create({
   card: { gap: 6, width: PORTRAIT_WIDE },
   cover: { borderRadius: 6, height: COVER, width: COVER },
   name: { color: PLAYER_LOOK.colours.text, fontFamily: FONTS.sans.bold, fontSize: 14 },
-  photo: { height: '100%', width: '100%' },
+  photo: { height: "100%", width: "100%" },
   portrait: {
-    alignItems: 'center',
+    alignItems: "center",
     aspectRatio: 2 / 3,
     backgroundColor: PLAYER_LOOK.colours.chip,
     borderRadius: 8,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
   },
   row: { gap: 14, paddingRight: 24 },
-  song: { alignItems: 'center', flexDirection: 'row', gap: 12 },
-  songLine: { alignItems: 'center', flexDirection: 'row', gap: 16 },
+  song: { alignItems: "center", flexDirection: "row", gap: 12 },
+  songLine: { alignItems: "center", flexDirection: "row", gap: 16 },
   songSaid: { flexShrink: 1, gap: 2 },
   whole: { gap: 16 },
 });
@@ -80,12 +80,12 @@ const TheOnScreen = ({
     );
 
   return (
-    <APlayerPanel label={t('common.close')} onClose={onClose} isAlongTheFoot>
+    <APlayerPanel label={t("common.close")} onClose={onClose} isAlongTheFoot>
       <View style={styles.whole}>
-        <Text style={PLAYER_LOOK.styles.heading}>{t('common.whosOnScreen')}</Text>
+        <Text style={PLAYER_LOOK.styles.heading}>{t("common.whosOnScreen")}</Text>
 
         {people.length === 0 && song === null ? (
-          <Text style={PLAYER_LOOK.styles.label}>{t('common.whosOnScreen.nobodyInThisScene')}</Text>
+          <Text style={PLAYER_LOOK.styles.label}>{t("common.whosOnScreen.nobodyInThisScene")}</Text>
         ) : null}
 
         {song === null ? null : track === null ? (
@@ -103,7 +103,7 @@ const TheOnScreen = ({
             </Button>
             <APlayerAction
               icon={ListPlus}
-              label={t('common.addToPlaylist')}
+              label={t("common.addToPlaylist")}
               onPress={() => {
                 askWhichPlaylist(
                   track.title,
@@ -127,7 +127,7 @@ const TheOnScreen = ({
               <Button
                 key={person.personId}
                 tone="bare"
-                label={person.role === '' ? person.name : `${person.name}, ${person.role}`}
+                label={person.role === "" ? person.name : `${person.name}, ${person.role}`}
                 onPress={() => {
                   onLookAtPerson(person.personId);
                 }}
@@ -156,6 +156,6 @@ const TheOnScreen = ({
   );
 };
 
-TheOnScreen.displayName = 'TheOnScreen';
+TheOnScreen.displayName = "TheOnScreen";
 
 export { TheOnScreen };

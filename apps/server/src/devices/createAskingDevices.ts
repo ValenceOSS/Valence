@@ -1,4 +1,4 @@
-import type { RequestDevice } from '@ValenceServer/devices/deviceOfRequest';
+import type { RequestDevice } from "@ValenceServer/devices/deviceOfRequest";
 
 const KEPT_FOR_MS = 10 * 60 * 1000;
 
@@ -17,7 +17,7 @@ type AskingDevices = {
  * @param userCode - The code.
  * @returns It, as it is kept.
  */
-const keyOf = (userCode: string): string => userCode.replaceAll(/[^A-Za-z0-9]/gu, '').toUpperCase();
+const keyOf = (userCode: string): string => userCode.replaceAll(/[^A-Za-z0-9]/gu, "").toUpperCase();
 
 /**
  * Which device asked for each code shown on a television, and from where, for as long as a code

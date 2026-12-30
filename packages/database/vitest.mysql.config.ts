@@ -1,16 +1,16 @@
-import { fileURLToPath } from 'node:url';
-import { defaultServerConditions, loadConfigFromFile } from 'vite';
-import { configDefaults, defineConfig } from 'vitest/config';
-import type { TestProjectInlineConfiguration } from 'vitest/config';
-import { findEngineTests } from './src/engineTests/findEngineTests';
+import { fileURLToPath } from "node:url";
+import { defaultServerConditions, loadConfigFromFile } from "vite";
+import { configDefaults, defineConfig } from "vitest/config";
+import type { TestProjectInlineConfiguration } from "vitest/config";
+import { findEngineTests } from "./src/engineTests/findEngineTests";
 
-const MYSQL_CONDITIONS = ['mysql', ...defaultServerConditions];
+const MYSQL_CONDITIONS = ["mysql", ...defaultServerConditions];
 
-const NODE_MYSQL_CONDITIONS = MYSQL_CONDITIONS.filter((condition) => condition !== 'module');
+const NODE_MYSQL_CONDITIONS = MYSQL_CONDITIONS.filter((condition) => condition !== "module");
 
-const PACKAGES = ['packages/database', 'apps/server', 'apps/requests'];
+const PACKAGES = ["packages/database", "apps/server", "apps/requests"];
 
-const REPOSITORY = fileURLToPath(new URL('../..', import.meta.url));
+const REPOSITORY = fileURLToPath(new URL("../..", import.meta.url));
 
 /**
  * Builds the project that runs one package's engine tests under the mysql condition, from the
@@ -23,7 +23,7 @@ const REPOSITORY = fileURLToPath(new URL('../..', import.meta.url));
 const engineProject = async (name: string): Promise<TestProjectInlineConfiguration> => {
   const root = `${REPOSITORY}${name}`;
   const loaded = await loadConfigFromFile(
-    { command: 'serve', mode: 'test' },
+    { command: "serve", mode: "test" },
     `${root}/vitest.config.ts`,
     root,
   );
@@ -36,7 +36,7 @@ const engineProject = async (name: string): Promise<TestProjectInlineConfigurati
     test: {
       ...loaded?.config.test,
       name,
-      include: findEngineTests(root).filter((path) => !path.includes('/postgres/')),
+      include: findEngineTests(root).filter((path) => !path.includes("/postgres/")),
       exclude: configDefaults.exclude,
     },
   };
@@ -45,7 +45,7 @@ const engineProject = async (name: string): Promise<TestProjectInlineConfigurati
 export default defineConfig({
   test: {
     fileParallelism: false,
-    globalSetup: [fileURLToPath(new URL('src/mysql/scratch/setup.ts', import.meta.url))],
+    globalSetup: [fileURLToPath(new URL("src/mysql/scratch/setup.ts", import.meta.url))],
     projects: await Promise.all(PACKAGES.map(engineProject)),
   },
 });

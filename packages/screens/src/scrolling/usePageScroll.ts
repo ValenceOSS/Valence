@@ -1,7 +1,7 @@
-import { useContext, useState } from 'react';
-import { useScroll } from 'motion/react';
-import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
-import { pageScrollerContext } from '@ValenceLabs/core/functions/pageScrollerContext';
+import { useContext, useState } from "react";
+import { useScroll } from "motion/react";
+import { thePageScroller } from "@ValenceLabs/core/functions/thePageScroller";
+import { pageScrollerContext } from "@ValenceLabs/core/functions/pageScrollerContext";
 
 /**
  * How far the page has scrolled, as motion values, followed in whatever scrolls it: the element a

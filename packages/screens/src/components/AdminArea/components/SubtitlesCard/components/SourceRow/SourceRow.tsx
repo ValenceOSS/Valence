@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { t } from '@ValenceI18n/t';
-import type { SourceRowProps } from './SourceRow.types';
+import { useState } from "react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { t } from "@ValenceI18n/t";
+import type { SourceRowProps } from "./SourceRow.types";
 
 /**
  * One subtitle source with a key: whether one is saved, and a button that opens the fields to set
@@ -36,9 +36,9 @@ const SourceRow = ({
     <div>
       <ListRow title={title} description={description}>
         {isSet ? (
-          <Badge tone="success">{t('screens.adminArea.serviceKeyRow.keySet')}</Badge>
+          <Badge tone="success">{t("screens.adminArea.serviceKeyRow.keySet")}</Badge>
         ) : (
-          <Badge tone="quiet">{t('screens.adminArea.serviceKeyRow.noKey')}</Badge>
+          <Badge tone="quiet">{t("screens.adminArea.serviceKeyRow.noKey")}</Badge>
         )}
         <Button
           variant="secondary"
@@ -49,7 +49,7 @@ const SourceRow = ({
             setIsEditing(true);
           }}
         >
-          {isSet ? t('common.change') : t('common.setUp')}
+          {isSet ? t("common.change") : t("common.setUp")}
         </Button>
       </ListRow>
 
@@ -62,10 +62,10 @@ const SourceRow = ({
               size="sm"
               className="px-0"
               onClick={() => {
-                window.open(freeKeyAt, '_blank', 'noopener,noreferrer');
+                window.open(freeKeyAt, "_blank", "noopener,noreferrer");
               }}
             >
-              {t('common.getAFreeKey')}
+              {t("common.getAFreeKey")}
             </Button>
             <span className="flex gap-2">
               <Button
@@ -76,7 +76,7 @@ const SourceRow = ({
                   setIsEditing(false);
                 }}
               >
-                {t('common.cancel')}
+                {t("common.cancel")}
               </Button>
               <Button
                 variant="primary"
@@ -91,7 +91,7 @@ const SourceRow = ({
                   });
                 }}
               >
-                {t('common.save')}
+                {t("common.save")}
               </Button>
             </span>
           </div>
@@ -101,6 +101,6 @@ const SourceRow = ({
   );
 };
 
-SourceRow.displayName = 'SourceRow';
+SourceRow.displayName = "SourceRow";
 
 export { SourceRow };

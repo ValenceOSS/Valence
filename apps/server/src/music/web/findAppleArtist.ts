@@ -1,14 +1,14 @@
-import { z } from 'zod';
-import { webNameKey } from '@ValenceServer/music/web/webNameKey';
-import { splitArtists } from '@ValenceServer/music/splitArtists';
-import type { MusicWeb } from './createMusicWeb';
+import { z } from "zod";
+import { webNameKey } from "@ValenceServer/music/web/webNameKey";
+import { splitArtists } from "@ValenceServer/music/splitArtists";
+import type { MusicWeb } from "./createMusicWeb";
 
 const ArtistsSchema = z.object({
   results: z
     .array(
       z.object({
         artistId: z.number(),
-        artistName: z.string().catch(''),
+        artistName: z.string().catch(""),
         artistLinkUrl: z.string().nullable().catch(null),
       }),
     )
@@ -45,7 +45,7 @@ const findAppleArtist = async (
     ),
   );
   const results = found.success ? found.data.results : [];
-  const credited = splitArtists([name], 'ampersandsAndCommas');
+  const credited = splitArtists([name], "ampersandsAndCommas");
   const listed = (part: string) =>
     results.find((one) => webNameKey(one.artistName) === webNameKey(part));
   const isJoint = credited.length > 1 && credited.filter((part) => listed(part)).length > 1;

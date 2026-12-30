@@ -1,8 +1,8 @@
-import { eq, inArray } from 'drizzle-orm';
-import { arrApp, downloadClient, mediaRequest, requestItem, sentDownload } from '#dialect/Schema';
-import { foldersAbove } from '@ValenceRequests/origins/foldersAbove';
-import type { FiledOrigin } from '@ValenceContracts/schemas/MediaOrigin';
-import type { RequestsDatabase } from '#dialect/RequestsDatabase';
+import { eq, inArray } from "drizzle-orm";
+import { arrApp, downloadClient, mediaRequest, requestItem, sentDownload } from "#dialect/Schema";
+import { foldersAbove } from "@ValenceRequests/origins/foldersAbove";
+import type { FiledOrigin } from "@ValenceContracts/schemas/MediaOrigin";
+import type { RequestsDatabase } from "#dialect/RequestsDatabase";
 
 /**
  * Reads which library files this service filed and how: from the download client a download was
@@ -73,14 +73,14 @@ const createDatabaseFiledOrigins =
         const download = downloadOf.get(item.downloadId);
 
         originAt.set(item.filePath, {
-          source: 'download',
+          source: "download",
           via: download?.clientName ?? null,
           release: item.releaseName,
           ...(download === undefined ? {} : { sentAt: download.sentAt.toISOString() }),
         });
       } else if (item.handOff !== null && !originAt.has(item.filePath)) {
         originAt.set(item.filePath, {
-          source: 'handOff',
+          source: "handOff",
           via: appOf.get(item.handOff.appId) ?? null,
           release: item.releaseName,
         });

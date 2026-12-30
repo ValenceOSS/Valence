@@ -1,5 +1,5 @@
-import { StreamLimitSchema } from '@ValenceContracts/schemas/StreamLimit';
-import type { StreamLimit } from '@ValenceContracts/schemas/StreamLimit';
+import { StreamLimitSchema } from "@ValenceContracts/schemas/StreamLimit";
+import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
 
 /**
  * Sets the limit everybody holding a role streams under.
@@ -13,8 +13,8 @@ const saveRoleStreamLimit = async (
   limit: StreamLimit,
 ): Promise<StreamLimit | null> => {
   const response = await fetch(`/api/admin/roles/${encodeURIComponent(roleId)}/stream-limit`, {
-    method: 'PUT',
-    headers: { 'content-type': 'application/json' },
+    method: "PUT",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(limit),
   }).catch(() => null);
 

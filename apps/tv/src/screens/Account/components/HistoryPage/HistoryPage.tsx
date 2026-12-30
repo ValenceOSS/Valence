@@ -1,16 +1,16 @@
-import { StyleSheet, Text } from 'react-native';
-import { History } from '@keyline-icons/react-native';
-import { useInfiniteQuery } from '@tanstack/react-query';
-import { SettingGroup } from '@ValenceTv/components/SettingGroup/SettingGroup';
-import { SettingRow } from '@ValenceTv/components/SettingRow/SettingRow';
-import { AccountPane } from '@ValenceTv/screens/Account/components/AccountPane/AccountPane';
-import { YourHistory } from '@ValenceTv/screens/Account/components/YourHistory/YourHistory';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
-import type { HistoryPageProps } from './HistoryPage.types';
-import { t } from '@ValenceI18n/t';
+import { StyleSheet, Text } from "react-native";
+import { History } from "@keyline-icons/react-native";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { SettingGroup } from "@ValenceTv/components/SettingGroup/SettingGroup";
+import { SettingRow } from "@ValenceTv/components/SettingRow/SettingRow";
+import { AccountPane } from "@ValenceTv/screens/Account/components/AccountPane/AccountPane";
+import { YourHistory } from "@ValenceTv/screens/Account/components/YourHistory/YourHistory";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
+import type { HistoryPageProps } from "./HistoryPage.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What the profile watching has watched lately, as a page of its account: a row of what it
@@ -29,19 +29,19 @@ const HistoryPage = ({ onOpen, onHistory, onTop, onBelow, isReady }: HistoryPage
 
   if (history.isSuccess && !hasHistory) {
     return (
-      <AccountPane title={t('common.history')}>
-        <Text style={styles.nothing}>{t('tv.watchHistory.whatYouWatchShowsUpHere')}</Text>
+      <AccountPane title={t("common.history")}>
+        <Text style={styles.nothing}>{t("tv.watchHistory.whatYouWatchShowsUpHere")}</Text>
       </AccountPane>
     );
   }
 
   return (
-    <AccountPane title={t('common.history')}>
+    <AccountPane title={t("common.history")}>
       <YourHistory onOpen={onOpen} onFocus={onTop} isReady={isReady} />
 
       <SettingGroup>
         <SettingRow
-          label={t('common.watchHistory')}
+          label={t("common.watchHistory")}
           icon={History}
           opensAList
           onFocus={hasHistory ? onBelow : onTop}
@@ -52,7 +52,7 @@ const HistoryPage = ({ onOpen, onHistory, onTop, onBelow, isReady }: HistoryPage
   );
 };
 
-HistoryPage.displayName = 'HistoryPage';
+HistoryPage.displayName = "HistoryPage";
 
 const styles = StyleSheet.create({
   nothing: {

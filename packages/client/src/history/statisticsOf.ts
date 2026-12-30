@@ -1,13 +1,13 @@
-import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
-import { isVideoKind } from '@ValenceContracts/functions/isVideoKind';
-import type { HistorySummary } from '@ValenceContracts/schemas/HistorySummary';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import { t } from '@ValenceI18n/t';
+import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
+import { isVideoKind } from "@ValenceContracts/functions/isVideoKind";
+import type { HistorySummary } from "@ValenceContracts/schemas/HistorySummary";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import { t } from "@ValenceI18n/t";
 
 const SECONDS_IN_AN_HOUR = 3600;
 
 type Statistic = {
-  id: 'watching' | 'music' | 'books';
+  id: "watching" | "music" | "books";
   title: string;
   line: string;
   time: string | null;
@@ -24,7 +24,7 @@ const lineOf = (counts: readonly [number, (count: number) => string][]) =>
   counts
     .filter(([count]) => count > 0)
     .map(([count, write]) => write(count))
-    .join(' · ');
+    .join(" · ");
 
 /**
  * Writes a number of seconds as a person says a length of time, or nothing where there are none.
@@ -46,10 +46,10 @@ const timeOf = (seconds: number) =>
  */
 const statisticsOf = (summary: HistorySummary, kinds: ReadonlySet<LibraryKind>): Statistic[] => {
   const { watching, music, books } = summary;
-  const booksRead = kinds.has('books') ? books.booksFinished : 0;
-  const booksOnTheGo = kinds.has('books') ? books.booksStarted : 0;
-  const audiobooksHeard = kinds.has('audiobooks') ? books.audiobooksFinished : 0;
-  const secondsHeard = kinds.has('audiobooks') ? books.secondsListened : 0;
+  const booksRead = kinds.has("books") ? books.booksFinished : 0;
+  const booksOnTheGo = kinds.has("books") ? books.booksStarted : 0;
+  const audiobooksHeard = kinds.has("audiobooks") ? books.audiobooksFinished : 0;
+  const secondsHeard = kinds.has("audiobooks") ? books.secondsListened : 0;
 
   return [
     ...([...kinds].some(isVideoKind) &&
@@ -60,23 +60,23 @@ const statisticsOf = (summary: HistorySummary, kinds: ReadonlySet<LibraryKind>):
       0
       ? [
           {
-            id: 'watching' as const,
-            title: t('common.filmsAndShows'),
+            id: "watching" as const,
+            title: t("common.filmsAndShows"),
             line: lineOf([
-              [watching.filmsFinished, (count) => t('common.count.films', { count })],
-              [watching.episodesFinished, (count) => t('common.count.episodes', { count })],
-              [watching.showsWatched, (count) => t('common.count.shows', { count })],
+              [watching.filmsFinished, (count) => t("common.count.films", { count })],
+              [watching.episodesFinished, (count) => t("common.count.episodes", { count })],
+              [watching.showsWatched, (count) => t("common.count.shows", { count })],
             ]),
             time: timeOf(watching.secondsWatched),
           },
         ]
       : []),
-    ...(kinds.has('music') && music.plays > 0
+    ...(kinds.has("music") && music.plays > 0
       ? [
           {
-            id: 'music' as const,
-            title: t('common.music'),
-            line: lineOf([[music.plays, (count) => t('common.count.plays', { count })]]),
+            id: "music" as const,
+            title: t("common.music"),
+            line: lineOf([[music.plays, (count) => t("common.count.plays", { count })]]),
             time: timeOf(music.secondsListened),
           },
         ]
@@ -84,14 +84,14 @@ const statisticsOf = (summary: HistorySummary, kinds: ReadonlySet<LibraryKind>):
     ...(booksRead + booksOnTheGo + audiobooksHeard + secondsHeard > 0
       ? [
           {
-            id: 'books' as const,
-            title: t('common.books'),
+            id: "books" as const,
+            title: t("common.books"),
             line: lineOf([
-              [booksRead, (count) => t('screens.accountArea.count.booksRead', { count })],
-              [booksOnTheGo, (count) => t('screens.accountArea.count.booksOnTheGo', { count })],
+              [booksRead, (count) => t("screens.accountArea.count.booksRead", { count })],
+              [booksOnTheGo, (count) => t("screens.accountArea.count.booksOnTheGo", { count })],
               [
                 audiobooksHeard,
-                (count) => t('screens.accountArea.count.audiobooksHeard', { count }),
+                (count) => t("screens.accountArea.count.audiobooksHeard", { count }),
               ],
             ]),
             time: timeOf(secondsHeard),

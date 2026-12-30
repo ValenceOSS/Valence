@@ -1,11 +1,11 @@
-import type { TagSuggestion } from '@ValenceScreens/components/TagsField/TagsField.types';
+import type { TagSuggestion } from "@ValenceScreens/components/TagsField/TagsField.types";
 import type {
   TitleEditRequest,
   TitleField,
   TitleFieldState,
   TitleSubjectKind,
   TitleValue,
-} from '@ValenceContracts/schemas/TitleEdit';
+} from "@ValenceContracts/schemas/TitleEdit";
 
 type MetadataFieldProps = {
   field: TitleField;

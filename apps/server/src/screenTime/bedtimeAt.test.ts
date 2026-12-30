@@ -1,15 +1,15 @@
-import { describe, expect, it } from 'vitest';
-import { bedtimeAt } from './bedtimeAt';
+import { describe, expect, it } from "vitest";
+import { bedtimeAt } from "./bedtimeAt";
 
 const NIGHT = { from: 19 * 60 + 30, until: 7 * 60 };
 const AFTERNOON = { from: 13 * 60, until: 15 * 60 };
 
-describe('bedtimeAt', () => {
-  it('says nothing where there is no bedtime', () => {
+describe("bedtimeAt", () => {
+  it("says nothing where there is no bedtime", () => {
     expect(bedtimeAt(null, 20 * 60, 0, 0)).toBeNull();
   });
 
-  it('holds now within the hours of a bedtime running through midnight', () => {
+  it("holds now within the hours of a bedtime running through midnight", () => {
     expect(bedtimeAt(NIGHT, 23 * 60, 0, 0)).toEqual({
       isInWindow: true,
       holdsInSeconds: 0,
@@ -22,7 +22,7 @@ describe('bedtimeAt', () => {
     });
   });
 
-  it('holds once its hours begin, outside them', () => {
+  it("holds once its hours begin, outside them", () => {
     expect(bedtimeAt(NIGHT, 19 * 60, 0, 0)).toEqual({
       isInWindow: false,
       holdsInSeconds: 1800,
@@ -34,7 +34,7 @@ describe('bedtimeAt', () => {
     });
   });
 
-  it('holds once time given runs out, inside its hours or across their start', () => {
+  it("holds once time given runs out, inside its hours or across their start", () => {
     expect(bedtimeAt(NIGHT, 20 * 60, 0, 900)).toMatchObject({
       isInWindow: true,
       holdsInSeconds: 900,
@@ -45,7 +45,7 @@ describe('bedtimeAt', () => {
     });
   });
 
-  it('never holds where time given lasts past the end of its hours', () => {
+  it("never holds where time given lasts past the end of its hours", () => {
     expect(bedtimeAt(NIGHT, 6 * 60 + 55, 0, 900)).toMatchObject({
       isInWindow: true,
       holdsInSeconds: null,

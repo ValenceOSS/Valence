@@ -1,4 +1,4 @@
-import type * as ListenToTheSound from '@ValenceTv/music/listenToTheSound';
+import type * as ListenToTheSound from "@ValenceTv/music/listenToTheSound";
 
 type Sample = { channels: { frames: number[] }[] };
 
@@ -21,7 +21,7 @@ const mockAPlayer = () => ({
   },
 });
 
-jest.mock('@ValenceTv/music/theTvsMusicAudio', () => ({
+jest.mock("@ValenceTv/music/theTvsMusicAudio", () => ({
   theTvsMusicPlayer: () => mockAPlayer(),
   whenTheTvsMusicPlayerChanges: (listener: (playing: object) => void) => {
     mockSwaps.add(listener);
@@ -39,7 +39,7 @@ const fresh = (): typeof ListenToTheSound.listenToTheSound => {
   mockSampling.mockClear();
   mockSwaps.clear();
 
-  return jest.requireActual<typeof ListenToTheSound>('@ValenceTv/music/listenToTheSound')
+  return jest.requireActual<typeof ListenToTheSound>("@ValenceTv/music/listenToTheSound")
     .listenToTheSound;
 };
 
@@ -49,8 +49,8 @@ const play = (sample: Sample): void => {
   }
 };
 
-describe('listenToTheSound', () => {
-  it('asks the system for samples and passes on the first channel', () => {
+describe("listenToTheSound", () => {
+  it("asks the system for samples and passes on the first channel", () => {
     const listenToTheSound = fresh();
     const one = jest.fn();
     const other = jest.fn();
@@ -66,7 +66,7 @@ describe('listenToTheSound', () => {
     expect(other).toHaveBeenCalledWith([0.1, 0.2]);
   });
 
-  it('passes on nothing for an empty block', () => {
+  it("passes on nothing for an empty block", () => {
     const listenToTheSound = fresh();
     const listener = jest.fn();
 
@@ -77,7 +77,7 @@ describe('listenToTheSound', () => {
     expect(listener).not.toHaveBeenCalled();
   });
 
-  it('stops the system sampling once the last listener goes', () => {
+  it("stops the system sampling once the last listener goes", () => {
     const listenToTheSound = fresh();
     const stopOne = listenToTheSound(jest.fn());
     const stopOther = listenToTheSound(jest.fn());
@@ -92,7 +92,7 @@ describe('listenToTheSound', () => {
     expect(mockSampling).toHaveBeenLastCalledWith(false);
   });
 
-  it('starts sampling again for a listener after everyone had gone', () => {
+  it("starts sampling again for a listener after everyone had gone", () => {
     const listenToTheSound = fresh();
 
     listenToTheSound(jest.fn())();
@@ -102,7 +102,7 @@ describe('listenToTheSound', () => {
     expect(mockSampling.mock.calls).toEqual([[true], [false], [true]]);
   });
 
-  it('follows the music onto the other player when it moves on', () => {
+  it("follows the music onto the other player when it moves on", () => {
     const listenToTheSound = fresh();
     const listener = jest.fn();
 
@@ -116,7 +116,7 @@ describe('listenToTheSound', () => {
     expect(mockSampling.mock.calls).toEqual([[true], [false], [true]]);
   });
 
-  it('stops following once the last listener goes', () => {
+  it("stops following once the last listener goes", () => {
     const listenToTheSound = fresh();
 
     listenToTheSound(jest.fn())();

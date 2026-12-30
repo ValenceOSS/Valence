@@ -1,11 +1,11 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 const SHORT: Readonly<Record<string, string>> = {
-  'Dolby Atmos': t('phone.theBadges.shortenedForAPhone.atmos'),
-  'Dolby Vision': 'DV',
-  'Dolby Digital+': 'DD+',
-  'Dolby Digital': 'DD',
-  'Dolby TrueHD': 'TrueHD',
+  "Dolby Atmos": t("phone.theBadges.shortenedForAPhone.atmos"),
+  "Dolby Vision": "DV",
+  "Dolby Digital+": "DD+",
+  "Dolby Digital": "DD",
+  "Dolby TrueHD": "TrueHD",
 };
 
 /**

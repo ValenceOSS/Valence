@@ -1,5 +1,5 @@
-import { extname } from 'node:path';
-import { SIDECAR_EXTENSIONS } from '@ValenceServer/library/SIDECAR_EXTENSIONS';
+import { extname } from "node:path";
+import { SIDECAR_EXTENSIONS } from "@ValenceServer/library/SIDECAR_EXTENSIONS";
 
 /**
  * Whether a file beside a film belongs to it alone: named for it, as `Arrival.en.srt` or

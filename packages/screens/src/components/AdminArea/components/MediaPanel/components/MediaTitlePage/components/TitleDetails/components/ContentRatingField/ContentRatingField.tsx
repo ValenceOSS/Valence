@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import { CERTIFICATE_AGES } from '@ValenceCore/constants/CERTIFICATE_AGES';
-import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { regionName } from '@ValenceScreens/live/regionName';
-import { describeRatingAge } from './describeRatingAge';
-import type { ContentRatingFieldProps } from './ContentRatingField.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { CERTIFICATE_AGES } from "@ValenceCore/constants/CERTIFICATE_AGES";
+import { ChevronRight as ChevronRightIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { regionName } from "@ValenceScreens/live/regionName";
+import { describeRatingAge } from "./describeRatingAge";
+import type { ContentRatingFieldProps } from "./ContentRatingField.types";
+import { t } from "@ValenceI18n/t";
 
 const COUNTRY_CODE = /^[a-z]{2}$/iu;
 
@@ -23,7 +23,7 @@ const COUNTRY_CODE = /^[a-z]{2}$/iu;
  * @returns Those that say something.
  */
 const keptOf = (ratings: Readonly<Record<string, string>>): Record<string, string> =>
-  Object.fromEntries(Object.entries(ratings).filter(([, rating]) => rating.trim() !== ''));
+  Object.fromEntries(Object.entries(ratings).filter(([, rating]) => rating.trim() !== ""));
 
 /**
  * A title's content ratings: the server's own country first, picked from the ratings it knows with
@@ -46,9 +46,9 @@ const ContentRatingField = ({
 }: ContentRatingFieldProps) => {
   const [added, setAdded] = useState<readonly string[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [typed, setTyped] = useState('');
+  const [typed, setTyped] = useState("");
   const known = CERTIFICATE_AGES[region];
-  const own = ratings[region] ?? '';
+  const own = ratings[region] ?? "";
   const others = [
     ...new Set([...Object.keys(ratings), ...added].filter((country) => country !== region)),
   ].sort();
@@ -65,18 +65,18 @@ const ContentRatingField = ({
     onRatingsChange(keptOf({ ...ratings, [country]: rating }));
   };
 
-  const ownAge = own === '' ? null : describeRatingAge(region, own);
+  const ownAge = own === "" ? null : describeRatingAge(region, own);
 
   return (
-    <div className="flex flex-col gap-3" {...(isOpen ? { 'data-open': true } : {})}>
+    <div className="flex flex-col gap-3" {...(isOpen ? { "data-open": true } : {})}>
       <div
-        className={cn('grid items-start gap-4 @xl:grid-cols-2', isOpen ? '@4xl:grid-cols-4' : '')}
+        className={cn("grid items-start gap-4 @xl:grid-cols-2", isOpen ? "@4xl:grid-cols-4" : "")}
       >
         {known === undefined ? (
           <Field
             label={regionName(region)}
             hideLabel
-            {...(ownAge === null ? {} : { description: ownAge, descriptionPlacement: 'below' })}
+            {...(ownAge === null ? {} : { description: ownAge, descriptionPlacement: "below" })}
           >
             <Input
               value={own}
@@ -100,18 +100,18 @@ const ContentRatingField = ({
               }}
             >
               {[
-                { id: '', label: t('screens.adminArea.contentRatingField.noRating') },
+                { id: "", label: t("screens.adminArea.contentRatingField.noRating") },
                 ...Object.keys(known).flatMap((rating) => {
                   const age = describeRatingAge(region, rating);
 
                   return age === null ? [] : [{ id: rating, label: rating, detail: age }];
                 }),
-                ...(own !== '' && !Object.hasOwn(known, own) ? [{ id: own, label: own }] : []),
+                ...(own !== "" && !Object.hasOwn(known, own) ? [{ id: own, label: own }] : []),
               ].map((option) => (
                 <SelectItem
                   key={option.id}
                   value={option.id}
-                  detail={'detail' in option ? option.detail : undefined}
+                  detail={"detail" in option ? option.detail : undefined}
                 >
                   {option.label}
                 </SelectItem>
@@ -134,11 +134,11 @@ const ContentRatingField = ({
             of={ChevronRightIcon}
             size={14}
             className={cn(
-              'transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none',
-              isOpen ? 'rotate-90' : '',
+              "transition-transform duration-[var(--duration-fast)] ease-[var(--ease-out)] motion-reduce:transition-none",
+              isOpen ? "rotate-90" : "",
             )}
           />
-          {t('screens.adminArea.contentRatingField.otherCountries')}
+          {t("screens.adminArea.contentRatingField.otherCountries")}
           <Badge size="sm">{others.length.toLocaleString()}</Badge>
         </Button>
       </div>
@@ -151,7 +151,7 @@ const ContentRatingField = ({
                 <Field key={country} label={regionName(country)}>
                   <Input
                     size="sm"
-                    value={ratings[country] ?? ''}
+                    value={ratings[country] ?? ""}
                     disabled={isDisabled}
                     onValueChange={(next) => {
                       rate(country, next);
@@ -170,24 +170,24 @@ const ContentRatingField = ({
 
                 if (canAdd) {
                   setAdded([...added, code]);
-                  setTyped('');
+                  setTyped("");
                 }
               }}
             >
               <Field
-                label={t('screens.adminArea.contentRatingField.countryCode')}
+                label={t("screens.adminArea.contentRatingField.countryCode")}
                 hideLabel
                 className="w-36"
               >
                 <Input
                   size="sm"
-                  placeholder={t('screens.adminArea.contentRatingField.countryCode')}
+                  placeholder={t("screens.adminArea.contentRatingField.countryCode")}
                   value={typed}
                   onValueChange={setTyped}
                 />
               </Field>
               <Button type="submit" variant="secondary" size="sm" disabled={!canAdd}>
-                {t('screens.adminArea.contentRatingField.addCountry')}
+                {t("screens.adminArea.contentRatingField.addCountry")}
               </Button>
             </form>
           )}
@@ -197,6 +197,6 @@ const ContentRatingField = ({
   );
 };
 
-ContentRatingField.displayName = 'ContentRatingField';
+ContentRatingField.displayName = "ContentRatingField";
 
 export { ContentRatingField };

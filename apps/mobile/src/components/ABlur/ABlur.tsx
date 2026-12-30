@@ -1,17 +1,17 @@
-import { View } from 'react-native';
-import { requireNativeView } from 'expo';
-import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
-import type { ABlurProps, NativeBlurProps } from './ABlur.types';
+import { View } from "react-native";
+import { requireNativeView } from "expo";
+import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
+import type { ABlurProps, NativeBlurProps } from "./ABlur.types";
 
-const TheBlur = requireNativeView<NativeBlurProps>('ValenceBlur');
+const TheBlur = requireNativeView<NativeBlurProps>("ValenceBlur");
 
 const FILLS = {
   bottom: 0,
   left: 0,
-  position: 'absolute',
+  position: "absolute",
   right: 0,
   top: 0,
-} as const satisfies NativeBlurProps['style'];
+} as const satisfies NativeBlurProps["style"];
 
 /**
  * An even blur over whatever is behind it, filling whatever holds it, dark or light to match the
@@ -36,7 +36,7 @@ const ABlur = ({ isDark, isOn = true, changesOver = 900 }: ABlurProps) =>
       style={[
         FILLS,
         {
-          backgroundColor: isDark ? 'rgba(0, 0, 0, 0.72)' : 'rgba(255, 255, 255, 0.78)',
+          backgroundColor: isDark ? "rgba(0, 0, 0, 0.72)" : "rgba(255, 255, 255, 0.78)",
           opacity: isOn ? 1 : 0,
         },
       ]}
@@ -44,6 +44,6 @@ const ABlur = ({ isDark, isOn = true, changesOver = 900 }: ABlurProps) =>
     />
   );
 
-ABlur.displayName = 'ABlur';
+ABlur.displayName = "ABlur";
 
 export { ABlur };

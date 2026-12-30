@@ -1,5 +1,5 @@
-import { timingSafeEqual } from 'node:crypto';
-import { scryptOf } from './scryptOf';
+import { timingSafeEqual } from "node:crypto";
+import { scryptOf } from "./scryptOf";
 
 /**
  * Whether a password or PIN somebody typed is the one a hash was made from, compared in constant
@@ -10,14 +10,14 @@ import { scryptOf } from './scryptOf';
  * @returns Whether they match.
  */
 const secretMatches = async (secret: string, kept: string): Promise<boolean> => {
-  const [scheme, salt, hash] = kept.split('$');
+  const [scheme, salt, hash] = kept.split("$");
 
-  if (scheme !== 'scrypt' || salt === undefined || hash === undefined) {
+  if (scheme !== "scrypt" || salt === undefined || hash === undefined) {
     return false;
   }
 
-  const wanted = Buffer.from(hash, 'base64url');
-  const given = await scryptOf(secret, Buffer.from(salt, 'base64url'), wanted.length);
+  const wanted = Buffer.from(hash, "base64url");
+  const given = await scryptOf(secret, Buffer.from(salt, "base64url"), wanted.length);
 
   return given.length === wanted.length && timingSafeEqual(given, wanted);
 };

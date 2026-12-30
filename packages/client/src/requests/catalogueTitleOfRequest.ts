@@ -1,5 +1,5 @@
-import { catalogueIdOfRequest } from '@ValenceClient/requests/catalogueIdOfRequest';
-import type { MediaRequest, MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import { catalogueIdOfRequest } from "@ValenceClient/requests/catalogueIdOfRequest";
+import type { MediaRequest, MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * The catalogue title a request's page opens: the title itself, or for a song, its album.
@@ -10,10 +10,10 @@ import type { MediaRequest, MediaRequestKind } from '@ValenceContracts/schemas/M
 const catalogueTitleOfRequest = (
   request: Pick<
     MediaRequest,
-    'kind' | 'tmdbId' | 'musicBrainzId' | 'openLibraryId' | 'asin' | 'seriesAsin' | 'song'
+    "kind" | "tmdbId" | "musicBrainzId" | "openLibraryId" | "asin" | "seriesAsin" | "song"
   >,
 ): { kind: MediaRequestKind; id: string } => ({
-  kind: request.kind === 'song' ? 'album' : request.kind,
+  kind: request.kind === "song" ? "album" : request.kind,
   id: catalogueIdOfRequest(request),
 });
 

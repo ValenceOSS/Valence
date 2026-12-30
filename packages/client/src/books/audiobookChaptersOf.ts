@@ -1,5 +1,5 @@
-import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
-import type { BookChapter } from '@ValenceContracts/schemas/Book';
+import { isAudiobookFormat } from "@ValenceContracts/schemas/Book";
+import type { BookChapter } from "@ValenceContracts/schemas/Book";
 
 type AudiobookChapter = { key: string; title: string; durationSeconds: number | null };
 

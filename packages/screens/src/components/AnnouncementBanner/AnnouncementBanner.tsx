@@ -1,6 +1,6 @@
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { useAnnouncement } from '@ValenceClient/announcements/useAnnouncement';
-import { AnnouncementNotice } from '@ValenceScreens/components/AnnouncementNotice/AnnouncementNotice';
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { useAnnouncement } from "@ValenceClient/announcements/useAnnouncement";
+import { AnnouncementNotice } from "@ValenceScreens/components/AnnouncementNotice/AnnouncementNotice";
 
 /**
  * The announcement an administrator has up for everybody, held over whatever is on screen, a film
@@ -35,6 +35,6 @@ const AnnouncementBanner = () => {
   );
 };
 
-AnnouncementBanner.displayName = 'AnnouncementBanner';
+AnnouncementBanner.displayName = "AnnouncementBanner";
 
 export { AnnouncementBanner };

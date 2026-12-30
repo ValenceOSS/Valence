@@ -1,11 +1,11 @@
-import { randomUUID } from 'node:crypto';
-import type { Hidden } from '@ValenceContracts/schemas/Hidden';
-import type { HiddenService, HiddenSubject } from '@ValenceServer/hiding/HiddenService';
+import { randomUUID } from "node:crypto";
+import type { Hidden } from "@ValenceContracts/schemas/Hidden";
+import type { HiddenService, HiddenSubject } from "@ValenceServer/hiding/HiddenService";
 
 type MemoryRow = {
   id: string;
   profileId: string;
-  kind: Hidden['kind'];
+  kind: Hidden["kind"];
   subjectId: string;
   hiddenAt: Date;
 };
@@ -45,7 +45,7 @@ const createMemoryHiddenService = (
             subjectId: row.subjectId,
             title: state.titles?.[row.subjectId] ?? row.subjectId,
             hiddenAt: row.hiddenAt.toISOString(),
-            artworkMediaId: row.kind === 'item' ? row.subjectId : null,
+            artworkMediaId: row.kind === "item" ? row.subjectId : null,
             libraryKind: state.libraries?.[row.subjectId]?.kind ?? null,
             libraryFlavour: state.libraries?.[row.subjectId]?.flavour ?? null,
           })),

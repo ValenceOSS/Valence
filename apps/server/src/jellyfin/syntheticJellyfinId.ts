@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash } from "node:crypto";
 
 const DIGITS = 32;
 
@@ -12,6 +12,6 @@ const DIGITS = 32;
  * @returns Thirty-two hexadecimal digits.
  */
 const syntheticJellyfinId = (kind: string, key: string): string =>
-  createHash('sha256').update(`${kind}:${key}`).digest('hex').slice(0, DIGITS);
+  createHash("sha256").update(`${kind}:${key}`).digest("hex").slice(0, DIGITS);
 
 export { syntheticJellyfinId };

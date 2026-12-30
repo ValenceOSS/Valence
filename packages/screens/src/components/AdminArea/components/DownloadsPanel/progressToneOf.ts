@@ -1,5 +1,5 @@
-import type { ProgressTone } from '@ValenceLabs/core/components/Progress/Progress.types';
-import type { StatusTone } from '@ValenceClient/status/StatusTone';
+import type { ProgressTone } from "@ValenceLabs/core/components/Progress/Progress.types";
+import type { StatusTone } from "@ValenceClient/status/StatusTone";
 
 /**
  * The colour of a download's bar, from the colour of its state's badge: green once done, red once
@@ -9,12 +9,12 @@ import type { StatusTone } from '@ValenceClient/status/StatusTone';
  * @returns The colour of its bar.
  */
 const progressToneOf = (tone: StatusTone): ProgressTone =>
-  tone === 'success' || tone === 'warning'
+  tone === "success" || tone === "warning"
     ? tone
-    : tone === 'danger'
-      ? 'error'
-      : tone === 'quiet' || tone === 'waiting' || tone === 'ended'
-        ? 'quiet'
-        : 'primary';
+    : tone === "danger"
+      ? "error"
+      : tone === "quiet" || tone === "waiting" || tone === "ended"
+        ? "quiet"
+        : "primary";
 
 export { progressToneOf };

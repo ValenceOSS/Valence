@@ -1,8 +1,8 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Hardcover's own address and header values, read by Hardcover rather than by people */
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
-const HARDCOVER = 'https://api.hardcover.app/v1/graphql';
+const HARDCOVER = "https://api.hardcover.app/v1/graphql";
 
 /**
  * Asks Hardcover's GraphQL API one question with the household's key, which may be pasted with or
@@ -21,10 +21,10 @@ const askHardcover = async (
   variables: Readonly<Record<string, JsonValue>>,
 ): Promise<JsonValue | null> => {
   const answer = await fetcher(HARDCOVER, {
-    method: 'POST',
+    method: "POST",
     headers: {
-      'content-type': 'application/json',
-      authorization: key.startsWith('Bearer ') ? key : `Bearer ${key}`,
+      "content-type": "application/json",
+      authorization: key.startsWith("Bearer ") ? key : `Bearer ${key}`,
     },
     body: JSON.stringify({ query, variables }),
     signal: AbortSignal.timeout(10_000),

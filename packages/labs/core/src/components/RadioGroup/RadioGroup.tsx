@@ -1,23 +1,23 @@
-import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
-import { useId, useState } from 'react';
-import { RadioGroupContext } from './RadioGroupContext';
-import type { RadioGroupProps } from './RadioGroup.types';
-import { fieldLabelStyles } from '@ValenceLabs/core/components/Field/fieldLabelStyles';
-import { fieldNoteStyles } from '@ValenceLabs/core/components/Field/fieldNoteStyles';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { radioGroupStyles } from './radioGroupStyles';
-import { radioItemsStyles } from './radioItemsStyles';
+import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
+import { useId, useState } from "react";
+import { RadioGroupContext } from "./RadioGroupContext";
+import type { RadioGroupProps } from "./RadioGroup.types";
+import { fieldLabelStyles } from "@ValenceLabs/core/components/Field/fieldLabelStyles";
+import { fieldNoteStyles } from "@ValenceLabs/core/components/Field/fieldNoteStyles";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { radioGroupStyles } from "./radioGroupStyles";
+import { radioItemsStyles } from "./radioItemsStyles";
 
 /** One choice of a few, drawn as radio dots, whole rows, tiles side by side or colour swatches. */
 const RadioGroup = ({
   label,
   description,
   hideLabel = false,
-  look = 'plain',
+  look = "plain",
   value: valueProp,
   defaultValue = null,
   onValueChange,
-  size = 'md',
+  size = "md",
   className,
   children,
   ...rest
@@ -30,20 +30,20 @@ const RadioGroup = ({
     <RadioGroupContext.Provider value={look}>
       <BaseRadioGroup
         {...rest}
-        value={value ?? ''}
+        value={value ?? ""}
         onValueChange={(v) => {
-          if (typeof v !== 'string') return;
+          if (typeof v !== "string") return;
           setInner(v);
           onValueChange?.(v);
         }}
         className={cn(radioGroupStyles({ size }), className)}
         data-look={look}
         data-size={size}
-        {...(label === undefined ? {} : { 'aria-labelledby': labelId })}
-        {...(description === undefined ? {} : { 'aria-describedby': descId })}
+        {...(label === undefined ? {} : { "aria-labelledby": labelId })}
+        {...(description === undefined ? {} : { "aria-describedby": descId })}
       >
         {label === undefined ? null : (
-          <span id={labelId} className={cn(fieldLabelStyles(), hideLabel && 'sr-only')}>
+          <span id={labelId} className={cn(fieldLabelStyles(), hideLabel && "sr-only")}>
             {label}
           </span>
         )}
@@ -57,6 +57,6 @@ const RadioGroup = ({
     </RadioGroupContext.Provider>
   );
 };
-RadioGroup.displayName = 'RadioGroup';
+RadioGroup.displayName = "RadioGroup";
 
 export { RadioGroup };

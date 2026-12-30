@@ -1,12 +1,12 @@
-import { lte } from 'drizzle-orm';
-import type { TelemetryReport } from '@ValenceContracts/schemas/TelemetryReport';
-import type { MetricsDatabase } from '@ValenceMetrics/db/MetricsDatabase';
-import { dailyInstalls, installs } from '@ValenceMetrics/db/Schema';
-import { installRowOf } from './installRowOf';
+import { lte } from "drizzle-orm";
+import type { TelemetryReport } from "@ValenceContracts/schemas/TelemetryReport";
+import type { MetricsDatabase } from "@ValenceMetrics/db/MetricsDatabase";
+import { dailyInstalls, installs } from "@ValenceMetrics/db/Schema";
+import { installRowOf } from "./installRowOf";
 
 const AN_HOUR = 60 * 60 * 1000;
 
-type RecordOutcome = 'recorded' | 'tooSoon';
+type RecordOutcome = "recorded" | "tooSoon";
 
 /**
  * Keeps a report as its install's latest and counts the install as seen today, unless the same
@@ -37,7 +37,7 @@ const recordReport = async (
       .returning({ installId: installs.installId });
 
     if (kept.length === 0) {
-      return 'tooSoon';
+      return "tooSoon";
     }
 
     await tx
@@ -52,7 +52,7 @@ const recordReport = async (
         set: { version: row.version },
       });
 
-    return 'recorded';
+    return "recorded";
   });
 };
 

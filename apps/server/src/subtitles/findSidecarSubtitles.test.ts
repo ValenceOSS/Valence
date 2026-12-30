@@ -1,175 +1,175 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from "vitest";
 import {
   findSidecarSubtitles,
   describeTags,
   isBitmapSubtitle,
   splitName,
-} from './findSidecarSubtitles';
-import type { SidecarFile } from './findSidecarSubtitles';
+} from "./findSidecarSubtitles";
+import type { SidecarFile } from "./findSidecarSubtitles";
 
 const file = (name: string): SidecarFile => ({ path: `/media/films/${name}`, name });
 
-const VIDEO = 'Arrival (2016).mkv';
+const VIDEO = "Arrival (2016).mkv";
 
-describe('splitName', () => {
-  it('separates a name from its extension', () => {
-    expect(splitName('Arrival (2016).en.srt')).toEqual({
-      stem: 'Arrival (2016).en',
-      extension: 'srt',
+describe("splitName", () => {
+  it("separates a name from its extension", () => {
+    expect(splitName("Arrival (2016).en.srt")).toEqual({
+      stem: "Arrival (2016).en",
+      extension: "srt",
     });
   });
 
-  it('treats a name with no extension as all stem', () => {
-    expect(splitName('README')).toEqual({ stem: 'README', extension: '' });
+  it("treats a name with no extension as all stem", () => {
+    expect(splitName("README")).toEqual({ stem: "README", extension: "" });
   });
 
-  it('does not mistake a leading dot for an extension', () => {
-    expect(splitName('.hidden')).toEqual({ stem: '.hidden', extension: '' });
+  it("does not mistake a leading dot for an extension", () => {
+    expect(splitName(".hidden")).toEqual({ stem: ".hidden", extension: "" });
   });
 });
 
-describe('describeTags', () => {
-  it('reads a two letter language', () => {
-    expect(describeTags(['en'])).toMatchObject({ language: 'en' });
+describe("describeTags", () => {
+  it("reads a two letter language", () => {
+    expect(describeTags(["en"])).toMatchObject({ language: "en" });
   });
 
-  it('reads a three letter language as the two letter code', () => {
-    expect(describeTags(['ger'])).toMatchObject({ language: 'de' });
+  it("reads a three letter language as the two letter code", () => {
+    expect(describeTags(["ger"])).toMatchObject({ language: "de" });
   });
 
-  it('reads a language written out in full', () => {
-    expect(describeTags(['Spanish'])).toMatchObject({ language: 'es' });
+  it("reads a language written out in full", () => {
+    expect(describeTags(["Spanish"])).toMatchObject({ language: "es" });
   });
 
-  it('notices a forced track', () => {
-    expect(describeTags(['en', 'forced'])).toMatchObject({ language: 'en', isForced: true });
+  it("notices a forced track", () => {
+    expect(describeTags(["en", "forced"])).toMatchObject({ language: "en", isForced: true });
   });
 
-  it('notices a track for the hard of hearing', () => {
-    expect(describeTags(['en', 'sdh'])).toMatchObject({ isHearingImpaired: true });
+  it("notices a track for the hard of hearing", () => {
+    expect(describeTags(["en", "sdh"])).toMatchObject({ isHearingImpaired: true });
   });
 
-  it('does not mistake a marker for a language', () => {
-    expect(describeTags(['forced', 'fr'])).toMatchObject({ language: 'fr', isForced: true });
+  it("does not mistake a marker for a language", () => {
+    expect(describeTags(["forced", "fr"])).toMatchObject({ language: "fr", isForced: true });
   });
 
-  it('carries an unrecognised language through rather than guessing', () => {
-    expect(describeTags(['tlh'])).toMatchObject({ language: 'tlh' });
+  it("carries an unrecognised language through rather than guessing", () => {
+    expect(describeTags(["tlh"])).toMatchObject({ language: "tlh" });
   });
 
-  it('reports no language when the filename says nothing', () => {
+  it("reports no language when the filename says nothing", () => {
     expect(describeTags([])).toMatchObject({ language: null });
   });
 });
 
-describe('findSidecarSubtitles', () => {
-  it('finds a track named after the video', () => {
-    const found = findSidecarSubtitles(VIDEO, [file('Arrival (2016).en.srt')]);
+describe("findSidecarSubtitles", () => {
+  it("finds a track named after the video", () => {
+    const found = findSidecarSubtitles(VIDEO, [file("Arrival (2016).en.srt")]);
 
     expect(found).toHaveLength(1);
-    expect(found[0]).toMatchObject({ language: 'en', format: 'srt', label: 'English' });
+    expect(found[0]).toMatchObject({ language: "en", format: "srt", label: "English" });
   });
 
-  it('finds a track with no language in its name', () => {
-    const found = findSidecarSubtitles(VIDEO, [file('Arrival (2016).srt')]);
+  it("finds a track with no language in its name", () => {
+    const found = findSidecarSubtitles(VIDEO, [file("Arrival (2016).srt")]);
 
     expect(found).toHaveLength(1);
-    expect(found[0]).toMatchObject({ language: null, label: 'Unknown' });
+    expect(found[0]).toMatchObject({ language: null, label: "Unknown" });
   });
 
-  it('finds every language beside the video', () => {
+  it("finds every language beside the video", () => {
     const found = findSidecarSubtitles(VIDEO, [
-      file('Arrival (2016).en.srt'),
-      file('Arrival (2016).fr.srt'),
-      file('Arrival (2016).de.forced.ass'),
+      file("Arrival (2016).en.srt"),
+      file("Arrival (2016).fr.srt"),
+      file("Arrival (2016).de.forced.ass"),
     ]);
 
-    expect(found.map((track) => track.label)).toEqual(['English', 'Français', 'Deutsch (forced)']);
+    expect(found.map((track) => track.label)).toEqual(["English", "Français", "Deutsch (forced)"]);
   });
 
-  it('ignores subtitles belonging to a different video', () => {
-    const found = findSidecarSubtitles(VIDEO, [file('Dune (2021).en.srt')]);
+  it("ignores subtitles belonging to a different video", () => {
+    const found = findSidecarSubtitles(VIDEO, [file("Dune (2021).en.srt")]);
 
     expect(found).toHaveLength(0);
   });
 
-  it('ignores the video itself and anything else in the folder', () => {
+  it("ignores the video itself and anything else in the folder", () => {
     const found = findSidecarSubtitles(VIDEO, [
       file(VIDEO),
-      file('Arrival (2016).nfo'),
-      file('poster.jpg'),
+      file("Arrival (2016).nfo"),
+      file("poster.jpg"),
     ]);
 
     expect(found).toHaveLength(0);
   });
 
-  it('ignores picture based tracks, which cannot be turned into text', () => {
+  it("ignores picture based tracks, which cannot be turned into text", () => {
     const found = findSidecarSubtitles(VIDEO, [
-      file('Arrival (2016).en.sup'),
-      file('Arrival (2016).en.idx'),
-      file('Arrival (2016).en.sub'),
+      file("Arrival (2016).en.sup"),
+      file("Arrival (2016).en.idx"),
+      file("Arrival (2016).en.sub"),
     ]);
 
     expect(found).toHaveLength(0);
   });
 
-  it('takes every track in a subtitle directory as belonging to the video', () => {
-    const found = findSidecarSubtitles(VIDEO, [file('English.srt'), file('French.forced.srt')], {
+  it("takes every track in a subtitle directory as belonging to the video", () => {
+    const found = findSidecarSubtitles(VIDEO, [file("English.srt"), file("French.forced.srt")], {
       fromSubtitleDirectory: true,
     });
 
-    expect(found.map((track) => track.label)).toEqual(['English', 'Français (forced)']);
+    expect(found.map((track) => track.label)).toEqual(["English", "Français (forced)"]);
   });
 
-  it('does not mistake a longer title for the same one', () => {
-    const found = findSidecarSubtitles('Arrival.mkv', [file('Arrival 2.en.srt')]);
+  it("does not mistake a longer title for the same one", () => {
+    const found = findSidecarSubtitles("Arrival.mkv", [file("Arrival 2.en.srt")]);
 
     expect(found).toHaveLength(0);
   });
 });
 
-describe('a tag that is a language and a marker at once', () => {
-  it('reads hi as Hindi where nothing else named a language', () => {
-    expect(describeTags(['hi'])).toMatchObject({ language: 'hi', isHearingImpaired: false });
+describe("a tag that is a language and a marker at once", () => {
+  it("reads hi as Hindi where nothing else named a language", () => {
+    expect(describeTags(["hi"])).toMatchObject({ language: "hi", isHearingImpaired: false });
   });
 
-  it('reads hi as hearing impaired where another tag already named the language', () => {
-    expect(describeTags(['en', 'hi'])).toMatchObject({ language: 'en', isHearingImpaired: true });
+  it("reads hi as hearing impaired where another tag already named the language", () => {
+    expect(describeTags(["en", "hi"])).toMatchObject({ language: "en", isHearingImpaired: true });
   });
 
-  it('leaves the tags that mean only one thing alone', () => {
-    expect(describeTags(['sdh'])).toMatchObject({ isHearingImpaired: true });
-    expect(describeTags(['cc'])).toMatchObject({ isHearingImpaired: true });
-  });
-});
-
-describe('a tag that says how to use a track rather than what is in it', () => {
-  it('does not mistake default for a language', () => {
-    expect(describeTags(['default', 'en']).language).toBe('en');
+  it("leaves the tags that mean only one thing alone", () => {
+    expect(describeTags(["sdh"])).toMatchObject({ isHearingImpaired: true });
+    expect(describeTags(["cc"])).toMatchObject({ isHearingImpaired: true });
   });
 });
 
-describe('isBitmapSubtitle', () => {
-  it('knows the ones held as pictures', () => {
-    expect(isBitmapSubtitle('Arrival (2016).sup')).toBe(true);
-    expect(isBitmapSubtitle('Arrival (2016).idx')).toBe(true);
-  });
-
-  it('leaves the ones held as text', () => {
-    expect(isBitmapSubtitle('Arrival (2016).srt')).toBe(false);
+describe("a tag that says how to use a track rather than what is in it", () => {
+  it("does not mistake default for a language", () => {
+    expect(describeTags(["default", "en"]).language).toBe("en");
   });
 });
 
-describe('a subtitle that does not repeat the video name', () => {
-  it('is left alone even where it is the only thing it could belong to', () => {
-    const alone = [file(VIDEO), file('English.srt')];
+describe("isBitmapSubtitle", () => {
+  it("knows the ones held as pictures", () => {
+    expect(isBitmapSubtitle("Arrival (2016).sup")).toBe(true);
+    expect(isBitmapSubtitle("Arrival (2016).idx")).toBe(true);
+  });
+
+  it("leaves the ones held as text", () => {
+    expect(isBitmapSubtitle("Arrival (2016).srt")).toBe(false);
+  });
+});
+
+describe("a subtitle that does not repeat the video name", () => {
+  it("is left alone even where it is the only thing it could belong to", () => {
+    const alone = [file(VIDEO), file("English.srt")];
 
     expect(findSidecarSubtitles(VIDEO, alone)).toHaveLength(0);
   });
 
-  it('is taken once it sits in a subtitle folder, where that is the convention', () => {
+  it("is taken once it sits in a subtitle folder, where that is the convention", () => {
     expect(
-      findSidecarSubtitles(VIDEO, [file('English.srt')], { fromSubtitleDirectory: true }),
+      findSidecarSubtitles(VIDEO, [file("English.srt")], { fromSubtitleDirectory: true }),
     ).toHaveLength(1);
   });
 });

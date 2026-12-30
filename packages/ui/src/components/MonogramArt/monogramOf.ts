@@ -1,4 +1,4 @@
-const GRAPHEMES = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const GRAPHEMES = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
 /**
  * The letters a card without artwork is marked with: the first character of each of the first two
@@ -10,17 +10,17 @@ const GRAPHEMES = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
  */
 const monogramOf = (title: string): string =>
   title
-    .normalize('NFKC')
+    .normalize("NFKC")
     .split(/\s+/u)
     .map(
       (word) =>
         Array.from(GRAPHEMES.segment(word), (part) => part.segment).find((part) =>
           /^[\p{L}\p{N}]/u.test(part),
-        ) ?? '',
+        ) ?? "",
     )
-    .filter((letter) => letter !== '')
+    .filter((letter) => letter !== "")
     .slice(0, 2)
     .map((letter) => letter.toLocaleUpperCase())
-    .join('');
+    .join("");
 
 export { monogramOf };

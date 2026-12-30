@@ -121,7 +121,7 @@ const placeFaces = (
     }
 
     const ordered = runs.flatMap((run) => [...run].sort((one, other) => one.index - other.index));
-    const key = [...found].sort((one, other) => one.index - other.index)[0]?.id ?? '';
+    const key = [...found].sort((one, other) => one.index - other.index)[0]?.id ?? "";
     const isFolded = ordered.length > MOST_FACES_GATHERED;
     const isFanned = key === fanned && ordered.length > 1 && !isFolded;
     const group = isFolded

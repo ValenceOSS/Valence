@@ -1,7 +1,7 @@
-import { Menu } from '@base-ui/react/menu';
-import type { ComponentProps } from 'react';
-import { useDropdown } from '@ValenceLabs/core/components/Dropdown/useDropdown';
-import { assignRef } from '@ValenceLabs/core/functions/assignRef';
+import { Menu } from "@base-ui/react/menu";
+import type { ComponentProps } from "react";
+import { useDropdown } from "@ValenceLabs/core/components/Dropdown/useDropdown";
+import { assignRef } from "@ValenceLabs/core/functions/assignRef";
 
 type DropdownTriggerProps = ComponentProps<typeof Menu.Trigger>;
 
@@ -17,6 +17,6 @@ const DropdownTrigger = ({ ref, ...props }: DropdownTriggerProps) => {
     />
   );
 };
-DropdownTrigger.displayName = 'DropdownTrigger';
+DropdownTrigger.displayName = "DropdownTrigger";
 
 export { DropdownTrigger };

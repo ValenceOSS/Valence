@@ -1,9 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
-import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
-import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import type { BookFactsProps } from './BookFacts.types';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { ListHeading } from "@ValenceLabs/core/components/ListHeading/ListHeading";
+import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import type { BookFactsProps } from "./BookFacts.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What a book or audiobook library knows of the book a file is, or is a part of: who wrote it and
@@ -21,47 +21,47 @@ const BookFacts = ({ bookId, fileName }: BookFactsProps) => {
     return null;
   }
 
-  const format = fileName.includes('.') ? (fileName.split('.').at(-1) ?? '').toUpperCase() : null;
+  const format = fileName.includes(".") ? (fileName.split(".").at(-1) ?? "").toUpperCase() : null;
   const narrators = book.narrators ?? [];
 
   return (
     <section className="flex flex-col">
       <ListHeading>
-        {book.layout === 'audio' ? t('common.audiobook') : t('common.book')}
+        {book.layout === "audio" ? t("common.audiobook") : t("common.book")}
       </ListHeading>
       {book.authors === null || book.authors.length === 0 ? null : (
-        <ListFact label={t('screens.bookLibrary.author')}>{book.authors.join(', ')}</ListFact>
+        <ListFact label={t("screens.bookLibrary.author")}>{book.authors.join(", ")}</ListFact>
       )}
       {narrators.length === 0 ? null : (
-        <ListFact label={t('screens.adminArea.fileStreams.narrator')}>
-          {narrators.join(', ')}
+        <ListFact label={t("screens.adminArea.fileStreams.narrator")}>
+          {narrators.join(", ")}
         </ListFact>
       )}
       {book.series === null || book.series === undefined ? null : (
-        <ListFact label={t('common.series')}>
+        <ListFact label={t("common.series")}>
           {book.series.position === null
             ? book.series.name
-            : t('screens.adminArea.fileStreams.seriesAndPosition', {
+            : t("screens.adminArea.fileStreams.seriesAndPosition", {
                 series: book.series.name,
                 position: book.series.position.toString(),
               })}
         </ListFact>
       )}
       {book.year === null ? null : (
-        <ListFact label={t('common.year')}>{book.year.toString()}</ListFact>
+        <ListFact label={t("common.year")}>{book.year.toString()}</ListFact>
       )}
       {format === null ? null : (
-        <ListFact label={t('screens.adminArea.webhookFields.shape')}>{format}</ListFact>
+        <ListFact label={t("screens.adminArea.webhookFields.shape")}>{format}</ListFact>
       )}
       {book.chapterCount === 0 ? null : (
-        <ListFact label={t('common.chapters')}>
-          {t('common.count.chapters', { count: book.chapterCount })}
+        <ListFact label={t("common.chapters")}>
+          {t("common.count.chapters", { count: book.chapterCount })}
         </ListFact>
       )}
     </section>
   );
 };
 
-BookFacts.displayName = 'BookFacts';
+BookFacts.displayName = "BookFacts";
 
 export { BookFacts };

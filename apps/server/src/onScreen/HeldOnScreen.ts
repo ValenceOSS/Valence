@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { StretchSchema } from '@ValenceContracts/schemas/OnScreen';
+import { z } from "zod";
+import { StretchSchema } from "@ValenceContracts/schemas/OnScreen";
 
 const HeldAppearancesSchema = z.array(
   z.object({ personId: z.number().int().positive(), appearances: z.array(StretchSchema) }),

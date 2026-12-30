@@ -1,6 +1,6 @@
-import { AccountStreamLimitSchema } from '@ValenceClient/admin/accountStreamLimit';
-import type { AccountStreamLimit } from '@ValenceClient/admin/accountStreamLimit';
-import type { StreamLimit } from '@ValenceContracts/schemas/StreamLimit';
+import { AccountStreamLimitSchema } from "@ValenceClient/admin/accountStreamLimit";
+import type { AccountStreamLimit } from "@ValenceClient/admin/accountStreamLimit";
+import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
 
 /**
  * Sets the highest bitrate an account may stream at and how many streams it may have at once.
@@ -14,8 +14,8 @@ const saveAccountStreamLimit = async (
   limit: StreamLimit,
 ): Promise<AccountStreamLimit | null> => {
   const response = await fetch(`/api/admin/accounts/${encodeURIComponent(userId)}/stream-limit`, {
-    method: 'PUT',
-    headers: { 'content-type': 'application/json' },
+    method: "PUT",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(limit),
   }).catch(() => null);
 

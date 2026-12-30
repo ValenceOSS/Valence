@@ -9,7 +9,7 @@ const headersFor = (asking: {
   userAgent: string | null;
   referrer: string | null;
 }): Record<string, string> => ({
-  ...(asking.userAgent === null ? {} : { 'user-agent': asking.userAgent }),
+  ...(asking.userAgent === null ? {} : { "user-agent": asking.userAgent }),
   ...(asking.referrer === null ? {} : { referer: asking.referrer }),
 });
 

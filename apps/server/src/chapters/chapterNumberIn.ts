@@ -1,6 +1,6 @@
-import { plainly } from '@ValenceServer/text/plainly';
-import { CHAPTER_WORDS } from './CHAPTER_WORDS';
-import { numberAt } from './numberAt';
+import { plainly } from "@ValenceServer/text/plainly";
+import { CHAPTER_WORDS } from "./CHAPTER_WORDS";
+import { numberAt } from "./numberAt";
 
 const ENDS_A_NUMBER = /[.:,)–—]|\s-\s/u;
 
@@ -12,14 +12,14 @@ const ENDS_A_NUMBER = /[.:,)–—]|\s-\s/u;
  * @returns The number, or nothing where it gives none.
  */
 const chapterNumberIn = (title: string): number | null => {
-  const words = plainly(title).split(' ');
+  const words = plainly(title).split(" ");
   const at = words.findIndex((word) => CHAPTER_WORDS.has(word));
 
   if (at !== -1) {
     return numberAt(words.slice(at + 1))?.value ?? null;
   }
 
-  const start = plainly(title.split(ENDS_A_NUMBER)[0] ?? '').split(' ');
+  const start = plainly(title.split(ENDS_A_NUMBER)[0] ?? "").split(" ");
   const number = numberAt(start);
 
   return number?.used === start.length ? number.value : null;

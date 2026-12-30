@@ -1,8 +1,8 @@
-import { and, asc, inArray } from 'drizzle-orm';
-import { mediaItem } from '#dialect/Schema';
-import { nullsLast } from '@ValenceDatabase/nullsLast';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { and, asc, inArray } from "drizzle-orm";
+import { mediaItem } from "#dialect/Schema";
+import { nullsLast } from "@ValenceDatabase/nullsLast";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 /**
  * Finds an episode to stand for each programme's poster: the first, in broadcast order with any
@@ -26,8 +26,8 @@ const coverEpisodesOf = async (
     .from(mediaItem)
     .where(and(inArray(mediaItem.seriesId, [...new Set(seriesIds)]), isStillThere()))
     .orderBy(
-      nullsLast(mediaItem.seasonNumber, 'asc'),
-      nullsLast(mediaItem.episodeNumber, 'asc'),
+      nullsLast(mediaItem.seasonNumber, "asc"),
+      nullsLast(mediaItem.episodeNumber, "asc"),
       asc(mediaItem.id),
     );
 

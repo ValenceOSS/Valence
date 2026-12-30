@@ -1,10 +1,10 @@
-import { pushoverMarkup } from './pushoverMarkup';
-import { noticeBodyOf } from './noticeBodyOf';
-import { escapeHtml } from '@ValenceServer/text/escapeHtml';
-import { clipText } from './clipText';
-import { fitEscaped } from './fitEscaped';
-import type { PosterAttachment } from './fetchPosterAttachment';
-import type { WebhookNotice } from './webhookNoticeFor';
+import { pushoverMarkup } from "./pushoverMarkup";
+import { noticeBodyOf } from "./noticeBodyOf";
+import { escapeHtml } from "@ValenceServer/text/escapeHtml";
+import { clipText } from "./clipText";
+import { fitEscaped } from "./fitEscaped";
+import type { PosterAttachment } from "./fetchPosterAttachment";
+import type { WebhookNotice } from "./webhookNoticeFor";
 
 const MESSAGE_LIMIT = 1024;
 
@@ -55,8 +55,8 @@ const pushoverMessageFor = (
     ...(settings.user === undefined ? {} : { user: settings.user }),
     ...(settings.device === undefined ? {} : { device: settings.device }),
     ...(settings.sound === undefined ? {} : { sound: settings.sound }),
-    ...(body === '' ? {} : { title: clipText(notice.title, TITLE_LIMIT) }),
-    message: body === '' ? fitEscaped(notice.title, MESSAGE_LIMIT, escapeHtml) : body,
+    ...(body === "" ? {} : { title: clipText(notice.title, TITLE_LIMIT) }),
+    message: body === "" ? fitEscaped(notice.title, MESSAGE_LIMIT, escapeHtml) : body,
     html: 1,
     priority: notice.isUrgent ? URGENT_PRIORITY : ORDINARY_PRIORITY,
     timestamp: Math.floor(Date.parse(occurredAt) / 1000),

@@ -1,13 +1,13 @@
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
-import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
-import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
-import { DownloadList } from '@ValenceScreens/components/DownloadList/DownloadList';
-import { KeptListeningList } from '@ValenceScreens/components/KeptListeningList/KeptListeningList';
-import { t } from '@ValenceI18n/t';
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { canKeepFiles } from "@ValenceClient/downloads/canKeepFiles";
+import { useKeptListening } from "@ValenceClient/downloads/useKeptListening";
+import { useOfflineMode } from "@ValenceClient/offline/useOfflineMode";
+import { DownloadList } from "@ValenceScreens/components/DownloadList/DownloadList";
+import { KeptListeningList } from "@ValenceScreens/components/KeptListeningList/KeptListeningList";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Everything somebody has asked the server to prepare, as a page of their account: the switch for
@@ -30,12 +30,12 @@ const DownloadsPanel = () => {
           <List inset>
             <ListRow
               inline
-              title={t('screens.downloadsDialog.goOffline')}
-              description={t('screens.downloadsDialog.showOnlyWhatIsOnThis')}
+              title={t("screens.downloadsDialog.goOffline")}
+              description={t("screens.downloadsDialog.showOnlyWhatIsOnThis")}
             >
               <Switch
                 checked={isByChoice}
-                label={t('screens.downloadsDialog.goOffline')}
+                label={t("screens.downloadsDialog.goOffline")}
                 hideLabel
                 onCheckedChange={(isOn) => {
                   goOffline(isOn);
@@ -53,6 +53,6 @@ const DownloadsPanel = () => {
   );
 };
 
-DownloadsPanel.displayName = 'DownloadsPanel';
+DownloadsPanel.displayName = "DownloadsPanel";
 
 export { DownloadsPanel };

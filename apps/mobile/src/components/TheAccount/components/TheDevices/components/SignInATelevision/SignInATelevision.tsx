@@ -1,31 +1,31 @@
-import { ArrowRight, Check, ScanQrCode, Settings, Tv, X } from '@keyline-icons/react-native';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { useEffect, useState } from 'react';
-import { Linking, StyleSheet, View } from 'react-native';
-import { answerDeviceRequest, readDeviceRequest } from '@ValenceClient/session/auth';
-import type { DeviceRequest } from '@ValenceClient/session/auth';
-import { isKodiAsking } from '@ValenceClient/session/isKodiAsking';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
-import { theCodeInAScan } from '@ValenceClient/session/theCodeInAScan';
-import { tidyTheCode } from '@ValenceCore/functions/tidyTheCode';
-import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import { AStepCard } from '@ValenceMobile/components/AStepCard/AStepCard';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { scanACode } from '@ValenceMobile/platform/scanACode';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { SignInATelevisionProps } from './SignInATelevision.types';
+import { ArrowRight, Check, ScanQrCode, Settings, Tv, X } from "@keyline-icons/react-native";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { useEffect, useState } from "react";
+import { Linking, StyleSheet, View } from "react-native";
+import { answerDeviceRequest, readDeviceRequest } from "@ValenceClient/session/auth";
+import type { DeviceRequest } from "@ValenceClient/session/auth";
+import { isKodiAsking } from "@ValenceClient/session/isKodiAsking";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { theCodeInAScan } from "@ValenceClient/session/theCodeInAScan";
+import { tidyTheCode } from "@ValenceCore/functions/tidyTheCode";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
+import { AStepCard } from "@ValenceMobile/components/AStepCard/AStepCard";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { scanACode } from "@ValenceMobile/platform/scanACode";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type { SignInATelevisionProps } from "./SignInATelevision.types";
 
-type Standing = 'asking' | 'reading' | 'waiting' | 'allowed' | 'refused' | 'wrong';
+type Standing = "asking" | "reading" | "waiting" | "allowed" | "refused" | "wrong";
 
-type Trouble = 'notATelevision' | 'typeTheCode' | 'noCamera' | 'noScanner';
+type Trouble = "notATelevision" | "typeTheCode" | "noCamera" | "noScanner";
 
 const TROUBLE: Record<Trouble, string> = {
-  notATelevision: t('phone.theDevices.signInATelevision.thatQRCodeIsNotOne'),
-  typeTheCode: t('phone.theDevices.signInATelevision.typeTheCodeTheTelevisionShows'),
-  noCamera: t('phone.theDevices.signInATelevision.valenceMayNotUseTheCamera'),
-  noScanner: t('phone.theDevices.signInATelevision.thisDeviceCannotScanCodesType'),
+  notATelevision: t("phone.theDevices.signInATelevision.thatQRCodeIsNotOne"),
+  typeTheCode: t("phone.theDevices.signInATelevision.typeTheCodeTheTelevisionShows"),
+  noCamera: t("phone.theDevices.signInATelevision.valenceMayNotUseTheCamera"),
+  noScanner: t("phone.theDevices.signInATelevision.thisDeviceCannotScanCodesType"),
 };
 
 const A_HOST = /^[a-z][a-z0-9+.-]*:\/\/([^/?#]+)/iu;
@@ -58,22 +58,22 @@ const hostOf = (address: string | null): string | null =>
  * @param askedFrom - The server the television asked, where the code came from a link.
  */
 const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionProps) => {
-  const [typed, setTyped] = useState(startsWith ?? '');
-  const [standing, setStanding] = useState<Standing>('asking');
+  const [typed, setTyped] = useState(startsWith ?? "");
+  const [standing, setStanding] = useState<Standing>("asking");
   const [isAnswering, setIsAnswering] = useState(false);
   const [trouble, setTrouble] = useState<Trouble | null>(null);
-  const [asking, setAsking] = useState<DeviceRequest['asking']>(null);
+  const [asking, setAsking] = useState<DeviceRequest["asking"]>(null);
   const [hasStepped, setHasStepped] = useState(false);
 
   const check = async (code: string) => {
     setTrouble(null);
-    setStanding('reading');
+    setStanding("reading");
 
     const found = await readDeviceRequest(code);
 
     setAsking(found?.asking ?? null);
     setHasStepped(true);
-    setStanding(found?.status === 'pending' ? 'waiting' : 'wrong');
+    setStanding(found?.status === "pending" ? "waiting" : "wrong");
   };
 
   const elsewhere =
@@ -82,7 +82,7 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
       : null;
 
   useEffect(() => {
-    if (startsWith !== undefined && tidyTheCode(startsWith) !== '') {
+    if (startsWith !== undefined && tidyTheCode(startsWith) !== "") {
       void check(tidyTheCode(startsWith));
     }
   }, [startsWith]);
@@ -90,12 +90,12 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
   const scan = async () => {
     const scanned = await scanACode();
 
-    if (scanned.kind === 'closed') {
+    if (scanned.kind === "closed") {
       return;
     }
 
-    if (scanned.kind !== 'read') {
-      setTrouble(scanned.kind === 'refused' ? 'noCamera' : 'noScanner');
+    if (scanned.kind !== "read") {
+      setTrouble(scanned.kind === "refused" ? "noCamera" : "noScanner");
 
       return;
     }
@@ -103,7 +103,7 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
     const code = theCodeInAScan(scanned.text);
 
     if (code === null) {
-      setTrouble(hostOf(scanned.text.trim()) === null ? 'notATelevision' : 'typeTheCode');
+      setTrouble(hostOf(scanned.text.trim()) === null ? "notATelevision" : "typeTheCode");
 
       return;
     }
@@ -119,52 +119,52 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
 
     setIsAnswering(false);
     setHasStepped(true);
-    setStanding(!recorded ? 'wrong' : isAllowed ? 'allowed' : 'refused');
+    setStanding(!recorded ? "wrong" : isAllowed ? "allowed" : "refused");
   };
 
   const isKodi = isKodiAsking(asking);
 
   const again = () => {
-    setTyped('');
+    setTyped("");
     setTrouble(null);
     setHasStepped(true);
-    setStanding('asking');
+    setStanding("asking");
   };
 
-  const isDone = standing === 'allowed' || standing === 'refused';
-  const step = isDone ? 'done' : standing === 'waiting' ? 'waiting' : 'asking';
+  const isDone = standing === "allowed" || standing === "refused";
+  const step = isDone ? "done" : standing === "waiting" ? "waiting" : "asking";
 
-  return step === 'done' ? (
+  return step === "done" ? (
     <AStepCard key="done" isArrived={!hasStepped}>
       <AGroup>
         <View style={styles.section}>
           <Words>
-            {standing === 'allowed'
+            {standing === "allowed"
               ? isKodi
-                ? t('phone.theDevices.signInATelevision.doneKodiWillBeSignedIn')
-                : t('phone.theDevices.signInATelevision.doneTheTelevisionShouldBeWatching')
+                ? t("phone.theDevices.signInATelevision.doneKodiWillBeSignedIn")
+                : t("phone.theDevices.signInATelevision.doneTheTelevisionShouldBeWatching")
               : isKodi
-                ? t('phone.theDevices.signInATelevision.declinedKodiWasNotSignedIn')
-                : t('phone.theDevices.signInATelevision.turnedDownNothingWasSignedIn')}
+                ? t("phone.theDevices.signInATelevision.declinedKodiWasNotSignedIn")
+                : t("phone.theDevices.signInATelevision.turnedDownNothingWasSignedIn")}
           </Words>
         </View>
         <AnAccountRow
           icon={Tv}
-          says={t('phone.theDevices.signInATelevision.anotherTelevision')}
+          says={t("phone.theDevices.signInATelevision.anotherTelevision")}
           onPress={again}
         />
       </AGroup>
     </AStepCard>
-  ) : step === 'waiting' ? (
+  ) : step === "waiting" ? (
     <AStepCard key="waiting" isArrived={!hasStepped}>
       <AGroup>
         <View style={styles.section}>
           <Words isStrong>
-            {isKodi ? t('common.kodiIsAskingToSignIn') : t('common.aTelevisionIsAskingToSign')}
+            {isKodi ? t("common.kodiIsAskingToSignIn") : t("common.aTelevisionIsAskingToSign")}
           </Words>
           {asking === null ? null : (
             <Words tone="muted">
-              {t('common.deviceThroughClient', {
+              {t("common.deviceThroughClient", {
                 device: translateMessage(asking.device),
                 client: translateMessage(asking.client),
               })}
@@ -172,13 +172,13 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
           )}
           {asking?.address === null || asking?.address === undefined ? null : (
             <Words size="small" tone="muted">
-              {t('common.askedFromAddress', { address: asking.address })}
+              {t("common.askedFromAddress", { address: asking.address })}
             </Words>
           )}
         </View>
         <AnAccountRow
           icon={Check}
-          says={t('common.yesThatIsMine')}
+          says={t("common.yesThatIsMine")}
           isBusy={isAnswering}
           onPress={() => {
             void answer(true);
@@ -186,7 +186,7 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
         />
         <AnAccountRow
           icon={X}
-          says={t('common.noIDidNotAskFor')}
+          says={t("common.noIDidNotAskFor")}
           isDisabled={isAnswering}
           onPress={() => {
             void answer(false);
@@ -199,41 +199,41 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
       <AGroup>
         <View style={styles.section}>
           <Words tone="muted">
-            {t('phone.theDevices.signInATelevision.aTelevisionShowingACodeCan')}
+            {t("phone.theDevices.signInATelevision.aTelevisionShowingACodeCan")}
           </Words>
           <TextField
-            label={t('common.theCodeOnTheTelevision')}
+            label={t("common.theCodeOnTheTelevision")}
             value={typed}
             onValueChange={setTyped}
             placeholder="ABCD-1234"
             onSubmit={() => {
-              if (tidyTheCode(typed) !== '') {
+              if (tidyTheCode(typed) !== "") {
                 void check(tidyTheCode(typed));
               }
             }}
             action={{
               icon: ScanQrCode,
-              label: t('phone.theDevices.signInATelevision.scanTheQRCode'),
+              label: t("phone.theDevices.signInATelevision.scanTheQRCode"),
               onPress: () => {
                 void scan();
               },
             }}
           />
           {trouble === null ? null : <Words tone="danger">{TROUBLE[trouble]}</Words>}
-          {standing === 'wrong' ? (
+          {standing === "wrong" ? (
             <Words tone="danger">
               {elsewhere === null
-                ? t('common.thatCodeHasRunOutOr')
-                : t('phone.theDevices.signInATelevision.thatTelevisionIsAskingElsewhereAnd', {
+                ? t("common.thatCodeHasRunOutOr")
+                : t("phone.theDevices.signInATelevision.thatTelevisionIsAskingElsewhereAnd", {
                     elsewhere,
                   })}
             </Words>
           ) : null}
         </View>
-        {trouble === 'noCamera' ? (
+        {trouble === "noCamera" ? (
           <AnAccountRow
             icon={Settings}
-            says={t('phone.theDevices.signInATelevision.openSettings')}
+            says={t("phone.theDevices.signInATelevision.openSettings")}
             onPress={() => {
               void Linking.openSettings();
             }}
@@ -241,9 +241,9 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
         ) : null}
         <AnAccountRow
           icon={ArrowRight}
-          says={t('common.continue')}
-          isBusy={standing === 'reading'}
-          isDisabled={tidyTheCode(typed) === ''}
+          says={t("common.continue")}
+          isBusy={standing === "reading"}
+          isDisabled={tidyTheCode(typed) === ""}
           onPress={() => {
             void check(tidyTheCode(typed));
           }}
@@ -253,6 +253,6 @@ const SignInATelevision = ({ startsWith, askedFrom = null }: SignInATelevisionPr
   );
 };
 
-SignInATelevision.displayName = 'SignInATelevision';
+SignInATelevision.displayName = "SignInATelevision";
 
 export { SignInATelevision };

@@ -1,5 +1,5 @@
-import type { MediaImportRun, MediaImportSource } from '@ValenceContracts/schemas/MediaImport';
-import type { PeopleChoice } from '@ValenceScreens/components/ImportWizard/components/PeopleStep/PeopleStep.types';
+import type { MediaImportRun, MediaImportSource } from "@ValenceContracts/schemas/MediaImport";
+import type { PeopleChoice } from "@ValenceScreens/components/ImportWizard/components/PeopleStep/PeopleStep.types";
 
 type PlanStepProps = {
   source: MediaImportSource;

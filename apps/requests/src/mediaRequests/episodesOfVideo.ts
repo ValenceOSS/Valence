@@ -1,8 +1,8 @@
-import { extname } from 'node:path';
-import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
-import { animeEpisodesOf } from '@ValenceRequests/mediaRequests/animeEpisodesOf';
-import type { Numbered } from '@ValenceRequests/mediaRequests/animeEpisodesOf';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import { extname } from "node:path";
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
+import { animeEpisodesOf } from "@ValenceRequests/mediaRequests/animeEpisodesOf";
+import type { Numbered } from "@ValenceRequests/mediaRequests/animeEpisodesOf";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 /**
  * Which of a series' episodes one video holds, by its own name: the season and episodes it numbers,
@@ -16,10 +16,10 @@ import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaReq
  */
 const episodesOfVideo = <Item extends Numbered>(
   name: string,
-  request: Pick<MediaRequestRecord, 'title' | 'aliases' | 'anime' | 'numberingByGroup'>,
+  request: Pick<MediaRequestRecord, "title" | "aliases" | "anime" | "numberingByGroup">,
   items: readonly Item[],
 ): Item[] => {
-  const named = name.slice(Math.max(name.lastIndexOf('/'), name.lastIndexOf('\\')) + 1);
+  const named = name.slice(Math.max(name.lastIndexOf("/"), name.lastIndexOf("\\")) + 1);
   const parsed = parseReleaseName(named.slice(0, named.length - extname(named).length));
 
   if ((request.anime ?? null) !== null) {

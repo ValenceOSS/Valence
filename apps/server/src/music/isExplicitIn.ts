@@ -1,15 +1,15 @@
-import type { IAudioMetadata } from 'music-metadata';
+import type { IAudioMetadata } from "music-metadata";
 
 const ADVISORY_TAGS = new Set([
-  'txxx:itunesadvisory',
-  'itunesadvisory',
-  '----:com.apple.itunes:itunesadvisory',
-  'rtng',
-  'explicit',
-  'txxx:explicit',
+  "txxx:itunesadvisory",
+  "itunesadvisory",
+  "----:com.apple.itunes:itunesadvisory",
+  "rtng",
+  "explicit",
+  "txxx:explicit",
 ]);
 
-const EXPLICIT_VALUES = new Set(['1', '4', 'explicit', 'true', 'yes']);
+const EXPLICIT_VALUES = new Set(["1", "4", "explicit", "true", "yes"]);
 
 /**
  * Whether a track's own tags say it is explicit.
@@ -22,12 +22,12 @@ const EXPLICIT_VALUES = new Set(['1', '4', 'explicit', 'true', 'yes']);
  * @param meta - Everything read from the file.
  * @returns Whether it is explicit.
  */
-const isExplicitIn = (meta: Pick<IAudioMetadata, 'native'>): boolean =>
+const isExplicitIn = (meta: Pick<IAudioMetadata, "native">): boolean =>
   Object.values(meta.native).some((tags) =>
     tags.some(
       (tag) =>
         ADVISORY_TAGS.has(tag.id.toLowerCase()) &&
-        (typeof tag.value === 'string' || typeof tag.value === 'number') &&
+        (typeof tag.value === "string" || typeof tag.value === "number") &&
         EXPLICIT_VALUES.has(String(tag.value).trim().toLowerCase()),
     ),
   );

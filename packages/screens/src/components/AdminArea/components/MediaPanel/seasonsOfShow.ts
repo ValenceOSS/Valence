@@ -1,8 +1,8 @@
-import { partOfItem } from '@ValenceClient/requests/partOfItem';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { ShowDetail } from '@ValenceContracts/schemas/Show';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { TitleEpisode, TitleSeason } from '@ValenceClient/requests/seasonsOfTitle';
+import { partOfItem } from "@ValenceClient/requests/partOfItem";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { ShowDetail } from "@ValenceContracts/schemas/Show";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { TitleEpisode, TitleSeason } from "@ValenceClient/requests/seasonsOfTitle";
 
 /**
  * The file holding an episode, in a file of one episode or of several.
@@ -20,7 +20,7 @@ const fileOf = (files: readonly MediaSummary[], episode: number): MediaSummary |
       episode <= (file.episodeNumberEnd ?? file.episodeNumber),
   );
 
-type Requesting = { request: Pick<MediaRequest, 'approval' | 'items'> | null };
+type Requesting = { request: Pick<MediaRequest, "approval" | "items"> | null };
 
 /**
  * Where an episode the library does not hold stands: as the request for it says, where requests are
@@ -38,20 +38,20 @@ const standingOf = (
   season: number,
   episode: number,
   isOut: boolean,
-): Pick<TitleEpisode, 'part' | 'problem'> => {
+): Pick<TitleEpisode, "part" | "problem"> => {
   const request = requesting?.request ?? null;
   const item = request?.items.find((one) => one.season === season && one.episode === episode);
 
   if (request === null || item === undefined) {
     return {
-      part: isOut ? (requesting === null ? 'absent' : 'notAsked') : 'waiting',
+      part: isOut ? (requesting === null ? "absent" : "notAsked") : "waiting",
       problem: null,
     };
   }
 
   const part = partOfItem(item, request.approval);
 
-  return { part: part === 'library' ? 'absent' : part, problem: item.problem?.message ?? null };
+  return { part: part === "library" ? "absent" : part, problem: item.problem?.message ?? null };
 };
 
 /**
@@ -98,7 +98,7 @@ const seasonsOfShow = (
 
         return {
           episode,
-          title: (file?.episodeNumber === episode ? file.title : null) ?? catalogued?.title ?? '',
+          title: (file?.episodeNumber === episode ? file.title : null) ?? catalogued?.title ?? "",
           airDate,
           ...(file === undefined
             ? standingOf(
@@ -109,7 +109,7 @@ const seasonsOfShow = (
                 episode,
                 airDate === null || airDate <= today,
               )
-            : { part: 'library', problem: null }),
+            : { part: "library", problem: null }),
           path: file === undefined ? null : (paths[file.id] ?? null),
           itemId: null,
           mediaId: file?.id ?? null,

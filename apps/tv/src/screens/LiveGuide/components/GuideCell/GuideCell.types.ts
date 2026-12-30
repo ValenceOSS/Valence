@@ -1,5 +1,5 @@
-import type { View } from 'react-native';
-import type { GuideCell } from '@ValenceClient/live/guideCellsOf';
+import type { View } from "react-native";
+import type { GuideCell } from "@ValenceClient/live/guideCellsOf";
 
 type GuideCellProps = {
   cell: GuideCell;

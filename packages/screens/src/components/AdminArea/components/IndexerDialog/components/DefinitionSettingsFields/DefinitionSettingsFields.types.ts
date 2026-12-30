@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import type { IndexerSettings } from '@ValenceContracts/schemas/Indexer';
-import type { IndexerDefinitionSetting } from '@ValenceContracts/schemas/IndexerDefinition';
+import type { ReactNode } from "react";
+import type { IndexerSettings } from "@ValenceContracts/schemas/Indexer";
+import type { IndexerDefinitionSetting } from "@ValenceContracts/schemas/IndexerDefinition";
 
 type DefinitionSettingsFieldsProps = {
   settings: readonly IndexerDefinitionSetting[];

@@ -1,21 +1,21 @@
-import type { CoverShape } from '@ValenceContracts/schemas/CoverShape';
-import type { ArtistSeparators } from '@ValenceContracts/schemas/ArtistSeparators';
-import type { Occasion } from '@ValenceContracts/constants/OCCASIONS';
-import { artworkAddresses } from '@ValenceClient/library/artworkAddresses';
-import { artworkRevisions } from '@ValenceClient/library/artworkRevisions';
-import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
-import type { HigherProfileAsks } from '@ValenceContracts/schemas/HigherProfileAsks';
-import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
-import { t } from '@ValenceI18n/t';
-import { readFromServerOrAbsent } from '@ValenceClient/query/readFromServerOrAbsent';
-import { z } from 'zod';
+import type { CoverShape } from "@ValenceContracts/schemas/CoverShape";
+import type { ArtistSeparators } from "@ValenceContracts/schemas/ArtistSeparators";
+import type { Occasion } from "@ValenceContracts/constants/OCCASIONS";
+import { artworkAddresses } from "@ValenceClient/library/artworkAddresses";
+import { artworkRevisions } from "@ValenceClient/library/artworkRevisions";
+import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
+import type { HigherProfileAsks } from "@ValenceContracts/schemas/HigherProfileAsks";
+import type { Fulfilment } from "@ValenceContracts/schemas/ArrApp";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { t } from "@ValenceI18n/t";
+import { readFromServerOrAbsent } from "@ValenceClient/query/readFromServerOrAbsent";
+import { z } from "zod";
 import {
   LibrarySchema,
   MediaPageSchema,
   MediaDetailSchema,
   PreviewMomentSchema,
-} from '@ValenceContracts/schemas/Library';
+} from "@ValenceContracts/schemas/Library";
 import type {
   Library,
   LibraryKind,
@@ -23,16 +23,16 @@ import type {
   MediaPage,
   MediaSummary,
   PreviewMoment,
-} from '@ValenceContracts/schemas/Library';
-import { inGroupsOf } from '@ValenceCore/functions/inGroupsOf';
-import { MOST_IDS_IN_AN_ADDRESS } from '@ValenceClient/query/MOST_IDS_IN_AN_ADDRESS';
+} from "@ValenceContracts/schemas/Library";
+import { inGroupsOf } from "@ValenceCore/functions/inGroupsOf";
+import { MOST_IDS_IN_AN_ADDRESS } from "@ValenceClient/query/MOST_IDS_IN_AN_ADDRESS";
 
 const MOST_ON_A_PAGE = 200;
 
 const LibraryListSchema = z.array(LibrarySchema);
 const ErrorBodySchema = z.object({ error: z.string() });
 
-const ScanStateSchema = z.enum(['queued', 'running', 'completed', 'failed', 'unknown']);
+const ScanStateSchema = z.enum(["queued", "running", "completed", "failed", "unknown"]);
 const ScanJobSchema = z.object({ jobId: z.string(), state: ScanStateSchema });
 const ScanProgressSchema = z.object({
   jobId: z.string(),
@@ -49,7 +49,7 @@ type ScanProgress = z.infer<typeof ScanProgressSchema>;
 
 type ListItemsOptions = {
   search?: string;
-  kind?: 'films' | 'shows';
+  kind?: "films" | "shows";
   genre?: string;
   genres?: readonly string[];
   decades?: readonly number[];
@@ -61,7 +61,7 @@ type ListItemsOptions = {
   yearTo?: number;
   minRating?: number;
   ids?: string[];
-  order?: 'title' | 'newest' | 'rated' | 'yourRating';
+  order?: "title" | "newest" | "rated" | "yourRating";
   minYourStars?: number;
   withVersions?: boolean;
   withDetails?: boolean;
@@ -79,7 +79,7 @@ type CreateLibraryInput = {
 };
 
 type UpdateLibraryInput = {
-  kind?: 'shows' | 'anime' | 'books' | 'audiobooks';
+  kind?: "shows" | "anime" | "books" | "audiobooks";
   defaultAudioLanguage: string | null;
   filesAtOnce?: number | null;
   takesRequests?: boolean;
@@ -101,8 +101,8 @@ type UpdateLibraryInput = {
  * Reads every library on this server, with where each reads from and when it was last scanned.
  */
 const fetchLibraries = async (): Promise<Library[]> => {
-  const response = await fetch('/api/libraries', {
-    headers: { accept: 'application/json' },
+  const response = await fetch("/api/libraries", {
+    headers: { accept: "application/json" },
   });
 
   if (!response.ok) {
@@ -120,9 +120,9 @@ const fetchLibraries = async (): Promise<Library[]> => {
  * @returns The library as created.
  */
 const createLibrary = async (input: CreateLibraryInput): Promise<Library> => {
-  const response = await fetch('/api/libraries', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/libraries", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(input),
   });
 
@@ -148,8 +148,8 @@ const createLibrary = async (input: CreateLibraryInput): Promise<Library> => {
  */
 const updateLibrary = async (libraryId: string, input: UpdateLibraryInput): Promise<Library> => {
   const response = await fetch(`/api/libraries/${libraryId}`, {
-    method: 'PATCH',
-    headers: { 'content-type': 'application/json' },
+    method: "PATCH",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(input),
   });
 
@@ -197,80 +197,80 @@ const itemsQueryOf = ({
 }: ListItemsOptions = {}): URLSearchParams => {
   const query = new URLSearchParams({ limit: String(limit), offset: String(offset) });
 
-  if (search !== undefined && search.trim() !== '') {
-    query.set('search', search.trim());
+  if (search !== undefined && search.trim() !== "") {
+    query.set("search", search.trim());
   }
 
   if (kind !== undefined) {
-    query.set('kind', kind);
+    query.set("kind", kind);
   }
 
-  if (genre !== undefined && genre !== '') {
-    query.set('genre', genre);
+  if (genre !== undefined && genre !== "") {
+    query.set("genre", genre);
   }
 
   if (genres !== undefined && genres.length > 0) {
-    query.set('genres', genres.join(','));
+    query.set("genres", genres.join(","));
   }
 
   if (decades !== undefined && decades.length > 0) {
-    query.set('decades', decades.join(','));
+    query.set("decades", decades.join(","));
   }
 
   if (occasions !== undefined && occasions.length > 0) {
-    query.set('occasions', occasions.join(','));
+    query.set("occasions", occasions.join(","));
   }
 
   if (audioLanguages !== undefined && audioLanguages.length > 0) {
-    query.set('audioLanguages', audioLanguages.join(','));
+    query.set("audioLanguages", audioLanguages.join(","));
   }
 
   if (audioCodecs !== undefined && audioCodecs.length > 0) {
-    query.set('audioCodecs', audioCodecs.join(','));
+    query.set("audioCodecs", audioCodecs.join(","));
   }
 
   if (audioChannels !== undefined && audioChannels.length > 0) {
-    query.set('audioChannels', audioChannels.join(','));
+    query.set("audioChannels", audioChannels.join(","));
   }
 
   if (yearFrom !== undefined) {
-    query.set('yearFrom', String(yearFrom));
+    query.set("yearFrom", String(yearFrom));
   }
 
   if (yearTo !== undefined) {
-    query.set('yearTo', String(yearTo));
+    query.set("yearTo", String(yearTo));
   }
 
   if (minRating !== undefined) {
-    query.set('minRating', String(minRating));
+    query.set("minRating", String(minRating));
   }
 
   if (ids !== undefined) {
-    query.set('ids', ids.join(','));
+    query.set("ids", ids.join(","));
   }
 
   if (order !== undefined) {
-    query.set('order', order);
+    query.set("order", order);
   }
 
   if (minYourStars !== undefined) {
-    query.set('minYourStars', String(minYourStars));
+    query.set("minYourStars", String(minYourStars));
   }
 
   if (withVersions) {
-    query.set('versions', 'all');
+    query.set("versions", "all");
   }
 
   if (withDetails) {
-    query.set('details', 'full');
+    query.set("details", "full");
   }
 
   if (showsOnce) {
-    query.set('shows', 'once');
+    query.set("shows", "once");
   }
 
   if (forHome) {
-    query.set('home', 'yes');
+    query.set("home", "yes");
   }
 
   return query;
@@ -311,8 +311,8 @@ const fetchOnePage = async (
       [
         `/api/libraries/${encodeURIComponent(libraryId)}/items`,
         itemsQueryOf(options).toString(),
-      ].join('?'),
-      { headers: { accept: 'application/json' } },
+      ].join("?"),
+      { headers: { accept: "application/json" } },
     ),
   );
 
@@ -333,15 +333,15 @@ const fetchItemsAcross = async (
 ): Promise<MediaPage> => {
   const query = itemsQueryOf(options);
 
-  query.set('libraryIds', libraryIds.join(','));
+  query.set("libraryIds", libraryIds.join(","));
 
   if (!isCounted) {
-    query.set('counted', 'no');
+    query.set("counted", "no");
   }
 
   return pageOf(
-    await fetch(['/api/library-items', query.toString()].join('?'), {
-      headers: { accept: 'application/json' },
+    await fetch(["/api/library-items", query.toString()].join("?"), {
+      headers: { accept: "application/json" },
     }),
   );
 };
@@ -371,8 +371,8 @@ const fetchLibraryItems = async (
     return fetchOnePage(libraryId, options);
   }
 
-  if (rest.order === 'yourRating' || (rest.search !== undefined && rest.search.trim() !== '')) {
-    throw new Error('A long list of ids is read in groups only in title or newest order.');
+  if (rest.order === "yourRating" || (rest.search !== undefined && rest.search.trim() !== "")) {
+    throw new Error("A long list of ids is read in groups only in title or newest order.");
   }
 
   const pages = await Promise.all(
@@ -384,7 +384,7 @@ const fetchLibraryItems = async (
   const byId = (left: MediaSummary, right: MediaSummary) =>
     left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
   const ordered =
-    rest.order === 'newest'
+    rest.order === "newest"
       ? [...found].sort(
           (left, right) =>
             Date.parse(right.addedAt) - Date.parse(left.addedAt) || byId(left, right),
@@ -435,13 +435,13 @@ const AnswerSchema = z.union([CorrectionSchema, ProblemSchema]);
 const correctMatch = async (
   mediaId: string,
   reference: string,
-  kind?: 'tv' | 'movie',
+  kind?: "tv" | "movie",
   keep?: readonly TitleField[],
 ): Promise<Correction | { problem: string }> => {
   const response = await fetch(`/api/media/${mediaId}/match`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    credentials: 'same-origin',
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    credentials: "same-origin",
     body: JSON.stringify({
       reference,
       ...(kind === undefined ? {} : { kind }),
@@ -450,20 +450,20 @@ const correctMatch = async (
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: t('common.theServerCouldNotBeReached') };
+    return { problem: t("common.theServerCouldNotBeReached") };
   }
 
   const answer = AnswerSchema.safeParse(await response.json().catch(() => null));
 
-  if (response.ok && answer.success && 'corrected' in answer.data) {
+  if (response.ok && answer.success && "corrected" in answer.data) {
     return answer.data;
   }
 
   return {
     problem:
-      answer.success && 'error' in answer.data
+      answer.success && "error" in answer.data
         ? answer.data.error
-        : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t("common.theServerAnsweredStatus", { status: response.status.toString() }),
   };
 };
 
@@ -481,30 +481,30 @@ const moveMedia = async (
   mediaIds: readonly string[],
   libraryId: string,
 ): Promise<z.infer<typeof MovedSchema> | { problem: string }> => {
-  const response = await fetch('/api/media/move', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    credentials: 'same-origin',
+  const response = await fetch("/api/media/move", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    credentials: "same-origin",
     body: JSON.stringify({ mediaIds, libraryId }),
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: t('common.theServerCouldNotBeReached') };
+    return { problem: t("common.theServerCouldNotBeReached") };
   }
 
   const answer = z
     .union([MovedSchema, ProblemSchema])
     .safeParse(await response.json().catch(() => null));
 
-  if (response.ok && answer.success && 'files' in answer.data) {
+  if (response.ok && answer.success && "files" in answer.data) {
     return answer.data;
   }
 
   return {
     problem:
-      answer.success && 'error' in answer.data
+      answer.success && "error" in answer.data
         ? answer.data.error
-        : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t("common.theServerAnsweredStatus", { status: response.status.toString() }),
   };
 };
 
@@ -516,8 +516,8 @@ const moveMedia = async (
  */
 const forgetCorrection = async (mediaId: string): Promise<Correction | null> => {
   const response = await fetch(`/api/media/${mediaId}/match`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   if (response === null || !response.ok) {
@@ -543,8 +543,8 @@ type RebuiltArtefacts = z.infer<typeof RebuiltArtefactsSchema>;
  */
 const rebuildArtefacts = async (mediaId: string): Promise<RebuiltArtefacts | null> => {
   const response = await fetch(`/api/media/${mediaId}/artefacts/rebuild`, {
-    method: 'POST',
-    credentials: 'same-origin',
+    method: "POST",
+    credentials: "same-origin",
   }).catch(() => null);
 
   if (response === null || !response.ok) {
@@ -573,27 +573,27 @@ const setPreviewMoment = async (
   moment: { atSeconds: number; durationSeconds?: number | null },
 ): Promise<PreviewMoment | { problem: string }> => {
   const response = await fetch(`/api/media/${mediaId}/preview-moment`, {
-    method: 'PUT',
-    headers: { 'content-type': 'application/json' },
-    credentials: 'same-origin',
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    credentials: "same-origin",
     body: JSON.stringify(moment),
   }).catch(() => null);
 
   if (response === null) {
-    return { problem: t('common.theServerCouldNotBeReached') };
+    return { problem: t("common.theServerCouldNotBeReached") };
   }
 
   const answer = PreviewMomentAnswerSchema.safeParse(await response.json().catch(() => null));
 
-  if (response.ok && answer.success && 'atSeconds' in answer.data) {
+  if (response.ok && answer.success && "atSeconds" in answer.data) {
     return answer.data;
   }
 
   return {
     problem:
-      answer.success && 'error' in answer.data
+      answer.success && "error" in answer.data
         ? answer.data.error
-        : t('common.theServerAnsweredStatus', { status: response.status.toString() }),
+        : t("common.theServerAnsweredStatus", { status: response.status.toString() }),
   };
 };
 
@@ -606,8 +606,8 @@ const setPreviewMoment = async (
  */
 const clearPreviewMoment = async (mediaId: string): Promise<boolean | null> => {
   const response = await fetch(`/api/media/${mediaId}/preview-moment`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   if (response === null || !response.ok) {
@@ -634,13 +634,13 @@ const scanLibrary = async (
   run?: { id: string; of: number },
 ): Promise<ScanJob | null> => {
   const asked = new URLSearchParams({
-    ...(force ? { force: 'true' } : {}),
+    ...(force ? { force: "true" } : {}),
     ...(run === undefined ? {} : { runId: run.id, runOf: run.of.toString() }),
   }).toString();
 
-  const query = asked === '' ? '' : `?${asked}`;
+  const query = asked === "" ? "" : `?${asked}`;
   const response = await fetch(`/api/libraries/${libraryId}/scan${query}`, {
-    method: 'POST',
+    method: "POST",
   });
 
   if (!response.ok) {
@@ -660,11 +660,11 @@ const scanLibrary = async (
  */
 const readScanState = async (jobId: string): Promise<ScanProgress> => {
   const response = await fetch(`/api/libraries/scans/${jobId}`, {
-    headers: { accept: 'application/json' },
+    headers: { accept: "application/json" },
   });
 
   if (!response.ok) {
-    return { jobId, state: 'unknown', phase: null, processed: null, total: null, item: null };
+    return { jobId, state: "unknown", phase: null, processed: null, total: null, item: null };
   }
 
   return ScanProgressSchema.parse(await response.json());
@@ -679,7 +679,7 @@ const readScanState = async (jobId: string): Promise<ScanProgress> => {
  * @returns The scan to watch, or null where the server refused.
  */
 const resetLibrary = async (libraryId: string): Promise<ScanJob | null> => {
-  const response = await fetch(`/api/libraries/${libraryId}/reset`, { method: 'POST' });
+  const response = await fetch(`/api/libraries/${libraryId}/reset`, { method: "POST" });
 
   if (!response.ok) {
     return null;
@@ -696,14 +696,14 @@ const resetLibrary = async (libraryId: string): Promise<ScanJob | null> => {
  * @returns Whether it was there to delete.
  */
 const deleteLibrary = async (libraryId: string): Promise<boolean> => {
-  const response = await fetch(`/api/libraries/${libraryId}`, { method: 'DELETE' });
+  const response = await fetch(`/api/libraries/${libraryId}`, { method: "DELETE" });
 
   if (response.status === 404) {
     return false;
   }
 
   if (!response.ok) {
-    throw new Error('The library could not be deleted.');
+    throw new Error("The library could not be deleted.");
   }
 
   return true;
@@ -718,7 +718,7 @@ const deleteLibrary = async (libraryId: string): Promise<boolean> => {
  */
 const regenerateLibraryPreviews = async (libraryId: string): Promise<ScanJob | null> => {
   const response = await fetch(`/api/libraries/${libraryId}/regenerate-previews`, {
-    method: 'POST',
+    method: "POST",
   });
 
   if (!response.ok) {

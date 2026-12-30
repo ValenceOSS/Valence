@@ -1,8 +1,8 @@
-import { PreTranscodingStatusSchema } from '@ValenceContracts/schemas/PreTranscoding';
+import { PreTranscodingStatusSchema } from "@ValenceContracts/schemas/PreTranscoding";
 import type {
   PreTranscodingSettings,
   PreTranscodingStatus,
-} from '@ValenceContracts/schemas/PreTranscoding';
+} from "@ValenceContracts/schemas/PreTranscoding";
 
 /**
  * Changes the pre-transcoding settings.
@@ -14,10 +14,10 @@ import type {
 const savePreTranscoding = async (
   settings: PreTranscodingSettings,
 ): Promise<PreTranscodingStatus | null> => {
-  const response = await fetch('/api/pre-transcoding', {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/pre-transcoding", {
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(settings),
   }).catch(() => null);
 

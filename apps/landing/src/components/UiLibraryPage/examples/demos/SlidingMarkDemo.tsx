@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { SlidingMark } from '@ValenceUI/SlidingMark';
+import { useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { SlidingMark } from "@ValenceUI/SlidingMark";
 
-const CHOICES = ['Day', 'Week', 'Month', 'Year'] as const;
+const CHOICES = ["Day", "Week", "Month", "Year"] as const;
 
 /**
  * A row of choices where the mark behind the chosen one glides to the next, rather than one lighting
  * and another going out.
  */
 const SlidingMarkDemo = () => {
-  const [chosen, setChosen] = useState<string>('Week');
+  const [chosen, setChosen] = useState<string>("Week");
 
   return (
     <div className="flex gap-1 rounded-md border border-[var(--surface-line)] bg-[var(--surface-hover)] p-1">
@@ -38,6 +38,6 @@ const SlidingMarkDemo = () => {
   );
 };
 
-SlidingMarkDemo.displayName = 'SlidingMarkDemo';
+SlidingMarkDemo.displayName = "SlidingMarkDemo";
 
 export { SlidingMarkDemo };

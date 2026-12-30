@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import type { VideoPlayer } from 'expo-video';
-import { readTheStream } from '@ValenceTv/playback/readTheStream';
-import type { StreamReading } from '@ValenceClient/playback/describeStreamStats';
+import { useEffect, useState } from "react";
+import type { VideoPlayer } from "expo-video";
+import { readTheStream } from "@ValenceTv/playback/readTheStream";
+import type { StreamReading } from "@ValenceClient/playback/describeStreamStats";
 
 const READ_EVERY_MS = 1000;
 
@@ -29,7 +29,7 @@ const NO_HISTORY: readonly StreamReading[] = [];
  * @returns The newest reading, and the last minute of them, oldest first.
  */
 const useStreamReadings = (
-  player: Pick<VideoPlayer, 'currentTime' | 'bufferedPosition' | 'videoTrack'>,
+  player: Pick<VideoPlayer, "currentTime" | "bufferedPosition" | "videoTrack">,
   isReading: boolean,
 ): { reading: StreamReading; history: readonly StreamReading[] } => {
   const [history, setHistory] = useState<readonly StreamReading[]>(NO_HISTORY);

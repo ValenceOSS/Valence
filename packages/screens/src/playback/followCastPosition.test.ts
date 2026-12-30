@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
-import { followCastPosition } from '@ValenceScreens/playback/followCastPosition';
-import type { CastCarrier, CastRemotePlayer } from '@ValenceScreens/playback/castSender.types';
+import { describe, expect, it, vi } from "vitest";
+import { followCastPosition } from "@ValenceScreens/playback/followCastPosition";
+import type { CastCarrier, CastRemotePlayer } from "@ValenceScreens/playback/castSender.types";
 
 /**
  * A Cast framework whose one remote player can be moved and told to say so.
@@ -14,7 +14,7 @@ const aFramework = () => {
     cast: {
       framework: {
         CastContext: { getInstance: vi.fn() },
-        CastContextEventType: { CAST_STATE_CHANGED: 'caststatechanged' },
+        CastContextEventType: { CAST_STATE_CHANGED: "caststatechanged" },
         RemotePlayer: class {
           get isConnected() {
             return player.isConnected;
@@ -34,7 +34,7 @@ const aFramework = () => {
             listeners.delete(listener);
           };
         },
-        RemotePlayerEventType: { CURRENT_TIME_CHANGED: 'currentTimeChanged' },
+        RemotePlayerEventType: { CURRENT_TIME_CHANGED: "currentTimeChanged" },
       },
     },
   };
@@ -52,8 +52,8 @@ const aFramework = () => {
   };
 };
 
-describe('followCastPosition', () => {
-  it('says each position the device being cast to reaches', () => {
+describe("followCastPosition", () => {
+  it("says each position the device being cast to reaches", () => {
     const { carrier, moveTo } = aFramework();
     const heard = vi.fn();
 
@@ -63,7 +63,7 @@ describe('followCastPosition', () => {
     expect(heard).toHaveBeenCalledWith(42.5);
   });
 
-  it('says nothing once the device has let the media go', () => {
+  it("says nothing once the device has let the media go", () => {
     const { carrier, player, moveTo } = aFramework();
     const heard = vi.fn();
 
@@ -74,7 +74,7 @@ describe('followCastPosition', () => {
     expect(heard).not.toHaveBeenCalled();
   });
 
-  it('stops following when asked', () => {
+  it("stops following when asked", () => {
     const { carrier, moveTo } = aFramework();
     const heard = vi.fn();
 
@@ -84,7 +84,7 @@ describe('followCastPosition', () => {
     expect(heard).not.toHaveBeenCalled();
   });
 
-  it('does nothing where the Cast framework has no remote player', () => {
+  it("does nothing where the Cast framework has no remote player", () => {
     expect(() => {
       followCastPosition(vi.fn(), {})();
     }).not.toThrow();

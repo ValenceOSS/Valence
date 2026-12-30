@@ -1,7 +1,7 @@
-import { cn } from '@ValenceUI/cn';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { TickMeter } from '@ValenceUI/TickMeter';
-import type { MeterTileProps } from './MeterTile.types';
+import { cn } from "@ValenceUI/cn";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { TickMeter } from "@ValenceUI/TickMeter";
+import type { MeterTileProps } from "./MeterTile.types";
 
 const WARNS_FROM = 0.75;
 
@@ -36,7 +36,7 @@ const MeterTile = ({
     {...(icon === undefined ? {} : { actions: icon })}
     isCompact
     isFlush
-    className={cn('min-w-0', className)}
+    className={cn("min-w-0", className)}
   >
     <div className="flex min-w-0 items-center gap-4 px-3 py-2.5">
       <div className="flex min-w-0 flex-1 flex-col">
@@ -58,7 +58,7 @@ const MeterTile = ({
         <TickMeter
           fraction={fraction}
           ticks={20}
-          tone={fraction >= ALARMS_FROM ? 'danger' : fraction >= WARNS_FROM ? 'warning' : 'primary'}
+          tone={fraction >= ALARMS_FROM ? "danger" : fraction >= WARNS_FROM ? "warning" : "primary"}
           className="ms-auto h-5 w-[55%] max-w-48 shrink-0"
         />
       )}
@@ -66,6 +66,6 @@ const MeterTile = ({
   </PanelCard>
 );
 
-MeterTile.displayName = 'MeterTile';
+MeterTile.displayName = "MeterTile";
 
 export { MeterTile };

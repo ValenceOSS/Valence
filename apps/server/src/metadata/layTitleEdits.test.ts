@@ -1,13 +1,13 @@
-import { describe, expect, it } from 'vitest';
-import { layTitleEdits } from './layTitleEdits';
-import type { EditableColumns } from './EditableColumns';
-import type { StoredTitleEdit } from './createTitleEditStore';
-import type { TitleField, TitleValue } from '@ValenceContracts/schemas/TitleEdit';
+import { describe, expect, it } from "vitest";
+import { layTitleEdits } from "./layTitleEdits";
+import type { EditableColumns } from "./EditableColumns";
+import type { StoredTitleEdit } from "./createTitleEditStore";
+import type { TitleField, TitleValue } from "@ValenceContracts/schemas/TitleEdit";
 
 type Noted = { subjectKey: string; field: TitleField; value: TitleValue };
 
 const COLUMNS: EditableColumns = {
-  title: 'Pilot',
+  title: "Pilot",
   sortTitle: null,
   originalTitle: null,
   year: 2020,
@@ -34,7 +34,7 @@ const COLUMNS: EditableColumns = {
   creators: null,
   directors: null,
   writers: null,
-  seriesTitle: 'Show',
+  seriesTitle: "Show",
   seriesSortTitle: null,
 };
 
@@ -48,10 +48,10 @@ const aStore = (subjectKey: string) => {
   const noted: Noted[] = [];
   const edit: StoredTitleEdit = {
     subjectKey,
-    subjectKind: 'show',
-    field: 'title',
-    value: 'My show',
-    catalogue: 'Show',
+    subjectKind: "show",
+    field: "title",
+    value: "My show",
+    catalogue: "Show",
     catalogueChangedAt: null,
     setAt: new Date(0),
     setBy: null,
@@ -71,25 +71,25 @@ const aStore = (subjectKey: string) => {
   };
 };
 
-describe('layTitleEdits', () => {
-  it('lays a programme’s edit over an episode, and notes the catalogue’s value under it', async () => {
-    const { store, noted } = aStore('tv:1');
+describe("layTitleEdits", () => {
+  it("lays a programme’s edit over an episode, and notes the catalogue’s value under it", async () => {
+    const { store, noted } = aStore("tv:1");
     const laid = await layTitleEdits(
       store,
-      'lib',
-      { kind: 'episode', show: 'tv:1', season: 'tv:1:s1', episode: 'tv:1:e7' },
+      "lib",
+      { kind: "episode", show: "tv:1", season: "tv:1:s1", episode: "tv:1:e7" },
       COLUMNS,
     );
 
     await laid.noteCatalogue();
 
-    expect(laid.columns.seriesTitle).toBe('My show');
-    expect(noted).toEqual([{ subjectKey: 'tv:1', field: 'title', value: 'Show' }]);
+    expect(laid.columns.seriesTitle).toBe("My show");
+    expect(noted).toEqual([{ subjectKey: "tv:1", field: "title", value: "Show" }]);
   });
 
-  it('leaves an extra alone', async () => {
-    const { store } = aStore('tv:1');
-    const laid = await layTitleEdits(store, 'lib', { kind: 'none' }, COLUMNS);
+  it("leaves an extra alone", async () => {
+    const { store } = aStore("tv:1");
+    const laid = await layTitleEdits(store, "lib", { kind: "none" }, COLUMNS);
 
     expect(laid.columns).toEqual(COLUMNS);
   });

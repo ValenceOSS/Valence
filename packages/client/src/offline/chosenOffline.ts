@@ -1,6 +1,6 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
-const STORAGE_KEY = 'valence.offline.chosen';
+const STORAGE_KEY = "valence.offline.chosen";
 
 const following = new Set<(isChosen: boolean) => void>();
 
@@ -19,7 +19,7 @@ const following = new Set<(isChosen: boolean) => void>();
  *
  * @returns Whether offline was asked for.
  */
-const chosenOffline = (): boolean => platformInUse().store.read(STORAGE_KEY) === 'yes';
+const chosenOffline = (): boolean => platformInUse().store.read(STORAGE_KEY) === "yes";
 
 /**
  * Remembers that somebody wants to be offline, or that they no longer do.
@@ -30,7 +30,7 @@ const chooseOffline = (isChosen: boolean): void => {
   const { store } = platformInUse();
 
   if (isChosen) {
-    store.write(STORAGE_KEY, 'yes');
+    store.write(STORAGE_KEY, "yes");
   } else {
     store.forget(STORAGE_KEY);
   }

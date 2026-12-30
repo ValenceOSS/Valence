@@ -1,33 +1,33 @@
-import { hasRequestFailed } from '@ValenceContracts/functions/hasRequestFailed';
-import { isGoneFromTheLibrary } from '@ValenceContracts/functions/isGoneFromTheLibrary';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { askersOf } from '@ValenceContracts/functions/askersOf';
+import { hasRequestFailed } from "@ValenceContracts/functions/hasRequestFailed";
+import { isGoneFromTheLibrary } from "@ValenceContracts/functions/isGoneFromTheLibrary";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { askersOf } from "@ValenceContracts/functions/askersOf";
 import type {
   CatalogueEntry,
   CatalogueTab,
   TitleStatus,
-} from '@ValenceContracts/schemas/AdminCatalogue';
-import type { MediaRequest, MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import type { HeldTitle } from '@ValenceServer/requests/titles/HeldTitle';
-import { audibleBookIdOf } from '@ValenceContracts/functions/audibleBookIdOf';
+} from "@ValenceContracts/schemas/AdminCatalogue";
+import type { MediaRequest, MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
+import type { HeldTitle } from "@ValenceServer/requests/titles/HeldTitle";
+import { audibleBookIdOf } from "@ValenceContracts/functions/audibleBookIdOf";
 
 const TAB_OF: Readonly<Record<MediaRequestKind, CatalogueTab>> = {
-  film: 'films',
-  series: 'shows',
-  artist: 'music',
-  album: 'music',
-  song: 'music',
-  book: 'books',
-  bookSeries: 'books',
+  film: "films",
+  series: "shows",
+  artist: "music",
+  album: "music",
+  song: "music",
+  book: "books",
+  bookSeries: "books",
 };
 
-const ON_ITS_WAY = new Set<MediaRequest['items'][number]['state']>([
-  'chosen',
-  'downloading',
-  'filing',
+const ON_ITS_WAY = new Set<MediaRequest["items"][number]["state"]>([
+  "chosen",
+  "downloading",
+  "filing",
 ]);
 
-const HERE = new Set<MediaRequest['items'][number]['state']>(['filed', 'available']);
+const HERE = new Set<MediaRequest["items"][number]["state"]>(["filed", "available"]);
 
 /**
  * What a title is matched on between the library and the requests: its catalogue id, or for a
@@ -45,9 +45,9 @@ const matchKeyOf = (
   title: string,
   subtitle: string | null,
 ): string | null =>
-  kind === 'book'
-    ? `book:${nameKey((subtitle ?? '').split(',')[0] ?? '')}/${nameKey(title)}`
-    : catalogueId === null || catalogueId === ''
+  kind === "book"
+    ? `book:${nameKey((subtitle ?? "").split(",")[0] ?? "")}/${nameKey(title)}`
+    : catalogueId === null || catalogueId === ""
       ? null
       : `${kind}:${catalogueId}`;
 
@@ -60,43 +60,43 @@ const matchKeyOf = (
  * @returns Its status, or nothing for a refused one; a film is gone only where its first version is.
  */
 const statusOfRequest = (request: MediaRequest): TitleStatus | null => {
-  if (request.approval === 'refused') {
+  if (request.approval === "refused") {
     return null;
   }
 
-  if (request.approval === 'awaiting') {
-    return 'toApprove';
+  if (request.approval === "awaiting") {
+    return "toApprove";
   }
 
   const { items } = request;
 
-  if (items.some((item) => item.state === 'failed' && !isGoneFromTheLibrary(item))) {
-    return 'failed';
+  if (items.some((item) => item.state === "failed" && !isGoneFromTheLibrary(item))) {
+    return "failed";
   }
 
   if (items.some((item) => ON_ITS_WAY.has(item.state))) {
-    return 'downloading';
+    return "downloading";
   }
 
   if (
     items.some((item) => (item.versionProfileId ?? null) === null && isGoneFromTheLibrary(item))
   ) {
-    return hasRequestFailed(request) ? 'failed' : 'gone';
+    return hasRequestFailed(request) ? "failed" : "gone";
   }
 
   const wanted = items.filter(
-    (item) => item.isFollowed && (item.state === 'wanted' || item.state === 'searching'),
+    (item) => item.isFollowed && (item.state === "wanted" || item.state === "searching"),
   );
   const isNothingHere = items.length > 0 && !items.some((item) => HERE.has(item.state));
   const isStillToSearch = wanted.some(
-    (item) => item.state === 'searching' || item.lastSearchedAt === null,
+    (item) => item.state === "searching" || item.lastSearchedAt === null,
   );
 
   if (isStillToSearch || (isNothingHere && wanted.length === 0)) {
-    return 'queued';
+    return "queued";
   }
 
-  return wanted.length > 0 || isNothingHere ? 'missing' : 'library';
+  return wanted.length > 0 || isNothingHere ? "missing" : "library";
 };
 
 /**
@@ -133,11 +133,11 @@ const catalogueEntriesOf = (
 
   for (const request of requests) {
     const catalogueId =
-      request.kind === 'artist' || request.kind === 'album'
+      request.kind === "artist" || request.kind === "album"
         ? request.musicBrainzId
-        : request.kind === 'book'
+        : request.kind === "book"
           ? null
-          : request.kind === 'bookSeries'
+          : request.kind === "bookSeries"
             ? (request.seriesAsin ?? null)
             : (request.tmdbId?.toString() ?? null);
     const key = matchKeyOf(request.kind, catalogueId, request.title, request.artistName);
@@ -152,20 +152,20 @@ const catalogueEntriesOf = (
     title: HeldTitle | null,
     request: MediaRequest | null,
   ): CatalogueEntry => {
-    const kind = title?.kind ?? request?.kind ?? 'film';
+    const kind = title?.kind ?? request?.kind ?? "film";
     const hereNow = request?.items.filter((item) => HERE.has(item.state)).length ?? 0;
     const heldNow = Math.max(title?.held ?? 0, hereNow);
     const status: TitleStatus =
-      request === null ? 'notFollowed' : (statusOfRequest(request) ?? 'notFollowed');
+      request === null ? "notFollowed" : (statusOfRequest(request) ?? "notFollowed");
     const libraryId = title?.libraryId ?? request?.libraryId ?? null;
     const isAnime =
-      (kind === 'series' || kind === 'film') &&
+      (kind === "series" || kind === "film") &&
       libraryId !== null &&
       animeLibraryIds.has(libraryId);
 
     return {
       key,
-      tab: isAnime ? 'anime' : TAB_OF[kind],
+      tab: isAnime ? "anime" : TAB_OF[kind],
       kind,
       catalogueId:
         title?.catalogueId ??
@@ -179,13 +179,13 @@ const catalogueEntriesOf = (
               : audibleBookIdOf(request.asin)) ??
             request.seriesAsin ??
             null)),
-      title: request?.title ?? title?.title ?? '',
+      title: request?.title ?? title?.title ?? "",
       subtitle: title?.subtitle ?? request?.artistName ?? null,
       year: request?.year ?? title?.year ?? null,
       art: title?.art ?? null,
       posterUrl: request?.posterUrl ?? null,
-      status: status === 'gone' ? 'failed' : status,
-      ...(status === 'gone' ? { isGone: true } : {}),
+      status: status === "gone" ? "failed" : status,
+      ...(status === "gone" ? { isGone: true } : {}),
       held: heldNow,
       total: Math.max(heldNow, request?.items.length ?? 0, title === null ? 0 : 1),
       isAudio: title?.isAudio ?? false,

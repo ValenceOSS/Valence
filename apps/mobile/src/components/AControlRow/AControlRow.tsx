@@ -1,10 +1,10 @@
-import { StyleSheet, View } from 'react-native';
-import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import type { AControlRowProps } from './AControlRow.types';
+import { StyleSheet, View } from "react-native";
+import { Toggle } from "@ValenceMobile/components/Toggle/Toggle";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import type { AControlRowProps } from "./AControlRow.types";
 
 const styles = StyleSheet.create({
-  row: { alignItems: 'center', flexDirection: 'row', gap: 12, padding: 16 },
+  row: { alignItems: "center", flexDirection: "row", gap: 12, padding: 16 },
   words: { flex: 1, gap: 4 },
 });
 
@@ -29,6 +29,6 @@ const AControlRow = ({ title, detail, label, isOn, onToggle }: AControlRowProps)
   </View>
 );
 
-AControlRow.displayName = 'AControlRow';
+AControlRow.displayName = "AControlRow";
 
 export { AControlRow };

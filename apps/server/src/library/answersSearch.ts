@@ -1,9 +1,9 @@
-import { like, or } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
-import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
-import { copyHoldsEveryWord } from '@ValenceServer/library/copyHoldsEveryWord';
-import { containsInsensitively } from '@ValenceDatabase/containsInsensitively';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
+import { like, or } from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
+import { searchFormsOf } from "@ValenceCore/functions/searchFormsOf";
+import { copyHoldsEveryWord } from "@ValenceServer/library/copyHoldsEveryWord";
+import { containsInsensitively } from "@ValenceDatabase/containsInsensitively";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
 
 type Searched = {
   copies: readonly (Column | SQL)[];
@@ -23,7 +23,7 @@ type Searched = {
 const answersSearch = (search: string, { copies, shown }: Searched): SQL | undefined => {
   const typed = searchFormsOf(search);
 
-  return typed.joined === ''
+  return typed.joined === ""
     ? or(...shown.map((text) => containsInsensitively(text, `%${likeLiterally(search.trim())}%`)))
     : or(
         ...copies.flatMap((copy) => [

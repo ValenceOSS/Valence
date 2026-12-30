@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { createTranscoderIntake } from './createTranscoderIntake';
-import type { Logger } from './Logger';
-import type { LogContext, LogLevel, LogSource } from '@ValenceContracts/schemas/Log';
+import { describe, expect, it } from "vitest";
+import { createTranscoderIntake } from "./createTranscoderIntake";
+import type { Logger } from "./Logger";
+import type { LogContext, LogLevel, LogSource } from "@ValenceContracts/schemas/Log";
 
 const createSpy = () => {
   const written: {
@@ -20,10 +20,10 @@ const createSpy = () => {
     };
 
   const logger: Logger = {
-    debug: at('debug'),
-    info: at('info'),
-    warn: at('warn'),
-    error: at('error'),
+    debug: at("debug"),
+    info: at("info"),
+    warn: at("warn"),
+    error: at("error"),
     about: (context) => {
       heldContext = context;
 
@@ -39,47 +39,47 @@ const aReport = (lines: { atMs: number; level: string; source: string; message: 
   logs: lines,
 });
 
-describe('createTranscoderIntake', () => {
-  it('takes a line the media service reported', () => {
+describe("createTranscoderIntake", () => {
+  it("takes a line the media service reported", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
 
-    intake.take(aReport([{ atMs: 10, level: 'error', source: 'transcode', message: 'failed' }]));
+    intake.take(aReport([{ atMs: 10, level: "error", source: "transcode", message: "failed" }]));
 
     expect(spy.written).toHaveLength(1);
   });
 
-  it('marks it as coming from the media service', () => {
+  it("marks it as coming from the media service", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
 
-    intake.take(aReport([{ atMs: 10, level: 'error', source: 'transcode', message: 'failed' }]));
+    intake.take(aReport([{ atMs: 10, level: "error", source: "transcode", message: "failed" }]));
 
-    expect(spy.written[0]?.source).toBe('transcoder');
+    expect(spy.written[0]?.source).toBe("transcoder");
   });
 
-  it('keeps which part of the media service spoke', () => {
+  it("keeps which part of the media service spoke", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
 
-    intake.take(aReport([{ atMs: 10, level: 'error', source: 'transcode', message: 'failed' }]));
+    intake.take(aReport([{ atMs: 10, level: "error", source: "transcode", message: "failed" }]));
 
-    expect(spy.written[0]?.message).toBe('transcode: failed');
+    expect(spy.written[0]?.message).toBe("transcode: failed");
   });
 
-  it('keeps how serious the media service said it was', () => {
+  it("keeps how serious the media service said it was", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
 
-    intake.take(aReport([{ atMs: 10, level: 'warn', source: 'preview', message: 'retrying' }]));
+    intake.take(aReport([{ atMs: 10, level: "warn", source: "preview", message: "retrying" }]));
 
-    expect(spy.written[0]?.level).toBe('warn');
+    expect(spy.written[0]?.level).toBe("warn");
   });
 
-  it('does not take the same line twice, since the window is resent every reading', () => {
+  it("does not take the same line twice, since the window is resent every reading", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
-    const report = aReport([{ atMs: 10, level: 'error', source: 'transcode', message: 'failed' }]);
+    const report = aReport([{ atMs: 10, level: "error", source: "transcode", message: "failed" }]);
 
     intake.take(report);
     intake.take(report);
@@ -87,39 +87,39 @@ describe('createTranscoderIntake', () => {
     expect(spy.written).toHaveLength(1);
   });
 
-  it('takes a line that arrived after the last one it saw', () => {
+  it("takes a line that arrived after the last one it saw", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
 
-    intake.take(aReport([{ atMs: 10, level: 'info', source: 'session', message: 'one' }]));
+    intake.take(aReport([{ atMs: 10, level: "info", source: "session", message: "one" }]));
     intake.take(
       aReport([
-        { atMs: 10, level: 'info', source: 'session', message: 'one' },
-        { atMs: 20, level: 'info', source: 'session', message: 'two' },
+        { atMs: 10, level: "info", source: "session", message: "one" },
+        { atMs: 20, level: "info", source: "session", message: "two" },
       ]),
     );
 
-    expect(spy.written.map((one) => one.message)).toStrictEqual(['session: one', 'session: two']);
+    expect(spy.written.map((one) => one.message)).toStrictEqual(["session: one", "session: two"]);
   });
 
-  it('takes lines oldest first, since the media service sends them newest first', () => {
+  it("takes lines oldest first, since the media service sends them newest first", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
 
     intake.take(
       aReport([
-        { atMs: 20, level: 'info', source: 'session', message: 'second' },
-        { atMs: 10, level: 'info', source: 'session', message: 'first' },
+        { atMs: 20, level: "info", source: "session", message: "second" },
+        { atMs: 10, level: "info", source: "session", message: "first" },
       ]),
     );
 
     expect(spy.written.map((one) => one.message)).toStrictEqual([
-      'session: first',
-      'session: second',
+      "session: first",
+      "session: second",
     ]);
   });
 
-  it('ignores a reading with no log in it at all', () => {
+  it("ignores a reading with no log in it at all", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
 
@@ -128,25 +128,25 @@ describe('createTranscoderIntake', () => {
     expect(spy.written).toStrictEqual([]);
   });
 
-  it('ignores a reading it cannot read rather than throwing on the relay', () => {
+  it("ignores a reading it cannot read rather than throwing on the relay", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
 
-    intake.take({ logs: 'not a list' });
+    intake.take({ logs: "not a list" });
 
     expect(spy.written).toStrictEqual([]);
   });
 
-  it('ignores a line missing what it needs', () => {
+  it("ignores a line missing what it needs", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
 
-    intake.take({ logs: [{ atMs: 10, message: 'no level or source' }] });
+    intake.take({ logs: [{ atMs: 10, message: "no level or source" }] });
 
     expect(spy.written).toStrictEqual([]);
   });
 
-  it('carries the job a line was about, so it correlates with the job that caused it', () => {
+  it("carries the job a line was about, so it correlates with the job that caused it", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
 
@@ -154,22 +154,22 @@ describe('createTranscoderIntake', () => {
       logs: [
         {
           atMs: 10,
-          level: 'error',
-          source: 'preview',
-          message: 'failed',
-          context: { jobId: 'job-1', sessionId: null, requestId: null },
+          level: "error",
+          source: "preview",
+          message: "failed",
+          context: { jobId: "job-1", sessionId: null, requestId: null },
         },
       ],
     });
 
-    expect(spy.written[0]?.context).toMatchObject({ jobId: 'job-1' });
+    expect(spy.written[0]?.context).toMatchObject({ jobId: "job-1" });
   });
 
-  it('carries no context for a line the media service said nothing about', () => {
+  it("carries no context for a line the media service said nothing about", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
 
-    intake.take(aReport([{ atMs: 10, level: 'error', source: 'transcode', message: 'failed' }]));
+    intake.take(aReport([{ atMs: 10, level: "error", source: "transcode", message: "failed" }]));
 
     expect(spy.written[0]?.context).toStrictEqual({
       jobId: null,
@@ -178,21 +178,21 @@ describe('createTranscoderIntake', () => {
     });
   });
 
-  it('writes a trace line as debug, since the server keeps no finer level than that', () => {
+  it("writes a trace line as debug, since the server keeps no finer level than that", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
 
-    intake.take(aReport([{ atMs: 10, level: 'trace', source: 'session', message: 'polled' }]));
+    intake.take(aReport([{ atMs: 10, level: "trace", source: "session", message: "polled" }]));
 
-    expect(spy.written[0]?.level).toBe('debug');
+    expect(spy.written[0]?.level).toBe("debug");
   });
 
-  it('keeps taking after a reading it could not read', () => {
+  it("keeps taking after a reading it could not read", () => {
     const spy = createSpy();
     const intake = createTranscoderIntake(spy.logger);
 
-    intake.take({ logs: 'not a list' });
-    intake.take(aReport([{ atMs: 10, level: 'error', source: 'transcode', message: 'failed' }]));
+    intake.take({ logs: "not a list" });
+    intake.take(aReport([{ atMs: 10, level: "error", source: "transcode", message: "failed" }]));
 
     expect(spy.written).toHaveLength(1);
   });

@@ -1,20 +1,20 @@
-import { useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
-import Animated, { interpolate, useAnimatedStyle } from 'react-native-reanimated';
-import { Screen } from 'react-native-screens';
-import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
-import { CARD_GOES_BACK } from '@ValenceMobile/components/APageStack/CARD_GOES_BACK';
-import { CARD_SCROLL } from '@ValenceMobile/components/APageStack/CARD_SCROLL';
-import { IS_A_CARD } from '@ValenceMobile/components/APageStack/IS_A_CARD';
-import { IS_ON_TOP } from '@ValenceMobile/components/APageStack/IS_ON_TOP';
-import type { ACardLayerProps } from './ACardLayer.types';
+import { useMemo } from "react";
+import { StyleSheet, View } from "react-native";
+import Animated, { interpolate, useAnimatedStyle } from "react-native-reanimated";
+import { Screen } from "react-native-screens";
+import { SafeAreaInsetsContext } from "react-native-safe-area-context";
+import { CARD_GOES_BACK } from "@ValenceMobile/components/APageStack/CARD_GOES_BACK";
+import { CARD_SCROLL } from "@ValenceMobile/components/APageStack/CARD_SCROLL";
+import { IS_A_CARD } from "@ValenceMobile/components/APageStack/IS_A_CARD";
+import { IS_ON_TOP } from "@ValenceMobile/components/APageStack/IS_ON_TOP";
+import type { ACardLayerProps } from "./ACardLayer.types";
 
 const SWAPPED_SHIFT = 0.3;
 
 const styles = StyleSheet.create({
   hidden: { opacity: 0 },
   lifted: {
-    shadowColor: '#000000',
+    shadowColor: "#000000",
     shadowOffset: { height: 0, width: -6 },
     shadowOpacity: 0.35,
     shadowRadius: 16,
@@ -73,13 +73,13 @@ const ACardLayer = ({
   );
 
   const moved = useAnimatedStyle(() => {
-    if (motion === 'peelingAway') {
+    if (motion === "peelingAway") {
       return isStill
         ? { opacity: interpolate(peeling.get(), [0, 1], [1, 0]) }
         : { transform: [{ translateX: interpolate(peeling.get(), [0, 1], [0, width]) }] };
     }
 
-    if (motion === 'peeledTo') {
+    if (motion === "peeledTo") {
       return isStill
         ? {}
         : {
@@ -89,7 +89,7 @@ const ACardLayer = ({
           };
     }
 
-    if (motion === 'goingForward' || motion === 'goingBack') {
+    if (motion === "goingForward" || motion === "goingBack") {
       return isStill
         ? { opacity: interpolate(swapping.get(), [0, 1], [1, 0]) }
         : {
@@ -98,14 +98,14 @@ const ACardLayer = ({
                 translateX: interpolate(
                   swapping.get(),
                   [0, 1],
-                  motion === 'goingForward' ? [0, -width * SWAPPED_SHIFT] : [0, width],
+                  motion === "goingForward" ? [0, -width * SWAPPED_SHIFT] : [0, width],
                 ),
               },
             ],
           };
     }
 
-    if (motion === 'arrivingForward' || motion === 'arrivingBack') {
+    if (motion === "arrivingForward" || motion === "arrivingBack") {
       return isStill
         ? { opacity: interpolate(swapping.get(), [0, 1], [0, 1]) }
         : {
@@ -114,7 +114,7 @@ const ACardLayer = ({
                 translateX: interpolate(
                   swapping.get(),
                   [0, 1],
-                  motion === 'arrivingForward' ? [width, 0] : [-width * SWAPPED_SHIFT, 0],
+                  motion === "arrivingForward" ? [width, 0] : [-width * SWAPPED_SHIFT, 0],
                 ),
               },
             ],
@@ -124,14 +124,14 @@ const ACardLayer = ({
     return {};
   });
 
-  const isHidden = motion === 'hidden';
+  const isHidden = motion === "hidden";
 
   const drawn = (
     <Animated.View
       style={[StyleSheet.absoluteFill, isHidden && styles.hidden, moved, isLifted && styles.lifted]}
-      pointerEvents={isTouchable ? 'auto' : 'none'}
+      pointerEvents={isTouchable ? "auto" : "none"}
       accessibilityElementsHidden={isHidden}
-      importantForAccessibility={isHidden ? 'no-hide-descendants' : 'auto'}
+      importantForAccessibility={isHidden ? "no-hide-descendants" : "auto"}
     >
       <IS_ON_TOP.Provider value={isOnTop}>
         <IS_A_CARD.Provider value>
@@ -164,6 +164,6 @@ const ACardLayer = ({
   );
 };
 
-ACardLayer.displayName = 'ACardLayer';
+ACardLayer.displayName = "ACardLayer";
 
 export { ACardLayer };

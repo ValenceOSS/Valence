@@ -1,4 +1,4 @@
-import type { SongToFind } from './findLyrics';
+import type { SongToFind } from "./findLyrics";
 
 type AlbumToLookUp = {
   id: string;
@@ -18,7 +18,7 @@ type ArtistToLookUp = {
 type SongWithoutLyrics = SongToFind & { id: string };
 
 type KeptPicture = {
-  kind: 'album' | 'artist';
+  kind: "album" | "artist";
   id: string;
   path: string;
 };
@@ -37,7 +37,7 @@ type EnrichingStore = {
   setArtistPictureUrl: (artistId: string, pictureUrl: string) => Promise<void>;
   setArtistBanner: (artistId: string, path: string) => Promise<void>;
   picturesKept: (libraryId: string) => Promise<KeptPicture[]>;
-  forgetPicture: (kind: 'album' | 'artist', id: string) => Promise<void>;
+  forgetPicture: (kind: "album" | "artist", id: string) => Promise<void>;
 };
 
 export type { AlbumToLookUp, ArtistToLookUp, EnrichingStore, KeptPicture, SongWithoutLyrics };

@@ -1,6 +1,6 @@
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from "react";
 
-type FrontPlayer = 'music' | 'audiobook' | null;
+type FrontPlayer = "music" | "audiobook" | null;
 
 let front: FrontPlayer = null;
 

@@ -1,38 +1,38 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { RUN_FILTER_LOOKS } from '@ValenceScreens/status/RUN_FILTER_LOOKS';
-import type { JobRunFilter } from '@ValenceContracts/schemas/JobRun';
-import type { JobRunMixProps } from './JobRunMix.types';
-import { Fragment } from 'react';
-import type { ReactNode } from 'react';
-import { t } from '@ValenceI18n/t';
-import { tParts } from '@ValenceI18n/tParts';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { RUN_FILTER_LOOKS } from "@ValenceScreens/status/RUN_FILTER_LOOKS";
+import type { JobRunFilter } from "@ValenceContracts/schemas/JobRun";
+import type { JobRunMixProps } from "./JobRunMix.types";
+import { Fragment } from "react";
+import type { ReactNode } from "react";
+import { t } from "@ValenceI18n/t";
+import { tParts } from "@ValenceI18n/tParts";
 
 const SEGMENTS = [
   {
-    id: 'completed',
+    id: "completed",
     dot: RUN_FILTER_LOOKS.completed.dot,
-    counted: 'screens.observabilityPage.jobRunMix.countCompleted',
+    counted: "screens.observabilityPage.jobRunMix.countCompleted",
   },
   {
-    id: 'withIssues',
+    id: "withIssues",
     dot: RUN_FILTER_LOOKS.withIssues.dot,
-    counted: 'screens.observabilityPage.jobRunMix.countWithIssues',
+    counted: "screens.observabilityPage.jobRunMix.countWithIssues",
   },
   {
-    id: 'failed',
+    id: "failed",
     dot: RUN_FILTER_LOOKS.failed.dot,
-    counted: 'screens.observabilityPage.jobRunMix.countFailed',
+    counted: "screens.observabilityPage.jobRunMix.countFailed",
   },
   {
-    id: 'stopped',
+    id: "stopped",
     dot: RUN_FILTER_LOOKS.stopped.dot,
-    counted: 'screens.observabilityPage.jobRunMix.countStopped',
+    counted: "screens.observabilityPage.jobRunMix.countStopped",
   },
 ] as const;
 
-const FIGURE = 'flex items-center gap-2';
+const FIGURE = "flex items-center gap-2";
 
 /**
  * One figure of the line: plain where the figures only tell, and a button that lists the runs it
@@ -67,8 +67,8 @@ const Figure = ({
       pressed={chosen === filter}
       className={cn(
         FIGURE,
-        '-mx-2 h-auto py-1',
-        chosen !== undefined && chosen !== filter ? 'opacity-60' : '',
+        "-mx-2 h-auto py-1",
+        chosen !== undefined && chosen !== filter ? "opacity-60" : "",
       )}
       onClick={() => {
         onChoose(filter);
@@ -78,7 +78,7 @@ const Figure = ({
     </Button>
   );
 
-Figure.displayName = 'JobRunMixFigure';
+Figure.displayName = "JobRunMixFigure";
 
 /**
  * Puts each run of words from a counted line in a quiet span of its own, so the words sit beside
@@ -89,7 +89,7 @@ Figure.displayName = 'JobRunMixFigure';
  */
 const besideTheNumber = (parts: readonly ReactNode[]): ReactNode[] =>
   parts.map((part, at) =>
-    typeof part === 'string' ? (
+    typeof part === "string" ? (
       <span key={at.toString()} className="text-sm text-muted">
         {part.trim()}
       </span>
@@ -128,34 +128,34 @@ const JobRunMix = ({
   const issues = withIssues ?? 0;
   const counts = { completed, withIssues: issues, failed, stopped };
   const segments = SEGMENTS.filter(
-    (segment) => segment.id !== 'withIssues' || withIssues !== undefined,
+    (segment) => segment.id !== "withIssues" || withIssues !== undefined,
   );
   const finished = completed + issues + failed + stopped;
   const succeeded = finished === 0 ? null : Math.round(((completed + issues) / finished) * 100);
 
   return (
     <section
-      aria-label={t('screens.observabilityPage.jobRunMix.howTheJobRunsStand')}
+      aria-label={t("screens.observabilityPage.jobRunMix.howTheJobRunsStand")}
       className="flex flex-col gap-3 px-1"
     >
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         {running === undefined ? null : (
           <Figure
             filter="running"
-            label={t('screens.observabilityPage.jobRunMix.countRunningNow', { count: running })}
+            label={t("screens.observabilityPage.jobRunMix.countRunningNow", { count: running })}
             chosen={chosen}
             onChoose={onChoose}
           >
             <span
               aria-hidden
               className={cn(
-                'size-2 rounded-full',
-                running > 0 ? 'animate-pulse bg-busy' : 'bg-text-muted/50',
+                "size-2 rounded-full",
+                running > 0 ? "animate-pulse bg-busy" : "bg-text-muted/50",
               )}
             />
             {besideTheNumber(
               tParts(
-                'screens.observabilityPage.jobRunMix.countRunningNow',
+                "screens.observabilityPage.jobRunMix.countRunningNow",
                 {
                   count: (
                     <span className="text-lg font-semibold tabular-nums text-text">
@@ -177,7 +177,7 @@ const JobRunMix = ({
             chosen={chosen}
             onChoose={onChoose}
           >
-            <span aria-hidden className={cn('size-2 rounded-full', segment.dot)} />
+            <span aria-hidden className={cn("size-2 rounded-full", segment.dot)} />
             {besideTheNumber(
               tParts(
                 segment.counted,
@@ -185,12 +185,12 @@ const JobRunMix = ({
                   count: (
                     <span
                       className={cn(
-                        'text-lg font-semibold tabular-nums',
-                        segment.id === 'failed' && failed > 0
-                          ? 'text-error'
-                          : segment.id === 'withIssues' && issues > 0
-                            ? 'text-warning'
-                            : 'text-text',
+                        "text-lg font-semibold tabular-nums",
+                        segment.id === "failed" && failed > 0
+                          ? "text-error"
+                          : segment.id === "withIssues" && issues > 0
+                            ? "text-warning"
+                            : "text-text",
                       )}
                     >
                       <FormattedNumber value={counts[segment.id]} />
@@ -213,7 +213,7 @@ const JobRunMix = ({
         {succeeded === null ? null : (
           <p className="ms-auto flex items-center gap-2">
             {besideTheNumber(
-              tParts('screens.observabilityPage.jobRunMix.succeededPercent', {
+              tParts("screens.observabilityPage.jobRunMix.succeededPercent", {
                 percent: (
                   <span className="text-lg font-semibold tabular-nums text-text">
                     <FormattedNumber value={succeeded} suffix="%" />
@@ -230,14 +230,14 @@ const JobRunMix = ({
         aria-label={
           withIssues === undefined
             ? t(
-                'screens.observabilityPage.jobRunMix.completedCompletedFailedFailedStoppedStopped',
+                "screens.observabilityPage.jobRunMix.completedCompletedFailedFailedStoppedStopped",
                 {
                   completed: completed.toString(),
                   failed: failed.toString(),
                   stopped: stopped.toString(),
                 },
               )
-            : t('screens.observabilityPage.jobRunMix.completedWithIssuesFailedStopped', {
+            : t("screens.observabilityPage.jobRunMix.completedWithIssuesFailedStopped", {
                 completed: completed.toString(),
                 withIssues: withIssues.toString(),
                 failed: failed.toString(),
@@ -252,7 +252,7 @@ const JobRunMix = ({
               counts[segment.id] === 0 ? null : (
                 <span
                   key={segment.id}
-                  className={cn('h-full transition-[flex-grow] duration-500', segment.dot)}
+                  className={cn("h-full transition-[flex-grow] duration-500", segment.dot)}
                   style={{ flexGrow: counts[segment.id] }}
                 />
               ),
@@ -262,6 +262,6 @@ const JobRunMix = ({
   );
 };
 
-JobRunMix.displayName = 'JobRunMix';
+JobRunMix.displayName = "JobRunMix";
 
 export { JobRunMix };

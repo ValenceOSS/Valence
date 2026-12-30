@@ -1,9 +1,9 @@
-import { Link } from '@tanstack/react-router';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { TextField } from '@ValenceUI/TextField';
-import { cn } from '@ValenceUI/cn';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
-import type { UiLibrarySidebarProps } from './UiLibrarySidebar.types';
+import { Link } from "@tanstack/react-router";
+import { HoverHighlight } from "@ValenceUI/HoverHighlight";
+import { TextField } from "@ValenceUI/TextField";
+import { cn } from "@ValenceUI/cn";
+import { useSlidingHighlight } from "@ValenceUI/useSlidingHighlight";
+import type { UiLibrarySidebarProps } from "./UiLibrarySidebar.types";
 
 /**
  * The list down the side of the UI library: a search field like the app's own, which stays at
@@ -65,13 +65,13 @@ const UiLibrarySidebar = ({
                   resetScroll={false}
                   params={{ component: doc.name.toLowerCase() }}
                   data-highlight={doc.name}
-                  aria-current={isHere ? 'page' : undefined}
+                  aria-current={isHere ? "page" : undefined}
                   onClick={onChoose}
                   className={cn(
-                    'relative z-10 rounded-md px-3 py-1.5 text-sm transition-colors',
+                    "relative z-10 rounded-md px-3 py-1.5 text-sm transition-colors",
                     isHere
-                      ? 'bg-[var(--surface-active)] font-semibold text-text'
-                      : 'text-text-muted hover:text-text',
+                      ? "bg-[var(--surface-active)] font-semibold text-text"
+                      : "text-text-muted hover:text-text",
                   )}
                 >
                   {doc.name}
@@ -85,6 +85,6 @@ const UiLibrarySidebar = ({
   );
 };
 
-UiLibrarySidebar.displayName = 'UiLibrarySidebar';
+UiLibrarySidebar.displayName = "UiLibrarySidebar";
 
 export { UiLibrarySidebar };

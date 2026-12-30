@@ -1,5 +1,5 @@
-import type { ArrAppKind } from '@ValenceContracts/schemas/ArrApp';
-import type { ArrBlock } from '@ValenceRequests/arrApps/schemas/ArrBlocklistPageSchema';
+import type { ArrAppKind } from "@ValenceContracts/schemas/ArrApp";
+import type { ArrBlock } from "@ValenceRequests/arrApps/schemas/ArrBlocklistPageSchema";
 
 /**
  * Whether an entry on a connected app's blocklist is for the film, series or artist a request was
@@ -12,13 +12,13 @@ import type { ArrBlock } from '@ValenceRequests/arrApps/schemas/ArrBlocklistPage
  */
 const isBlockForHandOff = (block: ArrBlock, kind: ArrAppKind, handOffId: number): boolean => {
   switch (kind) {
-    case 'radarr':
+    case "radarr":
       return block.movieId === handOffId;
-    case 'sonarr':
+    case "sonarr":
       return block.seriesId === handOffId;
-    case 'lidarr':
+    case "lidarr":
       return block.artistId === handOffId;
-    case 'prowlarr':
+    case "prowlarr":
       return false;
   }
 };

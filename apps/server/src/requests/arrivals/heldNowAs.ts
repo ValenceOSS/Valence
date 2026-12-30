@@ -1,7 +1,7 @@
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { heldSongIn } from '@ValenceServer/requests/arrivals/heldSongIn';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/CatalogueLookup';
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { heldSongIn } from "@ValenceServer/requests/arrivals/heldSongIn";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { CatalogueLookup } from "@ValenceServer/requests/catalogue/CatalogueLookup";
 
 /**
  * Where the library holds a request's title now, looked up by its catalogue ids as an arrival is.
@@ -12,9 +12,9 @@ import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/Catalogu
  */
 const heldNowAs = async (
   request: MediaRequest,
-  lookup: Pick<CatalogueLookup, 'films' | 'series' | 'albums' | 'songs'>,
+  lookup: Pick<CatalogueLookup, "films" | "series" | "albums" | "songs">,
 ): Promise<string | null> => {
-  if (request.kind === 'song') {
+  if (request.kind === "song") {
     const held = await heldSongIn(lookup, request.title, request.song, request.mediaId);
 
     return held?.albumId ?? null;
@@ -34,7 +34,7 @@ const heldNowAs = async (
   }
 
   const tmdbId = request.tmdbId.toString();
-  const found = await (request.kind === 'film' ? lookup.films : lookup.series)([tmdbId]);
+  const found = await (request.kind === "film" ? lookup.films : lookup.series)([tmdbId]);
 
   return found.get(tmdbId) ?? null;
 };

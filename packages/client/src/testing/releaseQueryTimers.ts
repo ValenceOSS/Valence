@@ -1,4 +1,4 @@
-import { timeoutManager } from '@tanstack/react-query';
+import { timeoutManager } from "@tanstack/react-query";
 
 /**
  * Lets a timer go on running without keeping the process alive for it.
@@ -7,10 +7,10 @@ import { timeoutManager } from '@tanstack/react-query';
  * @returns The same timer.
  */
 const unreferenced = <TTimer>(timer: TTimer): TTimer => {
-  if (typeof timer === 'object' && timer !== null && 'unref' in timer) {
+  if (typeof timer === "object" && timer !== null && "unref" in timer) {
     const { unref } = timer;
 
-    if (typeof unref === 'function') {
+    if (typeof unref === "function") {
       unref.call(timer);
     }
   }

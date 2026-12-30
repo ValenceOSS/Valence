@@ -1,14 +1,14 @@
-import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
-import { useCallback, useMemo } from 'react';
-import { Alert, FlatList, StyleSheet, View } from 'react-native';
-import { upcomingIn } from '@ValenceClient/music/playQueue';
-import { AFadedEdge } from '@ValenceMobile/components/AFadedEdge/AFadedEdge';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { AComingTrack } from '@ValenceMobile/components/TheMusicPlayer/components/TheUpNext/components/AComingTrack/AComingTrack';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import { t } from '@ValenceI18n/t';
+import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
+import { useCallback, useMemo } from "react";
+import { Alert, FlatList, StyleSheet, View } from "react-native";
+import { upcomingIn } from "@ValenceClient/music/playQueue";
+import { AFadedEdge } from "@ValenceMobile/components/AFadedEdge/AFadedEdge";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { AComingTrack } from "@ValenceMobile/components/TheMusicPlayer/components/TheUpNext/components/AComingTrack/AComingTrack";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import { t } from "@ValenceI18n/t";
 
 const FADES_IN_OVER = 16;
 
@@ -22,7 +22,7 @@ const QUEUE_A_BATCH = 10;
 
 const SCREENFULS_KEPT = 5;
 const styles = StyleSheet.create({
-  head: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
+  head: { alignItems: "center", flexDirection: "row", justifyContent: "space-between" },
   list: { paddingBottom: FADES_OUT_OVER, paddingTop: FADES_IN_OVER },
   whole: { flex: 1, gap: 4 },
 });
@@ -51,15 +51,15 @@ const TheUpNext = () => {
   const askAbout = useCallback(
     (at: number, title: string) => {
       const choices = [
-        { label: t('phone.theMusicPlayer.theUpNext.playNow'), run: () => player.jumpTo(at) },
+        { label: t("phone.theMusicPlayer.theUpNext.playNow"), run: () => player.jumpTo(at) },
         ...(at > first
-          ? [{ label: t('common.moveUp'), run: () => player.moveInQueue(at, at - 1) }]
+          ? [{ label: t("common.moveUp"), run: () => player.moveInQueue(at, at - 1) }]
           : []),
         ...(at < last
-          ? [{ label: t('common.moveDown'), run: () => player.moveInQueue(at, at + 1) }]
+          ? [{ label: t("common.moveDown"), run: () => player.moveInQueue(at, at + 1) }]
           : []),
         {
-          label: t('phone.theMusicPlayer.theUpNext.takeOutOfTheQueue'),
+          label: t("phone.theMusicPlayer.theUpNext.takeOutOfTheQueue"),
           run: () => player.removeFromQueue(at),
         },
       ];
@@ -67,7 +67,7 @@ const TheUpNext = () => {
       showActionSheet(
         {
           title,
-          options: [...choices.map((choice) => choice.label), t('common.cancel')],
+          options: [...choices.map((choice) => choice.label), t("common.cancel")],
           cancelButtonIndex: choices.length,
           destructiveButtonIndex: choices.length - 1,
         },
@@ -82,22 +82,22 @@ const TheUpNext = () => {
   if (queue === null || coming.length === 0) {
     return (
       <Words tone="muted">
-        {queue?.repeat === 'all'
-          ? t('common.theQueueStartsAgainAfterThis')
-          : t('common.nothingAfterThis')}
+        {queue?.repeat === "all"
+          ? t("common.theQueueStartsAgainAfterThis")
+          : t("common.nothingAfterThis")}
       </Words>
     );
   }
 
   const clear = () => {
     Alert.alert(
-      t('phone.theMusicPlayer.theUpNext.clearUpNext2'),
-      t('phone.theMusicPlayer.theUpNext.everythingAfterThisSongComesOff'),
+      t("phone.theMusicPlayer.theUpNext.clearUpNext2"),
+      t("phone.theMusicPlayer.theUpNext.everythingAfterThisSongComesOff"),
       [
-        { text: t('common.keepIt'), style: 'cancel' },
+        { text: t("common.keepIt"), style: "cancel" },
         {
-          text: t('common.clear'),
-          style: 'destructive',
+          text: t("common.clear"),
+          style: "destructive",
           onPress: () => {
             player.clearUpNext();
           },
@@ -111,15 +111,15 @@ const TheUpNext = () => {
       <View style={styles.head}>
         <Words size="heading">
           {queue.source === null
-            ? t('common.nextUp')
-            : t('common.nextFromName', { name: queue.source.name })}
+            ? t("common.nextUp")
+            : t("common.nextFromName", { name: queue.source.name })}
         </Words>
         <Button
           tone="quiet"
-          label={t('phone.theMusicPlayer.theUpNext.clearUpNext')}
+          label={t("phone.theMusicPlayer.theUpNext.clearUpNext")}
           onPress={clear}
         >
-          {t('common.clear')}
+          {t("common.clear")}
         </Button>
       </View>
 
@@ -147,6 +147,6 @@ const TheUpNext = () => {
   );
 };
 
-TheUpNext.displayName = 'TheUpNext';
+TheUpNext.displayName = "TheUpNext";
 
 export { TheUpNext };

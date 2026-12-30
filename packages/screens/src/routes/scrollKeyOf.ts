@@ -1,15 +1,15 @@
 const KEPT_IN_PLACE = [
-  'item',
-  'show',
-  'ask',
-  'book',
-  'collection',
-  'person',
-  'party',
-  'account',
-  'downloads',
-  'library',
-  'search',
+  "item",
+  "show",
+  "ask",
+  "book",
+  "collection",
+  "person",
+  "party",
+  "account",
+  "downloads",
+  "library",
+  "search",
 ] as const;
 
 /**
@@ -44,7 +44,7 @@ const scrollKeyOf = ({ pathname, searchStr }: { pathname: string; searchStr: str
 
   const rest = query.toString();
 
-  return rest === '' ? pathname : `${pathname}?${rest}`;
+  return rest === "" ? pathname : `${pathname}?${rest}`;
 };
 
 export { scrollKeyOf };

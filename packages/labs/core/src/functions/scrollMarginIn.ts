@@ -1,4 +1,4 @@
-import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
+import { thePageScroller } from "@ValenceLabs/core/functions/thePageScroller";
 
 /**
  * How far down what scrolls it a grid begins, which is how far the first row sits from the top of

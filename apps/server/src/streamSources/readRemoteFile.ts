@@ -1,8 +1,8 @@
-import type { IncomingMessage } from 'node:http';
-import { openPinnedRequest } from '@ValenceCore/network/openPinnedRequest';
-import type { OpenPinnedRequestOptions } from '@ValenceCore/network/openPinnedRequest';
-import { contentTypeOfMedia } from '@ValenceServer/playback/contentTypeOfMedia';
-import type { TranscoderStreamedFile } from '@ValenceServer/transcoder/TranscoderClient';
+import type { IncomingMessage } from "node:http";
+import { openPinnedRequest } from "@ValenceCore/network/openPinnedRequest";
+import type { OpenPinnedRequestOptions } from "@ValenceCore/network/openPinnedRequest";
+import { contentTypeOfMedia } from "@ValenceServer/playback/contentTypeOfMedia";
+import type { TranscoderStreamedFile } from "@ValenceServer/transcoder/TranscoderClient";
 
 type Fetched = { url: string; hosts: readonly string[]; fileName: string | null };
 
@@ -61,19 +61,19 @@ const readRemoteFile = async (
   range: string | null,
   options: Pick<
     OpenPinnedRequestOptions,
-    'devHosts' | 'transport' | 'resolver' | 'isAllowedAddress'
+    "devHosts" | "transport" | "resolver" | "isAllowedAddress"
   > = {},
-): Promise<TranscoderStreamedFile | 'expired' | null> => {
+): Promise<TranscoderStreamedFile | "expired" | null> => {
   const answer = await openPinnedRequest(
     fetched.url,
     range === null ? {} : { headers: { range } },
-    { hosts: fetched.hosts, userAgent: 'Valence', idleMilliseconds: 60_000, ...options },
+    { hosts: fetched.hosts, userAgent: "Valence", idleMilliseconds: 60_000, ...options },
   );
 
   if (EXPIRED.has(answer.status)) {
     answer.body.resume();
 
-    return 'expired';
+    return "expired";
   }
 
   if (answer.status !== 200 && answer.status !== 206) {
@@ -86,8 +86,8 @@ const readRemoteFile = async (
     body: webStreamOf(answer.body),
     contentType: contentTypeOfMedia(fetched.fileName ?? fetched.url),
     status: answer.status,
-    contentRange: answer.headers['content-range'] ?? null,
-    contentLength: answer.headers['content-length'] ?? null,
+    contentRange: answer.headers["content-range"] ?? null,
+    contentLength: answer.headers["content-length"] ?? null,
   };
 };
 

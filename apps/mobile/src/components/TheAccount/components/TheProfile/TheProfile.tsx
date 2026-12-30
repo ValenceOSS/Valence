@@ -1,29 +1,29 @@
-import { useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { StyleSheet, View } from 'react-native';
-import { ImagePlus } from '@keyline-icons/react-native';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { useProfileChange } from '@ValenceClient/profiles/useProfileChange';
-import { AFace } from '@ValenceMobile/components/AFace/AFace';
-import { AFaceEditor } from '@ValenceMobile/components/AFaceEditor/AFaceEditor';
-import type { AFaceChoice } from '@ValenceMobile/components/AFaceEditor/AFaceEditor.types';
-import { AColourGroup } from '@ValenceMobile/components/AColourGroup/AColourGroup';
-import { AGlassRing } from '@ValenceMobile/components/AGlassRing/AGlassRing';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { sendAPhoto } from '@ValenceMobile/platform/sendAPhoto';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { t } from '@ValenceI18n/t';
-import { isColouredByItsPicture } from '@ValenceContracts/functions/isColouredByItsPicture';
+import { useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { StyleSheet, View } from "react-native";
+import { ImagePlus } from "@keyline-icons/react-native";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useProfileChange } from "@ValenceClient/profiles/useProfileChange";
+import { AFace } from "@ValenceMobile/components/AFace/AFace";
+import { AFaceEditor } from "@ValenceMobile/components/AFaceEditor/AFaceEditor";
+import type { AFaceChoice } from "@ValenceMobile/components/AFaceEditor/AFaceEditor.types";
+import { AColourGroup } from "@ValenceMobile/components/AColourGroup/AColourGroup";
+import { AGlassRing } from "@ValenceMobile/components/AGlassRing/AGlassRing";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { sendAPhoto } from "@ValenceMobile/platform/sendAPhoto";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { t } from "@ValenceI18n/t";
+import { isColouredByItsPicture } from "@ValenceContracts/functions/isColouredByItsPicture";
 
 const FACE = 120;
 
 const styles = StyleSheet.create({
-  head: { alignItems: 'center', gap: 14 },
+  head: { alignItems: "center", gap: 14 },
   row: { gap: 12, padding: 16 },
 });
 
@@ -50,7 +50,7 @@ const TheProfile = () => {
     return asked.isPending ? (
       <ASpinner colour={colours.textMuted} />
     ) : (
-      <Words tone="danger">{t('phone.theAccount.theProfile.thatProfileCouldNotBeRead')}</Words>
+      <Words tone="danger">{t("phone.theAccount.theProfile.thatProfileCouldNotBeRead")}</Words>
     );
   }
 
@@ -65,7 +65,7 @@ const TheProfile = () => {
     const typed = name;
     const trimmed = typed.trim();
 
-    if (trimmed === '' || trimmed === profile.name) {
+    if (trimmed === "" || trimmed === profile.name) {
       setName(null);
 
       return;
@@ -81,7 +81,7 @@ const TheProfile = () => {
       naming.current = null;
 
       if (!isKept) {
-        setRefusal(t('common.thoseChangesWereNotSaved'));
+        setRefusal(t("common.thoseChangesWereNotSaved"));
 
         return;
       }
@@ -119,7 +119,7 @@ const TheProfile = () => {
     setPicked(null);
 
     if (!isKept) {
-      setRefusal(t('common.thoseChangesWereNotSaved'));
+      setRefusal(t("common.thoseChangesWereNotSaved"));
     }
   };
 
@@ -128,7 +128,7 @@ const TheProfile = () => {
       <View style={styles.head}>
         <Button
           tone="bare"
-          label={t('common.changePicture')}
+          label={t("common.changePicture")}
           onPress={() => {
             setIsEditing(true);
           }}
@@ -142,7 +142,7 @@ const TheProfile = () => {
       <AGroup>
         <AnAccountRow
           icon={ImagePlus}
-          says={t('common.changePicture')}
+          says={t("common.changePicture")}
           isBusy={isSending}
           onPress={() => {
             setIsEditing(true);
@@ -150,15 +150,15 @@ const TheProfile = () => {
         />
       </AGroup>
 
-      <AGroup title={t('common.name')}>
+      <AGroup title={t("common.name")}>
         <View style={styles.row}>
           <TextField
-            label={t('common.name')}
+            label={t("common.name")}
             value={name ?? profile.name}
             onValueChange={setName}
             onSubmit={keepName}
             onLeave={keepName}
-            placeholder={t('common.yourName')}
+            placeholder={t("common.yourName")}
             isLabelHidden
           />
         </View>
@@ -171,7 +171,7 @@ const TheProfile = () => {
             setRefusal(null);
             void change({ colour }).then((isKept) => {
               if (!isKept) {
-                setRefusal(t('common.thoseChangesWereNotSaved'));
+                setRefusal(t("common.thoseChangesWereNotSaved"));
               }
             });
           }}
@@ -181,7 +181,7 @@ const TheProfile = () => {
       {refusal === null ? null : <Words tone="danger">{refusal}</Words>}
 
       <AFaceEditor
-        key={isEditing ? 'open' : 'shut'}
+        key={isEditing ? "open" : "shut"}
         isOpen={isEditing}
         profile={profile}
         onClose={() => {
@@ -196,6 +196,6 @@ const TheProfile = () => {
   );
 };
 
-TheProfile.displayName = 'TheProfile';
+TheProfile.displayName = "TheProfile";
 
 export { TheProfile };

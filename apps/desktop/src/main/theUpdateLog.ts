@@ -1,5 +1,5 @@
-import { appendFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { appendFile } from "node:fs/promises";
+import { join } from "node:path";
 
 /**
  * Writes down what the updater did, a line at a time, in `updates.log` beside this client's other
@@ -17,7 +17,7 @@ import { join } from 'node:path';
  * @returns The way to write a line.
  */
 const theUpdateLog = (folder: string): ((line: string) => void) => {
-  const file = join(folder, 'updates.log');
+  const file = join(folder, "updates.log");
   let writing: Promise<void> = Promise.resolve();
 
   return (line) => {

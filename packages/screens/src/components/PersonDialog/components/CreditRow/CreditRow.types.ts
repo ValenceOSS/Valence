@@ -1,4 +1,4 @@
-import type { PersonCredit } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { PersonCredit } from "@ValenceContracts/schemas/CatalogueTitle";
 
 type CreditRowProps = {
   credit: PersonCredit;

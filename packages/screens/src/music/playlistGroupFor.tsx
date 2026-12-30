@@ -1,14 +1,14 @@
 import {
   ListMusic as ListMusicFilledIcon,
   Plus as PlusFilledIcon,
-} from '@keyline-icons/react/fill';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { addToPlaylist, createPlaylist } from '@ValenceClient/music/fetchPlaylists';
-import type { MenuGroup } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
-import type { MusicView } from '@ValenceClient/music/musicView';
-import type { MyPlaylists } from '@ValenceClient/music/useMyPlaylists.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { addToPlaylist, createPlaylist } from "@ValenceClient/music/fetchPlaylists";
+import type { MenuGroup } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
+import type { MusicView } from "@ValenceClient/music/musicView";
+import type { MyPlaylists } from "@ValenceClient/music/useMyPlaylists.types";
+import { t } from "@ValenceI18n/t";
 
 const MOST_AT_ONCE = 500;
 
@@ -34,7 +34,7 @@ const playlistGroupFor = (
   const withSongs = (then: (ids: string[]) => void) => {
     void songIds().then((ids) => {
       if (ids.length === 0) {
-        failed(t('common.thereIsNothingInNameTo', { name }), ...told);
+        failed(t("common.thereIsNothingInNameTo", { name }), ...told);
 
         return;
       }
@@ -44,11 +44,11 @@ const playlistGroupFor = (
   };
 
   return {
-    name: t('common.addToPlaylist'),
+    name: t("common.addToPlaylist"),
     items: [
       {
-        id: 'new',
-        label: t('common.newPlaylist'),
+        id: "new",
+        label: t("common.newPlaylist"),
         icon: PlusFilledIcon,
         onChoose: () => {
           withSongs((mediaItemIds) => {
@@ -56,12 +56,12 @@ const playlistGroupFor = (
               playlists.changed();
 
               if (made === null) {
-                failed(t('common.thatPlaylistCouldNotBeMade'), ...told);
+                failed(t("common.thatPlaylistCouldNotBeMade"), ...told);
 
                 return;
               }
 
-              open({ kind: 'playlist', id: made.id });
+              open({ kind: "playlist", id: made.id });
             });
           });
         },
@@ -77,11 +77,11 @@ const playlistGroupFor = (
 
               if (isAdded) {
                 worked(
-                  t('screens.music.playlistGroupFor.addedToName', { name: playlist.name }),
+                  t("screens.music.playlistGroupFor.addedToName", { name: playlist.name }),
                   ...told,
                 );
               } else {
-                failed(t('common.thatCouldNotBeAddedTo', { name: playlist.name }), ...told);
+                failed(t("common.thatCouldNotBeAddedTo", { name: playlist.name }), ...told);
               }
             });
           });

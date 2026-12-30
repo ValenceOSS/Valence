@@ -1,4 +1,4 @@
-import { CryptoDigestAlgorithm, digestStringAsync, getRandomBytes } from 'expo-crypto';
+import { CryptoDigestAlgorithm, digestStringAsync, getRandomBytes } from "expo-crypto";
 
 const HOW_MANY_BYTES = 32;
 
@@ -9,8 +9,8 @@ const HOW_MANY_BYTES = 32;
  */
 const aSecretAndItsChallenge = async (): Promise<{ secret: string; challenge: string }> => {
   const secret = Array.from(getRandomBytes(HOW_MANY_BYTES), (byte) =>
-    byte.toString(16).padStart(2, '0'),
-  ).join('');
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
 
   return { secret, challenge: await digestStringAsync(CryptoDigestAlgorithm.SHA256, secret) };
 };

@@ -1,17 +1,17 @@
-import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { useSlidingHighlight } from './useSlidingHighlight';
+import { act, renderHook } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { useSlidingHighlight } from "./useSlidingHighlight";
 
 /**
  * A container holding two items, measured as though it had been laid out.
  */
 const layOut = () => {
-  const container = document.createElement('div');
-  const first = document.createElement('button');
-  const second = document.createElement('button');
+  const container = document.createElement("div");
+  const first = document.createElement("button");
+  const second = document.createElement("button");
 
-  first.setAttribute('data-highlight', 'first');
-  second.setAttribute('data-highlight', 'second');
+  first.setAttribute("data-highlight", "first");
+  second.setAttribute("data-highlight", "second");
   container.append(first, second);
   document.body.append(container);
 
@@ -22,14 +22,14 @@ const layOut = () => {
   return { container, first, second };
 };
 
-describe('useSlidingHighlight', () => {
-  it('sits nowhere until a pointer arrives', () => {
+describe("useSlidingHighlight", () => {
+  it("sits nowhere until a pointer arrives", () => {
     const { result } = renderHook(() => useSlidingHighlight());
 
     expect(result.current.rect).toBeNull();
   });
 
-  it('measures the item under the pointer, against its container', () => {
+  it("measures the item under the pointer, against its container", () => {
     const { container, second } = layOut();
     const { result } = renderHook(() => useSlidingHighlight());
 
@@ -41,9 +41,9 @@ describe('useSlidingHighlight', () => {
     expect(result.current.rect).toEqual({ left: 100, top: 0, width: 100, height: 40 });
   });
 
-  it('finds the item from something inside it, since a pointer lands on the label', () => {
+  it("finds the item from something inside it, since a pointer lands on the label", () => {
     const { container, first } = layOut();
-    const label = document.createElement('span');
+    const label = document.createElement("span");
 
     first.append(label);
 
@@ -57,9 +57,9 @@ describe('useSlidingHighlight', () => {
     expect(result.current.rect).toEqual({ left: 0, top: 0, width: 100, height: 40 });
   });
 
-  it('stays where it was when the pointer is over nothing worth highlighting', () => {
+  it("stays where it was when the pointer is over nothing worth highlighting", () => {
     const { container, first } = layOut();
-    const gap = document.createElement('span');
+    const gap = document.createElement("span");
 
     container.append(gap);
 
@@ -74,19 +74,19 @@ describe('useSlidingHighlight', () => {
     expect(result.current.rect).not.toBeNull();
   });
 
-  it('moves to a named item, so a keyboard drags the same highlight a mouse does', () => {
+  it("moves to a named item, so a keyboard drags the same highlight a mouse does", () => {
     const { container } = layOut();
     const { result } = renderHook(() => useSlidingHighlight());
 
     act(() => {
       result.current.containerRef.current = container;
-      result.current.moveTo('second');
+      result.current.moveTo("second");
     });
 
     expect(result.current.rect).toEqual({ left: 100, top: 0, width: 100, height: 40 });
   });
 
-  it('leaves when the pointer does', () => {
+  it("leaves when the pointer does", () => {
     const { container, first } = layOut();
     const { result } = renderHook(() => useSlidingHighlight());
 
@@ -102,11 +102,11 @@ describe('useSlidingHighlight', () => {
     expect(result.current.rect).toBeNull();
   });
 
-  it('ignores an item belonging to some other group', () => {
+  it("ignores an item belonging to some other group", () => {
     const { container } = layOut();
-    const stranger = document.createElement('button');
+    const stranger = document.createElement("button");
 
-    stranger.setAttribute('data-highlight', 'elsewhere');
+    stranger.setAttribute("data-highlight", "elsewhere");
     document.body.append(stranger);
 
     const { result } = renderHook(() => useSlidingHighlight());
@@ -119,7 +119,7 @@ describe('useSlidingHighlight', () => {
     expect(result.current.rect).toBeNull();
   });
 
-  it('does nothing before the container it measures against exists', () => {
+  it("does nothing before the container it measures against exists", () => {
     const { first } = layOut();
     const { result } = renderHook(() => useSlidingHighlight());
 
@@ -131,48 +131,48 @@ describe('useSlidingHighlight', () => {
   });
 });
 
-describe('the moments there is nothing to measure', () => {
-  it('stays put when asked to move to a name nothing carries', () => {
+describe("the moments there is nothing to measure", () => {
+  it("stays put when asked to move to a name nothing carries", () => {
     const { container } = layOut();
     const { result } = renderHook(() => useSlidingHighlight());
 
     act(() => {
       result.current.containerRef.current = container;
-      result.current.moveTo('first');
+      result.current.moveTo("first");
     });
 
     const held = result.current.rect;
 
     act(() => {
-      result.current.moveTo('nothing-here');
+      result.current.moveTo("nothing-here");
     });
 
     expect(result.current.rect).toBe(held);
   });
 
-  it('stays put when asked to move before there is anything to move within', () => {
+  it("stays put when asked to move before there is anything to move within", () => {
     const { result } = renderHook(() => useSlidingHighlight());
 
     act(() => {
-      result.current.moveTo('first');
+      result.current.moveTo("first");
     });
 
     expect(result.current.rect).toBeNull();
   });
 
-  it('holds the same measurement rather than a new one that says the same thing', () => {
+  it("holds the same measurement rather than a new one that says the same thing", () => {
     const { container } = layOut();
     const { result } = renderHook(() => useSlidingHighlight());
 
     act(() => {
       result.current.containerRef.current = container;
-      result.current.moveTo('first');
+      result.current.moveTo("first");
     });
 
     const held = result.current.rect;
 
     act(() => {
-      result.current.moveTo('first');
+      result.current.moveTo("first");
     });
 
     expect(result.current.rect).toBe(held);

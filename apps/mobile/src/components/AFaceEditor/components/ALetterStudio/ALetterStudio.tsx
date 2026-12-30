@@ -1,19 +1,19 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { LETTER_FONTS } from '@ValenceContracts/schemas/LetterFont';
-import { PROFILE_COLOURS, profileInitial } from '@ValenceContracts/schemas/ViewerProfile';
-import { facePaint } from '@ValenceClient/profiles/facePaint';
-import { PROFILE_GRADIENTS } from '@ValenceClient/profiles/PROFILE_GRADIENTS';
-import { paintStyleOf } from '@ValenceNative/pictures/paintStyleOf';
-import { LETTER_FONT_NAMES } from '@ValenceClient/profiles/LETTER_FONT_NAMES';
-import { AColourSwatches } from '@ValenceMobile/components/AColourSwatches/AColourSwatches';
-import { AFaceChoice } from '@ValenceMobile/components/AFaceEditor/components/AFaceChoice/AFaceChoice';
-import { LETTER_FACES } from '@ValenceMobile/theme/LETTER_FACES';
-import { LETTER_INKS } from '@ValenceNative/library/LETTER_INKS';
-import type { ALetterStudioProps } from './ALetterStudio.types';
-import { t } from '@ValenceI18n/t';
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { LETTER_FONTS } from "@ValenceContracts/schemas/LetterFont";
+import { PROFILE_COLOURS, profileInitial } from "@ValenceContracts/schemas/ViewerProfile";
+import { facePaint } from "@ValenceClient/profiles/facePaint";
+import { PROFILE_GRADIENTS } from "@ValenceClient/profiles/PROFILE_GRADIENTS";
+import { paintStyleOf } from "@ValenceNative/pictures/paintStyleOf";
+import { LETTER_FONT_NAMES } from "@ValenceClient/profiles/LETTER_FONT_NAMES";
+import { AColourSwatches } from "@ValenceMobile/components/AColourSwatches/AColourSwatches";
+import { AFaceChoice } from "@ValenceMobile/components/AFaceEditor/components/AFaceChoice/AFaceChoice";
+import { LETTER_FACES } from "@ValenceMobile/theme/LETTER_FACES";
+import { LETTER_INKS } from "@ValenceNative/library/LETTER_INKS";
+import type { ALetterStudioProps } from "./ALetterStudio.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
-  fill: { alignItems: 'center', height: '100%', justifyContent: 'center', width: '100%' },
+  fill: { alignItems: "center", height: "100%", justifyContent: "center", width: "100%" },
   letter: { fontSize: 28 },
   row: { paddingVertical: 2 },
   section: { gap: 14 },
@@ -54,8 +54,8 @@ const ALetterStudio = ({
         return (
           <AFaceChoice
             key={one}
-            label={t('screens.faceEditor.letterStudio.setItInName', { name: t(names.name) })}
-            name={t('shortName' in names ? names.shortName : names.name)}
+            label={t("screens.faceEditor.letterStudio.setItInName", { name: t(names.name) })}
+            name={t("shortName" in names ? names.shortName : names.name)}
             isChosen={one === font}
             onChoose={() => {
               onFont(one);
@@ -80,7 +80,7 @@ const ALetterStudio = ({
     </ScrollView>
 
     <AColourSwatches
-      value={colourTo === null ? colour : ''}
+      value={colourTo === null ? colour : ""}
       options={PROFILE_COLOURS}
       gradients={{
         options: PROFILE_GRADIENTS,
@@ -92,6 +92,6 @@ const ALetterStudio = ({
   </View>
 );
 
-ALetterStudio.displayName = 'ALetterStudio';
+ALetterStudio.displayName = "ALetterStudio";
 
 export { ALetterStudio };

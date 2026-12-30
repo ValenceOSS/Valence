@@ -1,10 +1,10 @@
-import { memo, useEffect, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import type { LyricLineProps } from './LyricLine.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { memo, useEffect, useState } from "react";
+import { Animated, StyleSheet, View } from "react-native";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import type { LyricLineProps } from "./LyricLine.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const SETTLES_MS = 420;
 
@@ -91,20 +91,20 @@ const LyricLineText = ({ text, distance, canSeek, onPress, onFocus, onLayout }: 
 
 const LyricLine = memo(LyricLineText);
 
-LyricLine.displayName = 'LyricLine';
+LyricLine.displayName = "LyricLine";
 
 const styles = StyleSheet.create({
-  line: { alignSelf: 'stretch' },
+  line: { alignSelf: "stretch" },
   words: {
     fontFamily: FONT_FAMILIES.sans,
-    color: '#ffffff',
+    color: "#ffffff",
     fontSize: 56,
     lineHeight: 70,
-    fontWeight: '800',
-    transformOrigin: 'left center',
+    fontWeight: "800",
+    transformOrigin: "left center",
     paddingVertical: tokens.space.sm,
   },
-  focused: { textDecorationLine: 'underline' },
+  focused: { textDecorationLine: "underline" },
 });
 
 export { LyricLine };

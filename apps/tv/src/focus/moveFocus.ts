@@ -1,9 +1,9 @@
-import { landingPlacesIn } from '@ValenceTv/focus/landingPlacesIn';
-import { nearestInDirection } from '@ValenceTv/focus/nearestInDirection';
-import { nextFocusOverrides } from '@ValenceTv/focus/nextFocusOverrides';
-import { rulesAround } from '@ValenceTv/focus/rulesAround';
-import type { Box } from '@ValenceTv/focus/Box';
-import type { Direction } from '@ValenceTv/focus/Direction';
+import { landingPlacesIn } from "@ValenceTv/focus/landingPlacesIn";
+import { nearestInDirection } from "@ValenceTv/focus/nearestInDirection";
+import { nextFocusOverrides } from "@ValenceTv/focus/nextFocusOverrides";
+import { rulesAround } from "@ValenceTv/focus/rulesAround";
+import type { Box } from "@ValenceTv/focus/Box";
+import type { Direction } from "@ValenceTv/focus/Direction";
 
 const CLEAR_OF_THE_BAR = 160;
 
@@ -90,10 +90,10 @@ const moveFocus = (direction: Direction, within: Document = document): boolean =
     return false;
   }
 
-  const landing = direction === 'up' || direction === 'down' ? throughGuides(from, next) : next;
+  const landing = direction === "up" || direction === "down" ? throughGuides(from, next) : next;
 
   landing.style.scrollMarginTop = `${CLEAR_OF_THE_BAR.toString()}px`;
-  landing.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' });
+  landing.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "auto" });
   landing.focus({ preventScroll: true });
 
   return true;

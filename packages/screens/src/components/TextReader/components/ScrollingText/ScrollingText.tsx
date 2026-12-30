@@ -1,16 +1,16 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { TEXT_FLOW } from '@ValenceScreens/components/TextReader/TEXT_FLOW';
-import { ScrollingPart } from './components/ScrollingPart/ScrollingPart';
-import type { ScrollingTextProps } from './ScrollingText.types';
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { TEXT_FLOW } from "@ValenceScreens/components/TextReader/TEXT_FLOW";
+import { ScrollingPart } from "./components/ScrollingPart/ScrollingPart";
+import type { ScrollingTextProps } from "./ScrollingText.types";
 
 const MOST_WIDTH = 760;
 
 const READ_LINE = 0.25;
 
-const AHEAD = '150%';
+const AHEAD = "150%";
 
 /**
  * A book as one long page, scrolled rather than turned: the part somebody is in, with the parts
@@ -84,14 +84,14 @@ const ScrollingText = ({
           return;
         }
 
-        const target = landing.kind === 'anchor' ? document.getElementById(landing.anchor) : null;
+        const target = landing.kind === "anchor" ? document.getElementById(landing.anchor) : null;
 
         element.scrollTop =
-          landing.kind === 'within'
+          landing.kind === "within"
             ? section.offsetTop + landing.within * section.offsetHeight
-            : landing.kind === 'end'
+            : landing.kind === "end"
               ? section.offsetTop + section.offsetHeight - element.clientHeight
-              : landing.kind === 'anchor' && target !== null
+              : landing.kind === "anchor" && target !== null
                 ? target.getBoundingClientRect().top -
                   element.getBoundingClientRect().top +
                   element.scrollTop
@@ -171,7 +171,7 @@ const ScrollingText = ({
       }
 
       const line = element.scrollTop + element.clientHeight * READ_LINE;
-      const sections = [...element.querySelectorAll<HTMLElement>('[data-part]')];
+      const sections = [...element.querySelectorAll<HTMLElement>("[data-part]")];
       const reading =
         sections.find((one) => one.offsetTop + one.offsetHeight > line) ?? sections.at(-1);
 
@@ -181,7 +181,7 @@ const ScrollingText = ({
         const withinEnd = (element.scrollTop + element.clientHeight - reading.offsetTop) / height;
 
         tell.current(
-          Number(reading.dataset['part']),
+          Number(reading.dataset["part"]),
           Math.min(Math.max(within, 0), 1),
           Math.min(Math.max(withinEnd, 0), 1),
         );
@@ -197,12 +197,12 @@ const ScrollingText = ({
       data-reading-scroller
       onScroll={onScroll}
       className={cn(
-        'h-full w-full overflow-y-auto overscroll-contain transition-opacity duration-150',
-        hasLanded ? 'opacity-100' : 'opacity-0',
+        "h-full w-full overflow-y-auto overscroll-contain transition-opacity duration-150",
+        hasLanded ? "opacity-100" : "opacity-0",
       )}
     >
       <div
-        className={cn('mx-auto min-h-full', pageClassName)}
+        className={cn("mx-auto min-h-full", pageClassName)}
         style={{ maxWidth: MOST_WIDTH, paddingInline: inset, paddingBlock: inset }}
       >
         <div ref={top} aria-hidden className="h-px" />
@@ -223,6 +223,6 @@ const ScrollingText = ({
   );
 };
 
-ScrollingText.displayName = 'ScrollingText';
+ScrollingText.displayName = "ScrollingText";
 
 export { ScrollingText };

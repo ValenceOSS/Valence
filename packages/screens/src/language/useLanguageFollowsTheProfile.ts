@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { fetchLanguagesInUse } from '@ValenceClient/language/fetchLanguagesInUse';
-import { languageToSpeak } from '@ValenceClient/language/languageToSpeak';
-import { thisDevicesLanguages } from '@ValenceClient/language/thisDevicesLanguages';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
+import { useEffect, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { fetchLanguagesInUse } from "@ValenceClient/language/fetchLanguagesInUse";
+import { languageToSpeak } from "@ValenceClient/language/languageToSpeak";
+import { thisDevicesLanguages } from "@ValenceClient/language/thisDevicesLanguages";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 
 /**
  * Starts the app again by reloading the page it is drawn in.

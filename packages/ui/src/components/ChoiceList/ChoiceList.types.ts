@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type Choice = {
   id: string;
@@ -15,7 +15,7 @@ type ChoiceListProps = {
   choices: readonly Choice[];
   value: string | null;
   onChoose: (id: string) => void;
-  look?: 'rows' | 'tiles';
+  look?: "rows" | "tiles";
   className?: string;
 };
 

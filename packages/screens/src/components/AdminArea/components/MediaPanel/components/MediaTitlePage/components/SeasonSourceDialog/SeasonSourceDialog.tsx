@@ -1,34 +1,34 @@
-import { useEffect, useState } from 'react';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect, useState } from "react";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   ArrowUTurnLeft as ArrowUTurnLeftIcon,
   Search as SearchIcon,
-} from '@keyline-icons/react/fill';
-import { ChevronLeft as ChevronLeftIcon } from '@keyline-icons/react';
-import { chooseSeasonSource } from '@ValenceClient/admin/chooseSeasonSource';
-import { fetchTitleCandidates } from '@ValenceClient/admin/fetchTitleCandidates';
-import { scoreOfMatch } from '@ValenceClient/admin/scoreOfMatch';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { CatalogueMatchList } from '@ValenceScreens/components/AdminArea/components/CatalogueMatchList/CatalogueMatchList';
-import { nameOfCatalogueShow } from '@ValenceScreens/admin/nameOfCatalogueShow';
-import type { CatalogueMatch } from '@ValenceClient/admin/fetchAdmin';
-import type { ChooseSeasonSource } from '@ValenceContracts/schemas/SeasonSource';
-import type { TitleCandidates } from '@ValenceContracts/schemas/TitleList';
-import type { SeasonSourceDialogProps } from './SeasonSourceDialog.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { ChevronLeft as ChevronLeftIcon } from "@keyline-icons/react";
+import { chooseSeasonSource } from "@ValenceClient/admin/chooseSeasonSource";
+import { fetchTitleCandidates } from "@ValenceClient/admin/fetchTitleCandidates";
+import { scoreOfMatch } from "@ValenceClient/admin/scoreOfMatch";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { CatalogueMatchList } from "@ValenceScreens/components/AdminArea/components/CatalogueMatchList/CatalogueMatchList";
+import { nameOfCatalogueShow } from "@ValenceScreens/admin/nameOfCatalogueShow";
+import type { CatalogueMatch } from "@ValenceClient/admin/fetchAdmin";
+import type { ChooseSeasonSource } from "@ValenceContracts/schemas/SeasonSource";
+import type { TitleCandidates } from "@ValenceContracts/schemas/TitleList";
+import type { SeasonSourceDialogProps } from "./SeasonSourceDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says a season's episodes come from a season of another show in the catalogue, for a season the
@@ -67,7 +67,7 @@ const SeasonSourceDialog = ({
   const [isBusy, setIsBusy] = useState(false);
   const seasons = useQuery(adminQueries.catalogueSeasons(mediaId, chosen?.externalId ?? null));
   const offered =
-    found === null || 'problem' in found
+    found === null || "problem" in found
       ? []
       : found.matches.filter((match) => match.externalId !== ownExternalId);
 
@@ -79,9 +79,9 @@ const SeasonSourceDialog = ({
   const look = async (asked: string) => {
     setIsSearching(true);
 
-    const answer = await fetchTitleCandidates(asked, 'tv');
+    const answer = await fetchTitleCandidates(asked, "tv");
 
-    setFound('problem' in answer ? answer : { ...answer, query: asked, page: 1 });
+    setFound("problem" in answer ? answer : { ...answer, query: asked, page: 1 });
     setIsSearching(false);
   };
 
@@ -89,17 +89,17 @@ const SeasonSourceDialog = ({
    * Lists the next page of what the last search found.
    */
   const lookFurther = async () => {
-    if (found === null || 'problem' in found) {
+    if (found === null || "problem" in found) {
       return;
     }
 
     setIsShowingMore(true);
 
-    const answer = await fetchTitleCandidates(found.query, 'tv', found.page + 1);
+    const answer = await fetchTitleCandidates(found.query, "tv", found.page + 1);
 
     setIsShowingMore(false);
 
-    if ('problem' in answer) {
+    if ("problem" in answer) {
       failed(answer.problem);
 
       return;
@@ -114,7 +114,7 @@ const SeasonSourceDialog = ({
   };
 
   useEffect(() => {
-    if (isOpen && showName.trim() !== '') {
+    if (isOpen && showName.trim() !== "") {
       void look(showName);
     }
   }, [isOpen, showName]);
@@ -137,28 +137,28 @@ const SeasonSourceDialog = ({
    *
    * @param source - The show and its season, or nothing for the show's own.
    */
-  const send = async (source: ChooseSeasonSource['source']) => {
+  const send = async (source: ChooseSeasonSource["source"]) => {
     setIsBusy(true);
 
     const answer = await chooseSeasonSource(mediaId, source);
 
     setIsBusy(false);
 
-    if (answer.kind === 'refused') {
+    if (answer.kind === "refused") {
       failed(answer.reason);
 
       return;
     }
 
     void cache.invalidateQueries({ queryKey: adminQueries.seasonSource(mediaId).queryKey });
-    worked(t('screens.adminArea.seasonSourceDialog.readingTheSeasonAgain'));
+    worked(t("screens.adminArea.seasonSourceDialog.readingTheSeasonAgain"));
     onChanged(answer.jobId);
     onClose();
   };
 
   return (
     <Dialog
-      label={t('screens.adminArea.seasonSourceDialog.fixSeasonMatch')}
+      label={t("screens.adminArea.seasonSourceDialog.fixSeasonMatch")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -166,8 +166,8 @@ const SeasonSourceDialog = ({
         }
       }}
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
-        <DialogTitle>{t('screens.adminArea.seasonSourceDialog.fixSeasonMatch')}</DialogTitle>
+      <DialogHeader compact close closeLabel={t("common.close")}>
+        <DialogTitle>{t("screens.adminArea.seasonSourceDialog.fixSeasonMatch")}</DialogTitle>
       </DialogHeader>
       <DialogContent>
         <div className="flex flex-col gap-4">
@@ -175,8 +175,8 @@ const SeasonSourceDialog = ({
             <>
               <p className="font-body text-sm text-muted">
                 {current === null
-                  ? t('screens.adminArea.seasonSourceDialog.takesThisSeasonsEpisodes')
-                  : t('screens.adminArea.seasonSourceDialog.thisSeasonsEpisodesComeFrom', {
+                  ? t("screens.adminArea.seasonSourceDialog.takesThisSeasonsEpisodes")
+                  : t("screens.adminArea.seasonSourceDialog.thisSeasonsEpisodesComeFrom", {
                       show: nameOfCatalogueShow(current),
                       season: current.externalSeason.toString(),
                     })}
@@ -185,7 +185,7 @@ const SeasonSourceDialog = ({
                 onSubmit={(event) => {
                   event.preventDefault();
 
-                  if (query.trim() !== '') {
+                  if (query.trim() !== "") {
                     void look(query);
                   }
                 }}
@@ -194,7 +194,7 @@ const SeasonSourceDialog = ({
                   <Input
                     icon={SearchIcon}
                     type="search"
-                    aria-label={t('screens.adminArea.matchPicker.searchForASeries')}
+                    aria-label={t("screens.adminArea.matchPicker.searchForASeries")}
                     value={query}
                     onValueChange={setQuery}
                     autoFocus
@@ -204,22 +204,22 @@ const SeasonSourceDialog = ({
                     type="submit"
                     variant="secondary"
                     icon={SearchIcon}
-                    disabled={query.trim() === ''}
+                    disabled={query.trim() === ""}
                     loading={isSearching}
                   >
-                    {t('common.search')}
+                    {t("common.search")}
                   </Button>
                 </div>
               </form>
               {isSearching ? (
-                <Spinner size="sm" label={t('common.askingTheCatalogue')} />
-              ) : found === null ? null : 'problem' in found ? (
+                <Spinner size="sm" label={t("common.askingTheCatalogue")} />
+              ) : found === null ? null : "problem" in found ? (
                 <p role="alert" className="font-body text-sm text-muted">
                   {found.problem}
                 </p>
               ) : offered.length === 0 && !found.hasMore ? (
                 <p className="font-body text-sm text-muted">
-                  {t('screens.adminArea.fixMatchDialog.nothingCameBackForQuery', {
+                  {t("screens.adminArea.fixMatchDialog.nothingCameBackForQuery", {
                     query: found.query,
                   })}
                 </p>
@@ -243,7 +243,7 @@ const SeasonSourceDialog = ({
                           void lookFurther();
                         }}
                       >
-                        {t('common.showMore')}
+                        {t("common.showMore")}
                       </Button>
                     </div>
                   ) : null}
@@ -251,12 +251,12 @@ const SeasonSourceDialog = ({
               )}
             </>
           ) : seasons.isPending ? (
-            <Spinner center="area" size="sm" label={t('common.askingTheCatalogue')} />
+            <Spinner center="area" size="sm" label={t("common.askingTheCatalogue")} />
           ) : seasons.isError ? (
             <ErrorState
-              tryAgainLabel={t('common.tryAgain')}
+              tryAgainLabel={t("common.tryAgain")}
               size="compact"
-              title={t('error.common.theCatalogueDoesNotKnowThat')}
+              title={t("error.common.theCatalogueDoesNotKnowThat")}
               {...(seasons.error.message ? { detail: seasons.error.message } : {})}
               onTryAgain={() => {
                 void seasons.refetch();
@@ -265,13 +265,13 @@ const SeasonSourceDialog = ({
             />
           ) : seasons.data.seasons.length === 0 ? (
             <p className="font-body text-sm text-muted">
-              {t('screens.adminArea.seasonSourceDialog.thatShowHasNoSeasons', {
+              {t("screens.adminArea.seasonSourceDialog.thatShowHasNoSeasons", {
                 show: nameOfCatalogueShow(chosen),
               })}
             </p>
           ) : (
             <RadioGroup
-              label={t('screens.adminArea.seasonSourceDialog.seasonOfShow', {
+              label={t("screens.adminArea.seasonSourceDialog.seasonOfShow", {
                 show: nameOfCatalogueShow(chosen),
               })}
               look="rows"
@@ -286,9 +286,9 @@ const SeasonSourceDialog = ({
                   value={one.seasonNumber.toString()}
                   label={
                     one.name ??
-                    t('common.seasonSeasonNumber', { seasonNumber: one.seasonNumber.toString() })
+                    t("common.seasonSeasonNumber", { seasonNumber: one.seasonNumber.toString() })
                   }
-                  description={t('common.count.episodes', { count: one.episodeCount })}
+                  description={t("common.count.episodes", { count: one.episodeCount })}
                   {...(one.airDate === null ? {} : { aside: one.airDate.slice(0, 4) })}
                 />
               ))}
@@ -307,7 +307,7 @@ const SeasonSourceDialog = ({
               }}
               icon={ChevronLeftIcon}
             >
-              {t('common.back')}
+              {t("common.back")}
             </Button>
           ) : current === null ? undefined : (
             <Button
@@ -319,16 +319,16 @@ const SeasonSourceDialog = ({
               }}
               icon={ArrowUTurnLeftIcon}
             >
-              {t('screens.adminArea.seasonSourceDialog.useTheShowsOwnSeason')}
+              {t("screens.adminArea.seasonSourceDialog.useTheShowsOwnSeason")}
             </Button>
           )
         }
-        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={
           chosen === null
             ? undefined
             : {
-                label: t('screens.adminArea.fixMatchDialog.apply'),
+                label: t("screens.adminArea.fixMatchDialog.apply"),
                 disabled: season === null,
                 loading: isBusy,
                 onChoose: () => {
@@ -343,6 +343,6 @@ const SeasonSourceDialog = ({
   );
 };
 
-SeasonSourceDialog.displayName = 'SeasonSourceDialog';
+SeasonSourceDialog.displayName = "SeasonSourceDialog";
 
 export { SeasonSourceDialog };

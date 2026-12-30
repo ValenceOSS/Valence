@@ -1,6 +1,6 @@
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { MusicTopBarProps } from './MusicTopBar.types';
+import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { MusicTopBarProps } from "./MusicTopBar.types";
 
 /**
  * The bar across the top of a page of the music section that holds what finds, narrows and orders
@@ -13,7 +13,7 @@ import type { MusicTopBarProps } from './MusicTopBar.types';
 const MusicTopBar = ({ children, end, count }: MusicTopBarProps) => (
   <header
     className={cn(
-      'sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-line bg-panel/85 py-3 backdrop-blur-xl',
+      "sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-line bg-panel/85 py-3 backdrop-blur-xl",
       MUSIC_LANES.tracks,
     )}
   >
@@ -29,6 +29,6 @@ const MusicTopBar = ({ children, end, count }: MusicTopBarProps) => (
   </header>
 );
 
-MusicTopBar.displayName = 'MusicTopBar';
+MusicTopBar.displayName = "MusicTopBar";
 
 export { MusicTopBar };

@@ -1,6 +1,6 @@
-import { readEveryItemAsItComes } from '@ValenceClient/library/readEveryItemAsItComes';
-import type { ListItemsOptions } from '@ValenceClient/library/fetchLibrary';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { readEveryItemAsItComes } from "@ValenceClient/library/readEveryItemAsItComes";
+import type { ListItemsOptions } from "@ValenceClient/library/fetchLibrary";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Reads everything in some libraries that matches a question, however many that is, ordered across
@@ -13,7 +13,7 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  */
 const readEveryItem = async (
   libraryIds: readonly string[],
-  options: Omit<ListItemsOptions, 'limit' | 'offset'> = {},
+  options: Omit<ListItemsOptions, "limit" | "offset"> = {},
 ): Promise<MediaSummary[]> => {
   const every: MediaSummary[] = [];
 

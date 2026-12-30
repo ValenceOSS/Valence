@@ -1,32 +1,32 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { BEING_CHECKED } from '@ValenceRequests/mediaRequests/BEING_CHECKED';
-import { rename, unlink } from 'node:fs/promises';
-import { dirname, extname } from 'node:path';
-import { TEXT_SUBTITLE_EXTENSIONS } from '@ValenceContracts/constants/TEXT_SUBTITLE_EXTENSIONS';
-import { VIDEO_FILE_EXTENSIONS } from '@ValenceContracts/constants/VIDEO_FILE_EXTENSIONS';
-import { findDownloadedFiles } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
-import { libraryFileOf } from '@ValenceRequests/mediaRequests/libraryFileOf';
-import { placeFile } from '@ValenceRequests/mediaRequests/placeFile';
-import { qualityTagOf } from '@ValenceRequests/mediaRequests/qualityTagOf';
-import { qualityFromProbe } from '@ValenceRequests/media/qualityFromProbe';
-import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
-import { episodesOfVideo } from '@ValenceRequests/mediaRequests/episodesOfVideo';
-import type { DownloadedFile } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
-import type { ProbeClient } from '@ValenceRequests/media/createProbeClient';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { BEING_CHECKED } from "@ValenceRequests/mediaRequests/BEING_CHECKED";
+import { rename, unlink } from "node:fs/promises";
+import { dirname, extname } from "node:path";
+import { TEXT_SUBTITLE_EXTENSIONS } from "@ValenceContracts/constants/TEXT_SUBTITLE_EXTENSIONS";
+import { VIDEO_FILE_EXTENSIONS } from "@ValenceContracts/constants/VIDEO_FILE_EXTENSIONS";
+import { findDownloadedFiles } from "@ValenceRequests/mediaRequests/findDownloadedFiles";
+import { libraryFileOf } from "@ValenceRequests/mediaRequests/libraryFileOf";
+import { placeFile } from "@ValenceRequests/mediaRequests/placeFile";
+import { qualityTagOf } from "@ValenceRequests/mediaRequests/qualityTagOf";
+import { qualityFromProbe } from "@ValenceRequests/media/qualityFromProbe";
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
+import { episodesOfVideo } from "@ValenceRequests/mediaRequests/episodesOfVideo";
+import type { DownloadedFile } from "@ValenceRequests/mediaRequests/findDownloadedFiles";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { ParsedRelease } from "@ValenceContracts/schemas/ParsedRelease";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
+import type { ProbeClient } from "@ValenceRequests/media/createProbeClient";
 
 type Fileable = Pick<
   RequestItemRecord,
-  | 'id'
-  | 'season'
-  | 'episode'
-  | 'title'
-  | 'airDate'
-  | 'filePath'
-  | 'releaseTitle'
-  | 'versionProfileId'
+  | "id"
+  | "season"
+  | "episode"
+  | "title"
+  | "airDate"
+  | "filePath"
+  | "releaseTitle"
+  | "versionProfileId"
 >;
 
 type Filed = {
@@ -116,7 +116,7 @@ const videoFor = (
   item: Fileable,
   videos: readonly DownloadedFile[],
   isOnlyItem: boolean,
-  request: Pick<MediaRequestRecord, 'title' | 'aliases' | 'anime' | 'numberingByGroup'>,
+  request: Pick<MediaRequestRecord, "title" | "aliases" | "anime" | "numberingByGroup">,
   items: readonly Fileable[],
 ): DownloadedFile | null => {
   if (item.season === null || item.episode === null || (isOnlyItem && videos.length === 1)) {
@@ -154,9 +154,9 @@ const videoFor = (
 const fileDownload = async (
   request: Pick<
     MediaRequestRecord,
-    'libraryPath' | 'libraryFolder' | 'seasonFolders' | 'title' | 'year'
+    "libraryPath" | "libraryFolder" | "seasonFolders" | "title" | "year"
   > &
-    Partial<Pick<MediaRequestRecord, 'aliases' | 'anime' | 'numberingByGroup'>>,
+    Partial<Pick<MediaRequestRecord, "aliases" | "anime" | "numberingByGroup">>,
   items: readonly Fileable[],
   contentPath: string,
   isKeepingSource: boolean,

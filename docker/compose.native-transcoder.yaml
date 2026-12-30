@@ -21,7 +21,7 @@
 services:
   valence:
     environment:
-      VALENCE_EXTERNAL_TRANSCODER: '1'
+      VALENCE_EXTERNAL_TRANSCODER: "1"
       TRANSCODER_URL: http://host.docker.internal:${TRANSCODER_PORT:-8422}
       TRANSCODER_SECRET: ${TRANSCODER_SECRET:-}
     # The transcoder brought the GPU; the server does not need it. A device that does not exist on

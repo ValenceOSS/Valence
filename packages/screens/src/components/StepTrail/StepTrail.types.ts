@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
-import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
+import type { ReactNode } from "react";
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
 
-type StepTrailMarkKind = 'done' | 'current' | 'failed' | 'waiting' | 'locked';
+type StepTrailMarkKind = "done" | "current" | "failed" | "waiting" | "locked";
 
-type StepTrailLineMark = 'quiet' | 'current' | 'failed';
+type StepTrailLineMark = "quiet" | "current" | "failed";
 
-type StepTrailStateTone = 'accent' | 'warning' | 'danger';
+type StepTrailStateTone = "accent" | "warning" | "danger";
 
 type StepTrailLine = {
   id: string;
@@ -14,9 +14,9 @@ type StepTrailLine = {
 };
 
 type StepTrailAside =
-  | { kind: 'note'; text: string }
-  | { kind: 'state'; text: string; tone: StepTrailStateTone }
-  | { kind: 'badge'; text: string; tone: BadgeTone };
+  | { kind: "note"; text: string }
+  | { kind: "state"; text: string; tone: StepTrailStateTone }
+  | { kind: "badge"; text: string; tone: BadgeTone };
 
 type StepTrailStep = {
   id: string;

@@ -6,16 +6,16 @@ import {
   markPasteRule,
   mergeAttributes,
   type AnyExtension,
-} from '@tiptap/core';
-import { Plugin } from '@tiptap/pm/state';
-import { StarterKit } from '@tiptap/starter-kit';
-import { isWebAddress } from '@ValenceCore/functions/isWebAddress';
-import { fromEditorDocument } from './fromEditorDocument';
+} from "@tiptap/core";
+import { Plugin } from "@tiptap/pm/state";
+import { StarterKit } from "@tiptap/starter-kit";
+import { isWebAddress } from "@ValenceCore/functions/isWebAddress";
+import { fromEditorDocument } from "./fromEditorDocument";
 
 const TYPED_ELSEWHERE: readonly { name: string; pair: string; mark: string; before: string }[] = [
-  { name: 'italic', pair: String.raw`\*`, mark: '*', before: '*' },
-  { name: 'italic', pair: '_', mark: '_', before: String.raw`\p{L}\p{N}_` },
-  { name: 'strike', pair: '~~', mark: '~', before: '~' },
+  { name: "italic", pair: String.raw`\*`, mark: "*", before: "*" },
+  { name: "italic", pair: "_", mark: "_", before: String.raw`\p{L}\p{N}_` },
+  { name: "strike", pair: "~~", mark: "~", before: "~" },
 ];
 
 /**
@@ -59,7 +59,7 @@ const paired = (
       tag,
       className === null
         ? HTMLAttributes
-        : mergeAttributes(HTMLAttributes, { [`data-${name}`]: '', class: className }),
+        : mergeAttributes(HTMLAttributes, { [`data-${name}`]: "", class: className }),
       0,
     ],
     addKeyboardShortcuts() {
@@ -68,29 +68,29 @@ const paired = (
         : { [`Mod-${shortcut}`]: () => this.editor.commands.toggleMark(this.name) };
     },
     addInputRules() {
-      return [markInputRule({ find: new RegExp(`${words}$`, 'u'), type: this.type })];
+      return [markInputRule({ find: new RegExp(`${words}$`, "u"), type: this.type })];
     },
     addPasteRules() {
-      return [markPasteRule({ find: new RegExp(words, 'gu'), type: this.type })];
+      return [markPasteRule({ find: new RegExp(words, "gu"), type: this.type })];
     },
   });
 };
 
 const code = Mark.create({
-  name: 'code',
+  name: "code",
   code: true,
-  excludes: '',
-  parseHTML: () => [{ tag: 'code' }],
+  excludes: "",
+  parseHTML: () => [{ tag: "code" }],
   renderHTML: ({ HTMLAttributes }) => [
-    'code',
+    "code",
     mergeAttributes(HTMLAttributes, {
       class:
-        'rounded-[5px] bg-wash-hover px-[5px] py-px [font:500_0.86em_var(--font-mono,ui-monospace,monospace)]',
+        "rounded-[5px] bg-wash-hover px-[5px] py-px [font:500_0.86em_var(--font-mono,ui-monospace,monospace)]",
     }),
     0,
   ],
   addKeyboardShortcuts() {
-    return { 'Mod-e': () => this.editor.commands.toggleMark(this.name) };
+    return { "Mod-e": () => this.editor.commands.toggleMark(this.name) };
   },
   addInputRules() {
     return [markInputRule({ find: /(?<!`)`([^`]+)`$/u, type: this.type })];
@@ -101,11 +101,11 @@ const code = Mark.create({
 });
 
 const listItem = Node.create({
-  name: 'listItem',
-  content: 'paragraph',
+  name: "listItem",
+  content: "paragraph",
   defining: true,
-  parseHTML: () => [{ tag: 'li' }],
-  renderHTML: ({ HTMLAttributes }) => ['li', HTMLAttributes, 0],
+  parseHTML: () => [{ tag: "li" }],
+  renderHTML: ({ HTMLAttributes }) => ["li", HTMLAttributes, 0],
   addKeyboardShortcuts() {
     return { Enter: () => this.editor.commands.splitListItem(this.name) };
   },
@@ -141,37 +141,37 @@ const messageExtensions = (limit: number): AnyExtension[] => [
       autolink: true,
       linkOnPaste: true,
       markdownLinks: true,
-      defaultProtocol: 'https',
+      defaultProtocol: "https",
       isAllowedUri: (url) => isWebAddress(url),
       shouldAutoLink: (url) => isWebAddress(url),
       HTMLAttributes: {
-        class: 'text-accent underline underline-offset-2',
+        class: "text-accent underline underline-offset-2",
         rel: null,
         target: null,
       },
     },
   }),
-  paired('bold', String.raw`\*\*`, '*', 'strong', 'b', null),
-  paired('underline', '__', '_', 'u', 'u', null),
+  paired("bold", String.raw`\*\*`, "*", "strong", "b", null),
+  paired("underline", "__", "_", "u", "u", null),
   paired(
-    'spoiler',
+    "spoiler",
     String.raw`\|\|`,
-    '|',
-    'span',
+    "|",
+    "span",
     null,
-    'rounded-[4px] bg-[color-mix(in_srgb,var(--color-text)_22%,transparent)] px-[3px] py-0 transition-[background-color] duration-200 ease-[ease]',
+    "rounded-[4px] bg-[color-mix(in_srgb,var(--color-text)_22%,transparent)] px-[3px] py-0 transition-[background-color] duration-200 ease-[ease]",
   ),
   code,
   listItem,
   Extension.create({
-    name: 'typedMarks',
+    name: "typedMarks",
     addInputRules() {
       return TYPED_ELSEWHERE.flatMap(({ name, pair, mark, before }) => {
         const type = this.editor.schema.marks[name];
 
         return type === undefined
           ? []
-          : [markInputRule({ find: new RegExp(`${wrapped(pair, mark, before)}$`, 'u'), type })];
+          : [markInputRule({ find: new RegExp(`${wrapped(pair, mark, before)}$`, "u"), type })];
       });
     },
     addPasteRules() {
@@ -180,12 +180,12 @@ const messageExtensions = (limit: number): AnyExtension[] => [
 
         return type === undefined
           ? []
-          : [markPasteRule({ find: new RegExp(wrapped(pair, mark, before), 'gu'), type })];
+          : [markPasteRule({ find: new RegExp(wrapped(pair, mark, before), "gu"), type })];
       });
     },
   }),
   Extension.create({
-    name: 'messageLimit',
+    name: "messageLimit",
     addProseMirrorPlugins: () => [
       new Plugin({
         filterTransaction: (transaction, state) => {

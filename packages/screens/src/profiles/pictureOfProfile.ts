@@ -1,5 +1,5 @@
-import { profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
-import type { Avatar } from '@ValenceContracts/schemas/ViewerProfile';
+import { profileAvatarUrl } from "@ValenceContracts/schemas/ViewerProfile";
+import type { Avatar } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**
  * Where a profile's picture is, or nothing where its face is only its initial or it is not one of
@@ -20,7 +20,7 @@ const pictureOfProfile = (
 ): string | null =>
   profile?.updatedAt === undefined ||
   profile.avatar === undefined ||
-  profile.avatar.kind === 'initial'
+  profile.avatar.kind === "initial"
     ? null
     : profileAvatarUrl({
         id: profile.id,

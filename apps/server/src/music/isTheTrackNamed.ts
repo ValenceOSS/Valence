@@ -1,8 +1,8 @@
-import { and } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { mediaItem, musicArtist } from '#dialect/Schema';
-import { containsInsensitively } from '@ValenceDatabase/containsInsensitively';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
+import { and } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { mediaItem, musicArtist } from "#dialect/Schema";
+import { containsInsensitively } from "@ValenceDatabase/containsInsensitively";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
 
 const QUOTES = /['‘’`´"“”]/g;
 
@@ -13,7 +13,7 @@ const QUOTES = /['‘’`´"“”]/g;
  * @param name - The name.
  * @returns The pattern.
  */
-const patternOf = (name: string): string => likeLiterally(name).replace(QUOTES, '_');
+const patternOf = (name: string): string => likeLiterally(name).replace(QUOTES, "_");
 
 /**
  * A condition that holds for a song with this title, credited to this artist, whatever the case of

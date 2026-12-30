@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { useTheScreen } from '@ValenceTv/platform/useTheScreen';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { DotField } from '@ValenceTv/components/DotField/DotField';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { glowOf } from '@ValenceNative/pictures/glowOf';
-import { HOUSE_BLOOMS } from '@ValenceNative/pictures/HOUSE_BLOOMS';
-import type { GlowLayer, WayInBackdropProps } from './WayInBackdrop.types';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Animated, Easing, StyleSheet, View } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { DotField } from "@ValenceTv/components/DotField/DotField";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { glowOf } from "@ValenceNative/pictures/glowOf";
+import { HOUSE_BLOOMS } from "@ValenceNative/pictures/HOUSE_BLOOMS";
+import type { GlowLayer, WayInBackdropProps } from "./WayInBackdrop.types";
 
 const CHANGES_OVER_MS = 1200;
 
@@ -156,10 +156,10 @@ const WayInBackdrop = ({ tint = null }: WayInBackdropProps) => {
   );
 };
 
-WayInBackdrop.displayName = 'WayInBackdrop';
+WayInBackdrop.displayName = "WayInBackdrop";
 
 const styles = StyleSheet.create({
-  surface: { backgroundColor: tokens.colours.canvas, overflow: 'hidden' },
+  surface: { backgroundColor: tokens.colours.canvas, overflow: "hidden" },
 });
 
 export { WayInBackdrop };

@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { TitleLogoProps } from './TitleLogo.types';
+import { useEffect, useState } from "react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { TitleLogoProps } from "./TitleLogo.types";
 
 /**
  * A title as its designer lettered it, drawn over artwork exactly as the catalogue gives it, as the
@@ -29,8 +29,8 @@ const TitleLogo = ({ src, alt, className, onError }: TitleLogoProps) => {
       alt={alt}
       className={cn(
         className,
-        'transition-opacity duration-[var(--duration-base)] ease-[var(--ease-out)]',
-        isLoaded ? 'opacity-100' : 'opacity-0',
+        "transition-opacity duration-[var(--duration-base)] ease-[var(--ease-out)]",
+        isLoaded ? "opacity-100" : "opacity-0",
       )}
       onLoad={() => {
         setIsLoaded(true);
@@ -40,6 +40,6 @@ const TitleLogo = ({ src, alt, className, onError }: TitleLogoProps) => {
   );
 };
 
-TitleLogo.displayName = 'TitleLogo';
+TitleLogo.displayName = "TitleLogo";
 
 export { TitleLogo };

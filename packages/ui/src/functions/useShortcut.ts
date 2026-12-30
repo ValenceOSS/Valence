@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
 /**
  * Whether a key was pressed while somebody was typing, when a one-letter shortcut must not fire.
@@ -8,7 +8,7 @@ import { useEffect, useRef } from 'react';
  */
 const isTyping = (target: EventTarget | null): boolean =>
   target instanceof HTMLElement &&
-  (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
+  (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 
 /**
  * Presses something from the keyboard: a single key, with no modifier held, while the page has it
@@ -44,10 +44,10 @@ const useShortcut = (key: string, onPress: (() => void) | undefined): void => {
       }
     };
 
-    window.addEventListener('keydown', pressed);
+    window.addEventListener("keydown", pressed);
 
     return () => {
-      window.removeEventListener('keydown', pressed);
+      window.removeEventListener("keydown", pressed);
     };
   }, [key]);
 };

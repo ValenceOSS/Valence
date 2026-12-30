@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { eq } from 'drizzle-orm';
-import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
-import { account, accountSetupLink, user } from '#dialect/Schema';
-import { createDatabaseSetupLinkService } from './createDatabaseSetupLinkService';
-import { hashSetupToken } from './hashSetupToken';
+import { describe, expect, it } from "vitest";
+import { eq } from "drizzle-orm";
+import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { account, accountSetupLink, user } from "#dialect/Schema";
+import { createDatabaseSetupLinkService } from "./createDatabaseSetupLinkService";
+import { hashSetupToken } from "./hashSetupToken";
 
 const STARTING_POSTGRES_MS = 60_000;
 
@@ -22,13 +22,13 @@ const aService = async () => {
   const clock = { at: START };
 
   await db.insert(user).values([
-    { id: 'ada', name: 'Ada Lovelace', email: 'ada@no-email.invalid', username: 'ada' },
-    { id: 'sam', name: 'Sam', email: 'sam@example.com', username: 'sam', displayUsername: 'Sam' },
+    { id: "ada", name: "Ada Lovelace", email: "ada@no-email.invalid", username: "ada" },
+    { id: "sam", name: "Sam", email: "sam@example.com", username: "sam", displayUsername: "Sam" },
   ]);
 
   const links = createDatabaseSetupLinkService({
     db,
-    address: 'http://valence.local:8420/',
+    address: "http://valence.local:8420/",
     now: () => {
       clock.at += 1;
 
@@ -39,16 +39,16 @@ const aService = async () => {
   return { links, db, clock };
 };
 
-describe('createDatabaseSetupLinkService', () => {
+describe("createDatabaseSetupLinkService", () => {
   it(
-    'hands out a link on the given origin and keeps only a hash of its token',
+    "hands out a link on the given origin and keeps only a hash of its token",
     async () => {
       const { links, db } = await aService();
 
-      const issued = await links.issue('ada', {
+      const issued = await links.issue("ada", {
         lifetimeDays: 7,
-        by: 'sam',
-        origin: 'https://watch.example',
+        by: "sam",
+        origin: "https://watch.example",
       });
       const rows = await db.select().from(accountSetupLink);
 
@@ -63,11 +63,11 @@ describe('createDatabaseSetupLinkService', () => {
   );
 
   it(
-    'falls back on the server’s own address',
+    "falls back on the server’s own address",
     async () => {
       const { links } = await aService();
 
-      const issued = await links.issue('ada', { lifetimeDays: 1, by: null });
+      const issued = await links.issue("ada", { lifetimeDays: 1, by: null });
 
       expect(issued.url).toBe(`http://valence.local:8420/welcome/${issued.token}`);
     },
@@ -75,89 +75,89 @@ describe('createDatabaseSetupLinkService', () => {
   );
 
   it(
-    'still counts an account as awaiting its first use after its link is revoked, until one is used',
+    "still counts an account as awaiting its first use after its link is revoked, until one is used",
     async () => {
       const { links } = await aService();
 
-      await expect(links.isAwaitingFirstUse('ada')).resolves.toBe(false);
+      await expect(links.isAwaitingFirstUse("ada")).resolves.toBe(false);
 
-      const issued = await links.issue('ada', { lifetimeDays: 1, by: null });
+      const issued = await links.issue("ada", { lifetimeDays: 1, by: null });
 
-      await links.revoke('ada');
+      await links.revoke("ada");
 
-      await expect(links.stateOf('ada')).resolves.toBe('none');
-      await expect(links.isAwaitingFirstUse('ada')).resolves.toBe(true);
+      await expect(links.stateOf("ada")).resolves.toBe("none");
+      await expect(links.isAwaitingFirstUse("ada")).resolves.toBe(true);
 
-      const again = await links.issue('ada', { lifetimeDays: 1, by: null });
+      const again = await links.issue("ada", { lifetimeDays: 1, by: null });
 
       await links.redeem(again.token, {});
 
       expect(issued.token).not.toBe(again.token);
-      await expect(links.isAwaitingFirstUse('ada')).resolves.toBe(false);
+      await expect(links.isAwaitingFirstUse("ada")).resolves.toBe(false);
     },
     STARTING_POSTGRES_MS,
   );
 
   it(
-    'says an account is waiting, then expired once its link runs out',
+    "says an account is waiting, then expired once its link runs out",
     async () => {
       const { links, clock } = await aService();
 
-      await expect(links.stateOf('ada')).resolves.toBe('none');
+      await expect(links.stateOf("ada")).resolves.toBe("none");
 
-      await links.issue('ada', { lifetimeDays: 1, by: null });
+      await links.issue("ada", { lifetimeDays: 1, by: null });
 
-      await expect(links.stateOf('ada')).resolves.toBe('waiting');
+      await expect(links.stateOf("ada")).resolves.toBe("waiting");
 
       clock.at += 2 * DAY;
 
-      await expect(links.stateOf('ada')).resolves.toBe('expired');
+      await expect(links.stateOf("ada")).resolves.toBe("expired");
     },
     STARTING_POSTGRES_MS,
   );
 
   it(
-    'stops the earlier link working when a new one is made',
+    "stops the earlier link working when a new one is made",
     async () => {
       const { links } = await aService();
 
-      const first = await links.issue('ada', { lifetimeDays: 7, by: null });
-      const second = await links.issue('ada', { lifetimeDays: 30, by: null });
+      const first = await links.issue("ada", { lifetimeDays: 7, by: null });
+      const second = await links.issue("ada", { lifetimeDays: 30, by: null });
 
       await expect(links.inspect(first.token)).resolves.toBeNull();
-      await expect(links.inspect(second.token)).resolves.toMatchObject({ userId: 'ada' });
+      await expect(links.inspect(second.token)).resolves.toMatchObject({ userId: "ada" });
     },
     STARTING_POSTGRES_MS,
   );
 
   it(
-    'stops a revoked link working',
+    "stops a revoked link working",
     async () => {
       const { links } = await aService();
 
-      const issued = await links.issue('ada', { lifetimeDays: 7, by: null });
+      const issued = await links.issue("ada", { lifetimeDays: 7, by: null });
 
-      await links.revoke('ada');
+      await links.revoke("ada");
 
       await expect(links.inspect(issued.token)).resolves.toBeNull();
-      await expect(links.redeem(issued.token, {})).resolves.toEqual({ kind: 'gone' });
-      await expect(links.stateOf('ada')).resolves.toBe('none');
+      await expect(links.redeem(issued.token, {})).resolves.toEqual({ kind: "gone" });
+      await expect(links.stateOf("ada")).resolves.toBe("none");
     },
     STARTING_POSTGRES_MS,
   );
 
   it(
-    'says what the owner still has to choose, without the placeholder address',
+    "says what the owner still has to choose, without the placeholder address",
     async () => {
       const { links } = await aService();
 
-      const issued = await links.issue('ada', { lifetimeDays: 7, by: null });
+      const issued = await links.issue("ada", { lifetimeDays: 7, by: null });
 
       await expect(links.inspect(issued.token)).resolves.toMatchObject({
-        userId: 'ada',
-        name: 'Ada Lovelace',
-        username: 'ada',
-        suggestedUsername: 'ada',
+        userId: "ada",
+        name: "Ada Lovelace",
+        username: "ada",
+        suggestedUsername: "ada",
         email: null,
         hasPassword: false,
       });
@@ -166,91 +166,91 @@ describe('createDatabaseSetupLinkService', () => {
   );
 
   it(
-    'works once, keeping the username and address chosen',
+    "works once, keeping the username and address chosen",
     async () => {
       const { links, db } = await aService();
 
-      const issued = await links.issue('ada', { lifetimeDays: 7, by: null });
+      const issued = await links.issue("ada", { lifetimeDays: 7, by: null });
 
       await expect(
-        links.redeem(issued.token, { username: 'Countess', email: 'Ada@Example.com' }),
-      ).resolves.toEqual({ kind: 'redeemed', userId: 'ada', username: 'countess' });
-      await expect(links.redeem(issued.token, {})).resolves.toEqual({ kind: 'gone' });
-      await expect(links.stateOf('ada')).resolves.toBe('used');
+        links.redeem(issued.token, { username: "Countess", email: "Ada@Example.com" }),
+      ).resolves.toEqual({ kind: "redeemed", userId: "ada", username: "countess" });
+      await expect(links.redeem(issued.token, {})).resolves.toEqual({ kind: "gone" });
+      await expect(links.stateOf("ada")).resolves.toBe("used");
 
-      const [row] = await db.select().from(user).where(eq(user.id, 'ada'));
+      const [row] = await db.select().from(user).where(eq(user.id, "ada"));
 
       expect(row).toMatchObject({
-        username: 'countess',
-        displayUsername: 'Countess',
-        email: 'ada@example.com',
+        username: "countess",
+        displayUsername: "Countess",
+        email: "ada@example.com",
       });
     },
     STARTING_POSTGRES_MS,
   );
 
   it(
-    'refuses a username or an address somebody else holds, and leaves the link working',
+    "refuses a username or an address somebody else holds, and leaves the link working",
     async () => {
       const { links } = await aService();
 
-      const issued = await links.issue('ada', { lifetimeDays: 7, by: null });
+      const issued = await links.issue("ada", { lifetimeDays: 7, by: null });
 
-      await expect(links.redeem(issued.token, { username: 'SAM' })).resolves.toEqual({
-        kind: 'taken',
-        field: 'username',
+      await expect(links.redeem(issued.token, { username: "SAM" })).resolves.toEqual({
+        kind: "taken",
+        field: "username",
       });
-      await expect(links.redeem(issued.token, { email: 'sam@example.com' })).resolves.toEqual({
-        kind: 'taken',
-        field: 'email',
+      await expect(links.redeem(issued.token, { email: "sam@example.com" })).resolves.toEqual({
+        kind: "taken",
+        field: "email",
       });
-      await expect(links.stateOf('ada')).resolves.toBe('waiting');
+      await expect(links.stateOf("ada")).resolves.toBe("waiting");
     },
     STARTING_POSTGRES_MS,
   );
 
   it(
-    'keeps the username of an account that already signs in, using the link as a reset',
+    "keeps the username of an account that already signs in, using the link as a reset",
     async () => {
       const { links, db } = await aService();
 
       await db.insert(account).values({
-        id: 'credential-sam',
-        accountId: 'sam',
-        providerId: 'credential',
-        userId: 'sam',
-        password: 'a-hash',
+        id: "credential-sam",
+        accountId: "sam",
+        providerId: "credential",
+        userId: "sam",
+        password: "a-hash",
         updatedAt: new Date(START),
       });
 
-      const issued = await links.issue('sam', { lifetimeDays: 1, by: null });
+      const issued = await links.issue("sam", { lifetimeDays: 1, by: null });
 
       await expect(links.inspect(issued.token)).resolves.toMatchObject({
-        email: 'sam@example.com',
+        email: "sam@example.com",
         hasPassword: true,
       });
       await expect(
-        links.redeem(issued.token, { username: 'someone.else', email: 'other@example.com' }),
-      ).resolves.toEqual({ kind: 'redeemed', userId: 'sam', username: 'sam' });
+        links.redeem(issued.token, { username: "someone.else", email: "other@example.com" }),
+      ).resolves.toEqual({ kind: "redeemed", userId: "sam", username: "sam" });
 
-      const [row] = await db.select().from(user).where(eq(user.id, 'sam'));
+      const [row] = await db.select().from(user).where(eq(user.id, "sam"));
 
-      expect(row).toMatchObject({ username: 'sam', email: 'sam@example.com' });
+      expect(row).toMatchObject({ username: "sam", email: "sam@example.com" });
     },
     STARTING_POSTGRES_MS,
   );
 
   it(
-    'reports every account’s standing at once',
+    "reports every account’s standing at once",
     async () => {
       const { links } = await aService();
 
-      await links.issue('ada', { lifetimeDays: 7, by: null });
+      await links.issue("ada", { lifetimeDays: 7, by: null });
 
-      const standings = await links.statesOf(['ada', 'sam']);
+      const standings = await links.statesOf(["ada", "sam"]);
 
-      expect(standings.get('ada')?.state).toBe('waiting');
-      expect(standings.has('sam')).toBe(false);
+      expect(standings.get("ada")?.state).toBe("waiting");
+      expect(standings.has("sam")).toBe(false);
       await expect(links.statesOf([])).resolves.toEqual(new Map());
     },
     STARTING_POSTGRES_MS,

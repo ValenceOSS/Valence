@@ -1,4 +1,4 @@
-import { isIP } from 'node:net';
+import { isIP } from "node:net";
 
 type ForwardingWarning = {
   isTrustedProxy: (address: string) => boolean;
@@ -7,7 +7,7 @@ type ForwardingWarning = {
 
 const REMEMBERED = 50;
 
-const IPV4_IN_IPV6 = '::ffff:';
+const IPV4_IN_IPV6 = "::ffff:";
 
 /**
  * Warns, once for each address, when a request says it was forwarded for somebody but came from an
@@ -28,7 +28,7 @@ const createForwardingWarning = ({ isTrustedProxy, warn }: ForwardingWarning) =>
     const socket = socketAddress?.toLowerCase().startsWith(IPV4_IN_IPV6)
       ? socketAddress.slice(IPV4_IN_IPV6.length)
       : socketAddress;
-    const isForwarded = headers.has('x-forwarded-for') || headers.has('x-real-ip');
+    const isForwarded = headers.has("x-forwarded-for") || headers.has("x-real-ip");
 
     if (
       socket === null ||

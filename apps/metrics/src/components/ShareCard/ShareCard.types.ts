@@ -1,4 +1,4 @@
-import type { ShareRow } from '@ValenceMetrics/stats/MetricsStats';
+import type { ShareRow } from "@ValenceMetrics/stats/MetricsStats";
 
 type ShareCardProps = {
   title: string;

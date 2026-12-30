@@ -1,6 +1,6 @@
-import type { EpisodeOnTheWay } from '@ValenceContracts/schemas/CatalogueTitle';
-import { nameEpisodeOnTheWay } from '@ValenceClient/requests/nameEpisodeOnTheWay';
-import { t } from '@ValenceI18n/t';
+import type { EpisodeOnTheWay } from "@ValenceContracts/schemas/CatalogueTitle";
+import { nameEpisodeOnTheWay } from "@ValenceClient/requests/nameEpisodeOnTheWay";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What an episode a library is missing says beneath its name: that it is not in any library, or,
@@ -12,21 +12,21 @@ import { t } from '@ValenceI18n/t';
  */
 const describeMissingEpisode = (
   airs: string,
-  onTheWay: EpisodeOnTheWay['state'] | null,
+  onTheWay: EpisodeOnTheWay["state"] | null,
 ): string => {
-  if (airs === '') {
-    return onTheWay === null ? t('common.notInTheLibrary') : nameEpisodeOnTheWay(onTheWay);
+  if (airs === "") {
+    return onTheWay === null ? t("common.notInTheLibrary") : nameEpisodeOnTheWay(onTheWay);
   }
 
   switch (onTheWay) {
     case null:
-      return t('common.notInThisLibraryAirs', { airs });
-    case 'awaitingApproval':
-      return t('client.library.describeMissingEpisode.waitingForApprovalAirs', { airs });
-    case 'requested':
-      return t('client.library.describeMissingEpisode.requestedAirs', { airs });
-    case 'downloading':
-      return t('client.library.describeMissingEpisode.downloadingAirs', { airs });
+      return t("common.notInThisLibraryAirs", { airs });
+    case "awaitingApproval":
+      return t("client.library.describeMissingEpisode.waitingForApprovalAirs", { airs });
+    case "requested":
+      return t("client.library.describeMissingEpisode.requestedAirs", { airs });
+    case "downloading":
+      return t("client.library.describeMissingEpisode.downloadingAirs", { airs });
   }
 };
 

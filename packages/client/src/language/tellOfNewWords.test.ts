@@ -1,9 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
-import { NEW_WORDS } from './NEW_WORDS';
-import { tellOfNewWords } from './tellOfNewWords';
+import { describe, expect, it, vi } from "vitest";
+import { NEW_WORDS } from "./NEW_WORDS";
+import { tellOfNewWords } from "./tellOfNewWords";
 
-describe('tellOfNewWords', () => {
-  it('counts the change and tells everything listening', () => {
+describe("tellOfNewWords", () => {
+  it("counts the change and tells everything listening", () => {
     const listener = vi.fn();
     const told = NEW_WORDS.told;
 

@@ -24,7 +24,7 @@ const applyWordRules = (
 
   return renamed.filter(
     (word, at) =>
-      word !== '' &&
+      word !== "" &&
       renamed.findIndex((other) => other.toLocaleLowerCase() === word.toLocaleLowerCase()) === at,
   );
 };

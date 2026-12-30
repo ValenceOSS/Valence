@@ -1,11 +1,11 @@
-import type { PointerEvent } from 'react';
-import { Delete } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import type { PinPadProps } from './PinPad.types';
+import type { PointerEvent } from "react";
+import { Delete } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import type { PinPadProps } from "./PinPad.types";
 
-const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'] as const;
+const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 
-const KEY = 'size-14 text-xl tabular-nums';
+const KEY = "size-14 text-xl tabular-nums";
 
 /**
  * Keeps the focus in the PIN while a key is pressed, so a keyboard on a phone does not close.
@@ -51,7 +51,7 @@ const PinPad = ({ onDigit, onDelete, deleteLabel, disabled = false }: PinPadProp
     >
       {DIGITS.map(digitKey)}
       <span aria-hidden="true" />
-      {digitKey('0')}
+      {digitKey("0")}
       <Button
         variant="ghost"
         shape="pill"
@@ -66,6 +66,6 @@ const PinPad = ({ onDigit, onDelete, deleteLabel, disabled = false }: PinPadProp
     </div>
   );
 };
-PinPad.displayName = 'PinPad';
+PinPad.displayName = "PinPad";
 
 export { PinPad };

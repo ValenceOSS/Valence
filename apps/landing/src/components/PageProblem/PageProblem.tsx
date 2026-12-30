@@ -1,5 +1,5 @@
-import { Button } from '@ValenceUI/Button';
-import { LandingPageHero } from '@ValenceLanding/components/LandingPageHero/LandingPageHero';
+import { Button } from "@ValenceUI/Button";
+import { LandingPageHero } from "@ValenceLanding/components/LandingPageHero/LandingPageHero";
 
 /**
  * What is shown where a page has failed, instead of the whole site going white: the opening card
@@ -26,6 +26,6 @@ const PageProblem = () => (
   </div>
 );
 
-PageProblem.displayName = 'PageProblem';
+PageProblem.displayName = "PageProblem";
 
 export { PageProblem };

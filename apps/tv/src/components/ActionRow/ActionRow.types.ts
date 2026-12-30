@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { KeylineIcon } from '@ValenceTv/components/Icon/Icon.types';
+import type { ReactNode } from "react";
+import type { KeylineIcon } from "@ValenceTv/components/Icon/Icon.types";
 
 type ActionRowProps = {
   label: string;

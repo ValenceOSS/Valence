@@ -1,25 +1,25 @@
-import { isBookKind } from '@ValenceContracts/functions/isBookKind';
-import { memo, useMemo } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { freshnessOf } from '@ValenceClient/query/freshnessOf';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { useLookAgainWhenShown } from '@ValenceClient/query/useLookAgainWhenShown';
-import { rebuildArtefacts } from '@ValenceClient/library/fetchLibrary';
-import { deleteMedia } from '@ValenceClient/library/deleteMedia';
-import { deleteSeries } from '@ValenceClient/library/deleteSeries';
-import { fetchTrickplay } from '@ValenceClient/playback/fetchTrickplay';
-import { say as toast } from '@ValenceLabs/core/components/Toast/say';
-import { failureOfMissing, failureOfThrown } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { MediaPanel } from '@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel';
-import { watchJob } from '@ValenceScreens/components/AdminArea/scanCoordinator';
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { MusicAlbum } from '@ValenceContracts/schemas/Music';
-import type { MediaTabProps } from './MediaTab.types';
-import { t } from '@ValenceI18n/t';
+import { isBookKind } from "@ValenceContracts/functions/isBookKind";
+import { memo, useMemo } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { freshnessOf } from "@ValenceClient/query/freshnessOf";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { useLookAgainWhenShown } from "@ValenceClient/query/useLookAgainWhenShown";
+import { rebuildArtefacts } from "@ValenceClient/library/fetchLibrary";
+import { deleteMedia } from "@ValenceClient/library/deleteMedia";
+import { deleteSeries } from "@ValenceClient/library/deleteSeries";
+import { fetchTrickplay } from "@ValenceClient/playback/fetchTrickplay";
+import { say as toast } from "@ValenceLabs/core/components/Toast/say";
+import { failureOfMissing, failureOfThrown } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { MediaPanel } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel";
+import { watchJob } from "@ValenceScreens/components/AdminArea/scanCoordinator";
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
+import type { MediaTabProps } from "./MediaTab.types";
+import { t } from "@ValenceI18n/t";
 
 const NO_ALBUMS: MusicAlbum[] = [];
 
@@ -87,7 +87,7 @@ const MediaTabContents = ({
   const shelfLibraryIds = useMemo(
     () =>
       libraries
-        .filter((library) => library.kind === 'music' || isBookKind(library.kind))
+        .filter((library) => library.kind === "music" || isBookKind(library.kind))
         .map((library) => library.id),
     [libraries],
   );
@@ -156,7 +156,7 @@ const MediaTabContents = ({
               readTheLibraryAgain();
 
               if (jobId !== null) {
-                void watchJob(toLibraryId, 'library.readAgain', jobId).then(readTheLibraryAgain);
+                void watchJob(toLibraryId, "library.readAgain", jobId).then(readTheLibraryAgain);
               }
             },
           }
@@ -168,8 +168,8 @@ const MediaTabContents = ({
       onChooseMoment={(item) => {
         void fetchTrickplay(item.id).then((found) => {
           if (found === null) {
-            toast(t('screens.adminArea.scrubPreviewsForTitleHaveNot', { title: item.title }), {
-              description: t('screens.adminArea.aPreviewMomentCanBeChosen'),
+            toast(t("screens.adminArea.scrubPreviewsForTitleHaveNot", { title: item.title }), {
+              description: t("screens.adminArea.aPreviewMomentCanBeChosen"),
             });
 
             return;
@@ -180,10 +180,10 @@ const MediaTabContents = ({
       }}
       onRebuildArtefacts={async (item) =>
         tellOutcome(
-          t('screens.adminArea.rebuildingThePreviewsOfTitle', { title: item.title }),
+          t("screens.adminArea.rebuildingThePreviewsOfTitle", { title: item.title }),
           failureOfMissing(
             await rebuildArtefacts(item.id),
-            t('screens.adminArea.thePreviewsOfTitleCouldNot', { title: item.title }),
+            t("screens.adminArea.thePreviewsOfTitleCouldNot", { title: item.title }),
           ),
         )
       }
@@ -193,12 +193,12 @@ const MediaTabContents = ({
               const seriesId = isWholeSeries ? (item.seriesId ?? null) : null;
               const name = isWholeSeries ? (item.seriesTitle ?? item.title) : item.title;
               const isGone = tellOutcome(
-                t('common.deletedName', { name }),
+                t("common.deletedName", { name }),
                 await failureOfThrown(
                   async () => {
                     await (seriesId === null ? deleteMedia(item.id) : deleteSeries(seriesId));
                   },
-                  t('common.nameCouldNotBeDeleted', { name }),
+                  t("common.nameCouldNotBeDeleted", { name }),
                 ),
               );
 
@@ -218,6 +218,6 @@ const MediaTabContents = ({
 
 const MediaTab = memo(MediaTabContents);
 
-MediaTab.displayName = 'MediaTab';
+MediaTab.displayName = "MediaTab";
 
 export { MediaTab };

@@ -1,18 +1,18 @@
-import { randomUUID } from 'node:crypto';
-import { DownloadClientDraftSchema } from '@ValenceContracts/schemas/DownloadClient';
-import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
+import { randomUUID } from "node:crypto";
+import { DownloadClientDraftSchema } from "@ValenceContracts/schemas/DownloadClient";
+import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
 import type {
   DownloadClient,
   DownloadClientChange,
   DownloadClientDraft,
   DownloadClientTest,
-} from '@ValenceContracts/schemas/DownloadClient';
-import type { DownloadClientAdapter } from '@ValenceRequests/downloads/DownloadClientAdapter';
+} from "@ValenceContracts/schemas/DownloadClient";
+import type { DownloadClientAdapter } from "@ValenceRequests/downloads/DownloadClientAdapter";
 import type {
   DownloadClientRecord,
   DownloadClientStore,
-} from '@ValenceRequests/downloads/DownloadClientRecord';
-import { toMessage } from '@ValenceI18n/toMessage';
+} from "@ValenceRequests/downloads/DownloadClientRecord";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 type CreateDownloadClientServiceOptions = {
   store: DownloadClientStore;
@@ -20,7 +20,7 @@ type CreateDownloadClientServiceOptions = {
   now?: () => Date;
 };
 
-const UNASKABLE = toMessage('common.theClientCouldNotBeAsked');
+const UNASKABLE = toMessage("common.theClientCouldNotBeAsked");
 
 /**
  * A client as it may be shown: whether it has a password or key, and never what they are.
@@ -35,8 +35,8 @@ const shown = (record: DownloadClientRecord): DownloadClient => ({
   plugin: record.plugin,
   url: record.url,
   username: record.username,
-  hasPassword: record.password !== '',
-  hasApiKey: record.apiKey !== '',
+  hasPassword: record.password !== "",
+  hasApiKey: record.apiKey !== "",
   categories: record.categories,
   remotePath: record.remotePath,
   localPath: record.localPath,
@@ -127,7 +127,7 @@ const createDownloadClientService = ({
     change: async (
       id: string,
       change: DownloadClientChange,
-    ): Promise<DownloadClient | 'invalid' | null> => {
+    ): Promise<DownloadClient | "invalid" | null> => {
       const kept = await store.find(id);
 
       if (kept === null) {
@@ -137,7 +137,7 @@ const createDownloadClientService = ({
       const changes = Object.fromEntries(
         Object.entries(change).filter(
           ([name, value]) =>
-            value !== undefined && !((name === 'password' || name === 'apiKey') && value === ''),
+            value !== undefined && !((name === "password" || name === "apiKey") && value === ""),
         ),
       );
 
@@ -145,7 +145,7 @@ const createDownloadClientService = ({
         DownloadClientDraftSchema.safeParse(client).success;
 
       if (isWhole(kept) && !isWhole({ ...kept, ...changes })) {
-        return 'invalid';
+        return "invalid";
       }
 
       const updated = await store.update(id, { ...changes, updatedAt: now().toISOString() });
@@ -174,8 +174,8 @@ const createDownloadClientService = ({
       return tryOut(
         adapterFor({
           ...read,
-          password: read.password === '' ? (kept?.password ?? '') : read.password,
-          apiKey: read.apiKey === '' ? (kept?.apiKey ?? '') : read.apiKey,
+          password: read.password === "" ? (kept?.password ?? "") : read.password,
+          apiKey: read.apiKey === "" ? (kept?.apiKey ?? "") : read.apiKey,
           id: kept?.id ?? randomUUID(),
           createdAt: now().toISOString(),
           updatedAt: now().toISOString(),

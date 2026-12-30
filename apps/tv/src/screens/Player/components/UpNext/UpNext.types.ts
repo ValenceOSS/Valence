@@ -1,5 +1,5 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { NextEpisodeOffer } from '@ValenceClient/playback/nextEpisodeOfferAt';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { NextEpisodeOffer } from "@ValenceClient/playback/nextEpisodeOfferAt";
 
 type UpNextProps = {
   episode: MediaSummary;

@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
-import { chooseTheme, chosenTheme, whenThemeChanges } from '@ValenceClient/shell/theme';
-import type { Theme } from '@ValenceClient/shell/theme';
+import { useCallback, useEffect, useState } from "react";
+import { chooseTheme, chosenTheme, whenThemeChanges } from "@ValenceClient/shell/theme";
+import type { Theme } from "@ValenceClient/shell/theme";
 
 type ThemeChoice = {
   theme: Theme;

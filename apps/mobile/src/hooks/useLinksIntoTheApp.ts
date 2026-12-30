@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
-import { Linking } from 'react-native';
-import { readALinkIntoTheApp } from '@ValenceCore/functions/readALinkIntoTheApp';
-import type { ALinkIntoTheApp } from '@ValenceCore/functions/readALinkIntoTheApp.types';
+import { useEffect, useRef } from "react";
+import { Linking } from "react-native";
+import { readALinkIntoTheApp } from "@ValenceCore/functions/readALinkIntoTheApp";
+import type { ALinkIntoTheApp } from "@ValenceCore/functions/readALinkIntoTheApp.types";
 
 const followed = new Set<string>();
 
@@ -15,7 +15,7 @@ const listeners = new Set<() => void>();
  * @param url - What the app was opened with, or nothing.
  */
 const keep = (url: string | null | undefined): void => {
-  if (typeof url !== 'string' || followed.has(url)) {
+  if (typeof url !== "string" || followed.has(url)) {
     return;
   }
 
@@ -35,7 +35,7 @@ const keep = (url: string | null | undefined): void => {
 
 void Linking.getInitialURL().then(keep);
 
-Linking.addEventListener('url', ({ url }) => {
+Linking.addEventListener("url", ({ url }) => {
   keep(url);
 });
 

@@ -1,4 +1,4 @@
-import type { HandedTo } from '@ValenceContracts/schemas/ArrApp';
+import type { HandedTo } from "@ValenceContracts/schemas/ArrApp";
 
 type HandedToNoteProps = {
   handedTo: HandedTo;

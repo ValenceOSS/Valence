@@ -1,6 +1,6 @@
-import { StyledName } from '@ValenceLabs/core/components/StyledName/StyledName';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { StyledName } from "@ValenceLabs/core/components/StyledName/StyledName";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const StyledNamePage = () => (
   <Section
@@ -29,6 +29,6 @@ const StyledNamePage = () => (
     </Demo>
   </Section>
 );
-StyledNamePage.displayName = 'StyledNamePage';
+StyledNamePage.displayName = "StyledNamePage";
 
 export { StyledNamePage };

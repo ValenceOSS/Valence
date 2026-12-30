@@ -16,20 +16,20 @@ const boundedAnswer = (answered: Response, mostBytes: number = MOST_BYTES): Resp
     return answered;
   }
 
-  const declared = Number(answered.headers.get('content-length') ?? '0');
+  const declared = Number(answered.headers.get("content-length") ?? "0");
   let held = 0;
   const counted = answered.body.pipeThrough(
     new TransformStream<Uint8Array, Uint8Array>({
       start: (controller) => {
         if (declared > mostBytes) {
-          controller.error(new Error('the other server answered with more than it should'));
+          controller.error(new Error("the other server answered with more than it should"));
         }
       },
       transform: (chunk, controller) => {
         held += chunk.byteLength;
 
         if (held > mostBytes) {
-          controller.error(new Error('the other server answered with more than it should'));
+          controller.error(new Error("the other server answered with more than it should"));
 
           return;
         }

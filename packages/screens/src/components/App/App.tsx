@@ -1,11 +1,11 @@
-import { useCallback, useState } from 'react';
-import { Outlet } from '@tanstack/react-router';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { SplashProblem } from '@ValenceScreens/components/SplashProblem/SplashProblem';
-import { SplashScreenWithBrand } from '@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand';
-import { SetupWizard } from '@ValenceScreens/components/SetupWizard/SetupWizard';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { t } from '@ValenceI18n/t';
+import { useCallback, useState } from "react";
+import { Outlet } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { SplashProblem } from "@ValenceScreens/components/SplashProblem/SplashProblem";
+import { SplashScreenWithBrand } from "@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand";
+import { SetupWizard } from "@ValenceScreens/components/SetupWizard/SetupWizard";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The application itself, at every address: whether this server has been set up, and the page the
@@ -21,10 +21,10 @@ const App = () => {
 
   const server = useQuery(sessionQueries.setup());
   const status = server.data ?? null;
-  const [setup, setSetup] = useState<'waiting' | 'running' | 'finished'>('waiting');
+  const [setup, setSetup] = useState<"waiting" | "running" | "finished">("waiting");
 
-  if (status !== null && !status.isComplete && setup === 'waiting') {
-    setSetup('running');
+  if (status !== null && !status.isComplete && setup === "waiting") {
+    setSetup("running");
   }
 
   const refresh = useCallback(
@@ -38,8 +38,8 @@ const App = () => {
     if (hasFailed) {
       return (
         <SplashProblem
-          title={t('common.valenceIsNotReachable')}
-          detail={t('common.theServerDidNotRespondCheck')}
+          title={t("common.valenceIsNotReachable")}
+          detail={t("common.theServerDidNotRespondCheck")}
           tryingAgain={server.isFetching}
           onTryAgain={() => {
             void server.refetch();
@@ -51,12 +51,12 @@ const App = () => {
     return <SplashScreenWithBrand failure={null} hasMark={true} marksPlace="valence-mark" />;
   }
 
-  if (setup === 'running') {
+  if (setup === "running") {
     return (
       <SetupWizard
         status={status}
         onComplete={() => {
-          setSetup('finished');
+          setSetup("finished");
           void refresh();
         }}
       />
@@ -66,6 +66,6 @@ const App = () => {
   return <Outlet />;
 };
 
-App.displayName = 'App';
+App.displayName = "App";
 
 export { App };

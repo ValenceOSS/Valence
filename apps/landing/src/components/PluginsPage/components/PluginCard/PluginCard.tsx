@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
+import { useRef } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
 import {
   IconBooks,
   IconDownloadFilled,
@@ -7,19 +7,19 @@ import {
   IconPlaylistFilled,
   IconPlusFilled,
   IconUserCircle,
-} from '@tabler/icons-react';
-import { useReached } from '@ValenceUI/useReached';
-import { Badge } from '@ValenceUI/Badge';
-import { revealItemVariants } from '@ValenceUI/animations/reveal';
-import { summarisePermissions } from '@ValenceLanding/content/plugins/summarisePermissions';
-import { PluginDetails } from '@ValenceLanding/components/PluginsPage/components/PluginDetails/PluginDetails';
-import { PluginMark } from '@ValenceLanding/components/PluginsPage/components/PluginMark/PluginMark';
-import type { PermissionSummary } from '@ValenceLanding/content/plugins/PermissionSummary';
-import type { PluginCardProps } from './PluginCard.types';
+} from "@tabler/icons-react";
+import { useReached } from "@ValenceUI/useReached";
+import { Badge } from "@ValenceUI/Badge";
+import { revealItemVariants } from "@ValenceUI/animations/reveal";
+import { summarisePermissions } from "@ValenceLanding/content/plugins/summarisePermissions";
+import { PluginDetails } from "@ValenceLanding/components/PluginsPage/components/PluginDetails/PluginDetails";
+import { PluginMark } from "@ValenceLanding/components/PluginsPage/components/PluginMark/PluginMark";
+import type { PermissionSummary } from "@ValenceLanding/content/plugins/PermissionSummary";
+import type { PluginCardProps } from "./PluginCard.types";
 
-const KIND_LABELS = { extension: 'Extension', theme: 'Theme' } as const;
+const KIND_LABELS = { extension: "Extension", theme: "Theme" } as const;
 
-const SUMMARY_GLYPHS: Record<PermissionSummary['kind'], typeof IconBooks> = {
+const SUMMARY_GLYPHS: Record<PermissionSummary["kind"], typeof IconBooks> = {
   account: IconUserCircle,
   library: IconBooks,
   viewing: IconEyeFilled,
@@ -38,7 +38,7 @@ const SUMMARY_GLYPHS: Record<PermissionSummary['kind'], typeof IconBooks> = {
 const PluginCard = ({ plugin, index }: PluginCardProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const cardRef = useRef<HTMLLIElement>(null);
-  const isCardReached = useReached(cardRef, { margin: '-60px' });
+  const isCardReached = useReached(cardRef, { margin: "-60px" });
   const summaries = summarisePermissions(plugin.permissions);
 
   return (
@@ -46,7 +46,7 @@ const PluginCard = ({ plugin, index }: PluginCardProps) => {
       custom={index}
       ref={cardRef}
       initial="hidden"
-      animate={isCardReached ? 'shown' : 'hidden'}
+      animate={isCardReached ? "shown" : "hidden"}
       variants={revealItemVariants(prefersReducedMotion)}
       className="flex h-full list-none flex-col gap-5 rounded-xl bg-[var(--home-card)] p-6"
     >
@@ -101,6 +101,6 @@ const PluginCard = ({ plugin, index }: PluginCardProps) => {
   );
 };
 
-PluginCard.displayName = 'PluginCard';
+PluginCard.displayName = "PluginCard";
 
 export { PluginCard };

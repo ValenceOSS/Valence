@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { MusicWeb } from './createMusicWeb';
+import { z } from "zod";
+import type { MusicWeb } from "./createMusicWeb";
 
 const ArtistSchema = z.object({
   artistbackground: z
@@ -24,7 +24,7 @@ const findFanartArtistBannerUrl = async (
   key: string,
   musicbrainzId: string | null,
 ): Promise<string | null> => {
-  if (key.trim() === '' || musicbrainzId === null || musicbrainzId === '') {
+  if (key.trim() === "" || musicbrainzId === null || musicbrainzId === "") {
     return null;
   }
 

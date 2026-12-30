@@ -1,6 +1,6 @@
-const CLOSERS: Record<string, string> = { '[': ']', '(': ')', '{': '}' };
+const CLOSERS: Record<string, string> = { "[": "]", "(": ")", "{": "}" };
 
-const SHORTENED: Record<string, string> = { tmdbid: 'tmdb', tvdbid: 'tvdb', imdbid: 'imdb' };
+const SHORTENED: Record<string, string> = { tmdbid: "tmdb", tvdbid: "tvdb", imdbid: "imdb" };
 
 const IMDB_ID = /tt\d{7,8}(?!\d)/u;
 
@@ -13,7 +13,7 @@ const IMDB_ID = /tt\d{7,8}(?!\d)/u;
  * @param attribute - Which identifier: `tmdbid`, `tvdbid` or `imdbid`.
  * @returns The identifier, or null where the name carries none.
  */
-const readAttribute = (text: string, attribute: 'tmdbid' | 'tvdbid' | 'imdbid'): string | null => {
+const readAttribute = (text: string, attribute: "tmdbid" | "tvdbid" | "imdbid"): string | null => {
   const lower = text.toLowerCase();
   const sought = SHORTENED[attribute] ?? attribute;
   let from = 0;
@@ -33,23 +33,23 @@ const readAttribute = (text: string, attribute: 'tmdbid' | 'tvdbid' | 'imdbid'):
       continue;
     }
 
-    if (lower.slice(end, end + 2) === 'id') {
+    if (lower.slice(end, end + 2) === "id") {
       end += 2;
     }
 
     const separator = lower.charAt(end);
     const closing = lower.indexOf(closer, end);
 
-    if ((separator === '=' || separator === '-') && closing > end + 1) {
+    if ((separator === "=" || separator === "-") && closing > end + 1) {
       const value = text.slice(end + 1, closing).trim();
 
-      if (value !== '') {
+      if (value !== "") {
         return value;
       }
     }
   }
 
-  return attribute === 'imdbid' ? (IMDB_ID.exec(text)?.[0] ?? null) : null;
+  return attribute === "imdbid" ? (IMDB_ID.exec(text)?.[0] ?? null) : null;
 };
 
 export { readAttribute };

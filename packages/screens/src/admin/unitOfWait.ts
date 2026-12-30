@@ -1,5 +1,5 @@
-import { MINUTES_IN } from '@ValenceScreens/admin/MINUTES_IN';
-import type { WaitUnit } from '@ValenceScreens/admin/WaitUnit';
+import { MINUTES_IN } from "@ValenceScreens/admin/MINUTES_IN";
+import type { WaitUnit } from "@ValenceScreens/admin/WaitUnit";
 
 /**
  * The largest unit a wait in minutes is a whole number of, so it reads as few as it can: days,
@@ -9,6 +9,6 @@ import type { WaitUnit } from '@ValenceScreens/admin/WaitUnit';
  * @returns The unit to say it in.
  */
 const unitOfWait = (minutes: number): WaitUnit =>
-  minutes % MINUTES_IN.days === 0 ? 'days' : minutes % MINUTES_IN.hours === 0 ? 'hours' : 'minutes';
+  minutes % MINUTES_IN.days === 0 ? "days" : minutes % MINUTES_IN.hours === 0 ? "hours" : "minutes";
 
 export { unitOfWait };

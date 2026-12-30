@@ -1,8 +1,8 @@
-import { estimateReencodeBytes } from '@ValenceCore/functions/estimateReencodeBytes';
-import { resolveQualityStep } from '@ValenceCore/functions/resolveQualityStep';
-import { savesEnough } from '@ValenceCore/functions/savesEnough';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
+import { estimateReencodeBytes } from "@ValenceCore/functions/estimateReencodeBytes";
+import { resolveQualityStep } from "@ValenceCore/functions/resolveQualityStep";
+import { savesEnough } from "@ValenceCore/functions/savesEnough";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
 
 /**
  * Whether re-encoding this file on these settings would achieve nothing, and so should be refused
@@ -28,7 +28,7 @@ import type { ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
  * @returns Whether the work would buy nothing.
  */
 const wouldGainNothing = (item: MediaItem, settings: ReencodeSettings): boolean => {
-  if (settings.mode === 'keep') {
+  if (settings.mode === "keep") {
     const clamps =
       (settings.quality !== null && resolveQualityStep(item, settings.quality) !== null) ||
       (settings.maxBitrateKbps !== undefined && settings.maxBitrateKbps < item.bitrateKbps);
@@ -38,7 +38,7 @@ const wouldGainNothing = (item: MediaItem, settings: ReencodeSettings): boolean 
 
   const estimated = estimateReencodeBytes(item, settings);
 
-  if (estimated === null || typeof item.sizeBytes !== 'number' || item.sizeBytes <= 0) {
+  if (estimated === null || typeof item.sizeBytes !== "number" || item.sizeBytes <= 0) {
     return false;
   }
 

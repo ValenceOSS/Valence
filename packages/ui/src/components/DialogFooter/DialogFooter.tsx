@@ -1,7 +1,7 @@
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import type { DialogFooterProps } from './DialogFooter.types';
-import { t } from '@ValenceI18n/t';
+import { Button } from "@ValenceUI/Button";
+import { cn } from "@ValenceUI/cn";
+import type { DialogFooterProps } from "./DialogFooter.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The foot of a dialog, holding the buttons that answer it. Pinned rather than scrolled, so the way
@@ -47,8 +47,8 @@ const DialogFooter = ({ children, lead, dismiss, confirm, note, className }: Dia
   const confirmButton =
     confirm === undefined ? null : (
       <Button
-        variant={confirm.isDestructive === true ? 'danger' : 'confirm'}
-        type={confirm.isSubmit === true ? 'submit' : 'button'}
+        variant={confirm.isDestructive === true ? "danger" : "confirm"}
+        type={confirm.isSubmit === true ? "submit" : "button"}
         disabled={confirm.isDisabled ?? false}
         isLoading={confirm.isLoading ?? false}
         {...(confirm.onChoose === undefined ? {} : { onClick: confirm.onChoose })}
@@ -60,13 +60,13 @@ const DialogFooter = ({ children, lead, dismiss, confirm, note, className }: Dia
   return (
     <footer
       className={cn(
-        'flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-end',
-        'border-t border-[var(--surface-card-line)] px-6 py-3.5',
-        '[&>*]:w-full sm:[&>*]:w-auto sm:[&>button]:min-w-24 sm:[&>:not(button):only-child]:flex-1',
+        "flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-end",
+        "border-t border-[var(--surface-card-line)] px-6 py-3.5",
+        "[&>*]:w-full sm:[&>*]:w-auto sm:[&>button]:min-w-24 sm:[&>:not(button):only-child]:flex-1",
         className,
       )}
     >
-      {note === undefined || note === null || note === '' ? null : (
+      {note === undefined || note === null || note === "" ? null : (
         <span role="alert" className="text-sm text-danger sm:me-auto">
           {note}
         </span>
@@ -81,7 +81,7 @@ const DialogFooter = ({ children, lead, dismiss, confirm, note, className }: Dia
           isLoading={dismiss.isLoading ?? false}
           onClick={dismiss.onChoose}
         >
-          {dismiss.label ?? (confirm === undefined ? t('common.close') : t('common.cancel'))}
+          {dismiss.label ?? (confirm === undefined ? t("common.close") : t("common.cancel"))}
         </Button>
       )}
 
@@ -92,6 +92,6 @@ const DialogFooter = ({ children, lead, dismiss, confirm, note, className }: Dia
   );
 };
 
-DialogFooter.displayName = 'DialogFooter';
+DialogFooter.displayName = "DialogFooter";
 
 export { DialogFooter };

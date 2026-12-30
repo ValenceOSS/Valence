@@ -1,5 +1,5 @@
-import { readFile } from 'node:fs/promises';
-import sharp from 'sharp';
+import { readFile } from "node:fs/promises";
+import sharp from "sharp";
 
 /**
  * Whether a copy the image cache keeps is one cleaned before it was kept: a WebP carrying nothing
@@ -9,13 +9,13 @@ import sharp from 'sharp';
  * @returns Whether it is clean, or nothing where there is no copy.
  */
 const isCleanCopy = async (path: string): Promise<boolean | null> => {
-  const type = await readFile(`${path}.type`, 'utf8').catch(() => null);
+  const type = await readFile(`${path}.type`, "utf8").catch(() => null);
 
   if (type === null) {
     return null;
   }
 
-  if (type !== 'image/webp') {
+  if (type !== "image/webp") {
     return false;
   }
 

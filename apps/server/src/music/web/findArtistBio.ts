@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import type { MusicWeb } from './createMusicWeb';
+import { z } from "zod";
+import type { MusicWeb } from "./createMusicWeb";
 
 const RelationsSchema = z.object({
   relations: z
     .array(
       z.object({
-        type: z.string().catch(''),
+        type: z.string().catch(""),
         url: z.object({ resource: z.string() }).nullish().catch(null),
       }),
     )
@@ -17,14 +17,14 @@ const EntitySchema = z.object({
     z.string(),
     z.object({
       sitelinks: z
-        .record(z.string(), z.object({ title: z.string() }).catch({ title: '' }))
+        .record(z.string(), z.object({ title: z.string() }).catch({ title: "" }))
         .catch({}),
     }),
   ),
 });
 
 const SummarySchema = z.object({
-  extract: z.string().catch(''),
+  extract: z.string().catch(""),
   content_urls: z
     .object({ desktop: z.object({ page: z.string() }) })
     .nullish()
@@ -52,7 +52,7 @@ const findArtistBio = async (
     ),
   );
   const wikidata = related.success
-    ? related.data.relations.find((relation) => relation.type === 'wikidata')?.url?.resource
+    ? related.data.relations.find((relation) => relation.type === "wikidata")?.url?.resource
     : undefined;
   const entityId = wikidata === undefined ? null : (/Q\d+$/.exec(wikidata)?.[0] ?? null);
 
@@ -67,17 +67,17 @@ const findArtistBio = async (
     ? Object.values(entity.data.entities)[0]?.sitelinks.enwiki?.title
     : undefined;
 
-  if (article === undefined || article === '') {
+  if (article === undefined || article === "") {
     return null;
   }
 
   const summary = SummarySchema.safeParse(
     await web.json(
-      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(article.replaceAll(' ', '_'))}`,
+      `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(article.replaceAll(" ", "_"))}`,
     ),
   );
 
-  return !summary.success || summary.data.extract.trim() === ''
+  return !summary.success || summary.data.extract.trim() === ""
     ? null
     : {
         bio: summary.data.extract.trim(),

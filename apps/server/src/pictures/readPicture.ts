@@ -1,7 +1,7 @@
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { PICTURE_FOLDERS } from './PICTURE_FOLDERS';
-import { processedNameOf } from './processedNameOf';
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { PICTURE_FOLDERS } from "./PICTURE_FOLDERS";
+import { processedNameOf } from "./processedNameOf";
 
 /**
  * Reads the cleaned copy of a kept picture, never the upload it was made from.
@@ -18,7 +18,7 @@ const readPicture = async (
     join(directory, PICTURE_FOLDERS.processed, processedNameOf(name)),
   ).catch(() => null);
 
-  return body === null ? null : { body, contentType: 'image/webp' };
+  return body === null ? null : { body, contentType: "image/webp" };
 };
 
 export { readPicture };

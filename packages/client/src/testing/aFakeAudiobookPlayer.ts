@@ -1,6 +1,6 @@
-import { vi } from 'vitest';
-import { aFakeAudiobookPlayerWith } from '@ValenceClient/testing/aFakeAudiobookPlayerWith';
-import type { Mock } from 'vitest';
+import { vi } from "vitest";
+import { aFakeAudiobookPlayerWith } from "@ValenceClient/testing/aFakeAudiobookPlayerWith";
+import type { Mock } from "vitest";
 
 /**
  * An audiobook player over audio that plays nothing, whose events a test fires by hand, with

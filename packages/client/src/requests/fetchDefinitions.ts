@@ -1,15 +1,15 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 import {
   IndexerCatalogueSchema,
   IndexerDefinitionDetailSchema,
-} from '@ValenceContracts/schemas/IndexerDefinition';
+} from "@ValenceContracts/schemas/IndexerDefinition";
 import type {
   IndexerCatalogue,
   IndexerDefinitionDetail,
-} from '@ValenceContracts/schemas/IndexerDefinition';
+} from "@ValenceContracts/schemas/IndexerDefinition";
 
-const DEFINITIONS = '/api/admin/requests/definitions';
+const DEFINITIONS = "/api/admin/requests/definitions";
 
 /**
  * Reads the catalogue of sites Valence has definitions for.
@@ -27,7 +27,7 @@ const fetchCatalogue = (): Promise<IndexerCatalogue> =>
  */
 const refreshCatalogue = async (): Promise<IndexerCatalogue> => {
   const path = `${DEFINITIONS}/refresh`;
-  const response = await fetch(path, { method: 'POST', credentials: 'same-origin' });
+  const response = await fetch(path, { method: "POST", credentials: "same-origin" });
 
   if (!response.ok) {
     throw new RequestFailed(path, response.status);

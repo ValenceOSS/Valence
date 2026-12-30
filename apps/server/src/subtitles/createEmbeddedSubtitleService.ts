@@ -1,19 +1,19 @@
-import { cuesOfScript } from './cuesOfScript';
-import { isStyledSubtitle } from '@ValenceContracts/functions/isStyledSubtitle';
-import { fromAdvancedSubStation } from '@ValenceCore/functions/toWebVtt';
-import { TranscoderError } from '@ValenceServer/transcoder/TranscoderClient';
-import { t } from '@ValenceI18n/t';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { describeLanguage, readLanguage } from '@ValenceCore/functions/describeTrack';
-import { isImageSubtitle } from '@ValenceCore/functions/isImageSubtitle';
-import { trackId } from './SubtitleService';
-import type { SubtitleService, SubtitleTrack } from './SubtitleService';
-import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
+import { cuesOfScript } from "./cuesOfScript";
+import { isStyledSubtitle } from "@ValenceContracts/functions/isStyledSubtitle";
+import { fromAdvancedSubStation } from "@ValenceCore/functions/toWebVtt";
+import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
+import { t } from "@ValenceI18n/t";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { describeLanguage, readLanguage } from "@ValenceCore/functions/describeTrack";
+import { isImageSubtitle } from "@ValenceCore/functions/isImageSubtitle";
+import { trackId } from "./SubtitleService";
+import type { SubtitleService, SubtitleTrack } from "./SubtitleService";
+import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- words matched in a track's title
-const HEARING_IMPAIRED_MARKERS = ['sdh', 'cc', 'hearing', 'hard of hearing'];
+const HEARING_IMPAIRED_MARKERS = ["sdh", "cc", "hearing", "hard of hearing"];
 
-const UNREADABLE = new Set(['unknown']);
+const UNREADABLE = new Set(["unknown"]);
 
 const OUT_OF_REACH_FROM = 500;
 
@@ -30,15 +30,15 @@ type EmbeddedLookup = {
 };
 
 type PictureWords =
-  | { state: 'ready'; content: string }
-  | { state: 'working' }
-  | { state: 'unavailable' };
+  | { state: "ready"; content: string }
+  | { state: "working" }
+  | { state: "unavailable" };
 
 type Extractor = {
   readSubtitle: (request: {
     inputPath: string;
     streamIndex: number;
-    format?: 'webvtt' | 'ass';
+    format?: "webvtt" | "ass";
   }) => Promise<string>;
   readPictureSubtitle?: (request: {
     inputPath: string;
@@ -64,17 +64,17 @@ type CreateEmbeddedSubtitleServiceOptions = {
  */
 const describeSubtitle = (stream: EmbeddedStream, position: number): string => {
   const language = describeLanguage(stream.language);
-  const title = stream.title?.trim() ?? '';
+  const title = stream.title?.trim() ?? "";
   const saysLanguage = language !== null && title.toLowerCase().includes(language.toLowerCase());
 
   const named =
-    title === ''
-      ? (language ?? t('common.numbered', { number: position }))
+    title === ""
+      ? (language ?? t("common.numbered", { number: position }))
       : language === null || saysLanguage
         ? title
         : `${language} · ${title}`;
 
-  return stream.isForced && !named.toLowerCase().includes('forced') ? `${named} · Forced` : named;
+  return stream.isForced && !named.toLowerCase().includes("forced") ? `${named} · Forced` : named;
 };
 
 /**
@@ -85,7 +85,7 @@ const describeSubtitle = (stream: EmbeddedStream, position: number): string => {
  * @returns Whether it claims to transcribe the sound as well.
  */
 const marksHearingImpaired = (title: string | null | undefined): boolean => {
-  const lowered = (title ?? '').toLowerCase();
+  const lowered = (title ?? "").toLowerCase();
 
   return HEARING_IMPAIRED_MARKERS.some((marker) => lowered.includes(marker));
 };
@@ -148,7 +148,7 @@ const createEmbeddedSubtitleService = ({
    * @returns The words as WebVTT, or nothing while they are being read or where they cannot be.
    */
   const wordsOf = async (path: string, stream: EmbeddedStream): Promise<string | null> => {
-    if (transcoder.readPictureSubtitle === undefined || stream.format.toLowerCase() !== 'pgs') {
+    if (transcoder.readPictureSubtitle === undefined || stream.format.toLowerCase() !== "pgs") {
       return null;
     }
 
@@ -160,7 +160,7 @@ const createEmbeddedSubtitleService = ({
       })
       .catch(() => null);
 
-    return read?.state === 'ready' ? read.content : null;
+    return read?.state === "ready" ? read.content : null;
   };
 
   /**
@@ -198,7 +198,7 @@ const createEmbeddedSubtitleService = ({
     }
 
     return transcoder
-      .readSubtitle({ inputPath: path, streamIndex: stream.index, format: 'ass' })
+      .readSubtitle({ inputPath: path, streamIndex: stream.index, format: "ass" })
       .catch((error) => {
         if (error instanceof TranscoderError && error.status < OUT_OF_REACH_FROM) {
           return null;
@@ -237,7 +237,7 @@ const createEmbeddedSubtitleService = ({
     const script = await scriptOf(path, stream);
     const fromScript = script === null ? null : fromAdvancedSubStation(script);
 
-    if (fromScript?.includes('-->') === true) {
+    if (fromScript?.includes("-->") === true) {
       return fromScript;
     }
 
@@ -290,7 +290,7 @@ const createEmbeddedSubtitleService = ({
               id: idFor(found.path, stream.index),
               label,
               format: stream.format,
-              delivery: 'text' as const,
+              delivery: "text" as const,
             },
           ];
         }
@@ -302,8 +302,8 @@ const createEmbeddedSubtitleService = ({
                   ...shared,
                   id: wordsIdFor(found.path, stream.index),
                   label,
-                  format: 'ocr',
-                  delivery: 'text' as const,
+                  format: "ocr",
+                  delivery: "text" as const,
                 },
               ]
             : []),
@@ -314,10 +314,10 @@ const createEmbeddedSubtitleService = ({
                   id: idFor(found.path, stream.index),
                   label:
                     read[position] === true
-                      ? t('server.subtitles.embeddedSubtitleService.labelAsPictures', { label })
+                      ? t("server.subtitles.embeddedSubtitleService.labelAsPictures", { label })
                       : label,
                   format: stream.format,
-                  delivery: 'burnIn' as const,
+                  delivery: "burnIn" as const,
                 },
               ]
             : []),

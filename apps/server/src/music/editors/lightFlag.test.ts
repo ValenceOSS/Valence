@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { lightAt, lightFlag } from './lightFlag';
+import { describe, expect, it } from "vitest";
+import { lightAt, lightFlag } from "./lightFlag";
 
-describe('lightAt', () => {
-  it('stays between dark and full light, and is the same for the same seed', () => {
+describe("lightAt", () => {
+  it("stays between dark and full light, and is the same for the same seed", () => {
     for (const [x, y] of [
       [0, 0],
       [0.3, 0.2],
@@ -17,8 +17,8 @@ describe('lightAt', () => {
   });
 });
 
-describe('lightFlag', () => {
-  it('draws the flag as a grid of single-coloured tiles and keeps its size', () => {
+describe("lightFlag", () => {
+  it("draws the flag as a grid of single-coloured tiles and keeps its size", () => {
     const edge = 20;
     const flag = new Uint8Array(edge * edge * 3).fill(200);
     const lit = lightFlag(flag, edge, 1);

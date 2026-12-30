@@ -1,4 +1,4 @@
-import type { ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
+import type { ReleaseSearch } from "@ValenceContracts/schemas/Indexer";
 
 /**
  * A search as it would be asked by its words alone, without the catalogue ids it carries.

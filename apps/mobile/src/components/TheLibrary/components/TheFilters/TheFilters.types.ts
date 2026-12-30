@@ -1,5 +1,5 @@
-import type { Arrangement } from '@ValenceClient/library/browseArrangementPreference';
-import type { FilterGroup } from '@ValenceClient/library/FilterGroup';
+import type { Arrangement } from "@ValenceClient/library/browseArrangementPreference";
+import type { FilterGroup } from "@ValenceClient/library/FilterGroup";
 
 type TheFiltersProps = {
   groups: readonly FilterGroup[];

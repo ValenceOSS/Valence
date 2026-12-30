@@ -1,23 +1,23 @@
-import { useState } from 'react';
-import { Linking, StyleSheet, Text } from 'react-native';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { MONOSPACE } from '@ValenceMobile/theme/MONOSPACE';
-import { readMessageLines } from '@ValenceCore/functions/readMessageLines';
-import type { ReactNode } from 'react';
-import type { Mark } from '@ValenceCore/functions/readMarks.types';
-import type { MarkedWordsProps } from './MarkedWords.types';
+import { useState } from "react";
+import { Linking, StyleSheet, Text } from "react-native";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { MONOSPACE } from "@ValenceMobile/theme/MONOSPACE";
+import { readMessageLines } from "@ValenceCore/functions/readMessageLines";
+import type { ReactNode } from "react";
+import type { Mark } from "@ValenceCore/functions/readMarks.types";
+import type { MarkedWordsProps } from "./MarkedWords.types";
 
 const styles = StyleSheet.create({
   bold: { fontFamily: FONTS.sans.bold },
-  italic: { fontStyle: 'italic' },
-  underline: { textDecorationLine: 'underline' },
-  strike: { textDecorationLine: 'line-through' },
+  italic: { fontStyle: "italic" },
+  underline: { textDecorationLine: "underline" },
+  strike: { textDecorationLine: "line-through" },
   code: {
-    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    backgroundColor: "rgba(255, 255, 255, 0.12)",
     fontFamily: MONOSPACE,
   },
-  hidden: { backgroundColor: 'rgba(255, 255, 255, 0.85)', color: 'transparent' },
-  link: { textDecorationLine: 'underline' },
+  hidden: { backgroundColor: "rgba(255, 255, 255, 0.85)", color: "transparent" },
+  link: { textDecorationLine: "underline" },
 });
 
 /**
@@ -48,24 +48,24 @@ const MarkedWords = ({ text, style }: MarkedWordsProps) => {
       const key = `${at}.${index.toString()}`;
 
       switch (mark.kind) {
-        case 'text':
+        case "text":
           return mark.text;
-        case 'code':
+        case "code":
           return (
             <Text key={key} style={styles.code}>
               {mark.text}
             </Text>
           );
-        case 'bold':
-        case 'italic':
-        case 'underline':
-        case 'strike':
+        case "bold":
+        case "italic":
+        case "underline":
+        case "strike":
           return (
             <Text key={key} style={styles[mark.kind]}>
               {draw(mark.marks, key)}
             </Text>
           );
-        case 'spoiler':
+        case "spoiler":
           return (
             <Text
               key={key}
@@ -77,7 +77,7 @@ const MarkedWords = ({ text, style }: MarkedWordsProps) => {
               {draw(mark.marks, key)}
             </Text>
           );
-        case 'link':
+        case "link":
           return (
             <Text
               key={key}
@@ -98,11 +98,11 @@ const MarkedWords = ({ text, style }: MarkedWordsProps) => {
       {readMessageLines(text).map((line, index) => {
         const key = index.toString();
         // oxlint-disable-next-line valence/no-hard-coded-strings -- the marks a quoted line and a list item are drawn with, not words
-        const lead = line.kind === 'quote' ? '▎ ' : line.kind === 'item' ? '• ' : '';
+        const lead = line.kind === "quote" ? "▎ " : line.kind === "item" ? "• " : "";
 
         return (
           <Text key={key}>
-            {index === 0 ? '' : '\n'}
+            {index === 0 ? "" : "\n"}
             {lead}
             {draw(line.marks, key)}
           </Text>
@@ -112,6 +112,6 @@ const MarkedWords = ({ text, style }: MarkedWordsProps) => {
   );
 };
 
-MarkedWords.displayName = 'MarkedWords';
+MarkedWords.displayName = "MarkedWords";
 
 export { MarkedWords };

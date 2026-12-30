@@ -1,8 +1,8 @@
-import { getQuickJS } from 'quickjs-emscripten';
-import type { QuickJSContext, QuickJSDeferredPromise, QuickJSHandle } from 'quickjs-emscripten';
-import { ToSandboxSchema } from './SandboxProtocol.ts';
-import { SANDBOX_HELPERS } from './SANDBOX_HELPERS.ts';
-import type { FromSandbox, SandboxWords, ToSandbox } from './SandboxProtocol.ts';
+import { getQuickJS } from "quickjs-emscripten";
+import type { QuickJSContext, QuickJSDeferredPromise, QuickJSHandle } from "quickjs-emscripten";
+import { ToSandboxSchema } from "./SandboxProtocol.ts";
+import { SANDBOX_HELPERS } from "./SANDBOX_HELPERS.ts";
+import type { FromSandbox, SandboxWords, ToSandbox } from "./SandboxProtocol.ts";
 
 type SandboxChannel = {
   send: (message: FromSandbox) => void;
@@ -126,7 +126,7 @@ const MOST_ERROR_CHARACTERS = 500;
 const MOST_HOST_CALLS_AT_ONCE = 128;
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- thrown into the plugin's own code, for its author to read
-const TOO_MANY_WAITING = 'This plugin is already waiting on too many answers from Valence.';
+const TOO_MANY_WAITING = "This plugin is already waiting on too many answers from Valence.";
 
 /**
  * Reads what went wrong inside the sandbox, from the error's own name and message, without trusting
@@ -137,28 +137,28 @@ const TOO_MANY_WAITING = 'This plugin is already waiting on too many answers fro
  * @returns What it said, cut short where a plugin wrote an essay, or that it said nothing.
  */
 const sayWhatWasThrown = (vm: QuickJSContext, handle: QuickJSHandle): SandboxWords => {
-  if (vm.typeof(handle) === 'string') {
-    return { kind: 'thrown', text: vm.getString(handle).slice(0, MOST_ERROR_CHARACTERS) };
+  if (vm.typeof(handle) === "string") {
+    return { kind: "thrown", text: vm.getString(handle).slice(0, MOST_ERROR_CHARACTERS) };
   }
 
-  if (vm.typeof(handle) !== 'object') {
-    return { kind: 'failed' };
+  if (vm.typeof(handle) !== "object") {
+    return { kind: "failed" };
   }
 
   const read = (key: string): string => {
     const property = vm.getProp(handle, key);
-    const text = vm.typeof(property) === 'string' ? vm.getString(property) : '';
+    const text = vm.typeof(property) === "string" ? vm.getString(property) : "";
 
     property.dispose();
 
     return text;
   };
-  const name = read('name');
-  const message = read('message');
+  const name = read("name");
+  const message = read("message");
 
-  const text = (name === '' ? message : `${name}: ${message}`).slice(0, MOST_ERROR_CHARACTERS);
+  const text = (name === "" ? message : `${name}: ${message}`).slice(0, MOST_ERROR_CHARACTERS);
 
-  return text === '' ? { kind: 'failed' } : { kind: 'thrown', text };
+  return text === "" ? { kind: "failed" } : { kind: "thrown", text };
 };
 
 /**
@@ -169,7 +169,7 @@ const sayWhatWasThrown = (vm: QuickJSContext, handle: QuickJSHandle): SandboxWor
  * @returns Whether to stop the sandbox.
  */
 const isFatal = (problem: SandboxWords): boolean =>
-  problem.kind === 'thrown' && /interrupted|out of memory|stack overflow/i.test(problem.text);
+  problem.kind === "thrown" && /interrupted|out of memory|stack overflow/i.test(problem.text);
 
 /**
  * Runs one plugin inside QuickJS, compiled to WebAssembly, for the process it was started in. The
@@ -208,7 +208,7 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
   let cpuMilliseconds = 1000;
 
   const stop = (reason: SandboxWords): void => {
-    channel.send({ type: 'stopped', reason });
+    channel.send({ type: "stopped", reason });
     channel.close(1);
   };
 
@@ -234,14 +234,14 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
     }
   };
 
-  const load = (message: Extract<ToSandbox, { type: 'load' }>): void => {
+  const load = (message: Extract<ToSandbox, { type: "load" }>): void => {
     const vm = quickjs.newContext();
 
     cpuMilliseconds = message.cpuMilliseconds;
     vm.runtime.setMemoryLimit(message.memoryBytes);
     vm.runtime.setMaxStackSize(1024 * 1024);
 
-    const host = vm.newFunction('host', (methodHandle, argsHandle, invocationHandle) => {
+    const host = vm.newFunction("host", (methodHandle, argsHandle, invocationHandle) => {
       const id = nextHostCall;
       const deferred = vm.newPromise();
 
@@ -263,9 +263,9 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
         runJobs(vm);
       });
       channel.send({
-        type: 'hostCall',
+        type: "hostCall",
         id,
-        invocation: vm.typeof(invocationHandle) === 'number' ? vm.getNumber(invocationHandle) : -1,
+        invocation: vm.typeof(invocationHandle) === "number" ? vm.getNumber(invocationHandle) : -1,
         method: vm.getString(methodHandle),
         args: vm.getString(argsHandle),
       });
@@ -273,12 +273,12 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
       return deferred.handle;
     });
 
-    vm.setProp(vm.global, '__valenceHost', host);
+    vm.setProp(vm.global, "__valenceHost", host);
     host.dispose();
 
     for (const [name, value] of [
-      ['__valenceMethods', JSON.stringify(message.methods)],
-      ['__valencePlugin', JSON.stringify(message.plugin)],
+      ["__valenceMethods", JSON.stringify(message.methods)],
+      ["__valencePlugin", JSON.stringify(message.plugin)],
     ] as const) {
       const text = vm.newString(value);
 
@@ -291,13 +291,13 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
     const giveUp = (problem: SandboxWords): void => {
       invokeHandle?.dispose();
       vm.dispose();
-      channel.send({ type: 'loadFailed', problem });
+      channel.send({ type: "loadFailed", problem });
     };
 
     for (const [source, filename] of [
-      [SANDBOX_HELPERS, 'valence-helpers.js'],
-      [PRELUDE, 'valence-prelude.js'],
-      [message.code, 'plugin.js'],
+      [SANDBOX_HELPERS, "valence-helpers.js"],
+      [PRELUDE, "valence-prelude.js"],
+      [message.code, "plugin.js"],
     ] as const) {
       const evaluated = enter(vm, () => vm.evalCode(source, filename));
 
@@ -319,28 +319,28 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
       runJobs(vm);
     }
 
-    const definition = vm.getProp(vm.global, 'valencePlugin');
-    const isDefined = vm.typeof(definition) === 'object';
+    const definition = vm.getProp(vm.global, "valencePlugin");
+    const isDefined = vm.typeof(definition) === "object";
 
     definition.dispose();
 
     if (invokeHandle === null || !isDefined) {
-      giveUp({ kind: 'neverDefined' });
+      giveUp({ kind: "neverDefined" });
 
       return;
     }
 
     loaded = { vm, invoke: invokeHandle };
-    channel.send({ type: 'loaded' });
+    channel.send({ type: "loaded" });
   };
 
-  const invoke = (message: Extract<ToSandbox, { type: 'invoke' }>): void => {
+  const invoke = (message: Extract<ToSandbox, { type: "invoke" }>): void => {
     if (loaded === null) {
       channel.send({
-        type: 'answer',
+        type: "answer",
         id: message.id,
         ok: false,
-        error: { kind: 'notLoaded' },
+        error: { kind: "notLoaded" },
       });
 
       return;
@@ -362,7 +362,7 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
       const problem = sayWhatWasThrown(vm, called.error);
 
       called.error.dispose();
-      channel.send({ type: 'answer', id: message.id, ok: false, error: problem });
+      channel.send({ type: "answer", id: message.id, ok: false, error: problem });
 
       if (isFatal(problem)) {
         stop(problem);
@@ -381,7 +381,7 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
         const problem = sayWhatWasThrown(vm, outcome.error);
 
         outcome.error.dispose();
-        channel.send({ type: 'answer', id: message.id, ok: false, error: problem });
+        channel.send({ type: "answer", id: message.id, ok: false, error: problem });
 
         if (isFatal(problem)) {
           stop(problem);
@@ -390,14 +390,14 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
         return;
       }
 
-      const value = vm.typeof(outcome.value) === 'string' ? vm.getString(outcome.value) : 'null';
+      const value = vm.typeof(outcome.value) === "string" ? vm.getString(outcome.value) : "null";
 
       outcome.value.dispose();
-      channel.send({ type: 'answer', id: message.id, ok: true, value });
+      channel.send({ type: "answer", id: message.id, ok: true, value });
     });
   };
 
-  const answer = (message: Extract<ToSandbox, { type: 'hostAnswer' }>): void => {
+  const answer = (message: Extract<ToSandbox, { type: "hostAnswer" }>): void => {
     const deferred = waitingForHost.get(message.id);
 
     if (deferred === undefined || loaded === null) {
@@ -409,13 +409,13 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
     waitingForHost.delete(message.id);
 
     if (message.ok) {
-      const value = vm.newString(message.value ?? 'null');
+      const value = vm.newString(message.value ?? "null");
 
       deferred.resolve(value);
       value.dispose();
     } else {
       // oxlint-disable-next-line valence/no-hard-coded-strings -- thrown into the plugin's own code, for its author to read
-      const error = vm.newError(message.error ?? 'Valence refused that.');
+      const error = vm.newError(message.error ?? "Valence refused that.");
 
       deferred.reject(error);
       error.dispose();
@@ -438,27 +438,27 @@ const runPluginSandbox = async (channel: SandboxChannel): Promise<void> => {
     }
 
     switch (read.data.type) {
-      case 'load':
+      case "load":
         load(read.data);
         break;
-      case 'invoke':
+      case "invoke":
         invoke(read.data);
         break;
-      case 'hostAnswer':
+      case "hostAnswer":
         answer(read.data);
         break;
     }
   });
 };
 
-if (process.argv.includes('--valence-plugin-sandbox') && process.send !== undefined) {
+if (process.argv.includes("--valence-plugin-sandbox") && process.send !== undefined) {
   void runPluginSandbox({
     send: (message) => {
       process.send?.(JSON.stringify(message));
     },
     listen: (listener) => {
-      process.on('message', (message) => {
-        if (typeof message === 'string') {
+      process.on("message", (message) => {
+        if (typeof message === "string") {
           listener(message);
         }
       });
@@ -468,7 +468,7 @@ if (process.argv.includes('--valence-plugin-sandbox') && process.send !== undefi
     },
   });
 
-  process.on('disconnect', () => {
+  process.on("disconnect", () => {
     process.exit(0);
   });
 }

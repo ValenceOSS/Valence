@@ -1,6 +1,6 @@
-import { cn } from '@ValenceUI/cn';
-import { ScrollFade } from '@ValenceUI/ScrollFade';
-import type { DialogContentProps } from './DialogContent.types';
+import { cn } from "@ValenceUI/cn";
+import { ScrollFade } from "@ValenceUI/ScrollFade";
+import type { DialogContentProps } from "./DialogContent.types";
 
 /**
  * The middle of a dialog, and the only part of it that scrolls — the title and the footer stay
@@ -13,12 +13,12 @@ import type { DialogContentProps } from './DialogContent.types';
 const DialogContent = ({ children, className }: DialogContentProps) => (
   <ScrollFade
     slot="dialog-scroller"
-    className={cn('flex-1 overscroll-none rounded-none px-6 py-5', className)}
+    className={cn("flex-1 overscroll-none rounded-none px-6 py-5", className)}
   >
     {children}
   </ScrollFade>
 );
 
-DialogContent.displayName = 'DialogContent';
+DialogContent.displayName = "DialogContent";
 
 export { DialogContent };

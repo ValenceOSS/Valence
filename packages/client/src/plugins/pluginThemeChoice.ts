@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { PLUGIN_THEME_CHOICE_KEY } from '@ValenceClient/plugins/PLUGIN_THEME_CHOICE_KEY';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { PLUGIN_THEME_CHOICE_KEY } from "@ValenceClient/plugins/PLUGIN_THEME_CHOICE_KEY";
 
 const ChoiceSchema = z
   .string()

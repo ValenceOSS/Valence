@@ -1,5 +1,5 @@
-import { MUSIC_HOME_SECTIONS } from '@ValenceContracts/schemas/MusicPreferences';
-import type { MusicHomeSection } from '@ValenceContracts/schemas/MusicPreferences';
+import { MUSIC_HOME_SECTIONS } from "@ValenceContracts/schemas/MusicPreferences";
+import type { MusicHomeSection } from "@ValenceContracts/schemas/MusicPreferences";
 
 /**
  * The sections of the music home in the order the profile put them, each once, with any it never

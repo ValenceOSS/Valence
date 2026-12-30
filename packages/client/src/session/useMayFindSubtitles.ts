@@ -1,4 +1,4 @@
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 
 /**
  * Whether this account may search for subtitles while watching, by the same rule the server answers
@@ -10,7 +10,7 @@ import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
 const useMayFindSubtitles = (): boolean => {
   const { may } = useWhatIMayDo();
 
-  return may('media.subtitles') || may('media.override');
+  return may("media.subtitles") || may("media.override");
 };
 
 export { useMayFindSubtitles };

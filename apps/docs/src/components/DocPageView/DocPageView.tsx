@@ -1,16 +1,16 @@
-import { Suspense, useEffect, useState } from 'react';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Badge } from '@ValenceUI/Badge';
-import { Reveal } from '@ValenceUI/Reveal';
-import { NAVIGATION } from '@ValenceDocs/content/NAVIGATION';
-import { DocsPageFrame } from '@ValenceDocs/components/DocsPageFrame/DocsPageFrame';
-import { findNeighbours } from '@ValenceDocs/content/findNeighbours';
-import { lazyContent } from '@ValenceDocs/content/lazyContent';
-import { DocContent } from '@ValenceDocs/components/DocPageView/components/DocContent/DocContent';
-import { OnThisPage } from '@ValenceDocs/components/DocPageView/components/OnThisPage/OnThisPage';
-import { PageNeighbours } from '@ValenceDocs/components/DocPageView/components/PageNeighbours/PageNeighbours';
-import type { DocPage } from '@ValenceDocs/content/DocPage.types';
-import type { PageHeading } from '@ValenceDocs/components/DocPageView/components/DocContent/readHeadings';
+import { Suspense, useEffect, useState } from "react";
+import { Spinner } from "@ValenceUI/Spinner";
+import { Badge } from "@ValenceUI/Badge";
+import { Reveal } from "@ValenceUI/Reveal";
+import { NAVIGATION } from "@ValenceDocs/content/NAVIGATION";
+import { DocsPageFrame } from "@ValenceDocs/components/DocsPageFrame/DocsPageFrame";
+import { findNeighbours } from "@ValenceDocs/content/findNeighbours";
+import { lazyContent } from "@ValenceDocs/content/lazyContent";
+import { DocContent } from "@ValenceDocs/components/DocPageView/components/DocContent/DocContent";
+import { OnThisPage } from "@ValenceDocs/components/DocPageView/components/OnThisPage/OnThisPage";
+import { PageNeighbours } from "@ValenceDocs/components/DocPageView/components/PageNeighbours/PageNeighbours";
+import type { DocPage } from "@ValenceDocs/content/DocPage.types";
+import type { PageHeading } from "@ValenceDocs/components/DocPageView/components/DocContent/readHeadings";
 
 type DocPageViewProps = {
   page: DocPage;
@@ -26,15 +26,15 @@ const DocPageView = ({ page }: DocPageViewProps) => {
 
   useEffect(() => {
     const description = document.querySelector('meta[name="description"]');
-    const before = description?.getAttribute('content') ?? '';
+    const before = description?.getAttribute("content") ?? "";
 
     document.title = `${page.title} | Valence Docs`;
-    description?.setAttribute('content', page.description);
+    description?.setAttribute("content", page.description);
     window.scrollTo({ top: 0 });
     setHeadings([]);
 
     return () => {
-      description?.setAttribute('content', before);
+      description?.setAttribute("content", before);
     };
   }, [page]);
 
@@ -75,7 +75,7 @@ const DocPageView = ({ page }: DocPageViewProps) => {
   );
 };
 
-DocPageView.displayName = 'DocPageView';
+DocPageView.displayName = "DocPageView";
 
 export type { DocPageViewProps };
 

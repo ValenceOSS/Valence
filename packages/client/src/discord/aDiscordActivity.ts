@@ -1,7 +1,7 @@
-import { t } from '@ValenceI18n/t';
-import type { DiscordLook } from '@ValenceContracts/schemas/DiscordPresence';
-import type { BuildInfo } from '@ValenceClient/platform/Platform.types';
-import { theDiscordLogo } from '@ValenceClient/discord/theDiscordLogo';
+import { t } from "@ValenceI18n/t";
+import type { DiscordLook } from "@ValenceContracts/schemas/DiscordPresence";
+import type { BuildInfo } from "@ValenceClient/platform/Platform.types";
+import { theDiscordLogo } from "@ValenceClient/discord/theDiscordLogo";
 
 const WATCHING = 3;
 
@@ -9,21 +9,21 @@ const LISTENING = 2;
 
 const SHOWS_THE_DETAILS = 2;
 
-const VALENCE = t('common.valence');
+const VALENCE = t("common.valence");
 
-const BROWSING = t('desktop.main.aDiscordActivity.browsingLibraries');
+const BROWSING = t("desktop.main.aDiscordActivity.browsingLibraries");
 
-const ARTWORK_HOST = 'image.tmdb.org';
+const ARTWORK_HOST = "image.tmdb.org";
 
-const PAUSED = t('common.paused');
+const PAUSED = t("common.paused");
 
-const BETWEEN = ' · ';
+const BETWEEN = " · ";
 
 const A_SECOND = 1000;
 
 type WhatIsPlaying =
   | {
-      kind: 'watching';
+      kind: "watching";
       title: string;
       series: string | null;
       season: number | null;
@@ -38,7 +38,7 @@ type WhatIsPlaying =
       look: DiscordLook;
     }
   | {
-      kind: 'listening';
+      kind: "listening";
       title: string;
       artists: string[];
       startedAt: number;
@@ -49,7 +49,7 @@ type WhatIsPlaying =
       party: { id: string; size: number } | null;
       look: DiscordLook;
     }
-  | { kind: 'browsing'; look: DiscordLook };
+  | { kind: "browsing"; look: DiscordLook };
 
 type DiscordActivity = {
   type: number;
@@ -81,7 +81,7 @@ type DiscordActivity = {
  * @returns What the badge says when somebody rests on it.
  */
 const theBadgeTextFor = (isPaused: boolean): string =>
-  isPaused ? t('common.paused') : t('common.playing');
+  isPaused ? t("common.paused") : t("common.playing");
 
 /**
  * Says how many other people are watching this together.
@@ -98,7 +98,7 @@ const theCompanyIn = (party: { id: string; size: number } | null): string | null
     return null;
   }
 
-  return t('desktop.main.aDiscordActivity.withOthers', { count: party.size - 1 });
+  return t("desktop.main.aDiscordActivity.withOthers", { count: party.size - 1 });
 };
 
 /**
@@ -120,7 +120,7 @@ const theArtistsIn = (artists: string[]): string | null => {
   const last = artists[artists.length - 1];
   const rest = artists.slice(0, -1);
 
-  return `${rest.join(', ')} & ${last}`;
+  return `${rest.join(", ")} & ${last}`;
 };
 
 /**
@@ -139,13 +139,13 @@ const theStateLine = (
 ): string | undefined => {
   const together = theCompanyIn(party);
   const body = [line, together].filter((part) => part !== null).join(BETWEEN);
-  const said = body === '' ? null : body;
+  const said = body === "" ? null : body;
 
   return (
     (isPaused
       ? said === null
         ? PAUSED
-        : t('desktop.main.aDiscordActivity.pausedLine', { line: said })
+        : t("desktop.main.aDiscordActivity.pausedLine", { line: said })
       : said) ?? undefined
   );
 };
@@ -170,7 +170,7 @@ const theArtworkFor = (artwork: string | null): string | undefined => {
 
   const asked = URL.parse(artwork);
 
-  return asked !== null && asked.protocol === 'https:' && asked.hostname === ARTWORK_HOST
+  return asked !== null && asked.protocol === "https:" && asked.hostname === ARTWORK_HOST
     ? artwork
     : undefined;
 };
@@ -193,7 +193,7 @@ const theTracksArtworkFor = (artwork: string | null): string | undefined => {
 
   const asked = URL.parse(artwork);
 
-  return asked !== null && asked.protocol === 'https:' ? artwork : undefined;
+  return asked !== null && asked.protocol === "https:" ? artwork : undefined;
 };
 
 /**
@@ -257,7 +257,7 @@ const theTracksArtworkFor = (artwork: string | null): string | undefined => {
 const aDiscordActivity = (
   playing: WhatIsPlaying | null,
   openedAt: number,
-  build: Pick<BuildInfo, 'version' | 'isADevBuild'> | null = null,
+  build: Pick<BuildInfo, "version" | "isADevBuild"> | null = null,
 ): DiscordActivity | null => {
   if (playing === null) {
     return null;
@@ -266,9 +266,9 @@ const aDiscordActivity = (
   const { look } = playing;
   const logo = theDiscordLogo(look, build?.isADevBuild === true);
   const named =
-    build === null ? VALENCE : t('screens.adminPage.valenceVersion', { version: build.version });
+    build === null ? VALENCE : t("screens.adminPage.valenceVersion", { version: build.version });
 
-  if (playing.kind === 'browsing') {
+  if (playing.kind === "browsing") {
     return {
       type: WATCHING,
       details: BROWSING,
@@ -282,17 +282,17 @@ const aDiscordActivity = (
     : {
         timestamps: {
           start: Math.floor(playing.startedAt / A_SECOND),
-          ...(playing.endsAt === null || look.time === 'elapsed'
+          ...(playing.endsAt === null || look.time === "elapsed"
             ? {}
             : { end: Math.floor(playing.endsAt / A_SECOND) }),
         },
       };
   const company = look.showsPartySize ? playing.party : null;
-  const party: Pick<DiscordActivity, 'party'> =
+  const party: Pick<DiscordActivity, "party"> =
     company === null ? {} : { party: { id: company.id, size: [company.size, company.size] } };
-  const shown = look.statusShows === 'title' ? { status_display_type: SHOWS_THE_DETAILS } : {};
+  const shown = look.statusShows === "title" ? { status_display_type: SHOWS_THE_DETAILS } : {};
 
-  if (playing.kind === 'listening') {
+  if (playing.kind === "listening") {
     const artists = theArtistsIn(playing.artists);
     const state = theStateLine(artists, company, playing.isPaused);
 
@@ -319,8 +319,8 @@ const aDiscordActivity = (
   };
 
   const episode =
-    typeof playing.season === 'number' && typeof playing.episode === 'number'
-      ? t('desktop.main.aDiscordActivity.seriesSeasonEpisodeEpisode', {
+    typeof playing.season === "number" && typeof playing.episode === "number"
+      ? t("desktop.main.aDiscordActivity.seriesSeasonEpisodeEpisode", {
           season: playing.season.toString(),
           episode: playing.episode.toString(),
         })
@@ -330,8 +330,8 @@ const aDiscordActivity = (
     playing.tmdbId === null || !look.showsTmdbLink
       ? null
       : {
-          label: t('desktop.main.aDiscordActivity.viewOnTMDB'),
-          url: `https://www.themoviedb.org/${playing.isSeries ? 'tv' : 'movie'}/${playing.tmdbId}`,
+          label: t("desktop.main.aDiscordActivity.viewOnTMDB"),
+          url: `https://www.themoviedb.org/${playing.isSeries ? "tv" : "movie"}/${playing.tmdbId}`,
         };
 
   const line = playing.series === null ? null : (episode ?? playing.title);

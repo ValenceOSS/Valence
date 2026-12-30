@@ -1,7 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { WaitingOnYou } from './WaitingOnYou';
+import { fireEvent, render, screen } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { WaitingOnYou } from "./WaitingOnYou";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -17,7 +17,7 @@ const attention = vi.hoisted(() => ({
   isLatestADevBuild: false,
 }));
 
-vi.mock('@ValenceScreens/admin/useAdminAttention', () => ({
+vi.mock("@ValenceScreens/admin/useAdminAttention", () => ({
   useAdminAttention: () => attention,
 }));
 
@@ -30,12 +30,12 @@ vi.mock('@ValenceScreens/admin/useAdminAttention', () => ({
  */
 const draw = (hasRequests: boolean, onOpenPanel = vi.fn()) => {
   vi.stubGlobal(
-    'fetch',
+    "fetch",
     vi.fn((path: string) =>
       Promise.resolve(
         new Response(
           JSON.stringify(
-            path.includes('availability') ? { isEnabled: hasRequests } : { records: [], total: 0 },
+            path.includes("availability") ? { isEnabled: hasRequests } : { records: [], total: 0 },
           ),
         ),
       ),
@@ -51,33 +51,33 @@ const draw = (hasRequests: boolean, onOpenPanel = vi.fn()) => {
   );
 };
 
-describe('WaitingOnYou', () => {
-  it('opens the page a count is dealt with on', async () => {
+describe("WaitingOnYou", () => {
+  it("opens the page a count is dealt with on", async () => {
     const onOpenPanel = vi.fn();
 
     draw(false, onOpenPanel);
-    fireEvent.click(await screen.findByRole('button', { name: /Library problems/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Library problems/ }));
 
-    expect(onOpenPanel).toHaveBeenCalledWith('media');
+    expect(onOpenPanel).toHaveBeenCalledWith("media");
   });
 
-  it('opens the catalogue for failed requests, where they are listed', async () => {
+  it("opens the catalogue for failed requests, where they are listed", async () => {
     const onOpenPanel = vi.fn();
 
     draw(true, onOpenPanel);
-    fireEvent.click(await screen.findByRole('button', { name: /Failed requests/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Failed requests/ }));
 
-    expect(onOpenPanel).toHaveBeenCalledWith('catalogue');
+    expect(onOpenPanel).toHaveBeenCalledWith("catalogue");
   });
 
-  it('leaves out what has nothing waiting', async () => {
+  it("leaves out what has nothing waiting", async () => {
     draw(true);
 
-    expect(await screen.findByRole('button', { name: /Failed requests/ })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Requests to approve/ })).not.toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /Failed requests/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Requests to approve/ })).not.toBeInTheDocument();
   });
 
-  it('sets a display name so devtools can identify it', () => {
-    expect(WaitingOnYou.displayName).toBe('WaitingOnYou');
+  it("sets a display name so devtools can identify it", () => {
+    expect(WaitingOnYou.displayName).toBe("WaitingOnYou");
   });
 });

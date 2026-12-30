@@ -1,4 +1,4 @@
-import type { Segment } from '@ValenceMobile/components/SegmentedRow/SegmentedRow.types';
+import type { Segment } from "@ValenceMobile/components/SegmentedRow/SegmentedRow.types";
 
 type AChoiceMenuProps = {
   label: string;

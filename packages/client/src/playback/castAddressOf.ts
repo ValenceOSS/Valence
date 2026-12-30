@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const CastAddressSchema = z.object({ manifestUrl: z.string().min(1) });
 
@@ -11,7 +11,7 @@ const CastAddressSchema = z.object({ manifestUrl: z.string().min(1) });
  */
 const castAddressOf = async (sessionId: string): Promise<string | null> => {
   const answer = await fetch(`/api/playback/session/${encodeURIComponent(sessionId)}/cast`, {
-    method: 'POST',
+    method: "POST",
   }).catch(() => null);
   const read = answer?.ok === true ? await answer.json().catch(() => null) : null;
   const parsed = CastAddressSchema.safeParse(read);

@@ -1,8 +1,8 @@
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type BrokerScope =
   | {
-      kind: 'viewer';
+      kind: "viewer";
       profileId: string;
       accountId: string;
       isAdmin: boolean;
@@ -11,12 +11,12 @@ type BrokerScope =
       app?: { id: string; label: string; profileName: string };
     }
   | {
-      kind: 'background';
+      kind: "background";
       profileId: string | null;
       jobId?: string;
       isHousehold?: boolean;
       isHomeRow?: boolean;
     }
-  | { kind: 'nobody' };
+  | { kind: "nobody" };
 
 export type { BrokerScope };

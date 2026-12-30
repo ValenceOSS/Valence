@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { createSendLimiter } from './createSendLimiter';
+import { describe, expect, it } from "vitest";
+import { createSendLimiter } from "./createSendLimiter";
 
-describe('createSendLimiter', () => {
-  it('lets as many through a second as allowed, and holds the next until the window moves', async () => {
+describe("createSendLimiter", () => {
+  it("lets as many through a second as allowed, and holds the next until the window moves", async () => {
     let at = 0;
     const waits: number[] = [];
     const waitTurn = createSendLimiter(
@@ -26,7 +26,7 @@ describe('createSendLimiter', () => {
     expect(at).toBe(1000);
   });
 
-  it('takes turns in the order asked', async () => {
+  it("takes turns in the order asked", async () => {
     let at = 0;
     const order: number[] = [];
     const waitTurn = createSendLimiter(

@@ -1,27 +1,27 @@
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { useShell } from '@ValenceClient/shell/useShell';
-import { notificationQueries } from '@ValenceClient/query/notificationQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { useShell } from "@ValenceClient/shell/useShell";
+import { notificationQueries } from "@ValenceClient/query/notificationQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import {
   readGetStartedProgress,
   saveGetStartedProgress,
-} from '@ValenceClient/getStarted/getStartedProgress';
-import { DOCS_ADDRESS } from '@ValenceContracts/constants/DOCS_ADDRESS';
-import { GetStarted } from '@ValenceScreens/components/GetStarted/GetStarted';
-import { canReceivePush, subscribeToPush } from '@ValenceScreens/notifications/subscribeToPush';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { hasSeenTour } from '@ValenceScreens/tour/tourPreference';
-import { useSignInStanding } from '@ValenceScreens/passkeys/useSignInStanding';
-import type { GetStartedProgress } from '@ValenceClient/getStarted/getStartedProgress';
+} from "@ValenceClient/getStarted/getStartedProgress";
+import { DOCS_ADDRESS } from "@ValenceContracts/constants/DOCS_ADDRESS";
+import { GetStarted } from "@ValenceScreens/components/GetStarted/GetStarted";
+import { canReceivePush, subscribeToPush } from "@ValenceScreens/notifications/subscribeToPush";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { hasSeenTour } from "@ValenceScreens/tour/tourPreference";
+import { useSignInStanding } from "@ValenceScreens/passkeys/useSignInStanding";
+import type { GetStartedProgress } from "@ValenceClient/getStarted/getStartedProgress";
 import type {
   GetStartedSection,
   GetStartedStepStatus,
-} from '@ValenceScreens/components/GetStarted/GetStarted.types';
-import type { GetStartedHostProps } from './GetStartedHost.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceScreens/components/GetStarted/GetStarted.types";
+import type { GetStartedHostProps } from "./GetStartedHost.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Where a step stands: done where they have done it or the app can tell it is done, skipped where
@@ -38,10 +38,10 @@ const statusOf = (
   isKnownDone = false,
 ): GetStartedStepStatus =>
   isKnownDone || progress.done.includes(id)
-    ? 'done'
+    ? "done"
     : progress.skipped.includes(id)
-      ? 'skipped'
-      : 'open';
+      ? "skipped"
+      : "open";
 
 /**
  * Shows somebody new the few things worth doing first, in a list in the corner of the app: setting
@@ -64,9 +64,9 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
   const kept = useQuery(viewingQueries.favourites(watcher?.id ?? null));
   const household = useQuery(profileQueries.list());
   const howToPush = useQuery(notificationQueries.settings());
-  const pushKey = howToPush.data?.pushPublicKey ?? '';
+  const pushKey = howToPush.data?.pushPublicKey ?? "";
   const isPushOn = howToPush.data?.preferences.some((one) => one.push) ?? false;
-  const canPush = pushKey !== '' && canReceivePush();
+  const canPush = pushKey !== "" && canReceivePush();
 
   if (
     isLoading ||
@@ -88,110 +88,110 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
 
   const sections: GetStartedSection[] = [
     {
-      id: 'yours',
-      title: t('screens.getStarted.makeItYours'),
+      id: "yours",
+      title: t("screens.getStarted.makeItYours"),
       steps: [
         {
-          id: 'picture',
-          title: t('screens.getStarted.addAProfilePicture'),
-          description: t('screens.getStarted.soEveryoneSeesWhoIsWatching'),
-          actionLabel: t('common.chooseAPicture'),
-          status: statusOf(progress, 'picture', (watcher?.avatar.kind ?? 'initial') !== 'initial'),
+          id: "picture",
+          title: t("screens.getStarted.addAProfilePicture"),
+          description: t("screens.getStarted.soEveryoneSeesWhoIsWatching"),
+          actionLabel: t("common.chooseAPicture"),
+          status: statusOf(progress, "picture", (watcher?.avatar.kind ?? "initial") !== "initial"),
           onAction: () => {
-            go({ section: 'account', account: 'profile' });
+            go({ section: "account", account: "profile" });
           },
         },
         ...(watcher?.isOwner === true
           ? [
               {
-                id: 'people',
-                title: t('screens.getStarted.addWhoWatchesWithYou'),
-                description: t('screens.getStarted.everybodyGetsTheirOwnProfile'),
-                actionLabel: t('screens.getStarted.addProfiles'),
-                status: statusOf(progress, 'people', (household.data?.profiles.length ?? 0) > 1),
+                id: "people",
+                title: t("screens.getStarted.addWhoWatchesWithYou"),
+                description: t("screens.getStarted.everybodyGetsTheirOwnProfile"),
+                actionLabel: t("screens.getStarted.addProfiles"),
+                status: statusOf(progress, "people", (household.data?.profiles.length ?? 0) > 1),
                 onAction: () => {
-                  did('people');
-                  go({ section: 'account', account: 'profiles' });
+                  did("people");
+                  go({ section: "account", account: "profiles" });
                 },
               },
               {
-                id: 'passkey',
-                title: t('phone.theWayIn.signInWithAPasskey'),
-                description: t('screens.getStarted.yourFaceOrFingerprint'),
-                actionLabel: t('common.addAPasskey'),
-                status: statusOf(progress, 'passkey', standing === 'hasPasskey'),
+                id: "passkey",
+                title: t("phone.theWayIn.signInWithAPasskey"),
+                description: t("screens.getStarted.yourFaceOrFingerprint"),
+                actionLabel: t("common.addAPasskey"),
+                status: statusOf(progress, "passkey", standing === "hasPasskey"),
                 onAction: () => {
-                  did('passkey');
-                  go({ section: 'account', account: 'security' });
+                  did("passkey");
+                  go({ section: "account", account: "security" });
                 },
               },
             ]
           : []),
         {
-          id: 'favourite',
-          title: t('screens.getStarted.keepAFavourite'),
-          description: t('screens.getStarted.favouritesHaveARow'),
-          actionLabel: t('screens.getStarted.browseFilms'),
-          status: statusOf(progress, 'favourite', (kept.data?.length ?? 0) > 0),
+          id: "favourite",
+          title: t("screens.getStarted.keepAFavourite"),
+          description: t("screens.getStarted.favouritesHaveARow"),
+          actionLabel: t("screens.getStarted.browseFilms"),
+          status: statusOf(progress, "favourite", (kept.data?.length ?? 0) > 0),
           onAction: () => {
-            go({ section: 'films' });
+            go({ section: "films" });
           },
         },
       ],
     },
     {
-      id: 'more',
-      title: t('screens.getStarted.discoverMore'),
+      id: "more",
+      title: t("screens.getStarted.discoverMore"),
       steps: [
         {
-          id: 'phone',
-          title: t('screens.getStarted.getThePhoneApp'),
-          description: t('screens.getStarted.watchAndDownloadOnYourPhone'),
-          actionLabel: t('screens.getStarted.getTheApp'),
-          status: statusOf(progress, 'phone'),
+          id: "phone",
+          title: t("screens.getStarted.getThePhoneApp"),
+          description: t("screens.getStarted.watchAndDownloadOnYourPhone"),
+          actionLabel: t("screens.getStarted.getTheApp"),
+          status: statusOf(progress, "phone"),
           onAction: () => {
-            did('phone');
-            window.open(`${DOCS_ADDRESS}/use/the-phone-app`, '_blank', 'noopener');
+            did("phone");
+            window.open(`${DOCS_ADDRESS}/use/the-phone-app`, "_blank", "noopener");
           },
         },
         ...(watcher?.isOwner === true
           ? [
               {
-                id: 'television',
-                title: t('screens.getStarted.watchOnYourTelevision'),
-                description: t('screens.getStarted.signTheTelevisionInWithACode'),
-                actionLabel: t('screens.getStarted.signInATelevision'),
-                status: statusOf(progress, 'television'),
+                id: "television",
+                title: t("screens.getStarted.watchOnYourTelevision"),
+                description: t("screens.getStarted.signTheTelevisionInWithACode"),
+                actionLabel: t("screens.getStarted.signInATelevision"),
+                status: statusOf(progress, "television"),
                 onAction: () => {
-                  did('television');
-                  go({ section: 'account', account: 'devices' });
+                  did("television");
+                  go({ section: "account", account: "devices" });
                 },
               },
             ]
           : []),
         {
-          id: 'together',
-          title: t('screens.mediaDetailDialog.watchTogether'),
-          description: t('screens.getStarted.startAWatchPartyFromAnyFilm'),
-          actionLabel: t('screens.getStarted.findSomethingToWatch'),
-          status: statusOf(progress, 'together'),
+          id: "together",
+          title: t("screens.mediaDetailDialog.watchTogether"),
+          description: t("screens.getStarted.startAWatchPartyFromAnyFilm"),
+          actionLabel: t("screens.getStarted.findSomethingToWatch"),
+          status: statusOf(progress, "together"),
           onAction: () => {
-            did('together');
-            go({ section: 'home' });
+            did("together");
+            go({ section: "home" });
           },
         },
         ...(canPush
           ? [
               {
-                id: 'notifications',
-                title: t('screens.getStarted.turnOnNotifications'),
-                description: t('screens.getStarted.hearWhenSomethingArrives'),
-                actionLabel: t('screens.getStarted.turnOn'),
-                status: statusOf(progress, 'notifications', isPushOn),
+                id: "notifications",
+                title: t("screens.getStarted.turnOnNotifications"),
+                description: t("screens.getStarted.hearWhenSomethingArrives"),
+                actionLabel: t("screens.getStarted.turnOn"),
+                status: statusOf(progress, "notifications", isPushOn),
                 onAction: () => {
                   void subscribeToPush(pushKey).then((isOn) => {
                     if (isOn) {
-                      did('notifications');
+                      did("notifications");
                     }
                   });
                 },
@@ -203,7 +203,7 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
   ];
 
   const isEverythingSettled = sections.every((section) =>
-    section.steps.every((step) => step.status !== 'open'),
+    section.steps.every((step) => step.status !== "open"),
   );
 
   if (isEverythingSettled) {
@@ -212,7 +212,7 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
 
   return (
     <GetStarted
-      title={t('screens.getStarted.getStartedWithName', { name })}
+      title={t("screens.getStarted.getStartedWithName", { name })}
       sections={sections}
       isCollapsed={progress.isCollapsed}
       onCollapsedChange={(isCollapsed) => {
@@ -228,6 +228,6 @@ const GetStartedHost = ({ accountId, name }: GetStartedHostProps) => {
   );
 };
 
-GetStartedHost.displayName = 'GetStartedHost';
+GetStartedHost.displayName = "GetStartedHost";
 
 export { GetStartedHost };

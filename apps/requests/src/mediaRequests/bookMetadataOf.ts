@@ -1,9 +1,9 @@
 /* oxlint-disable valence/no-hard-coded-strings -- an OPF document, which book readers and servers read in its own terms */
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 type BookAbout = Pick<
   MediaRequestRecord,
-  'title' | 'artistName' | 'year' | 'overview' | 'openLibraryId'
+  "title" | "artistName" | "year" | "overview" | "openLibraryId"
 > & { narrators: readonly string[]; series: string | null };
 
 /**
@@ -14,10 +14,10 @@ type BookAbout = Pick<
  */
 const escaped = (text: string): string =>
   text
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 
 /**
  * What is known of a book as an OPF document, the metadata file Calibre, Audiobookshelf and most
@@ -51,10 +51,10 @@ const bookMetadataOf = (about: BookAbout): string =>
     ...(about.series === null
       ? []
       : [`    <meta name="calibre:series" content="${escaped(about.series)}"/>`]),
-    '  </metadata>',
-    '</package>',
-    '',
-  ].join('\n');
+    "  </metadata>",
+    "</package>",
+    "",
+  ].join("\n");
 
 export type { BookAbout };
 

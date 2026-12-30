@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Handlers, RealtimeClient } from './createRealtimeClient';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Handlers, RealtimeClient } from "./createRealtimeClient";
 
 const links: Handlers[] = [];
 
@@ -18,8 +18,8 @@ const startAfresh = async (): Promise<{
   links.length = 0;
   closed = 0;
 
-  const { installPlatform } = await import('@ValenceClient/platform/installPlatform');
-  const { aFakePlatform } = await import('@ValenceClient/testing/aFakePlatform');
+  const { installPlatform } = await import("@ValenceClient/platform/installPlatform");
+  const { aFakePlatform } = await import("@ValenceClient/testing/aFakePlatform");
 
   installPlatform({
     ...aFakePlatform(),
@@ -35,8 +35,8 @@ const startAfresh = async (): Promise<{
     },
   });
 
-  const { getRealtimeClient } = await import('./getRealtimeClient');
-  const { reconnectRealtimeClient } = await import('./reconnectRealtimeClient');
+  const { getRealtimeClient } = await import("./getRealtimeClient");
+  const { reconnectRealtimeClient } = await import("./reconnectRealtimeClient");
 
   return { getRealtimeClient, reconnectRealtimeClient };
 };
@@ -49,8 +49,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('reconnectRealtimeClient', () => {
-  it('closes the connection held and opens another', async () => {
+describe("reconnectRealtimeClient", () => {
+  it("closes the connection held and opens another", async () => {
     const { getRealtimeClient, reconnectRealtimeClient } = await startAfresh();
 
     getRealtimeClient();
@@ -60,7 +60,7 @@ describe('reconnectRealtimeClient', () => {
     expect(closed).toBe(1);
   });
 
-  it('keeps the one client, so everything listening on it hears the new connection', async () => {
+  it("keeps the one client, so everything listening on it hears the new connection", async () => {
     const { getRealtimeClient, reconnectRealtimeClient } = await startAfresh();
 
     const client = getRealtimeClient();
@@ -76,7 +76,7 @@ describe('reconnectRealtimeClient', () => {
     expect(client.isLive()).toBe(true);
   });
 
-  it('leaves one connection open where none was held yet', async () => {
+  it("leaves one connection open where none was held yet", async () => {
     const { reconnectRealtimeClient } = await startAfresh();
 
     reconnectRealtimeClient();

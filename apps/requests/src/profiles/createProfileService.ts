@@ -1,14 +1,14 @@
-import { randomUUID } from 'node:crypto';
+import { randomUUID } from "node:crypto";
 import {
   QualityProfileChangeSchema,
   QualityProfileDraftSchema,
-} from '@ValenceContracts/schemas/QualityProfile';
+} from "@ValenceContracts/schemas/QualityProfile";
 import type {
   QualityProfile,
   QualityProfileChange,
   QualityProfileDraft,
-} from '@ValenceContracts/schemas/QualityProfile';
-import type { RecordStore } from '@ValenceRequests/stores/RecordStore';
+} from "@ValenceContracts/schemas/QualityProfile";
+import type { RecordStore } from "@ValenceRequests/stores/RecordStore";
 
 type CreateProfileServiceOptions = {
   store: RecordStore<QualityProfile>;

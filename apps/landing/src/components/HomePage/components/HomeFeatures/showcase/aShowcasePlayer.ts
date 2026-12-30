@@ -1,25 +1,25 @@
-import { createMusicPlayer } from '@ValenceClient/music/createMusicPlayer';
-import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
-import { DEFAULT_MUSIC_PREFERENCES } from '@ValenceClient/music/musicPreferences';
-import { SHOWCASE_MUSIC_LIBRARY } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_MUSIC_LIBRARY';
+import { createMusicPlayer } from "@ValenceClient/music/createMusicPlayer";
+import type { MusicPlayer } from "@ValenceClient/music/createMusicPlayer";
+import { DEFAULT_MUSIC_PREFERENCES } from "@ValenceClient/music/musicPreferences";
+import { SHOWCASE_MUSIC_LIBRARY } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_MUSIC_LIBRARY";
 
 const ESPRESSO = {
-  id: '00000000-0000-4000-8000-000000000401',
+  id: "00000000-0000-4000-8000-000000000401",
   libraryId: SHOWCASE_MUSIC_LIBRARY.id,
-  title: 'Espresso',
+  title: "Espresso",
   artists: [
-    { id: '00000000-0000-4000-8000-000000000201', name: 'Sabrina Carpenter', pictureUrl: null },
+    { id: "00000000-0000-4000-8000-000000000201", name: "Sabrina Carpenter", pictureUrl: null },
   ],
   album: {
-    id: '00000000-0000-4000-8000-000000000101',
-    title: 'Short n’ Sweet',
+    id: "00000000-0000-4000-8000-000000000101",
+    title: "Short n’ Sweet",
     hasArtwork: true,
     releaseGroupId: null,
   },
   discNumber: 1,
   trackNumber: 2,
   durationSeconds: 175,
-  codec: 'flac',
+  codec: "flac",
   isLossless: true,
   isExplicit: false,
   bitDepth: 24,
@@ -40,7 +40,7 @@ const ESPRESSO = {
 const aShowcasePlayer = (): MusicPlayer => {
   const player = createMusicPlayer({
     audio: {
-      src: '',
+      src: "",
       currentTime: 68,
       duration: ESPRESSO.durationSeconds,
       volume: 1,
@@ -50,7 +50,7 @@ const aShowcasePlayer = (): MusicPlayer => {
       pause: () => undefined,
       addEventListener: () => undefined,
     },
-    streamUrl: () => '',
+    streamUrl: () => "",
     canPlay: () => true,
     fetchTracks: () => Promise.resolve([ESPRESSO]),
     report: () => undefined,

@@ -1,7 +1,7 @@
-import { askersOf } from '@ValenceContracts/functions/askersOf';
-import { isMyAsk } from '@ValenceContracts/functions/isMyAsk';
-import type { Me } from '@ValenceContracts/functions/isMyAsk';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { askersOf } from "@ValenceContracts/functions/askersOf";
+import { isMyAsk } from "@ValenceContracts/functions/isMyAsk";
+import type { Me } from "@ValenceContracts/functions/isMyAsk";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Whether the person looking asked for a request themselves — their own profile, not only somebody
@@ -12,7 +12,7 @@ import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
  * @returns Whether they asked for it.
  */
 const isAskedByMe = (
-  request: Pick<MediaRequest, 'requestedBy' | 'alsoAskedBy' | 'origin'>,
+  request: Pick<MediaRequest, "requestedBy" | "alsoAskedBy" | "origin">,
   me: Me | null,
 ): boolean => askersOf(request).some((asker) => isMyAsk(asker, me));
 

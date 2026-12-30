@@ -1,7 +1,7 @@
-import { createMiddleware } from 'hono/factory';
-import { refuse } from '@ValenceI18n/refuse';
+import { createMiddleware } from "hono/factory";
+import { refuse } from "@ValenceI18n/refuse";
 
-const API_KEY_HEADER = 'x-api-key';
+const API_KEY_HEADER = "x-api-key";
 
 const WHAT_A_KEY_MAY_ASK = /^\/api\/auth\/get-session$/u;
 
@@ -27,7 +27,7 @@ const createApiKeyAuthBlock = () =>
       return undefined;
     }
 
-    return context.json(refuse('error.apiKey.aKeyCannotChangeHowItsAccount'), 403);
+    return context.json(refuse("error.apiKey.aKeyCannotChangeHowItsAccount"), 403);
   });
 
 export { createApiKeyAuthBlock };

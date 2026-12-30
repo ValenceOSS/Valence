@@ -1,6 +1,6 @@
-import type { SeriesShape } from '@ValenceServer/library/MetadataProvider';
-import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
-import type { StoredTitleEdit } from './createTitleEditStore';
+import type { SeriesShape } from "@ValenceServer/library/MetadataProvider";
+import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
+import type { StoredTitleEdit } from "./createTitleEditStore";
 
 /**
  * Finds the text an edit kept for one field of one title, where there is an edit for it.
@@ -21,7 +21,7 @@ const editedText = (
     return undefined;
   }
 
-  return typeof edit.value === 'string' ? edit.value : null;
+  return typeof edit.value === "string" ? edit.value : null;
 };
 
 /**
@@ -39,8 +39,8 @@ const overlayShowEdits = (
   showKey: string,
   edits: readonly StoredTitleEdit[],
 ): SeriesShape | null => {
-  const overview = editedText(edits, showKey, 'overview');
-  const status = editedText(edits, showKey, 'status');
+  const overview = editedText(edits, showKey, "overview");
+  const status = editedText(edits, showKey, "status");
 
   if (shape === null) {
     return overview === undefined && status === undefined
@@ -54,9 +54,9 @@ const overlayShowEdits = (
     status: status === undefined ? (shape.status ?? null) : status,
     seasons: shape.seasons.map((season) => {
       const seasonKey = `${showKey}:s${season.seasonNumber.toString()}`;
-      const name = editedText(edits, seasonKey, 'title');
-      const seasonOverview = editedText(edits, seasonKey, 'overview');
-      const airDate = editedText(edits, seasonKey, 'releaseDate');
+      const name = editedText(edits, seasonKey, "title");
+      const seasonOverview = editedText(edits, seasonKey, "overview");
+      const airDate = editedText(edits, seasonKey, "releaseDate");
 
       return {
         ...season,

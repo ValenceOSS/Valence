@@ -1,6 +1,6 @@
-import { thePhonesSocket } from './thePhonesSocket';
-import { THE_SERVER_ADDRESS } from './THE_SERVER_ADDRESS';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import { thePhonesSocket } from "./thePhonesSocket";
+import { THE_SERVER_ADDRESS } from "./THE_SERVER_ADDRESS";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 const aStore = (address: string): DeviceStore => {
   const held = new Map([[THE_SERVER_ADDRESS, address]]);
@@ -63,7 +63,7 @@ beforeEach(() => {
   handlers.onOpen.mockClear();
   handlers.onMessage.mockClear();
   handlers.onClose.mockClear();
-  Object.defineProperty(globalThis, 'WebSocket', { configurable: true, value: ASocket });
+  Object.defineProperty(globalThis, "WebSocket", { configurable: true, value: ASocket });
 });
 
 const onceItHasAsked = async () => {
@@ -71,39 +71,39 @@ const onceItHasAsked = async () => {
   await Promise.resolve();
 };
 
-describe('thePhonesSocket', () => {
-  it('opens against the server this phone watches', async () => {
-    thePhonesSocket(aStore('http://192.168.1.36:8420'))(handlers);
+describe("thePhonesSocket", () => {
+  it("opens against the server this phone watches", async () => {
+    thePhonesSocket(aStore("http://192.168.1.36:8420"))(handlers);
     await onceItHasAsked();
 
-    expect(opened[0]).toBe('ws://192.168.1.36:8420/api/realtime');
+    expect(opened[0]).toBe("ws://192.168.1.36:8420/api/realtime");
   });
 
-  it('turns a secure address into a secure socket, which a server behind tls insists on', async () => {
-    thePhonesSocket(aStore('https://valence.example'))(handlers);
+  it("turns a secure address into a secure socket, which a server behind tls insists on", async () => {
+    thePhonesSocket(aStore("https://valence.example"))(handlers);
     await onceItHasAsked();
 
-    expect(opened[0]).toBe('wss://valence.example/api/realtime');
+    expect(opened[0]).toBe("wss://valence.example/api/realtime");
   });
 
-  it('passes on what the server said', async () => {
-    thePhonesSocket(aStore('http://one.local:8420'))(handlers);
+  it("passes on what the server said", async () => {
+    thePhonesSocket(aStore("http://one.local:8420"))(handlers);
     await onceItHasAsked();
     ASocket.latest?.onmessage?.({ data: '{"kind":"hello"}' });
 
     expect(handlers.onMessage).toHaveBeenCalledWith('{"kind":"hello"}');
   });
 
-  it('ignores a frame that is not text, rather than passing on nothing', async () => {
-    thePhonesSocket(aStore('http://one.local:8420'))(handlers);
+  it("ignores a frame that is not text, rather than passing on nothing", async () => {
+    thePhonesSocket(aStore("http://one.local:8420"))(handlers);
     await onceItHasAsked();
     Reflect.apply(ASocket.latest?.onmessage ?? (() => undefined), null, [{ data: 42 }]);
 
     expect(handlers.onMessage).not.toHaveBeenCalled();
   });
 
-  it('says when it opened and when it ended', async () => {
-    thePhonesSocket(aStore('http://one.local:8420'))(handlers);
+  it("says when it opened and when it ended", async () => {
+    thePhonesSocket(aStore("http://one.local:8420"))(handlers);
     await onceItHasAsked();
     ASocket.latest?.onopen?.();
     ASocket.latest?.onclose?.();
@@ -112,38 +112,38 @@ describe('thePhonesSocket', () => {
     expect(handlers.onClose).toHaveBeenCalled();
   });
 
-  it('closes rather than leaving a socket that errored open', async () => {
-    thePhonesSocket(aStore('http://one.local:8420'))(handlers);
+  it("closes rather than leaving a socket that errored open", async () => {
+    thePhonesSocket(aStore("http://one.local:8420"))(handlers);
     await onceItHasAsked();
     ASocket.latest?.onerror?.();
 
     expect(ASocket.latest?.closed).toBe(true);
   });
 
-  it('does not send down a socket that is not open', async () => {
-    const link = thePhonesSocket(aStore('http://one.local:8420'))(handlers);
+  it("does not send down a socket that is not open", async () => {
+    const link = thePhonesSocket(aStore("http://one.local:8420"))(handlers);
     await onceItHasAsked();
 
-    Reflect.set(ASocket.latest ?? {}, 'readyState', 3);
-    link.send('hello');
+    Reflect.set(ASocket.latest ?? {}, "readyState", 3);
+    link.send("hello");
 
     expect(ASocket.latest?.sent).toEqual([]);
   });
 
-  it('leaves the session to the socket itself, rather than sending the cookie a second time', () => {
-    thePhonesSocket(aStore('http://one.local:8420'))(handlers);
+  it("leaves the session to the socket itself, rather than sending the cookie a second time", () => {
+    thePhonesSocket(aStore("http://one.local:8420"))(handlers);
 
     expect(ASocket.latest?.options).toBeUndefined();
   });
 
-  it('opens at once, waiting on nothing', () => {
-    thePhonesSocket(aStore('http://one.local:8420'))(handlers);
+  it("opens at once, waiting on nothing", () => {
+    thePhonesSocket(aStore("http://one.local:8420"))(handlers);
 
-    expect(opened).toEqual(['ws://one.local:8420/api/realtime']);
+    expect(opened).toEqual(["ws://one.local:8420/api/realtime"]);
   });
 
-  it('closes the socket when it is put away', () => {
-    const link = thePhonesSocket(aStore('http://one.local:8420'))(handlers);
+  it("closes the socket when it is put away", () => {
+    const link = thePhonesSocket(aStore("http://one.local:8420"))(handlers);
 
     link.close();
 

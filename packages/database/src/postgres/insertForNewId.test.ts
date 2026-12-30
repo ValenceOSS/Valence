@@ -1,13 +1,13 @@
-import { PGlite } from '@electric-sql/pglite';
-import { drizzle } from 'drizzle-orm/pglite';
-import { integer, pgTable, text } from 'drizzle-orm/pg-core';
-import { beforeAll, describe, expect, it } from 'vitest';
-import { insertForNewId } from './insertForNewId';
-import type { AnyDatabase } from './AnyDatabase';
+import { PGlite } from "@electric-sql/pglite";
+import { drizzle } from "drizzle-orm/pglite";
+import { integer, pgTable, text } from "drizzle-orm/pg-core";
+import { beforeAll, describe, expect, it } from "vitest";
+import { insertForNewId } from "./insertForNewId";
+import type { AnyDatabase } from "./AnyDatabase";
 
-const NUMBERED = pgTable('numbered', {
-  id: integer('id').primaryKey().generatedAlwaysAsIdentity(),
-  name: text('name').notNull(),
+const NUMBERED = pgTable("numbered", {
+  id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+  name: text("name").notNull(),
 });
 
 let db: AnyDatabase;
@@ -21,10 +21,10 @@ beforeAll(async () => {
   db = drizzle(client);
 }, 30_000);
 
-describe('insertForNewId', () => {
-  it('hands back the id the database gave each new row', async () => {
-    const first = await insertForNewId(db, NUMBERED, { name: 'first' }, NUMBERED.id);
-    const second = await insertForNewId(db, NUMBERED, { name: 'second' }, NUMBERED.id);
+describe("insertForNewId", () => {
+  it("hands back the id the database gave each new row", async () => {
+    const first = await insertForNewId(db, NUMBERED, { name: "first" }, NUMBERED.id);
+    const second = await insertForNewId(db, NUMBERED, { name: "second" }, NUMBERED.id);
 
     expect(second).toBe(first + 1);
   });

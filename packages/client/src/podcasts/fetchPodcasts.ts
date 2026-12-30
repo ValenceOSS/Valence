@@ -2,15 +2,15 @@ import {
   MyPodcastsSchema,
   PodcastDetailSchema,
   PodcastShowsSchema,
-} from '@ValenceContracts/schemas/Podcast';
-import type { PodcastGenre } from '@ValenceContracts/schemas/PodcastGenre';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
+} from "@ValenceContracts/schemas/Podcast";
+import type { PodcastGenre } from "@ValenceContracts/schemas/PodcastGenre";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
 import type {
   MyPodcasts,
   PodcastDetail,
   PodcastProgress,
   PodcastShow,
-} from '@ValenceContracts/schemas/Podcast';
+} from "@ValenceContracts/schemas/Podcast";
 
 /**
  * Searches Apple's directory of podcasts.
@@ -54,7 +54,7 @@ const fetchTopPodcasts = async (
  * @returns The shows and episodes.
  */
 const fetchMyPodcasts = (): Promise<MyPodcasts> =>
-  readFromServer('/api/podcasts/mine', MyPodcastsSchema);
+  readFromServer("/api/podcasts/mine", MyPodcastsSchema);
 
 /**
  * A show and its episodes.
@@ -74,8 +74,8 @@ const fetchPodcast = (key: string): Promise<PodcastDetail> =>
  */
 const followPodcast = async (key: string, isFollowed: boolean): Promise<boolean> => {
   const response = await fetch(`/api/podcasts/shows/${encodeURIComponent(key)}/follow`, {
-    method: isFollowed ? 'PUT' : 'DELETE',
-    credentials: 'same-origin',
+    method: isFollowed ? "PUT" : "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -87,10 +87,10 @@ const followPodcast = async (key: string, isFollowed: boolean): Promise<boolean>
  * @param progress - How far.
  */
 const keepPodcastProgress = async (progress: PodcastProgress): Promise<void> => {
-  await fetch('/api/podcasts/progress', {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  await fetch("/api/podcasts/progress", {
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(progress),
   }).catch(() => null);
 };

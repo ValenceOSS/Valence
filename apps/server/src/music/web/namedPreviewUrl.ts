@@ -1,4 +1,4 @@
-import type { NamedSong } from '@ValenceServer/music/web/createSongPreviews';
+import type { NamedSong } from "@ValenceServer/music/web/createSongPreviews";
 
 /**
  * Where this server plays the preview of a song somebody does not have, found by its title and

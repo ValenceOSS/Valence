@@ -1,14 +1,14 @@
-import { randomUUID } from 'node:crypto';
-import { DEFAULT_WEBHOOK_FILTERS } from '@ValenceContracts/schemas/Webhook';
-import { blankSecretHeaders } from './blankSecretHeaders';
-import { keepSecretHeaders } from './keepSecretHeaders';
-import { subscriptionWants } from './subscriptionWants';
+import { randomUUID } from "node:crypto";
+import { DEFAULT_WEBHOOK_FILTERS } from "@ValenceContracts/schemas/Webhook";
+import { blankSecretHeaders } from "./blankSecretHeaders";
+import { keepSecretHeaders } from "./keepSecretHeaders";
+import { subscriptionWants } from "./subscriptionWants";
 import type {
   CustomWebhook,
   WebhookDelivery,
   WebhookSubscription,
-} from '@ValenceContracts/schemas/Webhook';
-import type { WebhookStore } from './WebhookStore';
+} from "@ValenceContracts/schemas/Webhook";
+import type { WebhookStore } from "./WebhookStore";
 
 /**
  * Subscriptions held in memory, for tests and for a server started without a database.

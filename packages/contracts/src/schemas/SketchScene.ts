@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { LetterFontSchema } from './LetterFont';
+import { z } from "zod";
+import { LetterFontSchema } from "./LetterFont";
 
 const SKETCH_SPACE = 1000;
 
@@ -11,8 +11,8 @@ const PlaceSchema = z
   .max(SKETCH_SPACE * 2);
 
 const StrokeSchema = z.object({
-  kind: z.literal('stroke'),
-  tool: z.enum(['pen', 'pencil', 'marker', 'eraser']),
+  kind: z.literal("stroke"),
+  tool: z.enum(["pen", "pencil", "marker", "eraser"]),
   colour: HexSchema,
   size: z.number().min(1).max(200),
   points: z
@@ -22,7 +22,7 @@ const StrokeSchema = z.object({
 });
 
 const WordsSchema = z.object({
-  kind: z.literal('text'),
+  kind: z.literal("text"),
   text: z.string().min(1).max(40),
   font: LetterFontSchema,
   colour: HexSchema,
@@ -33,7 +33,7 @@ const WordsSchema = z.object({
 });
 
 const StickerSchema = z.object({
-  kind: z.literal('sticker'),
+  kind: z.literal("sticker"),
   sticker: z.string().min(1).max(16),
   x: PlaceSchema,
   y: PlaceSchema,
@@ -41,7 +41,7 @@ const StickerSchema = z.object({
   turn: z.number().min(-360).max(360),
 });
 
-const SketchItemSchema = z.discriminatedUnion('kind', [StrokeSchema, WordsSchema, StickerSchema]);
+const SketchItemSchema = z.discriminatedUnion("kind", [StrokeSchema, WordsSchema, StickerSchema]);
 
 const SketchSceneSchema = z.object({
   background: HexSchema,

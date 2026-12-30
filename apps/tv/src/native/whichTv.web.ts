@@ -1,5 +1,5 @@
-import { tvBrowserOf } from '@ValenceCore/functions/tvBrowserOf';
-import type { whichTv as onTheTelevision } from '@ValenceTv/native/whichTv';
+import { tvBrowserOf } from "@ValenceCore/functions/tvBrowserOf";
+import type { whichTv as onTheTelevision } from "@ValenceTv/native/whichTv";
 
 /**
  * Whose television this browser belongs to — LG's, Samsung's or another maker's — from what it says
@@ -8,6 +8,6 @@ import type { whichTv as onTheTelevision } from '@ValenceTv/native/whichTv';
  *
  * @returns The kind of television.
  */
-const whichTv: typeof onTheTelevision = () => tvBrowserOf(window.navigator.userAgent) ?? 'smartTv';
+const whichTv: typeof onTheTelevision = () => tvBrowserOf(window.navigator.userAgent) ?? "smartTv";
 
 export { whichTv };

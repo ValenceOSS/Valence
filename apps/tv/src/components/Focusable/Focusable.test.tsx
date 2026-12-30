@@ -1,9 +1,9 @@
-import { Text } from 'react-native';
-import { fireEvent, render, userEvent } from '@testing-library/react-native';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
+import { Text } from "react-native";
+import { fireEvent, render, userEvent } from "@testing-library/react-native";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 
-describe('Focusable', () => {
-  it('is a button called what it is told, and is told when pressed', async () => {
+describe("Focusable", () => {
+  it("is a button called what it is told, and is told when pressed", async () => {
     const onPress = jest.fn();
     const drawn = await render(
       <Focusable label="Open Arrival" onPress={onPress}>
@@ -11,31 +11,31 @@ describe('Focusable', () => {
       </Focusable>,
     );
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Open Arrival' }));
+    await userEvent.press(drawn.getByRole("button", { name: "Open Arrival" }));
 
     expect(onPress).toHaveBeenCalledTimes(1);
-    expect(drawn.getByText('Arrival')).toBeTruthy();
+    expect(drawn.getByText("Arrival")).toBeTruthy();
   });
 
-  it('tells what is inside whether the remote is on it', async () => {
+  it("tells what is inside whether the remote is on it", async () => {
     const drawn = await render(
       <Focusable label="Arrival">
-        {(isFocused) => <Text>{isFocused ? 'Lit' : 'Quiet'}</Text>}
+        {(isFocused) => <Text>{isFocused ? "Lit" : "Quiet"}</Text>}
       </Focusable>,
     );
 
-    expect(drawn.getByText('Quiet')).toBeTruthy();
+    expect(drawn.getByText("Quiet")).toBeTruthy();
 
-    await fireEvent(drawn.getByRole('button', { name: 'Arrival' }), 'focus');
+    await fireEvent(drawn.getByRole("button", { name: "Arrival" }), "focus");
 
-    expect(drawn.getByText('Lit')).toBeTruthy();
+    expect(drawn.getByText("Lit")).toBeTruthy();
 
-    await fireEvent(drawn.getByRole('button', { name: 'Arrival' }), 'blur');
+    await fireEvent(drawn.getByRole("button", { name: "Arrival" }), "blur");
 
-    expect(drawn.getByText('Quiet')).toBeTruthy();
+    expect(drawn.getByText("Quiet")).toBeTruthy();
   });
 
-  it('says when the remote lands on it and leaves it', async () => {
+  it("says when the remote lands on it and leaves it", async () => {
     const onFocus = jest.fn();
     const onBlur = jest.fn();
     const drawn = await render(
@@ -44,30 +44,30 @@ describe('Focusable', () => {
       </Focusable>,
     );
 
-    await fireEvent(drawn.getByRole('button', { name: 'Arrival' }), 'focus');
+    await fireEvent(drawn.getByRole("button", { name: "Arrival" }), "focus");
 
     expect(onFocus).toHaveBeenCalledTimes(1);
 
-    await fireEvent(drawn.getByRole('button', { name: 'Arrival' }), 'blur');
+    await fireEvent(drawn.getByRole("button", { name: "Arrival" }), "blur");
 
     expect(onBlur).toHaveBeenCalledTimes(1);
   });
 
-  it('asks for the remote only until it has had it once', async () => {
+  it("asks for the remote only until it has had it once", async () => {
     const drawn = await render(
       <Focusable label="Play" hasPreferredFocus>
         <Text>Play</Text>
       </Focusable>,
     );
 
-    expect(drawn.getByRole('button', { name: 'Play' })).toHaveProp('hasTVPreferredFocus', true);
+    expect(drawn.getByRole("button", { name: "Play" })).toHaveProp("hasTVPreferredFocus", true);
 
-    await fireEvent(drawn.getByRole('button', { name: 'Play' }), 'focus');
+    await fireEvent(drawn.getByRole("button", { name: "Play" }), "focus");
 
-    expect(drawn.getByRole('button', { name: 'Play' })).toHaveProp('hasTVPreferredFocus', false);
+    expect(drawn.getByRole("button", { name: "Play" })).toHaveProp("hasTVPreferredFocus", false);
   });
 
-  it('cannot be pressed or landed on while it is held off', async () => {
+  it("cannot be pressed or landed on while it is held off", async () => {
     const onPress = jest.fn();
     const drawn = await render(
       <Focusable label="Play" onPress={onPress} isDisabled>
@@ -75,10 +75,10 @@ describe('Focusable', () => {
       </Focusable>,
     );
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Play' }));
+    await userEvent.press(drawn.getByRole("button", { name: "Play" }));
 
     expect(onPress).not.toHaveBeenCalled();
-    expect(drawn.getByRole('button', { name: 'Play' })).toBeDisabled();
-    expect(drawn.getByRole('button', { name: 'Play' })).toHaveProp('focusable', false);
+    expect(drawn.getByRole("button", { name: "Play" })).toBeDisabled();
+    expect(drawn.getByRole("button", { name: "Play" })).toHaveProp("focusable", false);
   });
 });

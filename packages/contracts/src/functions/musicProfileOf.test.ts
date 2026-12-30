@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { musicProfileOf } from '@ValenceContracts/functions/musicProfileOf';
-import type { ProfileKind, QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
+import { describe, expect, it } from "vitest";
+import { musicProfileOf } from "@ValenceContracts/functions/musicProfileOf";
+import type { ProfileKind, QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 
 const aProfile = (
   id: string,
@@ -22,47 +22,47 @@ const aProfile = (
   minFormatScore: 0,
   upgradeUntilFormatScore: null,
   isUpgrading: false,
-  releaseWait: 'digital',
+  releaseWait: "digital",
   cutoff: null,
   upgradeUntilMusicQuality: null,
   libraryIds: [],
   preferredLanguage: null,
-  animeAudio: 'subbed',
+  animeAudio: "subbed",
   isDefault: false,
   isFallback: false,
   roleIds: [],
   accountIds: [],
   position: 0,
-  createdAt: '2026-01-01T00:00:00.000Z',
-  updatedAt: '2026-01-01T00:00:00.000Z',
+  createdAt: "2026-01-01T00:00:00.000Z",
+  updatedAt: "2026-01-01T00:00:00.000Z",
   ...extra,
 });
 
-describe('musicProfileOf', () => {
-  it('takes the music profile marked to always be used', () => {
+describe("musicProfileOf", () => {
+  it("takes the music profile marked to always be used", () => {
     expect(
       musicProfileOf([
-        aProfile('hd', 'video', { isDefault: true }),
-        aProfile('lossless', 'music', { isFallback: true }),
-        aProfile('mp3', 'music', { isDefault: true }),
+        aProfile("hd", "video", { isDefault: true }),
+        aProfile("lossless", "music", { isFallback: true }),
+        aProfile("mp3", "music", { isDefault: true }),
       ])?.id,
-    ).toBe('mp3');
+    ).toBe("mp3");
   });
 
-  it('takes the one marked for when no quality is chosen where none is always used', () => {
+  it("takes the one marked for when no quality is chosen where none is always used", () => {
     expect(
       musicProfileOf([
-        aProfile('mp3', 'music'),
-        aProfile('lossless', 'music', { isFallback: true }),
+        aProfile("mp3", "music"),
+        aProfile("lossless", "music", { isFallback: true }),
       ])?.id,
-    ).toBe('lossless');
+    ).toBe("lossless");
   });
 
-  it('takes the first music profile where neither is marked, and nothing where there is none', () => {
+  it("takes the first music profile where neither is marked, and nothing where there is none", () => {
     expect(
-      musicProfileOf([aProfile('hd', 'video'), aProfile('any', 'music'), aProfile('mp3', 'music')])
+      musicProfileOf([aProfile("hd", "video"), aProfile("any", "music"), aProfile("mp3", "music")])
         ?.id,
-    ).toBe('any');
-    expect(musicProfileOf([aProfile('hd', 'video')])).toBeNull();
+    ).toBe("any");
+    expect(musicProfileOf([aProfile("hd", "video")])).toBeNull();
   });
 });

@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import type { Viewing } from './Viewing';
-import { weightOfHistory } from './weightOfHistory';
+import { describe, expect, it } from "vitest";
+import type { Viewing } from "./Viewing";
+import { weightOfHistory } from "./weightOfHistory";
 
 const A_FILM = { isSeries: false, stars: null, isFavourite: false };
 
@@ -18,22 +18,22 @@ const aViewing = (seconds: number, daysAgo: number): Viewing => ({
   daysAgo,
 });
 
-describe('weightOfHistory', () => {
-  it('counts a film watched to the end today in full', () => {
+describe("weightOfHistory", () => {
+  it("counts a film watched to the end today in full", () => {
     expect(weightOfHistory({ ...A_FILM, viewings: [aViewing(7000, 0)] })).toBe(1);
   });
 
-  it('counts a viewing for less the longer ago it was, but never for nothing', () => {
+  it("counts a viewing for less the longer ago it was, but never for nothing", () => {
     expect(weightOfHistory({ ...A_FILM, viewings: [aViewing(7000, 120)] })).toBeCloseTo(0.5);
     expect(weightOfHistory({ ...A_FILM, viewings: [aViewing(7000, 3000)] })).toBeCloseTo(0.25);
   });
 
-  it('counts a film given up on early and long ago against it', () => {
+  it("counts a film given up on early and long ago against it", () => {
     expect(weightOfHistory({ ...A_FILM, viewings: [aViewing(300, 30)] })).toBeLessThan(0);
     expect(weightOfHistory({ ...A_FILM, viewings: [aViewing(300, 2)] })).toBeGreaterThan(0);
   });
 
-  it('counts a programme for more the more of it was watched, up to a ceiling', () => {
+  it("counts a programme for more the more of it was watched, up to a ceiling", () => {
     const episodes = (count: number) => ({
       isSeries: true,
       stars: null,
@@ -45,7 +45,7 @@ describe('weightOfHistory', () => {
     expect(weightOfHistory(episodes(1000))).toBe(1.5);
   });
 
-  it('lets stars and keeping it move the weight either way', () => {
+  it("lets stars and keeping it move the weight either way", () => {
     expect(weightOfHistory({ ...A_FILM, viewings: [], stars: 5 })).toBeCloseTo(1.5);
     expect(weightOfHistory({ ...A_FILM, viewings: [], stars: 1 })).toBeCloseTo(-0.9);
     expect(weightOfHistory({ ...A_FILM, viewings: [], isFavourite: true })).toBe(1);

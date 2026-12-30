@@ -1,15 +1,15 @@
-import { Check as CheckIcon } from '@keyline-icons/react';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { describeEpisode } from '@ValenceClient/podcasts/describeEpisode';
-import { episodeDateOf } from '@ValenceClient/podcasts/episodeDateOf';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { Equaliser } from '@ValenceScreens/components/Equaliser/Equaliser';
-import type { PodcastEpisodeRowProps } from './PodcastEpisodeRow.types';
-import { t } from '@ValenceI18n/t';
+import { Check as CheckIcon } from "@keyline-icons/react";
+import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { describeEpisode } from "@ValenceClient/podcasts/describeEpisode";
+import { episodeDateOf } from "@ValenceClient/podcasts/episodeDateOf";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { Equaliser } from "@ValenceScreens/components/Equaliser/Equaliser";
+import type { PodcastEpisodeRowProps } from "./PodcastEpisodeRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One episode of a podcast, as a row of its page: the day it came out, its title and the start of
@@ -47,8 +47,8 @@ const PodcastEpisodeRow = ({
       tooltip={false}
       aria-label={
         isCurrent && isPlaying
-          ? t('common.pauseTitle', { title: episode.title })
-          : t('common.playTitle', { title: episode.title })
+          ? t("common.pauseTitle", { title: episode.title })
+          : t("common.playTitle", { title: episode.title })
       }
       className="group flex h-auto w-full items-start justify-start gap-4 rounded-tile px-3 py-4 text-start whitespace-normal [&>.v-btn-text]:contents"
       onClick={onPlay}
@@ -61,12 +61,12 @@ const PodcastEpisodeRow = ({
         {date === null ? null : <span className="text-xs text-muted">{date}</span>}
         <span
           className={cn(
-            'line-clamp-2 text-[0.9375rem] leading-snug',
+            "line-clamp-2 text-[0.9375rem] leading-snug",
             isCurrent
-              ? 'font-bold text-text'
+              ? "font-bold text-text"
               : episode.isFinished
-                ? 'font-semibold text-muted'
-                : 'font-semibold text-text',
+                ? "font-semibold text-muted"
+                : "font-semibold text-text",
           )}
         >
           {episode.title}
@@ -79,26 +79,26 @@ const PodcastEpisodeRow = ({
           <span
             aria-hidden
             className={cn(
-              'flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-150 ease-[ease]',
+              "flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-150 ease-[ease]",
               isCurrent
-                ? 'bg-primary text-on-primary'
-                : 'bg-wash text-text group-hover:bg-primary group-hover:text-on-primary',
+                ? "bg-primary text-on-primary"
+                : "bg-wash text-text group-hover:bg-primary group-hover:text-on-primary",
             )}
           >
             <Icon
               of={isCurrent && isPlaying ? PauseFilledIcon : PlayFilledIcon}
               size={14}
-              className={isCurrent && isPlaying ? '' : 'translate-x-[7%]'}
+              className={isCurrent && isPlaying ? "" : "translate-x-[7%]"}
             />
           </span>
 
-          {isCurrent && isPlaying ? <Equaliser label={t('common.playing')} /> : null}
+          {isCurrent && isPlaying ? <Equaliser label={t("common.playing")} /> : null}
           {episode.isFinished ? <Icon of={CheckIcon} size={14} /> : null}
-          {length === '' ? null : <span>{length}</span>}
+          {length === "" ? null : <span>{length}</span>}
 
           {through > 0 ? (
             <Progress
-              label={t('common.howFarThroughTitle', { title: episode.title })}
+              label={t("common.howFarThroughTitle", { title: episode.title })}
               value={through}
               max={1}
               tone="quiet"
@@ -112,6 +112,6 @@ const PodcastEpisodeRow = ({
   );
 };
 
-PodcastEpisodeRow.displayName = 'PodcastEpisodeRow';
+PodcastEpisodeRow.displayName = "PodcastEpisodeRow";
 
 export { PodcastEpisodeRow };

@@ -1,22 +1,22 @@
-import { Play as PlayFilled } from '@keyline-icons/react-native/fill';
-import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { t } from '@ValenceI18n/t';
-import type { TheNextEpisodeProps } from './TheNextEpisode.types';
+import { Play as PlayFilled } from "@keyline-icons/react-native/fill";
+import { useEffect, useState } from "react";
+import { Animated, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { t } from "@ValenceI18n/t";
+import type { TheNextEpisodeProps } from "./TheNextEpisode.types";
 
-const OVER_THE_PICTURE = '#ffffff';
+const OVER_THE_PICTURE = "#ffffff";
 
-const BEHIND_IT = 'rgba(20, 20, 20, 0.82)';
+const BEHIND_IT = "rgba(20, 20, 20, 0.82)";
 
-const ON_THE_PLAY_PILL = '#141414';
+const ON_THE_PLAY_PILL = "#141414";
 
-const THE_COUNT = 'rgba(0, 0, 0, 0.16)';
+const THE_COUNT = "rgba(0, 0, 0, 0.16)";
 
 const EDGE = 24;
 
@@ -25,40 +25,40 @@ const ARRIVES_MS = 450;
 const SLIDES_FROM = 48;
 
 const styles = StyleSheet.create({
-  choices: { flexDirection: 'row', gap: 8 },
+  choices: { flexDirection: "row", gap: 8 },
   counted: {
     backgroundColor: THE_COUNT,
     bottom: 0,
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     top: 0,
-    transformOrigin: 'left center',
-    width: '100%',
+    transformOrigin: "left center",
+    width: "100%",
   },
   creditsPill: {
     backgroundColor: BEHIND_IT,
-    borderColor: 'rgba(255, 255, 255, 0.25)',
+    borderColor: "rgba(255, 255, 255, 0.25)",
     borderWidth: 1,
   },
   left: {
-    color: 'rgba(255, 255, 255, 0.75)',
+    color: "rgba(255, 255, 255, 0.75)",
     fontFamily: FONTS.sans.medium,
     fontSize: 12,
-    textAlign: 'right',
+    textAlign: "right",
   },
   pill: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 8,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 6,
-    overflow: 'hidden',
+    overflow: "hidden",
     paddingHorizontal: 18,
     paddingVertical: 11,
   },
   playPill: { backgroundColor: OVER_THE_PICTURE },
   playSaid: { color: ON_THE_PLAY_PILL },
   said: { color: OVER_THE_PICTURE, fontFamily: FONTS.sans.semibold, fontSize: 14 },
-  whole: { bottom: 0, gap: 6, position: 'absolute', right: 0 },
+  whole: { bottom: 0, gap: 6, position: "absolute", right: 0 },
 });
 
 /**
@@ -112,14 +112,14 @@ const TheNextEpisode = ({ offer, isCounting, onPlay, onWatchCredits }: TheNextEp
     >
       {isCounting && isStill ? (
         <Text style={styles.left}>
-          {t('common.startsInCountSeconds', { count: Math.ceil(offer.secondsLeft) })}
+          {t("common.startsInCountSeconds", { count: Math.ceil(offer.secondsLeft) })}
         </Text>
       ) : null}
 
       <View style={styles.choices}>
         <Button tone="bare" onPress={onWatchCredits}>
           <View style={[styles.pill, styles.creditsPill]}>
-            <Text style={styles.said}>{t('common.watchCredits')}</Text>
+            <Text style={styles.said}>{t("common.watchCredits")}</Text>
           </View>
         </Button>
 
@@ -134,7 +134,7 @@ const TheNextEpisode = ({ offer, isCounting, onPlay, onWatchCredits }: TheNextEp
               />
             ) : null}
             <Icon of={PlayFilled} size={14} colour={ON_THE_PLAY_PILL} />
-            <Text style={[styles.said, styles.playSaid]}>{t('common.playNextEpisode')}</Text>
+            <Text style={[styles.said, styles.playSaid]}>{t("common.playNextEpisode")}</Text>
           </View>
         </Button>
       </View>
@@ -142,6 +142,6 @@ const TheNextEpisode = ({ offer, isCounting, onPlay, onWatchCredits }: TheNextEp
   );
 };
 
-TheNextEpisode.displayName = 'TheNextEpisode';
+TheNextEpisode.displayName = "TheNextEpisode";
 
 export { TheNextEpisode };

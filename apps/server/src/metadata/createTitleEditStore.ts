@@ -1,28 +1,28 @@
-import { isSameTitleValue } from '@ValenceCore/functions/isSameTitleValue';
-import { randomUUID } from 'node:crypto';
-import { and, asc, desc, eq, inArray } from 'drizzle-orm';
-import { titleChange, titleEdit } from '#dialect/Schema';
-import { upsert } from '@ValenceDatabase/upsert';
-import { retryingDeadlocks } from './retryingDeadlocks';
-import { TitleFieldSchema, TitleValueSchema } from '@ValenceContracts/schemas/TitleEdit';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { isSameTitleValue } from "@ValenceCore/functions/isSameTitleValue";
+import { randomUUID } from "node:crypto";
+import { and, asc, desc, eq, inArray } from "drizzle-orm";
+import { titleChange, titleEdit } from "#dialect/Schema";
+import { upsert } from "@ValenceDatabase/upsert";
+import { retryingDeadlocks } from "./retryingDeadlocks";
+import { TitleFieldSchema, TitleValueSchema } from "@ValenceContracts/schemas/TitleEdit";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type {
   TitleChange,
   TitleField,
   TitleSubjectKind,
   TitleValue,
-} from '@ValenceContracts/schemas/TitleEdit';
-import { z } from 'zod';
+} from "@ValenceContracts/schemas/TitleEdit";
+import { z } from "zod";
 
-const ADMIN = 'admin';
+const ADMIN = "admin";
 
 const HISTORY_SHOWN = 200;
 
 const StateSchema = z.object({ isEdited: z.boolean(), value: TitleValueSchema });
 
-const ActionSchema = z.enum(['set', 'reset', 'lock', 'undo', 'rematch']);
+const ActionSchema = z.enum(["set", "reset", "lock", "undo", "rematch"]);
 
-const SubjectKindSchema = z.enum(['film', 'show', 'season', 'episode']);
+const SubjectKindSchema = z.enum(["film", "show", "season", "episode"]);
 
 type StoredTitleEdit = {
   subjectKey: string;
@@ -47,12 +47,12 @@ type Subject = { libraryId: string; key: string; kind: TitleSubjectKind };
 
 type UndoPlan =
   | {
-      kind: 'undoable';
+      kind: "undoable";
       subject: Subject;
       restore: { field: TitleField; isEdited: boolean; value: TitleValue }[];
     }
-  | { kind: 'changedSince' }
-  | { kind: 'missing' };
+  | { kind: "changedSince" }
+  | { kind: "missing" };
 
 const StoredValueSchema = TitleValueSchema.catch(null);
 
@@ -341,7 +341,7 @@ const createTitleEditStore = (db: AnyValenceDatabase, now: () => Date = () => ne
     const kind = SubjectKindSchema.safeParse(first?.subjectKind);
 
     if (first === undefined || !kind.success) {
-      return { kind: 'missing' };
+      return { kind: "missing" };
     }
 
     const subject = { libraryId: first.libraryId, key: first.subjectKey, kind: kind.data };
@@ -363,13 +363,13 @@ const createTitleEditStore = (db: AnyValenceDatabase, now: () => Date = () => ne
         (standing !== undefined) !== after.isEdited ||
         (after.isEdited && !isSameTitleValue(standing?.value ?? null, after.value))
       ) {
-        return { kind: 'changedSince' };
+        return { kind: "changedSince" };
       }
 
       restore.push({ field: field.data, isEdited: before.isEdited, value: before.value });
     }
 
-    return { kind: 'undoable', subject, restore };
+    return { kind: "undoable", subject, restore };
   };
 
   /**
@@ -452,7 +452,7 @@ const createTitleEditStore = (db: AnyValenceDatabase, now: () => Date = () => ne
         setAt: row.setAt,
         name: null,
       };
-      const named = row.field === 'title' ? z.string().safeParse(row.value) : null;
+      const named = row.field === "title" ? z.string().safeParse(row.value) : null;
 
       held.set(row.subjectKey, {
         ...one,
@@ -503,8 +503,8 @@ const createTitleEditStore = (db: AnyValenceDatabase, now: () => Date = () => ne
         .from(titleEdit)
     ).filter(
       (one) =>
-        (one.subjectKind === 'film' && one.subjectKey.startsWith('movie:')) ||
-        (one.subjectKind === 'show' && one.subjectKey.startsWith('tv:')),
+        (one.subjectKind === "film" && one.subjectKey.startsWith("movie:")) ||
+        (one.subjectKind === "show" && one.subjectKey.startsWith("tv:")),
     );
 
   return {

@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 
-const HEALTH_PROBLEMS = ['unmatched', 'noArtwork', 'duplicate', 'unreadable'] as const;
+const HEALTH_PROBLEMS = ["unmatched", "noArtwork", "duplicate", "unreadable"] as const;
 
 const HealthProblemSchema = z.enum(HEALTH_PROBLEMS);
 

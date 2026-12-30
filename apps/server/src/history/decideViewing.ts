@@ -17,9 +17,9 @@ const SAME_VIEWING_MILLISECONDS = 6 * 60 * 60 * 1000;
 const WORTH_REMEMBERING_SECONDS = 60;
 
 type Decision =
-  | { kind: 'ignore' }
-  | { kind: 'open'; secondsWatched: number; isFinished: boolean }
-  | { kind: 'extend'; id: string; secondsWatched: number; isFinished: boolean };
+  | { kind: "ignore" }
+  | { kind: "open"; secondsWatched: number; isFinished: boolean }
+  | { kind: "extend"; id: string; secondsWatched: number; isFinished: boolean };
 
 /**
  * Decides what one report of watching does to the history: start a new viewing, extend the one in
@@ -37,7 +37,7 @@ const decideViewing = (open: OpenViewing | null, seen: Observation): Decision =>
 
   if (isSameSitting) {
     return {
-      kind: 'extend',
+      kind: "extend",
       id: open.id,
       secondsWatched: open.secondsWatched + seen.secondsWatched,
       isFinished: open.isFinished || seen.isFinished,
@@ -47,10 +47,10 @@ const decideViewing = (open: OpenViewing | null, seen: Observation): Decision =>
   const secondsWatched = (seen.secondsBefore ?? 0) + seen.secondsWatched;
 
   if (seen.isFinished || secondsWatched >= WORTH_REMEMBERING_SECONDS) {
-    return { kind: 'open', secondsWatched, isFinished: seen.isFinished };
+    return { kind: "open", secondsWatched, isFinished: seen.isFinished };
   }
 
-  return { kind: 'ignore' };
+  return { kind: "ignore" };
 };
 
 export type { OpenViewing };

@@ -1,5 +1,5 @@
-import { useSyncExternalStore } from 'react';
-import type { MoodLight } from '@ValenceLabs/core/components/MoodBackground/MoodBackground.types';
+import { useSyncExternalStore } from "react";
+import type { MoodLight } from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
 
 let lit: readonly MoodLight[] = [];
 

@@ -1,12 +1,12 @@
-import { useQuery } from '@tanstack/react-query';
-import { lyricLineAt } from '@ValenceClient/music/lyricLineAt';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import type { MusicPlayer, MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
-import type { WhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import type { Lyrics } from '@ValenceContracts/schemas/Music';
+import { useQuery } from "@tanstack/react-query";
+import { lyricLineAt } from "@ValenceClient/music/lyricLineAt";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { useWhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
+import type { MusicPlayer, MusicPlayerState } from "@ValenceClient/music/createMusicPlayer";
+import type { WhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
+import type { Lyrics } from "@ValenceContracts/schemas/Music";
 
 /**
  * Follows the song playing and its words: which song it is, its lyrics once they are read, and the
@@ -33,7 +33,7 @@ const useSongLyrics = (
   const shown = useWhatIsPlaying(followed.state);
   const trackId = shown?.trackId ?? null;
   const asked = useQuery({
-    ...musicQueries.lyrics(trackId ?? ''),
+    ...musicQueries.lyrics(trackId ?? ""),
     enabled: isWanted && trackId !== null,
   });
   const lyrics = asked.data ?? null;

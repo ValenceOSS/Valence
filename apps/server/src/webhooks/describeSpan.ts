@@ -1,4 +1,4 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 const SECONDS_IN_HOUR = 3600;
 
@@ -27,7 +27,7 @@ const describeSpan = (seconds: number | null): string | null => {
 
   return hours === 0
     ? `${minutes.toString()}m`
-    : t('common.hoursHMinutesM', { hours: hours.toString(), minutes: minutes.toString() });
+    : t("common.hoursHMinutesM", { hours: hours.toString(), minutes: minutes.toString() });
 };
 
 export { describeSpan };

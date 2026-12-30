@@ -1,5 +1,5 @@
-import type { JobDefinition } from '@ValenceClient/admin/fetchAdmin';
-import type { Library } from '@ValenceContracts/schemas/Library';
+import type { JobDefinition } from "@ValenceClient/admin/fetchAdmin";
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 type RunLibraryJobDialogProps = {
   definition: JobDefinition | null;

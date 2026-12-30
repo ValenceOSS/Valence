@@ -1,26 +1,26 @@
-import { StyleSheet, View } from 'react-native';
-import { Bin } from '@keyline-icons/react-native';
-import { Play } from '@keyline-icons/react-native/fill';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { HowFar } from '@ValenceMobile/components/HowFar/HowFar';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AHistoryCardProps } from './AHistoryCard.types';
-import { t } from '@ValenceI18n/t';
+import { StyleSheet, View } from "react-native";
+import { Bin } from "@keyline-icons/react-native";
+import { Play } from "@keyline-icons/react-native/fill";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { HowFar } from "@ValenceMobile/components/HowFar/HowFar";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { AHistoryCardProps } from "./AHistoryCard.types";
+import { t } from "@ValenceI18n/t";
 
 const POSTER_WIDE = 88;
 
 const styles = StyleSheet.create({
-  actions: { alignItems: 'center', flexDirection: 'row', gap: 8 },
-  card: { borderRadius: 20, flexDirection: 'row', gap: 14, padding: 12 },
+  actions: { alignItems: "center", flexDirection: "row", gap: 8 },
+  card: { borderRadius: 20, flexDirection: "row", gap: 14, padding: 12 },
   forget: { padding: 10 },
   poster: { borderRadius: 12, height: POSTER_WIDE * 1.5, width: POSTER_WIDE },
   top: { gap: 2 },
-  words: { flex: 1, gap: 8, justifyContent: 'space-between' },
+  words: { flex: 1, gap: 8, justifyContent: "space-between" },
 });
 
 /**
@@ -48,7 +48,7 @@ const AHistoryCard = ({
   onForget,
 }: AHistoryCardProps) => {
   const colours = useTheColours();
-  const cardColour = colours.surface === theColours.dark.surface ? '#1c1c1e' : '#ffffff';
+  const cardColour = colours.surface === theColours.dark.surface ? "#1c1c1e" : "#ffffff";
 
   return (
     <View style={[styles.card, { backgroundColor: cardColour }]}>
@@ -74,14 +74,14 @@ const AHistoryCard = ({
         </View>
 
         {fraction === null ? null : (
-          <HowFar fraction={fraction} label={t('common.howFarThroughTitle', { title: name })} />
+          <HowFar fraction={fraction} label={t("common.howFarThroughTitle", { title: name })} />
         )}
 
         <View style={styles.actions}>
           <Button tone="bright" icon={Play} onPress={onAction}>
             {action}
           </Button>
-          <Button tone="bare" label={t('common.forgetName', { name })} onPress={onForget}>
+          <Button tone="bare" label={t("common.forgetName", { name })} onPress={onForget}>
             <View style={styles.forget}>
               <Icon of={Bin} size={18} colour={colours.textMuted} />
             </View>
@@ -92,6 +92,6 @@ const AHistoryCard = ({
   );
 };
 
-AHistoryCard.displayName = 'AHistoryCard';
+AHistoryCard.displayName = "AHistoryCard";
 
 export { AHistoryCard };

@@ -1,25 +1,25 @@
-import type { CataloguePerson } from '@ValenceContracts/schemas/CataloguePeople';
+import type { CataloguePerson } from "@ValenceContracts/schemas/CataloguePeople";
 import type {
   ArtworkOption,
   ArtworkChoices,
   ArtworkKind,
-} from '@ValenceContracts/schemas/ArtworkChoice';
-import type { ContentAdvice } from '@ValenceContracts/schemas/Advisory';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { MediaProbe } from '@ValenceServer/transcoder/TranscoderClient';
-import type { ExternalIds } from '@ValenceServer/library/naming/ExternalIds.types';
-import type { NextEpisode } from '@ValenceServer/library/nextEpisodeOf';
-import type { Person } from '@ValenceContracts/schemas/Person';
-import type { RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
+} from "@ValenceContracts/schemas/ArtworkChoice";
+import type { ContentAdvice } from "@ValenceContracts/schemas/Advisory";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
+import type { ExternalIds } from "@ValenceServer/library/naming/ExternalIds.types";
+import type { NextEpisode } from "@ValenceServer/library/nextEpisodeOf";
+import type { Person } from "@ValenceContracts/schemas/Person";
+import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
 import type {
   CatalogueFilters,
   CatalogueGenre,
   CatalogueList,
   CatalogueStudio,
-} from '@ValenceContracts/schemas/CatalogueTitle';
-import { firstAnswerOf } from '@ValenceServer/library/firstAnswerOf';
-import type { EpisodeGroup } from '@ValenceServer/requests/anime/EpisodeGroup';
-import type { Likeness, TitleKind } from '@ValenceServer/likeness/Likeness';
+} from "@ValenceContracts/schemas/CatalogueTitle";
+import { firstAnswerOf } from "@ValenceServer/library/firstAnswerOf";
+import type { EpisodeGroup } from "@ValenceServer/requests/anime/EpisodeGroup";
+import type { Likeness, TitleKind } from "@ValenceServer/likeness/Likeness";
 
 type SeriesReach = { season: number; episode: number };
 
@@ -40,7 +40,7 @@ type MediaFacts = {
     seriesReach?: SeriesReach | null;
   };
   knownExternalId?: string | null;
-  knownExternalKind?: 'tv' | 'movie';
+  knownExternalKind?: "tv" | "movie";
   title?: string;
   year?: number | null;
   ids?: ExternalIds;
@@ -97,7 +97,7 @@ type Metadata = {
 
 type CatalogueMatch = {
   externalId: string;
-  kind: 'tv' | 'movie';
+  kind: "tv" | "movie";
   title: string;
   year: number | null;
   overview: string | null;
@@ -106,13 +106,13 @@ type CatalogueMatch = {
 
 type CatalogueBrowsing = {
   list: CatalogueList;
-  kind: 'tv' | 'movie';
+  kind: "tv" | "movie";
   page: number;
   studio: string | null;
   filters?: CatalogueFilters;
 };
 
-type CatalogueSearching = { query: string; kind: 'tv' | 'movie'; page: number };
+type CatalogueSearching = { query: string; kind: "tv" | "movie"; page: number };
 
 type CatalogueCredit = CatalogueMatch & {
   role: string | null;
@@ -197,7 +197,7 @@ type MetadataProvider = {
     externalId: string;
     isSeries: boolean;
     tvdbId?: string | null;
-  }) => Promise<ArtworkChoices['options'] | null>;
+  }) => Promise<ArtworkChoices["options"] | null>;
   readPartArtwork?: (options: {
     externalId: string;
     season: number;
@@ -209,28 +209,28 @@ type MetadataProvider = {
   }) => Promise<OwnArtwork | null>;
   readPerson?: (personId: number) => Promise<Person | null>;
   readLikeness?: (externalId: string, kind: TitleKind) => Promise<Likeness | null>;
-  search?: (query: string, kind: 'tv' | 'movie') => Promise<CatalogueMatch[]>;
+  search?: (query: string, kind: "tv" | "movie") => Promise<CatalogueMatch[]>;
   searchPages?: (searching: CatalogueSearching) => Promise<CataloguePaged>;
   browse?: (browsing: CatalogueBrowsing) => Promise<CataloguePaged>;
   readPersonWork?: (personId: number) => Promise<CataloguePersonWork>;
-  readSimilarTitles?: (externalId: string, kind: 'tv' | 'movie') => Promise<CatalogueMatch[]>;
+  readSimilarTitles?: (externalId: string, kind: "tv" | "movie") => Promise<CatalogueMatch[]>;
   studios?: () => Promise<CatalogueStudio[]>;
-  genres?: (kind: 'tv' | 'movie') => Promise<CatalogueGenre[]>;
+  genres?: (kind: "tv" | "movie") => Promise<CatalogueGenre[]>;
   describeTitle?: (
     externalId: string,
-    kind: 'tv' | 'movie',
+    kind: "tv" | "movie",
   ) => Promise<CatalogueDescription | null>;
   describeForRequest?: (
     externalId: string,
-    kind: 'tv' | 'movie',
+    kind: "tv" | "movie",
   ) => Promise<RequestCatalogue | null>;
   seriesOfTvdbId?: (tvdbId: number) => Promise<number | null>;
-  findByImdbId?: (imdbId: string, kind: 'tv' | 'movie') => Promise<string | null>;
-  findByTvdbId?: (tvdbId: string, kind: 'tv' | 'movie') => Promise<string | null>;
+  findByImdbId?: (imdbId: string, kind: "tv" | "movie") => Promise<string | null>;
+  findByTvdbId?: (tvdbId: string, kind: "tv" | "movie") => Promise<string | null>;
   readEpisodeGroups?: (externalId: string) => Promise<EpisodeGroup[]>;
   searchPeople?: (name: string) => Promise<CataloguePerson[]>;
   forgetAnswers?: () => void;
-  forgetAnswersAbout?: (externalId: string, kind: 'tv' | 'movie') => void;
+  forgetAnswersAbout?: (externalId: string, kind: "tv" | "movie") => void;
 };
 
 /**

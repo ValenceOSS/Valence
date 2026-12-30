@@ -1,12 +1,12 @@
-import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-import { useCurlTurn } from './useCurlTurn';
-import type { CurlLeaf } from '@ValenceCore/functions/pageCurl.types';
+import { act, renderHook } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { useCurlTurn } from "./useCurlTurn";
+import type { CurlLeaf } from "@ValenceCore/functions/pageCurl.types";
 
-const LEAF: CurlLeaf = { x: 0, y: 0, width: 200, height: 300, spine: 'left' };
+const LEAF: CurlLeaf = { x: 0, y: 0, width: 200, height: 300, spine: "left" };
 
-describe('useCurlTurn', () => {
-  it('lifts the corner nearest the hold when turning on', () => {
+describe("useCurlTurn", () => {
+  it("lifts the corner nearest the hold when turning on", () => {
     const { result } = renderHook(() => useCurlTurn());
     const hold = result.current.lift(LEAF, 290, 1);
 
@@ -15,7 +15,7 @@ describe('useCurlTurn', () => {
     expect(result.current.y.get()).toBe(hold.corner.y);
   });
 
-  it('starts from where the page lies turned when turning back', () => {
+  it("starts from where the page lies turned when turning back", () => {
     const { result } = renderHook(() => useCurlTurn());
     const hold = result.current.lift(LEAF, 290, -1);
 
@@ -23,7 +23,7 @@ describe('useCurlTurn', () => {
     expect(result.current.y.get()).toBe(hold.away.y);
   });
 
-  it('follows a pull from the lifted corner', () => {
+  it("follows a pull from the lifted corner", () => {
     const { result } = renderHook(() => useCurlTurn());
     const hold = result.current.lift(LEAF, 290, 1);
 
@@ -32,7 +32,7 @@ describe('useCurlTurn', () => {
     expect(result.current.x.get()).toBeLessThan(hold.corner.x);
   });
 
-  it('carries the corner over and says when it lands', async () => {
+  it("carries the corner over and says when it lands", async () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useCurlTurn());
     const hold = result.current.lift(LEAF, 290, 1);
@@ -47,7 +47,7 @@ describe('useCurlTurn', () => {
     vi.useRealTimers();
   });
 
-  it('drops a turn that was stopped before it landed', async () => {
+  it("drops a turn that was stopped before it landed", async () => {
     vi.useFakeTimers();
     const { result } = renderHook(() => useCurlTurn());
     const hold = result.current.lift(LEAF, 290, 1);
@@ -63,7 +63,7 @@ describe('useCurlTurn', () => {
     vi.useRealTimers();
   });
 
-  it('keeps the same ways of moving the corner from one render to the next', () => {
+  it("keeps the same ways of moving the corner from one render to the next", () => {
     const { result, rerender } = renderHook(() => useCurlTurn());
     const first = result.current;
 

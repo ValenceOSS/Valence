@@ -1,5 +1,5 @@
-import { t } from '@ValenceI18n/t';
-import type { EmailContent } from './EmailContent';
+import { t } from "@ValenceI18n/t";
+import type { EmailContent } from "./EmailContent";
 
 /**
  * Words the email an administrator sends from Settings to check email works.
@@ -8,9 +8,9 @@ import type { EmailContent } from './EmailContent';
  * @returns What the email says.
  */
 const composeTestEmail = (server: string): EmailContent => ({
-  subject: t('server.email.composeTestEmail.emailFromValenceWorks'),
-  heading: t('server.email.composeTestEmail.emailFromValenceWorks'),
-  paragraphs: [t('server.email.composeTestEmail.thisIsTheTest', { server })],
+  subject: t("server.email.composeTestEmail.emailFromValenceWorks"),
+  heading: t("server.email.composeTestEmail.emailFromValenceWorks"),
+  paragraphs: [t("server.email.composeTestEmail.thisIsTheTest", { server })],
   action: null,
   afterAction: [],
 });

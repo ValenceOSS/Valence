@@ -1,24 +1,24 @@
-import { ChevronDown, ChevronLeft, X } from '@keyline-icons/react-native';
-import { useContext } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AGlassCircle } from '@ValenceMobile/components/AGlassCircle/AGlassCircle';
-import { CARD_GOES_BACK } from '@ValenceMobile/components/APageStack/CARD_GOES_BACK';
-import { IS_A_CARD } from '@ValenceMobile/components/APageStack/IS_A_CARD';
-import { CLOCK_LINE } from '@ValenceMobile/platform/CLOCK_LINE';
-import { CLOCK_ROW_HIGH } from '@ValenceMobile/platform/CLOCK_ROW_HIGH';
-import type { BackArrowProps } from './BackArrow.types';
-import { t } from '@ValenceI18n/t';
+import { ChevronDown, ChevronLeft, X } from "@keyline-icons/react-native";
+import { useContext } from "react";
+import { StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { AGlassCircle } from "@ValenceMobile/components/AGlassCircle/AGlassCircle";
+import { CARD_GOES_BACK } from "@ValenceMobile/components/APageStack/CARD_GOES_BACK";
+import { IS_A_CARD } from "@ValenceMobile/components/APageStack/IS_A_CARD";
+import { CLOCK_LINE } from "@ValenceMobile/platform/CLOCK_LINE";
+import { CLOCK_ROW_HIGH } from "@ValenceMobile/platform/CLOCK_ROW_HIGH";
+import type { BackArrowProps } from "./BackArrow.types";
+import { t } from "@ValenceI18n/t";
 
 const ON_A_CARD = 14;
 
 const styles = StyleSheet.create({
   clockRow: {
     height: CLOCK_ROW_HIGH,
-    justifyContent: 'center',
+    justifyContent: "center",
     top: CLOCK_LINE - CLOCK_ROW_HIGH / 2,
   },
-  place: { left: 12, position: 'absolute' },
+  place: { left: 12, position: "absolute" },
 });
 
 /**
@@ -48,13 +48,13 @@ const BackArrow = ({ onBack, pointsDown = false, isBesideTheClock = false }: Bac
     >
       <AGlassCircle
         of={closes ? X : pointsDown ? ChevronDown : ChevronLeft}
-        label={closes || pointsDown ? t('common.close') : t('common.back')}
+        label={closes || pointsDown ? t("common.close") : t("common.back")}
         onPress={onBack}
       />
     </View>
   );
 };
 
-BackArrow.displayName = 'BackArrow';
+BackArrow.displayName = "BackArrow";
 
 export { BackArrow };

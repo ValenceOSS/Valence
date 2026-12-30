@@ -1,4 +1,4 @@
-import type { CastEntry } from '@ValenceContracts/schemas/TitleEdit';
+import type { CastEntry } from "@ValenceContracts/schemas/TitleEdit";
 
 type CastRowProps = {
   member: CastEntry;

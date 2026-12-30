@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated } from 'react-native';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import type { ACardArrivalProps } from './ACardArrival.types';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Animated } from "react-native";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import type { ACardArrivalProps } from "./ACardArrival.types";
 
 const RISE = 18;
 
@@ -66,7 +66,7 @@ const ACardArrival = ({ children, at, isArrived = false, onArrived }: ACardArriv
       opacity: arriving.interpolate({
         inputRange: [0, 1],
         outputRange: [0, 1],
-        extrapolate: 'clamp',
+        extrapolate: "clamp",
       }),
       transform: isStill
         ? []
@@ -81,6 +81,6 @@ const ACardArrival = ({ children, at, isArrived = false, onArrived }: ACardArriv
   return <Animated.View style={look}>{children}</Animated.View>;
 };
 
-ACardArrival.displayName = 'ACardArrival';
+ACardArrival.displayName = "ACardArrival";
 
 export { ACardArrival };

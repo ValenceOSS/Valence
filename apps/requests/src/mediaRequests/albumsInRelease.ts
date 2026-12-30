@@ -1,10 +1,10 @@
-import { MOST_RELEASE_NAME_CHARACTERS } from '@ValenceCore/releases/MOST_RELEASE_NAME_CHARACTERS';
-import { isSameTitle } from '@ValenceRequests/mediaRequests/isSameTitle';
-import { withoutEditions } from '@ValenceRequests/mediaRequests/withoutEditions';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { MOST_RELEASE_NAME_CHARACTERS } from "@ValenceCore/releases/MOST_RELEASE_NAME_CHARACTERS";
+import { isSameTitle } from "@ValenceRequests/mediaRequests/isSameTitle";
+import { withoutEditions } from "@ValenceRequests/mediaRequests/withoutEditions";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
-type Matchable = Pick<RequestItemRecord, 'id' | 'title'>;
+type Matchable = Pick<RequestItemRecord, "id" | "title">;
 
 const DASHES = /\s*-\s*/g;
 
@@ -47,7 +47,7 @@ const albumsOf = (rest: string): string[] => [
  * @returns The albums it holds.
  */
 const albumsInRelease = <Item extends Matchable>(
-  request: Pick<MediaRequestRecord, 'title' | 'artistName' | 'aliases'>,
+  request: Pick<MediaRequestRecord, "title" | "artistName" | "aliases">,
   items: readonly Item[],
   given: string,
   isArtistChecked = true,

@@ -1,4 +1,4 @@
-import type { Device } from '@ValenceClient/account/fetchDevices';
+import type { Device } from "@ValenceClient/account/fetchDevices";
 
 type DeviceRowProps = {
   device: Device;

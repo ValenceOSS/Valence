@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { LeftOutSchema } from '@ValenceContracts/schemas/LeftOut';
-import type { LeftOut } from '@ValenceContracts/schemas/LeftOut';
+import { z } from "zod";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { LeftOutSchema } from "@ValenceContracts/schemas/LeftOut";
+import type { LeftOut } from "@ValenceContracts/schemas/LeftOut";
 
 /**
  * Reads the files and folders an administrator has left out of a library's scans.

@@ -1,5 +1,5 @@
-import { motion, useTransform } from 'motion/react';
-import type { FeatureBarProps } from './FeatureBar.types';
+import { motion, useTransform } from "motion/react";
+import type { FeatureBarProps } from "./FeatureBar.types";
 
 /**
  * A thin bar that fills as the page is scrolled through one kind of thing Valence does.
@@ -18,6 +18,6 @@ const FeatureBar = ({ progress, index, count }: FeatureBarProps) => {
   );
 };
 
-FeatureBar.displayName = 'FeatureBar';
+FeatureBar.displayName = "FeatureBar";
 
 export { FeatureBar };

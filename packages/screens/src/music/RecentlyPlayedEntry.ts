@@ -1,4 +1,4 @@
-import type { MusicView } from '@ValenceClient/music/musicView';
+import type { MusicView } from "@ValenceClient/music/musicView";
 
 type RecentlyPlayedEntry = {
   key: string;
@@ -7,7 +7,7 @@ type RecentlyPlayedEntry = {
   kindName: string;
   view: MusicView;
   artworkUrl: string | null;
-  shape: 'square' | 'round';
+  shape: "square" | "round";
   isLiked: boolean;
 };
 

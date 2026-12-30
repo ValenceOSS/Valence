@@ -1,16 +1,16 @@
-import { waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { aServerAnswering } from '@ValenceClient/testing/aServerAnswering';
-import { aLinkedServerFace } from '@ValenceClient/testing/aLinkedServerFace';
-import { renderHookInACache } from '@ValenceClient/testing/renderHookInACache';
-import { useHasLinkedServers } from './useHasLinkedServers';
+import { waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { aServerAnswering } from "@ValenceClient/testing/aServerAnswering";
+import { aLinkedServerFace } from "@ValenceClient/testing/aLinkedServerFace";
+import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
+import { useHasLinkedServers } from "./useHasLinkedServers";
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('useHasLinkedServers', () => {
-  it('says there is none until the server answers, then that there is one', async () => {
+describe("useHasLinkedServers", () => {
+  it("says there is none until the server answers, then that there is one", async () => {
     const asked = aServerAnswering({ servers: [aLinkedServerFace()] });
     const { result } = renderHookInACache(() => useHasLinkedServers());
 
@@ -22,7 +22,7 @@ describe('useHasLinkedServers', () => {
     expect(asked).toHaveBeenCalled();
   });
 
-  it('says there is none where the server is linked with nobody', async () => {
+  it("says there is none where the server is linked with nobody", async () => {
     const asked = aServerAnswering({ servers: [] });
     const { result } = renderHookInACache(() => useHasLinkedServers());
 

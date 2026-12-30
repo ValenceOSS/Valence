@@ -1,7 +1,7 @@
-import { Smartphone } from '@keyline-icons/react-native';
-import { CornerCard } from '@ValenceTv/components/CornerCard/CornerCard';
-import type { StartedFromProps } from './StartedFrom.types';
-import { t } from '@ValenceI18n/t';
+import { Smartphone } from "@keyline-icons/react-native";
+import { CornerCard } from "@ValenceTv/components/CornerCard/CornerCard";
+import type { StartedFromProps } from "./StartedFrom.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Which device started the film here, on a dark card in the top right corner, level with the
@@ -10,9 +10,9 @@ import { t } from '@ValenceI18n/t';
  * @param label - The device's own name, such as Dan's iPhone.
  */
 const StartedFrom = ({ label }: StartedFromProps) => (
-  <CornerCard icon={Smartphone} says={t('tv.player.startedFromLabel', { label })} />
+  <CornerCard icon={Smartphone} says={t("tv.player.startedFromLabel", { label })} />
 );
 
-StartedFrom.displayName = 'StartedFrom';
+StartedFrom.displayName = "StartedFrom";
 
 export { StartedFrom };

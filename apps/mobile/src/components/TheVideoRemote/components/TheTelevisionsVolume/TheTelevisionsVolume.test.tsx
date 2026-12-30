@@ -1,9 +1,9 @@
-import { act, fireEvent, render } from '@testing-library/react-native';
-import { TheTelevisionsVolume } from './TheTelevisionsVolume';
+import { act, fireEvent, render } from "@testing-library/react-native";
+import { TheTelevisionsVolume } from "./TheTelevisionsVolume";
 
 const mockListeners = new Set<(change: object) => void>();
 
-jest.mock('@ValenceMobile/platform/thePhonesVolume', () => ({
+jest.mock("@ValenceMobile/platform/thePhonesVolume", () => ({
   thePhonesVolume: {
     now: jest.fn(() => 0.75),
     set: jest.fn(() => Promise.resolve()),
@@ -38,8 +38,8 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-describe('TheTelevisionsVolume', () => {
-  it('turns the television up as far as a press of the phone’s button would turn the phone', async () => {
+describe("TheTelevisionsVolume", () => {
+  it("turns the television up as far as a press of the phone’s button would turn the phone", async () => {
     const onTurn = jest.fn();
 
     await render(<TheTelevisionsVolume level={0.5} onTurn={onTurn} />);
@@ -52,13 +52,13 @@ describe('TheTelevisionsVolume', () => {
     ]);
   });
 
-  it('turns the television from its slider', async () => {
+  it("turns the television from its slider", async () => {
     const onTurn = jest.fn();
     const drawn = await render(<TheTelevisionsVolume level={0.5} onTurn={onTurn} />);
 
     await act(async () => {
-      await fireEvent(drawn.getByRole('adjustable', { name: 'Volume' }), 'accessibilityAction', {
-        nativeEvent: { actionName: 'decrement' },
+      await fireEvent(drawn.getByRole("adjustable", { name: "Volume" }), "accessibilityAction", {
+        nativeEvent: { actionName: "decrement" },
       });
       await Promise.resolve();
     });
@@ -66,23 +66,23 @@ describe('TheTelevisionsVolume', () => {
     expect(onTurn).toHaveBeenCalledWith(0);
   });
 
-  it('shows what it was turned to until the television says so', async () => {
+  it("shows what it was turned to until the television says so", async () => {
     const drawn = await render(<TheTelevisionsVolume level={1} onTurn={jest.fn()} />);
 
     await act(async () => {
-      await fireEvent(drawn.getByRole('adjustable', { name: 'Volume' }), 'accessibilityAction', {
-        nativeEvent: { actionName: 'decrement' },
+      await fireEvent(drawn.getByRole("adjustable", { name: "Volume" }), "accessibilityAction", {
+        nativeEvent: { actionName: "decrement" },
       });
       await Promise.resolve();
     });
 
-    expect(drawn.getByRole('adjustable', { name: 'Volume', value: { now: 0 } })).toBeTruthy();
+    expect(drawn.getByRole("adjustable", { name: "Volume", value: { now: 0 } })).toBeTruthy();
 
     await act(async () => {
       jest.advanceTimersByTime(3_000);
       await Promise.resolve();
     });
 
-    expect(drawn.getByRole('adjustable', { name: 'Volume', value: { now: 1 } })).toBeTruthy();
+    expect(drawn.getByRole("adjustable", { name: "Volume", value: { now: 1 } })).toBeTruthy();
   });
 });

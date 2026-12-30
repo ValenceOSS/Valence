@@ -1,6 +1,6 @@
 type TruncatedTextProps = {
   text: string;
-  side?: 'top' | 'bottom' | 'left' | 'right';
+  side?: "top" | "bottom" | "left" | "right";
   className?: string;
 };
 

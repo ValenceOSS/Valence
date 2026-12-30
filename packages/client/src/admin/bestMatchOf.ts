@@ -1,4 +1,4 @@
-import { scoreOfMatch } from '@ValenceClient/admin/scoreOfMatch';
+import { scoreOfMatch } from "@ValenceClient/admin/scoreOfMatch";
 
 const SURE = 90;
 

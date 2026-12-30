@@ -1,4 +1,4 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
 /**
  * Whether this client can be trusted with a file somebody means to keep.

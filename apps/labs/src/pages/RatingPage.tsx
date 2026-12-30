@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
-import { Rating } from '@ValenceLabs/core/components/Rating/Rating';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { FormActions } from "@ValenceLabs/core/components/Form/components/FormActions/FormActions";
+import { Rating } from "@ValenceLabs/core/components/Rating/Rating";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const RatingPage = () => {
   const [mine, setMine] = useState<number | null>(4);
@@ -20,14 +20,14 @@ const RatingPage = () => {
         <Demo title="Your rating">
           <Field
             label="Your rating"
-            description={mine === null ? 'Not rated yet.' : `You gave it ${mine} of 5.`}
+            description={mine === null ? "Not rated yet." : `You gave it ${mine} of 5.`}
           >
             <Rating value={mine} onValueChange={setMine} aria-label="Your rating" />
           </Field>
         </Demo>
         <Demo title="Sizes">
           <div className="in-stack">
-            {(['sm', 'md', 'lg'] as const).map((s) => (
+            {(["sm", "md", "lg"] as const).map((s) => (
               <Rating key={s} size={s} defaultValue={3} aria-label={`Rating, size ${s}`} />
             ))}
           </div>
@@ -60,7 +60,7 @@ const RatingPage = () => {
             <Field
               name="stars"
               label="Rate this episode"
-              messages={{ valueMissing: 'Choose how many stars.' }}
+              messages={{ valueMissing: "Choose how many stars." }}
             >
               <Rating name="stars" required aria-label="Rate this episode" />
             </Field>
@@ -74,6 +74,6 @@ const RatingPage = () => {
     </>
   );
 };
-RatingPage.displayName = 'RatingPage';
+RatingPage.displayName = "RatingPage";
 
 export { RatingPage };

@@ -1,6 +1,6 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Where to read a title's poster from, or nothing where it has none.
@@ -13,6 +13,6 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  * @returns The address, or nothing.
  */
 const theArtworkFor = (media: MediaSummary): string | null =>
-  media.hasPoster ? onThisServer(artworkUrl(media.id, 'poster', { size: 'small' })) : null;
+  media.hasPoster ? onThisServer(artworkUrl(media.id, "poster", { size: "small" })) : null;
 
 export { theArtworkFor };

@@ -1,11 +1,11 @@
-import { isGoneFromTheLibrary } from '@ValenceContracts/functions/isGoneFromTheLibrary';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { MediaRequestState } from '@ValenceContracts/schemas/MediaRequest';
-import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { isGoneFromTheLibrary } from "@ValenceContracts/functions/isGoneFromTheLibrary";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { MediaRequestState } from "@ValenceContracts/schemas/MediaRequest";
+import type { ProblemCode } from "@ValenceContracts/schemas/ProblemCode";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
-const UNDER_WAY = ['downloading', 'filing', 'filed', 'chosen', 'searching'] as const;
+const UNDER_WAY = ["downloading", "filing", "filed", "chosen", "searching"] as const;
 
 /**
  * Where a request has got to as a whole, from where each of its films or episodes has: waiting on
@@ -20,15 +20,15 @@ const UNDER_WAY = ['downloading', 'filing', 'filed', 'chosen', 'searching'] as c
  * @returns Its state, and what went wrong where something did, with the kind of problem it is.
  */
 const describeRequestState = (
-  request: Pick<MediaRequestRecord, 'approval' | 'problem' | 'problemCode'>,
+  request: Pick<MediaRequestRecord, "approval" | "problem" | "problemCode">,
   items: readonly Pick<
     RequestItemRecord,
-    'state' | 'problem' | 'problemCode' | 'versionProfileId'
+    "state" | "problem" | "problemCode" | "versionProfileId"
   >[],
 ): { state: MediaRequestState; problem: Message | null; problemCode: ProblemCode | null } => {
-  if (request.approval !== 'approved') {
+  if (request.approval !== "approved") {
     return {
-      state: request.approval === 'awaiting' ? 'awaitingApproval' : 'refused',
+      state: request.approval === "awaiting" ? "awaitingApproval" : "refused",
       problem: null,
       problemCode: null,
     };
@@ -41,22 +41,22 @@ const describeRequestState = (
   if (
     main.length > 0 &&
     main.length < items.length &&
-    main.every((item) => item.state === 'available')
+    main.every((item) => item.state === "available")
   ) {
-    return { state: 'available', problem: null, problemCode: null };
+    return { state: "available", problem: null, problemCode: null };
   }
 
   const underWay = UNDER_WAY.find((state) => items.some((item) => item.state === state));
-  const failed = items.find((item) => item.state === 'failed');
+  const failed = items.find((item) => item.state === "failed");
   const state: MediaRequestState =
     underWay ??
     (failed === undefined
-      ? items.some((item) => item.state === 'wanted')
-        ? 'wanted'
-        : items.some((item) => item.state === 'available')
-          ? 'available'
-          : 'waiting'
-      : 'failed');
+      ? items.some((item) => item.state === "wanted")
+        ? "wanted"
+        : items.some((item) => item.state === "available")
+          ? "available"
+          : "waiting"
+      : "failed");
 
   if (request.problem !== null) {
     return { state, problem: request.problem, problemCode: request.problemCode };

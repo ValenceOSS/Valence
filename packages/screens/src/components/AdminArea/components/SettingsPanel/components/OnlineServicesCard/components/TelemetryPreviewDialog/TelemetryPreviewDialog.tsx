@@ -1,28 +1,28 @@
-import { useEffect, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Callout } from '@ValenceUI/Callout';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { Link } from '@ValenceUI/Link';
-import { Spinner } from '@ValenceUI/Spinner';
-import { fetchTelemetryPreview } from '@ValenceClient/admin/fetchTelemetryPreview';
-import { resetTelemetryInstallId } from '@ValenceClient/admin/resetTelemetryInstallId';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { TELEMETRY_DOCS } from '@ValenceScreens/admin/TELEMETRY_DOCS';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { Callout } from "@ValenceUI/Callout";
+import { Dialog } from "@ValenceUI/Dialog";
+import { DialogContent } from "@ValenceUI/DialogContent";
+import { DialogFooter } from "@ValenceUI/DialogFooter";
+import { DialogTitle } from "@ValenceUI/DialogTitle";
+import { Link } from "@ValenceUI/Link";
+import { Spinner } from "@ValenceUI/Spinner";
+import { fetchTelemetryPreview } from "@ValenceClient/admin/fetchTelemetryPreview";
+import { resetTelemetryInstallId } from "@ValenceClient/admin/resetTelemetryInstallId";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { TELEMETRY_DOCS } from "@ValenceScreens/admin/TELEMETRY_DOCS";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
+import { t } from "@ValenceI18n/t";
 import type {
   TelemetryHeldOffReason,
   TelemetryPreview,
-} from '@ValenceContracts/schemas/TelemetryPreview';
-import type { TelemetryPreviewDialogProps } from './TelemetryPreviewDialog.types';
+} from "@ValenceContracts/schemas/TelemetryPreview";
+import type { TelemetryPreviewDialogProps } from "./TelemetryPreviewDialog.types";
 
 const HELD_OFF_BECAUSE: Readonly<Record<TelemetryHeldOffReason, string>> = {
-  setting: t('screens.adminArea.telemetryPreviewDialog.sharingIsTurnedOffSoNothingIsSent'),
-  environment: t('common.anonymousStatisticsAreTurnedOffByTheEnvironment'),
-  setup: t('screens.adminArea.telemetryPreviewDialog.nothingIsSentUntilSetupIsFinished'),
+  setting: t("screens.adminArea.telemetryPreviewDialog.sharingIsTurnedOffSoNothingIsSent"),
+  environment: t("common.anonymousStatisticsAreTurnedOffByTheEnvironment"),
+  setup: t("screens.adminArea.telemetryPreviewDialog.nothingIsSentUntilSetupIsFinished"),
 };
 
 /**
@@ -67,17 +67,17 @@ const TelemetryPreviewDialog = ({ isOpen, onClose }: TelemetryPreviewDialogProps
 
   return (
     <Dialog
-      label={t('screens.adminArea.telemetryPreviewDialog.whatThisServerSends')}
+      label={t("screens.adminArea.telemetryPreviewDialog.whatThisServerSends")}
       isOpen={isOpen}
       onClose={onClose}
       className="sm:w-[min(40rem,92vw)]"
     >
       <DialogTitle
-        title={t('screens.adminArea.telemetryPreviewDialog.whatThisServerSends')}
+        title={t("screens.adminArea.telemetryPreviewDialog.whatThisServerSends")}
         detail={
           <Sentence
             words="screens.adminArea.telemetryPreviewDialog.thisIsTheWholeReportLink"
-            fillings={{ link: <Link href={TELEMETRY_DOCS}>{t('common.whatIsSentAndWhy')}</Link> }}
+            fillings={{ link: <Link href={TELEMETRY_DOCS}>{t("common.whatIsSentAndWhy")}</Link> }}
           />
         }
       />
@@ -86,10 +86,10 @@ const TelemetryPreviewDialog = ({ isOpen, onClose }: TelemetryPreviewDialogProps
         {preview === null ? (
           isUnreadable ? (
             <p role="alert" className="text-sm text-danger">
-              {t('screens.adminArea.telemetryPreviewDialog.theReportCouldNotBeRead')}
+              {t("screens.adminArea.telemetryPreviewDialog.theReportCouldNotBeRead")}
             </p>
           ) : (
-            <Spinner size="sm" label={t('common.loading')} isCentered />
+            <Spinner size="sm" label={t("common.loading")} isCentered />
           )
         ) : (
           <div className="flex flex-col gap-3">
@@ -98,7 +98,7 @@ const TelemetryPreviewDialog = ({ isOpen, onClose }: TelemetryPreviewDialogProps
             )}
 
             <pre
-              aria-label={t('screens.adminArea.telemetryPreviewDialog.theReport')}
+              aria-label={t("screens.adminArea.telemetryPreviewDialog.theReport")}
               className="max-h-[50vh] overflow-auto rounded-lg border border-[var(--surface-line)] bg-[var(--surface-hover)] px-3 py-2.5 font-mono text-xs leading-relaxed text-text"
             >
               {JSON.stringify(preview.report, null, 2)}
@@ -122,10 +122,10 @@ const TelemetryPreviewDialog = ({ isOpen, onClose }: TelemetryPreviewDialogProps
 
                 if (
                   tellOutcome(
-                    t('screens.adminArea.telemetryPreviewDialog.aNewInstallIdWasMade'),
-                    answer.kind === 'answered'
+                    t("screens.adminArea.telemetryPreviewDialog.aNewInstallIdWasMade"),
+                    answer.kind === "answered"
                       ? null
-                      : t('screens.adminArea.telemetryPreviewDialog.aNewInstallIdCouldNotBeMade'),
+                      : t("screens.adminArea.telemetryPreviewDialog.aNewInstallIdCouldNotBeMade"),
                   )
                 ) {
                   setReading((count) => count + 1);
@@ -133,15 +133,15 @@ const TelemetryPreviewDialog = ({ isOpen, onClose }: TelemetryPreviewDialogProps
               });
             }}
           >
-            {t('screens.adminArea.telemetryPreviewDialog.makeANewInstallId')}
+            {t("screens.adminArea.telemetryPreviewDialog.makeANewInstallId")}
           </Button>
         }
-        confirm={{ label: t('common.done'), onChoose: onClose }}
+        confirm={{ label: t("common.done"), onChoose: onClose }}
       />
     </Dialog>
   );
 };
 
-TelemetryPreviewDialog.displayName = 'TelemetryPreviewDialog';
+TelemetryPreviewDialog.displayName = "TelemetryPreviewDialog";
 
 export { TelemetryPreviewDialog };

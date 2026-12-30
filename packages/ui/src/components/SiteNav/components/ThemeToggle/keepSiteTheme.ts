@@ -1,4 +1,4 @@
-const KEY = 'valence-landing-theme';
+const KEY = "valence-landing-theme";
 
 /**
  * Remembers the theme the visitor chose, so the next page and the next visit open in it. Where the
@@ -6,7 +6,7 @@ const KEY = 'valence-landing-theme';
  *
  * @param theme - Light or dark.
  */
-const keepSiteTheme = (theme: 'light' | 'dark'): void => {
+const keepSiteTheme = (theme: "light" | "dark"): void => {
   try {
     window.localStorage.setItem(KEY, theme);
   } catch {

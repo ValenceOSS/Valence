@@ -1,8 +1,8 @@
-import { useContext, useMemo } from 'react';
-import { Animated, View } from 'react-native';
-import { ARRIVING } from '@ValenceMobile/components/AnArrival/ARRIVING';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import type { AnArrivalProps } from './AnArrival.types';
+import { useContext, useMemo } from "react";
+import { Animated, View } from "react-native";
+import { ARRIVING } from "@ValenceMobile/components/AnArrival/ARRIVING";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import type { AnArrivalProps } from "./AnArrival.types";
 
 const COMES_FROM = 40;
 
@@ -28,14 +28,14 @@ const AnArrival = ({ children, style }: AnArrivalProps) => {
             opacity: arriving.interpolate({
               inputRange: [-1, 0, 1],
               outputRange: [0, 1, 0],
-              extrapolate: 'clamp',
+              extrapolate: "clamp",
             }),
             transform: [
               {
                 translateX: arriving.interpolate({
                   inputRange: [-1, 1],
                   outputRange: isStill ? [0, 0] : [-COMES_FROM, COMES_FROM],
-                  extrapolate: 'clamp',
+                  extrapolate: "clamp",
                 }),
               },
             ],
@@ -50,6 +50,6 @@ const AnArrival = ({ children, style }: AnArrivalProps) => {
   return <Animated.View style={[style, moving]}>{children}</Animated.View>;
 };
 
-AnArrival.displayName = 'AnArrival';
+AnArrival.displayName = "AnArrival";
 
 export { AnArrival };

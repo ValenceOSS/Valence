@@ -1,4 +1,4 @@
-import { haloFor } from '@ValenceClient/playback/haloFor';
+import { haloFor } from "@ValenceClient/playback/haloFor";
 
 const DARK_INK = /rgba\(0, 0, 0, (?<strength>[\d.]+)\)/g;
 
@@ -15,7 +15,7 @@ const haloEdge = (edge: string, colour: string | null): string => {
   const halo = haloFor(colour);
   const channels = [1, 3, 5]
     .map((at) => Number.parseInt(halo.slice(at, at + 2), 16).toString())
-    .join(', ');
+    .join(", ");
 
   return edge.replaceAll(DARK_INK, (_ink, strength: string) => `rgba(${channels}, ${strength})`);
 };

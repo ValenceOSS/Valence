@@ -1,10 +1,10 @@
-import { and, eq, exists, isNull, or, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { mediaItem, titleLikeness } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { Occasion } from '@ValenceContracts/constants/OCCASIONS';
-import { jsonContains } from '@ValenceDatabase/jsonContains';
-import { OCCASION_KEYWORDS } from './OCCASION_KEYWORDS';
+import { and, eq, exists, isNull, or, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { mediaItem, titleLikeness } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { Occasion } from "@ValenceContracts/constants/OCCASIONS";
+import { jsonContains } from "@ValenceDatabase/jsonContains";
+import { OCCASION_KEYWORDS } from "./OCCASION_KEYWORDS";
 
 /**
  * Narrows media items to the films the catalogue ties to any of some occasions, such as Christmas,
@@ -23,7 +23,7 @@ const isForAnOccasion = (db: AnyValenceDatabase, occasions: readonly Occasion[])
         .from(titleLikeness)
         .where(
           and(
-            eq(titleLikeness.kind, 'film'),
+            eq(titleLikeness.kind, "film"),
             eq(titleLikeness.catalogueId, mediaItem.externalId),
             or(
               ...occasions

@@ -1,4 +1,4 @@
-import type { SeasonSource } from '@ValenceContracts/schemas/SeasonSource';
+import type { SeasonSource } from "@ValenceContracts/schemas/SeasonSource";
 
 type SeasonSourceDialogProps = {
   mediaId: string;

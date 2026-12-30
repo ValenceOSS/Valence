@@ -1,10 +1,10 @@
-import { Children, isValidElement } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
-import type { SettingGroupProps } from './SettingGroup.types';
+import { Children, isValidElement } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
+import type { SettingGroupProps } from "./SettingGroup.types";
 
 const HAIRLINE = 2;
 const CORNER = 32;
@@ -37,35 +37,35 @@ const SettingGroup = ({ title, children }: SettingGroupProps) => {
   );
 };
 
-SettingGroup.displayName = 'SettingGroup';
+SettingGroup.displayName = "SettingGroup";
 
 const styles = StyleSheet.create({
-  group: { alignSelf: 'stretch', gap: tokens.space.xs },
+  group: { alignSelf: "stretch", gap: tokens.space.xs },
   title: {
     ...OVER_THE_LIGHTS,
     fontFamily: FONT_FAMILIES.sans,
     fontSize: tokens.type.small - 4,
     lineHeight: lineFor(tokens.type.small - 4),
-    fontWeight: '600',
+    fontWeight: "600",
     letterSpacing: 1.6,
     paddingHorizontal: tokens.space.md,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
   },
   card: {
     borderRadius: CORNER,
-    backgroundColor: 'rgba(255,255,255,0.07)',
-    overflow: 'hidden',
+    backgroundColor: "rgba(255,255,255,0.07)",
+    overflow: "hidden",
   },
   outline: {
     ...StyleSheet.absoluteFill,
     borderRadius: CORNER,
     borderWidth: HAIRLINE,
-    borderColor: 'rgba(255,255,255,0.1)',
+    borderColor: "rgba(255,255,255,0.1)",
   },
   line: {
     height: HAIRLINE,
     marginLeft: tokens.space.md,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: "rgba(255,255,255,0.08)",
   },
 });
 

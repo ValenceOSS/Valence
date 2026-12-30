@@ -1,18 +1,18 @@
-import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
-import { deviceOfRequest } from '@ValenceServer/devices/deviceOfRequest';
+import { nameTheDevice } from "@ValenceCore/functions/nameTheDevice";
+import { deviceOfRequest } from "@ValenceServer/devices/deviceOfRequest";
 import {
   listProgressRoute,
   recordProgressRoute,
   forgetProgressRoute,
   dismissProgressRoute,
   restoreProgressRoute,
-} from '@ValenceServer/routes/ProgressRoute';
-import { watchedBetween } from '@ValenceServer/progress/accumulateWatchTime';
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
-import { hasWatchedToTheEnd } from '@ValenceContracts/schemas/WatchProgress';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
+} from "@ValenceServer/routes/ProgressRoute";
+import { watchedBetween } from "@ValenceServer/progress/accumulateWatchTime";
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
+import { hasWatchedToTheEnd } from "@ValenceContracts/schemas/WatchProgress";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
 
 const ANNOUNCES_AT_MOST_EVERY_MS = 15_000;
 
@@ -39,9 +39,9 @@ const serveProgress = (app: OpenAPIHono, context: AppContext): void => {
       waiting.delete(profileId);
       lastAnnounced.set(profileId, Date.now());
       realtime.publish(
-        'watching',
+        "watching",
         { changed: true },
-        { kind: 'profiles', profileIds: [profileId] },
+        { kind: "profiles", profileIds: [profileId] },
       );
     };
     const wait = (lastAnnounced.get(profileId) ?? 0) + ANNOUNCES_AT_MOST_EVERY_MS - Date.now();
@@ -81,7 +81,7 @@ const serveProgress = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     return context.json({ progress: await progress.list(profileId) }, 200);
@@ -91,13 +91,13 @@ const serveProgress = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const found = await whatIsWatched(context.req.valid('param').mediaId);
+    const found = await whatIsWatched(context.req.valid("param").mediaId);
 
     if (found === null) {
-      return context.json(refuse('error.common.noSuchMediaItem'), 404);
+      return context.json(refuse("error.common.noSuchMediaItem"), 404);
     }
 
     const { mediaId, item, copyId } = found;
@@ -106,7 +106,7 @@ const serveProgress = (app: OpenAPIHono, context: AppContext): void => {
       return context.body(null, 204);
     }
 
-    const report = context.req.valid('json');
+    const report = context.req.valid("json");
     const durationSeconds =
       item.durationSeconds > 0 ? item.durationSeconds : report.durationSeconds;
     const isFinished = hasWatchedToTheEnd(
@@ -156,10 +156,10 @@ const serveProgress = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const asked = context.req.valid('param').mediaId;
+    const asked = context.req.valid("param").mediaId;
 
     await progress.forget(profileId, (await whatIsWatched(asked))?.mediaId ?? asked);
     announce(profileId);
@@ -171,13 +171,13 @@ const serveProgress = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const found = await whatIsWatched(context.req.valid('param').mediaId);
+    const found = await whatIsWatched(context.req.valid("param").mediaId);
 
     if (found === null) {
-      return context.json(refuse('error.common.noSuchMediaItem'), 404);
+      return context.json(refuse("error.common.noSuchMediaItem"), 404);
     }
 
     await progress.dismiss(profileId, found.mediaId);
@@ -190,10 +190,10 @@ const serveProgress = (app: OpenAPIHono, context: AppContext): void => {
     const profileId = await readProfileId(context.req.raw.headers);
 
     if (profileId === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const asked = context.req.valid('param').mediaId;
+    const asked = context.req.valid("param").mediaId;
 
     await progress.restore(profileId, (await whatIsWatched(asked))?.mediaId ?? asked);
     announce(profileId);

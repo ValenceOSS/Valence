@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { DEVICE_HEADER } from '@ValenceContracts/constants/DEVICE_HEADER';
-import { writeDeviceHints } from '@ValenceContracts/functions/writeDeviceHints';
-import { theDeviceHints } from '@ValenceClient/platform/theDeviceHints';
+import { z } from "zod";
+import { DEVICE_HEADER } from "@ValenceContracts/constants/DEVICE_HEADER";
+import { writeDeviceHints } from "@ValenceContracts/functions/writeDeviceHints";
+import { theDeviceHints } from "@ValenceClient/platform/theDeviceHints";
 
 type Page = { fetch: typeof fetch };
 
@@ -17,9 +17,9 @@ const LocationSchema = z.object({ origin: z.string() });
  */
 const carryTheDevice = (page: Page = globalThis): void => {
   const asked = page.fetch.bind(page);
-  const here = LocationSchema.safeParse(Reflect.get(page, 'location'));
+  const here = LocationSchema.safeParse(Reflect.get(page, "location"));
   const isOurs = (address: string): boolean =>
-    address.startsWith('/') || (here.success && address.startsWith(`${here.data.origin}/`));
+    address.startsWith("/") || (here.success && address.startsWith(`${here.data.origin}/`));
 
   page.fetch = (input, init) => {
     const address = input instanceof Request ? input.url : String(input);

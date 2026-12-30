@@ -1,5 +1,5 @@
-import { GrantedPermissionOrRetiredSchema } from '@ValenceContracts/schemas/Permission';
-import type { GrantedPermission } from '@ValenceContracts/schemas/Permission';
+import { GrantedPermissionOrRetiredSchema } from "@ValenceContracts/schemas/Permission";
+import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
 
 /**
  * Reads a permission a role holds as the database stored it: one of Valence's own, or a node a

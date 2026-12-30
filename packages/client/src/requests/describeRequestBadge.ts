@@ -1,15 +1,15 @@
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { isGoneFromTheLibrary } from '@ValenceContracts/functions/isGoneFromTheLibrary';
-import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
-import { docsFor } from '@ValenceCore/functions/docsFor';
-import { describeCalendarDay } from '@ValenceClient/requests/describeCalendarDay';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { StateBadge } from '@ValenceClient/status/StateBadge';
-import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
-import { REQUEST_STATE_NAMES } from '@ValenceContracts/constants/REQUEST_STATE_NAMES';
-import { isYetToComeOut } from '@ValenceClient/requests/isYetToComeOut';
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { isGoneFromTheLibrary } from "@ValenceContracts/functions/isGoneFromTheLibrary";
+import { TITLE_STATUS_NAMES } from "@ValenceClient/requests/TITLE_STATUS_NAMES";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { docsFor } from "@ValenceCore/functions/docsFor";
+import { describeCalendarDay } from "@ValenceClient/requests/describeCalendarDay";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { StateBadge } from "@ValenceClient/status/StateBadge";
+import { STATUS_LOOK } from "@ValenceClient/status/STATUS_LOOK";
+import { REQUEST_STATE_NAMES } from "@ValenceContracts/constants/REQUEST_STATE_NAMES";
+import { isYetToComeOut } from "@ValenceClient/requests/isYetToComeOut";
 
 /**
  * The day the next of a series' episodes airs, or an artist's albums comes out, where the
@@ -20,8 +20,8 @@ import { isYetToComeOut } from '@ValenceClient/requests/isYetToComeOut';
  */
 const nextAirDate = (request: MediaRequest): string | null =>
   request.items
-    .filter((item) => item.state === 'waiting' && item.airDate !== null)
-    .map((item) => item.airDate ?? '')
+    .filter((item) => item.state === "waiting" && item.airDate !== null)
+    .map((item) => item.airDate ?? "")
     .sort()[0] ?? null;
 
 /**
@@ -48,44 +48,44 @@ const calendarToday = (): string => new Date().toISOString().slice(0, 10);
  */
 const describeRequestBadge = (request: MediaRequest, today = calendarToday()): StateBadge => {
   switch (request.state) {
-    case 'awaitingApproval':
+    case "awaitingApproval":
       return {
         ...STATUS_LOOK.attention,
         label: REQUEST_STATE_NAMES.awaitingApproval,
         detail: null,
       };
-    case 'refused':
+    case "refused":
       return {
         ...STATUS_LOOK.failed,
         label: REQUEST_STATE_NAMES.refused,
         detail: request.refusedBecause === null ? null : translateMessage(request.refusedBecause),
       };
-    case 'waiting': {
-      if (request.kind !== 'film' && request.items.length === 0) {
+    case "waiting": {
+      if (request.kind !== "film" && request.items.length === 0) {
         return {
           ...STATUS_LOOK.working,
-          label: t('client.requests.describeRequestBadge.lookingItUp'),
-          detail: t('client.requests.describeRequestBadge.findingOutWhatThereIsTo'),
+          label: t("client.requests.describeRequestBadge.lookingItUp"),
+          detail: t("client.requests.describeRequestBadge.findingOutWhatThereIsTo"),
         };
       }
 
       if (!isYetToComeOut(request, today)) {
         return {
           ...STATUS_LOOK.queued,
-          label: t('common.queuedToSearch'),
-          detail: t('client.requests.describeRequestBadge.itIsOutAndWillBe'),
+          label: t("common.queuedToSearch"),
+          detail: t("client.requests.describeRequestBadge.itIsOutAndWillBe"),
         };
       }
 
-      if (request.kind === 'film') {
+      if (request.kind === "film") {
         return {
           ...STATUS_LOOK.queued,
-          tone: 'quiet',
-          label: t('common.notOutYet'),
+          tone: "quiet",
+          label: t("common.notOutYet"),
           detail:
             request.releaseDate === null
               ? null
-              : t('client.requests.describeRequestBadge.heldUntilReleaseDateWhenItsQuality', {
+              : t("client.requests.describeRequestBadge.heldUntilReleaseDateWhenItsQuality", {
                   releaseDate: describeCalendarDay(request.releaseDate),
                 }),
         };
@@ -97,12 +97,12 @@ const describeRequestBadge = (request: MediaRequest, today = calendarToday()): S
       if (isMusic) {
         return {
           ...STATUS_LOOK.queued,
-          tone: 'quiet',
-          label: t('common.notOutYet'),
+          tone: "quiet",
+          label: t("common.notOutYet"),
           detail:
             next === null
-              ? t('client.requests.describeRequestBadge.waitingForTheNextAlbumTo')
-              : t('client.requests.describeRequestBadge.outNext', {
+              ? t("client.requests.describeRequestBadge.waitingForTheNextAlbumTo")
+              : t("client.requests.describeRequestBadge.outNext", {
                   next: describeCalendarDay(next),
                 }),
         };
@@ -110,58 +110,58 @@ const describeRequestBadge = (request: MediaRequest, today = calendarToday()): S
 
       return {
         ...STATUS_LOOK.queued,
-        tone: 'quiet',
-        label: t('common.notOutYet'),
+        tone: "quiet",
+        label: t("common.notOutYet"),
         detail:
           next === null
-            ? t('client.requests.describeRequestBadge.waitingForTheNextEpisodeTo')
-            : t('client.requests.describeRequestBadge.theNextEpisodeAirsNext', {
+            ? t("client.requests.describeRequestBadge.waitingForTheNextEpisodeTo")
+            : t("client.requests.describeRequestBadge.theNextEpisodeAirsNext", {
                 next: describeCalendarDay(next),
               }),
       };
     }
-    case 'wanted':
+    case "wanted":
       return {
         ...STATUS_LOOK.attention,
         label: REQUEST_STATE_NAMES.wanted,
         detail:
           (request.problem === null ? null : translateMessage(request.problem)) ??
           (request.isPickedByHand
-            ? t('client.requests.describeRequestBadge.waitingForAReleaseToBe')
-            : t('client.requests.describeRequestBadge.searchedForAgainEveryFewHours')),
+            ? t("client.requests.describeRequestBadge.waitingForAReleaseToBe")
+            : t("client.requests.describeRequestBadge.searchedForAgainEveryFewHours")),
         help: docsFor(request.problemCode),
       };
-    case 'searching':
+    case "searching":
       return { ...STATUS_LOOK.working, label: REQUEST_STATE_NAMES.searching, detail: null };
-    case 'chosen':
+    case "chosen":
       return { ...STATUS_LOOK.working, label: REQUEST_STATE_NAMES.chosen, detail: null };
-    case 'downloading':
+    case "downloading":
       return {
         ...STATUS_LOOK.working,
         label: REQUEST_STATE_NAMES.downloading,
-        detail: request.items.find((item) => item.state === 'downloading')?.releaseTitle ?? null,
+        detail: request.items.find((item) => item.state === "downloading")?.releaseTitle ?? null,
       };
-    case 'filing':
+    case "filing":
       return {
         ...STATUS_LOOK.working,
         label: REQUEST_STATE_NAMES.filing,
         detail: request.problem === null ? null : translateMessage(request.problem),
         help: docsFor(request.problemCode),
       };
-    case 'filed':
+    case "filed":
       return {
         ...STATUS_LOOK.working,
         label: REQUEST_STATE_NAMES.filed,
-        detail: t('client.requests.describeRequestBadge.inItsLibraryWaitingForThe'),
+        detail: t("client.requests.describeRequestBadge.inItsLibraryWaitingForThe"),
       };
-    case 'available':
+    case "available":
       return { ...STATUS_LOOK.done, label: REQUEST_STATE_NAMES.available, detail: null };
-    case 'failed':
+    case "failed":
       if (isGoneFromTheLibrary(request)) {
         return {
           ...STATUS_LOOK.stopped,
           label: TITLE_STATUS_NAMES.gone,
-          detail: t('common.noLongerInTheLibrary'),
+          detail: t("common.noLongerInTheLibrary"),
         };
       }
 
@@ -170,7 +170,7 @@ const describeRequestBadge = (request: MediaRequest, today = calendarToday()): S
         label: REQUEST_STATE_NAMES.failed,
         detail:
           (request.problem === null ? null : translateMessage(request.problem)) ??
-          t('common.itFailed'),
+          t("common.itFailed"),
         help: docsFor(request.problemCode),
       };
   }

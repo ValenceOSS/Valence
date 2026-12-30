@@ -1,4 +1,4 @@
-import type { Concern } from '@ValenceScreens/components/AdminArea/collectConcerns';
+import type { Concern } from "@ValenceScreens/components/AdminArea/collectConcerns";
 
 /**
  * What a dismissal of a concern is remembered by: which concern it is and what it says, so that one
@@ -8,7 +8,7 @@ import type { Concern } from '@ValenceScreens/components/AdminArea/collectConcer
  * @param concern - The concern.
  * @returns Such as `requests-indexers:The indexer GeneralTracker keeps failing`.
  */
-const concernKey = (concern: Pick<Concern, 'id' | 'title'>): string =>
+const concernKey = (concern: Pick<Concern, "id" | "title">): string =>
   `${concern.id}:${concern.title}`;
 
 export { concernKey };

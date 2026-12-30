@@ -1,22 +1,22 @@
-import type { ReactNode } from 'react';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { ReactNode } from "react";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type BadgeTone =
-  | 'quiet'
-  | 'accent'
-  | 'success'
-  | 'warning'
-  | 'error'
-  | 'info'
-  | 'working'
-  | 'pending'
-  | 'ended'
-  | 'contrast'
-  | 'overlay'
-  | 'outline'
-  | 'dashed';
+  | "quiet"
+  | "accent"
+  | "success"
+  | "warning"
+  | "error"
+  | "info"
+  | "working"
+  | "pending"
+  | "ended"
+  | "contrast"
+  | "overlay"
+  | "outline"
+  | "dashed";
 
-type BadgeSize = 'xs' | 'sm' | 'md' | 'count' | 'tally';
+type BadgeSize = "xs" | "sm" | "md" | "count" | "tally";
 
 type BadgeProps = {
   children?: ReactNode | undefined;

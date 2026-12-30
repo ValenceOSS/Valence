@@ -2,22 +2,22 @@ import {
   Grid2x2 as Grid2x2Icon,
   Grid3x3 as Grid3x3Icon,
   Square as SquareIcon,
-} from '@keyline-icons/react';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
-import type { GridSizeChooserProps } from './GridSizeChooser.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
+import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
+import type { GridSizeChooserProps } from "./GridSizeChooser.types";
+import { t } from "@ValenceI18n/t";
 
 const SIZES: readonly {
   id: MediaGridSize;
   label: string;
   glyph: Glyph;
 }[] = [
-  { id: 'small', label: t('screens.gridSizeChooser.smallCardsMoreOfThem'), glyph: Grid3x3Icon },
-  { id: 'medium', label: t('screens.gridSizeChooser.mediumCards'), glyph: Grid2x2Icon },
-  { id: 'large', label: t('screens.gridSizeChooser.largeCardsFewerOfThem'), glyph: SquareIcon },
+  { id: "small", label: t("screens.gridSizeChooser.smallCardsMoreOfThem"), glyph: Grid3x3Icon },
+  { id: "medium", label: t("screens.gridSizeChooser.mediumCards"), glyph: Grid2x2Icon },
+  { id: "large", label: t("screens.gridSizeChooser.largeCardsFewerOfThem"), glyph: SquareIcon },
 ];
 
 /**
@@ -31,7 +31,7 @@ const SIZES: readonly {
  */
 const GridSizeChooser = ({ value, onValueChange, className }: GridSizeChooserProps) => (
   <ToggleGroup
-    label={t('screens.gridSizeChooser.howLargeTheCardsAre')}
+    label={t("screens.gridSizeChooser.howLargeTheCardsAre")}
     size="sm"
     value={value}
     onValueChange={(chosen) => {
@@ -49,6 +49,6 @@ const GridSizeChooser = ({ value, onValueChange, className }: GridSizeChooserPro
   </ToggleGroup>
 );
 
-GridSizeChooser.displayName = 'GridSizeChooser';
+GridSizeChooser.displayName = "GridSizeChooser";
 
 export { GridSizeChooser };

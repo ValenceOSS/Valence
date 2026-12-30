@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 
 const DevCommitSchema = z.object({
   sha: z.string(),

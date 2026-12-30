@@ -1,9 +1,9 @@
-import { createHash } from 'node:crypto';
-import { readdir } from 'node:fs/promises';
-import { extname, isAbsolute, join } from 'node:path';
-import type { PreRollClip } from '@ValenceContracts/schemas/PreRoll';
+import { createHash } from "node:crypto";
+import { readdir } from "node:fs/promises";
+import { extname, isAbsolute, join } from "node:path";
+import type { PreRollClip } from "@ValenceContracts/schemas/PreRoll";
 
-const PLAYABLE_EVERYWHERE = new Set(['.mp4', '.m4v', '.mov']);
+const PLAYABLE_EVERYWHERE = new Set([".mp4", ".m4v", ".mov"]);
 
 type PreRollClipOnDisk = PreRollClip & { path: string };
 
@@ -19,7 +19,7 @@ type PreRollClipOnDisk = PreRollClip & { path: string };
  * @returns The clips in name order, or nothing where the folder cannot be read.
  */
 const listPreRollClips = async (folder: string): Promise<PreRollClipOnDisk[] | null> => {
-  if (folder.trim() === '' || !isAbsolute(folder)) {
+  if (folder.trim() === "" || !isAbsolute(folder)) {
     return null;
   }
 
@@ -33,13 +33,13 @@ const listPreRollClips = async (folder: string): Promise<PreRollClipOnDisk[] | n
     .filter(
       (entry) =>
         entry.isFile() &&
-        !entry.name.startsWith('.') &&
+        !entry.name.startsWith(".") &&
         PLAYABLE_EVERYWHERE.has(extname(entry.name).toLowerCase()),
     )
     .map((entry) => entry.name)
     .sort((one, other) => one.localeCompare(other))
     .map((name) => ({
-      id: createHash('sha256').update(name).digest('hex').slice(0, 16),
+      id: createHash("sha256").update(name).digest("hex").slice(0, 16),
       name: name.slice(0, name.length - extname(name).length),
       path: join(folder, name),
     }));

@@ -1,5 +1,5 @@
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { PlayableSource } from '@ValenceCore/functions/chooseSource';
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { PlayableSource } from "@ValenceCore/functions/chooseSource";
 
 type SourcesOfOptions = {
   item: MediaItem;
@@ -18,7 +18,7 @@ type SourcesOfOptions = {
  * @returns The files to choose between.
  */
 const sourcesOf = ({ item, path, renditions = [] }: SourcesOfOptions): PlayableSource[] => [
-  { id: 'original', isOriginal: true, item, path },
+  { id: "original", isOriginal: true, item, path },
   ...renditions.map((one) => ({ id: one.id, isOriginal: false, item: one.item, path: one.path })),
 ];
 

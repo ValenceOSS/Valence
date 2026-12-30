@@ -1,4 +1,4 @@
-import type { FileViewProps } from '@ValenceLabs/core/components/FileManager/FileView.types';
+import type { FileViewProps } from "@ValenceLabs/core/components/FileManager/FileView.types";
 
 type FileGridProps = FileViewProps;
 

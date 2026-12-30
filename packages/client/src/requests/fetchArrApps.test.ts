@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   addArrApp,
   changeArrApp,
@@ -9,29 +9,29 @@ import {
   removeArrApp,
   testArrApp,
   tryArrApp,
-} from './fetchArrApps';
+} from "./fetchArrApps";
 
 const AN_APP = {
-  id: '3f0e8a52-7b1c-4d2e-9f3a-5b6c7d8e9f01',
-  name: 'Radarr',
-  kind: 'radarr',
-  url: 'http://radarr:7878',
+  id: "3f0e8a52-7b1c-4d2e-9f3a-5b6c7d8e9f01",
+  name: "Radarr",
+  kind: "radarr",
+  url: "http://radarr:7878",
   hasApiKey: true,
-  remotePath: '',
-  localPath: '',
+  remotePath: "",
+  localPath: "",
   isEnabled: true,
   isWorking: null,
   version: null,
   lastCheckedAt: null,
   lastProblem: null,
   lastProblemCode: null,
-  createdAt: '2026-09-30T00:00:00.000Z',
-  updatedAt: '2026-09-30T00:00:00.000Z',
+  createdAt: "2026-09-30T00:00:00.000Z",
+  updatedAt: "2026-09-30T00:00:00.000Z",
 };
 
-const A_TEST = { isWorking: true, problem: null, problemCode: null, version: '5.14.0.9383' };
+const A_TEST = { isWorking: true, problem: null, problemCode: null, version: "5.14.0.9383" };
 
-const A_DRAFT = { name: 'Radarr', kind: 'radarr' as const, url: 'http://radarr:7878' };
+const A_DRAFT = { name: "Radarr", kind: "radarr" as const, url: "http://radarr:7878" };
 
 /**
  * The server, answering every question with the one body.
@@ -41,7 +41,7 @@ const answering = (body: object | null, status = 200) => {
     Promise.resolve(new Response(body === null ? null : JSON.stringify(body), { status })),
   );
 
-  vi.stubGlobal('fetch', fetchMock);
+  vi.stubGlobal("fetch", fetchMock);
 
   return fetchMock;
 };
@@ -50,14 +50,14 @@ const answering = (body: object | null, status = 200) => {
  * Where each call went, and how.
  */
 const addressed = (fetchMock: ReturnType<typeof answering>) =>
-  fetchMock.mock.calls.map(([path, init]) => `${init?.method ?? 'GET'} ${path}`);
+  fetchMock.mock.calls.map(([path, init]) => `${init?.method ?? "GET"} ${path}`);
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('fetchArrApps', () => {
-  it('reads the apps, their queues and a library’s choices', async () => {
+describe("fetchArrApps", () => {
+  it("reads the apps, their queues and a library’s choices", async () => {
     answering([AN_APP]);
     expect(await fetchArrApps()).toEqual([AN_APP]);
 
@@ -74,11 +74,11 @@ describe('fetchArrApps', () => {
     expect(addressed(choices)).toEqual([`GET /api/admin/requests/arr-apps/${AN_APP.id}/choices`]);
   });
 
-  it('connects, changes, tests, tries, imports from and removes an app', async () => {
+  it("connects, changes, tests, tries, imports from and removes an app", async () => {
     const kept = answering(AN_APP, 201);
 
     expect((await addArrApp(A_DRAFT)).value).toEqual(AN_APP);
-    expect((await changeArrApp(AN_APP.id, { name: 'Films' })).value).toEqual(AN_APP);
+    expect((await changeArrApp(AN_APP.id, { name: "Films" })).value).toEqual(AN_APP);
 
     const tested = answering(A_TEST);
 
@@ -99,22 +99,22 @@ describe('fetchArrApps', () => {
       ...addressed(imported),
       ...addressed(removed),
     ]).toEqual([
-      'POST /api/admin/requests/arr-apps',
+      "POST /api/admin/requests/arr-apps",
       `PATCH /api/admin/requests/arr-apps/${AN_APP.id}`,
       `POST /api/admin/requests/arr-apps/${AN_APP.id}/test`,
-      'POST /api/admin/requests/arr-apps/try',
+      "POST /api/admin/requests/arr-apps/try",
       `POST /api/admin/requests/arr-apps/${AN_APP.id}/try`,
       `POST /api/admin/requests/arr-apps/${AN_APP.id}/import-indexers`,
       `DELETE /api/admin/requests/arr-apps/${AN_APP.id}`,
     ]);
   });
 
-  it('says why an app was not connected', async () => {
-    answering({ error: 'That isn’t a valid connected app.' }, 400);
+  it("says why an app was not connected", async () => {
+    answering({ error: "That isn’t a valid connected app." }, 400);
 
     expect(await addArrApp(A_DRAFT)).toEqual({
       value: null,
-      refusal: { message: 'That isn’t a valid connected app.' },
+      refusal: { message: "That isn’t a valid connected app." },
     });
   });
 });

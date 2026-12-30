@@ -9,13 +9,13 @@ const FRONTMATTER = /^---\n[\s\S]*?\n---\n/u;
  */
 const toSearchText = (source: string): string =>
   source
-    .replace(FRONTMATTER, '')
-    .replace(/!\[([^\]]*)\]\([^)]*\)/gu, '$1')
-    .replace(/\[([^\]]*)\]\([^)]*\)/gu, '$1')
-    .replace(/<\/?[A-Za-z][^>]*>/gu, ' ')
-    .replace(/[`*#>|]/gu, ' ')
-    .replace(/(^|[^\p{L}\p{N}_])_+|_+(?=[^\p{L}\p{N}_]|$)/gu, '$1 ')
-    .replace(/\s+/gu, ' ')
+    .replace(FRONTMATTER, "")
+    .replace(/!\[([^\]]*)\]\([^)]*\)/gu, "$1")
+    .replace(/\[([^\]]*)\]\([^)]*\)/gu, "$1")
+    .replace(/<\/?[A-Za-z][^>]*>/gu, " ")
+    .replace(/[`*#>|]/gu, " ")
+    .replace(/(^|[^\p{L}\p{N}_])_+|_+(?=[^\p{L}\p{N}_]|$)/gu, "$1 ")
+    .replace(/\s+/gu, " ")
     .trim();
 
 export { toSearchText };

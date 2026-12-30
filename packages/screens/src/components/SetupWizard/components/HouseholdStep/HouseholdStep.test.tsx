@@ -1,28 +1,28 @@
-import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { HouseholdStep } from './HouseholdStep';
-import type * as FetchProfiles from '@ValenceClient/profiles/fetchProfiles';
-import type { Household, Onboarding } from '@ValenceContracts/schemas/Household';
-import type { ProfileColour, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { HouseholdStepProps } from './HouseholdStep.types';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { HouseholdStep } from "./HouseholdStep";
+import type * as FetchProfiles from "@ValenceClient/profiles/fetchProfiles";
+import type { Household, Onboarding } from "@ValenceContracts/schemas/Household";
+import type { ProfileColour, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { HouseholdStepProps } from "./HouseholdStep.types";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const HOUSEHOLD: Household = {
-  name: 'Dan',
-  colour: '#3ac47d',
-  avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
-  updatedAt: '2026-09-18T00:00:00.000Z',
+  name: "Dan",
+  colour: "#3ac47d",
+  avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
+  updatedAt: "2026-09-18T00:00:00.000Z",
 };
 
 const aProfile = (id: string, name: string): ViewerProfile => ({
   id,
   name,
-  colour: '#3a8ee8',
-  avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+  colour: "#3a8ee8",
+  avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
   askStillWatchingAfter: 4,
   showsWhatIamWatching: false,
   discordPresence: DEFAULT_DISCORD_PRESENCE,
@@ -35,13 +35,13 @@ const aProfile = (id: string, name: string): ViewerProfile => ({
   hasPin: false,
   ...NO_PROFILE_CONTROLS,
   mayRequest: true,
-  createdAt: '2026-01-01T00:00:00.000Z',
-  updatedAt: '2026-01-01T00:00:00.000Z',
+  createdAt: "2026-01-01T00:00:00.000Z",
+  updatedAt: "2026-01-01T00:00:00.000Z",
 });
 
-const ME = aProfile('00000000-0000-4000-8000-000000000001', 'Marques');
+const ME = aProfile("00000000-0000-4000-8000-000000000001", "Marques");
 
-const SAM = { ...aProfile('00000000-0000-4000-8000-000000000002', 'Sam'), isOwner: false };
+const SAM = { ...aProfile("00000000-0000-4000-8000-000000000002", "Sam"), isOwner: false };
 
 const fetchOnboarding = vi.hoisted(() => vi.fn<() => Promise<Onboarding>>());
 const saveHousehold = vi.hoisted(() =>
@@ -53,18 +53,18 @@ const createProfile = vi.hoisted(() =>
 );
 const removeProfile = vi.hoisted(() => vi.fn<(profileId: string) => Promise<boolean>>());
 
-vi.mock('@ValenceClient/household/fetchHousehold', () => ({
+vi.mock("@ValenceClient/household/fetchHousehold", () => ({
   fetchOnboarding,
   saveHousehold,
   uploadHouseholdPhoto: vi.fn(),
   finishOnboarding: vi.fn(),
 }));
 
-vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({
+vi.mock("@ValenceClient/profiles/fetchProfileList", () => ({
   fetchProfileList: async () => ({ profiles: await fetchProfiles(), chosenProfileId: ME.id }),
 }));
 
-vi.mock('@ValenceClient/profiles/fetchProfiles', async (importOriginal) => ({
+vi.mock("@ValenceClient/profiles/fetchProfiles", async (importOriginal) => ({
   ...(await importOriginal<typeof FetchProfiles>()),
   fetchProfiles,
   createProfile,
@@ -84,40 +84,40 @@ beforeEach(() => {
   removeProfile.mockReset().mockResolvedValue(true);
 });
 
-describe('HouseholdStep', () => {
-  it('reads who watches here before letting anybody on', async () => {
+describe("HouseholdStep", () => {
+  it("reads who watches here before letting anybody on", async () => {
     renderStep();
 
-    expect(screen.getByRole('status', { name: 'Loading profiles' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
+    expect(screen.getByRole("status", { name: "Loading profiles" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Continue" })).toBeDisabled();
 
-    await screen.findByText('Sam');
+    await screen.findByText("Sam");
 
-    expect(screen.getByRole('button', { name: 'Continue' })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Continue" })).toBeEnabled();
   });
 
-  it('asks nothing about the account’s own name or picture, which the profile step chose', async () => {
+  it("asks nothing about the account’s own name or picture, which the profile step chose", async () => {
     renderStep();
 
-    await screen.findByText('Sam');
+    await screen.findByText("Sam");
 
-    expect(screen.queryByRole('textbox', { name: 'Display name' })).not.toBeInTheDocument();
-    expect(screen.queryByText('Choose a picture')).not.toBeInTheDocument();
+    expect(screen.queryByRole("textbox", { name: "Display name" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Choose a picture")).not.toBeInTheDocument();
   });
 
-  it('lists everybody on the account, marking the owner', async () => {
+  it("lists everybody on the account, marking the owner", async () => {
     renderStep();
 
-    expect(await screen.findByText('Sam')).toBeInTheDocument();
+    expect(await screen.findByText("Sam")).toBeInTheDocument();
     expect(screen.getByText(/Owner/u)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Remove Marques' })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Remove Sam' })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Remove Marques" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Remove Sam" })).toBeInTheDocument();
   });
 
-  it('removes somebody and reads the people again', async () => {
+  it("removes somebody and reads the people again", async () => {
     renderStep();
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Remove Sam' }));
+    await userEvent.click(await screen.findByRole("button", { name: "Remove Sam" }));
 
     await waitFor(() => {
       expect(removeProfile).toHaveBeenCalledWith(SAM.id);
@@ -127,58 +127,58 @@ describe('HouseholdStep', () => {
     });
   });
 
-  it('adds somebody by the name typed, with a colour of their own', async () => {
+  it("adds somebody by the name typed, with a colour of their own", async () => {
     renderStep();
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Add a profile' }));
+    await userEvent.click(await screen.findByRole("button", { name: "Add a profile" }));
 
-    const field = await screen.findByLabelText('Add a profile');
+    const field = await screen.findByLabelText("Add a profile");
 
-    expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Add" })).toBeDisabled();
 
-    await userEvent.type(field, '  Alex  {Enter}', { delay: null });
+    await userEvent.type(field, "  Alex  {Enter}", { delay: null });
 
     await waitFor(() => {
-      expect(createProfile).toHaveBeenCalledWith('Alex', expect.stringMatching(/^#/));
+      expect(createProfile).toHaveBeenCalledWith("Alex", expect.stringMatching(/^#/));
     });
-    expect(await screen.findByRole('button', { name: 'Add a profile' })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Add a profile" })).toBeInTheDocument();
   });
 
-  it('does not add somebody with only spaces for a name', async () => {
+  it("does not add somebody with only spaces for a name", async () => {
     renderStep();
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Add a profile' }));
+    await userEvent.click(await screen.findByRole("button", { name: "Add a profile" }));
 
-    await userEvent.type(await screen.findByLabelText('Add a profile'), '   {Enter}', {
+    await userEvent.type(await screen.findByLabelText("Add a profile"), "   {Enter}", {
       delay: null,
     });
 
     expect(createProfile).not.toHaveBeenCalled();
   });
 
-  it('says when somebody could not be added, and keeps what was typed', async () => {
+  it("says when somebody could not be added, and keeps what was typed", async () => {
     createProfile.mockResolvedValue(false);
 
     renderStep();
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Add a profile' }));
+    await userEvent.click(await screen.findByRole("button", { name: "Add a profile" }));
 
-    const field = await screen.findByLabelText('Add a profile');
+    const field = await screen.findByLabelText("Add a profile");
 
-    await userEvent.type(field, 'Alex', { delay: null });
-    await userEvent.click(screen.getByRole('button', { name: 'Add' }));
+    await userEvent.type(field, "Alex", { delay: null });
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
 
-    expect(await screen.findByText('Couldn’t add that profile. Try again.')).toBeInTheDocument();
-    expect(field).toHaveValue('Alex');
+    expect(await screen.findByText("Couldn’t add that profile. Try again.")).toBeInTheDocument();
+    expect(field).toHaveValue("Alex");
   });
 
-  it('goes on, saving nothing of the account’s own', async () => {
+  it("goes on, saving nothing of the account’s own", async () => {
     const onContinue = vi.fn();
 
     renderStep({ onContinue });
 
-    await screen.findByText('Sam');
-    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    await screen.findByText("Sam");
+    await userEvent.click(screen.getByRole("button", { name: "Continue" }));
 
     await waitFor(() => {
       expect(onContinue).toHaveBeenCalled();

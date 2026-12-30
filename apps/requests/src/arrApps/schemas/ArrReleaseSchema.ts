@@ -1,11 +1,11 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const ArrReleaseSchema = z.object({
   guid: z.string().min(1),
-  title: z.string().default(''),
+  title: z.string().default(""),
   indexerId: z.number().int(),
-  indexer: z.string().default(''),
-  protocol: z.string().default('torrent'),
+  indexer: z.string().default(""),
+  protocol: z.string().default("torrent"),
   size: z.number().nonnegative().nullish(),
   seeders: z.number().int().nonnegative().nullish(),
   leechers: z.number().int().nonnegative().nullish(),

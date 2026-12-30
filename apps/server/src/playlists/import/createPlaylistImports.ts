@@ -1,21 +1,21 @@
-import type { MissingSongToKeep } from '@ValenceServer/playlists/MissingSongToKeep';
+import type { MissingSongToKeep } from "@ValenceServer/playlists/MissingSongToKeep";
 import type {
   ImportPlaylist,
   ListenBrainzPlaylists,
   PlaylistImportResult,
-} from '@ValenceContracts/schemas/PlaylistImport';
-import type { PlaylistImportSource } from '@ValenceContracts/schemas/PlaylistImportSource';
-import type { PlaylistArtwork, PlaylistService } from '@ValenceServer/playlists/PlaylistService';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { ImportedList } from './ImportedSong';
-import type { PlaylistImportStore } from './PlaylistImportStore';
+} from "@ValenceContracts/schemas/PlaylistImport";
+import type { PlaylistImportSource } from "@ValenceContracts/schemas/PlaylistImportSource";
+import type { PlaylistArtwork, PlaylistService } from "@ValenceServer/playlists/PlaylistService";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { ImportedList } from "./ImportedSong";
+import type { PlaylistImportStore } from "./PlaylistImportStore";
 
 type PlaylistImports = {
-  listenBrainz: (user: string) => Promise<ListenBrainzPlaylists['playlists']>;
+  listenBrainz: (user: string) => Promise<ListenBrainzPlaylists["playlists"]>;
   start: (
     viewer: Viewer,
     asked: ImportPlaylist,
-  ) => Promise<PlaylistImportResult | 'unread' | 'noKey' | null>;
+  ) => Promise<PlaylistImportResult | "unread" | "noKey" | null>;
   bringUpToDate: (viewer: Viewer, playlistId: string) => Promise<void>;
   follow: (viewer: Viewer, playlistId: string) => Promise<boolean>;
   readAgain: (playlistId: string) => Promise<void>;
@@ -24,8 +24,8 @@ type PlaylistImports = {
 type PlaylistImportsOptions = {
   playlists: PlaylistService;
   store: PlaylistImportStore;
-  read: (source: PlaylistImportSource) => Promise<ImportedList | 'noKey' | null>;
-  listenBrainz: (user: string) => Promise<ListenBrainzPlaylists['playlists']>;
+  read: (source: PlaylistImportSource) => Promise<ImportedList | "noKey" | null>;
+  listenBrainz: (user: string) => Promise<ListenBrainzPlaylists["playlists"]>;
   coverOf?: (source: PlaylistImportSource) => Promise<PlaylistArtwork | null>;
   now?: () => number;
 };
@@ -86,7 +86,7 @@ const createPlaylistImports = ({
         ...(song.albumType === undefined ? {} : { albumType: song.albumType }),
         ...(song.seconds === undefined ? {} : { seconds: song.seconds }),
       }))
-      .filter((song) => song.title !== '' && song.artist !== '');
+      .filter((song) => song.title !== "" && song.artist !== "");
     const found = await playlists.findSongs(viewer, songs);
     const entries = songs.map(
       (song, at): string | MissingSongToKeep => found[at] ?? { ...song, releaseId: null },
@@ -138,8 +138,8 @@ const createPlaylistImports = ({
 
       const list = await read(asked.source);
 
-      if (list === null || list === 'noKey') {
-        return list ?? 'unread';
+      if (list === null || list === "noKey") {
+        return list ?? "unread";
       }
 
       const name = asked.name ?? list.name ?? asked.source.kind;
@@ -154,7 +154,7 @@ const createPlaylistImports = ({
       await playlists.add(viewer, made.id, entries);
       void coverWith(viewer, made.id, asked.source).catch(() => undefined);
 
-      if (asked.keepsSynced === true && asked.source.kind !== 'file') {
+      if (asked.keepsSynced === true && asked.source.kind !== "file") {
         await store.keep(made.id, asked.source, asked.isPreview !== true);
       }
 
@@ -194,7 +194,7 @@ const createPlaylistImports = ({
 
       const list = await read(synced.source);
       const replaced =
-        list === null || list === 'noKey'
+        list === null || list === "noKey"
           ? 0
           : await playlists.replaceEntries(
               viewer,

@@ -1,21 +1,21 @@
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
-import { refuseWith } from '@ValenceI18n/refuseWith';
-import { MessageError } from '@ValenceI18n/MessageError';
-import { PinnedRequestRefusal } from '@ValenceCore/network/PinnedRequestRefusal';
-import { TranscoderError } from '@ValenceServer/transcoder/TranscoderClient';
-import type { StreamTitle } from '@ValenceSDK/sources/StreamTitleSchema';
-import type { AppContext } from '@ValenceServer/api/AppContext';
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
+import { refuseWith } from "@ValenceI18n/refuseWith";
+import { MessageError } from "@ValenceI18n/MessageError";
+import { PinnedRequestRefusal } from "@ValenceCore/network/PinnedRequestRefusal";
+import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
+import type { StreamTitle } from "@ValenceSDK/sources/StreamTitleSchema";
+import type { AppContext } from "@ValenceServer/api/AppContext";
 import {
   listStreamOffersRoute,
   playStreamRoute,
   readStreamedLibraryRoute,
-} from '@ValenceServer/routes/StreamRoute';
-import { StreamRefusal } from '@ValenceServer/streamSources/StreamRefusal';
+} from "@ValenceServer/routes/StreamRoute";
+import { StreamRefusal } from "@ValenceServer/streamSources/StreamRefusal";
 
-const NOBODY = refuse('error.common.nobodyIsSignedIn');
+const NOBODY = refuse("error.common.nobodyIsSignedIn");
 
-const NOT_ALLOWED = refuse('error.streams.youMayNotPlayFilmsFrom');
+const NOT_ALLOWED = refuse("error.streams.youMayNotPlayFilmsFrom");
 
 /**
  * Registers the endpoints for films played straight from the sources plugins offer: what can play
@@ -34,19 +34,19 @@ const serveStreams = (app: OpenAPIHono, context: AppContext): void => {
       return asked.json(NOBODY, 401);
     }
 
-    if (streaming === null || !(await requires(headers, 'sources.play'))) {
+    if (streaming === null || !(await requires(headers, "sources.play"))) {
       return asked.json(NOT_ALLOWED, 403);
     }
 
-    const { tmdbId } = asked.req.valid('param');
-    const described = await describeForRequest(tmdbId, 'film');
+    const { tmdbId } = asked.req.valid("param");
+    const described = await describeForRequest(tmdbId, "film");
 
     if (described === null) {
-      return asked.json(refuse('error.streams.theCatalogueHasNoSuchFilm'), 404);
+      return asked.json(refuse("error.streams.theCatalogueHasNoSuchFilm"), 404);
     }
 
     const title: StreamTitle = {
-      kind: 'film',
+      kind: "film",
       catalogueId: tmdbId.toString(),
       tmdbId: tmdbId.toString(),
       imdbId: described.imdbId ?? null,
@@ -55,7 +55,7 @@ const serveStreams = (app: OpenAPIHono, context: AppContext): void => {
     };
 
     return asked.json(
-      await streaming.service.offersFor(title, asked.req.valid('query').fresh === 'true'),
+      await streaming.service.offersFor(title, asked.req.valid("query").fresh === "true"),
       200,
     );
   });
@@ -68,26 +68,26 @@ const serveStreams = (app: OpenAPIHono, context: AppContext): void => {
       return asked.json(NOBODY, 401);
     }
 
-    if (streaming === null || !(await requires(headers, 'sources.play'))) {
+    if (streaming === null || !(await requires(headers, "sources.play"))) {
       return asked.json(NOT_ALLOWED, 403);
     }
 
     try {
-      const played = await streaming.service.play(asked.req.valid('json').streamId, viewer);
+      const played = await streaming.service.play(asked.req.valid("json").streamId, viewer);
 
       return played === null
-        ? asked.json(refuse('error.streams.thatStreamIsNoLongerOffered'), 410)
+        ? asked.json(refuse("error.streams.thatStreamIsNoLongerOffered"), 410)
         : asked.json(played, 200);
     } catch (error) {
       if (error instanceof StreamRefusal) {
-        return error.problem === 'unreadable'
+        return error.problem === "unreadable"
           ? asked.json(refuseWith(error.translatable), 403)
           : asked.json({ ...refuseWith(error.translatable), problem: error.problem }, 409);
       }
 
       if (error instanceof MessageError) {
         return asked.json(
-          { ...refuseWith(error.translatable), problem: 'sourceUnreachable' as const },
+          { ...refuseWith(error.translatable), problem: "sourceUnreachable" as const },
           409,
         );
       }
@@ -95,8 +95,8 @@ const serveStreams = (app: OpenAPIHono, context: AppContext): void => {
       if (error instanceof TranscoderError || error instanceof PinnedRequestRefusal) {
         return asked.json(
           {
-            ...refuse('error.streams.theFilmCouldNotBeReadFrom'),
-            problem: 'sourceUnreachable' as const,
+            ...refuse("error.streams.theFilmCouldNotBeReadFrom"),
+            problem: "sourceUnreachable" as const,
           },
           409,
         );

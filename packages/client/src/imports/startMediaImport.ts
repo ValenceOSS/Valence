@@ -1,7 +1,7 @@
-import { MediaImportRunSchema } from '@ValenceContracts/schemas/MediaImport';
-import type { MediaImportRun } from '@ValenceContracts/schemas/MediaImport';
-import { sendToServer } from '@ValenceClient/admin/sendToServer';
-import type { Answer } from '@ValenceClient/admin/sendToServer';
+import { MediaImportRunSchema } from "@ValenceContracts/schemas/MediaImport";
+import type { MediaImportRun } from "@ValenceContracts/schemas/MediaImport";
+import { sendToServer } from "@ValenceClient/admin/sendToServer";
+import type { Answer } from "@ValenceClient/admin/sendToServer";
 
 /**
  * Carries out a planned import, or runs it again.
@@ -12,7 +12,7 @@ import type { Answer } from '@ValenceClient/admin/sendToServer';
 const startMediaImport = (runId: string): Promise<Answer<MediaImportRun>> =>
   sendToServer(
     `/api/admin/imports/runs/${encodeURIComponent(runId)}/start`,
-    { method: 'POST' },
+    { method: "POST" },
     MediaImportRunSchema,
   );
 

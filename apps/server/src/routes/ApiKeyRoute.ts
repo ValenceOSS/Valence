@@ -1,8 +1,8 @@
-import { createRoute, z } from '@hono/zod-openapi';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import { PERMISSIONS, PermissionOrRetiredSchema } from '@ValenceContracts/schemas/Permission';
+import { createRoute, z } from "@hono/zod-openapi";
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
+import { PERMISSIONS, PermissionOrRetiredSchema } from "@ValenceContracts/schemas/Permission";
 
-const ApiKeyError = RefusalSchema.openapi('ApiKeyError');
+const ApiKeyError = RefusalSchema.openapi("ApiKeyError");
 
 const Permission = z.enum(PERMISSIONS);
 
@@ -21,9 +21,9 @@ const ApiKey = z
       .nullable(),
     createdAt: z.string().datetime(),
   })
-  .openapi('ApiKey');
+  .openapi("ApiKey");
 
-const CreatedApiKey = ApiKey.extend({ key: z.string() }).openapi('CreatedApiKey');
+const CreatedApiKey = ApiKey.extend({ key: z.string() }).openapi("CreatedApiKey");
 
 const CreateApiKeyRequest = z
   .object({
@@ -42,98 +42,98 @@ const CreateApiKeyRequest = z
       .nullable()
       .default(null),
   })
-  .openapi('CreateApiKeyRequest');
+  .openapi("CreateApiKeyRequest");
 
-const UpdateApiKeyRequest = z.object({ enabled: z.boolean() }).openapi('UpdateApiKeyRequest');
+const UpdateApiKeyRequest = z.object({ enabled: z.boolean() }).openapi("UpdateApiKeyRequest");
 
 const listApiKeysRoute = createRoute({
-  method: 'get',
-  path: '/api/keys',
-  tags: ['Keys'],
-  summary: 'List the API keys on this account',
+  method: "get",
+  path: "/api/keys",
+  tags: ["Keys"],
+  summary: "List the API keys on this account",
   responses: {
     200: {
-      description: 'The keys',
-      content: { 'application/json': { schema: z.object({ keys: z.array(ApiKey) }) } },
+      description: "The keys",
+      content: { "application/json": { schema: z.object({ keys: z.array(ApiKey) }) } },
     },
     401: {
-      description: 'Not signed in',
-      content: { 'application/json': { schema: ApiKeyError } },
+      description: "Not signed in",
+      content: { "application/json": { schema: ApiKeyError } },
     },
     403: {
-      description: 'Not allowed to hold keys',
-      content: { 'application/json': { schema: ApiKeyError } },
+      description: "Not allowed to hold keys",
+      content: { "application/json": { schema: ApiKeyError } },
     },
   },
 });
 
 const createApiKeyRoute = createRoute({
-  method: 'post',
-  path: '/api/keys',
-  tags: ['Keys'],
-  summary: 'Create an API key',
-  request: { body: { content: { 'application/json': { schema: CreateApiKeyRequest } } } },
+  method: "post",
+  path: "/api/keys",
+  tags: ["Keys"],
+  summary: "Create an API key",
+  request: { body: { content: { "application/json": { schema: CreateApiKeyRequest } } } },
   responses: {
     201: {
-      description: 'The key, shown this once',
-      content: { 'application/json': { schema: CreatedApiKey } },
+      description: "The key, shown this once",
+      content: { "application/json": { schema: CreatedApiKey } },
     },
     401: {
-      description: 'Not signed in',
-      content: { 'application/json': { schema: ApiKeyError } },
+      description: "Not signed in",
+      content: { "application/json": { schema: ApiKeyError } },
     },
     403: {
-      description: 'Not allowed to hold keys',
-      content: { 'application/json': { schema: ApiKeyError } },
+      description: "Not allowed to hold keys",
+      content: { "application/json": { schema: ApiKeyError } },
     },
   },
 });
 
 const updateApiKeyRoute = createRoute({
-  method: 'patch',
-  path: '/api/keys/{id}',
-  tags: ['Keys'],
-  summary: 'Enable or disable an API key',
+  method: "patch",
+  path: "/api/keys/{id}",
+  tags: ["Keys"],
+  summary: "Enable or disable an API key",
   request: {
     params: z.object({ id: z.string().min(1) }),
-    body: { content: { 'application/json': { schema: UpdateApiKeyRequest } } },
+    body: { content: { "application/json": { schema: UpdateApiKeyRequest } } },
   },
   responses: {
-    200: { description: 'The key', content: { 'application/json': { schema: ApiKey } } },
+    200: { description: "The key", content: { "application/json": { schema: ApiKey } } },
     401: {
-      description: 'Not signed in',
-      content: { 'application/json': { schema: ApiKeyError } },
+      description: "Not signed in",
+      content: { "application/json": { schema: ApiKeyError } },
     },
     403: {
-      description: 'Not allowed to hold keys',
-      content: { 'application/json': { schema: ApiKeyError } },
+      description: "Not allowed to hold keys",
+      content: { "application/json": { schema: ApiKeyError } },
     },
     404: {
-      description: 'No such key on this account',
-      content: { 'application/json': { schema: ApiKeyError } },
+      description: "No such key on this account",
+      content: { "application/json": { schema: ApiKeyError } },
     },
   },
 });
 
 const revokeApiKeyRoute = createRoute({
-  method: 'delete',
-  path: '/api/keys/{id}',
-  tags: ['Keys'],
-  summary: 'Revoke an API key',
+  method: "delete",
+  path: "/api/keys/{id}",
+  tags: ["Keys"],
+  summary: "Revoke an API key",
   request: { params: z.object({ id: z.string().min(1) }) },
   responses: {
-    204: { description: 'The key is gone' },
+    204: { description: "The key is gone" },
     401: {
-      description: 'Not signed in',
-      content: { 'application/json': { schema: ApiKeyError } },
+      description: "Not signed in",
+      content: { "application/json": { schema: ApiKeyError } },
     },
     403: {
-      description: 'Not allowed to hold keys',
-      content: { 'application/json': { schema: ApiKeyError } },
+      description: "Not allowed to hold keys",
+      content: { "application/json": { schema: ApiKeyError } },
     },
     404: {
-      description: 'No such key on this account',
-      content: { 'application/json': { schema: ApiKeyError } },
+      description: "No such key on this account",
+      content: { "application/json": { schema: ApiKeyError } },
     },
   },
 });

@@ -1,8 +1,8 @@
-import { MoreHorizontal } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { FileGlyph } from '@ValenceLabs/core/components/FileManager/components/FileGlyph/FileGlyph';
-import type { FileGridProps } from './FileGrid.types';
+import { MoreHorizontal } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { FileGlyph } from "@ValenceLabs/core/components/FileManager/components/FileGlyph/FileGlyph";
+import type { FileGridProps } from "./FileGrid.types";
 
 /** A folder as tiles, each a large picture of the entry — its thumbnail or its kind — over its name and size. */
 const FileGrid = ({ entries, labels, entryProps, menuOf }: FileGridProps) => (
@@ -24,7 +24,7 @@ const FileGrid = ({ entries, labels, entryProps, menuOf }: FileGridProps) => (
               {entry.name}
             </span>
             <span className="text-xs text-muted tabular-nums">
-              {entry.kind === 'folder' ? (entry.changed ?? '') : (entry.size ?? '')}
+              {entry.kind === "folder" ? (entry.changed ?? "") : (entry.size ?? "")}
             </span>
           </span>
         </Button>
@@ -45,6 +45,6 @@ const FileGrid = ({ entries, labels, entryProps, menuOf }: FileGridProps) => (
   </ul>
 );
 
-FileGrid.displayName = 'FileGrid';
+FileGrid.displayName = "FileGrid";
 
 export { FileGrid };

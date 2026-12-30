@@ -1,26 +1,26 @@
-import { toMessage } from '@ValenceI18n/toMessage';
-import { toListMessage } from '@ValenceI18n/toListMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { MUSIC_QUALITIES } from '@ValenceContracts/schemas/ParsedRelease';
-import type { MusicQuality } from '@ValenceContracts/schemas/ParsedRelease';
-import { videoQualityIdOf } from '@ValenceContracts/functions/videoQualityIdOf';
-import { VIDEO_QUALITY_IDS } from '@ValenceContracts/schemas/QualityProfile';
+import { toMessage } from "@ValenceI18n/toMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { MUSIC_QUALITIES } from "@ValenceContracts/schemas/ParsedRelease";
+import type { MusicQuality } from "@ValenceContracts/schemas/ParsedRelease";
+import { videoQualityIdOf } from "@ValenceContracts/functions/videoQualityIdOf";
+import { VIDEO_QUALITY_IDS } from "@ValenceContracts/schemas/QualityProfile";
 import type {
   CustomFormat,
   ProfileKind,
   QualityProfileDraft,
   VideoQualityId,
-} from '@ValenceContracts/schemas/QualityProfile';
-import type { ArrSetup } from '@ValenceRequests/arrImport/ArrSetup';
-import { musicQualityOf } from '@ValenceRequests/arrImport/musicQualityOf';
-import { termAsWord } from '@ValenceRequests/arrImport/termAsWord';
-import { videoQualityOf } from '@ValenceRequests/arrImport/videoQualityOf';
-import { customFormatOf } from '@ValenceRequests/arrImport/customFormatOf';
+} from "@ValenceContracts/schemas/QualityProfile";
+import type { ArrSetup } from "@ValenceRequests/arrImport/ArrSetup";
+import { musicQualityOf } from "@ValenceRequests/arrImport/musicQualityOf";
+import { termAsWord } from "@ValenceRequests/arrImport/termAsWord";
+import { videoQualityOf } from "@ValenceRequests/arrImport/videoQualityOf";
+import { customFormatOf } from "@ValenceRequests/arrImport/customFormatOf";
 import type {
   ArrQuality,
   ArrQualityItem,
   ArrQualityProfile,
-} from '@ValenceRequests/arrImport/schemas/ArrQualityProfileSchema';
+} from "@ValenceRequests/arrImport/schemas/ArrQualityProfileSchema";
 
 const MOST_FORMATS = 50;
 
@@ -67,7 +67,7 @@ const sayUnmatched = (unmatched: ReadonlySet<string>, notes: Message[]): void =>
 
   if (first !== undefined) {
     notes.push(
-      toMessage('requests.arrImport.valenceHasNoMatchForQualities', {
+      toMessage("requests.arrImport.valenceHasNoMatchForQualities", {
         qualities: toListMessage([first, ...others]),
       }),
     );
@@ -92,13 +92,13 @@ const formatsOf = (profile: ArrQualityProfile, setup: ArrSetup, notes: Message[]
       const read = found === undefined ? null : customFormatOf(found, item.score, setup.kind);
 
       if (read === null) {
-        notes.push(toMessage('requests.arrImport.customFormatNameWasLeftOut', { name }));
+        notes.push(toMessage("requests.arrImport.customFormatNameWasLeftOut", { name }));
 
         return [];
       }
 
       if (read.isApproximate) {
-        notes.push(toMessage('requests.arrImport.customFormatNameWasApproximated', { name }));
+        notes.push(toMessage("requests.arrImport.customFormatNameWasApproximated", { name }));
       }
 
       return [read.format];
@@ -119,7 +119,7 @@ const wordsOf = (setup: ArrSetup, notes: Message[]): Words => {
   for (const release of setup.releaseProfiles.filter((one) => one.enabled)) {
     if (release.tags.length > 0) {
       notes.push(
-        toMessage('requests.arrImport.releaseProfileNameHoldsForTaggedOnly', {
+        toMessage("requests.arrImport.releaseProfileNameHoldsForTaggedOnly", {
           name: release.name ?? release.id.toString(),
         }),
       );
@@ -146,7 +146,7 @@ const wordsOf = (setup: ArrSetup, notes: Message[]): Words => {
   };
 
   if (Object.values(trimmed).some((list) => list.length > MOST_WORDS)) {
-    notes.push(toMessage('requests.arrImport.onlyTheFirstFiftyWordsWereKept'));
+    notes.push(toMessage("requests.arrImport.onlyTheFirstFiftyWordsWereKept"));
   }
 
   return {
@@ -190,7 +190,7 @@ const profileOf = (
     minFormatScore: formats.length === 0 ? 0 : profile.minFormatScore,
   };
 
-  if (kind === 'music') {
+  if (kind === "music") {
     const music = allowed.flatMap((quality) => {
       const read = musicQualityOf(quality.name);
 
@@ -208,7 +208,7 @@ const profileOf = (
     sayUnmatched(unknown, notes);
 
     if (music.length === 0) {
-      notes.push(toMessage('requests.arrImport.noQualityMatchedSoValencesDefaultsHold'));
+      notes.push(toMessage("requests.arrImport.noQualityMatchedSoValencesDefaultsHold"));
     }
 
     return {
@@ -259,7 +259,7 @@ const profileOf = (
   sayUnmatched(unknown, notes);
 
   if (qualities.length === 0) {
-    notes.push(toMessage('requests.arrImport.noQualityMatchedSoValencesDefaultsHold'));
+    notes.push(toMessage("requests.arrImport.noQualityMatchedSoValencesDefaultsHold"));
   }
 
   return {

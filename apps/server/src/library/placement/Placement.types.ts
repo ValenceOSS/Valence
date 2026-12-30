@@ -1,6 +1,6 @@
-import type { ExtraKind } from '@ValenceContracts/schemas/Library';
-import type { EpisodeNumbering } from '@ValenceServer/library/EpisodeNumbering.types';
-import type { ExternalIds } from '@ValenceServer/library/naming/ExternalIds.types';
+import type { ExtraKind } from "@ValenceContracts/schemas/Library";
+import type { EpisodeNumbering } from "@ValenceServer/library/EpisodeNumbering.types";
+import type { ExternalIds } from "@ValenceServer/library/naming/ExternalIds.types";
 
 type FoundExtra = {
   kind: ExtraKind;

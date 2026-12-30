@@ -1,6 +1,6 @@
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { WaitChoice } from '@ValenceScreens/components/AdminArea/components/WaitChoice/WaitChoice';
-import type { WaitRowProps } from './WaitRow.types';
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { WaitChoice } from "@ValenceScreens/components/AdminArea/components/WaitChoice/WaitChoice";
+import type { WaitRowProps } from "./WaitRow.types";
 
 /**
  * One kind of trouble a download can get into, and how long Valence waits before giving up on it:
@@ -30,6 +30,6 @@ const WaitRow = ({ title, description, choices, value, most, onChange }: WaitRow
   </ListRow>
 );
 
-WaitRow.displayName = 'WaitRow';
+WaitRow.displayName = "WaitRow";
 
 export { WaitRow };

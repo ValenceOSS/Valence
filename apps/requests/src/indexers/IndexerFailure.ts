@@ -1,7 +1,7 @@
-import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
-import type { Pause } from '@ValenceRequests/indexers/Pause';
-import { MessageError } from '@ValenceI18n/MessageError';
-import type { Message } from '@ValenceI18n/MessageSchema';
+import type { ProblemCode } from "@ValenceContracts/schemas/ProblemCode";
+import type { Pause } from "@ValenceRequests/indexers/Pause";
+import { MessageError } from "@ValenceI18n/MessageError";
+import type { Message } from "@ValenceI18n/MessageSchema";
 
 class IndexerFailure extends MessageError {
   public readonly problemCode: ProblemCode | null;
@@ -14,7 +14,7 @@ class IndexerFailure extends MessageError {
     pause: Pause | null = null,
   ) {
     super(said);
-    this.name = 'IndexerFailure';
+    this.name = "IndexerFailure";
     this.problemCode = problemCode;
     this.pause = pause;
   }

@@ -8,6 +8,6 @@
  * @returns What the unlocking is signed for.
  */
 const unlockHolderOf = (who: { accountId: string; profileId: string | null }): string =>
-  `${who.accountId}/${who.profileId ?? ''}`;
+  `${who.accountId}/${who.profileId ?? ""}`;
 
 export { unlockHolderOf };

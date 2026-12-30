@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { StreamOffersSchema } from '@ValenceContracts/schemas/StreamOffer';
-import type { StreamOffers } from '@ValenceContracts/schemas/StreamOffer';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { StreamOffersSchema } from "@ValenceContracts/schemas/StreamOffer";
+import type { StreamOffers } from "@ValenceContracts/schemas/StreamOffer";
 
 /**
  * Reads what can play a film straight from the sources plugins offer.
@@ -11,7 +11,7 @@ import type { StreamOffers } from '@ValenceContracts/schemas/StreamOffer';
  */
 const fetchStreamOffers = (tmdbId: number, isFresh = false): Promise<StreamOffers> =>
   readFromServer(
-    `/api/streams/films/${tmdbId.toString()}${isFresh ? '?fresh=true' : ''}`,
+    `/api/streams/films/${tmdbId.toString()}${isFresh ? "?fresh=true" : ""}`,
     StreamOffersSchema,
   );
 

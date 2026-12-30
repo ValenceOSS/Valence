@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
-const BEFORE_THE_END = '0px 0px 800px 0px';
+const BEFORE_THE_END = "0px 0px 800px 0px";
 
 /**
  * Asks for more whenever the end of a list scrolls near, for a list that loads a page at a time.
@@ -18,7 +18,7 @@ const useLoadsMoreNearTheEnd = (
   const [end, setEnd] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (end === null || !hasMore || isLoading || typeof IntersectionObserver === 'undefined') {
+    if (end === null || !hasMore || isLoading || typeof IntersectionObserver === "undefined") {
       return;
     }
 

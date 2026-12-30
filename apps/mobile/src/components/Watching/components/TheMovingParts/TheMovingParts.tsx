@@ -1,15 +1,15 @@
-import { useEvent } from 'expo';
-import { useEffect, useState } from 'react';
-import { describeSkip, skippableAt } from '@ValenceClient/playback/fetchSegments';
-import { useSkippingIntros } from '@ValenceClient/playback/useSkippingIntros';
-import { TheNotice } from '@ValenceMobile/components/TheNotice/TheNotice';
-import { t } from '@ValenceI18n/t';
-import { nextEpisodeOfferAt } from '@ValenceClient/playback/nextEpisodeOfferAt';
-import { TheNextEpisode } from '@ValenceMobile/components/Watching/components/TheNextEpisode/TheNextEpisode';
-import { TheControls } from '@ValenceMobile/components/Watching/components/TheControls/TheControls';
-import { TheSkip } from '@ValenceMobile/components/Watching/components/TheSkip/TheSkip';
-import { TheSubtitles } from '@ValenceMobile/components/Watching/components/TheSubtitles/TheSubtitles';
-import type { TheMovingPartsProps } from './TheMovingParts.types';
+import { useEvent } from "expo";
+import { useEffect, useState } from "react";
+import { describeSkip, skippableAt } from "@ValenceClient/playback/fetchSegments";
+import { useSkippingIntros } from "@ValenceClient/playback/useSkippingIntros";
+import { TheNotice } from "@ValenceMobile/components/TheNotice/TheNotice";
+import { t } from "@ValenceI18n/t";
+import { nextEpisodeOfferAt } from "@ValenceClient/playback/nextEpisodeOfferAt";
+import { TheNextEpisode } from "@ValenceMobile/components/Watching/components/TheNextEpisode/TheNextEpisode";
+import { TheControls } from "@ValenceMobile/components/Watching/components/TheControls/TheControls";
+import { TheSkip } from "@ValenceMobile/components/Watching/components/TheSkip/TheSkip";
+import { TheSubtitles } from "@ValenceMobile/components/Watching/components/TheSubtitles/TheSubtitles";
+import type { TheMovingPartsProps } from "./TheMovingParts.types";
 
 /**
  * Everything in the player that moves with the film: the offer to skip, the offer of the next
@@ -54,13 +54,13 @@ const TheMovingParts = ({
   intros,
 }: TheMovingPartsProps) => {
   const [isNextAway, setIsNextAway] = useState(false);
-  const ticking = useEvent(player, 'timeUpdate', {
+  const ticking = useEvent(player, "timeUpdate", {
     currentTime: player.currentTime,
     bufferedPosition: player.bufferedPosition,
     currentLiveTimestamp: null,
     currentOffsetFromLive: null,
   });
-  const moving = useEvent(player, 'playingChange', { isPlaying: player.playing });
+  const moving = useEvent(player, "playingChange", { isPlaying: player.playing });
   const offerHere =
     next === null
       ? null
@@ -105,9 +105,9 @@ const TheMovingParts = ({
 
       {skipping.skipped === null ? null : (
         <TheNotice
-          says={t('common.introSkipped')}
+          says={t("common.introSkipped")}
           onDismiss={skipping.onForget}
-          action={{ label: t('common.watchTheIntro'), onPress: skipping.onWatchIt }}
+          action={{ label: t("common.watchTheIntro"), onPress: skipping.onWatchIt }}
         />
       )}
 
@@ -153,6 +153,6 @@ const TheMovingParts = ({
   );
 };
 
-TheMovingParts.displayName = 'TheMovingParts';
+TheMovingParts.displayName = "TheMovingParts";
 
 export { TheMovingParts };

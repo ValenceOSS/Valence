@@ -1,4 +1,4 @@
-import { Easing } from 'react-native';
+import { Easing } from "react-native";
 
 const EASINGS = {
   drawer: Easing.bezier(0.32, 0.72, 0, 1),

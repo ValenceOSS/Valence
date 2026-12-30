@@ -1,8 +1,8 @@
-import { useRef } from 'react';
-import { Rise } from '@ValenceLabs/core/components/Rise/Rise';
-import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
-import { useWheelInto } from '@ValenceScreens/navigation/useWheelInto';
-import type { PageCardProps } from './PageCard.types';
+import { useRef } from "react";
+import { Rise } from "@ValenceLabs/core/components/Rise/Rise";
+import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
+import { useWheelInto } from "@ValenceScreens/navigation/useWheelInto";
+import type { PageCardProps } from "./PageCard.types";
 
 /**
  * A section drawn as one card rising from the foot of the window, in the frame the search sheet
@@ -41,6 +41,6 @@ const PageCard = ({ header, children }: PageCardProps) => {
   );
 };
 
-PageCard.displayName = 'PageCard';
+PageCard.displayName = "PageCard";
 
 export { PageCard };

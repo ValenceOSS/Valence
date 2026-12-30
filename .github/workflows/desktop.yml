@@ -1,4 +1,4 @@
-name: 'Build: Desktop app'
+name: "Build: Desktop app"
 
 # Builds the desktop app's installers, so a release has something to attach.
 #
@@ -41,11 +41,11 @@ on:
       tag:
         description: The release tag whose version to stamp on it, or leave empty for a development build
         required: false
-        default: ''
+        default: ""
       ref:
         description: Branch or commit to build the source from, where it should not be the tag itself
         required: false
-        default: ''
+        default: ""
       windows:
         description: Windows
         type: boolean
@@ -61,29 +61,29 @@ on:
       dev_version:
         description: A dev channel version to stamp on it, such as 1.4.0-dev.12, or empty for none
         required: false
-        default: ''
+        default: ""
   workflow_call:
     inputs:
       tag:
         description: The release tag to build
         required: false
         type: string
-        default: ''
+        default: ""
       ref:
         description: Branch or commit to build the source from, where it should not be the tag itself
         required: false
         type: string
-        default: ''
+        default: ""
       platforms:
         description: Which of Windows, macOS and Linux to build, separated by commas, or empty for all three
         required: false
         type: string
-        default: ''
+        default: ""
       dev_version:
         description: A dev channel version to stamp on it, such as 1.4.0-dev.12, or empty for none
         required: false
         type: string
-        default: ''
+        default: ""
 
 concurrency:
   group: desktop-${{ github.ref }}-${{ inputs.tag }}

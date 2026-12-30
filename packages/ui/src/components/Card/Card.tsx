@@ -1,23 +1,23 @@
-import { cn } from '@ValenceUI/cn';
-import type { CardPadding, CardProps, CardRadius, CardTone } from './Card.types';
+import { cn } from "@ValenceUI/cn";
+import type { CardPadding, CardProps, CardRadius, CardTone } from "./Card.types";
 
 const TONE_CLASSES: Record<CardTone, string> = {
-  raised: 'valence-surface',
-  glass: 'valence-float',
-  plain: '',
+  raised: "valence-surface",
+  glass: "valence-float",
+  plain: "",
 };
 
 const PADDING_CLASSES: Record<CardPadding, string> = {
-  none: '',
-  sm: 'p-3',
-  md: 'p-4',
-  lg: 'p-6',
+  none: "",
+  sm: "p-3",
+  md: "p-4",
+  lg: "p-6",
 };
 
 const RADIUS_CLASSES: Record<CardRadius, string> = {
-  md: 'rounded-lg',
-  lg: 'rounded-xl',
-  xl: 'rounded-2xl',
+  md: "rounded-lg",
+  lg: "rounded-xl",
+  xl: "rounded-2xl",
 };
 
 /**
@@ -34,21 +34,21 @@ const RADIUS_CLASSES: Record<CardRadius, string> = {
  */
 const Card = ({
   children,
-  tone = 'raised',
-  padding = 'md',
-  radius = 'lg',
+  tone = "raised",
+  padding = "md",
+  radius = "lg",
   isInteractive = false,
-  as: Element = 'div',
+  as: Element = "div",
   className,
   ...rest
 }: CardProps) => (
   <Element
     className={cn(
-      'relative',
+      "relative",
       RADIUS_CLASSES[radius],
       TONE_CLASSES[tone],
       PADDING_CLASSES[padding],
-      isInteractive ? 'valence-hoverable valence-lift cursor-pointer' : '',
+      isInteractive ? "valence-hoverable valence-lift cursor-pointer" : "",
       className,
     )}
     {...rest}
@@ -57,6 +57,6 @@ const Card = ({
   </Element>
 );
 
-Card.displayName = 'Card';
+Card.displayName = "Card";
 
 export { Card };

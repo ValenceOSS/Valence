@@ -1,31 +1,31 @@
-import { waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderHookInACache } from '@ValenceClient/testing/renderHookInACache';
-import { useRequestableKinds } from './useRequestableKinds';
-import type { RequestsAvailability } from '@ValenceContracts/schemas/Requests';
+import { waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
+import { useRequestableKinds } from "./useRequestableKinds";
+import type { RequestsAvailability } from "@ValenceContracts/schemas/Requests";
 
 const fetchRequestsAvailability = vi.fn<() => Promise<RequestsAvailability>>();
 
-vi.mock('@ValenceClient/requests/fetchRequests', () => ({
+vi.mock("@ValenceClient/requests/fetchRequests", () => ({
   fetchRequestsAvailability: () => fetchRequestsAvailability(),
   fetchRequestsOverview: vi.fn(),
 }));
 
 beforeEach(() => {
-  fetchRequestsAvailability.mockReset().mockResolvedValue({ isEnabled: true, kinds: ['film'] });
+  fetchRequestsAvailability.mockReset().mockResolvedValue({ isEnabled: true, kinds: ["film"] });
 });
 
-describe('useRequestableKinds', () => {
-  it('names the kinds a library takes requests for', async () => {
+describe("useRequestableKinds", () => {
+  it("names the kinds a library takes requests for", async () => {
     const { result } = renderHookInACache(() => useRequestableKinds());
 
     await waitFor(() => {
-      expect([...result.current]).toEqual(['film']);
+      expect([...result.current]).toEqual(["film"]);
     });
   });
 
-  it('names none where requesting is off', async () => {
-    fetchRequestsAvailability.mockResolvedValue({ isEnabled: false, kinds: ['film'] });
+  it("names none where requesting is off", async () => {
+    fetchRequestsAvailability.mockResolvedValue({ isEnabled: false, kinds: ["film"] });
 
     const { result } = renderHookInACache(() => useRequestableKinds());
 

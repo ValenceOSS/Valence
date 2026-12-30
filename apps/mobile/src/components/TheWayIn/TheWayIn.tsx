@@ -1,33 +1,33 @@
-import { Download, RotateCw, Server } from '@keyline-icons/react-native';
-import { useQuery } from '@tanstack/react-query';
-import { useRef } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
-import { describeTheBuild } from '@ValenceClient/about/describeTheBuild';
-import { theBuildInfo } from '@ValenceClient/about/theBuildInfo';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
-import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
-import { ARising } from '@ValenceMobile/components/ARising/ARising';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { ACarriedMark } from '@ValenceMobile/components/ACarriedMark/ACarriedMark';
-import { AWallFace } from '@ValenceMobile/components/TheWayIn/components/AWallFace/AWallFace';
-import { UseAPasskey } from '@ValenceMobile/components/UseAPasskey/UseAPasskey';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheServer } from '@ValenceMobile/hooks/useTheServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheWayInProps } from './TheWayIn.types';
-import { ABadge } from '@ValenceMobile/components/ABadge/ABadge';
-import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { AFadedEdge } from '@ValenceMobile/components/AFadedEdge/AFadedEdge';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { wallFaceSide } from '@ValenceMobile/components/AFace/wallFaceSide';
-import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
+import { Download, RotateCw, Server } from "@keyline-icons/react-native";
+import { useQuery } from "@tanstack/react-query";
+import { useRef } from "react";
+import { StyleSheet, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { aboutQueries } from "@ValenceClient/query/aboutQueries";
+import { describeTheBuild } from "@ValenceClient/about/describeTheBuild";
+import { theBuildInfo } from "@ValenceClient/about/theBuildInfo";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { useHeldFiles } from "@ValenceClient/downloads/useHeldFiles";
+import { useKeptListening } from "@ValenceClient/downloads/useKeptListening";
+import { ARising } from "@ValenceMobile/components/ARising/ARising";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { ACarriedMark } from "@ValenceMobile/components/ACarriedMark/ACarriedMark";
+import { AWallFace } from "@ValenceMobile/components/TheWayIn/components/AWallFace/AWallFace";
+import { UseAPasskey } from "@ValenceMobile/components/UseAPasskey/UseAPasskey";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheServer } from "@ValenceMobile/hooks/useTheServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheWayInProps } from "./TheWayIn.types";
+import { ABadge } from "@ValenceMobile/components/ABadge/ABadge";
+import { useIsDemoServer } from "@ValenceClient/about/useIsDemoServer";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { AFadedEdge } from "@ValenceMobile/components/AFadedEdge/AFadedEdge";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { wallFaceSide } from "@ValenceMobile/components/AFace/wallFaceSide";
+import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 
 const MARK_HIGH = 40;
 
@@ -44,16 +44,16 @@ const FADED_ABOVE_THE_FOOT = 20;
 const FACES_APART = 24;
 
 const styles = StyleSheet.create({
-  centred: { alignItems: 'center', gap: 12 },
+  centred: { alignItems: "center", gap: 12 },
   faces: {
     columnGap: FACES_APART,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'center',
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
     rowGap: 28,
   },
-  foot: { alignItems: 'center', gap: 10, marginHorizontal: SCREEN_EDGE },
-  wall: { alignItems: 'center', gap: 36 },
+  foot: { alignItems: "center", gap: 10, marginHorizontal: SCREEN_EDGE },
+  wall: { alignItems: "center", gap: 36 },
   whole: { flex: 1 },
 });
 
@@ -101,9 +101,9 @@ const TheWayIn = ({
   const build = describeTheBuild(theBuildInfo(), server.data ?? null);
   const colours = useTheColours();
   const watched = useTheServer();
-  const kept = useHeldFiles().filter((file) => file.state === 'here');
+  const kept = useHeldFiles().filter((file) => file.state === "here");
   const listening = useKeptListening();
-  const isAnythingKept = kept.length > 0 || listening.files.some((file) => file.state === 'here');
+  const isAnythingKept = kept.length > 0 || listening.files.some((file) => file.state === "here");
   const profiles = asking.data?.profiles ?? [];
   const isUnreachable = asking.isError || (watched.isAway && !asking.isSuccess);
   const room = useSafeAreaInsets();
@@ -135,11 +135,11 @@ const TheWayIn = ({
                   <View style={styles.centred}>
                     <Words size="title" isCentred>
                       {watched.address === null
-                        ? t('common.cantReachYourServer')
-                        : t('common.cantReachAddress', { address: watched.address })}
+                        ? t("common.cantReachYourServer")
+                        : t("common.cantReachAddress", { address: watched.address })}
                     </Words>
                     <Words tone="muted" isCentred>
-                      {t('phone.theWayIn.itMayBeRestartingValenceTries')}
+                      {t("phone.theWayIn.itMayBeRestartingValenceTries")}
                     </Words>
 
                     <Button
@@ -150,12 +150,12 @@ const TheWayIn = ({
                         void asking.refetch();
                       }}
                     >
-                      {t('common.tryAgain')}
+                      {t("common.tryAgain")}
                     </Button>
 
                     {!isAnythingKept ? null : (
                       <Button tone="ghost" icon={Download} onPress={onDownloads}>
-                        {t('phone.theWayIn.watchYourDownloads')}
+                        {t("phone.theWayIn.watchYourDownloads")}
                       </Button>
                     )}
                   </View>
@@ -163,7 +163,7 @@ const TheWayIn = ({
               ) : (
                 <>
                   <ARising turn={1}>
-                    <Words size="title">{t('common.whoIsWatching')}</Words>
+                    <Words size="title">{t("common.whoIsWatching")}</Words>
                   </ARising>
 
                   {message === null ? null : (
@@ -178,7 +178,7 @@ const TheWayIn = ({
                     </ARising>
                   )}
 
-                  {isDemoServer ? <ABadge>{t('common.demoMode')}</ABadge> : null}
+                  {isDemoServer ? <ABadge>{t("common.demoMode")}</ABadge> : null}
 
                   {asking.isPending ? <ASpinner colour={colours.textMuted} /> : null}
 
@@ -211,7 +211,7 @@ const TheWayIn = ({
                   </View>
 
                   {asking.isSuccess && profiles.length === 0 ? (
-                    <Words tone="muted">{t('common.nobodyHasAnAccountOnThis')}</Words>
+                    <Words tone="muted">{t("common.nobodyHasAnAccountOnThis")}</Words>
                   ) : null}
                 </>
               )}
@@ -223,10 +223,10 @@ const TheWayIn = ({
       <View style={[styles.foot, { paddingBottom: room.bottom + FOOT_ABOVE_THE_EDGE }]}>
         <ARising turn={ROWS_ONE_AFTER_ANOTHER + 3}>
           <View style={styles.centred}>
-            <UseAPasskey label={t('phone.theWayIn.signInWithAPasskey')} onIn={onIn} />
+            <UseAPasskey label={t("phone.theWayIn.signInWithAPasskey")} onIn={onIn} />
 
             <Button tone="ghost" icon={Server} onPress={onElsewhere}>
-              {t('common.changeServerButton')}
+              {t("common.changeServerButton")}
             </Button>
           </View>
         </ARising>
@@ -243,6 +243,6 @@ const TheWayIn = ({
   );
 };
 
-TheWayIn.displayName = 'TheWayIn';
+TheWayIn.displayName = "TheWayIn";
 
 export { TheWayIn };

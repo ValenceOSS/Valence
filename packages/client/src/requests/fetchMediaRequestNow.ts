@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { RequestNowSchema } from '@ValenceContracts/schemas/RequestNow';
-import type { RequestNow } from '@ValenceContracts/schemas/RequestNow';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { RequestNowSchema } from "@ValenceContracts/schemas/RequestNow";
+import type { RequestNow } from "@ValenceContracts/schemas/RequestNow";
 
 /**
  * Reads what a request is doing right now: which indexers it is asking, how its download is going,

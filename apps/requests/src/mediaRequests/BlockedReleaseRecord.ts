@@ -1,5 +1,5 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { RecordStore } from '@ValenceRequests/stores/RecordStore';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { RecordStore } from "@ValenceRequests/stores/RecordStore";
 
 type BlockedReleaseRecord = {
   id: string;

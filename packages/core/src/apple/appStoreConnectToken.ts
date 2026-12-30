@@ -1,4 +1,4 @@
-import { createPrivateKey, sign } from 'node:crypto';
+import { createPrivateKey, sign } from "node:crypto";
 
 const LIFETIME_SECONDS = 600;
 
@@ -15,19 +15,19 @@ const appStoreConnectToken = (
 ): string => {
   const issuedAt = Math.floor(now / 1000);
   const encode = (part: Record<string, string | number>) =>
-    Buffer.from(JSON.stringify(part)).toString('base64url');
-  const unsigned = `${encode({ alg: 'ES256', kid: key.id, typ: 'JWT' })}.${encode({
+    Buffer.from(JSON.stringify(part)).toString("base64url");
+  const unsigned = `${encode({ alg: "ES256", kid: key.id, typ: "JWT" })}.${encode({
     iss: key.issuer,
     iat: issuedAt,
     exp: issuedAt + LIFETIME_SECONDS,
-    aud: 'appstoreconnect-v1',
+    aud: "appstoreconnect-v1",
   })}`;
-  const signature = sign('sha256', Buffer.from(unsigned), {
+  const signature = sign("sha256", Buffer.from(unsigned), {
     key: createPrivateKey(key.privateKey),
-    dsaEncoding: 'ieee-p1363',
+    dsaEncoding: "ieee-p1363",
   });
 
-  return `${unsigned}.${signature.toString('base64url')}`;
+  return `${unsigned}.${signature.toString("base64url")}`;
 };
 
 export { appStoreConnectToken };

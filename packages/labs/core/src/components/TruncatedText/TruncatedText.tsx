@@ -1,7 +1,7 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { TruncatedTextProps } from './TruncatedText.types';
+import { useLayoutEffect, useRef, useState } from "react";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { TruncatedTextProps } from "./TruncatedText.types";
 
 /**
  * A line of text that ends in an ellipsis where it runs out of room, and then, and only then, says
@@ -13,7 +13,7 @@ import type { TruncatedTextProps } from './TruncatedText.types';
  * @param keepEnd - How many of its last characters always show, the ellipsis falling before them instead of at the end.
  * @param className - Classes for the text's look and layout.
  */
-const TruncatedText = ({ text, side = 'top', keepEnd = 0, className }: TruncatedTextProps) => {
+const TruncatedText = ({ text, side = "top", keepEnd = 0, className }: TruncatedTextProps) => {
   const line = useRef<HTMLSpanElement>(null);
   const [isCut, setIsCut] = useState(false);
 
@@ -30,7 +30,7 @@ const TruncatedText = ({ text, side = 'top', keepEnd = 0, className }: Truncated
 
     measure();
 
-    if (typeof ResizeObserver === 'undefined') {
+    if (typeof ResizeObserver === "undefined") {
       return undefined;
     }
 
@@ -48,11 +48,11 @@ const TruncatedText = ({ text, side = 'top', keepEnd = 0, className }: Truncated
   return (
     <Tooltip label={text} side={side} disabled={!isCut}>
       {split === text.length ? (
-        <span ref={line} className={cn('block min-w-0 truncate', className)}>
+        <span ref={line} className={cn("block min-w-0 truncate", className)}>
           {text}
         </span>
       ) : (
-        <span aria-label={text} className={cn('flex min-w-0 whitespace-pre', className)}>
+        <span aria-label={text} className={cn("flex min-w-0 whitespace-pre", className)}>
           <span ref={line} aria-hidden="true" className="min-w-0 truncate">
             {text.slice(0, split)}
           </span>
@@ -65,6 +65,6 @@ const TruncatedText = ({ text, side = 'top', keepEnd = 0, className }: Truncated
   );
 };
 
-TruncatedText.displayName = 'TruncatedText';
+TruncatedText.displayName = "TruncatedText";
 
 export { TruncatedText };

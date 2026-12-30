@@ -1,17 +1,17 @@
-import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
-import { useQuery } from '@tanstack/react-query';
-import { AvatarCount } from '@ValenceLabs/core/components/AvatarCount/AvatarCount';
-import { AvatarGroup } from '@ValenceLabs/core/components/AvatarGroup/AvatarGroup';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { AskerFace } from './components/AskerFace/AskerFace';
-import type { AskerStripProps } from './AskerStrip.types';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { toListMessage } from '@ValenceI18n/toListMessage';
-import { toMessage } from '@ValenceI18n/toMessage';
+import { nameOfAskerFor } from "@ValenceClient/requests/nameOfAskerFor";
+import { useQuery } from "@tanstack/react-query";
+import { AvatarCount } from "@ValenceLabs/core/components/AvatarCount/AvatarCount";
+import { AvatarGroup } from "@ValenceLabs/core/components/AvatarGroup/AvatarGroup";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import { AskerFace } from "./components/AskerFace/AskerFace";
+import type { AskerStripProps } from "./AskerStrip.types";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 const NAMED = 3;
 
@@ -37,7 +37,7 @@ const AskerStrip = ({ request }: AskerStripProps) => {
       <AskerFace asker={first} accounts={accounts} size="md" />
 
       <span className="min-w-0 truncate text-sm text-muted">
-        {t('screens.adminArea.titlePage.titleHero.askedForByNameWhen', {
+        {t("screens.adminArea.titlePage.titleHero.askedForByNameWhen", {
           name: nameOfAskerFor(first, null),
           when: describeSince(request.createdAt, Date.now()),
         })}
@@ -48,8 +48,8 @@ const AskerStrip = ({ request }: AskerStripProps) => {
           <span aria-hidden className="h-4 w-px shrink-0 bg-line" />
 
           <Popover
-            label={t('screens.adminArea.titlePage.askerStrip.everybodyWhoWantsIt')}
-            title={t('screens.adminArea.titlePage.askerStrip.countPeopleWantThis', {
+            label={t("screens.adminArea.titlePage.askerStrip.everybodyWhoWantsIt")}
+            title={t("screens.adminArea.titlePage.askerStrip.countPeopleWantThis", {
               count: others.length + 1,
             })}
             align="start"
@@ -57,13 +57,13 @@ const AskerStrip = ({ request }: AskerStripProps) => {
             trigger={
               <Button variant="plain" size="sm" tooltip={false} className="min-w-0">
                 <AvatarGroup
-                  label={t('screens.adminArea.titlePage.askerStrip.everybodyWhoWantsIt')}
+                  label={t("screens.adminArea.titlePage.askerStrip.everybodyWhoWantsIt")}
                   size="xs"
                   className="shrink-0"
                 >
                   {drawn.map((asker) => (
                     <AskerFace
-                      key={`${asker.id}/${asker.askingProfile?.profileId ?? ''}`}
+                      key={`${asker.id}/${asker.askingProfile?.profileId ?? ""}`}
                       asker={asker}
                       accounts={accounts}
                       size="sm"
@@ -72,7 +72,7 @@ const AskerStrip = ({ request }: AskerStripProps) => {
                   {leftOut === 0 ? null : (
                     <AvatarCount
                       count={leftOut}
-                      label={t('screens.adminArea.titlePage.askerStrip.countMorePeopleWantIt', {
+                      label={t("screens.adminArea.titlePage.askerStrip.countMorePeopleWantIt", {
                         count: leftOut,
                       })}
                       size="xs"
@@ -80,13 +80,13 @@ const AskerStrip = ({ request }: AskerStripProps) => {
                   )}
                 </AvatarGroup>
                 <span className="truncate text-sm text-muted underline decoration-[var(--surface-line)] underline-offset-4">
-                  {t('common.namesWantItToo', {
+                  {t("common.namesWantItToo", {
                     names: translateMessage(
                       others.length > NAMED
                         ? toListMessage([
                             one,
                             ...rest,
-                            toMessage('common.count.others', { count: others.length - NAMED }),
+                            toMessage("common.count.others", { count: others.length - NAMED }),
                           ])
                         : toListMessage([one, ...rest]),
                     ),
@@ -99,7 +99,7 @@ const AskerStrip = ({ request }: AskerStripProps) => {
             <ul className="flex flex-col gap-1">
               {[first, ...others].map((asker, at) => (
                 <li
-                  key={`${asker.id}/${asker.askingProfile?.profileId ?? ''}`}
+                  key={`${asker.id}/${asker.askingProfile?.profileId ?? ""}`}
                   className="flex items-center gap-3 rounded-md px-1 py-1.5"
                 >
                   <AskerFace asker={asker} accounts={accounts} size="md" />
@@ -109,7 +109,7 @@ const AskerStrip = ({ request }: AskerStripProps) => {
                     </span>
                     {at === 0 ? (
                       <span className="text-xs text-muted">
-                        {t('screens.adminArea.titlePage.askerStrip.askedFirst')}
+                        {t("screens.adminArea.titlePage.askerStrip.askedFirst")}
                       </span>
                     ) : null}
                   </span>
@@ -123,6 +123,6 @@ const AskerStrip = ({ request }: AskerStripProps) => {
   );
 };
 
-AskerStrip.displayName = 'AskerStrip';
+AskerStrip.displayName = "AskerStrip";
 
 export { AskerStrip };

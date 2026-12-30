@@ -1,9 +1,9 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
-import type { SessionUser } from '@ValenceContracts/schemas/Session';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { Askable } from '@ValenceClient/party/whoCanBeAsked';
-import type { WatchPartyState } from '@ValenceClient/party/useWatchParty';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
+import type { SessionUser } from "@ValenceContracts/schemas/Session";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { Askable } from "@ValenceClient/party/whoCanBeAsked";
+import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
 
 type StartOverride = { mediaId: string; seconds: number } | null;
 

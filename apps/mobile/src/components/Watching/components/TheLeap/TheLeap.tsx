@@ -1,13 +1,13 @@
-import { Play as PlayFilled } from '@keyline-icons/react-native/fill';
-import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import type { TheLeapProps } from './TheLeap.types';
-import { t } from '@ValenceI18n/t';
+import { Play as PlayFilled } from "@keyline-icons/react-native/fill";
+import { useEffect, useState } from "react";
+import { Animated, StyleSheet, Text, View } from "react-native";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import type { TheLeapProps } from "./TheLeap.types";
+import { t } from "@ValenceI18n/t";
 
-const OVER_THE_PICTURE = '#ffffff';
+const OVER_THE_PICTURE = "#ffffff";
 
 const ARROWS = [0, 1, 2];
 
@@ -22,7 +22,7 @@ const DRIFTING_FROM = 12;
 const SWEEPING = 900;
 
 const styles = StyleSheet.create({
-  arrows: { flexDirection: 'row', gap: 2 },
+  arrows: { flexDirection: "row", gap: 2 },
   back: { left: 0 },
   backwards: { transform: [{ scaleX: -1 }] },
   forward: { right: 0 },
@@ -30,24 +30,24 @@ const styles = StyleSheet.create({
     color: OVER_THE_PICTURE,
     fontSize: 15,
     fontFamily: FONTS.sans.semibold,
-    textShadowColor: 'rgba(0, 0, 0, 0.6)',
+    textShadowColor: "rgba(0, 0, 0, 0.6)",
     textShadowOffset: { height: 1, width: 0 },
     textShadowRadius: 6,
   },
   shadowed: {
-    shadowColor: '#000000',
+    shadowColor: "#000000",
     shadowOffset: { height: 1, width: 0 },
     shadowOpacity: 0.6,
     shadowRadius: 6,
   },
   side: {
-    alignItems: 'center',
+    alignItems: "center",
     bottom: 0,
     gap: 8,
-    justifyContent: 'center',
-    position: 'absolute',
+    justifyContent: "center",
+    position: "absolute",
     top: 0,
-    width: '38%',
+    width: "38%",
   },
 });
 
@@ -111,21 +111,21 @@ const TheLeap = ({ leap }: TheLeapProps) => {
       pointerEvents="none"
       style={[
         styles.side,
-        leap.way === 'back' ? styles.back : styles.forward,
+        leap.way === "back" ? styles.back : styles.forward,
         {
           opacity: showing,
           transform: [
             {
               translateX: showing.interpolate({
                 inputRange: [0, 1],
-                outputRange: [leap.way === 'back' ? -DRIFTING_FROM : DRIFTING_FROM, 0],
+                outputRange: [leap.way === "back" ? -DRIFTING_FROM : DRIFTING_FROM, 0],
               }),
             },
           ],
         },
       ]}
     >
-      <View style={[styles.arrows, styles.shadowed, leap.way === 'back' && styles.backwards]}>
+      <View style={[styles.arrows, styles.shadowed, leap.way === "back" && styles.backwards]}>
         {ARROWS.map((arrow) => (
           <Animated.View
             key={arrow}
@@ -133,7 +133,7 @@ const TheLeap = ({ leap }: TheLeapProps) => {
               opacity: sweep.interpolate({
                 inputRange: [arrow, arrow + 0.5, arrow + 1],
                 outputRange: [0.3, 1, 0.3],
-                extrapolate: 'clamp',
+                extrapolate: "clamp",
               }),
             }}
           >
@@ -142,11 +142,11 @@ const TheLeap = ({ leap }: TheLeapProps) => {
         ))}
       </View>
 
-      <Text style={styles.said}>{t('common.count.seconds', { count: leap.seconds })}</Text>
+      <Text style={styles.said}>{t("common.count.seconds", { count: leap.seconds })}</Text>
     </Animated.View>
   );
 };
 
-TheLeap.displayName = 'TheLeap';
+TheLeap.displayName = "TheLeap";
 
 export { TheLeap };

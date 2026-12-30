@@ -1,5 +1,5 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { IndexerDefinitionSummary } from '@ValenceContracts/schemas/IndexerDefinition';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { IndexerDefinitionSummary } from "@ValenceContracts/schemas/IndexerDefinition";
 
 type DefinitionRecord = IndexerDefinitionSummary & { yaml: string; sha: string; fetchedAt: string };
 

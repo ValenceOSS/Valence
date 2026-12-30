@@ -1,5 +1,5 @@
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 /**
  * Whether whoever is watching has seen a title to the end — a film in the library they finished.
@@ -14,8 +14,8 @@ const isTitleWatched = (
   title: CatalogueTitle,
   progress: ReadonlyMap<string, WatchProgress>,
 ): boolean =>
-  title.kind === 'film' &&
-  title.standing.status === 'library' &&
+  title.kind === "film" &&
+  title.standing.status === "library" &&
   title.standing.mediaId !== null &&
   progress.get(title.standing.mediaId)?.isFinished === true;
 

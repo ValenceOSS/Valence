@@ -1,4 +1,4 @@
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type PlaylistCoverProps = {
   name: string;

@@ -8,7 +8,7 @@ const TIMING = /^((?:\d+:)?\d{1,2}:\d{2}\.\d{1,3})\s+-->\s+((?:\d+:)?\d{1,2}:\d{
  * @returns The position in seconds.
  */
 const readTimestamp = (stamp: string): number => {
-  const parts = stamp.split(':').map((part) => Number.parseFloat(part));
+  const parts = stamp.split(":").map((part) => Number.parseFloat(part));
 
   return parts.reduce((total, part) => total * 60 + part, 0);
 };
@@ -27,9 +27,9 @@ const writeTimestamp = (seconds: number): string => {
   const minutes = Math.floor((whole % 3600) / 60);
   const rest = whole % 60;
 
-  return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${rest
+  return `${hours.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")}:${rest
     .toFixed(3)
-    .padStart(6, '0')}`;
+    .padStart(6, "0")}`;
 };
 
 /**
@@ -62,7 +62,7 @@ const shiftWebVtt = (content: string, seconds: number): string => {
       continue;
     }
 
-    const [, from = '0', to = '0', settings = ''] = timing;
+    const [, from = "0", to = "0", settings = ""] = timing;
     const start = readTimestamp(from) - seconds;
     const end = readTimestamp(to) - seconds;
 
@@ -70,12 +70,12 @@ const shiftWebVtt = (content: string, seconds: number): string => {
 
     if (!isDropping) {
       kept.push(`${writeTimestamp(start)} --> ${writeTimestamp(end)}${settings}`);
-    } else if (kept.at(-1) === '') {
+    } else if (kept.at(-1) === "") {
       kept.pop();
     }
   }
 
-  return kept.join('\n');
+  return kept.join("\n");
 };
 
 export { shiftWebVtt, readTimestamp, writeTimestamp };

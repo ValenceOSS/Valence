@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { theTvsMusicPlayer } from '@ValenceTv/music/theTvsMusicAudio';
+import { useEffect } from "react";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { theTvsMusicPlayer } from "@ValenceTv/music/theTvsMusicAudio";
 
 /**
  * Tells the television what song this app is playing, so the system shows it as what is playing —
@@ -30,7 +30,7 @@ const useSystemNowPlaying = (isHeard: boolean): void => {
       true,
       {
         title: current.title,
-        artist: current.artists.map((artist) => artist.name).join(', '),
+        artist: current.artists.map((artist) => artist.name).join(", "),
         albumTitle: current.album.title,
       },
       { showSeekBackward: true, showSeekForward: true },

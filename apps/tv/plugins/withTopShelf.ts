@@ -1,16 +1,16 @@
-import { copyFileSync, mkdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { withDangerousMod, withEntitlementsPlist, withXcodeProject } from 'expo/config-plugins.js';
-import type { ConfigPlugin } from 'expo/config-plugins.js';
+import { copyFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { withDangerousMod, withEntitlementsPlist, withXcodeProject } from "expo/config-plugins.js";
+import type { ConfigPlugin } from "expo/config-plugins.js";
 
-const TARGET = 'TopShelf';
+const TARGET = "TopShelf";
 
-const GROUP = 'group.app.valence.tv';
+const GROUP = "group.app.valence.tv";
 
-const SOURCES = join(dirname(fileURLToPath(import.meta.url)), '..', 'targets', 'top-shelf');
+const SOURCES = join(dirname(fileURLToPath(import.meta.url)), "..", "targets", "top-shelf");
 
-const FILES = ['ContentProvider.swift', 'Info.plist', `${TARGET}.entitlements`] as const;
+const FILES = ["ContentProvider.swift", "Info.plist", `${TARGET}.entitlements`] as const;
 
 /**
  * Adds the Top Shelf extension: what the television shows above Valence when it sits in the top
@@ -26,13 +26,13 @@ const FILES = ['ContentProvider.swift', 'Info.plist', `${TARGET}.entitlements`] 
  */
 const withTopShelf: ConfigPlugin = (config) => {
   const grouped = withEntitlementsPlist(config, (asked) => {
-    asked.modResults['com.apple.security.application-groups'] = [GROUP];
+    asked.modResults["com.apple.security.application-groups"] = [GROUP];
 
     return asked;
   });
 
   const copied = withDangerousMod(grouped, [
-    'ios',
+    "ios",
     (asked) => {
       const into = join(asked.modRequest.platformProjectRoot, TARGET);
 
@@ -53,32 +53,32 @@ const withTopShelf: ConfigPlugin = (config) => {
       return asked;
     }
 
-    const bundleId = `${asked.ios?.bundleIdentifier ?? 'app.valence.ios'}.topshelf`;
-    const target = project.addTarget(TARGET, 'app_extension', TARGET, bundleId);
+    const bundleId = `${asked.ios?.bundleIdentifier ?? "app.valence.ios"}.topshelf`;
+    const target = project.addTarget(TARGET, "app_extension", TARGET, bundleId);
     const group = project.addPbxGroup([...FILES], TARGET, TARGET);
     const root = project.getFirstProject().firstProject.mainGroup;
 
     project.addToPbxGroup(group.uuid, root);
     project.addBuildPhase(
-      ['ContentProvider.swift'],
-      'PBXSourcesBuildPhase',
-      'Sources',
+      ["ContentProvider.swift"],
+      "PBXSourcesBuildPhase",
+      "Sources",
       target.uuid,
     );
     project.addBuildPhase(
-      ['TVServices.framework'],
-      'PBXFrameworksBuildPhase',
-      'Frameworks',
+      ["TVServices.framework"],
+      "PBXFrameworksBuildPhase",
+      "Frameworks",
       target.uuid,
     );
-    project.addBuildPhase([], 'PBXResourcesBuildPhase', 'Resources', target.uuid);
+    project.addBuildPhase([], "PBXResourcesBuildPhase", "Resources", target.uuid);
 
     const configurations = project.pbxXCBuildConfigurationSection();
 
     for (const key of Object.keys(configurations)) {
       const entry = configurations[key];
 
-      if (entry === undefined || typeof entry === 'string') {
+      if (entry === undefined || typeof entry === "string") {
         continue;
       }
 
@@ -89,17 +89,17 @@ const withTopShelf: ConfigPlugin = (config) => {
       }
 
       Object.assign(settings, {
-        SDKROOT: 'appletvos',
+        SDKROOT: "appletvos",
         SUPPORTED_PLATFORMS: '"appletvos appletvsimulator"',
-        TARGETED_DEVICE_FAMILY: '3',
-        TVOS_DEPLOYMENT_TARGET: '16.4',
-        SWIFT_VERSION: '5.0',
+        TARGETED_DEVICE_FAMILY: "3",
+        TVOS_DEPLOYMENT_TARGET: "16.4",
+        SWIFT_VERSION: "5.0",
         INFOPLIST_FILE: `${TARGET}/Info.plist`,
         CODE_SIGN_ENTITLEMENTS: `${TARGET}/${TARGET}.entitlements`,
-        GENERATE_INFOPLIST_FILE: 'NO',
-        MARKETING_VERSION: asked.version ?? '1.0',
-        CURRENT_PROJECT_VERSION: '1',
-        CLANG_ENABLE_MODULES: 'YES',
+        GENERATE_INFOPLIST_FILE: "NO",
+        MARKETING_VERSION: asked.version ?? "1.0",
+        CURRENT_PROJECT_VERSION: "1",
+        CLANG_ENABLE_MODULES: "YES",
       });
     }
 

@@ -1,6 +1,6 @@
-import sharp from 'sharp';
-import { toneMatrix } from '@ValenceCore/pictures/toneMatrix';
-import type { PictureTone } from '@ValenceCore/pictures/PictureTone';
+import sharp from "sharp";
+import { toneMatrix } from "@ValenceCore/pictures/toneMatrix";
+import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
 
 /**
  * How colourful a tone makes a picture and how far round the colour wheel it swings it, as the three

@@ -1,10 +1,10 @@
-import { useContext, useEffect, useId, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { Dialog } from '@ValenceUI/Dialog';
-import { companionContext } from '@ValenceUI/Dialog.companionContext';
-import { useHeldWhileClosing } from '@ValenceUI/Dialog.useHeldWhileClosing';
-import { useRoomBeside } from '@ValenceUI/useRoomBeside';
-import type { DialogCompanionProps } from './DialogCompanion.types';
+import { useContext, useEffect, useId, useState } from "react";
+import { createPortal } from "react-dom";
+import { Dialog } from "@ValenceUI/Dialog";
+import { companionContext } from "@ValenceUI/Dialog.companionContext";
+import { useHeldWhileClosing } from "@ValenceUI/Dialog.useHeldWhileClosing";
+import { useRoomBeside } from "@ValenceUI/useRoomBeside";
+import type { DialogCompanionProps } from "./DialogCompanion.types";
 
 /**
  * A panel that stands beside the dialog it was opened from rather than over it. Written where the
@@ -49,7 +49,7 @@ const DialogCompanion = ({
   isOpen,
   onClose,
   children,
-  size = 'default',
+  size = "default",
 }: DialogCompanionProps) => {
   const slot = useContext(companionContext);
   const hasRoomBeside = useRoomBeside();
@@ -101,6 +101,6 @@ const DialogCompanion = ({
   );
 };
 
-DialogCompanion.displayName = 'DialogCompanion';
+DialogCompanion.displayName = "DialogCompanion";
 
 export { DialogCompanion };

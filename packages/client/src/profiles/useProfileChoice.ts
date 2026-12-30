@@ -1,18 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import type { Query, QueryClient } from '@tanstack/react-query';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { reconnectRealtimeClient } from '@ValenceClient/realtime/reconnectRealtimeClient';
-import { forgetTheControlledDevice } from '@ValenceClient/video/controlledDevice';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { ASKING_FOR } from './ASKING_FOR';
-import { forgetChosenProfile } from './forgetChosenProfile';
-import { hasChosenThisLaunch } from './hasChosenThisLaunch';
-import { launchStore } from './launchStore';
-import { noteChosenThisLaunch } from './noteChosenThisLaunch';
-import { profileLetGo } from './profileLetGo';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import type { Query, QueryClient } from "@tanstack/react-query";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { reconnectRealtimeClient } from "@ValenceClient/realtime/reconnectRealtimeClient";
+import { forgetTheControlledDevice } from "@ValenceClient/video/controlledDevice";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { ASKING_FOR } from "./ASKING_FOR";
+import { forgetChosenProfile } from "./forgetChosenProfile";
+import { hasChosenThisLaunch } from "./hasChosenThisLaunch";
+import { launchStore } from "./launchStore";
+import { noteChosenThisLaunch } from "./noteChosenThisLaunch";
+import { profileLetGo } from "./profileLetGo";
 
-const KEPT_ACROSS_PROFILES = new Set(['session/who', 'session/setup', 'session/version']);
+const KEPT_ACROSS_PROFILES = new Set(["session/who", "session/setup", "session/version"]);
 
 /**
  * Whether a query answers the same for every profile on the account, so it can be kept when the
@@ -25,7 +25,7 @@ const isKeptAcrossProfiles = (query: Query): boolean => {
   const [first, second] = query.queryKey;
   const head = `${String(first)}/${String(second)}`;
 
-  return KEPT_ACROSS_PROFILES.has(head) || head === 'profiles/list';
+  return KEPT_ACROSS_PROFILES.has(head) || head === "profiles/list";
 };
 
 /**
@@ -41,9 +41,9 @@ const startAsAnotherProfile = (cache: QueryClient): void => {
 };
 
 type ProfileChoiceState =
-  | { kind: 'reading' }
-  | { kind: 'choosing'; profiles: readonly ViewerProfile[]; askingFor: string | null }
-  | { kind: 'chosen' };
+  | { kind: "reading" }
+  | { kind: "choosing"; profiles: readonly ViewerProfile[]; askingFor: string | null }
+  | { kind: "chosen" };
 
 /**
  * Whether this device still has to be asked who is watching. Every start of the app asks, once an
@@ -140,13 +140,13 @@ const useProfileChoice = (accountId: string | null) => {
 
   const state: ProfileChoiceState =
     accountId === null || (data === undefined && list.isError) || data?.predatesChoosing === true
-      ? { kind: 'chosen' }
+      ? { kind: "chosen" }
       : data === undefined
-        ? { kind: 'reading' }
+        ? { kind: "reading" }
         : isOpen || (isChosenThisLaunch && data.chosenProfileId !== null)
-          ? { kind: 'chosen' }
+          ? { kind: "chosen" }
           : {
-              kind: 'choosing',
+              kind: "choosing",
               profiles: data.profiles,
               askingFor: launchStore().read(ASKING_FOR),
             };

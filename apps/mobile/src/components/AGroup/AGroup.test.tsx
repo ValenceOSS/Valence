@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
-import { render } from '@testing-library/react-native';
-import { Text } from 'react-native';
-import { AGroup } from './AGroup';
+import { useEffect } from "react";
+import { render } from "@testing-library/react-native";
+import { Text } from "react-native";
+import { AGroup } from "./AGroup";
 
 const mounted = jest.fn();
 
@@ -24,18 +24,18 @@ beforeEach(() => {
   mounted.mockClear();
 });
 
-describe('AGroup', () => {
-  it('says what the group is above it', async () => {
+describe("AGroup", () => {
+  it("says what the group is above it", async () => {
     const drawn = await render(
       <AGroup title="Whole libraries">
         <Text>Books</Text>
       </AGroup>,
     );
 
-    expect(drawn.getByText('Whole libraries')).toBeTruthy();
+    expect(drawn.getByText("Whole libraries")).toBeTruthy();
   });
 
-  it('draws every row it holds', async () => {
+  it("draws every row it holds", async () => {
     const drawn = await render(
       <AGroup>
         <Text>Books</Text>
@@ -43,11 +43,11 @@ describe('AGroup', () => {
       </AGroup>,
     );
 
-    expect(drawn.getByText('Books')).toBeTruthy();
-    expect(drawn.getByText('Shows')).toBeTruthy();
+    expect(drawn.getByText("Books")).toBeTruthy();
+    expect(drawn.getByText("Shows")).toBeTruthy();
   });
 
-  it('draws every row it holds where its rows come and go smoothly', async () => {
+  it("draws every row it holds where its rows come and go smoothly", async () => {
     const drawn = await render(
       <AGroup isSmooth>
         <Text>Books</Text>
@@ -55,12 +55,12 @@ describe('AGroup', () => {
       </AGroup>,
     );
 
-    expect(drawn.getByText('Books')).toBeTruthy();
-    expect(drawn.getByText('Shows')).toBeTruthy();
+    expect(drawn.getByText("Books")).toBeTruthy();
+    expect(drawn.getByText("Shows")).toBeTruthy();
   });
 
   it.each([false, true])(
-    'keeps a row as it was when a row before it goes, smoothly or not (%s)',
+    "keeps a row as it was when a row before it goes, smoothly or not (%s)",
     async (isSmooth) => {
       const drawn = await render(
         <AGroup isSmooth={isSmooth}>
@@ -76,12 +76,12 @@ describe('AGroup', () => {
         </AGroup>,
       );
 
-      expect(drawn.getByText('Set a PIN')).toBeTruthy();
-      expect(mounted.mock.calls.filter(([name]) => name === 'Set a PIN')).toHaveLength(1);
+      expect(drawn.getByText("Set a PIN")).toBeTruthy();
+      expect(mounted.mock.calls.filter(([name]) => name === "Set a PIN")).toHaveLength(1);
     },
   );
 
-  it('draws a row that comes, smoothly', async () => {
+  it("draws a row that comes, smoothly", async () => {
     const drawn = await render(
       <AGroup isSmooth>
         <ARow key="pin" name="Set a PIN" />
@@ -95,6 +95,6 @@ describe('AGroup', () => {
       </AGroup>,
     );
 
-    expect(drawn.getByText('Remove the PIN')).toBeTruthy();
+    expect(drawn.getByText("Remove the PIN")).toBeTruthy();
   });
 });

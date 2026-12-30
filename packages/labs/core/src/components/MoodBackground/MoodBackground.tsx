@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import type { MoodBackgroundProps, Orbs } from './MoodBackground.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { orbsOf } from './orbsOf';
-import { paintOrbs } from './paintOrbs';
+import { useEffect, useRef, useState } from "react";
+import type { MoodBackgroundProps, Orbs } from "./MoodBackground.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { orbsOf } from "./orbsOf";
+import { paintOrbs } from "./paintOrbs";
 
 /** Soft coloured light behind a page, read from the artwork it shows, glowing in twenty-four orbs that drift a little and ease over to new colours when the artwork changes, fading into the page below. */
 const MoodBackground = ({ lights = [], drifting = false, className }: MoodBackgroundProps) => {
@@ -12,7 +12,7 @@ const MoodBackground = ({ lights = [], drifting = false, className }: MoodBackgr
   const shownRef = useRef<Orbs>(firstOrbs);
   const keyRef = useRef<string | null>(null);
   const wakeRef = useRef<() => void>(() => undefined);
-  const key = lights.map((one) => `${one.color}@${one.at ?? ''}*${one.weight ?? 1}`).join('|');
+  const key = lights.map((one) => `${one.color}@${one.at ?? ""}*${one.weight ?? 1}`).join("|");
 
   useEffect(() => {
     if (keyRef.current === key) return;
@@ -23,7 +23,7 @@ const MoodBackground = ({ lights = [], drifting = false, className }: MoodBackgr
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const gl = canvas?.getContext('webgl2', { premultipliedAlpha: true, antialias: false });
+    const gl = canvas?.getContext("webgl2", { premultipliedAlpha: true, antialias: false });
     if (canvas === null || gl === null || gl === undefined) return undefined;
     const painting = paintOrbs(gl, canvas, shownRef.current, () => targetRef.current, drifting);
     if (painting === null) return undefined;
@@ -38,7 +38,7 @@ const MoodBackground = ({ lights = [], drifting = false, className }: MoodBackgr
     <div
       role="presentation"
       className={cn(
-        'pointer-events-none absolute inset-x-0 top-0 -z-1 h-[min(140vh,100%)] overflow-hidden [--bloom-strength:1]',
+        "pointer-events-none absolute inset-x-0 top-0 -z-1 h-[min(140vh,100%)] overflow-hidden [--bloom-strength:1]",
         "[.light_&]:[--bloom-strength:0.9] [:root[data-theme='light']_&]:[--bloom-strength:0.9]",
         className,
       )}
@@ -51,6 +51,6 @@ const MoodBackground = ({ lights = [], drifting = false, className }: MoodBackgr
     </div>
   );
 };
-MoodBackground.displayName = 'MoodBackground';
+MoodBackground.displayName = "MoodBackground";
 
 export { MoodBackground };

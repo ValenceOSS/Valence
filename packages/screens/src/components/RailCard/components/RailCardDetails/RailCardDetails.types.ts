@@ -1,5 +1,5 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type RailCardExtra = {
   id: string;

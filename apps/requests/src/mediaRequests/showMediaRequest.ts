@@ -1,9 +1,9 @@
-import { isAskingNarration } from '@ValenceContracts/functions/isAskingNarration';
-import { describeRequestState } from '@ValenceRequests/mediaRequests/describeRequestState';
-import { seriesCoverOf } from '@ValenceRequests/mediaRequests/seriesCoverOf';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { isAskingNarration } from "@ValenceContracts/functions/isAskingNarration";
+import { describeRequestState } from "@ValenceRequests/mediaRequests/describeRequestState";
+import { seriesCoverOf } from "@ValenceRequests/mediaRequests/seriesCoverOf";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
 /**
  * A request as it is shown: where it has got to as a whole, who asked, the quality it will be judged
@@ -41,7 +41,7 @@ const showMediaRequest = (
   year: record.year,
   overview: record.overview,
   posterUrl:
-    record.posterUrl ?? (record.kind === 'bookSeries' ? seriesCoverOf(record.books ?? []) : null),
+    record.posterUrl ?? (record.kind === "bookSeries" ? seriesCoverOf(record.books ?? []) : null),
   libraryId: record.libraryId,
   profileId: record.profileId,
   profileName,
@@ -64,7 +64,7 @@ const showMediaRequest = (
   releaseTypes: record.releaseTypes,
   upgradesToLossless: record.upgradesToLossless ?? false,
   narrations: record.narrations ?? null,
-  ...(record.kind === 'bookSeries'
+  ...(record.kind === "bookSeries"
     ? {
         books: record.books ?? [],
         companionsWanted: record.companionsWanted ?? [],
@@ -81,13 +81,13 @@ const showMediaRequest = (
         anime: record.anime,
         animeAudio: record.animeAudio ?? null,
         preferredGroup: record.preferredGroup ?? null,
-        courOrder: record.courOrder ?? 'auto',
+        courOrder: record.courOrder ?? "auto",
         numberingByGroup: record.numberingByGroup ?? {},
         animeQuestions: record.animeQuestions ?? [],
       }),
   indexerIds: record.indexerIds ?? null,
   releaseDate:
-    record.kind === 'film' || record.kind === 'album' || record.kind === 'song'
+    record.kind === "film" || record.kind === "album" || record.kind === "song"
       ? (items.find((item) => item.season === null)?.airDate ?? null)
       : null,
   releaseDates: record.releaseDates,
@@ -96,7 +96,7 @@ const showMediaRequest = (
       (left, right) =>
         (left.season ?? 0) - (right.season ?? 0) ||
         (left.episode ?? 0) - (right.episode ?? 0) ||
-        (left.airDate ?? '').localeCompare(right.airDate ?? ''),
+        (left.airDate ?? "").localeCompare(right.airDate ?? ""),
     )
     .map((item) => ({
       id: item.id,

@@ -1,4 +1,4 @@
-import { createContext } from 'react';
+import { createContext } from "react";
 
 const NOW_PLAYING = createContext<{ currentId: string | null; isPlaying: boolean }>({
   currentId: null,

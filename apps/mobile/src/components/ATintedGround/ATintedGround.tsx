@@ -1,6 +1,6 @@
-import { StyleSheet, View } from 'react-native';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ATintedGroundProps } from './ATintedGround.types';
+import { StyleSheet, View } from "react-native";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ATintedGroundProps } from "./ATintedGround.types";
 
 const HELD_TO = 75;
 
@@ -29,6 +29,6 @@ const ATintedGround = ({ tint, into }: ATintedGroundProps) => {
   );
 };
 
-ATintedGround.displayName = 'ATintedGround';
+ATintedGround.displayName = "ATintedGround";
 
 export { ATintedGround };

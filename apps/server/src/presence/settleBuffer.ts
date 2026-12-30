@@ -1,4 +1,4 @@
-import type { PresencePlaybackHealth } from './PresenceService';
+import type { PresencePlaybackHealth } from "./PresenceService";
 
 const FASTEST_PLAYBACK = 2;
 

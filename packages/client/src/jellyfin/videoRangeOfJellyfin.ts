@@ -1,14 +1,14 @@
-import type { VideoRange } from '@ValenceContracts/schemas/MediaItem';
+import type { VideoRange } from "@ValenceContracts/schemas/MediaItem";
 
 const RANGES: Readonly<Record<string, VideoRange>> = {
-  SDR: 'SDR',
-  HDR10: 'HDR10',
-  HDR10Plus: 'HDR10Plus',
-  HLG: 'HLG',
-  DOVI: 'DolbyVision',
-  DOVIWithHDR10: 'DolbyVision',
-  DOVIWithHLG: 'DolbyVision',
-  DOVIWithSDR: 'DolbyVision',
+  SDR: "SDR",
+  HDR10: "HDR10",
+  HDR10Plus: "HDR10Plus",
+  HLG: "HLG",
+  DOVI: "DolbyVision",
+  DOVIWithHDR10: "DolbyVision",
+  DOVIWithHLG: "DolbyVision",
+  DOVIWithSDR: "DolbyVision",
 };
 
 /**
@@ -18,6 +18,6 @@ const RANGES: Readonly<Record<string, VideoRange>> = {
  * @returns Valence's name, which is standard dynamic range where Jellyfin's is unknown.
  */
 const videoRangeOfJellyfin = (rangeType: string | null | undefined): VideoRange =>
-  RANGES[rangeType ?? 'SDR'] ?? 'SDR';
+  RANGES[rangeType ?? "SDR"] ?? "SDR";
 
 export { videoRangeOfJellyfin };

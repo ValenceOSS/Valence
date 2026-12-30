@@ -1,7 +1,7 @@
-import { useLayoutEffect, useState } from 'react';
-import { heldBelow } from '@ValenceUI/heldBelow';
-import { scrollerAbove } from '@ValenceUI/scrollerAbove';
-import type { RefObject } from 'react';
+import { useLayoutEffect, useState } from "react";
+import { heldBelow } from "@ValenceUI/heldBelow";
+import { scrollerAbove } from "@ValenceUI/scrollerAbove";
+import type { RefObject } from "react";
 
 const LEAST = 240;
 
@@ -75,11 +75,11 @@ const useRoomBelow = (box: RefObject<HTMLElement | null>, isOn: boolean): number
       }
     }
 
-    window.addEventListener('resize', measure);
+    window.addEventListener("resize", measure);
 
     return () => {
       watcher.disconnect();
-      window.removeEventListener('resize', measure);
+      window.removeEventListener("resize", measure);
     };
   }, [box, isOn]);
 

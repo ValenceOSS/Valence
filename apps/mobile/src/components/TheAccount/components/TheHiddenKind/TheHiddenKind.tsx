@@ -1,24 +1,24 @@
-import { Eye } from '@keyline-icons/react-native';
-import { useQuery } from '@tanstack/react-query';
-import { StyleSheet, View } from 'react-native';
-import { saidWhen } from '@ValenceClient/format/saidWhen';
-import { hiddenByKind } from '@ValenceClient/library/hiddenByKind';
-import { useHidden } from '@ValenceClient/library/useHidden';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { t } from '@ValenceI18n/t';
-import type { TheHiddenKindProps } from './TheHiddenKind.types';
+import { Eye } from "@keyline-icons/react-native";
+import { useQuery } from "@tanstack/react-query";
+import { StyleSheet, View } from "react-native";
+import { saidWhen } from "@ValenceClient/format/saidWhen";
+import { hiddenByKind } from "@ValenceClient/library/hiddenByKind";
+import { useHidden } from "@ValenceClient/library/useHidden";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { t } from "@ValenceI18n/t";
+import type { TheHiddenKindProps } from "./TheHiddenKind.types";
 
 const styles = StyleSheet.create({
   bringBack: { padding: 6 },
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 12,
     minHeight: 52,
     paddingHorizontal: 16,
@@ -44,7 +44,7 @@ const TheHiddenKind = ({ kind }: TheHiddenKindProps) => {
     <AGroup>
       {titles.length === 0 ? (
         <View style={styles.row}>
-          <Words tone="muted">{t('phone.theAccount.theHidden.nothingHidden')}</Words>
+          <Words tone="muted">{t("phone.theAccount.theHidden.nothingHidden")}</Words>
         </View>
       ) : (
         titles.map((entry) => {
@@ -56,14 +56,14 @@ const TheHiddenKind = ({ kind }: TheHiddenKindProps) => {
                 <Words lines={2}>{entry.title}</Words>
                 {hidden === null ? null : (
                   <Words size="small" tone="muted">
-                    {t('common.hiddenHiddenAt', { hiddenAt: hidden })}
+                    {t("common.hiddenHiddenAt", { hiddenAt: hidden })}
                   </Words>
                 )}
               </View>
 
               <Button
                 tone="bare"
-                label={t('common.bringTitleBack', { title: entry.title })}
+                label={t("common.bringTitleBack", { title: entry.title })}
                 onPress={() => {
                   hiding.show({ kind: entry.kind, subjectId: entry.subjectId });
                 }}
@@ -80,6 +80,6 @@ const TheHiddenKind = ({ kind }: TheHiddenKindProps) => {
   );
 };
 
-TheHiddenKind.displayName = 'TheHiddenKind';
+TheHiddenKind.displayName = "TheHiddenKind";
 
 export { TheHiddenKind };

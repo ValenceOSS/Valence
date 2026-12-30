@@ -19,7 +19,7 @@ inputs:
   annotations:
     description: The manifest list's annotations, one to a line
     required: false
-    default: ''
+    default: ""
   token:
     description: A token that can write packages
     required: true

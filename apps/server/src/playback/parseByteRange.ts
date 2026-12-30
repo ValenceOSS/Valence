@@ -8,29 +8,29 @@
  * @returns The first and last byte to send, or null where the whole file should be sent instead.
  */
 const parseByteRange = (header: string, length: number): { start: number; end: number } | null => {
-  const spec = header.startsWith('bytes=') ? header.slice('bytes='.length) : null;
+  const spec = header.startsWith("bytes=") ? header.slice("bytes=".length) : null;
 
-  if (length === 0 || spec === null || spec.includes(',')) {
+  if (length === 0 || spec === null || spec.includes(",")) {
     return null;
   }
 
-  const [from = '', to = ''] = spec.split('-', 2).map((part) => part.trim());
+  const [from = "", to = ""] = spec.split("-", 2).map((part) => part.trim());
   const isWhole = (text: string) => /^[0-9]+$/u.test(text);
 
-  if (from === '' && to === '') {
+  if (from === "" && to === "") {
     return null;
   }
 
-  if (from === '') {
+  if (from === "") {
     return isWhole(to) ? { start: length - Math.min(Number(to), length), end: length - 1 } : null;
   }
 
-  if (!isWhole(from) || (to !== '' && !isWhole(to))) {
+  if (!isWhole(from) || (to !== "" && !isWhole(to))) {
     return null;
   }
 
   const start = Number(from);
-  const end = to === '' ? length - 1 : Math.min(Number(to), length - 1);
+  const end = to === "" ? length - 1 : Math.min(Number(to), length - 1);
 
   return start > end || start >= length ? null : { start, end };
 };

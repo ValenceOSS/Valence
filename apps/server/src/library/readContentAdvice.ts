@@ -1,6 +1,6 @@
-import { ADVISORIES } from '@ValenceContracts/schemas/Advisory';
-import { advisoryOf } from '@ValenceServer/library/advisoryOf';
-import type { Advisory, ContentAdvice } from '@ValenceContracts/schemas/Advisory';
+import { ADVISORIES } from "@ValenceContracts/schemas/Advisory";
+import { advisoryOf } from "@ValenceServer/library/advisoryOf";
+import type { Advisory, ContentAdvice } from "@ValenceContracts/schemas/Advisory";
 
 /**
  * Collects what a catalogue says a film or programme contains, one list per country, from the
