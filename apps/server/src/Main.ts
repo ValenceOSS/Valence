@@ -4415,13 +4415,18 @@ const jobs = createJobQueue({
           correlationId: jobId,
           isCancelled: () => jobs.isCancelled(jobId),
           onProgress: (done, total) => {
-            jobs.reportProgress(jobId, sayingCount('server.jobs.phase.checked', done), done, total);
+            jobs.reportProgress(
+              jobId,
+              toMessage('server.jobs.phase.checked', { count: done }),
+              done,
+              total,
+            );
           },
         });
 
         jobs.reportProgress(
           jobId,
-          sayingCount('server.jobs.phase.titlesLookedThrough', looked),
+          toMessage('server.jobs.phase.titlesLookedThrough', { count: looked }),
           1,
           1,
         );

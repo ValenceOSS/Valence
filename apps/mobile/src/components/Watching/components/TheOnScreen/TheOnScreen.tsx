@@ -13,7 +13,7 @@ import { askWhichPlaylist } from '@ValenceMobile/music/askWhichPlaylist';
 import { onThisServer } from '@ValenceMobile/platform/onThisServer';
 import { FONTS } from '@ValenceNative/theme/FONTS';
 import type { TheOnScreenProps } from './TheOnScreen.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const PORTRAIT_WIDE = 92;
 
@@ -80,13 +80,13 @@ const TheOnScreen = ({
     );
 
   return (
-    <APlayerPanel label={say('common.close')} onClose={onClose} isAlongTheFoot>
+    <APlayerPanel label={t('common.close')} onClose={onClose} isAlongTheFoot>
       <View style={styles.whole}>
-        <Text style={PLAYER_LOOK.styles.heading}>{say('common.whosOnScreen')}</Text>
+        <Text style={PLAYER_LOOK.styles.heading}>{t('common.whosOnScreen')}</Text>
 
         {people.length === 0 && song === null ? (
           <Text style={PLAYER_LOOK.styles.label}>
-            {say('common.whosOnScreen.nobodyInThisScene')}
+            {t('common.whosOnScreen.nobodyInThisScene')}
           </Text>
         ) : null}
 
@@ -105,7 +105,7 @@ const TheOnScreen = ({
             </Button>
             <APlayerAction
               icon={ListPlus}
-              label={say('common.addToPlaylist')}
+              label={t('common.addToPlaylist')}
               onPress={() => {
                 askWhichPlaylist(
                   track.title,

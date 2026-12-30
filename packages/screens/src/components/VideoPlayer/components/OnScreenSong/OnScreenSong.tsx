@@ -8,7 +8,7 @@ import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwo
 import { PLAYER_TOASTS } from '@ValenceScreens/components/VideoPlayer/PLAYER_TOASTS';
 import { playlistGroupFor } from '@ValenceScreens/music/playlistGroupFor';
 import type { OnScreenSongProps } from './OnScreenSong.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * The song playing in the scene, with who it is by. One in the music library opens its album and
@@ -53,7 +53,7 @@ const OnScreenSong = ({ song, onOpenAlbum, hasMenu = false }: OnScreenSongProps)
 
       {hasMenu ? (
         <ActionMenu
-          label={say('common.addToPlaylist')}
+          label={t('common.addToPlaylist')}
           align="end"
           size="sm"
           trigger={<Icon of={PlusIcon} size={18} />}
@@ -64,7 +64,7 @@ const OnScreenSong = ({ song, onOpenAlbum, hasMenu = false }: OnScreenSongProps)
               playlists,
               () => {
                 notify.worked(
-                  say('screens.music.playlistGroupFor.addedToName', { name: track.title }),
+                  t('screens.music.playlistGroupFor.addedToName', { name: track.title }),
                   { where: PLAYER_TOASTS },
                 );
               },

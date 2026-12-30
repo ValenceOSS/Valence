@@ -11,7 +11,7 @@ import { OnScreenPerson } from '@ValenceScreens/components/VideoPlayer/component
 import { OnScreenSong } from '@ValenceScreens/components/VideoPlayer/components/OnScreenSong/OnScreenSong';
 import type { Moment } from '@ValenceClient/playback/onScreenAt';
 import type { OnScreenMenuProps } from './OnScreenMenu.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 /**
  * Who was in the scene and which song was playing as it was opened. It stays as it was while the film
@@ -54,7 +54,7 @@ const OnScreenMenu = ({
         tone="default"
         isPill
         offset={PLAYER_MENU_OFFSET}
-        label={say('common.whosOnScreen')}
+        label={t('common.whosOnScreen')}
         isDisabled={isDisabled}
         isOpen={isOpen}
         onOpenChange={(next) => {
@@ -66,7 +66,7 @@ const OnScreenMenu = ({
       >
         {people.length === 0 && song === null ? (
           <p className="px-2 py-3 text-sm text-text-muted">
-            {say('common.whosOnScreen.nobodyInThisScene')}
+            {t('common.whosOnScreen.nobodyInThisScene')}
           </p>
         ) : (
           <ScrollFade className="max-h-[min(30rem,60vh)] pe-1">

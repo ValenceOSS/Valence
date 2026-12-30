@@ -778,6 +778,13 @@
       "when": 1798465771707,
       "tag": "0110_better_chapter_titles",
       "breakpoints": true
+    },
+    {
+      "idx": 111,
+      "version": "5",
+      "when": 1798637499841,
+      "tag": "0111_who_is_on_screen",
+      "breakpoints": true
     }
   ]
 }

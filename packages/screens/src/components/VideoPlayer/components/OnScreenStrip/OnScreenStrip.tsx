@@ -2,7 +2,7 @@ import { motion, useReducedMotionConfig } from 'motion/react';
 import { OnScreenPerson } from '@ValenceScreens/components/VideoPlayer/components/OnScreenPerson/OnScreenPerson';
 import { OnScreenSong } from '@ValenceScreens/components/VideoPlayer/components/OnScreenSong/OnScreenSong';
 import type { OnScreenStripProps } from './OnScreenStrip.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const AT_MOST = 6;
 
@@ -28,7 +28,7 @@ const OnScreenStrip = ({ now, onOpenPerson, onOpenAlbum }: OnScreenStripProps) =
 
   return (
     <motion.ul
-      aria-label={say('common.whosOnScreen')}
+      aria-label={t('common.whosOnScreen')}
       initial={away}
       animate={{ opacity: 1, transform: 'translateY(0px)', transition: ARRIVES }}
       exit={{ ...away, transition: LEAVES }}

@@ -8,18 +8,18 @@ import { saveOnScreenFinding } from '@ValenceClient/admin/fetchAdmin';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
 import { failureOfAnswer } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const SWITCHES = [
   {
     id: 'findsFaces',
-    title: say('screens.adminArea.onScreenCard.findTheCast'),
-    description: say('screens.adminArea.onScreenCard.findTheCastDescription'),
+    title: t('screens.adminArea.onScreenCard.findTheCast'),
+    description: t('screens.adminArea.onScreenCard.findTheCastDescription'),
   },
   {
     id: 'findsSongs',
-    title: say('screens.adminArea.onScreenCard.findSongs'),
-    description: say('screens.adminArea.onScreenCard.findSongsDescription'),
+    title: t('screens.adminArea.onScreenCard.findSongs'),
+    description: t('screens.adminArea.onScreenCard.findSongsDescription'),
   },
 ] as const;
 
@@ -33,7 +33,7 @@ const OnScreenCard = () => {
   const [saving, setSaving] = useState<Partial<Record<'findsFaces' | 'findsSongs', boolean>>>({});
 
   return (
-    <PanelCard title={say('common.whosOnScreen')} isFlush>
+    <PanelCard title={t('common.whosOnScreen')} isFlush>
       <SettingList isInset>
         {SWITCHES.map(({ id, title, description }) => {
           const isOn = saving[id] ?? admin.data?.settings[id] ?? false;
@@ -51,10 +51,10 @@ const OnScreenCard = () => {
                   void saveOnScreenFinding({ [id]: !isOn })
                     .then((saved) => {
                       tellOutcome(
-                        say('screens.adminArea.onScreenCard.saved'),
+                        t('screens.adminArea.onScreenCard.saved'),
                         failureOfAnswer(
                           saved,
-                          say('screens.adminArea.onScreenCard.couldNotBeSaved'),
+                          t('screens.adminArea.onScreenCard.couldNotBeSaved'),
                         ),
                       );
 

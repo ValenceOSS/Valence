@@ -4,7 +4,7 @@ import { ActionRow } from '@ValenceTv/components/ActionRow/ActionRow';
 import { CastPortrait } from '@ValenceTv/components/CastRow/components/CastPortrait/CastPortrait';
 import { SidePanel } from '@ValenceTv/components/SidePanel/SidePanel';
 import type { OnScreenPanelProps } from './OnScreenPanel.types';
-import { say } from '@ValenceI18n/say';
+import { t } from '@ValenceI18n/t';
 
 const FACE = { width: 64, height: 96 };
 
@@ -22,7 +22,7 @@ const OnScreenPanel = ({ now, onOpenPerson, onOpenAlbum, onClose }: OnScreenPane
   const [{ people, song }] = useState(now);
 
   return (
-    <SidePanel title={say('common.whosOnScreen')}>
+    <SidePanel title={t('common.whosOnScreen')}>
       {song === null ? null : (
         <ActionRow
           label={song.title}
@@ -54,8 +54,8 @@ const OnScreenPanel = ({ now, onOpenPerson, onOpenAlbum, onClose }: OnScreenPane
 
       {people.length === 0 && song === null ? (
         <ActionRow
-          label={say('common.close')}
-          note={say('common.whosOnScreen.nobodyInThisScene')}
+          label={t('common.close')}
+          note={t('common.whosOnScreen.nobodyInThisScene')}
           hasPreferredFocus
           onPress={onClose}
         />
