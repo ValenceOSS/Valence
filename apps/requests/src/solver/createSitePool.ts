@@ -36,15 +36,9 @@ const unrefTimer: Timer = (run, ms) => {
 };
 
 /**
- * Keeps an agent for each site being asked for, so that a site's second request starts where its
- * first left off. Only so many are kept: the one used longest ago makes room for a new one, and one
- * left alone long enough closes. Once the last one has closed the browser is retired, so a service
- * with nothing to get past holds no browser at all; and once the browser has been up long enough
- * and nothing is working, everything closes and it is retired too, so that a slow leak in it never
- * becomes a crash.
- *
- * A site whose request failed is not kept, so a browser left with no site at all is retired after the
- * same wait as a site left alone.
+ * Keeps an agent for each site being asked for, up to a limit, closing one left alone long enough
+ * and retiring the browser once it has none left, whether they went idle or failed, or once it has
+ * been up too long and nothing is working.
  *
  * @param open - Opens a new agent.
  * @param most - How many agents may be kept.
