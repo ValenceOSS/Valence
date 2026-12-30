@@ -319,7 +319,7 @@ const startedSession: {
 };
 
 beforeEach(() => {
-  writePlaybackPreferences({ directPlaysMore: false });
+  writePlaybackPreferences({ directPlaysMore: false, subtitleLanguage: null });
   theRefusedOrigins().forget();
   startMock.mockReset();
   serverUpMock.mockReset();
