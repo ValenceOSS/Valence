@@ -256,6 +256,7 @@ export default defineConfig({
     "typescript/consistent-type-imports": "error",
     ...Object.fromEntries(TYPE_AWARE_RULES.map((rule) => [rule, "error"])),
     "valence/no-comments": "error",
+    "valence/display-name": "error",
     "no-restricted-imports": ["error", { patterns: [...SHARED_IMPORT_BANS] }],
     "valence/banned-syntax": ["error", ...SYNTAX_BANS],
   },
