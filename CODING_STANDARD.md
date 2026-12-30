@@ -742,7 +742,39 @@ them. This is not optional; it is an accessibility requirement.
 
 ## 12. Testing
 
-**Every function and every component is tested. Vitest, co-located.**
+**Every behaviour has a test. Not every file does.**
+
+A test earns its place by failing when Valence stops doing something a person, a client or an
+operator relies on. A test that would fail only because the code was rearranged is not written, and
+is deleted where it is found.
+
+**What deserves a test:**
+
+- **What a person can do, and what they then see**: a flow through a screen, tested once, at the
+  component that owns it.
+- **A decision**: different output for different state, such as empty, loading, offline, refused, a
+  child profile, or an older server.
+- **Errors, permissions and privacy**: what is refused, to whom, and what is said about it.
+- **Contracts**: what a client sends and a server answers, old shapes and new.
+- **Calculation**: parsing, formatting, ordering, matching, negotiation.
+- **Accessibility somebody relies on**: a name that is worked out, where focus goes, what is
+  announced, reduced motion.
+- **A bug that was fixed**: a test that fails without the fix.
+
+**What does not:**
+
+- That a prop, a class, a style or a child reaches the page, or that fixed words are on it.
+- That a component renders, or renders without throwing.
+- What a type, a lint rule, a constant or a library already guarantees. `displayName` is checked by
+  oxlint's `valence/display-name`.
+- What another test already proves. A child's behaviour is not tested again through its parent, and
+  cases that differ in nothing that matters are one test.
+- An in-memory twin or a test helper. Test the real service.
+
+Of two tests for the same behaviour, keep the one closest to what a person does. A component or
+function whose behaviour is proved by its parent's test needs no file of its own.
+
+Tests are Vitest, co-located with what they are about:
 
 ```
 components/MediaCard/MediaCard.test.tsx
