@@ -6745,6 +6745,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "Valitse kaikki lataukset",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done} / {size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "Tuo kohteeseen {name}",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "Valmistuu",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

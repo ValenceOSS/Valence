@@ -1,7 +1,8 @@
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { TextField } from '@ValenceUI/TextField';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
 import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
 import { describeOptionLabel } from './describeOptionLabel';
@@ -34,7 +35,7 @@ const DefinitionSettingsFields = ({
 
   return (
     <div className="flex flex-col gap-3">
-      <SettingList>
+      <List>
         {children}
 
         {rows.map(({ setting, notes }) => {
@@ -54,7 +55,7 @@ const DefinitionSettingsFields = ({
             .join('\n\n');
 
           return (
-            <SettingRow
+            <ListRow
               key={setting.name}
               title={split.title}
               {...(about === '' ? {} : { info: <SettingInfo name={split.title} detail={about} /> })}
@@ -62,9 +63,9 @@ const DefinitionSettingsFields = ({
               {setting.kind === 'checkbox' ? (
                 <Switch
                   label={split.title}
-                  isLabelHidden
-                  isOn={value === true}
-                  onToggle={() => {
+                  hideLabel
+                  checked={value === true}
+                  onCheckedChange={() => {
                     onChange(setting.name, value !== true);
                   }}
                 />
@@ -88,29 +89,28 @@ const DefinitionSettingsFields = ({
                   }}
                 />
               ) : (
-                <TextField
-                  label={setting.label}
-                  isLabelHidden
-                  size="sm"
-                  className="w-56"
-                  type={setting.kind === 'password' || setting.isSecret ? 'password' : 'text'}
-                  value={typeof value === 'string' ? value : ''}
-                  onValueChange={(next) => {
-                    onChange(setting.name, next);
-                  }}
-                  {...(isKept
-                    ? { placeholder: t('screens.indexerDialog.definitionSettingsFields.saved') }
-                    : {})}
-                  autoComplete="off"
-                />
+                <Field label={setting.label} hideLabel className="w-56">
+                  <Input
+                    size="sm"
+                    type={setting.kind === 'password' || setting.isSecret ? 'password' : 'text'}
+                    value={typeof value === 'string' ? value : ''}
+                    onValueChange={(next) => {
+                      onChange(setting.name, next);
+                    }}
+                    {...(isKept
+                      ? { placeholder: t('screens.indexerDialog.definitionSettingsFields.saved') }
+                      : {})}
+                    autoComplete="off"
+                  />
+                </Field>
               )}
-            </SettingRow>
+            </ListRow>
           );
         })}
-      </SettingList>
+      </List>
 
       {general.map((note) => (
-        <p key={note} className="text-xs text-pretty text-text-muted">
+        <p key={note} className="text-xs text-pretty text-muted">
           {note}
         </p>
       ))}

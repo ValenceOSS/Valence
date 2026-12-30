@@ -6745,6 +6745,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "Hautatu deskarga guztiak",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done} / {size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "Inportatu {name}-ra",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "Amaitzen da",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

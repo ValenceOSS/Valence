@@ -6745,6 +6745,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "Alle Downloads auswählen",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done} von {size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "In {name} importieren",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "Fertig in",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

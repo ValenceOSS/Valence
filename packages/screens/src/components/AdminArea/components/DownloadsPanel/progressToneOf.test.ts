@@ -4,7 +4,7 @@ import { progressToneOf } from './progressToneOf';
 describe('progressToneOf', () => {
   it('colours a bar the way its badge is coloured', () => {
     expect(progressToneOf('success')).toBe('success');
-    expect(progressToneOf('danger')).toBe('danger');
+    expect(progressToneOf('danger')).toBe('error');
     expect(progressToneOf('warning')).toBe('warning');
   });
 

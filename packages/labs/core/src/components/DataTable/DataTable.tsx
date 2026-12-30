@@ -633,7 +633,7 @@ const DataTable = <Row extends RowData>({
   return (
     <div
       className={cn(
-        'v-table flex min-w-0 flex-col font-sans text-text [--surface:var(--color-raised)] [--line:var(--color-border)] [--pad:16px] [&:dir(rtl)]:[--ahead:left] [&:dir(rtl)]:[--behind:right] data-[look=framed]:overflow-hidden data-[look=framed]:[border:1px_solid_var(--line)] [--frame-r:calc(64px*var(--round))] [.v-card-body>&]:[--frame-r:var(--r)] data-[look=framed]:rounded-(--frame-r) data-[look=framed]:bg-(--surface) data-[look=flush]:p-px data-[look=flush]:[--surface:var(--color-raised)] data-grabbing:cursor-grabbing! data-grabbing:select-none [&[data-grabbing]_*]:cursor-grabbing! [&[data-grabbing]_*]:select-none [&[data-look=flush]_.v-table-grid_th]:text-muted',
+        'v-table flex min-w-0 flex-col font-sans text-text [--surface:var(--color-raised)] [--line:var(--color-border)] [--pad:16px] [&:dir(rtl)]:[--ahead:left] [&:dir(rtl)]:[--behind:right] data-[look=framed]:overflow-hidden data-[look=framed]:[border:1px_solid_var(--line)] [--frame-r:calc(64px*var(--round))] [.v-card-body_&]:[--frame-r:var(--inner-r)] data-[look=framed]:rounded-(--frame-r) data-[look=framed]:bg-(--surface) data-[look=flush]:p-px data-[look=flush]:[--surface:var(--color-raised)] data-grabbing:cursor-grabbing! data-grabbing:select-none [&[data-grabbing]_*]:cursor-grabbing! [&[data-grabbing]_*]:select-none [&[data-look=flush]_.v-table-grid_th]:text-muted',
         className,
       )}
       data-look={look}

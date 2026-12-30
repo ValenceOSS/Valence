@@ -1,4 +1,4 @@
-import type { MenuOption } from '@ValenceUI/OptionMenu.types';
+import type { WaitOption } from '@ValenceScreens/admin/WaitOption';
 import { MINUTES_IN } from '@ValenceScreens/admin/MINUTES_IN';
 import { unitOfWait } from '@ValenceScreens/admin/unitOfWait';
 import { t } from '@ValenceI18n/t';
@@ -12,7 +12,7 @@ import { t } from '@ValenceI18n/t';
  * @param choices - The waits that have names of their own, each by its minutes.
  * @returns The wait in words.
  */
-const nameOfWait = (minutes: number | null, choices: readonly MenuOption[]): string => {
+const nameOfWait = (minutes: number | null, choices: readonly WaitOption[]): string => {
   if (minutes === null) {
     return t('common.never');
   }

@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { DataTable } from '@ValenceUI/DataTable';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { changeMusicSources } from '@ValenceClient/requests/fetchMusicSources';
 import type { MusicSourceOrder } from '@ValenceContracts/schemas/MusicSources';
@@ -47,9 +47,11 @@ const MusicSourcesList = () => {
 
   if (sources.isError) {
     return (
-      <CouldNotRead
-        said={t('screens.downloadsPanel.musicSourcesList.theMusicSourcesCouldNotBeRead')}
-        isTryingAgain={sources.isFetching}
+      <ErrorState
+        tryAgainLabel={t('common.tryAgain')}
+        size="compact"
+        title={t('screens.downloadsPanel.musicSourcesList.theMusicSourcesCouldNotBeRead')}
+        tryingAgain={sources.isFetching}
         onTryAgain={() => {
           void sources.refetch();
         }}
@@ -60,7 +62,7 @@ const MusicSourcesList = () => {
   if (sources.isPending) {
     return (
       <Spinner
-        isCentered
+        center="area"
         label={t('screens.downloadsPanel.musicSourcesList.readingTheMusicSources')}
         size="sm"
       />
@@ -80,14 +82,14 @@ const MusicSourcesList = () => {
   return (
     <div className="px-5 pb-2 pt-2">
       <div className="flex flex-col gap-2 border-t border-[var(--surface-line)]">
-        <SettingRow
+        <ListRow
           title={t('screens.downloadsPanel.musicSourcesList.musicSources')}
           description={t('screens.downloadsPanel.musicSourcesList.aSongIsSearchedForInTurn')}
           className="pb-2"
         />
 
         <DataTable
-          height="whole"
+          height="auto"
           label={t('screens.downloadsPanel.musicSourcesList.songOrder')}
           columns={columnsOf(t('common.songs2'))}
           rows={rowsOf(kept.songs)}
@@ -103,8 +105,8 @@ const MusicSourcesList = () => {
           className="m-0"
         />
 
-        <SettingList>
-          <SettingRow
+        <List>
+          <ListRow
             title={t('screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder')}
             description={t(
               'screens.downloadsPanel.musicSourcesList.offEverySourceIsSearchedAtOnce',
@@ -112,21 +114,21 @@ const MusicSourcesList = () => {
           >
             <Switch
               label={t('screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder')}
-              isLabelHidden
-              isOn={kept.albums !== null}
-              onToggle={() => {
+              hideLabel
+              checked={kept.albums !== null}
+              onCheckedChange={() => {
                 save(
                   { ...kept, albums: kept.albums === null ? [...kept.songs] : null },
                   t('screens.downloadsPanel.musicSourcesList.albumOrder'),
                 );
               }}
             />
-          </SettingRow>
-        </SettingList>
+          </ListRow>
+        </List>
 
         {kept.albums === null ? null : (
           <DataTable
-            height="whole"
+            height="auto"
             label={t('screens.downloadsPanel.musicSourcesList.albumOrder')}
             columns={columnsOf(t('common.albums'))}
             rows={rowsOf(kept.albums)}

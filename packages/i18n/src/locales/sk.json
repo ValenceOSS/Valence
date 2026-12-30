@@ -7109,6 +7109,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "Vyber všetky sťahovania",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done} z {size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "Importovať do {name}",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "Dokončí sa",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

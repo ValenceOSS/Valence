@@ -1,6 +1,7 @@
 import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
+import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
 import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
 import { TITLE_STATUSES } from '@ValenceContracts/schemas/AdminCatalogue';
 import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES';
@@ -33,22 +34,19 @@ const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps)
   ];
 
   return (
-    <div className="valence-rail -mx-1 overflow-x-auto px-1 pb-1">
-      <ToggleGroup
-        label={t('common.status')}
-        size="sm"
-        value={value}
-        onValueChange={(next) => {
-          const chosen = pills.find((pill) => pill.id === next);
+    <Tabs
+      value={value}
+      onValueChange={(next) => {
+        const chosen = pills.find((pill) => pill.id === next);
 
-          if (chosen !== undefined) {
-            onChange(chosen.id);
-          }
-        }}
-        className="w-max"
-      >
+        if (chosen !== undefined) {
+          onChange(chosen.id);
+        }
+      }}
+    >
+      <TabList label={t('common.status')} look="underline" size="sm" className="w-max">
         {pills.map((pill) => (
-          <Toggle key={pill.id} value={pill.id}>
+          <Tab key={pill.id} value={pill.id}>
             <span className="flex items-center gap-2">
               {pill.id === 'all' ? null : (
                 <Badge
@@ -59,14 +57,12 @@ const CatalogueTiles = ({ counts, total, value, onChange }: CatalogueTilesProps)
                 />
               )}
               {pill.label}
-              <Badge size="count" tone={pill.id === value ? 'contrast' : 'quiet'}>
-                {pill.count.toLocaleString()}
-              </Badge>
+              <span className="text-xs tabular-nums text-muted">{pill.count.toLocaleString()}</span>
             </span>
-          </Toggle>
+          </Tab>
         ))}
-      </ToggleGroup>
-    </div>
+      </TabList>
+    </Tabs>
   );
 };
 

@@ -4,8 +4,8 @@ import {
   Plug as PlugIcon,
 } from '@keyline-icons/react/fill';
 import type { DownloadClientKind } from '@ValenceContracts/schemas/DownloadClient';
-import type { BrandMarkName } from '@ValenceUI/BrandGlyph.types';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { BrandMarkName } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph.types';
+import type { IconGlyph } from '@ValenceLabs/core/components/Icon/Icon.types';
 import { t } from '@ValenceI18n/t';
 
 const DOWNLOAD_CLIENT_LOOKS: Readonly<

@@ -51,9 +51,11 @@ describe('RankedChoices', () => {
 
     await user.click(screen.getByRole('button', { name: 'Add' }));
 
+    const choice = await screen.findByRole('menuitem', { name: '720p' });
+
     expect(screen.queryByRole('menuitem', { name: '1080p' })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('menuitem', { name: '720p' }));
+    await user.click(choice);
 
     expect(onChange).toHaveBeenCalledWith(['1080p', '720p']);
   });

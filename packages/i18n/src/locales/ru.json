@@ -7109,6 +7109,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "Выбрать все загрузки",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done} из {size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "Импортировать в {name}",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "Завершится",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

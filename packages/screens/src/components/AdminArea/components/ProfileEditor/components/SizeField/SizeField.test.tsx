@@ -65,14 +65,16 @@ describe('SizeField', () => {
     render(<SizeField label="Smallest" megabytes={750} onChange={vi.fn()} />);
 
     expect(screen.getByRole('spinbutton', { name: 'Smallest' })).toHaveValue(0.73);
-    expect(screen.getByRole('button', { name: 'Unit for Smallest' })).toHaveTextContent('GB/h');
+    expect(screen.getByRole('combobox', { name: 'Unit for Smallest' })).toHaveTextContent('GB/h');
   });
 
-  it('stands as tall as the box it is joined to', () => {
+  it('joins the size and its unit as one answer', () => {
     render(<SizeField label="Smallest" megabytes={750} onChange={vi.fn()} />);
 
-    expect(screen.getByRole('button', { name: 'Unit for Smallest' })).toHaveClass('h-7');
-    expect(screen.getByRole('spinbutton', { name: 'Smallest' })).toHaveClass('h-7');
+    const joined = screen.getByRole('spinbutton', { name: 'Smallest' }).closest('.v-input-group');
+
+    expect(joined).not.toBeNull();
+    expect(joined).toContainElement(screen.getByRole('combobox', { name: 'Unit for Smallest' }));
   });
 
   it('shows the same size in the unit chosen, and takes what is typed in it', async () => {
@@ -81,8 +83,8 @@ describe('SizeField', () => {
 
     render(<SizeField label="Largest" megabytes={4096} onChange={onChange} />);
 
-    await user.click(screen.getByRole('button', { name: 'Unit for Largest' }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'MB/h' }));
+    await user.click(screen.getByRole('combobox', { name: 'Unit for Largest' }));
+    await user.click(await screen.findByRole('option', { name: 'MB/h' }));
 
     expect(screen.getByRole('spinbutton', { name: 'Largest' })).toHaveValue(4096);
     expect(onChange).not.toHaveBeenCalled();

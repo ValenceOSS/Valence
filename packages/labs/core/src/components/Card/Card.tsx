@@ -23,7 +23,7 @@ const Card = ({
   const body =
     children === undefined ? null : (
       <div
-        className="v-card-body min-w-0 data-[padding=sm]:p-3 data-[padding=md]:p-4 data-[padding=lg]:p-6 [.v-card[data-look=shell]>&]:flex-1 [.v-card[data-look=shell]>&]:rounded-(--r) [.v-card[data-look=shell]>&]:bg-(--color-raised) [.v-card[data-look=shell]>&]:[box-shadow:var(--card-shell-shadow)] [.v-card-head[data-tabbed]+&]:mt-2 [.v-card-head+&[data-padding]:not([data-padding=none])]:pt-0 [.v-card[data-look=shell]>.v-card-head+&[data-padding=sm]]:pt-3 [.v-card[data-look=shell]>.v-card-head+&[data-padding=md]]:pt-4 [.v-card[data-look=shell]>.v-card-head+&[data-padding=lg]]:pt-6"
+        className="v-card-body min-w-0 [--inner-r:var(--r)] data-[padding=sm]:[--inner-r:max(calc(var(--r)_-_12px),6px)] data-[padding=md]:[--inner-r:max(calc(var(--r)_-_16px),6px)] data-[padding=lg]:[--inner-r:max(calc(var(--r)_-_24px),6px)] data-[padding=sm]:p-3 data-[padding=md]:p-4 data-[padding=lg]:p-6 [.v-card[data-look=shell]>&]:flex-1 [.v-card[data-look=shell]>&]:rounded-(--r) [.v-card[data-look=shell]>&]:bg-(--color-raised) [.v-card[data-look=shell]>&]:[box-shadow:var(--card-shell-shadow)] [.v-card-head[data-tabbed]+&]:mt-2 [.v-card-head+&[data-padding]:not([data-padding=none])]:pt-0 [.v-card[data-look=shell]>.v-card-head+&[data-padding=sm]]:pt-3 [.v-card[data-look=shell]>.v-card-head+&[data-padding=md]]:pt-4 [.v-card[data-look=shell]>.v-card-head+&[data-padding=lg]]:pt-6"
         data-padding={padding}
       >
         {children}

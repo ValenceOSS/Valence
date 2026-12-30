@@ -1,4 +1,4 @@
-import { rowActionsColumn } from '@ValenceUI/DataTable/rowActionsColumn';
+import { groupedMenuColumn } from '@ValenceScreens/components/GroupedMenu/groupedMenuColumn';
 import { musicProfileOf } from '@ValenceContracts/functions/musicProfileOf';
 import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
 import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
@@ -14,26 +14,25 @@ import {
   SearchList as SearchListFilledIcon,
 } from '@keyline-icons/react/fill';
 import { ReleaseSearchDialog } from '@ValenceScreens/components/AdminArea/components/ReleaseSearchDialog/ReleaseSearchDialog';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { DataTable } from '@ValenceUI/DataTable';
-import { TabPanel } from '@ValenceUI/TabPanel';
+import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import { TabPanel } from '@ValenceLabs/core/components/TabPanel/TabPanel';
 import { PanelCardChoice } from '@ValenceScreens/components/PanelCardChoice/PanelCardChoice';
-import { Tabs } from '@ValenceUI/Tabs';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
 import { isEveryLibraryHandedOff } from '@ValenceClient/requests/isEveryLibraryHandedOff';
 import { removeProfile, reorderProfiles } from '@ValenceClient/requests/fetchProfiles';
 import { TableSection } from '@ValenceScreens/components/AdminArea/components/TableSection/TableSection';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { ProfileEditor } from '@ValenceScreens/components/AdminArea/components/ProfileEditor/ProfileEditor';
 import { describeAskers } from './describeAskers';
 import { describeProfile } from './describeProfile';
 import { moveProfile } from './moveProfile';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { ProfileKind, QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
 import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
 import { t } from '@ValenceI18n/t';
@@ -165,13 +164,13 @@ const ProfilesPanel = () => {
 
             <span
               title={describeProfile(row.original).takes}
-              className="truncate text-xs text-text-muted"
+              className="truncate text-xs text-muted"
             >
               {describeProfile(row.original).takes}
             </span>
 
             {row.original.kind === 'video' && row.original.isFallback && !row.original.isDefault ? (
-              <span className="truncate text-xs font-medium text-text-muted">
+              <span className="truncate text-xs font-medium text-muted">
                 {t('screens.adminArea.profilesPanel.usedWhenNoQualityIsChosen')}
               </span>
             ) : null}
@@ -184,7 +183,7 @@ const ProfilesPanel = () => {
         header: t('common.upgrades'),
         accessorFn: (profile) => describeProfile(profile).upgrades,
         cell: ({ row }) => (
-          <span className="text-xs text-text-muted">{describeProfile(row.original).upgrades}</span>
+          <span className="text-xs text-muted">{describeProfile(row.original).upgrades}</span>
         ),
       },
       {
@@ -193,7 +192,7 @@ const ProfilesPanel = () => {
         header: t('common.whoCanUseIt'),
         accessorFn: (profile) => describeAskers(profile),
         cell: ({ row }) => (
-          <span className="text-xs text-text-muted">{describeAskers(row.original)}</span>
+          <span className="text-xs text-muted">{describeAskers(row.original)}</span>
         ),
       },
       {
@@ -202,7 +201,7 @@ const ProfilesPanel = () => {
         header: t('common.usedFor'),
         accessorFn: (profile) => profile.libraryIds.length,
         cell: ({ row }) => (
-          <span className="text-xs text-text-muted">
+          <span className="text-xs text-muted">
             {row.original.libraryIds.length === 0
               ? t('common.everyLibrary2')
               : row.original.libraryIds
@@ -211,7 +210,7 @@ const ProfilesPanel = () => {
           </span>
         ),
       },
-      rowActionsColumn(
+      groupedMenuColumn(
         (item) => item.name,
         (item) => [
           {
@@ -219,7 +218,7 @@ const ProfilesPanel = () => {
               {
                 id: 'change',
                 label: t('common.change'),
-                icon: <Icon of={PenFilledIcon} size={15} />,
+                icon: PenFilledIcon,
                 onChoose: () => {
                   setEditing(item);
                 },
@@ -230,7 +229,7 @@ const ProfilesPanel = () => {
                     {
                       id: 'up',
                       label: t('common.moveUp'),
-                      icon: <Icon of={ArrowUpFilledIcon} size={15} />,
+                      icon: ArrowUpFilledIcon,
                       onChoose: () => {
                         move(item, -1);
                       },
@@ -242,7 +241,7 @@ const ProfilesPanel = () => {
                     {
                       id: 'down',
                       label: t('common.moveDown'),
-                      icon: <Icon of={ArrowDownFilledIcon} size={15} />,
+                      icon: ArrowDownFilledIcon,
                       onChoose: () => {
                         move(item, 1);
                       },
@@ -252,7 +251,7 @@ const ProfilesPanel = () => {
                 id: 'try',
                 label: t('screens.adminArea.profilesPanel.tryIt'),
                 detail: t('screens.adminArea.profilesPanel.searchesTheIndexersAndShows'),
-                icon: <Icon of={SearchListFilledIcon} size={15} />,
+                icon: SearchListFilledIcon,
                 onChoose: () => {
                   setTrying(item);
                 },
@@ -267,7 +266,7 @@ const ProfilesPanel = () => {
                     {
                       id: 'remove',
                       label: t('common.forget'),
-                      icon: <Icon of={BinFilledIcon} size={15} />,
+                      icon: BinFilledIcon,
                       isDestructive: true,
                       onChoose: () => {
                         setRemoving(item);
@@ -301,9 +300,9 @@ const ProfilesPanel = () => {
         }
       }}
     >
-      <PanelCard
+      <Card
         title={t('screens.importWizard.arrImportStep.qualityProfiles')}
-        isFlush
+        padding="none"
         actions={
           <>
             <PanelCardChoice
@@ -352,7 +351,7 @@ const ProfilesPanel = () => {
           }}
         />
 
-        <ConfirmDialog
+        <AlertDialog
           title={
             removing === null
               ? t('screens.adminArea.profilesPanel.removeThisProfile')
@@ -360,10 +359,12 @@ const ProfilesPanel = () => {
           }
           detail={t('screens.adminArea.profilesPanel.searchesCanNoLongerBeJudged')}
           confirmLabel={t('common.forget')}
-          isDestructive
-          isOpen={removing !== null}
-          onClose={() => {
-            setRemoving(null);
+          destructive
+          open={removing !== null}
+          onOpenChange={(open) => {
+            if (!open) {
+              setRemoving(null);
+            }
           }}
           onConfirm={() => {
             const gone = removing;
@@ -385,21 +386,23 @@ const ProfilesPanel = () => {
         />
 
         {problem === null ? null : (
-          <p role="alert" className="px-4 pt-3 text-sm text-danger">
+          <p role="alert" className="px-4 pt-3 text-sm text-error">
             {problem}
           </p>
         )}
 
         {profiles.isError ? (
-          <CouldNotRead
-            said={t('screens.adminArea.profilesPanel.theProfilesCouldNotBeRead')}
-            isTryingAgain={profiles.isFetching}
+          <ErrorState
+            title={t('screens.adminArea.profilesPanel.theProfilesCouldNotBeRead')}
+            tryingAgain={profiles.isFetching}
+            tryAgainLabel={t('common.tryAgain')}
+            size="compact"
             onTryAgain={() => {
               void profiles.refetch();
             }}
           />
         ) : profiles.isPending ? (
-          <Spinner isCentered label={t('screens.profileGate.readingWhoIsHere')} size="sm" />
+          <Spinner center="area" label={t('screens.profileGate.readingWhoIsHere')} size="sm" />
         ) : (
           KINDS.map((kind) => (
             <TabPanel key={kind.id} value={kind.id}>
@@ -411,13 +414,13 @@ const ProfilesPanel = () => {
                     ? ['music']
                     : ['movies', 'shows', 'anime', 'music'],
               ) ? (
-                <p className="px-4 pt-3 text-sm text-text-muted">
+                <p className="px-4 pt-3 text-sm text-muted">
                   {t('screens.adminArea.profilesPanel.everyLibraryHandsOff')}
                 </p>
               ) : null}
 
               {kind.id !== 'all' && isUnused(kind.id) ? (
-                <p className="px-4 pt-3 text-sm text-text-muted">
+                <p className="px-4 pt-3 text-sm text-muted">
                   {kind.id === 'video'
                     ? t('screens.adminArea.profilesPanel.noVideoLibraryTakesRequests')
                     : t('screens.adminArea.profilesPanel.noMusicLibraryTakesRequests')}
@@ -452,7 +455,7 @@ const ProfilesPanel = () => {
                 </div>
               ) : (
                 <DataTable
-                  height="fills"
+                  height="fill"
                   label={kind.label}
                   columns={kind.id === 'music' ? musicColumns : columns}
                   rows={rowsOf(kind.id)}
@@ -465,13 +468,13 @@ const ProfilesPanel = () => {
                           void putInOrder(ids);
                         },
                       })}
-                  emptyMessage={kind.empty}
+                  empty={kind.empty}
                 />
               )}
             </TabPanel>
           ))
         )}
-      </PanelCard>
+      </Card>
     </Tabs>
   );
 };

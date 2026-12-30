@@ -1,4 +1,5 @@
-import { Badge } from '@ValenceUI/Badge';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
 import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
 import type { StateWithReasonProps } from './StateWithReason.types';
@@ -13,7 +14,7 @@ import type { StateWithReasonProps } from './StateWithReason.types';
  */
 const StateWithReason = ({ state }: StateWithReasonProps) => (
   <span className="flex items-center gap-1.5">
-    <Badge size="sm" tone={state.tone}>
+    <Badge size="sm" tone={STATUS_BADGE_TONES[state.tone]}>
       {state.label}
     </Badge>
 

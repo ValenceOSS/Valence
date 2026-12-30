@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { changeGiveUpRules } from '@ValenceClient/requests/fetchGiveUpRules';
 import { useSavesInTurn } from '@ValenceScreens/admin/useSavesInTurn';
@@ -28,9 +28,11 @@ const GiveUpRulesList = () => {
 
   if (rules.isError) {
     return (
-      <CouldNotRead
-        said={t('screens.downloadsPanel.giveUpRulesList.whenDownloadsAreGivenUpOnCouldNotBeRead')}
-        isTryingAgain={rules.isFetching}
+      <ErrorState
+        tryAgainLabel={t('common.tryAgain')}
+        size="compact"
+        title={t('screens.downloadsPanel.giveUpRulesList.whenDownloadsAreGivenUpOnCouldNotBeRead')}
+        tryingAgain={rules.isFetching}
         onTryAgain={() => {
           void rules.refetch();
         }}
@@ -41,7 +43,7 @@ const GiveUpRulesList = () => {
   if (rules.isPending) {
     return (
       <Spinner
-        isCentered
+        center="area"
         label={t('screens.downloadsPanel.giveUpRulesList.readingWhenDownloadsAreGivenUp')}
         size="sm"
       />
@@ -56,11 +58,11 @@ const GiveUpRulesList = () => {
 
   return (
     <div className="flex flex-col gap-2 px-5 pb-2 pt-4">
-      <p className="text-sm text-text-muted">
+      <p className="text-sm text-muted">
         {t('screens.downloadsPanel.giveUpRulesList.everyClientFollowsTheseRules')}
       </p>
 
-      <SettingList>
+      <List>
         <WaitRow
           title={t('screens.downloadsPanel.giveUpRulesList.missingMetadata')}
           description={t('screens.downloadsPanel.giveUpRulesList.aMagnetThatNeverLearnsWhat')}
@@ -97,23 +99,23 @@ const GiveUpRulesList = () => {
           }}
         />
 
-        <SettingRow
+        <ListRow
           title={t('screens.downloadsPanel.giveUpRulesList.nothingToImport')}
           description={t('screens.downloadsPanel.giveUpRulesList.aTorrentWithNothingALibraryTakes')}
         >
           <Switch
             label={t('screens.downloadsPanel.giveUpRulesList.removeTorrentsWithNothingToImport')}
-            isLabelHidden
-            isOn={kept.refusesUnknownFiles}
-            onToggle={() => {
+            hideLabel
+            checked={kept.refusesUnknownFiles}
+            onCheckedChange={() => {
               change(
                 { refusesUnknownFiles: !kept.refusesUnknownFiles },
                 t('screens.downloadsPanel.giveUpRulesList.nothingToImport'),
               );
             }}
           />
-        </SettingRow>
-      </SettingList>
+        </ListRow>
+      </List>
     </div>
   );
 };

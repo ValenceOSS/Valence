@@ -1,4 +1,4 @@
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { WaitChoice } from '@ValenceScreens/components/AdminArea/components/WaitChoice/WaitChoice';
 import type { WaitRowProps } from './WaitRow.types';
 
@@ -15,7 +15,7 @@ import type { WaitRowProps } from './WaitRow.types';
  * @param onChange - Told the wait chosen, or null for never.
  */
 const WaitRow = ({ title, description, choices, value, most, onChange }: WaitRowProps) => (
-  <SettingRow title={title} description={description}>
+  <ListRow title={title} description={description}>
     <WaitChoice
       label={title}
       choices={choices}
@@ -27,7 +27,7 @@ const WaitRow = ({ title, description, choices, value, most, onChange }: WaitRow
         }
       }}
     />
-  </SettingRow>
+  </ListRow>
 );
 
 WaitRow.displayName = 'WaitRow';

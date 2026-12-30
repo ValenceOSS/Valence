@@ -6745,6 +6745,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "The tick box at the head of the downloads queue that ticks every download. In the downloads queue in the admin area, where several downloads can be ticked and acted on together.",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "How much of a download has arrived, in the downloads table. {done} is the amount arrived and {size} the whole size, such as 2.1 GB of 4.6 GB.",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "The label in the download queue table in the downloads panel. {name} is filled in by the app.",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Read out on the downloads table control that narrows the list to downloads in one state, such as Failed.",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Read aloud by screen readers as the name of the filter on the Release column of the download queue in the admin area, which keeps only downloads for one type of library, such as Films.",
   "screens.downloadsPanel.downloadQueueTable.finishes": "A column heading in the admin downloads queue: how long until each download is done, and the time of day it should be done by.",
   "screens.downloadsPanel.downloadQueueTable.importNow": "In the actions menu of a finished download a request fetched, in the downloads panel. Puts it first in line to be imported into the library the request names.",

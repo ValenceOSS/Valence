@@ -1,8 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
 import { savePlaysCatalogueTrailers, saveShowsCalendar } from '@ValenceClient/admin/fetchAdmin';
 import { aboutQueries } from '@ValenceClient/query/aboutQueries';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
@@ -50,9 +50,9 @@ const RequestPageCard = ({ overview }: RequestPageCardProps) => {
   );
 
   return (
-    <PanelCard title={t('screens.adminArea.requestPageCard.requestPage')} isFlush>
-      <SettingList isInset>
-        <SettingRow
+    <Card title={t('screens.adminArea.requestPageCard.requestPage')} padding="none">
+      <List inset>
+        <ListRow
           title={title}
           info={
             <PanelCardInfo
@@ -69,30 +69,30 @@ const RequestPageCard = ({ overview }: RequestPageCardProps) => {
         >
           <Switch
             label={title}
-            isLabelHidden
-            isOn={plays && canPlay}
+            hideLabel
+            checked={plays && canPlay}
             disabled={!canPlay}
-            onToggle={() => {
+            onCheckedChange={() => {
               changePlays(!plays);
             }}
           />
-        </SettingRow>
+        </ListRow>
 
-        <SettingRow
+        <ListRow
           title={calendarTitle}
           description={t('screens.adminArea.requestPageCard.calendarDetail')}
         >
           <Switch
             label={calendarTitle}
-            isLabelHidden
-            isOn={showsCalendar}
-            onToggle={() => {
+            hideLabel
+            checked={showsCalendar}
+            onCheckedChange={() => {
               changeShowsCalendar(!showsCalendar);
             }}
           />
-        </SettingRow>
-      </SettingList>
-    </PanelCard>
+        </ListRow>
+      </List>
+    </Card>
   );
 };
 

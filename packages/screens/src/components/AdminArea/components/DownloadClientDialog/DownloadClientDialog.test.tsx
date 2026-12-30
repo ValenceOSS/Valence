@@ -122,7 +122,7 @@ describe('DownloadClientDialog', () => {
 
     await fillIn(user);
     await user.type(screen.getByRole('textbox', { name: 'Username' }), 'admin');
-    await user.type(screen.getByLabelText('Password'), 'secret');
+    await user.type(screen.getByLabelText('Password', { selector: 'input' }), 'secret');
     await turnTo(user, 'Downloads');
     await user.type(screen.getByRole('textbox', { name: 'Path in the client' }), '/downloads');
     await user.type(
@@ -166,7 +166,7 @@ describe('DownloadClientDialog', () => {
 
     expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue('SABnzbd');
     expect(screen.getByRole('textbox', { name: 'Address' })).toHaveValue('http://sabnzbd:8080');
-    expect(screen.getByLabelText('API key')).toBeInTheDocument();
+    expect(screen.getByLabelText('API key', { selector: 'input' })).toBeInTheDocument();
     expect(screen.queryByRole('textbox', { name: 'Username' })).not.toBeInTheDocument();
   });
 
@@ -365,7 +365,7 @@ describe('DownloadClientDialog', () => {
     await user.clear(screen.getByRole('textbox', { name: 'Name' }));
     await user.click(screen.getByRole('button', { name: 'Test' }));
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Give the client a name.');
+    expect(await screen.findByText('Give the client a name.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Add client' })).toBeDisabled();
     expect(tryDownloadClient).not.toHaveBeenCalled();
     expect(addDownloadClient).not.toHaveBeenCalled();
@@ -484,8 +484,8 @@ describe('DownloadClientDialog', () => {
     expect(await screen.findByText('Default (Twelve hours)')).toBeInTheDocument();
     expect(screen.getByText('Nothing to import')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Too slow/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Never' }));
+    await user.click(screen.getByRole('combobox', { name: /Too slow/ }));
+    await user.click(await screen.findByRole('option', { name: 'Never' }));
     await user.click(screen.getByRole('button', { name: 'Add client' }));
 
     await waitFor(() => {
@@ -516,11 +516,11 @@ describe('DownloadClientDialog', () => {
 
     await choose(user, 'qBittorrent');
     await turnTo(user, 'Rules');
-    await user.click(screen.getByRole('button', { name: /Stalled/ }));
-    await user.click(await screen.findByRole('menuitemradio', { name: 'Never' }));
+    await user.click(screen.getByRole('combobox', { name: /Stalled/ }));
+    await user.click(await screen.findByRole('option', { name: 'Never' }));
     await user.click(screen.getByRole('button', { name: 'Back' }));
     await choose(user, 'SABnzbd');
-    await user.type(screen.getByLabelText('API key'), 'key');
+    await user.type(screen.getByLabelText('API key', { selector: 'input' }), 'key');
     await user.click(screen.getByRole('button', { name: 'Add client' }));
 
     await waitFor(() => {

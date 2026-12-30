@@ -9,13 +9,12 @@ import {
   Pause as PauseFilledIcon,
   Play as PlayFilledIcon,
 } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { FormattedNumber } from '@ValenceUI/FormattedNumber';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Icon } from '@ValenceUI/Icon';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Tooltip } from '@ValenceUI/Tooltip';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
 import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
 import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
 import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
@@ -27,7 +26,7 @@ import { ReadoutLines } from '@ValenceScreens/components/AdminArea/components/Do
 import { PAUSABLE_STATES } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/PAUSABLE_STATES';
 import { describeFinishTime } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeFinishTime';
 import { describeTimeLeft } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import { LIBRARY_KINDS } from '@ValenceContracts/schemas/Library';
 import { QUEUED_DOWNLOAD_STATES } from '@ValenceContracts/schemas/DownloadQueue';
 import type { QueuedDownload, QueuedDownloadState } from '@ValenceContracts/schemas/DownloadQueue';
@@ -127,9 +126,9 @@ const DownloadQueueTable = ({
                 return (
                   <Checkbox
                     label={t('screens.downloadsPanel.downloadQueueTable.chooseEveryDownload')}
-                    isLabelHidden
+                    hideLabel
                     checked={shown.length > 0 && shownChosen === shown.length}
-                    isMixed={shownChosen > 0 && shownChosen < shown.length}
+                    indeterminate={shownChosen > 0 && shownChosen < shown.length}
                     onCheckedChange={(isChosen) => {
                       onChosenChange(isChosen ? new Set(shown) : new Set());
                     }}
@@ -137,13 +136,13 @@ const DownloadQueueTable = ({
                 );
               },
               enableSorting: false,
-              meta: { shrinks: true },
+              meta: { end: true },
               cell: ({ row }: { row: { original: QueuedDownload } }) => (
                 <Checkbox
                   label={t('common.selectTitle', {
                     title: row.original.title,
                   })}
-                  isLabelHidden
+                  hideLabel
                   checked={chosen?.has(row.original.id) === true}
                   onCheckedChange={(isChosen) => {
                     const next = new Set(chosen);
@@ -186,7 +185,7 @@ const DownloadQueueTable = ({
                   </span>
                 </Tooltip>
 
-                <span className="truncate text-xs text-text-muted">
+                <span className="truncate text-xs text-muted">
                   {[row.original.clientName, row.original.indexerName]
                     .filter((part) => part !== null)
                     .join(' · ')}
@@ -202,6 +201,7 @@ const DownloadQueueTable = ({
         accessorFn: (download) => describeDownloadState(download).label,
         filterFn: (row, _columnId, filterValue) => row.original.state === filterValue,
         meta: {
+          filterLabel: t('screens.downloadsPanel.downloadQueueTable.filterByState'),
           filterOptions: QUEUED_DOWNLOAD_STATES.filter((state) =>
             downloads.some((download) => download.state === state),
           ).map((state) => ({ id: state, label: STATE_NAMES[state] })),
@@ -291,7 +291,7 @@ const DownloadQueueTable = ({
         accessorFn: (download) => download.secondsLeft ?? Number.MAX_SAFE_INTEGER,
         cell: ({ row }) =>
           row.original.secondsLeft === null || row.original.state === 'done' ? (
-            <span className="text-sm text-text-muted">—</span>
+            <span className="text-sm text-muted">—</span>
           ) : (
             <ReadoutLines
               lines={[
@@ -347,7 +347,9 @@ const DownloadQueueTable = ({
             </span>
           ) : (
             <span className="flex justify-end">
-              <ActionMenu
+              <GroupedMenu
+                variant="ghost"
+                size="sm"
                 label={t('common.actionsForTitle', { title: row.original.title })}
                 groups={[
                   {
@@ -357,7 +359,7 @@ const DownloadQueueTable = ({
                             {
                               id: 'pause',
                               label: t('common.pause'),
-                              icon: <Icon of={PauseFilledIcon} size={15} />,
+                              icon: PauseFilledIcon,
                               onChoose: () => {
                                 onPause(row.original);
                               },
@@ -369,7 +371,7 @@ const DownloadQueueTable = ({
                             {
                               id: 'resume',
                               label: t('common.resume'),
-                              icon: <Icon of={PlayFilledIcon} size={15} />,
+                              icon: PlayFilledIcon,
                               onChoose: () => {
                                 onResume(row.original);
                               },
@@ -379,7 +381,7 @@ const DownloadQueueTable = ({
                       {
                         id: 'remove',
                         label: t('common.forget'),
-                        icon: <Icon of={BinFilledIcon} size={15} />,
+                        icon: BinFilledIcon,
                         isDestructive: true,
                         onChoose: () => {
                           onRemove(row.original);
@@ -396,10 +398,10 @@ const DownloadQueueTable = ({
                             {
                               id: 'import-now',
                               label: t('screens.downloadsPanel.downloadQueueTable.importNow'),
-                              hint: t(
+                              detail: t(
                                 'screens.downloadsPanel.downloadQueueTable.withoutWaitingForTheNextTry',
                               ),
-                              icon: <Icon of={FolderArrowRightFilledIcon} size={15} />,
+                              icon: FolderArrowRightFilledIcon,
                               onChoose: () => {
                                 onFile(row.original);
                               },
@@ -413,7 +415,7 @@ const DownloadQueueTable = ({
                             label: t('screens.downloadsPanel.downloadQueueTable.fileIntoName', {
                               name: library.name,
                             }),
-                            hint:
+                            detail:
                               row.original.state !== 'done'
                                 ? t('screens.downloadsPanel.downloadQueueTable.onceItHasDownloaded')
                                 : row.original.filedInto === null
@@ -423,7 +425,7 @@ const DownloadQueueTable = ({
                                   : t(
                                       'screens.downloadsPanel.downloadQueueTable.againBesideWhatWasFiledBefore',
                                     ),
-                            icon: <Icon of={FoldersFilledIcon} size={15} />,
+                            icon: FoldersFilledIcon,
                             onChoose: () => {
                               onFile(row.original, library.id);
                             },
@@ -451,7 +453,7 @@ const DownloadQueueTable = ({
 
   return (
     <DataTable
-      height={fillsScreen ? 'fills' : 'compact'}
+      height={fillsScreen ? 'fill' : 'compact'}
       label={t('common.downloads')}
       columns={columns.filter(
         (column) =>
@@ -460,10 +462,10 @@ const DownloadQueueTable = ({
       )}
       rows={[...downloads]}
       getRowId={(download) => download.id}
-      isVirtual
+      virtual
       pageSize={Math.max(downloads.length, 1)}
       {...(toolbar === undefined ? {} : { toolbar })}
-      emptyMessage={t('screens.downloadsPanel.downloadQueueTable.nothingHasBeenSentToA')}
+      empty={t('screens.downloadsPanel.downloadQueueTable.nothingHasBeenSentToA')}
     />
   );
 };

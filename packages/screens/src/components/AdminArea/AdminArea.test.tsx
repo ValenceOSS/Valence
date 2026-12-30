@@ -806,9 +806,14 @@ describe('AdminArea', () => {
     });
 
     it('opens on the Catalogue where the address names it', async () => {
-      renderInAnAddress(<TheAdmin panel="catalogue" />);
+      const actor = userEvent.setup({ delay: null });
 
-      expect(await screen.findByRole('button', { name: 'Search all missing' })).toBeInTheDocument();
+      renderInAnAddress(<TheAdmin panel="catalogue" />);
+      await actor.click(await screen.findByRole('button', { name: 'Actions' }));
+
+      expect(
+        await screen.findByRole('menuitem', { name: 'Search all missing' }),
+      ).toBeInTheDocument();
     });
 
     it('says the VPN is down above everything else', async () => {

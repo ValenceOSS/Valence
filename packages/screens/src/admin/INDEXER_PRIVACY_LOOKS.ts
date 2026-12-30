@@ -1,5 +1,5 @@
 import { t } from '@ValenceI18n/t';
-import type { BadgeTone } from '@ValenceUI/Badge.types';
+import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
 import type { IndexerPrivacy } from '@ValenceContracts/schemas/IndexerDefinition';
 
 const INDEXER_PRIVACY_LOOKS: Readonly<Record<IndexerPrivacy, { label: string; tone: BadgeTone }>> =

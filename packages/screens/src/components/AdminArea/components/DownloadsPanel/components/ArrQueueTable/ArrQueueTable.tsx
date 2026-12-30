@@ -2,14 +2,14 @@ import { DownloadProgress } from '@ValenceScreens/components/AdminArea/component
 import { useMemo } from 'react';
 import { translateMessage } from '@ValenceI18n/translateMessage';
 import { t } from '@ValenceI18n/t';
-import { Badge } from '@ValenceUI/Badge';
-import { DataTable } from '@ValenceUI/DataTable';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
 import { docsFor } from '@ValenceCore/functions/docsFor';
 import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
 import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
 import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
 import { describeTimeLeft } from '@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
 import type { ArrQueueItem } from '@ValenceContracts/schemas/ArrApp';
 import type { ArrQueueTableProps } from './ArrQueueTable.types';
 
@@ -42,7 +42,7 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
                 {app === undefined ? null : <Badge size="sm">{app.name}</Badge>}
 
                 {row.original.downloadClient === null ? null : (
-                  <span className="text-xs text-text-muted">{row.original.downloadClient}</span>
+                  <span className="text-xs text-muted">{row.original.downloadClient}</span>
                 )}
               </span>
             </span>
@@ -80,7 +80,7 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
         header: t('common.timeLeft'),
         accessorFn: (item) => item.secondsLeft ?? Number.MAX_SAFE_INTEGER,
         cell: ({ row }) => (
-          <span className="text-xs tabular-nums text-text-muted">
+          <span className="text-xs tabular-nums text-muted">
             {row.original.secondsLeft === null ? '—' : describeTimeLeft(row.original.secondsLeft)}
           </span>
         ),
@@ -96,9 +96,7 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
             </Badge>
 
             {row.original.problem === null ? null : (
-              <span className="text-xs text-text-muted">
-                {translateMessage(row.original.problem)}
-              </span>
+              <span className="text-xs text-muted">{translateMessage(row.original.problem)}</span>
             )}
           </span>
         ),
@@ -113,7 +111,7 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
         <p
           key={app.id}
           role="alert"
-          className="flex items-center gap-2 px-4 pt-3 text-sm text-danger"
+          className="flex items-center gap-2 px-4 pt-3 text-sm text-error"
         >
           {t('screens.adminArea.downloadsPanel.nameProblem', {
             name: app.name,
@@ -125,12 +123,12 @@ const ArrQueueTable = ({ queue }: ArrQueueTableProps) => {
       ))}
 
       <DataTable
-        height="fills"
+        height="fill"
         label={t('screens.downloadsPanel.arrQueueTable.whatTheConnectedAppsAreDownloading')}
         columns={columns}
         rows={[...queue.items]}
         getRowId={(item) => `${item.appId}:${item.id.toString()}`}
-        emptyMessage={
+        empty={
           queue.apps.length === 0
             ? t('screens.downloadsPanel.arrQueueTable.noRadarrSonarrOrLidarrIs')
             : t('screens.downloadsPanel.arrQueueTable.nothingIsDownloadingInTheConnected')

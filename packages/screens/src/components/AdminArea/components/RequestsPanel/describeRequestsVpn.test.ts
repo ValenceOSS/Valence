@@ -62,7 +62,7 @@ describe('describeRequestsVpn', () => {
       ),
     ).toEqual({
       label: 'Down',
-      tone: 'danger',
+      tone: 'error',
       detail: 'The VPN tunnel is stopped',
       help: 'https://docs.getvalence.app/install/requesting#the-vpn-is-down',
     });

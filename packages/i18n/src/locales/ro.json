@@ -6927,6 +6927,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "Selectează toate descărcările",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done} din {size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "Importă în {name}",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "Se termină",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

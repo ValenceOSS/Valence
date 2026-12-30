@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { SettingList } from '@ValenceUI/SettingList';
+import { List } from '@ValenceLabs/core/components/List/List';
 import { CategoryPicker } from './CategoryPicker';
 
 const CATEGORIES = [
@@ -22,9 +22,9 @@ const draw = async (chosen: number[] = []) => {
   const onChange = vi.fn();
 
   render(
-    <SettingList>
+    <List>
       <CategoryPicker categories={CATEGORIES} chosen={chosen} onChange={onChange} />
-    </SettingList>,
+    </List>,
   );
 
   await user.click(screen.getByRole('button', { name: /All|selected/ }));
@@ -73,7 +73,7 @@ describe('CategoryPicker', () => {
     await draw();
 
     const groups = screen.getByRole('list');
-    const item = screen.getByRole('button', { name: 'All' }).closest('.divide-y > *');
+    const item = screen.getByRole('button', { name: 'All' }).closest('.v-list > *');
 
     expect(item).not.toBeNull();
     expect(item?.contains(groups)).toBe(true);

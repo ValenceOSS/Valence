@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { ProgressTone } from '@ValenceUI/ProgressBar.types';
+import type { ProgressTone } from '@ValenceLabs/core/components/Progress/Progress.types';
 
 type DownloadProgressProps = {
   title: string;

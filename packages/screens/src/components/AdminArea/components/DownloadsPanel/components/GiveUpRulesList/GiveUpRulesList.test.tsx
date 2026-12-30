@@ -26,11 +26,11 @@ describe('GiveUpRulesList', () => {
   it('shows how long each kind of trouble is waited out', async () => {
     renderInAnAddress(<GiveUpRulesList />);
 
-    expect(await screen.findByRole('button', { name: /Never starts/ })).toHaveTextContent(
+    expect(await screen.findByRole('combobox', { name: /Never starts/ })).toHaveTextContent(
       'An hour',
     );
-    expect(screen.getByRole('button', { name: /Stalled/ })).toHaveTextContent('Six hours');
-    expect(screen.getByRole('button', { name: /Too slow/ })).toHaveTextContent('A week');
+    expect(screen.getByRole('combobox', { name: /Stalled/ })).toHaveTextContent('Six hours');
+    expect(screen.getByRole('combobox', { name: /Too slow/ })).toHaveTextContent('A week');
     expect(
       screen.getByRole('switch', { name: 'Remove torrents with nothing to import' }),
     ).toBeChecked();
@@ -41,11 +41,11 @@ describe('GiveUpRulesList', () => {
 
     renderInAnAddress(<GiveUpRulesList />);
 
-    await actor.click(await screen.findByRole('button', { name: /Stalled/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Never/ }));
+    await actor.click(await screen.findByRole('combobox', { name: /Stalled/ }));
+    await actor.click(await screen.findByRole('option', { name: /Never/ }));
 
     expect(changeGiveUpRules).toHaveBeenCalledWith({ ...GIVE_UP_DEFAULTS, stalledMinutes: null });
-    expect(screen.getByRole('button', { name: /Stalled/ })).toHaveTextContent('Never');
+    expect(screen.getByRole('combobox', { name: /Stalled/ })).toHaveTextContent('Never');
 
     await actor.click(
       screen.getByRole('switch', { name: 'Remove torrents with nothing to import' }),
@@ -71,8 +71,8 @@ describe('GiveUpRulesList', () => {
     );
     renderInAnAddress(<GiveUpRulesList />);
 
-    await actor.click(await screen.findByRole('button', { name: /Stalled/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Never/ }));
+    await actor.click(await screen.findByRole('combobox', { name: /Stalled/ }));
+    await actor.click(await screen.findByRole('option', { name: /Never/ }));
     await actor.click(
       screen.getByRole('switch', { name: 'Remove torrents with nothing to import' }),
     );
@@ -113,8 +113,8 @@ describe('GiveUpRulesList', () => {
     );
     renderInAnAddress(<GiveUpRulesList />);
 
-    await actor.click(await screen.findByRole('button', { name: /Stalled/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Never/ }));
+    await actor.click(await screen.findByRole('combobox', { name: /Stalled/ }));
+    await actor.click(await screen.findByRole('option', { name: /Never/ }));
     await actor.click(
       screen.getByRole('switch', { name: 'Remove torrents with nothing to import' }),
     );
@@ -136,7 +136,7 @@ describe('GiveUpRulesList', () => {
     expect(fetchGiveUpRules.mock.invocationCallOrder[1]).toBeGreaterThan(
       changeGiveUpRules.mock.invocationCallOrder[1] ?? Infinity,
     );
-    expect(screen.getByRole('button', { name: /Stalled/ })).toHaveTextContent('Never');
+    expect(screen.getByRole('combobox', { name: /Stalled/ })).toHaveTextContent('Never');
     expect(
       screen.getByRole('switch', { name: 'Remove torrents with nothing to import' }),
     ).not.toBeChecked();
@@ -148,8 +148,8 @@ describe('GiveUpRulesList', () => {
     changeGiveUpRules.mockRejectedValueOnce(new Error('unreadable'));
     renderInAnAddress(<GiveUpRulesList />);
 
-    await actor.click(await screen.findByRole('button', { name: /Stalled/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Never/ }));
+    await actor.click(await screen.findByRole('combobox', { name: /Stalled/ }));
+    await actor.click(await screen.findByRole('option', { name: /Never/ }));
 
     await waitFor(() => {
       expect(fetchGiveUpRules).toHaveBeenCalledTimes(2);
@@ -170,11 +170,11 @@ describe('GiveUpRulesList', () => {
     changeGiveUpRules.mockResolvedValue({ value: null, refusal: { message: 'No.' } });
     renderInAnAddress(<GiveUpRulesList />);
 
-    await actor.click(await screen.findByRole('button', { name: /Too slow/ }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: /A month/ }));
+    await actor.click(await screen.findByRole('combobox', { name: /Too slow/ }));
+    await actor.click(await screen.findByRole('option', { name: /A month/ }));
 
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: /Too slow/ })).toHaveTextContent('A week');
+      expect(screen.getByRole('combobox', { name: /Too slow/ })).toHaveTextContent('A week');
     });
     expect(fetchGiveUpRules).toHaveBeenCalledTimes(2);
   });

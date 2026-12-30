@@ -6745,6 +6745,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "Markera alla nedladdningar",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done} av {size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "Importera till {name}",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "Klar",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

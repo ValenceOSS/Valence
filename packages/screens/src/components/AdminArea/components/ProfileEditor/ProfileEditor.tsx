@@ -1,20 +1,14 @@
 import { isVideoKind } from '@ValenceContracts/functions/isVideoKind';
 import { accountHandleOf } from '@ValenceClient/accounts/accountHandleOf';
-import { notify } from '@ValenceUI/notify';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import {
-  ShieldUser as ShieldUserIcon,
-  Users as UsersIcon,
-  X as XIcon,
-} from '@keyline-icons/react/fill';
-import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
-import { stepSlide } from '@ValenceUI/animations/stepSlide';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { ShieldUser as ShieldUserIcon, Users as UsersIcon } from '@keyline-icons/react/fill';
+import { AnimatedHeight } from '@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight';
+import { stepSlide } from '@ValenceLabs/core/animations/stepSlide';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
 import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
 import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
@@ -24,19 +18,23 @@ import { AccountFace } from '@ValenceScreens/components/AdminArea/components/Acc
 import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
 import { ADMINISTRATOR } from '@ValenceContracts/schemas/Permission';
 import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { Form } from '@ValenceUI/Form';
+import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { profileFormSchema } from './profileFormSchema';
 import { useQuery } from '@tanstack/react-query';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
 import { ANIME_AUDIO_POLICIES } from '@ValenceContracts/schemas/AnimeAudioPolicy';
 import { ANIME_AUDIO_NAMES } from '@ValenceClient/requests/ANIME_AUDIO_NAMES';
-import { Switch } from '@ValenceUI/Switch';
-import { TabRow } from '@ValenceUI/TabRow';
-import { Tabs } from '@ValenceUI/Tabs';
-import { TextField } from '@ValenceUI/TextField';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
+import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
+import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { MUSIC_QUALITIES } from '@ValenceContracts/schemas/ParsedRelease';
 import { LANGUAGE_NAMES } from '@ValenceCore/functions/describeTrack';
 import { adminQueries } from '@ValenceClient/query/adminQueries';
@@ -175,7 +173,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
       return refusal?.message ?? t('common.thatCouldNotBeSaved');
     }
 
-    notify.worked(
+    worked(
       profile === null
         ? t('common.addedName', { name: value.name })
         : t('common.savedName', { name: value.name }),
@@ -242,22 +240,29 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
     detail: string,
     shape: { type?: 'number'; min?: number; placeholder?: string; width: string },
   ) => (
-    <SettingRow title={label} info={<SettingInfo name={label} detail={detail} />}>
-      <TextField
-        label={label}
-        isLabelHidden
-        size="sm"
-        className={shape.width}
-        {...form.text(key)}
-        {...(shape.type === undefined ? {} : { type: shape.type })}
-        {...(shape.min === undefined ? {} : { min: shape.min })}
-        {...(shape.placeholder === undefined ? {} : { placeholder: shape.placeholder })}
-      />
-    </SettingRow>
+    <ListRow title={label} info={<SettingInfo name={label} detail={detail} />}>
+      <Field label={label} hideLabel className={shape.width} error={form.text(key).error}>
+        <Input
+          size="sm"
+          {...form.text(key)}
+          {...(shape.type === undefined ? {} : { type: shape.type })}
+          {...(shape.min === undefined ? {} : { min: shape.min })}
+          {...(shape.placeholder === undefined ? {} : { placeholder: shape.placeholder })}
+        />
+      </Field>
+    </ListRow>
   );
 
   return (
-    <Dialog label={title} isOpen={isOpen} onClose={onClose}>
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
       <Tabs
         value={tab}
         onValueChange={(next) => {
@@ -266,33 +271,45 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
           }
         }}
       >
-        <DialogTitle
-          size="compact"
-          className={isChoosing ? '' : 'border-b-0 pb-0'}
-          title={title}
-          detail={t('screens.adminArea.profileEditor.everyReleaseASearchFindsIs')}
-          {...(isChoosing ? {} : { icon: <IconTile of={look.icon} colour={look.colour} /> })}
+        <DialogHeader
+          compact
+          close
+          closeLabel={t('common.close')}
           {...(isChoosing
             ? {}
             : {
                 below: (
-                  <TabRow
+                  <TabList
                     label={t('screens.adminArea.profileEditor.whichPartOfTheProfileTo')}
-                    tone="underlined"
+                    look="underline"
                     size="sm"
-                    value={tab}
-                    groups={[{ items: tabs.map(({ id, label }) => ({ id, label })) }]}
-                    className="-mx-5 px-5"
-                  />
+                  >
+                    {tabs.map(({ id, label }) => (
+                      <Tab key={id} value={id}>
+                        {label}
+                      </Tab>
+                    ))}
+                  </TabList>
                 ),
               })}
         >
-          <Button isIconOnly variant="ghost" size="sm" label={t('common.close')} onClick={onClose}>
-            <Icon of={XIcon} size={16} />
-          </Button>
-        </DialogTitle>
+          <div className="flex items-center gap-3">
+            {isChoosing ? null : <IconTile of={look.icon} colour={look.colour} />}
+            <div className="flex min-w-0 flex-col">
+              <DialogTitle>{title}</DialogTitle>
+              <DialogSubtitle>
+                {t('screens.adminArea.profileEditor.everyReleaseASearchFindsIs')}
+              </DialogSubtitle>
+            </div>
+          </div>
+        </DialogHeader>
 
-        <Form label={title} onSubmit={form.submit} isDialog>
+        <Form
+          aria-label={title}
+          onSubmit={form.submit}
+          noValidate
+          className="flex min-h-0 max-w-none flex-1 flex-col"
+        >
           <DialogContent>
             <AnimatedHeight>
               <AnimatePresence mode="popLayout" custom={direction} initial={false}>
@@ -337,23 +354,29 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                   ) : null}
 
                   {!isChoosing && tab === 'quality' ? (
-                    <SettingList>
-                      <SettingRow title={t('common.name')}>
-                        <TextField
+                    <List>
+                      <ListRow title={t('common.name')}>
+                        <Field
                           label={t('common.name')}
-                          isLabelHidden
-                          size="sm"
+                          hideLabel
                           className="w-56"
-                          {...form.text('name')}
-                          placeholder={
-                            isVideo ? t('screens.adminArea.profileEditor.hD') : t('common.lossless')
-                          }
-                          required
-                        />
-                      </SettingRow>
+                          error={form.text('name').error}
+                        >
+                          <Input
+                            size="sm"
+                            {...form.text('name')}
+                            placeholder={
+                              isVideo
+                                ? t('screens.adminArea.profileEditor.hD')
+                                : t('common.lossless')
+                            }
+                            required
+                          />
+                        </Field>
+                      </ListRow>
 
                       {profile === null || profile.kind === 'music' || kinds.length < 2 ? null : (
-                        <SettingRow title={t('screens.adminArea.profileEditor.for')}>
+                        <ListRow title={t('screens.adminArea.profileEditor.for')}>
                           <SettingChoice
                             label={t('screens.adminArea.profileEditor.for')}
                             options={kinds}
@@ -366,7 +389,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                               }
                             }}
                           />
-                        </SettingRow>
+                        </ListRow>
                       )}
 
                       {isVideo ? (
@@ -429,13 +452,13 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                           )}
                         </>
                       )}
-                    </SettingList>
+                    </List>
                   ) : null}
 
                   {!isChoosing && tab === 'matching' ? (
-                    <SettingList>
+                    <List>
                       {isVideo ? (
-                        <SettingRow
+                        <ListRow
                           title={t('screens.adminArea.profileEditor.searchFilmsOnceTheyAreOut')}
                           info={
                             <SettingInfo
@@ -456,7 +479,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                               }
                             }}
                           />
-                        </SettingRow>
+                        </ListRow>
                       ) : null}
 
                       {textRow(
@@ -494,24 +517,22 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                         { type: 'number', width: 'w-28' },
                       )}
 
-                      <SettingRow
+                      <ListRow
                         title={t('screens.adminArea.profileEditor.upgradeToABetterReleaseLater')}
                       >
                         <Switch
                           label={t('screens.adminArea.profileEditor.upgradeToABetterReleaseLater')}
-                          isLabelHidden
-                          isOn={values.isUpgrading}
-                          onToggle={() => {
+                          hideLabel
+                          checked={values.isUpgrading}
+                          onCheckedChange={() => {
                             change({ isUpgrading: !values.isUpgrading });
                           }}
                         />
-                      </SettingRow>
+                      </ListRow>
 
                       {!values.isUpgrading ? null : isVideo ? (
                         <>
-                          <SettingRow
-                            title={t('screens.adminArea.profileEditor.untilTheQualityIs')}
-                          >
+                          <ListRow title={t('screens.adminArea.profileEditor.untilTheQualityIs')}>
                             <SettingChoice
                               label={t('screens.adminArea.profileEditor.untilTheQualityIs')}
                               options={anyOr(
@@ -525,7 +546,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                                 });
                               }}
                             />
-                          </SettingRow>
+                          </ListRow>
                           {textRow(
                             'upgradeUntilFormatScore',
                             t('screens.profileEditor.customFormats.untilTheFormatScoreIs'),
@@ -538,7 +559,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                           )}
                         </>
                       ) : (
-                        <SettingRow title={t('screens.adminArea.profileEditor.untilTheFormatIs')}>
+                        <ListRow title={t('screens.adminArea.profileEditor.untilTheFormatIs')}>
                           <SettingChoice
                             label={t('screens.adminArea.profileEditor.untilTheFormatIs')}
                             options={anyOr(
@@ -553,10 +574,10 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                               });
                             }}
                           />
-                        </SettingRow>
+                        </ListRow>
                       )}
 
-                      <SettingRow
+                      <ListRow
                         title={t('screens.adminArea.profileEditor.preferredLanguage')}
                         info={
                           <SettingInfo
@@ -581,10 +602,10 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                             });
                           }}
                         />
-                      </SettingRow>
+                      </ListRow>
 
                       {isVideo ? (
-                        <SettingRow
+                        <ListRow
                           title={t('screens.adminArea.profileEditor.animeSpeech')}
                           info={
                             <SettingInfo
@@ -608,14 +629,14 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                               });
                             }}
                           />
-                        </SettingRow>
+                        </ListRow>
                       ) : null}
-                    </SettingList>
+                    </List>
                   ) : null}
 
                   {!isChoosing && tab === 'access' && isVideo ? (
-                    <SettingList>
-                      <SettingRow
+                    <List>
+                      <ListRow
                         title={t('screens.adminArea.profileEditor.alwaysUseThisProfile')}
                         info={
                           <SettingInfo
@@ -633,16 +654,16 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                       >
                         <Switch
                           label={t('screens.adminArea.profileEditor.alwaysUseThisProfile')}
-                          isLabelHidden
-                          isOn={values.isDefault}
-                          onToggle={() => {
+                          hideLabel
+                          checked={values.isDefault}
+                          onCheckedChange={() => {
                             change({ isDefault: !values.isDefault });
                           }}
                         />
-                      </SettingRow>
+                      </ListRow>
 
                       {values.isDefault ? null : (
-                        <SettingRow
+                        <ListRow
                           title={t('screens.adminArea.profileEditor.useWhenNoQualityIsChosen')}
                           info={
                             <SettingInfo
@@ -662,18 +683,18 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                         >
                           <Switch
                             label={t('screens.adminArea.profileEditor.useWhenNoQualityIsChosen')}
-                            isLabelHidden
-                            isOn={values.isFallback}
-                            onToggle={() => {
+                            hideLabel
+                            checked={values.isFallback}
+                            onCheckedChange={() => {
                               change({ isFallback: !values.isFallback });
                             }}
                           />
-                        </SettingRow>
+                        </ListRow>
                       )}
 
                       {values.isDefault ? null : (
                         <div className="flex flex-col">
-                          <SettingRow
+                          <ListRow
                             title={t('common.whoCanUseIt')}
                             info={
                               <SettingInfo
@@ -696,7 +717,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                                 }
                               }}
                             />
-                          </SettingRow>
+                          </ListRow>
 
                           {isForSome ? (
                             <>
@@ -748,7 +769,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                       )}
 
                       <div className="flex flex-col">
-                        <SettingRow
+                        <ListRow
                           title={t('common.usedFor')}
                           info={
                             <SettingInfo
@@ -759,7 +780,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                             />
                           }
                         >
-                          <span className="text-sm text-text-muted tabular-nums">
+                          <span className="text-sm text-muted tabular-nums">
                             {forKind.length === 0
                               ? t('screens.adminArea.profileEditor.thereAreNoFilmOrSeriesLibraries')
                               : values.libraryIds.length === 0
@@ -769,7 +790,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                                     total: forKind.length.toString(),
                                   })}
                           </span>
-                        </SettingRow>
+                        </ListRow>
 
                         {forKind.length === 0 ? null : (
                           <LibraryUseList
@@ -781,7 +802,7 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                           />
                         )}
                       </div>
-                    </SettingList>
+                    </List>
                   ) : null}
                 </motion.div>
               </AnimatePresence>
@@ -816,16 +837,16 @@ const ProfileEditor = ({ isOpen, profile, onClose, onSaved }: ProfileEditorProps
                     form.errorOf('musicQualities') ??
                     form.errorOf('formats') ??
                     form.errorOf('sizes') ??
-                    null
+                    undefined
                   }
                   confirm={{
                     label:
                       profile === null
                         ? t('screens.adminArea.profileEditor.addProfile')
                         : t('common.save'),
-                    isSubmit: true,
-                    isLoading: form.isSubmitting,
-                    isDisabled: !form.isValid || (profile !== null && !isChanged),
+                    submit: true,
+                    loading: form.isSubmitting,
+                    disabled: !form.isValid || (profile !== null && !isChanged),
                   }}
                 />
               </motion.div>

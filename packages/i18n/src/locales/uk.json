@@ -7109,6 +7109,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "Вибрати всі завантаження",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{done} з {size}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "Імпортувати до {name}",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "Завершиться",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

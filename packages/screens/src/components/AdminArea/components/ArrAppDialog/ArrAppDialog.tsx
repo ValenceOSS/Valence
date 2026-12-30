@@ -1,19 +1,22 @@
 import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
 import { t } from '@ValenceI18n/t';
-import { notify } from '@ValenceUI/notify';
+import { worked } from '@ValenceLabs/core/components/Toast/worked';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { Form } from '@ValenceUI/Form';
+import { Form } from '@ValenceLabs/core/components/Form/Form';
 import { arrAppFormSchema } from './arrAppFormSchema';
-import { DialogCompanion } from '@ValenceUI/DialogCompanion';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { FormField } from '@ValenceUI/FormField';
-import { HeadedSection } from '@ValenceUI/HeadedSection';
-import { SegmentedRow } from '@ValenceUI/SegmentedRow';
-import { Switch } from '@ValenceUI/Switch';
-import { TextField } from '@ValenceUI/TextField';
+import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
+import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
+import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
+import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
+import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
+import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
+import { Section } from '@ValenceLabs/core/components/Section/Section';
+import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
+import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { addArrApp, changeArrApp, tryArrApp } from '@ValenceClient/requests/fetchArrApps';
 import { ARR_APP_KINDS } from '@ValenceContracts/schemas/ArrApp';
 import { ARR_APP_NAMES } from '@ValenceScreens/components/AdminArea/ARR_APP_NAMES';
@@ -75,7 +78,7 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
       return refusal?.message ?? t('common.thatCouldNotBeSaved');
     }
 
-    notify.worked(
+    worked(
       app === null
         ? t('common.addedName', { name: value.name })
         : t('common.savedName', { name: value.name }),
@@ -172,125 +175,151 @@ const ArrAppDialog = ({ isOpen, app, onClose, onSaved }: ArrAppDialogProps) => {
       : t('common.changeName', { name: app.name });
 
   return (
-    <DialogCompanion label={title} isOpen={isOpen} onClose={onClose}>
-      <DialogTitle
-        size="compact"
-        title={title}
-        detail={t('screens.adminArea.arrAppDialog.keepTheAppsYouAlreadyRun')}
-      />
+    <Dialog
+      label={title}
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open) {
+          onClose();
+        }
+      }}
+    >
+      <DialogHeader compact close closeLabel={t('common.close')}>
+        <DialogTitle>{title}</DialogTitle>
+        <DialogSubtitle>
+          {t('screens.adminArea.arrAppDialog.keepTheAppsYouAlreadyRun')}
+        </DialogSubtitle>
+      </DialogHeader>
 
-      <Form label={title} onSubmit={form.submit} isDialog>
-        <DialogContent className="flex flex-col gap-6">
-          <div className="flex flex-col gap-4">
-            {app === null ? (
-              <FormField label={t('screens.adminArea.arrAppDialog.app')}>
-                <SegmentedRow
+      <Form
+        aria-label={title}
+        onSubmit={form.submit}
+        noValidate
+        className="flex min-h-0 max-w-none flex-1 flex-col"
+      >
+        <DialogContent>
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-4">
+              {app === null ? (
+                <ToggleGroup
                   label={t('screens.adminArea.arrAppDialog.app')}
                   size="sm"
-                  items={KINDS}
                   value={values.kind}
-                  onSelect={(next) => {
+                  onValueChange={(next) => {
                     const chosen = KINDS.find((one) => one.id === next);
 
                     if (chosen !== undefined) {
                       change(choosingArrKind(values, chosen.id, ARR_APP_NAMES));
                     }
                   }}
-                />
-              </FormField>
-            ) : null}
+                >
+                  {KINDS.map((kind) => (
+                    <Toggle key={kind.id} value={kind.id}>
+                      {kind.label}
+                    </Toggle>
+                  ))}
+                </ToggleGroup>
+              ) : null}
 
-            <TextField
-              label={t('common.name')}
-              {...form.text('name')}
-              placeholder={ARR_APP_NAMES[values.kind]}
-              required
-            />
+              <Field label={t('common.name')} error={form.text('name').error}>
+                <Input {...form.text('name')} placeholder={ARR_APP_NAMES[values.kind]} required />
+              </Field>
 
-            <Switch
-              label={
-                values.kind === 'prowlarr'
-                  ? t('screens.adminArea.arrAppDialog.keepItsIndexersInStep')
-                  : t('screens.adminArea.arrAppDialog.handItRequests')
-              }
-              isOn={values.isEnabled}
-              onToggle={() => {
-                change({ isEnabled: !values.isEnabled });
-              }}
-            />
-          </div>
-
-          <HeadedSection title={t('common.connection')}>
-            <div className="flex flex-col gap-4">
-              <TextField
-                label={t('common.address')}
-                type="url"
-                {...form.text('url')}
-                placeholder={USUAL_ADDRESSES[values.kind]}
-                description={t('screens.adminArea.arrAppDialog.whereTheRequestsServiceReachesIt')}
-                required
-              />
-
-              <TextField
-                label={t('common.aPIKey')}
-                type="password"
-                {...form.text('apiKey')}
-                description={
-                  app?.hasApiKey === true
-                    ? t('screens.adminArea.indexerDialog.aKeyIsKeptTypeA')
-                    : t('screens.adminArea.arrAppDialog.itIsUnderSettingsGeneral')
+              <Switch
+                label={
+                  values.kind === 'prowlarr'
+                    ? t('screens.adminArea.arrAppDialog.keepItsIndexersInStep')
+                    : t('screens.adminArea.arrAppDialog.handItRequests')
                 }
-                autoComplete="off"
+                checked={values.isEnabled}
+                onCheckedChange={() => {
+                  change({ isEnabled: !values.isEnabled });
+                }}
               />
             </div>
-          </HeadedSection>
 
-          {values.kind === 'prowlarr' ? null : (
-            <HeadedSection title={t('screens.adminArea.arrAppDialog.whereItsLibraryIs')}>
-              <FormField
-                label={t('screens.adminArea.arrAppDialog.mapItsFoldersOntoValences')}
-                description={t('screens.adminArea.arrAppDialog.onlyWhereTheAppAndValence')}
-              >
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <TextField
-                    label={t('screens.adminArea.arrAppDialog.asTheAppSeesIt')}
-                    {...form.text('remotePath')}
-                    placeholder="/movies"
+            <Section title={t('common.connection')}>
+              <div className="flex flex-col gap-4">
+                <Field
+                  label={t('common.address')}
+                  error={form.text('url').error}
+                  description={t('screens.adminArea.arrAppDialog.whereTheRequestsServiceReachesIt')}
+                >
+                  <Input
+                    type="url"
+                    {...form.text('url')}
+                    placeholder={USUAL_ADDRESSES[values.kind]}
+                    required
                   />
+                </Field>
 
-                  <TextField
-                    label={t('screens.adminArea.downloadClientDialog.asValenceSeesIt')}
-                    {...form.text('localPath')}
-                    placeholder="/media/Films"
-                  />
+                <Field
+                  label={t('common.aPIKey')}
+                  error={form.text('apiKey').error}
+                  description={
+                    app?.hasApiKey === true
+                      ? t('screens.adminArea.indexerDialog.aKeyIsKeptTypeA')
+                      : t('screens.adminArea.arrAppDialog.itIsUnderSettingsGeneral')
+                  }
+                >
+                  <Input type="password" {...form.text('apiKey')} autoComplete="off" />
+                </Field>
+              </div>
+            </Section>
+
+            {values.kind === 'prowlarr' ? null : (
+              <Section title={t('screens.adminArea.arrAppDialog.whereItsLibraryIs')}>
+                <div
+                  role="group"
+                  aria-label={t('screens.adminArea.arrAppDialog.mapItsFoldersOntoValences')}
+                  className="flex flex-col gap-3"
+                >
+                  <p className="font-body text-sm text-muted">
+                    {t('screens.adminArea.arrAppDialog.onlyWhereTheAppAndValence')}
+                  </p>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <Field
+                      label={t('screens.adminArea.arrAppDialog.asTheAppSeesIt')}
+                      error={form.text('remotePath').error}
+                    >
+                      <Input {...form.text('remotePath')} placeholder="/movies" />
+                    </Field>
+
+                    <Field
+                      label={t('screens.adminArea.downloadClientDialog.asValenceSeesIt')}
+                      error={form.text('localPath').error}
+                    >
+                      <Input {...form.text('localPath')} placeholder="/media/Films" />
+                    </Field>
+                  </div>
                 </div>
-              </FormField>
-            </HeadedSection>
-          )}
+              </Section>
+            )}
 
-          <p role="status" className="sr-only">
-            {verdict !== 'working'
-              ? ''
-              : version === null
-                ? t('screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking')
-                : t('screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion', { version })}
-          </p>
+            <p role="status" className="sr-only">
+              {verdict !== 'working'
+                ? ''
+                : version === null
+                  ? t('screens.adminArea.downloadClientDialog.itAnsweredAndIsWorking')
+                  : t('screens.adminArea.downloadClientDialog.itAnsweredAndIsVersion', { version })}
+            </p>
+          </div>
         </DialogContent>
 
         <DialogFooter
-          note={problem ?? form.problem}
-          dismiss={{ onChoose: onClose }}
+          note={problem ?? form.problem ?? undefined}
+          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
           confirm={{
             label: app === null ? t('common.connect') : t('common.save'),
-            isSubmit: true,
-            isLoading: form.isSubmitting,
-            isDisabled: isTrying,
+            submit: true,
+            loading: form.isSubmitting,
+            disabled: isTrying,
           }}
         >
           <TryItButton isTrying={isTrying} verdict={verdict} isDisabled={isWorking} onTry={tryIt} />
         </DialogFooter>
       </Form>
-    </DialogCompanion>
+    </Dialog>
   );
 };
 

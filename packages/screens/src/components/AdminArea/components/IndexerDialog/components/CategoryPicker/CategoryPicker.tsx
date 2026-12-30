@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { ChevronDown as ChevronDownIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { cn } from '@ValenceUI/cn';
-import { Icon } from '@ValenceUI/Icon';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { cn } from '@ValenceLabs/core/functions/cn';
+import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
 import { groupCategories } from './groupCategories';
 import type { CategoryPickerProps } from './CategoryPicker.types';
@@ -34,7 +34,7 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
 
   return (
     <div className="flex flex-col">
-      <SettingRow
+      <ListRow
         title={t('common.categories')}
         info={
           <SettingInfo
@@ -56,7 +56,7 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
             : t('common.count.selected', { count: chosen.length })}
           <Icon of={ChevronDownIcon} size={14} className={cn(TURNS, isOpen ? 'rotate-180' : '')} />
         </Button>
-      </SettingRow>
+      </ListRow>
 
       {isOpen ? (
         <ul className="valence-well my-3 flex flex-col divide-y divide-[var(--surface-line)] rounded-xl">
@@ -73,7 +73,7 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
                   <Checkbox
                     label={group.name}
                     checked={isWhole}
-                    isMixed={count > 0 && !isWhole}
+                    indeterminate={count > 0 && !isWhole}
                     onCheckedChange={() => {
                       choose(ids, !isWhole);
                     }}
@@ -82,7 +82,7 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
 
                   {hasMembers ? (
                     <>
-                      <span className="text-xs text-text-muted tabular-nums">
+                      <span className="text-xs text-muted tabular-nums">
                         {t('common.doneOfTotal', {
                           done: count.toString(),
                           total: ids.length.toString(),
@@ -90,11 +90,10 @@ const CategoryPicker = ({ categories, chosen, onChange }: CategoryPickerProps) =
                       </span>
                       <Button
                         variant="subtle"
-                        size="none"
-                        isIconOnly
-                        hasTooltip={false}
+                        size="xs"
+                        tooltip={false}
                         aria-expanded={isGroupOpen}
-                        label={
+                        aria-label={
                           isGroupOpen
                             ? t('screens.adminArea.mediaRequestsPanel.hideWhatTitleIsMadeOf', {
                                 title: group.name,

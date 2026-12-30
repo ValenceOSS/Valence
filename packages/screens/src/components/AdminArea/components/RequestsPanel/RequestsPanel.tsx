@@ -1,22 +1,22 @@
 import { translateMessage } from '@ValenceI18n/translateMessage';
 import { t } from '@ValenceI18n/t';
 import { docsFor } from '@ValenceCore/functions/docsFor';
+import { during } from '@ValenceLabs/core/components/Toast/during';
 import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
-import { notify } from '@ValenceUI/notify';
 import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
 import { RefreshCw as RefreshCwFilledIcon } from '@keyline-icons/react/fill';
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Badge } from '@ValenceUI/Badge';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Spinner } from '@ValenceUI/Spinner';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { List } from '@ValenceLabs/core/components/List/List';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
 import { checkRequestsNow } from '@ValenceClient/requests/fetchRequests';
 import { saidWhen } from '@ValenceClient/format/saidWhen';
 import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { PanelCard } from '@ValenceUI/PanelCard';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
 import { describeRequestsSolver } from './describeRequestsSolver';
 import { describeRequestsVpn } from './describeRequestsVpn';
 import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
@@ -37,28 +37,26 @@ const RequestsPanel = () => {
   const checkNow = () => {
     setIsChecking(true);
 
-    void notify
-      .during(
-        t('screens.adminArea.requestsPanel.checkingTheRequests'),
-        checkRequestsNow()
-          .then((fresh) => {
-            cache.setQueryData(requestsQueries.overview().queryKey, fresh);
+    void during(
+      t('screens.adminArea.requestsPanel.checkingTheRequests'),
+      checkRequestsNow()
+        .then((fresh) => {
+          cache.setQueryData(requestsQueries.overview().queryKey, fresh);
 
-            return true;
-          })
-          .catch(async () => {
-            await asked.refetch();
+          return true;
+        })
+        .catch(async () => {
+          await asked.refetch();
 
-            return false;
-          }),
-        (isChecked) =>
-          isChecked
-            ? { worked: t('screens.adminArea.requestsPanel.checkedTheRequests') }
-            : { failed: t('screens.adminArea.requestsPanel.theRequestsCouldNotBeChecked') },
-      )
-      .finally(() => {
-        setIsChecking(false);
-      });
+          return false;
+        }),
+      (isChecked) =>
+        isChecked
+          ? { worked: t('screens.adminArea.requestsPanel.checkedTheRequests') }
+          : { failed: t('screens.adminArea.requestsPanel.theRequestsCouldNotBeChecked') },
+    ).finally(() => {
+      setIsChecking(false);
+    });
   };
 
   useAdminCommand('checkRequests', () => {
@@ -71,9 +69,9 @@ const RequestsPanel = () => {
   const checkedWhen = overview === null ? null : saidWhen(overview.checkedAt ?? '');
 
   return (
-    <PanelCard
+    <Card
       title={t('common.requests')}
-      isFlush
+      padding="none"
       actions={
         <PanelCardAction icon={RefreshCwFilledIcon} isLoading={isChecking} onClick={checkNow}>
           {t('screens.adminArea.requestsPanel.checkNow')}
@@ -81,23 +79,25 @@ const RequestsPanel = () => {
       }
     >
       {asked.isError ? (
-        <CouldNotRead
-          said={t('screens.adminArea.requestsPanel.theRequestsServiceCouldNotBeRead')}
-          isTryingAgain={asked.isFetching}
+        <ErrorState
+          tryAgainLabel={t('common.tryAgain')}
+          size="compact"
+          title={t('screens.adminArea.requestsPanel.theRequestsServiceCouldNotBeRead')}
+          tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
           }}
         />
       ) : overview === null || vpn === null || solver === null ? (
         <Spinner
-          isCentered
+          center="area"
           label={t('screens.adminArea.requestsPanel.readingTheRequestsService')}
           size="sm"
         />
       ) : (
         <>
-          <SettingList isInset>
-            <SettingRow
+          <List inset>
+            <ListRow
               title={t('screens.adminArea.requestsPanel.requestsService')}
               description={
                 checkedWhen === null
@@ -123,18 +123,22 @@ const RequestsPanel = () => {
               {overview.checkedAt === null ? (
                 <Badge size="sm">{t('common.notChecked')}</Badge>
               ) : overview.isReachable ? (
-                <Badge size="sm" tone="success">
-                  {t('common.online')}
-                  {overview.status === null ? '' : ` · ${overview.status.version}`}
-                </Badge>
+                <span className="flex items-center gap-1.5">
+                  {overview.status === null ? null : (
+                    <Badge size="sm">{overview.status.version}</Badge>
+                  )}
+                  <Badge size="sm" tone="success">
+                    {t('common.online')}
+                  </Badge>
+                </span>
               ) : (
-                <Badge size="sm" tone="danger">
+                <Badge size="sm" tone="error">
                   {t('screens.adminArea.requestsPanel.unreachable')}
                 </Badge>
               )}
-            </SettingRow>
+            </ListRow>
 
-            <SettingRow
+            <ListRow
               title={t('screens.adminArea.requestsPanel.vPN')}
               description={vpn.detail.split('. ')[0]?.replace(/\.?$/, '.') ?? vpn.detail}
               {...(vpn.detail.includes('. ')
@@ -154,9 +158,9 @@ const RequestsPanel = () => {
               <Badge size="sm" tone={vpn.tone}>
                 {vpn.label}
               </Badge>
-            </SettingRow>
+            </ListRow>
 
-            <SettingRow
+            <ListRow
               title={t('screens.adminArea.requestsPanel.cloudflareSolver')}
               description={[SOLVER_DOES, solver.detail].filter((part) => part !== '').join(' ')}
             >
@@ -165,10 +169,10 @@ const RequestsPanel = () => {
               <Badge size="sm" tone={solver.tone}>
                 {solver.label}
               </Badge>
-            </SettingRow>
+            </ListRow>
 
             {overview.status === null ? null : (
-              <SettingRow
+              <ListRow
                 title={t('common.indexers')}
                 description={
                   overview.status.indexers.total === 0
@@ -215,12 +219,12 @@ const RequestsPanel = () => {
                     {t('common.working')}
                   </Badge>
                 )}
-              </SettingRow>
+              </ListRow>
             )}
-          </SettingList>
+          </List>
         </>
       )}
-    </PanelCard>
+    </Card>
   );
 };
 

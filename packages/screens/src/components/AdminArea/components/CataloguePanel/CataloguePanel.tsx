@@ -8,6 +8,8 @@ import { librariesByPlace } from '@ValenceClient/library/librariesByPlace';
 import { linkingQueries } from '@ValenceClient/query/linkingQueries';
 import {
   ArrowDownWideNarrow as ArrowDownWideNarrowIcon,
+  Film as FilmIcon,
+  MoreHorizontal as MoreHorizontalIcon,
   Search as SearchIcon,
 } from '@keyline-icons/react';
 import {
@@ -16,10 +18,8 @@ import {
   Search as SearchFilledIcon,
 } from '@keyline-icons/react/fill';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
 import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { LibraryPlaceSelect } from '@ValenceScreens/components/LibraryPlaceSelect/LibraryPlaceSelect';
 import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
 import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { requestsQueries } from '@ValenceClient/query/requestsQueries';
@@ -31,10 +31,12 @@ import { decideMediaRequests, searchMissing } from '@ValenceClient/requests/fetc
 import { catalogueTabsOf } from '@ValenceClient/requests/catalogueTabsOf';
 import { LIBRARY_KIND_OF_TAB } from '@ValenceClient/requests/LIBRARY_KIND_OF_TAB';
 import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { ToolbarChoice } from '@ValenceScreens/components/ToolbarChoice/ToolbarChoice';
+import { libraryLookOf } from '@ValenceScreens/components/AdminArea/libraryLookOf';
 import { GridSizeChooser } from '@ValenceScreens/components/GridSizeChooser/GridSizeChooser';
 import { FreshnessNote } from '@ValenceScreens/components/FreshnessNote/FreshnessNote';
 import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
+import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
 import { readGridSize, saveGridSize } from '@ValenceScreens/library/gridSizePreference';
 import { AskForMediaDialog } from '@ValenceScreens/components/AdminArea/components/AskForMediaDialog/AskForMediaDialog';
 import { RefuseRequestDialog } from '@ValenceScreens/components/AdminArea/components/RefuseRequestDialog/RefuseRequestDialog';
@@ -88,13 +90,6 @@ const SORTS: readonly { id: CatalogueSort; label: string }[] = [
   { id: 'title', label: t('common.title') },
 ];
 
-/**
- * What a menu in the Catalogue's toolbar shows on its face: its choice, and the chevron that says it
- * opens.
- *
- * @param text - The choice in force.
- * @returns The trigger's contents.
- */
 /**
  * Admin › Requests › Catalogue: every title the libraries hold and every title asked for, one kind
  * of library at a time, chosen beside the sort, as posters with a bar under each saying where it
@@ -294,6 +289,19 @@ const CataloguePanel = ({
   return (
     <Card
       title={t('common.catalogue')}
+      padding="none"
+      className="min-h-[calc(100dvh-5.5rem)] [&>.v-card-body]:flex [&>.v-card-body]:flex-col"
+      tabs={
+        <CatalogueTiles
+          counts={counts}
+          total={inTab.length}
+          value={status}
+          onChange={(next) => {
+            setStatus(next);
+            setChosen(new Set());
+          }}
+        />
+      }
       actions={
         <>
           <FreshnessNote {...freshnessOf([catalogue], isLookingAgain)} />
@@ -313,33 +321,46 @@ const CataloguePanel = ({
             }}
           />
 
-          <PanelCardAction
-            icon={SearchFilledIcon}
-            isLoading={isSearching}
-            onClick={() => {
-              setIsConfirmingSearch(true);
-            }}
+          <GroupedMenu
+            label={t('common.actions')}
+            icon={MoreHorizontalIcon}
+            variant="secondary"
+            size="xs"
+            align="end"
+            groups={[
+              {
+                items: [
+                  {
+                    id: 'add',
+                    label: t('screens.adminArea.cataloguePanel.addATitle'),
+                    icon: PlusFilledIcon,
+                    onChoose: () => {
+                      setIsAdding(true);
+                    },
+                  },
+                  {
+                    id: 'follow',
+                    label: t('screens.adminArea.cataloguePanel.followAll'),
+                    icon: EyeFilledIcon,
+                    onChoose: () => {
+                      setIsFollowingAll(true);
+                    },
+                  },
+                  {
+                    id: 'search',
+                    label: t('screens.adminArea.cataloguePanel.searchAllMissing'),
+                    icon: SearchFilledIcon,
+                    isDisabled: isSearching,
+                    onChoose: () => {
+                      setIsConfirmingSearch(true);
+                    },
+                  },
+                ],
+              },
+            ]}
           >
-            {t('screens.adminArea.cataloguePanel.searchAllMissing')}
-          </PanelCardAction>
-
-          <PanelCardAction
-            icon={EyeFilledIcon}
-            onClick={() => {
-              setIsFollowingAll(true);
-            }}
-          >
-            {t('screens.adminArea.cataloguePanel.followAll')}
-          </PanelCardAction>
-
-          <PanelCardAction
-            icon={PlusFilledIcon}
-            onClick={() => {
-              setIsAdding(true);
-            }}
-          >
-            {t('screens.adminArea.cataloguePanel.addATitle')}
-          </PanelCardAction>
+            {t('common.actions')}
+          </GroupedMenu>
         </>
       }
     >
@@ -380,208 +401,172 @@ const CataloguePanel = ({
         }}
       />
 
-      <div className="flex flex-col gap-4">
-        <div className="sticky top-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,0px))] z-20 -mx-4 -mt-4 flex flex-col gap-3 rounded-t-xl bg-[var(--card-face)] px-4 pb-3 pt-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-              <Input
-                size="sm"
-                icon={SearchIcon}
-                type="search"
-                aria-label={t('common.findATitle')}
-                value={query}
-                onValueChange={setQuery}
-                placeholder={PLACEHOLDERS[tab]}
-                className="min-w-56 flex-1"
-              />
-              {tabs.length < 2 ? null : (
-                <Select
-                  size="sm"
-                  aria-label={t('screens.adminArea.cataloguePanel.kindsOfLibrary')}
-                  className="w-44 flex-none"
-                  value={tab}
-                  onValueChange={(next) => {
-                    if (next !== null) {
-                      ((next) => {
-                        const found = tabs.find((one) => one === next);
+      <div className="sticky top-[calc(var(--valence-bar-over-page,0px)+var(--admin-chrome,0px))] z-20 flex flex-wrap items-center gap-2 border-b border-border bg-[var(--card-face)] px-2 py-1.5">
+        {tabs.length < 2 ? null : (
+          <ToolbarChoice
+            label={t('screens.adminArea.cataloguePanel.kindsOfLibrary')}
+            options={tabs.map((id) => {
+              const failed = new Set(
+                (catalogue.data ?? [])
+                  .filter((entry) => entry.tab === id && entry.requestId !== null)
+                  .map((entry) => entry.requestId)
+                  .filter((requestId) => failedRequests.has(requestId)),
+              ).size;
 
-                        if (found !== undefined) {
-                          setKind('all');
-                          setLibraryId(null);
-                          setChosen(new Set());
-                          onTab(found);
-                        }
-                      })(next);
-                    }
-                  }}
-                >
-                  {tabs
-                    .map((id) => {
-                      const failed = new Set(
-                        (catalogue.data ?? [])
-                          .filter((entry) => entry.tab === id && entry.requestId !== null)
-                          .map((entry) => entry.requestId)
-                          .filter((requestId) => failedRequests.has(requestId)),
-                      ).size;
+              return {
+                id,
+                label:
+                  failed === 0
+                    ? TAB_NAMES[id]
+                    : t('screens.adminArea.cataloguePanel.count.nameFailed', {
+                        name: TAB_NAMES[id],
+                        count: failed,
+                      }),
+                icon: libraryLookOf(LIBRARY_KIND_OF_TAB[id], null).icon,
+              };
+            })}
+            value={tab}
+            onValueChange={(next) => {
+              const found = tabs.find((one) => one === next);
 
-                      return {
-                        id,
-                        label:
-                          failed === 0
-                            ? TAB_NAMES[id]
-                            : t('screens.adminArea.cataloguePanel.count.nameFailed', {
-                                name: TAB_NAMES[id],
-                                count: failed,
-                              }),
-                      };
-                    })
-                    .map((option) => (
-                      <SelectItem key={option.id} value={option.id}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                </Select>
-              )}
-            </div>
+              if (found !== undefined) {
+                setKind('all');
+                setLibraryId(null);
+                setChosen(new Set());
+                onTab(found);
+              }
+            }}
+          />
+        )}
 
-            <span className="flex-1" />
-
-            {counts.toApprove === 0 ? null : isChoosing ? (
-              <span className="flex items-center gap-2">
-                <span className="text-sm text-muted">
-                  {t('common.count.selected', { count: chosenRequests.length })}
-                </span>
-
-                <Button
-                  variant="secondary"
-                  size="md"
-                  loading={isDeciding}
-                  disabled={chosenRequests.length === 0}
-                  onClick={() => {
-                    decide('approve');
-                  }}
-                >
-                  {t('common.approve')}
-                </Button>
-
-                <Button
-                  variant="ghost"
-                  size="md"
-                  disabled={isDeciding || chosenRequests.length === 0}
-                  onClick={() => {
-                    setIsDeclining(true);
-                  }}
-                >
-                  {t('common.refuse')}
-                </Button>
-
-                <Button
-                  variant="ghost"
-                  size="md"
-                  onClick={() => {
-                    setIsChoosing(false);
-                    setChosen(new Set());
-                  }}
-                >
-                  {t('common.done')}
-                </Button>
-              </span>
-            ) : (
-              <Button
-                variant="ghost"
-                size="md"
-                onClick={() => {
-                  setIsChoosing(true);
-                }}
-              >
-                {t('screens.adminArea.cataloguePanel.chooseSeveral')}
-              </Button>
-            )}
-
-            {tabLibraries.length < 2 ? null : (
-              <LibraryPlaceSelect
-                label={t('common.whichLibrary')}
-                places={librariesByPlace(tabLibraries, faces.data ?? []).map((one) => ({
-                  id: one.library.id,
-                  label: one.library.name,
-                  group: one.group,
-                }))}
-                value={library?.id ?? 'all'}
-                onValueChange={(next) => {
-                  setLibraryId(next === 'all' ? null : next);
-                  setChosen(new Set());
-                }}
-                everything={t('screens.adminArea.cataloguePanel.allLibraries')}
-              />
-            )}
-
-            {kinds === null ? null : (
-              <Select
-                size="sm"
-                aria-label={t('common.kind')}
-                className="w-44 flex-none"
-                value={kind}
-                onValueChange={(next) => {
-                  const found = kinds.find((one) => one.id === next);
-
-                  if (found !== undefined) {
-                    setKind(found.id);
-                  }
-                }}
-              >
-                {kinds.map((one) => (
-                  <SelectItem key={one.id} value={one.id}>
-                    {one.label}
-                  </SelectItem>
-                ))}
-              </Select>
-            )}
-
-            <Select
-              size="sm"
-              icon={ArrowDownWideNarrowIcon}
-              aria-label={t('screens.adminArea.cataloguePanel.sort')}
-              className="w-48 flex-none"
-              value={sort}
-              onValueChange={(next) => {
-                const found = SORTS.find((one) => one.id === next);
-
-                if (found !== undefined) {
-                  setSort(found.id);
-                }
-              }}
-            >
-              {SORTS.map((one) => (
-                <SelectItem key={one.id} value={one.id}>
-                  {one.label}
-                </SelectItem>
-              ))}
-            </Select>
-
-            <GridSizeChooser
-              value={size}
-              onValueChange={(next) => {
-                setSize(next);
-                saveGridSize(next);
-              }}
-            />
-          </div>
-
-          <CatalogueTiles
-            counts={counts}
-            total={inTab.length}
-            value={status}
-            onChange={(next) => {
-              setStatus(next);
+        {tabLibraries.length < 2 ? null : (
+          <ToolbarChoice
+            label={t('common.whichLibrary')}
+            options={[
+              { id: 'all', label: t('screens.adminArea.cataloguePanel.allLibraries') },
+              ...librariesByPlace(tabLibraries, faces.data ?? []).map((one) => ({
+                id: one.library.id,
+                label: one.library.name,
+                group: one.group,
+              })),
+            ]}
+            value={library?.id ?? 'all'}
+            onValueChange={(next) => {
+              setLibraryId(next === 'all' ? null : next);
               setChosen(new Set());
             }}
           />
-        </div>
+        )}
 
+        {kinds === null ? null : (
+          <ToolbarChoice
+            label={t('common.kind')}
+            options={kinds}
+            value={kind}
+            onValueChange={(next) => {
+              const found = kinds.find((one) => one.id === next);
+
+              if (found !== undefined) {
+                setKind(found.id);
+              }
+            }}
+          />
+        )}
+
+        <ToolbarChoice
+          label={t('screens.adminArea.cataloguePanel.sort')}
+          icon={ArrowDownWideNarrowIcon}
+          options={SORTS}
+          value={sort}
+          onValueChange={(next) => {
+            const found = SORTS.find((one) => one.id === next);
+
+            if (found !== undefined) {
+              setSort(found.id);
+            }
+          }}
+        />
+
+        <div className="ms-auto flex flex-wrap items-center gap-2">
+          {counts.toApprove === 0 ? null : isChoosing ? (
+            <span className="flex items-center gap-2">
+              <span className="text-sm text-muted">
+                {t('common.count.selected', { count: chosenRequests.length })}
+              </span>
+
+              <Button
+                variant="secondary"
+                size="sm"
+                loading={isDeciding}
+                disabled={chosenRequests.length === 0}
+                onClick={() => {
+                  decide('approve');
+                }}
+              >
+                {t('common.approve')}
+              </Button>
+
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={isDeciding || chosenRequests.length === 0}
+                onClick={() => {
+                  setIsDeclining(true);
+                }}
+              >
+                {t('common.refuse')}
+              </Button>
+
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setIsChoosing(false);
+                  setChosen(new Set());
+                }}
+              >
+                {t('common.done')}
+              </Button>
+            </span>
+          ) : (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setIsChoosing(true);
+              }}
+            >
+              {t('screens.adminArea.cataloguePanel.chooseSeveral')}
+            </Button>
+          )}
+
+          <Input
+            size="sm"
+            icon={SearchIcon}
+            type="search"
+            aria-label={t('common.findATitle')}
+            value={query}
+            onValueChange={setQuery}
+            placeholder={PLACEHOLDERS[tab]}
+            className="w-52"
+          />
+
+          <GridSizeChooser
+            value={size}
+            onValueChange={(next) => {
+              setSize(next);
+              saveGridSize(next);
+            }}
+          />
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col gap-4 p-4">
         {catalogue.isLoadingError ? (
           <ErrorState
             tryAgainLabel={t('common.tryAgain')}
-            size="compact"
+            size="section"
+            className="flex-1"
             title={t('screens.adminArea.cataloguePanel.theCatalogueCouldNotBeRead')}
             tryingAgain={catalogue.isFetching}
             onTryAgain={() => {
@@ -591,11 +576,16 @@ const CataloguePanel = ({
         ) : catalogue.isPending ? (
           <Spinner center="area" size="sm" label={t('screens.adminArea.cataloguePanel.reading')} />
         ) : shown.length === 0 ? (
-          <p className="py-16 text-center text-sm text-muted">
-            {inTab.length === 0
-              ? t('ui.dataTable.nothingHereYet')
-              : t('screens.adminArea.cataloguePanel.nothingMatches')}
-          </p>
+          <EmptyState
+            icon={inTab.length === 0 ? FilmIcon : SearchIcon}
+            size="section"
+            className="flex-1"
+            title={
+              inTab.length === 0
+                ? t('ui.dataTable.nothingHereYet')
+                : t('screens.adminArea.cataloguePanel.nothingMatches')
+            }
+          />
         ) : (
           <CatalogueGrid
             entries={shown}

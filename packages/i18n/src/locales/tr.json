@@ -6745,6 +6745,7 @@
   "screens.downloadsPanel.downloadQueueTable.chooseEveryDownload": "Her indirmeyi seç",
   "screens.downloadsPanel.downloadQueueTable.doneOfSize": "{size} içinden {done}",
   "screens.downloadsPanel.downloadQueueTable.fileIntoName": "{name} içine içe aktar",
+  "screens.downloadsPanel.downloadQueueTable.filterByState": "Filter by state",
   "screens.downloadsPanel.downloadQueueTable.filterByType": "Filter by type",
   "screens.downloadsPanel.downloadQueueTable.finishes": "Bitiş",
   "screens.downloadsPanel.downloadQueueTable.importNow": "Import now",

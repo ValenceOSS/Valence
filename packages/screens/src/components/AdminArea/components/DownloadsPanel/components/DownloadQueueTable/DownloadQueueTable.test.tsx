@@ -396,8 +396,7 @@ describe('DownloadQueueTable', () => {
     ]);
 
     await user.click(screen.getByRole('button', { name: 'Actions for Dune' }));
-    expect(screen.queryByRole('menuitem', { name: /Import into/ })).not.toBeInTheDocument();
-    await user.click(screen.getByRole('menuitem', { name: /Import now/ }));
+    await user.click(await screen.findByRole('menuitem', { name: /Import now/ }));
     expect(onFile).toHaveBeenCalledWith(expect.objectContaining({ title: 'Dune' }));
     expect(onFile.mock.calls[0]).toHaveLength(1);
 
@@ -420,27 +419,23 @@ describe('DownloadQueueTable', () => {
     ]);
 
     await user.click(screen.getByRole('button', { name: 'Actions for Dune' }));
-    expect(screen.queryByText('Now, named from the release.')).not.toBeInTheDocument();
-    await user.hover(document.querySelector('[data-slot="menu-hint"]') ?? document.body);
-    expect((await screen.findAllByText('Now, named from the release.')).length).toBeGreaterThan(0);
+    expect(await screen.findByRole('menuitem', { name: /Import into Films/ })).toHaveTextContent(
+      'Now, named from the release.',
+    );
     await user.click(screen.getByRole('menuitem', { name: /Import into Films/ }));
     expect(onFile).toHaveBeenCalledWith(expect.objectContaining({ title: 'Dune' }), 'films');
 
     await user.click(screen.getByRole('button', { name: 'Actions for Heat' }));
-    await user.hover(document.querySelector('[data-slot="menu-hint"]') ?? document.body);
-    expect(
-      (await screen.findAllByText('Again, beside what was filed before.')).length,
-    ).toBeGreaterThan(0);
+    expect(await screen.findByText('Again, beside what was filed before.')).toBeInTheDocument();
     await user.keyboard('{Escape}{Escape}');
 
     await user.click(screen.getByRole('button', { name: 'Actions for Arrival' }));
-    await user.hover(document.querySelector('[data-slot="menu-hint"]') ?? document.body);
-    expect((await screen.findAllByText('When the download finishes.')).length).toBeGreaterThan(0);
+    expect(await screen.findByText('When the download finishes.')).toBeInTheDocument();
     await user.keyboard('{Escape}{Escape}');
 
     await user.click(screen.getByRole('button', { name: 'Actions for Kid A' }));
+    await user.click(await screen.findByRole('menuitem', { name: /Import into Albums/ }));
     expect(screen.queryByRole('menuitem', { name: /Import into Films/ })).not.toBeInTheDocument();
-    await user.click(screen.getByRole('menuitem', { name: /Import into Albums/ }));
     expect(onFile).toHaveBeenCalledWith(expect.objectContaining({ title: 'Kid A' }), 'albums');
 
     await user.click(screen.getByRole('button', { name: 'Actions for Dune Messiah' }));

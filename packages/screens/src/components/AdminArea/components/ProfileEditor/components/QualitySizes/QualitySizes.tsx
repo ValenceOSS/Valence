@@ -1,5 +1,5 @@
-import { Button } from '@ValenceUI/Button';
-import { SettingRow } from '@ValenceUI/SettingRow';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
 import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
 import {
   RECOMMENDED_QUALITY_SIZES,
@@ -42,7 +42,7 @@ const QualitySizes = ({ label, detail, qualities, sizes, onChange }: QualitySize
 
   return (
     <div className="flex flex-col">
-      <SettingRow title={label} info={<SettingInfo name={label} detail={detail} />}>
+      <ListRow title={label} info={<SettingInfo name={label} detail={detail} />}>
         <Button
           variant="secondary"
           size="sm"
@@ -52,15 +52,15 @@ const QualitySizes = ({ label, detail, qualities, sizes, onChange }: QualitySize
         >
           {t('screens.profileEditor.qualitySizes.useTRaSHsRecommendedSizes')}
         </Button>
-      </SettingRow>
+      </ListRow>
 
       {shown.length === 0 ? (
-        <p className="pb-3 font-body text-sm text-text-muted">
+        <p className="pb-3 font-body text-sm text-muted">
           {t('screens.profileEditor.qualitySizes.allowAQualityToSetItsSize')}
         </p>
       ) : (
         <div className="valence-well mb-3 flex flex-col rounded-xl px-3.5 py-2">
-          <div className="grid grid-cols-[1fr_10rem_10rem] items-center gap-3 pb-1.5 text-xs text-text-muted">
+          <div className="grid grid-cols-[1fr_10rem_10rem] items-center gap-3 pb-1.5 text-xs text-muted">
             <span />
             <span>{t('screens.profileEditor.qualitySizes.smallest')}</span>
             <span>{t('screens.profileEditor.qualitySizes.largest')}</span>
@@ -102,7 +102,7 @@ const QualitySizes = ({ label, detail, qualities, sizes, onChange }: QualitySize
                   />
 
                   {isBackwards ? (
-                    <p role="alert" className="col-span-3 text-xs text-danger">
+                    <p role="alert" className="col-span-3 text-xs text-error">
                       {t('screens.profileEditor.readProfileForm.theLargestSizeHasToBe')}
                     </p>
                   ) : null}
