@@ -1,4 +1,4 @@
-import { compareVersions } from "@ValenceSDK/package/compareVersions";
+import { rcompare } from "semver";
 import { satisfiesApiRange } from "@ValenceServer/plugins/install/satisfiesApiRange";
 import type { CatalogueEntry } from "@ValenceSDK/package/CatalogueSchema";
 
@@ -13,7 +13,7 @@ import type { CatalogueEntry } from "@ValenceSDK/package/CatalogueSchema";
 const newestRunnable = (entry: CatalogueEntry, apiVersion: string): CatalogueEntry | null => {
   const chosen = [entry, ...entry.earlier]
     .filter((version) => satisfiesApiRange(version.apiVersion, apiVersion))
-    .toSorted((first, second) => compareVersions(second.version, first.version))[0];
+    .toSorted((first, second) => rcompare(first.version, second.version))[0];
 
   return chosen === undefined
     ? null

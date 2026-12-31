@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { newestRunnable } from "./newestRunnable";
+import { newestRunnable } from "@ValenceServer/plugins/catalogue/newestRunnable";
 import type { CatalogueEntry, CatalogueVersion } from "@ValenceSDK/package/CatalogueSchema";
 
 const aVersion = (version: string, apiVersion: string): CatalogueVersion => ({
@@ -41,6 +41,18 @@ describe("newestRunnable", () => {
     expect(chosen?.version).toBe("1.10.0");
     expect(chosen?.packageUrl).toBe("https://example.com/anime-tracker-1.10.0.vplugin");
     expect(chosen?.name).toBe("Anime Tracker");
+  });
+
+  it("puts a release above its prereleases, and orders prereleases part by part", () => {
+    const entry = anEntry(aVersion("1.3.0-beta.10", "^1.0"), [
+      aVersion("1.3.0-beta.2", "^1.0"),
+      aVersion("1.3.0", "^1.0"),
+    ]);
+
+    expect(newestRunnable(entry, "1.3.0")?.version).toBe("1.3.0");
+    expect(
+      newestRunnable(anEntry(aVersion("1.3.0-beta.2", "^1.0"), [entry]), "1.3.0")?.version,
+    ).toBe("1.3.0-beta.10");
   });
 
   it("finds nothing where no version runs here", () => {
