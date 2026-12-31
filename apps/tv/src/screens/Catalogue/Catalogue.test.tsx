@@ -14,7 +14,6 @@ import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 import { Catalogue } from "@ValenceTv/screens/Catalogue/Catalogue";
 import { layOutTheRoom } from "@ValenceTv/testing/layOutTheRoom";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import { letTheListSettle } from "@ValenceTv/testing/letTheListSettle";
 
 const LIBRARY = "00000000-0000-4000-8000-0000000000aa";
 
@@ -269,16 +268,13 @@ describe("Catalogue", () => {
 
   it("leaves out what has been watched while asked to, and says so when that is everything", async () => {
     const drawn = await drawCatalogue("films", [FIRST_IN, LAST_IN], {}, [FINISHED(LAST_IN.id)]);
-    await letTheListSettle();
 
     await userEvent.press(drawn.getByRole("button", { name: "Unwatched only" }));
-    await letTheListSettle();
 
     expect(posters(drawn, ["First In", "Last In"])).toEqual(["First In"]);
     expect(readBrowseArrangement("films").isHidingWatched).toBe(true);
 
     await userEvent.press(drawn.getByRole("button", { name: "Unwatched only" }));
-    await letTheListSettle();
 
     expect(posters(drawn, ["First In", "Last In"])).toEqual(["Last In", "First In"]);
   });

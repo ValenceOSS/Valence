@@ -15,7 +15,6 @@ import { Home } from "@ValenceTv/screens/Home/Home";
 import type { useFocusHints as mockUseFocusHints } from "@ValenceTv/components/Focusable/hooks/useFocusHints/useFocusHints";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
-import { letTheListSettle } from "@ValenceTv/testing/letTheListSettle";
 
 const mockAskedUpTo = jest.fn<void, [View | null | undefined]>();
 
@@ -300,11 +299,9 @@ describe("Home", () => {
           setTimeout(resolve, 0);
         });
       });
-      await letTheListSettle();
     };
 
     await drawHome({ cache });
-    await letTheListSettle();
 
     expect(putOnWatchNext).toHaveBeenCalledTimes(1);
 
@@ -314,7 +311,6 @@ describe("Home", () => {
     expect(putOnWatchNext).toHaveBeenCalledTimes(1);
 
     await movedTo(3900);
-    await letTheListSettle();
 
     expect(putOnWatchNext).toHaveBeenCalledTimes(2);
   });

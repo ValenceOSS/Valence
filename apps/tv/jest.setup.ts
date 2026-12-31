@@ -2,6 +2,7 @@ import { aFakeVideoPlayer as mockAFakeVideoPlayer } from "@ValenceTv/testing/aFa
 import { createElement as mockCreateElement } from "react";
 import { View as mockView } from "react-native";
 import type { ReactNode } from "react";
+import { drawListsAtOnce } from "@ValenceNative/testing/drawListsAtOnce";
 
 const mockPalette = {
   "color-surface": "#0d0d0d",
@@ -92,3 +93,5 @@ jest.mock("expo", () => ({
     ({ children, style }: { children?: ReactNode; style?: object }) =>
       mockCreateElement(mockView, { style }, children),
 }));
+
+drawListsAtOnce();
