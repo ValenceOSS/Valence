@@ -359,7 +359,7 @@ const App = () => {
             <div key={g.name}>
               <h3>{g.name}</h3>
               {g.items.map((c) => (
-                <Link look="bare" key={c.slug} href={`#/${c.slug}`} current={c.slug === slug}>
+                <Link look="bare" key={c.name} href={`#/${c.slug}`} current={c.slug === slug}>
                   {c.name}
                   {c.isNew ? (
                     <Badge tone="success" soft shine size="sm" icon={null}>
