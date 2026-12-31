@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { useVirtualizer, useWindowVirtualizer } from "@tanstack/react-virtual";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { columnsIn } from "./columnsIn";
+import { columnsIn } from "@ValenceLabs/core/components/VirtualGrid/columnsIn";
 import { scrollMarginIn } from "@ValenceLabs/core/functions/scrollMarginIn";
 import { scrollerAbove } from "@ValenceLabs/core/functions/scrollerAbove";
-import type { VirtualGridProps } from "./VirtualGrid.types";
+import type { VirtualGridProps } from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid.types";
 
 const OVERSCAN_ROWS = 6;
 
@@ -126,7 +126,9 @@ const VirtualGrid = ({
           >
             {Array.from({ length: columns }, (_, column) => row.index * columns + column)
               .filter((at) => at < count)
-              .map((at) => children(at))}
+              .map((at) => (
+                <Fragment key={at}>{children(at)}</Fragment>
+              ))}
           </div>
         ))}
       </div>

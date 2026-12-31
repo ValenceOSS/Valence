@@ -1,7 +1,7 @@
 import { useRef, type KeyboardEvent, type PointerEvent } from "react";
 import { monotoneArea } from "@ValenceLabs/graphs/components/Chart/monotoneArea";
 import type { ChosenSpan } from "@ValenceLabs/graphs/components/Chart/Chart.types";
-import type { SpanPickerProps } from "./SpanPicker.types";
+import type { SpanPickerProps } from "@ValenceLabs/graphs/components/SpanPicker/SpanPicker.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 
 const TICKS = 6;
@@ -86,7 +86,9 @@ const SpanPicker = ({
     change({ start: span.start + shift, end: span.end + shift });
   };
 
-  const ticks = Array.from({ length: TICKS }, (_, at) => Math.round((at / (TICKS - 1)) * last));
+  const ticks = [
+    ...new Set(Array.from({ length: TICKS }, (_, at) => Math.round((at / (TICKS - 1)) * last))),
+  ];
   const shape = monotoneArea(
     values.map((v, i) => ({
       x: (i / last) * WIDE,
