@@ -32,7 +32,7 @@ import { aFakeHeldFiles } from "@ValenceClient/testing/aFakeHeldFiles";
 import { rememberWatchedOffline, watchedOffline } from "@ValenceClient/offline/watchedOffline";
 import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
 import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWith";
-import { Watching } from "./Watching";
+import { Watching } from "@ValenceMobile/components/Watching/Watching";
 import { beginReadiedSession } from "@ValenceClient/playback/beginReadiedSession";
 import {
   forgetTheReadiedEpisode,
@@ -1650,7 +1650,7 @@ describe("Watching", () => {
 
     expect(onDone).toHaveBeenCalled();
     await waitFor(() => {
-      expect(drawn.queryByLabelText('Reading')).toBeNull();
+      expect(drawn.queryByLabelText("Reading")).toBeNull();
     });
   });
 

@@ -7,12 +7,12 @@ import { fetchJobHistoryIssues } from "@ValenceClient/admin/fetchAdmin";
 import { fetchJobRun } from "@ValenceClient/admin/fetchJobRun";
 import { fetchLogHistogram } from "@ValenceClient/admin/fetchLogHistogram";
 import { fetchLogs } from "@ValenceClient/admin/fetchLogs";
-import { JobTraceDialog } from "./JobTraceDialog";
+import { JobTraceDialog } from "@ValenceScreens/components/ObservabilityPage/components/JobTraceDialog/JobTraceDialog";
 import type * as FetchAdmin from "@ValenceClient/admin/fetchAdmin";
 import type { JobDefinition } from "@ValenceClient/admin/fetchAdmin";
 import type { JobRunRecord } from "@ValenceContracts/schemas/JobRun";
 import type { LogRecord } from "@ValenceContracts/schemas/Log";
-import type { JobTraceDialogProps } from "./JobTraceDialog.types";
+import type { JobTraceDialogProps } from "@ValenceScreens/components/ObservabilityPage/components/JobTraceDialog/JobTraceDialog.types";
 
 vi.mock("@ValenceClient/admin/fetchAdmin", async (importOriginal) => ({
   ...(await importOriginal<typeof FetchAdmin>()),

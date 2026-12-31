@@ -2,7 +2,7 @@ import { useState } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ReorderGrip } from "./ReorderGrip";
+import { ReorderGrip } from "@ValenceUI/ReorderGrip";
 
 /**
  * Draws a grip for each of two rows that really move, as a table's rows do when one is moved.

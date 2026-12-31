@@ -1,5 +1,5 @@
 import { Animated } from "react-native";
-import { layersStylesOf } from "./layersStylesOf";
+import { layersStylesOf } from "@ValenceNative/brand/layersStylesOf";
 
 /**
  * Three layers, each already in place.

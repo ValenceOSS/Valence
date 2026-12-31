@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { BookGrid } from "./BookGrid";
+import { BookGrid } from "@ValenceScreens/components/BookLibrary/components/BookGrid/BookGrid";
 import type { Book } from "@ValenceContracts/schemas/Book";
 
 const BOOK: Book = {

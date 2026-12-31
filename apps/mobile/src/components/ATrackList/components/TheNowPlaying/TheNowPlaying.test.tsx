@@ -7,7 +7,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
 import { NOW_PLAYING } from "@ValenceMobile/components/ATrackList/NOW_PLAYING";
-import { TheNowPlaying } from "./TheNowPlaying";
+import { TheNowPlaying } from "@ValenceMobile/components/ATrackList/components/TheNowPlaying/TheNowPlaying";
 
 /**
  * Says which song it is told is playing.

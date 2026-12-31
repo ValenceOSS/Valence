@@ -5,7 +5,7 @@ import { LOCKUP } from "@ValenceTv/theme/LOCKUP";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
 import { LoadingBar } from "@ValenceTv/components/LoadingBar/LoadingBar";
-import type { SplashProps } from "./Splash.types";
+import type { SplashProps } from "@ValenceTv/components/Splash/Splash.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

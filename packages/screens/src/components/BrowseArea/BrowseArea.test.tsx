@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { readEveryItem } from "@ValenceClient/library/readEveryItem";
-import { BrowseArea } from "./BrowseArea";
+import { BrowseArea } from "@ValenceScreens/components/BrowseArea/BrowseArea";
 import type * as ReadEveryItem from "@ValenceClient/library/readEveryItem";
 import type { LibraryFacets, MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { Book } from "@ValenceContracts/schemas/Book";

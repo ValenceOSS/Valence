@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { MediaTab } from "./MediaTab";
+import { MediaTab } from "@ValenceScreens/components/AdminArea/components/MediaTab/MediaTab";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 import type { MediaPanelProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel.types";

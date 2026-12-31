@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { saveChangelogSeen, readChangelogSeen } from "@ValenceScreens/admin/changelogSeen";
 import type { UpdateCheck } from "@ValenceContracts/schemas/UpdateCheck";
-import { WhatsNewInValence } from "./WhatsNewInValence";
+import { WhatsNewInValence } from "@ValenceScreens/components/AdminArea/components/WhatsNewInValence/WhatsNewInValence";
 
 const check = (overrides: Partial<UpdateCheck> = {}): UpdateCheck => ({
   current: "1.9.0",

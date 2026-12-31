@@ -8,7 +8,7 @@ import {
 import { askedOfEachLibrary } from "@ValenceClient/testing/askedOfEachLibrary";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import { TheResults } from "./TheResults";
+import { TheResults } from "@ValenceMobile/components/TheSearch/components/TheResults/TheResults";
 import type { ReactNode } from "react";
 
 jest.mock("@ValenceClient/library/fetchLibrary");

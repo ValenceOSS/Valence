@@ -1,12 +1,13 @@
-import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { ProfileEditor } from "./ProfileEditor";
+import { ProfileEditor } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/ProfileEditor";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 import type * as Profiles from "@ValenceClient/requests/fetchProfiles";
 import { aQualityProfile } from "@ValenceScreens/testing/aQualityProfile";
+import { letItSettle } from "@ValenceScreens/testing/letItSettle";
 
 const addProfile = vi.fn<typeof Profiles.addProfile>();
 const changeProfile = vi.fn<typeof Profiles.changeProfile>();
@@ -94,13 +95,6 @@ const open = (profile: QualityProfile | null = null, kind: string | null = "Film
   }
 
   return { ...handlers, ...shown };
-};
-
-/**
- * Lets the dialog finish swapping the kind chooser for the editor.
- */
-const letItSettle = async () => {
-  await act(async () => {});
 };
 
 /**

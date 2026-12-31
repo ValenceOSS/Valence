@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { DesktopShot } from "./DesktopShot";
+import { DesktopShot } from "@ValenceLanding/components/HomePage/components/DesktopShot/DesktopShot";
 
 describe("DesktopShot", () => {
   it("draws what is passed in inside the window instead", async () => {

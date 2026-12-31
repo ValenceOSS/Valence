@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { SubtitleCues } from "./SubtitleCues";
+import { SubtitleCues } from "@ValenceScreens/components/SubtitleCues/SubtitleCues";
 import { DEFAULT_CAPTION_STYLE } from "@ValenceClient/playback/captionStyle";
 import type { SubtitleCue, SubtitleSpan } from "@ValenceClient/playback/fetchSubtitleCues";
 import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";

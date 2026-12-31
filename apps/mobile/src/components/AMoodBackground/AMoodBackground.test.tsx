@@ -2,7 +2,7 @@ import { act, render, waitFor } from "@testing-library/react-native";
 import { Animated } from "react-native";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AMoodBackground } from "./AMoodBackground";
+import { AMoodBackground } from "@ValenceMobile/components/AMoodBackground/AMoodBackground";
 
 jest.mock("@ValenceNative/motion/usePrefersStillness", () => ({
   usePrefersStillness: jest.fn(() => false),

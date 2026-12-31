@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MUSIC_SOURCE_KINDS, MUSIC_SOURCES_DEFAULTS } from "@ValenceContracts/schemas/MusicSources";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { MusicSourcesList } from "./MusicSourcesList";
+import { MusicSourcesList } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/MusicSourcesList/MusicSourcesList";
 import type * as Sources from "@ValenceClient/requests/fetchMusicSources";
 
 const fetchMusicSources = vi.fn<typeof Sources.fetchMusicSources>();

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aCatalogueEntry } from "@ValenceClient/testing/aCatalogueEntry";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { CataloguePanel } from "./CataloguePanel";
+import { CataloguePanel } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/CataloguePanel";
 import type { CatalogueEntry } from "@ValenceContracts/schemas/AdminCatalogue";
 import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 import type * as Requests from "@ValenceClient/requests/fetchMediaRequests";

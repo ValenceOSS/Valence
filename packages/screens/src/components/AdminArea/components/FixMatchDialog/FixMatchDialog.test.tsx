@@ -3,7 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
-import { FixMatchDialog } from "./FixMatchDialog";
+import { FixMatchDialog } from "@ValenceScreens/components/AdminArea/components/FixMatchDialog/FixMatchDialog";
 import type { MatchPreview } from "@ValenceContracts/schemas/TitleEdit";
 
 const { search, correct, forget, previewOf, filesOf } = vi.hoisted(() => ({

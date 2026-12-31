@@ -36,8 +36,8 @@ if (typeof Document !== "undefined") {
   });
 }
 
-if (typeof window !== 'undefined') {
-  for (const move of ['scroll', 'scrollBy', 'scrollTo'] as const) {
+if (typeof window !== "undefined") {
+  for (const move of ["scroll", "scrollBy", "scrollTo"] as const) {
     Object.defineProperty(window, move, {
       configurable: true,
       writable: true,

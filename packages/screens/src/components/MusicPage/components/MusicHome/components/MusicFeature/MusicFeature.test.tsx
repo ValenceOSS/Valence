@@ -6,7 +6,7 @@ import { startQueue } from "@ValenceClient/music/playQueue";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { MusicFeature } from "./MusicFeature";
+import { MusicFeature } from "@ValenceScreens/components/MusicPage/components/MusicHome/components/MusicFeature/MusicFeature";
 import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
 
 const NEWEST: MusicAlbum = {

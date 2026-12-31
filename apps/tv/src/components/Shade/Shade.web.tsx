@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import type { ShadeProps } from "./Shade.types";
+import type { ShadeProps } from "@ValenceTv/components/Shade/Shade.types";
 
 /**
  * Darkens part of a picture so what is written over it stays readable, as one flat colour in a
@@ -13,7 +13,7 @@ import type { ShadeProps } from "./Shade.types";
  * @param style - Its size and place.
  */
 const Shade = ({ flat, style }: ShadeProps) => (
-  <View style={[style, { backgroundColor: flat, pointerEvents: 'none' }]} />
+  <View style={[style, { backgroundColor: flat, pointerEvents: "none" }]} />
 );
 
 Shade.displayName = "Shade";

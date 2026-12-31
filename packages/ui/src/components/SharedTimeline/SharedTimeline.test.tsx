@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { SharedTimeline } from "./SharedTimeline";
+import { SharedTimeline } from "@ValenceUI/SharedTimeline";
 
 const face = (initial: string) => <span>{initial}</span>;
 

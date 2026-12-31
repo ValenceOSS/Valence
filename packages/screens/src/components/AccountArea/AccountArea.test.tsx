@@ -1,16 +1,17 @@
-import { act, screen } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
-import { AccountArea } from "./AccountArea";
+import { AccountArea } from "@ValenceScreens/components/AccountArea/AccountArea";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
 import { fetchProfileList } from "@ValenceClient/profiles/fetchProfileList";
 import type { SessionUser } from "@ValenceContracts/schemas/Session";
-import type { PluginAccountPage } from "./AccountArea.types";
+import type { PluginAccountPage } from "@ValenceScreens/components/AccountArea/AccountArea.types";
 import type { IdentityRowsProps } from "@ValenceScreens/components/IdentityRows/IdentityRows.types";
 import type { LanguageRowProps } from "@ValenceScreens/components/LanguageRow/LanguageRow.types";
 import type { PluginSurfaceViewProps } from "@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView.types";
+import { letItSettle } from "@ValenceScreens/testing/letItSettle";
 
 vi.mock("@ValenceClient/profiles/fetchProfileList", () => ({ fetchProfileList: vi.fn() }));
 
@@ -159,13 +160,6 @@ const drawOn = (
     />,
   );
 
-/**
- * Lets what a page asked the server for on opening arrive.
- */
-const letItsReadsArrive = async () => {
-  await act(async () => {});
-};
-
 beforeEach(() => {
   fetchMock.mockReset();
   fetchMock.mockResolvedValue({ ok: true, json: () => Promise.resolve({}) });
@@ -237,7 +231,7 @@ describe("AccountArea", () => {
     isDemo.mockReturnValue(true);
 
     drawOn("security");
-    await letItsReadsArrive();
+    await letItSettle();
 
     expect(screen.queryByText("Two-factor authentication")).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "API keys", level: 3 })).toBeInTheDocument();
@@ -245,7 +239,7 @@ describe("AccountArea", () => {
 
   it("gives app passwords a card of their own only where a plugin takes them", async () => {
     const without = drawOn("security");
-    await letItsReadsArrive();
+    await letItSettle();
 
     expect(
       screen.queryByRole("heading", { name: "App passwords", level: 3 }),
@@ -254,7 +248,7 @@ describe("AccountArea", () => {
     without.unmount();
 
     drawOn("security", { appPlugins: [{ pluginId: "music", pluginName: "Music apps" }] });
-    await letItsReadsArrive();
+    await letItSettle();
 
     expect(screen.getByRole("heading", { name: "App passwords", level: 3 })).toBeInTheDocument();
   });

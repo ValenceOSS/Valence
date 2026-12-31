@@ -126,6 +126,21 @@ describe("createAuth", () => {
     expect(response.status).toBe(200);
   });
 
+  it("rejects a wrong password, and says so in its own log rather than the console", async () => {
+    const { auth, logged } = createMemoryAuth();
+    await auth.handler(post("/api/auth/sign-up/email", credentials));
+
+    const response = await auth.handler(
+      post("/api/auth/sign-in/email", {
+        email: credentials.email,
+        password: "wrong-password-here",
+      }),
+    );
+
+    expect(response.status).toBeGreaterThanOrEqual(400);
+    expect(logged).toContainEqual({ level: "warn", message: "Invalid password" });
+  });
+
   it("issues a session cookie on sign in", async () => {
     const { auth } = createMemoryAuth();
     await auth.handler(post("/api/auth/sign-up/email", credentials));

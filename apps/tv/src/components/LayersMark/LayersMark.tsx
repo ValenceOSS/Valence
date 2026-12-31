@@ -5,7 +5,7 @@ import { tokens } from "@ValenceTv/theme/tokens";
 import base from "@ValenceTv/assets/valence-layer-base.png";
 import middle from "@ValenceTv/assets/valence-layer-middle.png";
 import top from "@ValenceTv/assets/valence-layer-top.png";
-import type { LayersMarkProps } from "./LayersMark.types";
+import type { LayersMarkProps } from "@ValenceTv/components/LayersMark/LayersMark.types";
 
 const PICTURES = [base, middle, top] as const;
 

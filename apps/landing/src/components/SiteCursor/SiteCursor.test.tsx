@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { SiteCursor } from "./SiteCursor";
+import { SiteCursor } from "@ValenceLanding/components/SiteCursor/SiteCursor";
 
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 

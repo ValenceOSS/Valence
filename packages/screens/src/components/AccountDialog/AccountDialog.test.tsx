@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { act, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
@@ -8,10 +8,11 @@ import { somePluginContributions } from "@ValenceClient/testing/somePluginContri
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { chooseTheLayout } from "@ValenceClient/platform/chooseTheLayout";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
-import { AccountDialog } from "./AccountDialog";
+import { AccountDialog } from "@ValenceScreens/components/AccountDialog/AccountDialog";
 import type { AccountAreaProps } from "@ValenceScreens/components/AccountArea/AccountArea.types";
 import type { AccountHeadProps } from "@ValenceScreens/components/AccountDialog/components/AccountHead/AccountHead.types";
 import type * as Auth from "@ValenceClient/session/auth";
+import { letItSettle } from "@ValenceScreens/testing/letItSettle";
 
 vi.mock("@ValenceClient/platform/chooseTheLayout", () => ({ chooseTheLayout: vi.fn() }));
 
@@ -124,13 +125,6 @@ const Kept = ({ opensOn }: { opensOn: string }) => {
  * @returns The list.
  */
 const theList = () => screen.getByRole("navigation", { name: "What to change" });
-
-/**
- * Lets what the dialog reads on being drawn arrive.
- */
-const letItsReadsArrive = async () => {
-  await act(async () => {});
-};
 
 beforeEach(() => {
   fetchMock.mockReset();
@@ -306,7 +300,7 @@ describe("what each client and server offers", () => {
 
   it("listens for no plugin while one of Valence’s own pages is open", async () => {
     draw("security");
-    await letItsReadsArrive();
+    await letItSettle();
 
     expect(withdrawn.pluginId).toBeNull();
   });

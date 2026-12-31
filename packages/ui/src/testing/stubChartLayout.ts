@@ -1,9 +1,9 @@
-const CHART_CONTAINER = 'recharts-responsive-container';
+const CHART_CONTAINER = "recharts-responsive-container";
 
 const CHART_BOX = { width: 480, height: 240 };
 
-if (typeof HTMLElement !== 'undefined') {
-  Object.defineProperty(HTMLElement.prototype, 'getBoundingClientRect', {
+if (typeof HTMLElement !== "undefined") {
+  Object.defineProperty(HTMLElement.prototype, "getBoundingClientRect", {
     configurable: true,
     writable: true,
     value(this: HTMLElement): DOMRect {

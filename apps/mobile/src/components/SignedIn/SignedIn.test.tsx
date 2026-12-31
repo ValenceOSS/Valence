@@ -30,7 +30,7 @@ import {
 } from "@ValenceContracts/schemas/Library";
 import { scanACode } from "@ValenceMobile/platform/scanACode";
 import { useNotificationTaps } from "@ValenceMobile/push/useNotificationTaps";
-import { SignedIn } from "./SignedIn";
+import { SignedIn } from "@ValenceMobile/components/SignedIn/SignedIn";
 import type { ReactNode } from "react";
 import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
 import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";

@@ -1,7 +1,7 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render } from '@testing-library/react-native';
-import { letTheCacheSettle } from '@ValenceTv/testing/letTheCacheSettle';
-import type { ReactElement, ReactNode } from 'react';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render } from "@testing-library/react-native";
+import { letTheCacheSettle } from "@ValenceTv/testing/letTheCacheSettle";
+import type { ReactElement, ReactNode } from "react";
 
 /**
  * Draws what is tested in a cache of its own, made fresh for it, and waits until everything it
@@ -21,7 +21,7 @@ const drawInACache = async (tested: ReactElement) => {
     <QueryClientProvider client={cache}>{children}</QueryClientProvider>
   );
 
-  Scope.displayName = 'Scope';
+  Scope.displayName = "Scope";
 
   const drawn = await render(tested, { wrapper: Scope });
 

@@ -5,7 +5,7 @@ import { Text } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { z } from "zod";
 import { IS_ON_TOP } from "@ValenceMobile/components/APageStack/IS_ON_TOP";
-import { APageStack } from "./APageStack";
+import { APageStack } from "@ValenceMobile/components/APageStack/APageStack";
 
 type ATouch = { absoluteX: number; absoluteY: number };
 

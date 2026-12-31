@@ -3,9 +3,9 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_CAPTION_STYLE } from "@ValenceClient/playback/captionStyle";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { PlayerControls } from "./PlayerControls";
-import { SKIP_SECONDS } from "./PlayerControls.types";
-import type { PlayerControlsProps } from "./PlayerControls.types";
+import { PlayerControls } from "@ValenceScreens/components/VideoPlayer/components/PlayerControls/PlayerControls";
+import { SKIP_SECONDS } from "@ValenceScreens/components/VideoPlayer/components/PlayerControls/PlayerControls.types";
+import type { PlayerControlsProps } from "@ValenceScreens/components/VideoPlayer/components/PlayerControls/PlayerControls.types";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const anEpisode = (id: string, episodeNumber: number, title: string): MediaSummary => ({

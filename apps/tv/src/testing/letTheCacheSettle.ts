@@ -1,6 +1,6 @@
-import { notifyManager } from '@tanstack/react-query';
-import { act, waitFor } from '@testing-library/react-native';
-import type { QueryClient } from '@tanstack/react-query';
+import { notifyManager } from "@tanstack/react-query";
+import { act, waitFor } from "@testing-library/react-native";
+import type { QueryClient } from "@tanstack/react-query";
 
 /**
  * Waits until nothing in a cache is still being asked of the server, and every screen reading it

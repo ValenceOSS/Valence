@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setLog } from "mupdf";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { openPortableDocument } from "./openPortableDocument";
+import { openPortableDocument } from "@ValenceServer/books/openPortableDocument";
 
 const OBJECTS = [
   "1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj",

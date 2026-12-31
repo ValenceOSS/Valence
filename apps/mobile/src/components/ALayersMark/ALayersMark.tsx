@@ -6,7 +6,7 @@ import { useLayersStacking } from "@ValenceNative/motion/useLayersStacking";
 import base from "@ValenceMobile/assets/valence-layer-base.png";
 import middle from "@ValenceMobile/assets/valence-layer-middle.png";
 import top from "@ValenceMobile/assets/valence-layer-top.png";
-import type { ALayersMarkProps } from "./ALayersMark.types";
+import type { ALayersMarkProps } from "@ValenceMobile/components/ALayersMark/ALayersMark.types";
 
 const PICTURES = [base, middle, top] as const;
 

@@ -16,6 +16,19 @@
         "./packages/ui/src/components/PictureCanvas/PictureCanvas.types.ts"
       ],
       "@ValenceUI/Orb.types": ["./packages/ui/src/components/Orb/Orb.types.ts"],
+      "@ValenceUI/ReorderGrip": [
+        "./packages/ui/src/components/DataTable/components/ReorderGrip/ReorderGrip.tsx"
+      ],
+      "@ValenceUI/HeightGrip": [
+        "./packages/ui/src/components/RichTextField/components/HeightGrip/HeightGrip.tsx"
+      ],
+      "@ValenceUI/SpanStrip": [
+        "./packages/ui/src/components/SpanPicker/components/SpanStrip/SpanStrip.tsx"
+      ],
+      "@ValenceUI/stubCanvas": ["./packages/ui/src/testing/stubCanvas.ts"],
+      "@ValenceUI/stubChartLayout": ["./packages/ui/src/testing/stubChartLayout.ts"],
+      "@ValenceUI/stubLayout": ["./packages/ui/src/testing/stubLayout.ts"],
+      "@ValenceUI/tidyAfterATest": ["./packages/ui/src/testing/tidyAfterATest.ts"],
       "@ValenceClient/*": ["./packages/client/src/*"],
       "@ValenceNative/*": ["./packages/native/src/*"],
       "@ValenceContracts/*": ["./packages/contracts/src/*"],

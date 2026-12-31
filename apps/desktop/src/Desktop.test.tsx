@@ -28,7 +28,7 @@ vi.mock("@tanstack/react-router", () => ({
   RouterProvider: () => <div data-testid="the-application" />,
 }));
 
-const { Desktop } = await import("./Desktop");
+const { Desktop } = await import("@ValenceDesktop/Desktop");
 
 const THE_ADDRESS = "valence.server.address";
 

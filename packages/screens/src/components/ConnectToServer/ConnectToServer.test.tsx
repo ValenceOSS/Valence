@@ -3,7 +3,7 @@ import type { ReactElement } from "react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { rememberServerName } from "@ValenceClient/session/rememberServerName";
-import { ConnectToServer } from "./ConnectToServer";
+import { ConnectToServer } from "@ValenceScreens/components/ConnectToServer/ConnectToServer";
 
 vi.mock("@ValenceClient/session/readServerBrand", () => ({
   readServerBrand: () => Promise.resolve(null),

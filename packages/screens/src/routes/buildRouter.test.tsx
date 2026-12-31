@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { buildRouter } from "./buildRouter";
+import { buildRouter } from "@ValenceScreens/routes/buildRouter";
 import { readSearch } from "@ValenceClient/navigation/readSearch";
 import type { PlaceSearch } from "@ValenceClient/navigation/readSearch";
 

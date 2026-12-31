@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SpanPicker } from "./SpanPicker";
+import { SpanPicker } from "@ValenceUI/SpanPicker";
 
 const VALUES = Array.from({ length: 101 }, (_, at) => at % 50);
 
