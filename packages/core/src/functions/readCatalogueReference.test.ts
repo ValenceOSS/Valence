@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readCatalogueReference } from "./readCatalogueReference";
+import { readCatalogueReference } from "@ValenceCore/functions/readCatalogueReference";
 
 describe("readCatalogueReference", () => {
   it("reads a series from the address somebody copied", () => {

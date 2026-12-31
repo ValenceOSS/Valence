@@ -3,7 +3,7 @@ import { t } from "@ValenceI18n/t";
 import type { RequestsSolver, RequestsVpn } from "@ValenceContracts/schemas/Requests";
 import { describe, expect, it } from "vitest";
 import { NO_WORK, SOLVER_NOT_USED } from "@ValenceContracts/schemas/Requests";
-import { collectConcerns } from "./collectConcerns";
+import { collectConcerns } from "@ValenceScreens/components/AdminArea/collectConcerns";
 import type { JobRunPage } from "@ValenceContracts/schemas/JobRun";
 import type { ActiveSession, AdminOverview, Job, Monitor } from "@ValenceClient/admin/fetchAdmin";
 import type { PlaybackPlan, Reason } from "@ValenceContracts/schemas/PlaybackPlan";

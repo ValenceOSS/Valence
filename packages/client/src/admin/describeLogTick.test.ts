@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { describeLogSpan, describeLogTick } from "./describeLogTick";
-import { describeLogDay, describeLogTime } from "./describeLogTime";
+import { describeLogSpan, describeLogTick } from "@ValenceClient/admin/describeLogTick";
+import { describeLogDay, describeLogTime } from "@ValenceClient/admin/describeLogTime";
 
 const AT = new Date(2026, 8, 21, 14, 3, 9).getTime();
 

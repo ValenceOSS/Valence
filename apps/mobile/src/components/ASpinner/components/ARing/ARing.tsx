@@ -5,7 +5,7 @@ import { glowOverATurn } from "@ValenceMobile/components/ASpinner/components/ARi
 import { segmentsLitAt } from "@ValenceCore/functions/segmentsLitAt";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
-import type { ARingProps } from "./ARing.types";
+import type { ARingProps } from "@ValenceMobile/components/ASpinner/components/ARing/ARing.types";
 import { t } from "@ValenceI18n/t";
 
 const SEGMENTS = 8;

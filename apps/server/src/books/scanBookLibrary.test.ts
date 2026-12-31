@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { zipSync } from "fflate";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { openAudiobook } from "./openAudiobook";
-import { bookPathFor, scanBookLibrary } from "./scanBookLibrary";
+import { openAudiobook } from "@ValenceServer/books/openAudiobook";
+import { bookPathFor, scanBookLibrary } from "@ValenceServer/books/scanBookLibrary";
 import type {
   ArrivedBook,
   BookRow,
@@ -12,9 +12,9 @@ import type {
   ChapterRow,
   ScannedFile,
   StoredChapter,
-} from "./scanBookLibrary";
+} from "@ValenceServer/books/scanBookLibrary";
 
-vi.mock("./openAudiobook", () => ({ openAudiobook: vi.fn() }));
+vi.mock("@ValenceServer/books/openAudiobook", () => ({ openAudiobook: vi.fn() }));
 
 const aTrack = (durationSeconds: number, track: number | null, title: string | null = null) => ({
   layout: "audio" as const,

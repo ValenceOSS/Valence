@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isNearTitle } from "./isNearTitle";
+import { isNearTitle } from "@ValenceRequests/mediaRequests/isNearTitle";
 
 describe("isNearTitle", () => {
   it("takes a title with a country or a year added", () => {

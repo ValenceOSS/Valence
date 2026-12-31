@@ -4,7 +4,7 @@ import { forgetTheMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
 import { forgetThePreviewPlayer } from "@ValenceClient/music/thePreviewPlayer";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { APreviewButton } from "./APreviewButton";
+import { APreviewButton } from "@ValenceMobile/components/APreviewButton/APreviewButton";
 import type { PreviewAudio } from "@ValenceClient/music/PreviewAudio";
 
 const anAudio = (): PreviewAudio => ({

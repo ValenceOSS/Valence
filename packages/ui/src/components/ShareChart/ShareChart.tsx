@@ -1,6 +1,6 @@
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
 import { ScrollFade } from "@ValenceUI/ScrollFade";
-import type { ShareChartProps } from "./ShareChart.types";
+import type { ShareChartProps } from "@ValenceUI/ShareChart.types";
 
 const SLICE_COLOURS = [
   "var(--color-accent)",

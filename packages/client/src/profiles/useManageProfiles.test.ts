@@ -5,7 +5,7 @@ import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
 import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useManageProfiles } from "./useManageProfiles";
+import { useManageProfiles } from "@ValenceClient/profiles/useManageProfiles";
 
 vi.mock("@ValenceClient/profiles/changeProfiles", () => ({ changeProfiles: vi.fn() }));
 

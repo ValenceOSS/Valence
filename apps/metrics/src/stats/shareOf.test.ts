@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shareOf } from "./shareOf";
+import { shareOf } from "@ValenceMetrics/stats/shareOf";
 
 const labelOf = (id: string) => id.toUpperCase();
 

@@ -4,8 +4,8 @@ import type { AnimatedRef } from "react-native-reanimated";
 import { faceTag } from "@ValenceMobile/carrying/faceTag";
 import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
 import { whereIs } from "@ValenceMobile/carrying/whereIs";
-import { makeTheCarried } from "./makeTheCarried";
-import type { ACarriedPlace, TheCarried } from "./makeTheCarried.types";
+import { makeTheCarried } from "@ValenceMobile/carrying/makeTheCarried";
+import type { ACarriedPlace, TheCarried } from "@ValenceMobile/carrying/makeTheCarried.types";
 
 jest.mock("@ValenceMobile/carrying/whereIs", () => ({
   whereIs: jest.fn(() => ({ x: 20, y: 100, width: 80, height: 80 })),

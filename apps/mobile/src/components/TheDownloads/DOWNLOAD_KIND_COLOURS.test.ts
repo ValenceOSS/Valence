@@ -1,5 +1,5 @@
-import { DOWNLOAD_KINDS } from "./DOWNLOAD_KINDS";
-import { DOWNLOAD_KIND_COLOURS } from "./DOWNLOAD_KIND_COLOURS";
+import { DOWNLOAD_KINDS } from "@ValenceMobile/components/TheDownloads/DOWNLOAD_KINDS";
+import { DOWNLOAD_KIND_COLOURS } from "@ValenceMobile/components/TheDownloads/DOWNLOAD_KIND_COLOURS";
 
 describe("DOWNLOAD_KIND_COLOURS", () => {
   it("gives every kind of download a colour of its own in light and in dark", () => {

@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 import { z } from "zod";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { ABookCover } from "./ABookCover";
+import { ABookCover } from "@ValenceMobile/components/ABookCover/ABookCover";
 
 const COVER = "http://one.local/cover.jpg";
 

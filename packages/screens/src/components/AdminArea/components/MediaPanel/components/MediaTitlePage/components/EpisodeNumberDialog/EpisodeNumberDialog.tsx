@@ -11,7 +11,7 @@ import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { pinEpisode } from "@ValenceClient/admin/pinEpisode";
 import type { EpisodePinRequest } from "@ValenceContracts/schemas/EpisodeOrder";
-import type { EpisodeNumberDialogProps } from "./EpisodeNumberDialog.types";
+import type { EpisodeNumberDialogProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/EpisodeNumberDialog/EpisodeNumberDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

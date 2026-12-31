@@ -1,7 +1,7 @@
 import { toMessage } from "@ValenceI18n/toMessage";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { describeRequestState } from "./describeRequestState";
+import { describeRequestState } from "@ValenceRequests/mediaRequests/describeRequestState";
 import type { RequestItemState } from "@ValenceContracts/schemas/MediaRequest";
 
 const APPROVED = { approval: "approved" as const, problem: null, problemCode: null };

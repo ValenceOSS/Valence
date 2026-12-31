@@ -1,4 +1,4 @@
-import { besideTheTabs } from "./besideTheTabs";
+import { besideTheTabs } from "@ValenceMobile/components/TheTabs/besideTheTabs";
 
 describe("besideTheTabs", () => {
   it("finds no room beside the tabs on a tablet held upright", () => {

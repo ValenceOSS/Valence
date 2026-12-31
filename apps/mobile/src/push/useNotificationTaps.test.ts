@@ -5,7 +5,7 @@ import {
   getLastNotificationResponse,
 } from "expo-notifications";
 import type { NotificationResponse } from "expo-notifications";
-import { useNotificationTaps } from "./useNotificationTaps";
+import { useNotificationTaps } from "@ValenceMobile/push/useNotificationTaps";
 
 /**
  * A notification somebody tapped, as the phone describes it.

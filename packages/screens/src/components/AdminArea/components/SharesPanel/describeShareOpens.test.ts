@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeShareOpens } from "./describeShareOpens";
+import { describeShareOpens } from "@ValenceScreens/components/AdminArea/components/SharesPanel/describeShareOpens";
 import { anAdminShare } from "@ValenceScreens/testing/anAdminShare";
 
 describe("describeShareOpens", () => {

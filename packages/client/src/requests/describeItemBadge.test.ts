@@ -1,7 +1,7 @@
 import { toMessage } from "@ValenceI18n/toMessage";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { describeItemBadge } from "./describeItemBadge";
+import { describeItemBadge } from "@ValenceClient/requests/describeItemBadge";
 import type { RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 const item = (overrides: Partial<RequestItem> = {}): RequestItem => ({

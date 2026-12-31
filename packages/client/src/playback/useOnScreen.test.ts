@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aPersonOnScreen } from "@ValenceClient/testing/aPersonOnScreen";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useOnScreen } from "./useOnScreen";
+import { useOnScreen } from "@ValenceClient/playback/useOnScreen";
 import type { OnScreen } from "@ValenceContracts/schemas/OnScreen";
 
 const fetchOnScreen = vi.hoisted(() => vi.fn<() => Promise<OnScreen>>());

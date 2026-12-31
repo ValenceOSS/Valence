@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readCappedBody } from "./readCappedBody";
+import { readCappedBody } from "@ValenceMetrics/reports/readCappedBody";
 
 const posting = (body: BodyInit | null, headers: Record<string, string> = {}) =>
   new Request("http://metrics.test/api/v1/reports", { method: "POST", body, headers });

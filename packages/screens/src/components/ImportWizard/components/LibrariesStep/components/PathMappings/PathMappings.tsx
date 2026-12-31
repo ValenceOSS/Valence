@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Plus as PlusIcon, Bin as BinIcon } from "@keyline-icons/react";
-import { Button } from "@ValenceUI/Button";
-import { Icon } from "@ValenceUI/Icon";
-import { TextField } from "@ValenceUI/TextField";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
 import type { PathMapping } from "@ValenceContracts/schemas/MediaImport";
 import { t } from "@ValenceI18n/t";
-import type { PathMappingsProps } from "./PathMappings.types";
+import type { PathMappingsProps } from "@ValenceScreens/components/ImportWizard/components/LibrariesStep/components/PathMappings/PathMappings.types";
 
 /**
  * Where the old server's folders are as Valence sees them, typed as pairs: a folder as the old
@@ -30,7 +30,7 @@ const PathMappings = ({ sourceName, mappings, isSaving, onSave }: PathMappingsPr
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-text-muted">
+      <p className="text-sm text-muted">
         {t("screens.importWizard.pathMappings.sourceAndValenceMaySeeTheSameFiles", {
           source: sourceName,
         })}
@@ -38,54 +38,56 @@ const PathMappings = ({ sourceName, mappings, isSaving, onSave }: PathMappingsPr
 
       {rows.map((row, index) => (
         <div key={index} className="flex flex-wrap items-end gap-2">
-          <TextField
+          <Field
             className="min-w-48 flex-1"
             label={t("screens.importWizard.pathMappings.onSource", { source: sourceName })}
-            value={row.from}
-            placeholder={t("screens.importWizard.pathMappings.sourceFolderExample")}
-            onValueChange={(from) => {
-              change(index, { from });
-            }}
-          />
+          >
+            <Input
+              value={row.from}
+              placeholder={t("screens.importWizard.pathMappings.sourceFolderExample")}
+              onValueChange={(from) => {
+                change(index, { from });
+              }}
+            />
+          </Field>
 
-          <TextField
+          <Field
             className="min-w-48 flex-1"
             label={t("screens.importWizard.pathMappings.inValence")}
-            value={row.to}
-            placeholder={t("screens.importWizard.pathMappings.valenceFolderExample")}
-            onValueChange={(to) => {
-              change(index, { to });
-            }}
-          />
+          >
+            <Input
+              value={row.to}
+              placeholder={t("screens.importWizard.pathMappings.valenceFolderExample")}
+              onValueChange={(to) => {
+                change(index, { to });
+              }}
+            />
+          </Field>
 
           <Button
-            variant="ghost"
-            size="sm"
-            isIconOnly
+            icon={BinIcon}
             label={t("screens.importWizard.pathMappings.removeThisPair")}
             onClick={() => {
               setRows((held) => held.filter((_, at) => at !== index));
             }}
-          >
-            <Icon of={BinIcon} size={16} />
-          </Button>
+          />
         </div>
       ))}
 
       <div className="flex flex-wrap gap-2">
         <Button
           variant="secondary"
+          icon={PlusIcon}
           onClick={() => {
             setRows((held) => [...held, { from: "", to: "" }]);
           }}
         >
-          <Icon of={PlusIcon} size={16} />
           {t("screens.importWizard.pathMappings.addAFolder")}
         </Button>
 
         <Button
           variant="secondary"
-          isLoading={isSaving}
+          loading={isSaving}
           onClick={() => {
             onSave(rows.filter((row) => row.from.trim() !== "" && row.to.trim() !== ""));
           }}

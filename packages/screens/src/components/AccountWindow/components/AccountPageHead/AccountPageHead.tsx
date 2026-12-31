@@ -1,7 +1,7 @@
 import { ArrowLeft as ArrowLeftIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { t } from "@ValenceI18n/t";
-import type { AccountPageHeadProps } from "./AccountPageHead.types";
+import type { AccountPageHeadProps } from "@ValenceScreens/components/AccountWindow/components/AccountPageHead/AccountPageHead.types";
 
 /**
  * The head of an account page, as the phone heads its own: the page's name large, with a quieter

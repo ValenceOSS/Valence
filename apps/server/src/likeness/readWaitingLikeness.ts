@@ -1,8 +1,11 @@
 import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
 import type { Watched } from "@ValenceServer/sources/createTroubleWatch";
 import type { SourceTrouble } from "@ValenceServer/sources/SourceTrouble";
-import type { CatalogueTitle, LikenessStore } from "./createDatabaseLikenessStore";
-import type { Likeness } from "./Likeness";
+import type {
+  CatalogueTitle,
+  LikenessStore,
+} from "@ValenceServer/likeness/createDatabaseLikenessStore";
+import type { Likeness } from "@ValenceServer/likeness/Likeness";
 
 type LikenessReading = {
   store: Pick<LikenessStore, "waiting" | "keep" | "forgetUnheld">;

@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { tonedPicture } from "./tonedPicture";
+import { tonedPicture } from "@ValenceServer/pictures/tonedPicture";
 
 const PLAIN = { saturate: 1, hueRotate: 0, contrast: 1, brightness: 1, layer: null };
 

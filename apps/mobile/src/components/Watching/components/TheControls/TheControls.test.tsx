@@ -1,7 +1,7 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { Animated } from "react-native";
-import { TheControls } from "./TheControls";
-import type { TheControlsProps } from "./TheControls.types";
+import { TheControls } from "@ValenceMobile/components/Watching/components/TheControls/TheControls";
+import type { TheControlsProps } from "@ValenceMobile/components/Watching/components/TheControls/TheControls.types";
 
 const theControls = (overrides: Partial<TheControlsProps> = {}) => (
   <TheControls

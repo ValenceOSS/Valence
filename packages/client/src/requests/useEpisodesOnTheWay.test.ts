@@ -2,7 +2,7 @@ import { waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { aCatalogueTitleDetail } from "@ValenceClient/testing/aCatalogueTitleDetail";
-import { useEpisodesOnTheWay } from "./useEpisodesOnTheWay";
+import { useEpisodesOnTheWay } from "@ValenceClient/requests/useEpisodesOnTheWay";
 
 const fetchAskable = vi.hoisted(() => vi.fn());
 

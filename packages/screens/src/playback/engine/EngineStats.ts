@@ -1,4 +1,4 @@
-import type { HdrSignal } from "./HdrSignal";
+import type { HdrSignal } from "@ValenceScreens/playback/engine/HdrSignal";
 
 type EngineStats = {
   route: "webgpu" | "remux";

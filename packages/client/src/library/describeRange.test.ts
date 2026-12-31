@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeRange } from "./describeRange";
+import { describeRange } from "@ValenceClient/library/describeRange";
 
 describe("describeRange", () => {
   it("names a high dynamic range as it is sold", () => {

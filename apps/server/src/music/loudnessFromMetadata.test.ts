@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { IAudioMetadata } from "music-metadata";
-import { loudnessFromMetadata } from "./loudnessFromMetadata";
+import { loudnessFromMetadata } from "@ValenceServer/music/loudnessFromMetadata";
 
 const metadata = (
   common: Partial<IAudioMetadata["common"]> = {},

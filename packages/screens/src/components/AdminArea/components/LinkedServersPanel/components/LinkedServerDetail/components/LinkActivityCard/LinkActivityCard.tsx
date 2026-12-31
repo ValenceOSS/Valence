@@ -3,8 +3,8 @@ import { CouldNotRead } from "@ValenceUI/CouldNotRead";
 import { Spinner } from "@ValenceUI/Spinner";
 import { PanelCard } from "@ValenceUI/PanelCard";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
-import { ActivityList } from "./components/ActivityList/ActivityList";
-import type { LinkActivityCardProps } from "./LinkActivityCard.types";
+import { ActivityList } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/LinkActivityCard/components/ActivityList/ActivityList";
+import type { LinkActivityCardProps } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/LinkActivityCard/LinkActivityCard.types";
 import { t } from "@ValenceI18n/t";
 
 /**

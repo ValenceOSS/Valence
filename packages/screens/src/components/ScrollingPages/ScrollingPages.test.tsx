@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ScrollingPages } from "./ScrollingPages";
+import { ScrollingPages } from "@ValenceScreens/components/ScrollingPages/ScrollingPages";
 
 beforeEach(() => {
   Object.defineProperty(HTMLElement.prototype, "offsetHeight", { configurable: true, value: 800 });

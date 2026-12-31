@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createBriefVerdicts } from "./createBriefVerdicts";
+import { createBriefVerdicts } from "@ValenceServer/linking/content/createBriefVerdicts";
 
 describe("createBriefVerdicts", () => {
   it("asks once for requests within the window, and again after it", async () => {

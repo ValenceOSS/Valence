@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
-import type { TheCarriedNow } from "./makeTheCarried.types";
+import type { TheCarriedNow } from "@ValenceMobile/carrying/makeTheCarried.types";
 
 /**
  * Who draws each carried thing right now, read so that the places on screen and the layer above

@@ -36,7 +36,7 @@ import { ExampleSiteLink } from "@ValenceLanding/components/UiLibraryPage/exampl
 import { StepperDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/StepperDemo";
 import { SidebarGroupDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/SidebarGroupDemo";
 import { TabsDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/TabsDemo";
-import type { UiExample } from "./UiExample.types";
+import type { UiExample } from "@ValenceLanding/components/UiLibraryPage/examples/UiExample.types";
 
 const nothing = () => undefined;
 

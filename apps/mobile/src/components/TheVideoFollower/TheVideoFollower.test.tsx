@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react-native";
 import { useFollowTheTelevision } from "@ValenceClient/video/useFollowTheTelevision";
-import { TheVideoFollower } from "./TheVideoFollower";
+import { TheVideoFollower } from "@ValenceMobile/components/TheVideoFollower/TheVideoFollower";
 
 jest.mock("@ValenceClient/video/useFollowTheTelevision", () => ({
   useFollowTheTelevision: jest.fn(),

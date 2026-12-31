@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { createMemoryAuditService } from "./createMemoryAuditService";
-import { withAuditNews } from "./withAuditNews";
+import { createMemoryAuditService } from "@ValenceServer/audit/createMemoryAuditService";
+import { withAuditNews } from "@ValenceServer/audit/withAuditNews";
 
 describe("withAuditNews", () => {
   it("records the entry and then tells of it once", async () => {

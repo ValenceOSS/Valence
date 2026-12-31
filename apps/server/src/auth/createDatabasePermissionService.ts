@@ -13,11 +13,11 @@ import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
 import { upsert } from "@ValenceDatabase/upsert";
 import { role, rolePermission, userPermissionOverride, userRole } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import { readPermission } from "./readPermission";
-import { retiredSuccessorOf } from "./retiredSuccessorOf";
-import { readGrantedPermission } from "./readGrantedPermission";
-import { namesOfPermission } from "./namesOfPermission";
-import type { PermissionService } from "./PermissionService";
+import { readPermission } from "@ValenceServer/auth/readPermission";
+import { retiredSuccessorOf } from "@ValenceServer/auth/retiredSuccessorOf";
+import { readGrantedPermission } from "@ValenceServer/auth/readGrantedPermission";
+import { namesOfPermission } from "@ValenceServer/auth/namesOfPermission";
+import type { PermissionService } from "@ValenceServer/auth/PermissionService";
 
 /**
  * Reads permission rows into grants, dropping any naming a permission or an effect this version of

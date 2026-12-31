@@ -1,6 +1,6 @@
 import { Animated, ScrollView, StyleSheet } from "react-native";
 import { useMarquee } from "@ValenceNative/motion/useMarquee";
-import type { AMarqueeProps } from "./AMarquee.types";
+import type { AMarqueeProps } from "@ValenceMobile/components/AMarquee/AMarquee.types";
 
 const styles = StyleSheet.create({
   whole: { flexGrow: 0 },

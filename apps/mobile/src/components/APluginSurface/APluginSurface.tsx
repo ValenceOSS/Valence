@@ -7,7 +7,7 @@ import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
 import { surfaceCardsOf } from "@ValenceMobile/plugins/surfaceCardsOf";
 import { usePluginFields } from "@ValenceClient/plugins/usePluginFields";
 import type { SurfaceAction } from "@ValenceSDK/surface/SurfaceActionSchema";
-import type { APluginSurfaceProps } from "./APluginSurface.types";
+import type { APluginSurfaceProps } from "@ValenceMobile/components/APluginSurface/APluginSurface.types";
 
 const styles = StyleSheet.create({
   surface: { gap: 14 },

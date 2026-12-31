@@ -1,5 +1,5 @@
 import { TVFocusGuideView } from "react-native";
-import type { FocusGuideProps } from "./FocusGuide.types";
+import type { FocusGuideProps } from "@ValenceTv/components/FocusGuide/FocusGuide.types";
 
 /**
  * A part of the screen that shapes where the remote goes inside it: coming back to what was last

@@ -3,7 +3,7 @@ import { motion, useReducedMotionConfig } from "motion/react";
 import { useFitWidth } from "@ValenceUI/useFitWidth";
 import { cn } from "@ValenceUI/cn";
 import { letterArrival, openSpring } from "@ValenceUI/animations/reveal";
-import type { WordRevealProps } from "./WordReveal.types";
+import type { WordRevealProps } from "@ValenceUI/WordReveal.types";
 
 const LETTER_STEP = 0.035;
 

@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { chooseMotion, chosenMotion } from "@ValenceClient/shell/motion";
 import { chooseTheme, chosenTheme } from "@ValenceClient/shell/theme";
 import { readPlaybackPreferences } from "@ValenceScreens/playback/playbackPreferences";
-import { readDeviceChoices } from "./readDeviceChoices";
-import { useDeviceChoices } from "./useDeviceChoices";
+import { readDeviceChoices } from "@ValenceScreens/profiles/readDeviceChoices";
+import { useDeviceChoices } from "@ValenceScreens/profiles/useDeviceChoices";
 
 afterEach(() => {
   window.localStorage.clear();

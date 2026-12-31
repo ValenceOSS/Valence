@@ -3,7 +3,7 @@ import {
   MusicBrainzServerChangeSchema,
   MusicBrainzServerSchema,
 } from "@ValenceContracts/schemas/MusicBrainzServer";
-import { SOURCE_TROUBLE_RESPONSE } from "./SOURCE_TROUBLE_RESPONSE";
+import { SOURCE_TROUBLE_RESPONSE } from "@ValenceServer/routes/SOURCE_TROUBLE_RESPONSE";
 import { StreamLimitSchema } from "@ValenceContracts/schemas/StreamLimit";
 import { HardwareSchema } from "@ValenceContracts/schemas/Hardware";
 import { RecentViewingListSchema } from "@ValenceContracts/schemas/RecentViewing";
@@ -47,7 +47,7 @@ import {
   ResourceSampleRangeSchema,
 } from "@ValenceContracts/schemas/ResourceSample";
 import { SessionMessageSchema } from "@ValenceContracts/schemas/SessionMessage";
-import { ScanAccepted } from "./LibraryRoute";
+import { ScanAccepted } from "@ValenceServer/routes/LibraryRoute";
 import { AllowedAppsSchema } from "@ValenceContracts/schemas/AllowedApps";
 import { ToneMappingSchema } from "@ValenceContracts/schemas/ToneMapping";
 import { HardwareTestReportSchema } from "@ValenceContracts/schemas/HardwareTestReport";

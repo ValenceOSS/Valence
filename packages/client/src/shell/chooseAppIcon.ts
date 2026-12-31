@@ -1,6 +1,6 @@
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
-import { APP_ICON_KEY } from "./APP_ICON_KEY";
-import type { AppIcon } from "./AppIconSchema";
+import { APP_ICON_KEY } from "@ValenceClient/shell/APP_ICON_KEY";
+import type { AppIcon } from "@ValenceClient/shell/AppIconSchema";
 
 /**
  * Keeps which icon this computer shows Valence with; following the system is kept as no choice at

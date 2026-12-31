@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeCalendar } from "./mergeCalendar";
+import { mergeCalendar } from "@ValenceServer/calendar/mergeCalendar";
 import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 const anEntry = (change: Partial<CalendarEntry>): CalendarEntry => ({

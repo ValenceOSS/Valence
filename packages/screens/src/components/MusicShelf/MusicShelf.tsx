@@ -3,7 +3,7 @@ import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/Fo
 import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
 import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid";
 import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
-import type { MusicShelfProps } from "./MusicShelf.types";
+import type { MusicShelfProps } from "@ValenceScreens/components/MusicShelf/MusicShelf.types";
 
 const TILE_WIDTHS: Record<MediaGridSize, number> = { small: 136, medium: 168, large: 224 };
 

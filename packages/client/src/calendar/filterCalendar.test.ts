@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCalendarEntry } from "@ValenceClient/testing/aCalendarEntry";
-import { filterCalendar } from "./filterCalendar";
+import { filterCalendar } from "@ValenceClient/calendar/filterCalendar";
 
 const FILM = aCalendarEntry({ id: "film", episode: null, source: "request" });
 const HELD = aCalendarEntry({ id: "held" });

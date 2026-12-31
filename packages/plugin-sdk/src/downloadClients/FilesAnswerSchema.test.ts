@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FilesAnswerSchema } from "./FilesAnswerSchema";
+import { FilesAnswerSchema } from "@ValenceSDK/downloadClients/FilesAnswerSchema";
 
 const aFile = (name: string) => ({
   name,

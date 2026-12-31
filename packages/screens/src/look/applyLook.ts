@@ -1,5 +1,5 @@
 import { accentStyleOf } from "@ValenceScreens/theme/accentStyleOf";
-import type { Look } from "./Look";
+import type { Look } from "@ValenceScreens/look/Look";
 
 const STYLE_ID = "valence-profile-accent";
 

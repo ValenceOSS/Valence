@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { aSecretAndItsChallenge } from "./aSecretAndItsChallenge";
+import { aSecretAndItsChallenge } from "@ValenceDesktop/platform/aSecretAndItsChallenge";
 
 describe("aSecretAndItsChallenge", () => {
   it("makes a challenge the server will match against the secret", async () => {

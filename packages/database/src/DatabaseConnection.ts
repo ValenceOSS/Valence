@@ -1,4 +1,4 @@
-import type { DatabaseTls } from "./DatabaseTls";
+import type { DatabaseTls } from "@ValenceDatabase/DatabaseTls";
 
 type DatabaseConnection = {
   poolMax: number;

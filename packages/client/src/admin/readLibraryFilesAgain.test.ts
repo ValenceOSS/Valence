@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readLibraryFilesAgain } from "./readLibraryFilesAgain";
+import { readLibraryFilesAgain } from "@ValenceClient/admin/readLibraryFilesAgain";
 
 afterEach(() => {
   vi.unstubAllGlobals();

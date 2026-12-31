@@ -15,7 +15,7 @@ import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
 import type { DiscographyRelease } from "@ValenceContracts/schemas/ArtistDiscography";
 import type { FilterGroup } from "@ValenceLabs/core/components/FilterMenu/FilterMenu.types";
-import type { ArtistDiscographyProps } from "./ArtistDiscography.types";
+import type { ArtistDiscographyProps } from "@ValenceScreens/components/MusicPage/components/ArtistView/components/ArtistDiscography/ArtistDiscography.types";
 import { t } from "@ValenceI18n/t";
 
 /**

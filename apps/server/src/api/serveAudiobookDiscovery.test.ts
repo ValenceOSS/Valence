@@ -1,6 +1,6 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { describe, expect, it, vi } from "vitest";
-import { serveAudiobookDiscovery } from "./serveAudiobookDiscovery";
+import { serveAudiobookDiscovery } from "@ValenceServer/api/serveAudiobookDiscovery";
 import type { AudiobookDiscoveryService } from "@ValenceServer/books/discover/AudiobookDiscoveryService";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 

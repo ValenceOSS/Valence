@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { showJellyfinId } from "./showJellyfinId";
+import { showJellyfinId } from "@ValenceServer/jellyfin/showJellyfinId";
 
 describe("showJellyfinId", () => {
   it("is the same for the same programme in the same library, and differs across libraries", () => {

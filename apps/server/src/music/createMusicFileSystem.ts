@@ -2,8 +2,8 @@ import { accessProblemOf } from "@ValenceServer/library/unreadable/accessProblem
 import { problemOfUnreadablePath } from "@ValenceServer/library/unreadable/problemOfUnreadablePath";
 import { readdir, readFile } from "node:fs/promises";
 import { basename, dirname, extname, join } from "node:path";
-import { readTrackTags } from "./readTrackTags";
-import type { MusicFileSystem } from "./scanMusicLibrary";
+import { readTrackTags } from "@ValenceServer/music/readTrackTags";
+import type { MusicFileSystem } from "@ValenceServer/music/scanMusicLibrary";
 
 const LYRIC_EXTENSIONS = [".lrc", ".txt"] as const;
 

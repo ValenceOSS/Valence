@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { useSlidingHighlight } from "./useSlidingHighlight";
+import { useSlidingHighlight } from "@ValenceLabs/core/functions/useSlidingHighlight";
 
 /**
  * A container holding two items, measured as though it had been laid out.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createCategoryMap } from "./createCategoryMap";
+import { createCategoryMap } from "@ValenceRequests/cardigann/createCategoryMap";
 
 const MAP = createCategoryMap({
   categories: { "5": "TV/HD", movies: "Movies" },

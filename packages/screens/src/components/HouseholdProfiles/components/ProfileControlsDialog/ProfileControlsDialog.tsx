@@ -29,11 +29,11 @@ import { linkingQueries } from "@ValenceClient/query/linkingQueries";
 import { serverPictureUrl } from "@ValenceClient/linking/serverPictureUrl";
 import { ServerFace } from "@ValenceScreens/components/ServerFace/ServerFace";
 import { LibraryReachList } from "@ValenceScreens/components/LibraryReachList/LibraryReachList";
-import { ChildPlugins } from "./components/ChildPlugins/ChildPlugins";
-import { TitlesRow } from "./components/TitlesRow/TitlesRow";
+import { ChildPlugins } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileControlsDialog/components/ChildPlugins/ChildPlugins";
+import { TitlesRow } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileControlsDialog/components/TitlesRow/TitlesRow";
 import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
 import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
-import type { ProfileControlsDialogProps } from "./ProfileControlsDialog.types";
+import type { ProfileControlsDialogProps } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileControlsDialog/ProfileControlsDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

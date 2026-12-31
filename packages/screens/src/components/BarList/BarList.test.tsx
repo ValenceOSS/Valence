@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { BarList } from "./BarList";
+import { BarList } from "@ValenceScreens/components/BarList/BarList";
 
 const items = [
   { id: "a", label: "Alex", value: 10, detail: "4 hours" },

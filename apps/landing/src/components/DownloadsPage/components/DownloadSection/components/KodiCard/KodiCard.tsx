@@ -7,7 +7,7 @@ import { DOCS_URL } from "@ValenceLanding/content/DOCS_URL";
 import { KODI_SOURCE } from "@ValenceLanding/content/downloads/KODI_SOURCE";
 import { DOC_LINK } from "@ValenceLanding/components/DownloadsPage/components/DownloadSection/DOC_LINK";
 import { DownloadCard } from "@ValenceLanding/components/DownloadsPage/components/DownloadSection/components/DownloadCard/DownloadCard";
-import type { KodiCardProps } from "./KodiCard.types";
+import type { KodiCardProps } from "@ValenceLanding/components/DownloadsPage/components/DownloadSection/components/KodiCard/KodiCard.types";
 
 /**
  * Valence's add-on for Kodi as a band of the downloads page: the address Kodi installs it from,

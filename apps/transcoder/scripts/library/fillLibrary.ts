@@ -10,17 +10,17 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, extname, join, relative } from "node:path";
-import { AUDIO_RECIPES, audioClipArguments } from "./audioClipArguments";
-import { chapterMarks } from "./chapterMarks";
-import { clipArguments } from "./clipArguments";
-import { colourOf } from "./colourOf";
-import { coverArguments } from "./coverArguments";
-import { epubEntries } from "./epubEntries";
-import { fillArguments } from "./fillArguments";
-import { storedZip } from "./storedZip";
-import { taggedCopyArguments } from "./taggedCopyArguments";
-import { tagsFromPath } from "./tagsFromPath";
-import type { PathTags } from "./tagsFromPath";
+import { AUDIO_RECIPES, audioClipArguments } from "@ValenceTranscoder/library/audioClipArguments";
+import { chapterMarks } from "@ValenceTranscoder/library/chapterMarks";
+import { clipArguments } from "@ValenceTranscoder/library/clipArguments";
+import { colourOf } from "@ValenceTranscoder/library/colourOf";
+import { coverArguments } from "@ValenceTranscoder/library/coverArguments";
+import { epubEntries } from "@ValenceTranscoder/library/epubEntries";
+import { fillArguments } from "@ValenceTranscoder/library/fillArguments";
+import { storedZip } from "@ValenceTranscoder/library/storedZip";
+import { taggedCopyArguments } from "@ValenceTranscoder/library/taggedCopyArguments";
+import { tagsFromPath } from "@ValenceTranscoder/library/tagsFromPath";
+import type { PathTags } from "@ValenceTranscoder/library/tagsFromPath";
 
 const print = (line: string): void => {
   process.stdout.write(`${line}\n`);

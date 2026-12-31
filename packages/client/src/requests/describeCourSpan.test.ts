@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeCourSpan } from "./describeCourSpan";
+import { describeCourSpan } from "@ValenceClient/requests/describeCourSpan";
 
 describe("describeCourSpan", () => {
   it("says the season and episodes a cour covers, and its numbers from the first", () => {

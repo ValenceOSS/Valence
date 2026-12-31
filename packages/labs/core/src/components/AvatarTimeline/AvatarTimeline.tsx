@@ -4,9 +4,12 @@ import { AvatarGroup } from "@ValenceLabs/core/components/AvatarGroup/AvatarGrou
 import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { useElementWidth } from "@ValenceLabs/core/functions/useElementWidth";
-import { FACE_SIZES } from "./FACE_SIZES";
-import { gatherFaces } from "./gatherFaces";
-import type { AvatarTimelineProps, TimelinePerson } from "./AvatarTimeline.types";
+import { FACE_SIZES } from "@ValenceLabs/core/components/AvatarTimeline/FACE_SIZES";
+import { gatherFaces } from "@ValenceLabs/core/components/AvatarTimeline/gatherFaces";
+import type {
+  AvatarTimelineProps,
+  TimelinePerson,
+} from "@ValenceLabs/core/components/AvatarTimeline/AvatarTimeline.types";
 
 const UNMEASURED_WIDTH_PX = 480;
 

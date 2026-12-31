@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeSpan } from "./describeSpan";
+import { describeSpan } from "@ValenceServer/webhooks/describeSpan";
 
 describe("describeSpan", () => {
   it("says a feature in hours and minutes", () => {

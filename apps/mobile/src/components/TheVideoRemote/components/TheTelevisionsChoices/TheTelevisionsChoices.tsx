@@ -6,7 +6,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheTelevisionsChoicesProps } from "./TheTelevisionsChoices.types";
+import type { TheTelevisionsChoicesProps } from "@ValenceMobile/components/TheVideoRemote/components/TheTelevisionsChoices/TheTelevisionsChoices.types";
 
 const TICK = 20;
 

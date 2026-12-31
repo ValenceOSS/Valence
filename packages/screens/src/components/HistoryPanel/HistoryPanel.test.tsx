@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { HistoryPanel } from "./HistoryPanel";
+import { HistoryPanel } from "@ValenceScreens/components/HistoryPanel/HistoryPanel";
 import type { Viewing } from "@ValenceContracts/schemas/Viewing";
 import type { BookReading } from "@ValenceContracts/schemas/Book";
 

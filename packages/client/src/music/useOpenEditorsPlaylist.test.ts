@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useOpenEditorsPlaylist } from "./useOpenEditorsPlaylist";
+import { useOpenEditorsPlaylist } from "@ValenceClient/music/useOpenEditorsPlaylist";
 
 const PLAYLIST = {
   id: "apple:pl.1",

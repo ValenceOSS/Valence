@@ -2,7 +2,7 @@ import { render, userEvent, waitFor } from "@testing-library/react-native";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { signInThroughTheBrowser } from "@ValenceMobile/platform/signInThroughTheBrowser";
-import { UseAPasskey } from "./UseAPasskey";
+import { UseAPasskey } from "@ValenceMobile/components/UseAPasskey/UseAPasskey";
 
 jest.mock("@ValenceMobile/platform/signInThroughTheBrowser", () => ({
   signInThroughTheBrowser: jest.fn(),

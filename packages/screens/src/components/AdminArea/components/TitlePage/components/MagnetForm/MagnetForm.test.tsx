@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { MagnetForm } from "./MagnetForm";
+import { MagnetForm } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/MagnetForm/MagnetForm";
 
 const pickMediaRelease = vi.hoisted(() => vi.fn());
 

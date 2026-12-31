@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { createDatabaseHomePreferences } from "./createDatabaseHomePreferences";
+import { createDatabaseHomePreferences } from "@ValenceServer/home/createDatabaseHomePreferences";
 
 const STARTING_POSTGRES_MS = 60_000;
 

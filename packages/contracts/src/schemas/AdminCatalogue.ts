@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MediaRequestKindSchema, RequesterSchema } from "./MediaRequest";
+import { MediaRequestKindSchema, RequesterSchema } from "@ValenceContracts/schemas/MediaRequest";
 
 const CATALOGUE_TABS = ["films", "shows", "anime", "music", "books"] as const;
 

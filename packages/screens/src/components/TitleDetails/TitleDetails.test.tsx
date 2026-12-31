@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { TitleDetails } from "./TitleDetails";
+import { TitleDetails } from "@ValenceScreens/components/TitleDetails/TitleDetails";
 
 describe("TitleDetails", () => {
   it("states when it came out, where it stands, and what it cost and took", () => {

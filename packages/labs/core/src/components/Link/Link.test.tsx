@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Link } from "./Link";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
 
 describe("Link", () => {
   it("opens another site in a new tab and says so", () => {

@@ -1,6 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { libraryQueries } from "./libraryQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 
 const fetchLibraries = vi.hoisted(() => vi.fn());
 const fetchLibraryItems = vi.hoisted(() => vi.fn());

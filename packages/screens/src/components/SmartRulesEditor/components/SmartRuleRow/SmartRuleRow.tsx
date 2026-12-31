@@ -7,7 +7,7 @@ import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 import { nameSmartRuleKind } from "@ValenceScreens/smart/nameSmartRuleKind";
 import type { ReactNode } from "react";
 import type { RuleDraft } from "@ValenceClient/smart/SmartDraft";
-import type { SmartRuleRowProps } from "./SmartRuleRow.types";
+import type { SmartRuleRowProps } from "@ValenceScreens/components/SmartRulesEditor/components/SmartRuleRow/SmartRuleRow.types";
 import { t } from "@ValenceI18n/t";
 
 const STARS = ["1", "2", "3", "4", "5"] as const;

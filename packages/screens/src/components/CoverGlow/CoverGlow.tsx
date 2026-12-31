@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { CoverGlowProps } from "./CoverGlow.types";
+import type { CoverGlowProps } from "@ValenceScreens/components/CoverGlow/CoverGlow.types";
 
 const DISSOLVING = { duration: 0.9, ease: "easeInOut" } as const;
 

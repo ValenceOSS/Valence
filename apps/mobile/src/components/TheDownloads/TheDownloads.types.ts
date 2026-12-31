@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
-import type { DOWNLOAD_KINDS } from "./DOWNLOAD_KINDS";
+import type { DOWNLOAD_KINDS } from "@ValenceMobile/components/TheDownloads/DOWNLOAD_KINDS";
 
 type ADownloadKind = (typeof DOWNLOAD_KINDS)[number];
 

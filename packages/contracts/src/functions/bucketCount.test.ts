@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bucketCount } from "./bucketCount";
+import { bucketCount } from "@ValenceContracts/functions/bucketCount";
 
 describe("bucketCount", () => {
   it("says nothing is there for none, or for a number that is not one", () => {

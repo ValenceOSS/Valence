@@ -2,7 +2,7 @@ import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { aFakeHeldFiles } from "@ValenceClient/testing/aFakeHeldFiles";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
-import { DownloadPoster } from "./DownloadPoster";
+import { DownloadPoster } from "@ValenceScreens/components/DownloadList/components/DownloadPoster/DownloadPoster";
 
 describe("DownloadPoster", () => {
   it("shows the server’s poster, the programme’s own for an episode", () => {

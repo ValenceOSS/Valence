@@ -1,6 +1,6 @@
-import type { PictureFraming } from "./PictureFraming";
-import type { TrailerAddresses } from "./TrailerAddresses";
-import type { TrailerAnswer } from "./TrailerAnswer";
+import type { PictureFraming } from "@ValenceServer/requests/trailers/PictureFraming";
+import type { TrailerAddresses } from "@ValenceServer/requests/trailers/TrailerAddresses";
+import type { TrailerAnswer } from "@ValenceServer/requests/trailers/TrailerAnswer";
 
 const KEPT_WHERE_NO_EXPIRY_IS_SAID = 3 * 60 * 60 * 1000;
 

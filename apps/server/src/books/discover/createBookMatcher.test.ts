@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createBookMatcher } from "./createBookMatcher";
+import { createBookMatcher } from "@ValenceServer/books/discover/createBookMatcher";
 
 describe("createBookMatcher", () => {
   const find = createBookMatcher([

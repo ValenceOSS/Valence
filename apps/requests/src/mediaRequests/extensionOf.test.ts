@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extensionOf } from "./extensionOf";
+import { extensionOf } from "@ValenceRequests/mediaRequests/extensionOf";
 
 describe("extensionOf", () => {
   it("gives a file’s extension, lower case and without its dot", () => {

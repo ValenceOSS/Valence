@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { secondsOfTimeLeft } from "./secondsOfTimeLeft";
+import { secondsOfTimeLeft } from "@ValenceRequests/arrApps/secondsOfTimeLeft";
 
 describe("secondsOfTimeLeft", () => {
   it("reads the hours, minutes and seconds an app gives, and the days before them", () => {

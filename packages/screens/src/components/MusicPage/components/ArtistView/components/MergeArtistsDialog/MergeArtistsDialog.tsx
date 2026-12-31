@@ -23,7 +23,7 @@ import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
 import { watchJob } from "@ValenceScreens/components/AdminArea/scanCoordinator";
 import type { MusicArtist } from "@ValenceContracts/schemas/Music";
-import type { MergeArtistsDialogProps } from "./MergeArtistsDialog.types";
+import type { MergeArtistsDialogProps } from "@ValenceScreens/components/MusicPage/components/ArtistView/components/MergeArtistsDialog/MergeArtistsDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const MOST_FOUND = 50;

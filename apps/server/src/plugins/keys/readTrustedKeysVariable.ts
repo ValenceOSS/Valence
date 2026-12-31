@@ -1,4 +1,4 @@
-import { publicKeyPemOf } from "./publicKeyPemOf";
+import { publicKeyPemOf } from "@ValenceServer/plugins/keys/publicKeyPemOf";
 
 /**
  * Reads the keys an operator trusts from `VALENCE_PLUGIN_TRUSTED_KEYS`: pairs of a key id and its

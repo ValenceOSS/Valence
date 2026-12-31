@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveSeriesKey } from "./resolveSeriesKey";
+import { resolveSeriesKey } from "@ValenceServer/library/resolveSeriesKey";
 
 describe("resolveSeriesKey", () => {
   it("gives a film no programme, since a film is not a series of one", () => {

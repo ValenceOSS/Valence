@@ -23,12 +23,12 @@ import {
   watchProgress,
   musicArtist,
 } from "#dialect/Schema";
-import { createDatabaseLibraryService } from "./createDatabaseLibraryService";
+import { createDatabaseLibraryService } from "@ValenceServer/library/createDatabaseLibraryService";
 import type { DiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
 import type { JobQueue } from "@ValenceServer/jobs/JobQueue";
-import type { MetadataProvider } from "./MetadataProvider";
+import type { MetadataProvider } from "@ValenceServer/library/MetadataProvider";
 import type { MediaProbe, Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
 
 const STARTING_POSTGRES_MS = 60_000;
@@ -139,7 +139,7 @@ const aFilm = (
  *
  * @returns The service and the database under it.
  */
-const aLibrary = async () => {
+const aLibrary = async (jobs: JobQueue = JOBS) => {
   const db = await aMigratedDatabase();
 
   await db.insert(user).values({ id: "ada", name: "Ada", email: "ada@example.com" });
@@ -178,7 +178,7 @@ const aLibrary = async () => {
     db,
     files: { listFiles: NOT_USED },
     transcoder: TRANSCODER,
-    jobs: JOBS,
+    jobs,
   });
 
   return { db, service };
@@ -703,18 +703,56 @@ describe("createDatabaseLibraryService", { timeout: STARTING_POSTGRES_MS }, () =
     expect(lookedUp.get(pictured.id)).toEqual(at);
   });
 
-  it("makes a library of series an anime one and back, and never a library of films", async () => {
+  it("changes a library only to a kind that reads the same files", async () => {
     const { service } = await aLibrary();
 
     expect(
       await service.update(SHOWS_ID, { defaultAudioLanguage: null, kind: "anime" }),
     ).toMatchObject({ kind: "anime", flavour: null, fulfilment: null });
     expect(
-      await service.update(SHOWS_ID, { defaultAudioLanguage: null, kind: "shows" }),
+      await service.update(FILMS_ID, { defaultAudioLanguage: null, kind: "shows" }),
     ).toMatchObject({ kind: "shows" });
     expect(
-      await service.update(FILMS_ID, { defaultAudioLanguage: null, kind: "anime" }),
-    ).toMatchObject({ kind: "movies" });
+      await service.update(FILMS_ID, { defaultAudioLanguage: null, kind: "music" }),
+    ).toMatchObject({ kind: "shows" });
+  });
+
+  it("matches a library afresh under its new kind and keeps what was watched", async () => {
+    const enqueue = vi.fn(() => Promise.resolve(null));
+    const { db, service } = await aLibrary({ ...JOBS, enqueue });
+
+    await db.update(mediaItem).set({ externalId: "348" }).where(eq(mediaItem.id, "alien"));
+
+    await service.update(FILMS_ID, { defaultAudioLanguage: null, kind: "shows" });
+
+    const [alien] = await db
+      .select({ externalId: mediaItem.externalId })
+      .from(mediaItem)
+      .where(eq(mediaItem.id, "alien"));
+
+    expect(alien).toEqual({ externalId: null });
+    expect(await db.select({ mediaItemId: rating.mediaItemId }).from(rating)).toEqual([
+      { mediaItemId: "brazil" },
+    ]);
+    expect(enqueue).toHaveBeenCalledWith(
+      "library.scan",
+      { libraryId: FILMS_ID, force: true },
+      FILMS_ID,
+    );
+  });
+
+  it("relabels a library without reading it again", async () => {
+    const enqueue = vi.fn(() => Promise.resolve(null));
+    const { service } = await aLibrary({ ...JOBS, enqueue });
+
+    expect(
+      await service.update(FILMS_ID, {
+        defaultAudioLanguage: null,
+        kind: "movies",
+        flavour: "Documentaries",
+      }),
+    ).toMatchObject({ kind: "movies", flavour: "Documentaries" });
+    expect(enqueue).not.toHaveBeenCalled();
   });
 
   it("keeps the shape a library chose for its covers, square until it chooses", async () => {

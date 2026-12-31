@@ -9,7 +9,7 @@ import { usePictureTint } from "@ValenceMobile/hooks/usePictureTint";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { GROUND } from "@ValenceMobile/theme/GROUND";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AMusicScreenProps } from "./AMusicScreen.types";
+import type { AMusicScreenProps } from "@ValenceMobile/components/AMusicScreen/AMusicScreen.types";
 
 const STAND_IN_SIZE = 96;
 

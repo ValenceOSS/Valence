@@ -13,7 +13,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
 import type { MissingAlbum } from "@ValenceContracts/schemas/ArtistStory";
-import type { AnArtistStoryProps } from "./AnArtistStory.types";
+import type { AnArtistStoryProps } from "@ValenceMobile/components/AnArtist/components/AnArtistStory/AnArtistStory.types";
 import { t } from "@ValenceI18n/t";
 
 const LINES_AT_FIRST = 6;

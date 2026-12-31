@@ -2,7 +2,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { createDatabase } from "#dialect/createDatabase";
 import { DIALECT } from "#dialect/DIALECT";
-import { migrateDatabase } from "./migrateDatabase";
+import { migrateDatabase } from "@ValenceServer/db/migrateDatabase";
 
 const NOWHERE = "postgres://nobody:nothing@127.0.0.1:1/nowhere";
 

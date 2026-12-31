@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { statusOfRequest } from "./statusOfRequest";
+import { statusOfRequest } from "@ValenceScreens/components/RequestsPage/components/OnItsWayShelf/statusOfRequest";
 
 describe("statusOfRequest", () => {
   it("says how far the download has come while it downloads", () => {

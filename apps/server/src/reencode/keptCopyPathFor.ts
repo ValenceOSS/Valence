@@ -2,7 +2,7 @@ import { basename, dirname, extname, join } from "node:path";
 import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
 import { KEPT_COPY_MARK } from "@ValenceServer/library/isKeptCopy";
 import { readStackPart } from "@ValenceServer/library/naming/readStackPart";
-import { reencodePathsFor } from "./reencodePathsFor";
+import { reencodePathsFor } from "@ValenceServer/reencode/reencodePathsFor";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
 

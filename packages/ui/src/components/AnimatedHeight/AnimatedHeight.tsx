@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useReducedMotionConfig } from "motion/react";
 import { spring } from "@ValenceUI/animations/reveal";
 import { cn } from "@ValenceUI/cn";
-import type { AnimatedHeightProps } from "./AnimatedHeight.types";
+import type { AnimatedHeightProps } from "@ValenceUI/AnimatedHeight.types";
 
 /**
  * Grows and shrinks to what it holds, smoothly rather than at once, so a dialog whose steps differ in

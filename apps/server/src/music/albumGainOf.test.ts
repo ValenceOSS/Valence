@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { albumGainOf } from "./albumGainOf";
+import { albumGainOf } from "@ValenceServer/music/albumGainOf";
 
 describe("albumGainOf", () => {
   it("gives an album of equally loud songs the same gain as each song", () => {

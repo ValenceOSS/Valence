@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { answerShowcaseFetches } from "./answerShowcaseFetches";
-import { SHOWCASE_TUNING } from "./SHOWCASE_TUNING";
+import { answerShowcaseFetches } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/answerShowcaseFetches";
+import { SHOWCASE_TUNING } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_TUNING";
 
 const original = window.fetch;
 

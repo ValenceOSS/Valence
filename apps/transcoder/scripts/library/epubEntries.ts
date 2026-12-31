@@ -1,4 +1,4 @@
-import type { ZipEntry } from "./storedZip";
+import type { ZipEntry } from "@ValenceTranscoder/library/storedZip";
 
 type StandInBook = {
   title: string;

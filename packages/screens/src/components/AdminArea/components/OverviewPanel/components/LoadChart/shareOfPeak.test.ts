@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shareOfPeak } from "./shareOfPeak";
+import { shareOfPeak } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadChart/shareOfPeak";
 
 describe("shareOfPeak", () => {
   it("draws the busiest moment at the top and the rest against it", () => {

@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { artworkFetchedForTheSystem, artworkTheSystemAccepts } from "./artworkTheSystemAccepts";
+import {
+  artworkFetchedForTheSystem,
+  artworkTheSystemAccepts,
+} from "@ValenceScreens/playback/artworkTheSystemAccepts";
 
 describe("artworkTheSystemAccepts", () => {
   it("hands over a relative address as it stands, since a browser serves this over http", () => {

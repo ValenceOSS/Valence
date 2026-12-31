@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isVolumePack } from "./isVolumePack";
+import { isVolumePack } from "@ValenceRequests/mediaRequests/isVolumePack";
 
 const VOLUME_ONE = { title: "Chainsaw Man, Vol. 1" };
 

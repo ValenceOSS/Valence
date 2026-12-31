@@ -16,10 +16,10 @@ import { describeReencodeState } from "@ValenceClient/admin/describeReencodeStat
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
-import { sortReencodes } from "./sortReencodes";
+import { sortReencodes } from "@ValenceScreens/components/AdminArea/components/EncodingPanel/sortReencodes";
 import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
-import type { EncodingPanelProps } from "./EncodingPanel.types";
+import type { EncodingPanelProps } from "@ValenceScreens/components/AdminArea/components/EncodingPanel/EncodingPanel.types";
 import type { Reencode } from "@ValenceContracts/schemas/Reencode";
 
 /**

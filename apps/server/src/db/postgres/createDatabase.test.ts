@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createDatabase } from "./createDatabase";
-import { VALENCE_SCHEMA } from "./VALENCE_SCHEMA";
+import { createDatabase } from "@ValenceServer/db/postgres/createDatabase";
+import { VALENCE_SCHEMA } from "@ValenceServer/db/postgres/VALENCE_SCHEMA";
 
 describe("createDatabase", () => {
   it("opens a pool without dialling until something is asked", async () => {

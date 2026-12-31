@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { MusicCommandSchema, MusicDeviceSchema, MusicNowPlayingSchema } from "./MusicRemote";
+import {
+  MusicCommandSchema,
+  MusicDeviceSchema,
+  MusicNowPlayingSchema,
+} from "@ValenceContracts/schemas/MusicRemote";
 
 describe("MusicRemote", () => {
   it("reads a device from an older server as one of no known kind or age", () => {

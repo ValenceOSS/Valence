@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { describe, expect, it } from "vitest";
-import { offerTheIphoneApp } from "./offerTheIphoneApp";
+import { offerTheIphoneApp } from "@ValenceServer/web/offerTheIphoneApp";
 
 const PAGE = "<html><head></head><body></body></html>";
 

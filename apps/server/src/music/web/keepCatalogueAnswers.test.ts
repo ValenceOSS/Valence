@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
-import { keepCatalogueAnswers } from "./keepCatalogueAnswers";
+import { keepCatalogueAnswers } from "@ValenceServer/music/web/keepCatalogueAnswers";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { DiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
-import type { MusicWeb } from "./createMusicWeb";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const aDisk = (): DiskAnswers => {
   const held = new Map<string, JsonValue>();

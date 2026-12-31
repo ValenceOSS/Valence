@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { Film } from "@keyline-icons/react";
 import { describe, expect, it } from "vitest";
-import { EmptyState } from "./EmptyState";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
 
 describe("EmptyState", () => {
   it("announces an empty state that is a failure", () => {

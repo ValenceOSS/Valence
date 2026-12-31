@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
-import { StreamLimitEditor } from "./StreamLimitEditor";
+import { StreamLimitEditor } from "@ValenceScreens/components/AdminArea/components/StreamLimitEditor/StreamLimitEditor";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 

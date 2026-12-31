@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isOnDisk } from "./isOnDisk";
+import { isOnDisk } from "@ValenceServer/arrEmulation/isOnDisk";
 
 describe("isOnDisk", () => {
   it("counts a request filed or available as on disk", () => {

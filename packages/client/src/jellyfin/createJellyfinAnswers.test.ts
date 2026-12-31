@@ -9,11 +9,11 @@ import { WatchProgressListSchema } from "@ValenceContracts/schemas/WatchProgress
 import { ViewerProfileListSchema } from "@ValenceContracts/schemas/ViewerProfile";
 import { GetSessionResponseSchema, SignInResponseSchema } from "@ValenceContracts/schemas/Session";
 import { z } from "zod";
-import { createJellyfinAnswers } from "./createJellyfinAnswers";
-import { createJellyfinIdBook } from "./createJellyfinIdBook";
-import { jellyfinLinks } from "./jellyfinLinks";
-import { aFakeJellyfin } from "./testing/aFakeJellyfin";
-import { aFakeStore } from "./testing/aFakeStore";
+import { createJellyfinAnswers } from "@ValenceClient/jellyfin/createJellyfinAnswers";
+import { createJellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import { jellyfinLinks } from "@ValenceClient/jellyfin/jellyfinLinks";
+import { aFakeJellyfin } from "@ValenceClient/jellyfin/testing/aFakeJellyfin";
+import { aFakeStore } from "@ValenceClient/jellyfin/testing/aFakeStore";
 
 const PROFILE = {
   schemaVersion: 1,

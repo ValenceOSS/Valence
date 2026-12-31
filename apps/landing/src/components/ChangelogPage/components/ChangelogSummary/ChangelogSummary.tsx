@@ -4,7 +4,7 @@ import { Icon } from "@ValenceUI/Icon";
 import { RevealItem } from "@ValenceUI/RevealItem";
 import { ChangelogDate } from "@ValenceLanding/components/ChangelogPage/components/ChangelogDate/ChangelogDate";
 import { ChangelogPicture } from "@ValenceLanding/components/ChangelogPage/components/ChangelogPicture/ChangelogPicture";
-import type { ChangelogSummaryProps } from "./ChangelogSummary.types";
+import type { ChangelogSummaryProps } from "@ValenceLanding/components/ChangelogPage/components/ChangelogSummary/ChangelogSummary.types";
 
 /**
  * One release on the changelog's front page: a borderless row under a hairline with when it shipped

@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { formatShare } from "@ValenceMetrics/format/formatShare";
 import { shadeAt } from "@ValenceMetrics/components/ShareCard/shadeAt";
-import type { ShareCardProps } from "./ShareCard.types";
+import type { ShareCardProps } from "@ValenceMetrics/components/ShareCard/ShareCard.types";
 
 /**
  * One question about the servers that report, such as which database they run on, on a plain

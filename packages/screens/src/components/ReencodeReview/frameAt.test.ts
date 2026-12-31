@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { frameAt } from "./frameAt";
+import { frameAt } from "@ValenceScreens/components/ReencodeReview/frameAt";
 
 describe("frameAt", () => {
   it("names which of the two files it wants", () => {

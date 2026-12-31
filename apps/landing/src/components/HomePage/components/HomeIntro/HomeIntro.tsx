@@ -4,7 +4,7 @@ import { Smartphone as SmartphoneIcon } from "@keyline-icons/react";
 import { revealTransition, revealVariants, staggerVariants } from "@ValenceUI/animations/reveal";
 import { BrandGlyph } from "@ValenceUI/BrandGlyph";
 import { Doodle } from "@ValenceUI/Doodle";
-import { BubbleWord } from "@ValenceLanding/components/HomePage/components/HomeIntro/components/BubbleWord/BubbleWord";
+import { BubbleWord } from "@ValenceLabs/core/components/BubbleWord/BubbleWord";
 import { Button } from "@ValenceUI/Button";
 import { Icon } from "@ValenceUI/Icon";
 import { TooltipScope } from "@ValenceUI/TooltipScope";
@@ -13,7 +13,7 @@ import { ON_BLUE } from "@ValenceLanding/tokens/ON_BLUE";
 import { DOCS_URL } from "@ValenceLanding/content/DOCS_URL";
 import { DocsGlyph } from "@ValenceUI/DocsGlyph";
 import { DownloadGlyph } from "@ValenceUI/DownloadGlyph";
-import type { HomeIntroProps } from "./HomeIntro.types";
+import type { HomeIntroProps } from "@ValenceLanding/components/HomePage/components/HomeIntro/HomeIntro.types";
 
 const PLATFORMS = [
   { id: "mac", name: "macOS", mark: "apple" },

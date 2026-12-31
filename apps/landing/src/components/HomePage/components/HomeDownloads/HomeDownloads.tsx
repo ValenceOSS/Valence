@@ -32,7 +32,7 @@ import { useIsArm } from "@ValenceLanding/content/downloads/useIsArm";
 import { DitherGradient } from "@ValenceUI/DitherGradient";
 import { INSTALLER_FOR } from "@ValenceLanding/components/HomePage/components/HomeDownloads/INSTALLER_FOR";
 import { SYSTEM_HUES } from "@ValenceLanding/components/HomePage/components/HomeDownloads/SYSTEM_HUES";
-import type { HomeDownloadsProps } from "./HomeDownloads.types";
+import type { HomeDownloadsProps } from "@ValenceLanding/components/HomePage/components/HomeDownloads/HomeDownloads.types";
 import rawReleases from "virtual:changelog";
 
 const LATEST = latestRelease(rawReleases);

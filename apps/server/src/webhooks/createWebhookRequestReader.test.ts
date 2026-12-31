@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { aShownRequest } from "@ValenceServer/testing/aShownRequest";
-import { createWebhookRequestReader } from "./createWebhookRequestReader";
+import { createWebhookRequestReader } from "@ValenceServer/webhooks/createWebhookRequestReader";
 
 const DISCORD_IDS: Record<string, string> = {
   "account-1": "100000000000000001",

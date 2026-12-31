@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { prefersOnlyWhetherReady } from "./prefersOnlyWhetherReady";
+import { prefersOnlyWhetherReady } from "@ValenceServer/music/prefersOnlyWhetherReady";
 
 describe("prefersOnlyWhetherReady", () => {
   it("reads a wish for a minimal answer among other preferences", () => {

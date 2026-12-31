@@ -7,7 +7,7 @@ import { ChevronRight as ChevronRightIcon, X as XIcon } from "@keyline-icons/rea
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { HowToFix } from "@ValenceScreens/components/HowToFix/HowToFix";
 import { ConcernMark } from "@ValenceScreens/components/AdminArea/components/ConcernMark/ConcernMark";
-import type { ConcernListProps } from "./ConcernList.types";
+import type { ConcernListProps } from "@ValenceScreens/components/AdminArea/components/ConcernList/ConcernList.types";
 import { t } from "@ValenceI18n/t";
 
 /**

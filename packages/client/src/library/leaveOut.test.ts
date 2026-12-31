@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { leaveOut } from "./leaveOut";
+import { leaveOut } from "@ValenceClient/library/leaveOut";
 
 const LEFT = {
   id: "left-1",

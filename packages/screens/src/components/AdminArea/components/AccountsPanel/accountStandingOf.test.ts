@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AccountSchema } from "@ValenceContracts/schemas/Account";
-import { accountStandingOf } from "./accountStandingOf";
+import { accountStandingOf } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/accountStandingOf";
 
 const account = (changes: object) =>
   AccountSchema.parse({

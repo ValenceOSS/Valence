@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { describe, expect, it } from "vitest";
 import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRecordStore";
-import { createProfileRoutes } from "./createProfileRoutes";
-import { createProfileService } from "./createProfileService";
+import { createProfileRoutes } from "@ValenceRequests/profiles/createProfileRoutes";
+import { createProfileService } from "@ValenceRequests/profiles/createProfileService";
 import { QualityProfileSchema } from "@ValenceContracts/schemas/QualityProfile";
 import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 

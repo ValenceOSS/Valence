@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeSubtitleLabel } from "./describeSubtitleLabel";
+import { describeSubtitleLabel } from "@ValenceServer/subtitles/describeSubtitleLabel";
 
 describe("describeSubtitleLabel", () => {
   it("names a language the way a viewer reads it", () => {

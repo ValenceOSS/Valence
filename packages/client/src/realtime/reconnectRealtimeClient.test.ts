@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Handlers, RealtimeClient } from "./createRealtimeClient";
+import type { Handlers, RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
 
 const links: Handlers[] = [];
 
@@ -35,8 +35,9 @@ const startAfresh = async (): Promise<{
     },
   });
 
-  const { getRealtimeClient } = await import("./getRealtimeClient");
-  const { reconnectRealtimeClient } = await import("./reconnectRealtimeClient");
+  const { getRealtimeClient } = await import("@ValenceClient/realtime/getRealtimeClient");
+  const { reconnectRealtimeClient } =
+    await import("@ValenceClient/realtime/reconnectRealtimeClient");
 
   return { getRealtimeClient, reconnectRealtimeClient };
 };

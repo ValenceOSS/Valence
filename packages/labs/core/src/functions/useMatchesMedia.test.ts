@@ -1,6 +1,6 @@
 import { renderHook, act } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useMatchesMedia } from "./useMatchesMedia";
+import { useMatchesMedia } from "@ValenceLabs/core/functions/useMatchesMedia";
 
 type Listener = () => void;
 

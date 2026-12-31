@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readMagnetHash } from "./readMagnetHash";
+import { readMagnetHash } from "@ValenceCore/releases/readMagnetHash";
 
 describe("readMagnetHash", () => {
   it("reads a hex hash, in lower case", () => {

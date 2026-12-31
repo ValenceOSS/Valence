@@ -1,6 +1,6 @@
 import { RESOLUTIONS } from "@ValenceContracts/schemas/ParsedRelease";
 import type { StreamOffer } from "@ValenceContracts/schemas/StreamOffer";
-import { isLowerQuality } from "./isLowerQuality";
+import { isLowerQuality } from "@ValenceClient/streams/isLowerQuality";
 
 type Screen = {
   maxHeight: number;

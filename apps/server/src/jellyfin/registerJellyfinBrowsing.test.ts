@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { seasonJellyfinId } from "./seasonJellyfinId";
-import { showJellyfinId } from "./showJellyfinId";
-import { aJellyfinServer } from "./testing/aJellyfinServer";
-import { aJellyfinShow } from "./testing/aJellyfinShow";
+import { seasonJellyfinId } from "@ValenceServer/jellyfin/seasonJellyfinId";
+import { showJellyfinId } from "@ValenceServer/jellyfin/showJellyfinId";
+import { aJellyfinServer } from "@ValenceServer/jellyfin/testing/aJellyfinServer";
+import { aJellyfinShow } from "@ValenceServer/jellyfin/testing/aJellyfinShow";
 
 const ItemsSchema = z.object({
   Items: z.array(z.object({ Id: z.string(), Name: z.string(), Type: z.string() }).passthrough()),

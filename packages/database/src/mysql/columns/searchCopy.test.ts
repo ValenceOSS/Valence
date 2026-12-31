@@ -1,7 +1,7 @@
 import { SQL, sql } from "drizzle-orm";
 import { MySqlDialect, getTableConfig, mediumtext, mysqlTable } from "drizzle-orm/mysql-core";
 import { describe, expect, it } from "vitest";
-import { searchCopy } from "./searchCopy";
+import { searchCopy } from "@ValenceDatabase/mysql/columns/searchCopy";
 
 describe("searchCopy", () => {
   it("stores the copy, compared by a collation that reads past accents", () => {

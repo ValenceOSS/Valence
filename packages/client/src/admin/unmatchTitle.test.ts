@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { unmatchTitle } from "./unmatchTitle";
+import { unmatchTitle } from "@ValenceClient/admin/unmatchTitle";
 
 const { send } = vi.hoisted(() => ({ send: vi.fn() }));
 

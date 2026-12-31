@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
 import { heldCookies } from "@ValenceMobile/platform/heldCookies";
 import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
-import { forgetThePictures } from "./forgetThePictures";
+import { forgetThePictures } from "@ValenceMobile/platform/forgetThePictures";
 
 const emptyingMemory = jest.spyOn(Image, "clearMemoryCache");
 const emptyingDisk = jest.spyOn(Image, "clearDiskCache");

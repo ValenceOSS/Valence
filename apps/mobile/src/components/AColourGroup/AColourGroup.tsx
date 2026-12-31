@@ -4,7 +4,7 @@ import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
 import { AColourSwatches } from "@ValenceMobile/components/AColourSwatches/AColourSwatches";
 import { ACustomSwatch } from "@ValenceMobile/components/AColourSwatches/components/ACustomSwatch/ACustomSwatch";
 import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
-import type { AColourGroupProps } from "./AColourGroup.types";
+import type { AColourGroupProps } from "@ValenceMobile/components/AColourGroup/AColourGroup.types";
 import { t } from "@ValenceI18n/t";
 
 const SETTLES_AFTER_MS = 400;

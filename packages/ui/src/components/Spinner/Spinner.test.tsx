@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Spinner } from "./Spinner";
+import { Spinner } from "@ValenceUI/Spinner";
 
 describe("Spinner", () => {
   it("exposes itself as a status region named by its label", () => {

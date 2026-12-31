@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createMemoryWebhookStore } from "./createMemoryWebhookStore";
-import { queueWebhookRedelivery } from "./queueWebhookRedelivery";
-import type { WebhookStore } from "./WebhookStore";
+import { createMemoryWebhookStore } from "@ValenceServer/webhooks/createMemoryWebhookStore";
+import { queueWebhookRedelivery } from "@ValenceServer/webhooks/queueWebhookRedelivery";
+import type { WebhookStore } from "@ValenceServer/webhooks/WebhookStore";
 import type { Mock } from "vitest";
 
 type Enqueue = (subscriptionId: string, payload: string) => Promise<void>;

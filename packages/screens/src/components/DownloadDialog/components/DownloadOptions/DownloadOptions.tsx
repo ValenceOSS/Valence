@@ -5,7 +5,7 @@ import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import { judgeFreeSpace } from "@ValenceCore/functions/judgeFreeSpace";
 import { t } from "@ValenceI18n/t";
-import type { DownloadOptionsProps } from "./DownloadOptions.types";
+import type { DownloadOptionsProps } from "@ValenceScreens/components/DownloadDialog/components/DownloadOptions/DownloadOptions.types";
 
 /**
  * The sizes a download can be made in, what each costs, and whether the chosen one fits on this

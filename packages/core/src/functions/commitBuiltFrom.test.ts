@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { commitBuiltFrom } from "./commitBuiltFrom";
+import { commitBuiltFrom } from "@ValenceCore/functions/commitBuiltFrom";
 
 afterEach(() => {
   vi.unstubAllEnvs();

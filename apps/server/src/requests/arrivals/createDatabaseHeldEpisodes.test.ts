@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mediaItem, series } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { createDatabaseHeldEpisodes } from "./createDatabaseHeldEpisodes";
+import { createDatabaseHeldEpisodes } from "@ValenceServer/requests/arrivals/createDatabaseHeldEpisodes";
 
 const STARTING_POSTGRES_MS = 60_000;
 

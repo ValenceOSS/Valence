@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { reportWhatStopped } from "./reportWhatStopped";
+import { reportWhatStopped } from "@ValenceClient/playback/reportWhatStopped";
 import type { PlaybackProblemReport } from "@ValenceContracts/schemas/PlaybackProblem";
 
 const sent = vi.hoisted(() => ({

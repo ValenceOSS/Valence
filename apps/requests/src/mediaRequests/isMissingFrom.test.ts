@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isMissingFrom } from "./isMissingFrom";
+import { isMissingFrom } from "@ValenceRequests/mediaRequests/isMissingFrom";
 
 const HASH = "c12fe1c06bba254a9dc9f519b335aa7c1367a88a";
 

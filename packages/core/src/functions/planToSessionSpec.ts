@@ -4,8 +4,8 @@ import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
 import type { ToneMapping } from "@ValenceContracts/schemas/ToneMapping";
 import { selectEncoder } from "@ValenceCore/functions/selectEncoder";
 import type { Capabilities } from "@ValenceCore/functions/selectEncoder";
-import type { SegmentContainer } from "./segmentContainerFor";
-import { audioEncoderOf } from "./audioEncoderOf";
+import type { SegmentContainer } from "@ValenceCore/functions/segmentContainerFor";
+import { audioEncoderOf } from "@ValenceCore/functions/audioEncoderOf";
 
 type SessionSpec = {
   inputPath: string;

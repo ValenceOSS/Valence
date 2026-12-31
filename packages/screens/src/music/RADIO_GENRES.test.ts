@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RADIO_GENRES } from "./RADIO_GENRES";
+import { RADIO_GENRES } from "@ValenceScreens/music/RADIO_GENRES";
 
 describe("RADIO_GENRES", () => {
   it("names each genre once, by a tag the directory uses in lower case", () => {

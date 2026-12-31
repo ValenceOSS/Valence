@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";
 import { DropdownRoot } from "@ValenceLabs/core/components/DropdownRoot/DropdownRoot";
 import { DropdownTrigger } from "@ValenceLabs/core/components/DropdownTrigger/DropdownTrigger";
-import { GroupedMenuItems } from "./GroupedMenuItems";
+import { GroupedMenuItems } from "@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems";
 
 describe("GroupedMenuItems", () => {
   it("draws named groups, leaves out empty ones, and does the choice made", async () => {

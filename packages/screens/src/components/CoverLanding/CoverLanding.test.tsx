@@ -6,7 +6,7 @@ import {
   readCoverFlight,
   takeOffCover,
 } from "@ValenceScreens/music/coverFlight";
-import { CoverLanding } from "./CoverLanding";
+import { CoverLanding } from "@ValenceScreens/components/CoverLanding/CoverLanding";
 
 afterEach(() => {
   const flight = readCoverFlight();

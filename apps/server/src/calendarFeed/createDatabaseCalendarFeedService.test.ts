@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { calendarFeed, user, viewerProfile } from "#dialect/Schema";
 import { sealingKeyFrom } from "@ValenceServer/plugins/sealingKeyFrom";
-import { createDatabaseCalendarFeedService } from "./createDatabaseCalendarFeedService";
+import { createDatabaseCalendarFeedService } from "@ValenceServer/calendarFeed/createDatabaseCalendarFeedService";
 
 const STARTING_POSTGRES_MS = 60_000;
 

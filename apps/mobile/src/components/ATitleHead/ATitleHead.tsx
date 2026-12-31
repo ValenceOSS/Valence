@@ -11,7 +11,7 @@ import { useSoundPreference } from "@ValenceMobile/hooks/useSoundPreference";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { useLogoGrows } from "@ValenceMobile/components/ATitleLogo/useLogoGrows";
-import type { ATitleHeadProps } from "./ATitleHead.types";
+import type { ATitleHeadProps } from "@ValenceMobile/components/ATitleHead/ATitleHead.types";
 
 const TALL = 1.05;
 

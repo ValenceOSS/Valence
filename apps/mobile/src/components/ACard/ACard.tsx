@@ -10,7 +10,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { memo, useContext } from "react";
 import { CARD_ORIGINS } from "@ValenceMobile/components/ACardOrigins/CARD_ORIGINS";
 import { AnOriginHere } from "@ValenceMobile/components/ACard/components/AnOriginHere/AnOriginHere";
-import type { ACardProps } from "./ACard.types";
+import type { ACardProps } from "@ValenceMobile/components/ACard/ACard.types";
 
 /**
  * Something in the library as a poster, which opens its page when pressed.

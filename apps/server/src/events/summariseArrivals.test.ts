@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { summariseArrivals } from "./summariseArrivals";
-import type { ArrivedItem } from "./summariseArrivals";
+import { summariseArrivals } from "@ValenceServer/events/summariseArrivals";
+import type { ArrivedItem } from "@ValenceServer/events/summariseArrivals";
 
 const episode = (seriesTitle: string, title: string): ArrivedItem => ({ title, seriesTitle });
 

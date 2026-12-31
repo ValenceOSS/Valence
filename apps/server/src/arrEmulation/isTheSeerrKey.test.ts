@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isTheSeerrKey } from "./isTheSeerrKey";
+import { isTheSeerrKey } from "@ValenceServer/arrEmulation/isTheSeerrKey";
 
 const KEY = "0123456789abcdef0123456789abcdef";
 

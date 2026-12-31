@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { PathMappings } from "./PathMappings";
+import { PathMappings } from "@ValenceScreens/components/ImportWizard/components/LibrariesStep/components/PathMappings/PathMappings";
 
 describe("PathMappings", () => {
   it("edits, adds and removes folder pairs, saving only the whole ones", async () => {

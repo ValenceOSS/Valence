@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { releaseGroupCoverUrl } from "@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl";
-import { matchFreshReleases } from "./matchFreshReleases";
+import { matchFreshReleases } from "@ValenceServer/requests/catalogue/matchFreshReleases";
 import type { FreshRelease } from "@ValenceServer/requests/listenBrainz/FreshRelease";
 
 const aRelease = (

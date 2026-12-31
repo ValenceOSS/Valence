@@ -3,7 +3,7 @@ import {
   KeptListeningFileSchema,
   KeptListeningSchema,
   KeptListeningShelfSchema,
-} from "./KeptListening";
+} from "@ValenceContracts/schemas/KeptListening";
 
 const A_TRACK = {
   id: "00000000-0000-4000-8000-000000000001",

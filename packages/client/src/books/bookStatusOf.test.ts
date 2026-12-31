@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookStatusOf } from "./bookStatusOf";
+import { bookStatusOf } from "@ValenceClient/books/bookStatusOf";
 
 describe("bookStatusOf", () => {
   it("has a book nobody opened as not started", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeScanKind } from "./describeScanKind";
+import { describeScanKind } from "@ValenceScreens/components/AdminArea/describeScanKind";
 
 describe("describeScanKind", () => {
   it("names a scan this page started", () => {

@@ -2,8 +2,8 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
-import { RequestsPage } from "./RequestsPage";
-import type { CatalogueGridProps } from "./components/CatalogueGrid/CatalogueGrid.types";
+import { RequestsPage } from "@ValenceScreens/components/RequestsPage/RequestsPage";
+import type { CatalogueGridProps } from "@ValenceScreens/components/RequestsPage/components/CatalogueGrid/CatalogueGrid.types";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
 
 const drawn = vi.hoisted((): { browsing: CatalogueGridProps["browsing"] | null } => ({
@@ -40,7 +40,7 @@ vi.mock("@ValenceClient/requests/fetchAskable", () => ({
     }),
 }));
 
-vi.mock("./components/CatalogueGrid/CatalogueGrid", () => ({
+vi.mock("@ValenceScreens/components/RequestsPage/components/CatalogueGrid/CatalogueGrid", () => ({
   CatalogueGrid: ({ browsing }: CatalogueGridProps) => {
     drawn.browsing = browsing;
 
@@ -48,7 +48,7 @@ vi.mock("./components/CatalogueGrid/CatalogueGrid", () => ({
   },
 }));
 
-vi.mock("./components/RequestsList/RequestsList", () => ({
+vi.mock("@ValenceScreens/components/RequestsPage/components/RequestsList/RequestsList", () => ({
   RequestsList: () => <p>your requests</p>,
 }));
 

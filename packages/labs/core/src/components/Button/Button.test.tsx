@@ -6,7 +6,7 @@ import { ButtonContainer } from "@ValenceLabs/core/components/ButtonContainer/Bu
 import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
 import { ButtonSplit } from "@ValenceLabs/core/components/ButtonSplit/ButtonSplit";
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
-import { Button } from "./Button";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
 
 describe("Button", () => {
   it("runs its action when pressed", async () => {

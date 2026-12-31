@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
-import { readApplePlaylist } from "./readApplePlaylist";
+import { readApplePlaylist } from "@ValenceServer/music/web/apple/readApplePlaylist";
 
 const pageOf = (sections: JsonValue) =>
   `<script type="application/json" id="serialized-server-data">${JSON.stringify({

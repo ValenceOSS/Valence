@@ -1,5 +1,5 @@
 import { useRemote } from "@ValenceTv/remote/useRemote";
-import type { HearsTheRemoteProps } from "./HearsTheRemote.types";
+import type { HearsTheRemoteProps } from "@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/components/HearsTheRemote/HearsTheRemote.types";
 
 /**
  * Listens to the remote for as long as it is drawn, drawing nothing itself, so only the one card the

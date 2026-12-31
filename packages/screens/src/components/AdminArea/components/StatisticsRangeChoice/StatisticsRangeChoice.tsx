@@ -2,7 +2,7 @@ import { PanelCardChoice } from "@ValenceScreens/components/PanelCardChoice/Pane
 import { STATISTICS_RANGES, StatisticsRangeSchema } from "@ValenceContracts/schemas/Statistics";
 import type { StatisticsRange } from "@ValenceContracts/schemas/Statistics";
 import { t } from "@ValenceI18n/t";
-import type { StatisticsRangeChoiceProps } from "./StatisticsRangeChoice.types";
+import type { StatisticsRangeChoiceProps } from "@ValenceScreens/components/AdminArea/components/StatisticsRangeChoice/StatisticsRangeChoice.types";
 
 const RANGE_NAMES: Readonly<Record<StatisticsRange, string>> = {
   week: t("client.admin.logRanges.last7Days"),

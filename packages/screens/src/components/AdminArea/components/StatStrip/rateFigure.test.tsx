@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { rateFigure } from "./rateFigure";
+import { rateFigure } from "@ValenceScreens/components/AdminArea/components/StatStrip/rateFigure";
 
 describe("rateFigure", () => {
   it("tells what is coming in with its unit apart", () => {

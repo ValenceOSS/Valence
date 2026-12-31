@@ -3,8 +3,8 @@ import { t } from "@ValenceI18n/t";
 import { switchLanguage } from "@ValenceI18n/switchLanguage";
 import { aStillPlatform } from "@ValenceClient/platform/aStillPlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
-import { chooseLanguageHere } from "./chooseLanguageHere";
-import { startSpeaking } from "./startSpeaking";
+import { chooseLanguageHere } from "@ValenceClient/language/chooseLanguageHere";
+import { startSpeaking } from "@ValenceClient/language/startSpeaking";
 
 beforeEach(() => {
   installPlatform(aStillPlatform());

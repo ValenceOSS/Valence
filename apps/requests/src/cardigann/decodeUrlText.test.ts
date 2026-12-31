@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decodeUrlText } from "./decodeUrlText";
+import { decodeUrlText } from "@ValenceRequests/cardigann/decodeUrlText";
 
 describe("decodeUrlText", () => {
   it("decodes escapes and pluses", () => {

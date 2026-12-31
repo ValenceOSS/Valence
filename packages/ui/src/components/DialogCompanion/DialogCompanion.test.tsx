@@ -4,7 +4,7 @@ import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { forgetPageCovers } from "@ValenceUI/pageCover";
 import { Dialog } from "@ValenceUI/Dialog";
-import { DialogCompanion } from "./DialogCompanion";
+import { DialogCompanion } from "@ValenceUI/DialogCompanion";
 
 afterEach(() => {
   forgetPageCovers();

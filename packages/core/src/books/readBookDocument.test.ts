@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readBookDocument } from "./readBookDocument";
+import { readBookDocument } from "@ValenceCore/books/readBookDocument";
 
 describe("readBookDocument", () => {
   it("reads nested elements and their text in order", () => {

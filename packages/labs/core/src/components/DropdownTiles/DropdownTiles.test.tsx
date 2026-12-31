@@ -5,7 +5,7 @@ import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/Dropdo
 import { DropdownRoot } from "@ValenceLabs/core/components/DropdownRoot/DropdownRoot";
 import { DropdownTrigger } from "@ValenceLabs/core/components/DropdownTrigger/DropdownTrigger";
 import { DropdownTile } from "@ValenceLabs/core/components/DropdownTile/DropdownTile";
-import { DropdownTiles } from "./DropdownTiles";
+import { DropdownTiles } from "@ValenceLabs/core/components/DropdownTiles/DropdownTiles";
 
 const open = (names: string[]) => {
   render(

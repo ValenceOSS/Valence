@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ChartArtwork } from "./ChartArtwork";
+import { ChartArtwork } from "@ValenceScreens/components/ChartArtwork/ChartArtwork";
 
 describe("ChartArtwork", () => {
   it("names the chart and draws its length and the country’s full name over its cover", () => {

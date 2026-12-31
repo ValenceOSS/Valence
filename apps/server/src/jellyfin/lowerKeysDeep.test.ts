@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lowerKeysDeep } from "./lowerKeysDeep";
+import { lowerKeysDeep } from "@ValenceServer/jellyfin/lowerKeysDeep";
 
 describe("lowerKeysDeep", () => {
   it("lowers names at every depth and leaves values alone", () => {

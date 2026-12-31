@@ -3,7 +3,7 @@ import { Link } from "@ValenceLabs/core/components/Link/Link";
 import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import type { Film } from "@ValenceLabs/screens/media/Film.types";
 import { opener } from "@ValenceLabs/screens/media/opener";
-import "./media.css";
+import "@ValenceLabs/screens/media/media.css";
 
 type StillTileProps = { film: Film; onOpen?: ((film: Film) => void) | undefined };
 

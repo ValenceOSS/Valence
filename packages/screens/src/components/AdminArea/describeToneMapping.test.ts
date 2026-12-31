@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeToneMapping } from "./describeToneMapping";
+import { describeToneMapping } from "@ValenceScreens/components/AdminArea/describeToneMapping";
 
 describe("describeToneMapping", () => {
   it("names the filters the card proved rather than the one behind them", () => {

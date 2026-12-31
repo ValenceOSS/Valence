@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAudioFile } from "./isAudioFile";
+import { isAudioFile } from "@ValenceServer/music/isAudioFile";
 
 describe("isAudioFile", () => {
   it("reads the formats music is kept in", () => {

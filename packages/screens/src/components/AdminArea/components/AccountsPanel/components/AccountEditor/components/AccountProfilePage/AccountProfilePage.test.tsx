@@ -6,7 +6,7 @@ import { colourName } from "@ValenceClient/profiles/colourName";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 import { NAME_MAX } from "@ValenceContracts/schemas/ViewerProfile";
 import type { Account } from "@ValenceContracts/schemas/Account";
-import { AccountProfilePage } from "./AccountProfilePage";
+import { AccountProfilePage } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountProfilePage/AccountProfilePage";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn(), worked: vi.fn() }));
 

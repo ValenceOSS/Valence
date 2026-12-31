@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { TitleRating } from "@ValenceScreens/components/TitleRating/TitleRating";
 import { sayContains } from "@ValenceClient/library/sayContains";
 import { sayRatingMeans } from "@ValenceClient/library/sayRatingMeans";
-import type { ContentAdvisoryProps } from "./ContentAdvisory.types";
+import type { ContentAdvisoryProps } from "@ValenceScreens/components/VideoPlayer/components/ContentAdvisory/ContentAdvisory.types";
 
 /**
  * What a title is rated and what it contains, held in the top corner for the first moments of

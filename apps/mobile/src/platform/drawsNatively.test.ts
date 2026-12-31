@@ -1,5 +1,5 @@
 import { Platform } from "react-native";
-import { drawsNatively } from "./drawsNatively";
+import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
 
 describe("drawsNatively", () => {
   const was = Platform.OS;

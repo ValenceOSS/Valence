@@ -1,6 +1,6 @@
 import { generateKeyPairSync, verify } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { appStoreConnectToken } from "./appStoreConnectToken";
+import { appStoreConnectToken } from "@ValenceCore/apple/appStoreConnectToken";
 
 const { privateKey, publicKey } = generateKeyPairSync("ec", { namedCurve: "P-256" });
 const KEY = {

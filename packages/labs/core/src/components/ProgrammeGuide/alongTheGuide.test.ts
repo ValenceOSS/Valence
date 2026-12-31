@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { alongTheGuide } from "./alongTheGuide";
-import { GUIDE_SIZES } from "./GUIDE_SIZES";
+import { alongTheGuide } from "@ValenceLabs/core/components/ProgrammeGuide/alongTheGuide";
+import { GUIDE_SIZES } from "@ValenceLabs/core/components/ProgrammeGuide/GUIDE_SIZES";
 
 const HOUR_MS = 60 * 60 * 1000;
 

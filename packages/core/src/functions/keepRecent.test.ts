@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keepRecent } from "./keepRecent";
+import { keepRecent } from "@ValenceCore/functions/keepRecent";
 
 describe("keepRecent", () => {
   it("adds the newest reading to the end", () => {

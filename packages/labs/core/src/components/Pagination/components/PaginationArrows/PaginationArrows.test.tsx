@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { PaginationArrows } from "./PaginationArrows";
+import { PaginationArrows } from "@ValenceLabs/core/components/Pagination/components/PaginationArrows/PaginationArrows";
 
 describe("PaginationArrows", () => {
   it("goes back from a later page and stops at the last", async () => {

@@ -12,8 +12,8 @@ import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
 import { useHeldWhileClosing } from "@ValenceLabs/core/components/Dialog/useHeldWhileClosing";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
-import { frameAt } from "./frameAt";
-import type { ReencodeReviewProps } from "./ReencodeReview.types";
+import { frameAt } from "@ValenceScreens/components/ReencodeReview/frameAt";
+import type { ReencodeReviewProps } from "@ValenceScreens/components/ReencodeReview/ReencodeReview.types";
 import { t } from "@ValenceI18n/t";
 
 const A_SCENE_WITH_MOTION = 0.4;

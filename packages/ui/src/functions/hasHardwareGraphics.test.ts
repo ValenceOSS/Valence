@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasHardwareGraphics } from "./hasHardwareGraphics";
+import { hasHardwareGraphics } from "@ValenceUI/hasHardwareGraphics";
 
 describe("hasHardwareGraphics", () => {
   it("agrees where a graphics card is named", () => {

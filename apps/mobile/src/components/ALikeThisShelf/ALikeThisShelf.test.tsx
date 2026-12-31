@@ -1,6 +1,6 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { useLikeThis } from "@ValenceClient/library/useLikeThis";
-import { ALikeThisShelf } from "./ALikeThisShelf";
+import { ALikeThisShelf } from "@ValenceMobile/components/ALikeThisShelf/ALikeThisShelf";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 jest.mock("@ValenceClient/library/useLikeThis", () => ({ useLikeThis: jest.fn() }));

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aSessionPlayback } from "@ValenceScreens/testing/aSessionPlayback";
 import { anActiveSession } from "@ValenceScreens/testing/anActiveSession";
-import { episodeOfSession } from "./episodeOfSession";
+import { episodeOfSession } from "@ValenceScreens/admin/episodeOfSession";
 
 const watching = (changes: Parameters<typeof aSessionPlayback>[0]) =>
   anActiveSession({ playback: aSessionPlayback(changes) });

@@ -55,7 +55,7 @@ import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
 import { PlayAndShuffle } from "@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle";
 import { ArtistDiscography } from "@ValenceScreens/components/MusicPage/components/ArtistView/components/ArtistDiscography/ArtistDiscography";
 import { ArtistStory } from "@ValenceScreens/components/MusicPage/components/ArtistView/components/ArtistStory/ArtistStory";
-import type { ArtistViewProps } from "./ArtistView.types";
+import type { ArtistViewProps } from "@ValenceScreens/components/MusicPage/components/ArtistView/ArtistView.types";
 import { t } from "@ValenceI18n/t";
 
 const LEAST_TILES_WHILE_READING = 6;

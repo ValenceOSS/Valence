@@ -25,7 +25,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import type { ControlledDevice } from "@ValenceClient/video/controlledDevice";
 import type { VideoNowWatching } from "@ValenceContracts/schemas/VideoRemote";
-import type { AVideoRemoteBarProps } from "./AVideoRemoteBar.types";
+import type { AVideoRemoteBarProps } from "@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar.types";
 import { t } from "@ValenceI18n/t";
 
 const ARRIVES = {

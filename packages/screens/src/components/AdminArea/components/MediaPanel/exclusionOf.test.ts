@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { exclusionOf } from "./exclusionOf";
-import { gatherTitles } from "./gatherTitles";
+import { exclusionOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/exclusionOf";
+import { gatherTitles } from "@ValenceScreens/components/AdminArea/components/MediaPanel/gatherTitles";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const EPISODE: MediaSummary = {

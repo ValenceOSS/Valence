@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { ResourceSampleQuerySchema, sinceMsForRange } from "./ResourceSample";
+import {
+  ResourceSampleQuerySchema,
+  sinceMsForRange,
+} from "@ValenceContracts/schemas/ResourceSample";
 
 describe("sinceMsForRange", () => {
   it("reaches back a day for the shortest range", () => {

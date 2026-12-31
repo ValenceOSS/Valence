@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appleArtworkAt } from "./appleArtworkAt";
+import { appleArtworkAt } from "@ValenceServer/music/web/appleArtworkAt";
 
 describe("appleArtworkAt", () => {
   it("asks for the same artwork at the size wanted, square and cropped to fill", () => {

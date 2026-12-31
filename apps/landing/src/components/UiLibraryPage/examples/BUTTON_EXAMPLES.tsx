@@ -7,7 +7,7 @@ import { FilePicker } from "@ValenceUI/FilePicker";
 import { Icon } from "@ValenceUI/Icon";
 import { Link } from "@ValenceUI/Link";
 import { SplitButton } from "@ValenceUI/SplitButton";
-import type { UiExample } from "./UiExample.types";
+import type { UiExample } from "@ValenceLanding/components/UiLibraryPage/examples/UiExample.types";
 
 const VARIANTS = [
   "confirm",

@@ -8,7 +8,7 @@ import type {
   PairRequest,
   ServerIdentity,
 } from "@ValenceContracts/schemas/LinkedServer";
-import type { LinkTokenPerson, LinkTokenSigner } from "./LinkTokenPerson";
+import type { LinkTokenPerson, LinkTokenSigner } from "@ValenceServer/linking/LinkTokenPerson";
 
 type InviteRefusal =
   | "notAnInvite"

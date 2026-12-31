@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Animated } from "react-native";
 import { AFace } from "@ValenceMobile/components/AFace/AFace";
 import { Button } from "@ValenceMobile/components/Button/Button";
-import type { AWallFaceProps } from "./AWallFace.types";
+import type { AWallFaceProps } from "@ValenceMobile/components/TheWayIn/components/AWallFace/AWallFace.types";
 import { t } from "@ValenceI18n/t";
 
 const NAME_COMES_AFTER = 200;

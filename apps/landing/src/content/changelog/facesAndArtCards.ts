@@ -1,4 +1,4 @@
-import type { ChangelogEntry } from "./ChangelogEntry";
+import type { ChangelogEntry } from "@ValenceLanding/content/changelog/ChangelogEntry";
 
 const facesAndArtCards: ChangelogEntry = {
   slug: "faces-and-art-cards",

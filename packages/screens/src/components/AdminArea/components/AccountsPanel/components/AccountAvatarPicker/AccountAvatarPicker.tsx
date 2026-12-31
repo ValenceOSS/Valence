@@ -11,7 +11,7 @@ import { PICTURE_LIMITS } from "@ValenceContracts/constants/PICTURE_LIMITS";
 import { FramePictureDialog } from "@ValenceScreens/components/FramePictureDialog/FramePictureDialog";
 import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";
 import { HouseholdFace } from "@ValenceScreens/components/HouseholdFace/HouseholdFace";
-import type { AccountAvatarPickerProps } from "./AccountAvatarPicker.types";
+import type { AccountAvatarPickerProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountAvatarPicker/AccountAvatarPicker.types";
 import { t } from "@ValenceI18n/t";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 

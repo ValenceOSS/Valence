@@ -3,11 +3,11 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { HouseholdStep } from "./HouseholdStep";
+import { HouseholdStep } from "@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep";
 import type * as FetchProfiles from "@ValenceClient/profiles/fetchProfiles";
 import type { Household, Onboarding } from "@ValenceContracts/schemas/Household";
 import type { ProfileColour, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import type { HouseholdStepProps } from "./HouseholdStep.types";
+import type { HouseholdStepProps } from "@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep.types";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 

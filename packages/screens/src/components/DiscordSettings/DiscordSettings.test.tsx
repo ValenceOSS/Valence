@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
-import { DiscordSettings } from "./DiscordSettings";
+import { DiscordSettings } from "@ValenceScreens/components/DiscordSettings/DiscordSettings";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import type { ProfileChange } from "@ValenceClient/profiles/ProfileChange";
 

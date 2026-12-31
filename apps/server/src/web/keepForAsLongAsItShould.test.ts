@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Hono } from "hono";
-import { keepForAsLongAsItShould } from "./keepForAsLongAsItShould";
+import { keepForAsLongAsItShould } from "@ValenceServer/web/keepForAsLongAsItShould";
 
 const anApp = () => {
   const app = new Hono();

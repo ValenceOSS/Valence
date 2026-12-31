@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advisoryOf } from "./advisoryOf";
+import { advisoryOf } from "@ValenceServer/library/advisoryOf";
 
 describe("advisoryOf", () => {
   it.each([

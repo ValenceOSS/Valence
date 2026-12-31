@@ -5,7 +5,7 @@ import { hashSecret } from "@ValenceServer/locks/hashSecret";
 import { createMemoryProfileService } from "@ValenceServer/profiles/createMemoryProfileService";
 import { createMemoryChosenProfiles } from "@ValenceServer/profiles/createMemoryChosenProfiles";
 import type { ResolvesSessions } from "@ValenceServer/auth/readSessionOnce";
-import { readActing } from "./readActing";
+import { readActing } from "@ValenceServer/profiles/acting/readActing";
 
 const COLOUR = "#3ac47d";
 

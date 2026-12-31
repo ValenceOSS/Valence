@@ -1,9 +1,9 @@
 import type { Message } from "@ValenceI18n/MessageSchema";
 import type { PathMapping } from "@ValenceContracts/schemas/MediaImport";
-import { matchSourceItem } from "./matchSourceItem";
-import type { ItemMatch } from "./matchSourceItem";
-import type { ValenceIndex } from "./readValenceIndex";
-import type { SourceItem, SourceLibrary, SourceReader } from "./SourceReader";
+import { matchSourceItem } from "@ValenceServer/imports/matchSourceItem";
+import type { ItemMatch } from "@ValenceServer/imports/matchSourceItem";
+import type { ValenceIndex } from "@ValenceServer/imports/readValenceIndex";
+import type { SourceItem, SourceLibrary, SourceReader } from "@ValenceServer/imports/SourceReader";
 
 type SourceCatalogue = {
   libraries: SourceLibrary[];

@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { DropdownContext } from "./DropdownContext";
+import { DropdownContext } from "@ValenceLabs/core/components/Dropdown/DropdownContext";
 
 /** The open state and trigger of the dropdown a part sits in, failing loudly outside one. */
 const useDropdown = () => {

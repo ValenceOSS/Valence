@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { envFileWithFfmpeg } from "./envFileWithFfmpeg";
+import { envFileWithFfmpeg } from "@ValenceTranscoder/ffmpeg/envFileWithFfmpeg";
 
 const PATHS = { ffmpeg: "/repo/.ffmpeg/ffmpeg", ffprobe: "/repo/.ffmpeg/ffprobe" };
 

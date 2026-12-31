@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { liveLeftJustNow } from "./liveLeftJustNow";
-import { rememberLiveLeft } from "./rememberLiveLeft";
+import { liveLeftJustNow } from "@ValenceClient/live/liveLeftJustNow";
+import { rememberLiveLeft } from "@ValenceClient/live/rememberLiveLeft";
 
 const CHANNEL = { channelId: "00000000-0000-4000-8000-00000000c001" };
 

@@ -11,7 +11,7 @@ import { chosenOf } from "@ValenceClient/shell/choices/chosenOf";
 import { ACCENT } from "@ValenceClient/shell/choices/ACCENT";
 import { TEXT_SIZE } from "@ValenceClient/shell/choices/TEXT_SIZE";
 import { TRANSPARENCY } from "@ValenceClient/shell/choices/TRANSPARENCY";
-import { DeviceLookRows } from "./DeviceLookRows";
+import { DeviceLookRows } from "@ValenceScreens/components/DeviceLookRows/DeviceLookRows";
 
 vi.mock(
   "@ValenceScreens/components/DeviceLookRows/components/PluginThemeRow/PluginThemeRow",

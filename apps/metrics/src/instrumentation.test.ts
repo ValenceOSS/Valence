@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { migrateDatabase } from "@ValenceMetrics/db/migrateDatabase";
 import { forgetQuietInstalls } from "@ValenceMetrics/reports/forgetQuietInstalls";
-import { register } from "./instrumentation";
+import { register } from "@ValenceMetrics/instrumentation";
 
 vi.mock("@ValenceMetrics/db/migrateDatabase", () => ({
   migrateDatabase: vi.fn(() => Promise.resolve(undefined)),

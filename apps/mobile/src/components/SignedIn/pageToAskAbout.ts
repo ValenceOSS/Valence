@@ -1,8 +1,8 @@
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
-import { pageInTheLibrary } from "./pageInTheLibrary";
+import { pageInTheLibrary } from "@ValenceMobile/components/SignedIn/pageInTheLibrary";
 import type { QueryClient } from "@tanstack/react-query";
 import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
-import type { APage } from "./SignedIn.types";
+import type { APage } from "@ValenceMobile/components/SignedIn/SignedIn.types";
 
 /**
  * The page to open for something somebody wants to ask about: its own page in the library where it is

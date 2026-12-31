@@ -6,7 +6,7 @@ import {
   Pause as PauseIcon,
   Play as PlayIcon,
 } from "@keyline-icons/react";
-import { Icon } from "./Icon";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 
 /**
  * The drawing an icon rendered as.

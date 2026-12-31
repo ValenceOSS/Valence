@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rowsOfCsv } from "./rowsOfCsv";
+import { rowsOfCsv } from "@ValenceCore/functions/rowsOfCsv";
 
 describe("rowsOfCsv", () => {
   it("reads rows of cells, quoted ones holding commas, quotes and new lines", () => {

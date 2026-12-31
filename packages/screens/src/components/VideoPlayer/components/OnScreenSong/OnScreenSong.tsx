@@ -6,7 +6,7 @@ import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
 import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
 import { PLAYER_TOASTS } from "@ValenceScreens/components/VideoPlayer/PLAYER_TOASTS";
 import { playlistGroupFor } from "@ValenceScreens/music/playlistGroupFor";
-import type { OnScreenSongProps } from "./OnScreenSong.types";
+import type { OnScreenSongProps } from "@ValenceScreens/components/VideoPlayer/components/OnScreenSong/OnScreenSong.types";
 import { t } from "@ValenceI18n/t";
 
 /**

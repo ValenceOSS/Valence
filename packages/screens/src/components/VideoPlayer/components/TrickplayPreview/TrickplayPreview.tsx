@@ -2,7 +2,7 @@ import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { TrickplayFrame } from "@ValenceScreens/components/VideoPlayer/components/TrickplayFrame/TrickplayFrame";
 import { thumbnailAt } from "@ValenceClient/playback/fetchTrickplay";
 import { nameOfSegment } from "@ValenceClient/playback/nameOfSegment";
-import type { TrickplayPreviewProps } from "./TrickplayPreview.types";
+import type { TrickplayPreviewProps } from "@ValenceScreens/components/VideoPlayer/components/TrickplayPreview/TrickplayPreview.types";
 
 const WIDE = { width: 16, height: 9 } as const;
 

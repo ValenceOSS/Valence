@@ -14,8 +14,8 @@ import { FaceRing } from "@ValenceScreens/components/FaceRing/FaceRing";
 import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace";
 import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
 import { lightsOfAColour } from "@ValenceScreens/library/lightsOfAColour";
-import { DurationMenus } from "./components/DurationMenus/DurationMenus";
-import type { ScreenTimeIsUpProps } from "./ScreenTimeIsUp.types";
+import { DurationMenus } from "@ValenceScreens/components/ScreenTimeIsUp/components/DurationMenus/DurationMenus";
+import type { ScreenTimeIsUpProps } from "@ValenceScreens/components/ScreenTimeIsUp/ScreenTimeIsUp.types";
 import { t } from "@ValenceI18n/t";
 
 const EASES_OUT = [0.22, 1, 0.36, 1] as const;

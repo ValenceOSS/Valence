@@ -1,8 +1,8 @@
-import { elementsOf } from "./elementsOf";
-import { xmlTextOf } from "./xmlTextOf";
-import { xmltvTimeOf } from "./xmltvTimeOf";
+import { elementsOf } from "@ValenceServer/live/elementsOf";
+import { xmlTextOf } from "@ValenceServer/live/xmlTextOf";
+import { xmltvTimeOf } from "@ValenceServer/live/xmltvTimeOf";
 import { takeTurns } from "@ValenceServer/monitor/takeTurns";
-import type { ParsedProgramme } from "./ParsedProgramme";
+import type { ParsedProgramme } from "@ValenceServer/live/ParsedProgramme";
 
 /**
  * The value of one attribute in an element's opening tag.

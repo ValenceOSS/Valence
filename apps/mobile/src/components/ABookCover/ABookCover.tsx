@@ -3,7 +3,7 @@ import { StyleSheet, View } from "react-native";
 import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ABookCoverProps } from "./ABookCover.types";
+import type { ABookCoverProps } from "@ValenceMobile/components/ABookCover/ABookCover.types";
 
 const styles = StyleSheet.create({
   bookShaped: { aspectRatio: 2 / 3 },

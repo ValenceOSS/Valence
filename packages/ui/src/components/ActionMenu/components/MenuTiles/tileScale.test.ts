@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tileScale } from "./tileScale";
+import { tileScale } from "@ValenceUI/tileScale";
 
 describe("tileScale", () => {
   it("draws every face at its own size where nothing is lit", () => {

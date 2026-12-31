@@ -1,7 +1,7 @@
 import { act, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useMusicPreferences } from "./useMusicPreferences";
+import { useMusicPreferences } from "@ValenceClient/music/useMusicPreferences";
 
 const CHOSEN = {
   country: null,

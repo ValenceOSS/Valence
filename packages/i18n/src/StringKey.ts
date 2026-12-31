@@ -1,4 +1,4 @@
-import type English from "./locales/en.json";
+import type English from "@ValenceI18n/locales/en.json";
 
 type StringKey = keyof typeof English;
 

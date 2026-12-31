@@ -3,7 +3,7 @@ import type { Transition } from "motion/react";
 import { RotateCcw10s as RotateCcwIcon, RotateCw10s as RotateCwIcon } from "@keyline-icons/react";
 import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from "@keyline-icons/react/fill";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
-import type { StageCueProps } from "./StageCue.types";
+import type { StageCueProps } from "@ValenceScreens/components/VideoPlayer/components/StageCue/StageCue.types";
 
 const FLASH: Transition = { duration: 0.6, times: [0, 0.2, 1], ease: [0.23, 1, 0.32, 1] };
 

@@ -1,4 +1,4 @@
-import type { PictureFraming } from "./PictureFraming";
+import type { PictureFraming } from "@ValenceServer/requests/trailers/PictureFraming";
 
 type TrailerAddresses = {
   find: (title: string, readYouTubeId: () => Promise<string | null>) => Promise<string | null>;

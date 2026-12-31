@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aShownRequest } from "@ValenceServer/testing/aShownRequest";
 import { aShownRequestItem } from "@ValenceServer/testing/aShownRequestItem";
-import { episodesOnTheWay } from "./episodesOnTheWay";
+import { episodesOnTheWay } from "@ValenceServer/requests/catalogue/episodesOnTheWay";
 import type { RequestItemState } from "@ValenceContracts/schemas/MediaRequest";
 
 /**

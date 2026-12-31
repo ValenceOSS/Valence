@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SplitButton } from "./SplitButton";
+import { SplitButton } from "@ValenceUI/SplitButton";
 
 const EDITIONS = [
   { id: "bluray", label: "Bluray-1080p" },

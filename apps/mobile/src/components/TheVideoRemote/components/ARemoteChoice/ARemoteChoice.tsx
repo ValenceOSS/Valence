@@ -3,7 +3,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
 import { t } from "@ValenceI18n/t";
-import type { ARemoteChoiceProps } from "./ARemoteChoice.types";
+import type { ARemoteChoiceProps } from "@ValenceMobile/components/TheVideoRemote/components/ARemoteChoice/ARemoteChoice.types";
 
 const styles = StyleSheet.create({
   label: { ...PLAYER_LOOK.styles.action, fontSize: 13 },

@@ -1,6 +1,6 @@
 import { getTableConfig, mysqlTable } from "drizzle-orm/mysql-core";
 import { describe, expect, it } from "vitest";
-import { momentNow } from "./momentNow";
+import { momentNow } from "@ValenceDatabase/mysql/columns/momentNow";
 
 describe("momentNow", () => {
   it("starts at the moment the row is written, to the millisecond", () => {

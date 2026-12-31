@@ -22,8 +22,8 @@ import { CollectionSchema } from "@ValenceContracts/schemas/Collection";
 import { useTheSideStrip } from "@ValenceMobile/hooks/useTheSideStrip";
 import { chooseFromTheMenu } from "@ValenceMobile/testing/chooseFromTheMenu";
 import { theMenuChoices } from "@ValenceMobile/testing/theMenuChoices";
-import { TheLibrary } from "./TheLibrary";
-import type { TheLibraryProps } from "./TheLibrary.types";
+import { TheLibrary } from "@ValenceMobile/components/TheLibrary/TheLibrary";
+import type { TheLibraryProps } from "@ValenceMobile/components/TheLibrary/TheLibrary.types";
 import type { Library, MediaSummary } from "@ValenceContracts/schemas/Library";
 
 jest.mock("@ValenceClient/library/fetchLibrary");

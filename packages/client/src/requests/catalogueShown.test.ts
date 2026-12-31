@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCatalogueEntry } from "@ValenceClient/testing/aCatalogueEntry";
-import { catalogueShown } from "./catalogueShown";
+import { catalogueShown } from "@ValenceClient/requests/catalogueShown";
 import type { CatalogueView } from "@ValenceClient/requests/CatalogueView.types";
 
 const VIEW: CatalogueView = {

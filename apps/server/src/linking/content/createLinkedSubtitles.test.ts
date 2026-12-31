@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { aLinkedAskerAnswering } from "@ValenceServer/testing/aLinkedAskerAnswering";
-import { createLinkedSubtitles } from "./createLinkedSubtitles";
+import { createLinkedSubtitles } from "@ValenceServer/linking/content/createLinkedSubtitles";
 import type { SubtitleService } from "@ValenceServer/subtitles/SubtitleService";
 
 const TRACK = {

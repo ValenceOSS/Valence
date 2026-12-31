@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sweepWindows } from "./sweepWindows";
+import { sweepWindows } from "@ValenceServer/plugins/routes/sweepWindows";
 
 describe("sweepWindows", () => {
   it("forgets keys with nothing left in the window, and keeps the rest", () => {

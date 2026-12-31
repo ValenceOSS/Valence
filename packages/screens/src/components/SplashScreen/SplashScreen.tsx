@@ -15,9 +15,9 @@ import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { layoutBoxOf } from "@ValenceLabs/core/functions/layoutBoxOf";
 import { openSpring } from "@ValenceScreens/motion/openSpring";
-import { splashHandover } from "./splashHandover";
-import { splashIntro } from "./splashIntro";
-import type { SplashScreenProps } from "./SplashScreen.types";
+import { splashHandover } from "@ValenceScreens/components/SplashScreen/splashHandover";
+import { splashIntro } from "@ValenceScreens/components/SplashScreen/splashIntro";
+import type { SplashScreenProps } from "@ValenceScreens/components/SplashScreen/SplashScreen.types";
 import { t } from "@ValenceI18n/t";
 
 const OURS = "valence";

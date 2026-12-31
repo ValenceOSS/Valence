@@ -1,8 +1,8 @@
 import { audiobookTitleOf } from "@ValenceContracts/functions/audiobookTitleOf";
 import type { IAudioMetadata, IChapter } from "music-metadata";
 import type { ChapterMark } from "@ValenceContracts/schemas/Book";
-import { chapterTitleOf } from "./chapterTitleOf";
-import type { ListenBook } from "./BookFile";
+import { chapterTitleOf } from "@ValenceServer/books/chapterTitleOf";
+import type { ListenBook } from "@ValenceServer/books/BookFile";
 
 /**
  * Where a chapter mark falls, in seconds: its own timescale where the file gives one, and otherwise

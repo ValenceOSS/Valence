@@ -6,7 +6,7 @@ import { TITLE_STATUS_NAMES } from "@ValenceClient/requests/TITLE_STATUS_NAMES";
 import { TITLE_STATUSES } from "@ValenceContracts/schemas/AdminCatalogue";
 import { TITLE_STATUS_TONES } from "@ValenceScreens/requests/TITLE_STATUS_TONES";
 import type { TitleStatus } from "@ValenceContracts/schemas/AdminCatalogue";
-import type { CatalogueTilesProps } from "./CatalogueTiles.types";
+import type { CatalogueTilesProps } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/components/CatalogueTiles/CatalogueTiles.types";
 import { t } from "@ValenceI18n/t";
 
 /**

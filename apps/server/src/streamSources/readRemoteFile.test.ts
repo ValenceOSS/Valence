@@ -2,7 +2,7 @@ import { createServer, request } from "node:http";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { OpenPinnedRequestOptions } from "@ValenceCore/network/openPinnedRequest";
-import { readRemoteFile } from "./readRemoteFile";
+import { readRemoteFile } from "@ValenceServer/streamSources/readRemoteFile";
 
 let server: Server;
 let port = 0;

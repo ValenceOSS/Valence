@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readAuditCursor, writeAuditCursor } from "./auditCursor";
+import { readAuditCursor, writeAuditCursor } from "@ValenceServer/audit/auditCursor";
 
 describe("auditCursor", () => {
   it("reads back where it was written", () => {

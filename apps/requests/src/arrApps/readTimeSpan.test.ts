@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readTimeSpan } from "./readTimeSpan";
+import { readTimeSpan } from "@ValenceRequests/arrApps/readTimeSpan";
 
 describe("readTimeSpan", () => {
   it("reads hours, minutes and seconds, with days in front where there are any", () => {

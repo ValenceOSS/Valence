@@ -1,4 +1,4 @@
-import type { RecordingChapters } from "./RecordingChapters";
+import type { RecordingChapters } from "@ValenceServer/books/matching/RecordingChapters";
 
 /**
  * A recording's chapters as they fall in a copy without the words Audible puts before and after every

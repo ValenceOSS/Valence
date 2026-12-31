@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { streamsOf } from "./streamsOf";
+import { streamsOf } from "@ValenceServer/streams/streamsOf";
 
 describe("streamsOf", () => {
   const SESSIONS = [

@@ -1,5 +1,5 @@
 import { aFakeCastClient } from "@ValenceMobile/testing/aFakeCastClient";
-import { castableAudio } from "./castableAudio";
+import { castableAudio } from "@ValenceMobile/music/castableAudio";
 import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
 
 /**

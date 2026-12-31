@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { blackEnough, findCreditsInFrames, findTheCut } from "./findCreditsInFrames";
-import type { KeyframeLook } from "./findCreditsInFrames";
+import {
+  blackEnough,
+  findCreditsInFrames,
+  findTheCut,
+} from "@ValenceServer/segments/findCreditsInFrames";
+import type { KeyframeLook } from "@ValenceServer/segments/findCreditsInFrames";
 
 const scene = (seconds: number, blackPercent = 20): KeyframeLook => ({
   seconds,

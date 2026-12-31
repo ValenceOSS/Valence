@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ClientKindSchema } from "./ClientKind";
+import { ClientKindSchema } from "@ValenceContracts/schemas/ClientKind";
 
 const VideoSettingSchema = z.enum(["subtitles", "audio", "quality", "speed"]);
 

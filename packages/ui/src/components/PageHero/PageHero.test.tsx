@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PageHero } from "./PageHero";
+import { PageHero } from "@ValenceUI/PageHero";
 
 describe("PageHero", () => {
   it("names the page, with the words that matter most set apart", () => {

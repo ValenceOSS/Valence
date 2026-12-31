@@ -4,7 +4,7 @@ import { libraryGlyphOf } from "@ValenceNative/library/libraryGlyphOf";
 import { Toggle } from "@ValenceMobile/components/Toggle/Toggle";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ALibrarySwitchProps } from "./ALibrarySwitch.types";
+import type { ALibrarySwitchProps } from "@ValenceMobile/components/ALibrarySwitch/ALibrarySwitch.types";
 
 const ICON = 20;
 

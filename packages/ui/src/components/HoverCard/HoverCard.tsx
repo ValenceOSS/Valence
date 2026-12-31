@@ -3,7 +3,7 @@ import * as RadixHoverCard from "@radix-ui/react-hover-card";
 import { cn } from "@ValenceUI/cn";
 import { POPUP_MOTION } from "@ValenceUI/animations/motion";
 import { usePortalContainer } from "@ValenceUI/usePortalContainer";
-import type { HoverCardProps } from "./HoverCard.types";
+import type { HoverCardProps } from "@ValenceUI/HoverCard.types";
 
 /**
  * Shows more about whatever the pointer has stopped on, without anything being pressed — a

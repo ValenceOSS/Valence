@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accountOfRequester } from "./accountOfRequester";
+import { accountOfRequester } from "@ValenceServer/arrImport/accountOfRequester";
 
 const ACCOUNTS = [
   { id: "sam", name: "Sam", email: "sam@example.com" },

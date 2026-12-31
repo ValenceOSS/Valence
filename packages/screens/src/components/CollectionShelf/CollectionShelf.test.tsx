@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { CollectionShelf } from "./CollectionShelf";
+import { CollectionShelf } from "@ValenceScreens/components/CollectionShelf/CollectionShelf";
 
 const held = vi.hoisted(() => ({ mayEdit: false, hasSmart: false }));
 

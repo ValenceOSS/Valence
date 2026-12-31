@@ -4,9 +4,9 @@ import { Image } from "expo-image";
 import { usePictureLights } from "@ValenceTv/native/usePictureLights";
 import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
 import { signedHeadersFor } from "@ValenceTv/platform/theSessionToken";
-import { WashLayer } from "./components/WashLayer/WashLayer";
+import { WashLayer } from "@ValenceTv/components/PictureWash/components/WashLayer/WashLayer";
 import type { PictureLight } from "@ValenceTv/native/PictureLight";
-import type { PictureWashProps } from "./PictureWash.types";
+import type { PictureWashProps } from "@ValenceTv/components/PictureWash/PictureWash.types";
 
 const CROSSFADES_MS = 900;
 

@@ -1,6 +1,9 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { INTRO_SKIPPED_SHOWS_MS, useSkippingIntros } from "./useSkippingIntros";
+import {
+  INTRO_SKIPPED_SHOWS_MS,
+  useSkippingIntros,
+} from "@ValenceClient/playback/useSkippingIntros";
 import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 
 const INTRO: MediaSegment = { kind: "intro", startSeconds: 0, endSeconds: 50, source: "manual" };

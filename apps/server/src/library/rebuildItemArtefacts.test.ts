@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { rebuildItemArtefacts } from "./rebuildItemArtefacts";
-import type { RebuildSubject } from "./rebuildItemArtefacts";
+import { rebuildItemArtefacts } from "@ValenceServer/library/rebuildItemArtefacts";
+import type { RebuildSubject } from "@ValenceServer/library/rebuildItemArtefacts";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 import type {
   PreviewSweepSubject,

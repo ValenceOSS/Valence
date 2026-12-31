@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { ASK_AGAIN_IN_SECONDS, createLibraryWorkRunner } from "./createLibraryWorkRunner";
-import { createWorkLock } from "./createWorkLock";
-import { DETECT_SEGMENTS_JOB, SCAN_LIBRARY_JOB } from "./JobQueue";
-import type { DatabaseWorkLock } from "./createDatabaseWorkLock";
+import {
+  ASK_AGAIN_IN_SECONDS,
+  createLibraryWorkRunner,
+} from "@ValenceServer/jobs/createLibraryWorkRunner";
+import { createWorkLock } from "@ValenceServer/jobs/createWorkLock";
+import { DETECT_SEGMENTS_JOB, SCAN_LIBRARY_JOB } from "@ValenceServer/jobs/JobQueue";
+import type { DatabaseWorkLock } from "@ValenceServer/jobs/createDatabaseWorkLock";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const alwaysFree: DatabaseWorkLock = {

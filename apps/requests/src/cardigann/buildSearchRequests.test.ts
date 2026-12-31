@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { buildSearchRequests } from "./buildSearchRequests";
-import { createCategoryMap } from "./createCategoryMap";
-import { queryVariables } from "./queryVariables";
-import { readDefinition } from "./readDefinition";
+import { buildSearchRequests } from "@ValenceRequests/cardigann/buildSearchRequests";
+import { createCategoryMap } from "@ValenceRequests/cardigann/createCategoryMap";
+import { queryVariables } from "@ValenceRequests/cardigann/queryVariables";
+import { readDefinition } from "@ValenceRequests/cardigann/readDefinition";
 import type { ReleaseSearch } from "@ValenceContracts/schemas/Indexer";
 
 const NOW = Date.parse("2026-09-19T12:00:00.000Z");

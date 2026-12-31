@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPushDeliveries } from "./createPushDeliveries";
+import { createPushDeliveries } from "@ValenceServer/notifications/createPushDeliveries";
 
 const DELIVERY = {
   event: "requests.available" as const,

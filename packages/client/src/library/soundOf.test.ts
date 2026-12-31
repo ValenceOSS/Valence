@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { soundOf } from "./soundOf";
+import { soundOf } from "@ValenceClient/library/soundOf";
 
 describe("soundOf", () => {
   it("says nothing where there is no soundtrack", () => {

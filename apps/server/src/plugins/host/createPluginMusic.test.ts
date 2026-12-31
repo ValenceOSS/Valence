@@ -3,7 +3,7 @@ import { A_MUSIC_TRACK_FOR_TEST } from "@ValenceServer/music/A_MUSIC_TRACK_FOR_T
 import { A_PLUGIN_MEDIA_FOR_TEST } from "@ValenceServer/plugins/broker/A_PLUGIN_MEDIA_FOR_TEST";
 import type { MusicService } from "@ValenceServer/music/MusicService";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import { createPluginMusic } from "./createPluginMusic";
+import { createPluginMusic } from "@ValenceServer/plugins/host/createPluginMusic";
 
 const SAM: Viewer = {
   kind: "account",

@@ -1,5 +1,5 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { DialogHeadlineProps } from "./DialogHeadline.types";
+import type { DialogHeadlineProps } from "@ValenceScreens/components/DialogHeadline/DialogHeadline.types";
 
 /**
  * The words laid over a dialog's artwork, whose parts arrive one after another as the dialog opens.

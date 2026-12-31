@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readRequestsSetup } from "./readRequestsSetup";
+import { readRequestsSetup } from "@ValenceServer/requests/readRequestsSetup";
 
 const A_SECRET = "a-secret-long-enough-to-be-worth-keeping";
 

@@ -23,7 +23,7 @@ import type {
   TitleMetadata,
   TitleValue,
 } from "@ValenceContracts/schemas/TitleEdit";
-import type { Actor } from "./createTitleEditStore";
+import type { Actor } from "@ValenceServer/metadata/createTitleEditStore";
 
 type MetadataOutcome = { changeSetId: string | null; metadata: TitleMetadata } | string;
 

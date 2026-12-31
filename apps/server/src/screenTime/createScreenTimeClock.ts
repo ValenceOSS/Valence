@@ -4,13 +4,13 @@ import type {
   ScreenTimeStanding,
 } from "@ValenceContracts/schemas/ScreenTime";
 import type { PresenceEntry } from "@ValenceServer/presence/PresenceService";
-import type { Activity } from "./Activity";
-import { bedtimeAt } from "./bedtimeAt";
-import { emptyDay } from "./emptyDay";
-import { limitsAnything } from "./limitsAnything";
-import { SECONDS_COLUMN_OF } from "./SECONDS_COLUMN_OF";
-import { standingOf } from "./standingOf";
-import type { HeldRules, ScreenTimeStore } from "./ScreenTimeStore";
+import type { Activity } from "@ValenceServer/screenTime/Activity";
+import { bedtimeAt } from "@ValenceServer/screenTime/bedtimeAt";
+import { emptyDay } from "@ValenceServer/screenTime/emptyDay";
+import { limitsAnything } from "@ValenceServer/screenTime/limitsAnything";
+import { SECONDS_COLUMN_OF } from "@ValenceServer/screenTime/SECONDS_COLUMN_OF";
+import { standingOf } from "@ValenceServer/screenTime/standingOf";
+import type { HeldRules, ScreenTimeStore } from "@ValenceServer/screenTime/ScreenTimeStore";
 
 type LocalClock = { day: string; weekday: number; minuteOfDay: number; secondOfMinute: number };
 

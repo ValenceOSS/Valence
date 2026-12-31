@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Animated, Easing } from "react-native";
-import { usePrefersStillness } from "./usePrefersStillness";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 
 const POINTS_A_SECOND = 28;
 

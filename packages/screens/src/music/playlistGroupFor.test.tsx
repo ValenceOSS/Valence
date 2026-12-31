@@ -1,7 +1,7 @@
 import { waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { addToPlaylist, createPlaylist } from "@ValenceClient/music/fetchPlaylists";
-import { playlistGroupFor } from "./playlistGroupFor";
+import { playlistGroupFor } from "@ValenceScreens/music/playlistGroupFor";
 import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
 
 const notify = vi.hoisted(() => ({ worked: vi.fn(), failed: vi.fn() }));

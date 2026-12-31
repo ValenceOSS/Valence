@@ -1,23 +1,23 @@
 import { createBriefVerdicts } from "@ValenceServer/linking/content/createBriefVerdicts";
 import { MINUTE_MS } from "@ValenceCore/tokens/MINUTE_MS";
-import { createRateLimiter } from "./createRateLimiter";
-import { federationReachOf } from "./federationReachOf";
-import { FEDERATION_PATH } from "./FEDERATION_PATH";
-import { peerMayReach } from "./peerMayReach";
-import { signAsPerson } from "./signAsPerson";
+import { createRateLimiter } from "@ValenceServer/linking/createRateLimiter";
+import { federationReachOf } from "@ValenceServer/linking/federationReachOf";
+import { FEDERATION_PATH } from "@ValenceServer/linking/FEDERATION_PATH";
+import { peerMayReach } from "@ValenceServer/linking/peerMayReach";
+import { signAsPerson } from "@ValenceServer/linking/signAsPerson";
 import type {
   FederationAction,
   FederationOutcome,
   SharedLibrary,
 } from "@ValenceContracts/schemas/LinkSharing";
-import type { LinkService } from "./LinkService";
-import type { Admission, LinkSharingService } from "./LinkSharingService";
-import type { LinkSharingStore } from "./LinkSharingStore";
-import type { LinkStore } from "./LinkStore";
-import type { PeerClient } from "./createPeerClient";
-import type { PeerItem } from "./PeerItem";
-import type { PeerSubject } from "./FederationReach";
-import type { ClaimedTitle, PeerClaims } from "./createPeerClaims";
+import type { LinkService } from "@ValenceServer/linking/LinkService";
+import type { Admission, LinkSharingService } from "@ValenceServer/linking/LinkSharingService";
+import type { LinkSharingStore } from "@ValenceServer/linking/LinkSharingStore";
+import type { LinkStore } from "@ValenceServer/linking/LinkStore";
+import type { PeerClient } from "@ValenceServer/linking/createPeerClient";
+import type { PeerItem } from "@ValenceServer/linking/PeerItem";
+import type { PeerSubject } from "@ValenceServer/linking/FederationReach";
+import type { ClaimedTitle, PeerClaims } from "@ValenceServer/linking/createPeerClaims";
 
 const MOST_FROM_A_SERVER = 1200;
 

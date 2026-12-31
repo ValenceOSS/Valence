@@ -1,6 +1,6 @@
 import { isWorthResuming } from "@ValenceContracts/schemas/WatchProgress";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
-import type { WatchedOffline } from "./watchedOffline";
+import type { WatchedOffline } from "@ValenceClient/offline/watchedOffline";
 
 /**
  * Where to carry on a copy kept on this device: from whichever is newer, where it got to here or

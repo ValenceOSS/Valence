@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { identifyDevice } from "@ValenceCore/functions/identifyDevice";
-import type { SignInAttempt } from "./describeSignInAttempt";
-import { auditOfAuthRequest } from "./auditOfAuthRequest";
+import type { SignInAttempt } from "@ValenceServer/auth/describeSignInAttempt";
+import { auditOfAuthRequest } from "@ValenceServer/auth/auditOfAuthRequest";
 
 const CHROME = "Mozilla/5.0 (Macintosh; Intel Mac OS X) Chrome/120.0 Safari/537.36";
 

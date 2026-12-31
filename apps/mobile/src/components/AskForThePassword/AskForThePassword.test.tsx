@@ -6,7 +6,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { signInAsProfile } from "@ValenceClient/profiles/fetchEveryone";
 import { askForPasswordReset } from "@ValenceClient/session/askForPasswordReset";
 import { fetchServerBuildInfo } from "@ValenceClient/about/fetchServerBuildInfo";
-import { AskForThePassword } from "./AskForThePassword";
+import { AskForThePassword } from "@ValenceMobile/components/AskForThePassword/AskForThePassword";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";

@@ -2,7 +2,7 @@ import { render } from "@testing-library/react-native";
 import { chooseFromTheMenu } from "@ValenceMobile/testing/chooseFromTheMenu";
 import { theMenu } from "@ValenceMobile/testing/theMenu";
 import { theMenuChoices } from "@ValenceMobile/testing/theMenuChoices";
-import { AChoiceMenu } from "./AChoiceMenu";
+import { AChoiceMenu } from "@ValenceMobile/components/AChoiceMenu/AChoiceMenu";
 
 const LASTS = [
   { id: "day", label: "A day" },

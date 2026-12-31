@@ -1,4 +1,4 @@
-import { bloomsOf } from "./bloomsOf";
+import { bloomsOf } from "@ValenceMobile/components/AMoodBackground/components/APaletteLayer/bloomsOf";
 
 describe("bloomsOf", () => {
   it("blooms each light where it was read, in its colour", () => {

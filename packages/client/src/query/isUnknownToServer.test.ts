@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isUnknownToServer } from "./isUnknownToServer";
+import { isUnknownToServer } from "@ValenceClient/query/isUnknownToServer";
 
 describe("isUnknownToServer", () => {
   it("knows the address is unknown where a newer server refuses it as such", () => {

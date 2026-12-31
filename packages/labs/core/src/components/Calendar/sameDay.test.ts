@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sameDay } from "./sameDay";
+import { sameDay } from "@ValenceLabs/core/components/Calendar/sameDay";
 
 describe("sameDay", () => {
   it("matches two times on one day", () => {

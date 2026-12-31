@@ -2,7 +2,7 @@ import { waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useDiscoverSearch } from "./useDiscoverSearch";
+import { useDiscoverSearch } from "@ValenceClient/requests/useDiscoverSearch";
 import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";

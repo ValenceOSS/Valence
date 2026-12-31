@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { CustomiseMusicHome } from "./CustomiseMusicHome";
+import { CustomiseMusicHome } from "@ValenceScreens/components/MusicPage/components/MusicHome/components/CustomiseMusicHome/CustomiseMusicHome";
 
 const CHOSEN = {
   country: null,

@@ -4,7 +4,7 @@ import type {
   HomePreferences,
   HomePreferencesChange,
 } from "@ValenceContracts/schemas/HomePreferences";
-import { useKeepGenreOffHome } from "./useKeepGenreOffHome";
+import { useKeepGenreOffHome } from "@ValenceScreens/home/useKeepGenreOffHome";
 
 type Asked = HomePreferencesChange | ((was: HomePreferences) => HomePreferencesChange);
 

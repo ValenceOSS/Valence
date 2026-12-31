@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChoicePanel } from "@ValenceTv/components/ChoicePanel/ChoicePanel";
 import { useMenuToClose } from "@ValenceTv/navigation/useMenuToClose";
-import type { FilterPanelProps } from "./FilterPanel.types";
+import type { FilterPanelProps } from "@ValenceTv/screens/Catalogue/components/FilterPanel/FilterPanel.types";
 import { t } from "@ValenceI18n/t";
 
 const ANY = "any";

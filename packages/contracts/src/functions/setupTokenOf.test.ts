@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { setupTokenOf } from "./setupTokenOf";
+import { setupTokenOf } from "@ValenceContracts/functions/setupTokenOf";
 
 describe("setupTokenOf", () => {
   it("reads the token from a setup link", () => {

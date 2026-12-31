@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { MUSIC_SONG_SORTS } from "@ValenceContracts/constants/MUSIC_SONG_SORTS";
-import { MusicTrackSchema } from "./Music";
+import { MusicTrackSchema } from "@ValenceContracts/schemas/Music";
 
 const MusicSongSortSchema = z.enum(MUSIC_SONG_SORTS);
 

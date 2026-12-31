@@ -3,7 +3,7 @@ import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
-import type { VersionRowProps } from "./VersionRow.types";
+import type { VersionRowProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleVersions/components/VersionRow/VersionRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

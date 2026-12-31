@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
-import { ProfileRoster } from "./ProfileRoster";
+import { ProfileRoster } from "@ValenceScreens/components/ProfileRoster/ProfileRoster";
 
 const OWNER = aViewerProfile({ id: "dan", name: "Dan", hasPin: true });
 const KID = aViewerProfile({ id: "kid", name: "Kid", isOwner: false, mayRequest: false });

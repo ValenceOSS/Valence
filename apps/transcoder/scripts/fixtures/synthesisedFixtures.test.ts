@@ -5,7 +5,7 @@ import {
   SYNTHESISED,
   synthesisedUpTo,
   toolUrl,
-} from "./synthesisedFixtures";
+} from "@ValenceTranscoder/fixtures/synthesisedFixtures";
 
 const named = (name: string) => {
   const found = SYNTHESISED.find((fixture) => fixture.name === name);

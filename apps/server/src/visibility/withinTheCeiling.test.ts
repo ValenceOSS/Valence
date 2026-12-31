@@ -7,7 +7,7 @@ import {
   viewerProfile,
 } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import { withinTheCeiling } from "./withinTheCeiling";
+import { withinTheCeiling } from "@ValenceServer/visibility/withinTheCeiling";
 import { aVisibilityPlayground } from "@ValenceServer/visibility/aVisibilityPlayground";
 
 const STARTING_POSTGRES_MS = 60_000;

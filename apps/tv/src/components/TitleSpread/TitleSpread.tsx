@@ -10,7 +10,7 @@ import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
 import { PreviewBackdrop } from "@ValenceTv/components/PreviewBackdrop/PreviewBackdrop";
 import { TitleLockup } from "@ValenceTv/components/TitleLockup/TitleLockup";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { TitleSpreadProps } from "./TitleSpread.types";
+import type { TitleSpreadProps } from "@ValenceTv/components/TitleSpread/TitleSpread.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

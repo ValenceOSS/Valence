@@ -1,8 +1,8 @@
 import { eq, sql } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { PLAYGROUND } from "./PLAYGROUND";
-import { aPlayground } from "./aPlayground";
-import { incoming } from "./incoming";
+import { PLAYGROUND } from "@ValenceDatabase/mysql/PLAYGROUND";
+import { aPlayground } from "@ValenceDatabase/mysql/aPlayground";
+import { incoming } from "@ValenceDatabase/mysql/incoming";
 
 describe("incoming", () => {
   it("reads it back on a row already there", async () => {

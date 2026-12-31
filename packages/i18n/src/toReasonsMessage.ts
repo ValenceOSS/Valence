@@ -1,5 +1,5 @@
-import type { Message } from "./MessageSchema";
-import { toMessage } from "./toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 /**
  * Runs several separate reasons together as one message.

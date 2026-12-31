@@ -1,10 +1,16 @@
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { describe, expect, it, vi } from "vitest";
-import { scanLibrary, selectChanged } from "./scanLibrary";
-import type { MediaRow, ScanPhase, ScannedFile, ScannedItem, StoredItem } from "./scanLibrary";
-import type { MediaFacts, MetadataProvider } from "./MetadataProvider";
-import type { SeasonSourceRow } from "./SeasonSourceRow.types";
-import { resolveSeriesKey } from "./resolveSeriesKey";
+import { scanLibrary, selectChanged } from "@ValenceServer/library/scanLibrary";
+import type {
+  MediaRow,
+  ScanPhase,
+  ScannedFile,
+  ScannedItem,
+  StoredItem,
+} from "@ValenceServer/library/scanLibrary";
+import type { MediaFacts, MetadataProvider } from "@ValenceServer/library/MetadataProvider";
+import type { SeasonSourceRow } from "@ValenceServer/library/SeasonSourceRow.types";
+import { resolveSeriesKey } from "@ValenceServer/library/resolveSeriesKey";
 import type {
   MediaInput,
   MediaProbe,

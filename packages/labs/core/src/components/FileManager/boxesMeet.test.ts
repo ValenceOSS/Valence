@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boxesMeet } from "./boxesMeet";
+import { boxesMeet } from "@ValenceLabs/core/components/FileManager/boxesMeet";
 
 const box = (left: number, top: number, right: number, bottom: number) => ({
   left,

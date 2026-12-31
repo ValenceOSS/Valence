@@ -1,6 +1,6 @@
-import { runsOf } from "./runsOf";
-import { curveThrough } from "./curveThrough";
-import type { Point } from "./Chart.types";
+import { runsOf } from "@ValenceLabs/graphs/components/Chart/runsOf";
+import { curveThrough } from "@ValenceLabs/graphs/components/Chart/curveThrough";
+import type { Point } from "@ValenceLabs/graphs/components/Chart/Chart.types";
 
 /** The smooth line through a series closed down to a baseline beneath it, for the soft fill under a line. */
 const monotoneArea = (points: readonly (Point | null)[], base: number): string =>

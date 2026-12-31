@@ -1,7 +1,7 @@
 import { MIX_KINDS } from "@ValenceContracts/schemas/MusicMix";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { fetchMix, fetchMixes } from "./fetchMixes";
+import { fetchMix, fetchMixes } from "@ValenceClient/music/fetchMixes";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Answer = { ok: boolean; status: number; json: () => Promise<JsonValue> };

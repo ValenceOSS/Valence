@@ -8,7 +8,7 @@ import { VALENCE } from "@ValenceScreens/components/AdminArea/components/Library
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
-import type { FulfilmentFieldsProps } from "./FulfilmentFields.types";
+import type { FulfilmentFieldsProps } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/components/FulfilmentFields/FulfilmentFields.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,7 +1,7 @@
 import { X as XIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceUI/Button";
 import { Icon } from "@ValenceUI/Icon";
-import type { AppliedFiltersProps } from "./AppliedFilters.types";
+import type { AppliedFiltersProps } from "@ValenceUI/AppliedFilters.types";
 import { t } from "@ValenceI18n/t";
 
 /**

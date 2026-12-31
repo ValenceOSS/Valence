@@ -18,7 +18,7 @@ import { watchJob } from "@ValenceScreens/components/AdminArea/scanCoordinator";
 import type { Book } from "@ValenceContracts/schemas/Book";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
-import type { MediaTabProps } from "./MediaTab.types";
+import type { MediaTabProps } from "@ValenceScreens/components/AdminArea/components/MediaTab/MediaTab.types";
 import { t } from "@ValenceI18n/t";
 
 const NO_ALBUMS: MusicAlbum[] = [];

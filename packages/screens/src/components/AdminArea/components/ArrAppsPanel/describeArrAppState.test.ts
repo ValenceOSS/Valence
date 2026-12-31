@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ArrApp } from "@ValenceContracts/schemas/ArrApp";
-import { describeArrAppState } from "./describeArrAppState";
+import { describeArrAppState } from "@ValenceScreens/components/AdminArea/components/ArrAppsPanel/describeArrAppState";
 
 const APP: ArrApp = {
   id: "3f0e8a52-7b1c-4d2e-9f3a-5b6c7d8e9f01",

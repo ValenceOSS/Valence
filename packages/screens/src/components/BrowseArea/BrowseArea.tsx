@@ -45,7 +45,10 @@ import { MediaGrid } from "@ValenceScreens/components/MediaGrid/MediaGrid";
 import { GridSizeChooser } from "@ValenceScreens/components/GridSizeChooser/GridSizeChooser";
 import { readGridSize, saveGridSize } from "@ValenceScreens/library/gridSizePreference";
 import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
-import type { BrowseAreaProps, BrowseKind } from "./BrowseArea.types";
+import type {
+  BrowseAreaProps,
+  BrowseKind,
+} from "@ValenceScreens/components/BrowseArea/BrowseArea.types";
 import { bookQueries } from "@ValenceClient/query/bookQueries";
 import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
 import { AppliedFilters } from "@ValenceLabs/core/components/AppliedFilters/AppliedFilters";

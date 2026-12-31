@@ -57,17 +57,20 @@ import type { TabNavItem } from "@ValenceLabs/core/components/Tabs/Tabs.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { thePageScroller } from "@ValenceLabs/core/functions/thePageScroller";
 import { usePageScroll } from "@ValenceScreens/scrolling/usePageScroll";
-import { ShellBar } from "./components/ShellBar/ShellBar";
+import { ShellBar } from "@ValenceScreens/components/AppShell/components/ShellBar/ShellBar";
 import { useTheme } from "@ValenceClient/shell/useTheme";
 import { THEME_CHOICES } from "@ValenceScreens/theme/themeChoices";
 import { useMotion } from "@ValenceClient/shell/useMotion";
 import { MOTION_CHOICES } from "@ValenceScreens/motion/motionChoices";
-import { BROWSE_SECTIONS } from "./AppShell.types";
+import { BROWSE_SECTIONS } from "@ValenceScreens/components/AppShell/AppShell.types";
 import { BrandMark } from "@ValenceScreens/components/BrandMark/BrandMark";
-import { ShellHistory } from "./components/ShellHistory/ShellHistory";
+import { ShellHistory } from "@ValenceScreens/components/AppShell/components/ShellHistory/ShellHistory";
 import { AccountFace } from "@ValenceScreens/components/AppShell/components/AccountFace/AccountFace";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
-import type { AppShellProps, ShellSection } from "./AppShell.types";
+import type {
+  AppShellProps,
+  ShellSection,
+} from "@ValenceScreens/components/AppShell/AppShell.types";
 import { t } from "@ValenceI18n/t";
 import { DESKTOP_APP_ADDRESS } from "@ValenceScreens/desktop/DESKTOP_APP_ADDRESS";
 import { desktopAppOffer } from "@ValenceScreens/desktop/desktopAppOffer";

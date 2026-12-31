@@ -1,4 +1,4 @@
-import { WHERE_CHOICE } from "./WHERE_CHOICE";
+import { WHERE_CHOICE } from "@ValenceClient/library/WHERE_CHOICE";
 import type { Library } from "@ValenceContracts/schemas/Library";
 
 /**

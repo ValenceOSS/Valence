@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { realtimeBackoffMs } from "./realtimeBackoffMs";
+import { realtimeBackoffMs } from "@ValenceClient/realtime/realtimeBackoffMs";
 
 describe("realtimeBackoffMs", () => {
   it("tries again quickly the first time, since most drops are momentary", () => {

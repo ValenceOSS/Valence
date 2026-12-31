@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GIVE_UP_DEFAULTS } from "@ValenceContracts/schemas/GiveUpRules";
-import { rulesOfClient } from "./rulesOfClient";
+import { rulesOfClient } from "@ValenceRequests/downloads/rulesOfClient";
 
 describe("rulesOfClient", () => {
   it("follows the defaults where the client says nothing", () => {

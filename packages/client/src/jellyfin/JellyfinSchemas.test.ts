@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { JellyfinItemSchema, JellyfinPublicInfoSchema } from "./JellyfinSchemas";
+import {
+  JellyfinItemSchema,
+  JellyfinPublicInfoSchema,
+} from "@ValenceClient/jellyfin/JellyfinSchemas";
 
 describe("JellyfinSchemas", () => {
   it("reads an item with the nulls Jellyfin sends", () => {

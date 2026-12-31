@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { describe, expect, it } from "vitest";
-import { DATABASE_ENV } from "./DATABASE_ENV";
+import { DATABASE_ENV } from "@ValenceDatabase/DATABASE_ENV";
 
 const Schema = z.object(DATABASE_ENV);
 

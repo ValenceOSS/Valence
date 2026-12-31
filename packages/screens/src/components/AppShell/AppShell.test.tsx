@@ -6,11 +6,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { chosenTheme } from "@ValenceClient/shell/theme";
 import { chosenMotion } from "@ValenceClient/shell/motion";
 import type { MoodBackgroundProps } from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
-import { AppShell } from "./AppShell";
+import { AppShell } from "@ValenceScreens/components/AppShell/AppShell";
 
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import type { AppShellProps } from "./AppShell.types";
+import type { AppShellProps } from "@ValenceScreens/components/AppShell/AppShell.types";
 
 vi.mock("@ValenceLabs/core/components/MoodBackground/MoodBackground", () => ({
   MoodBackground: ({ lights = [] }: MoodBackgroundProps) => (

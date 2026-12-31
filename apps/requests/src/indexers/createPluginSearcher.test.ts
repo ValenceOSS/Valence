@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
-import { createPluginSearcher } from "./createPluginSearcher";
+import { createPluginSearcher } from "@ValenceRequests/indexers/createPluginSearcher";
 
 const CLIENT = {
   id: "6f1c3c43-3a8e-4f5b-9f39-2f9f0d6c1a11",

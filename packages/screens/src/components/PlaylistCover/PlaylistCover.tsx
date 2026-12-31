@@ -3,7 +3,7 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { MonogramArt } from "@ValenceLabs/core/components/MonogramArt/MonogramArt";
 import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
-import type { PlaylistCoverProps } from "./PlaylistCover.types";
+import type { PlaylistCoverProps } from "@ValenceScreens/components/PlaylistCover/PlaylistCover.types";
 
 const BASE_TEXT_PX = 16;
 /**

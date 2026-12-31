@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aJellyfinServer } from "./testing/aJellyfinServer";
+import { aJellyfinServer } from "@ValenceServer/jellyfin/testing/aJellyfinServer";
 
 describe("registerJellyfinUsers", () => {
   it("sign in and hand back a token, a user and a session", async () => {

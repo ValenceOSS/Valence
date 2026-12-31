@@ -6,7 +6,7 @@ import { TextField } from "@ValenceUI/TextField";
 import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
 import { t } from "@ValenceI18n/t";
-import type { ServiceKeyRowProps } from "./ServiceKeyRow.types";
+import type { ServiceKeyRowProps } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/ServiceKeyRow/ServiceKeyRow.types";
 
 /**
  * An online service that needs a key: whether one is saved, and a button that opens a field to set

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPartyRelayHub } from "./createPartyRelayHub";
+import { createPartyRelayHub } from "@ValenceServer/linking/parties/createPartyRelayHub";
 
 const FILMS = "00000000-0000-4000-8000-0000000000f1";
 

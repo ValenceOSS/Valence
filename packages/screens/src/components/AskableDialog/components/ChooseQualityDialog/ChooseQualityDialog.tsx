@@ -3,7 +3,7 @@ import { Dialog } from "@ValenceUI/Dialog";
 import { DialogContent } from "@ValenceUI/DialogContent";
 import { DialogFooter } from "@ValenceUI/DialogFooter";
 import { DialogTitle } from "@ValenceUI/DialogTitle";
-import type { ChooseQualityDialogProps } from "./ChooseQualityDialog.types";
+import type { ChooseQualityDialogProps } from "@ValenceScreens/components/AskableDialog/components/ChooseQualityDialog/ChooseQualityDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

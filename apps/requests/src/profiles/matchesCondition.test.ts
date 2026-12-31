@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
-import { matchesCondition } from "./matchesCondition";
+import { matchesCondition } from "@ValenceRequests/profiles/matchesCondition";
 import type { FormatCondition } from "@ValenceContracts/schemas/QualityProfile";
 
 const TITLE = "Dune.2021.2160p.WEB-DL.DV.HDR10.DDP5.1.Atmos.H.265-FLUX";

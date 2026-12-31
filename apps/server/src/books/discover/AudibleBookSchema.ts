@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { AudibleBook } from "./AudibleBook";
+import type { AudibleBook } from "@ValenceServer/books/discover/AudibleBook";
 
 const AudibleBookSchema = z.object({
   asin: z.string(),

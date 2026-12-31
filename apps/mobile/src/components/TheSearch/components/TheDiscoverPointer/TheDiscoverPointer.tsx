@@ -4,7 +4,7 @@ import { useDiscoverSearch } from "@ValenceClient/requests/useDiscoverSearch";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheDiscoverPointerProps } from "./TheDiscoverPointer.types";
+import type { TheDiscoverPointerProps } from "@ValenceMobile/components/TheSearch/components/TheDiscoverPointer/TheDiscoverPointer.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

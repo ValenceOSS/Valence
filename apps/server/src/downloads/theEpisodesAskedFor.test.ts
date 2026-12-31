@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { theEpisodesAskedFor } from "./theEpisodesAskedFor";
+import { theEpisodesAskedFor } from "@ValenceServer/downloads/theEpisodesAskedFor";
 
 const EPISODES = [{ id: "one" }, { id: "two" }, { id: "three" }];
 

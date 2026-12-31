@@ -9,7 +9,7 @@ import { TheNextEpisode } from "@ValenceMobile/components/Watching/components/Th
 import { TheControls } from "@ValenceMobile/components/Watching/components/TheControls/TheControls";
 import { TheSkip } from "@ValenceMobile/components/Watching/components/TheSkip/TheSkip";
 import { TheSubtitles } from "@ValenceMobile/components/Watching/components/TheSubtitles/TheSubtitles";
-import type { TheMovingPartsProps } from "./TheMovingParts.types";
+import type { TheMovingPartsProps } from "@ValenceMobile/components/Watching/components/TheMovingParts/TheMovingParts.types";
 
 /**
  * Everything in the player that moves with the film: the offer to skip, the offer of the next

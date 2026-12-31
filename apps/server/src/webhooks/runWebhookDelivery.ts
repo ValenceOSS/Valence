@@ -1,8 +1,8 @@
 import { WebhookPayloadSchema } from "@ValenceContracts/schemas/Webhook";
-import type { WebhookBrand } from "./WebhookBrand";
-import { deliverWebhook } from "./deliverWebhook";
-import type { WebhookFetcher } from "./deliverWebhook";
-import type { WebhookStore } from "./WebhookStore";
+import type { WebhookBrand } from "@ValenceServer/webhooks/WebhookBrand";
+import { deliverWebhook } from "@ValenceServer/webhooks/deliverWebhook";
+import type { WebhookFetcher } from "@ValenceServer/webhooks/deliverWebhook";
+import type { WebhookStore } from "@ValenceServer/webhooks/WebhookStore";
 import { t } from "@ValenceI18n/t";
 
 type RunWebhookDeliveryOptions = {

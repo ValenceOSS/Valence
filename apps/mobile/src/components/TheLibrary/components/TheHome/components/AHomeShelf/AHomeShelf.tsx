@@ -18,7 +18,7 @@ import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { isDrawnAlike } from "@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/isDrawnAlike";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { ComingUp } from "@ValenceContracts/schemas/Show";
-import type { AHomeShelfProps } from "./AHomeShelf.types";
+import type { AHomeShelfProps } from "@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -6,8 +6,8 @@ import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFo
 import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
 import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
-import { ProfileTitles } from "./components/ProfileTitles/ProfileTitles";
-import type { ProfileTitlesDialogProps } from "./ProfileTitlesDialog.types";
+import { ProfileTitles } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileTitlesDialog/components/ProfileTitles/ProfileTitles";
+import type { ProfileTitlesDialogProps } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileTitlesDialog/ProfileTitlesDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

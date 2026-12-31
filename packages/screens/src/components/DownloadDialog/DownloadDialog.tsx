@@ -21,7 +21,7 @@ import { detectFromBrowser } from "@ValenceClient/playback/detectFromBrowser";
 import { DownloadOptions } from "@ValenceScreens/components/DownloadDialog/components/DownloadOptions/DownloadOptions";
 import { readFreeSpace } from "@ValenceScreens/downloads/readFreeSpace";
 import type { DownloadQuality } from "@ValenceContracts/schemas/Download";
-import type { DownloadDialogProps } from "./DownloadDialog.types";
+import type { DownloadDialogProps } from "@ValenceScreens/components/DownloadDialog/DownloadDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

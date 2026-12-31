@@ -10,7 +10,7 @@ import { pluginImageUrl } from "@ValenceClient/plugins/pluginImageUrl";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { ARowBlockProps } from "./ARowBlock.types";
+import type { ARowBlockProps } from "@ValenceMobile/components/APluginSurface/components/ARowBlock/ARowBlock.types";
 
 const styles = StyleSheet.create({
   badge: { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },

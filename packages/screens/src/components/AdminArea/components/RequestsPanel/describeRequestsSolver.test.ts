@@ -1,7 +1,7 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
 import { NO_WORK, SOLVER_NOT_USED } from "@ValenceContracts/schemas/Requests";
-import { describeRequestsSolver } from "./describeRequestsSolver";
+import { describeRequestsSolver } from "@ValenceScreens/components/AdminArea/components/RequestsPanel/describeRequestsSolver";
 import type { RequestsOverview, RequestsSolver } from "@ValenceContracts/schemas/Requests";
 
 /**

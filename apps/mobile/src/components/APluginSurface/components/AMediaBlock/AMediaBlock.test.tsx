@@ -4,7 +4,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchMediaDetail } from "@ValenceClient/library/fetchLibrary";
 import { MediaDetailSchema } from "@ValenceContracts/schemas/Library";
-import { AMediaBlock } from "./AMediaBlock";
+import { AMediaBlock } from "@ValenceMobile/components/APluginSurface/components/AMediaBlock/AMediaBlock";
 
 jest.mock("@ValenceClient/library/fetchLibrary", () => ({
   ...jest.requireActual<object>("@ValenceClient/library/fetchLibrary"),

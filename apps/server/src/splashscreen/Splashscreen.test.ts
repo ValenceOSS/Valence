@@ -13,7 +13,7 @@ import { createMemoryWatchProgressService } from "@ValenceServer/progress/create
 import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
 import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
 import { createMemoryProfileService } from "@ValenceServer/profiles/createMemoryProfileService";
-import { createMemorySplashscreenStore } from "./createMemorySplashscreenStore";
+import { createMemorySplashscreenStore } from "@ValenceServer/splashscreen/createMemorySplashscreenStore";
 
 const WayInSchema = z.object({ splashscreen: z.string().nullable() });
 

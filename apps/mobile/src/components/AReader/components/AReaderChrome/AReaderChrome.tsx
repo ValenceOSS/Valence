@@ -13,7 +13,7 @@ import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { readerBarLook } from "@ValenceMobile/components/AReader/readerBarLook";
-import type { AReaderChromeProps } from "./AReaderChrome.types";
+import type { AReaderChromeProps } from "@ValenceMobile/components/AReader/components/AReaderChrome/AReaderChrome.types";
 import { t } from "@ValenceI18n/t";
 
 const BAR = 52;

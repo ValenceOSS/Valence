@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { keepCanonical } from "./keepCanonical";
+import { keepCanonical } from "@ValenceLanding/components/LandingShell/keepCanonical";
 
 afterEach(() => {
   document.head.querySelector('link[rel="canonical"]')?.remove();

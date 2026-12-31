@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { PluginSurface } from "./PluginSurface";
+import { PluginSurface } from "@ValenceScreens/components/PluginSurface/PluginSurface";
 import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
 
 const EVERY_BLOCK: Surface = {

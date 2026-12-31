@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameOfAccel } from "./nameOfAccel";
+import { nameOfAccel } from "@ValenceScreens/admin/nameOfAccel";
 
 describe("nameOfAccel", () => {
   it("names a backend the way the setting does", () => {

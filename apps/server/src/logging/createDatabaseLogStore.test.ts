@@ -5,8 +5,8 @@ import {
   LogHistogramQuerySchema,
   LogQuerySchema,
 } from "@ValenceContracts/schemas/Log";
-import { createDatabaseLogStore } from "./createDatabaseLogStore";
-import type { StoredLog } from "./Logger";
+import { createDatabaseLogStore } from "@ValenceServer/logging/createDatabaseLogStore";
+import type { StoredLog } from "@ValenceServer/logging/Logger";
 
 const STARTING_POSTGRES_MS = 60_000;
 

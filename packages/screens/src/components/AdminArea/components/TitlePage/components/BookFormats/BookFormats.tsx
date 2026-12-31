@@ -3,7 +3,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { describeNarration } from "@ValenceClient/requests/describeNarration";
 import { partOfItem } from "@ValenceClient/requests/partOfItem";
 import { TITLE_PART_LOOKS } from "@ValenceScreens/requests/TITLE_PART_LOOKS";
-import type { BookFormatsProps } from "./BookFormats.types";
+import type { BookFormatsProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/BookFormats/BookFormats.types";
 import { t } from "@ValenceI18n/t";
 
 /**

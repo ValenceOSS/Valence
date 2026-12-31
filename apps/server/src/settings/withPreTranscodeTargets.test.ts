@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PreTranscodingSettingsSchema } from "@ValenceContracts/schemas/PreTranscoding";
-import { withPreTranscodeTargets } from "./withPreTranscodeTargets";
+import { withPreTranscodeTargets } from "@ValenceServer/settings/withPreTranscodeTargets";
 
 describe("withPreTranscodeTargets", () => {
   it("carries a single saved copy over as the only rung of a ladder", () => {

@@ -3,7 +3,7 @@ import { favourite, mediaItem, rating, watchHistory } from "#dialect/Schema";
 import { indexLikeness } from "@ValenceServer/likeness/indexLikeness";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { readPickedForYou } from "./readPickedForYou";
+import { readPickedForYou } from "@ValenceServer/taste/readPickedForYou";
 
 const STARTING_POSTGRES_MS = 60_000;
 

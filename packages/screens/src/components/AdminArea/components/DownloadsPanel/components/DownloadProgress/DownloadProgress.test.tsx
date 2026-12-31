@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { DownloadProgress } from "./DownloadProgress";
+import { DownloadProgress } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/DownloadProgress/DownloadProgress";
 
 describe("DownloadProgress", () => {
   it("slides its bar and gives no share while it does not know how large it is", () => {

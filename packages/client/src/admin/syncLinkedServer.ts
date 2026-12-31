@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { sendToLinking } from "./sendToLinking";
+import { sendToLinking } from "@ValenceClient/admin/sendToLinking";
 import type { Sent } from "@ValenceClient/requests/sendToRequests";
 
 const LinkSyncSchema = z.object({

@@ -5,7 +5,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { APlayerPanel } from "@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel";
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
 import { FONTS } from "@ValenceNative/theme/FONTS";
-import type { TheSettingsProps } from "./TheSettings.types";
+import type { TheSettingsProps } from "@ValenceMobile/components/Watching/components/TheSettings/TheSettings.types";
 import { t } from "@ValenceI18n/t";
 
 const { colours } = PLAYER_LOOK;

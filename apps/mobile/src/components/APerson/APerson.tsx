@@ -25,7 +25,7 @@ import { usePictureTint } from "@ValenceMobile/hooks/usePictureTint";
 import { GROUND } from "@ValenceMobile/theme/GROUND";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import type { CatalogueTitle, PersonCredit } from "@ValenceContracts/schemas/CatalogueTitle";
-import type { APersonProps } from "./APerson.types";
+import type { APersonProps } from "@ValenceMobile/components/APerson/APerson.types";
 import { t } from "@ValenceI18n/t";
 
 const NO_WORK: readonly CatalogueTitle[] = [];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { daysBetween } from "./daysBetween";
+import { daysBetween } from "@ValenceLabs/core/components/ReleaseTimeline/daysBetween";
 
 describe("daysBetween", () => {
   it("lists every day between two, both included", () => {

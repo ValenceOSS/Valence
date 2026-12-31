@@ -1,5 +1,5 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { FaceRingProps } from "./FaceRing.types";
+import type { FaceRingProps } from "@ValenceScreens/components/FaceRing/FaceRing.types";
 
 /**
  * A face in a ring of glass, a translucent band with a fine bright edge, as a profile's face is

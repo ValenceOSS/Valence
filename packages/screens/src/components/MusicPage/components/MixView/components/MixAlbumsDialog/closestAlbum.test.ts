@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
-import { closestAlbum } from "./closestAlbum";
+import { closestAlbum } from "@ValenceScreens/components/MusicPage/components/MixView/components/MixAlbumsDialog/closestAlbum";
 
 const titled = (title: string): CatalogueTitle => ({
   kind: "album",

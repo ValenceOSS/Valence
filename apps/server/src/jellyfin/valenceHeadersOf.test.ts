@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { valenceHeadersOf } from "./valenceHeadersOf";
-import { aJellyfinOrigin } from "./testing/aJellyfinOrigin";
+import { valenceHeadersOf } from "@ValenceServer/jellyfin/valenceHeadersOf";
+import { aJellyfinOrigin } from "@ValenceServer/jellyfin/testing/aJellyfinOrigin";
 
 describe("valenceHeadersOf", () => {
   it("carries a session token as a bearer", () => {

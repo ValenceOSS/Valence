@@ -20,7 +20,7 @@ import { artworkOfANotification } from "@ValenceClient/notifications/artworkOfAN
 import { whatANotificationIsAbout } from "@ValenceClient/notifications/whatANotificationIsAbout";
 import type { NotificationSubject } from "@ValenceClient/notifications/whatANotificationIsAbout";
 import type { NotificationEvent } from "@ValenceContracts/schemas/Notification";
-import type { NotificationPictureProps } from "./NotificationPicture.types";
+import type { NotificationPictureProps } from "@ValenceScreens/components/NotificationBell/components/NotificationList/components/NotificationPicture/NotificationPicture.types";
 
 const EVENT_ICONS: Readonly<Record<NotificationEvent, IconGlyph>> = {
   "media.added": FilmIcon,

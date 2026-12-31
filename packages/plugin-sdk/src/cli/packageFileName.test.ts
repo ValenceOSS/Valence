@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { packageFileName } from "./packageFileName";
+import { packageFileName } from "@ValenceSDK/cli/packageFileName";
 
 describe("packageFileName", () => {
   it("names a package after its id and version", () => {

@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { useArrivals } from "./useArrivals";
+import { useArrivals } from "@ValenceScreens/motion/useArrivals";
 
 describe("useArrivals", () => {
   it("has a card seen for the first time arrive from hidden", () => {

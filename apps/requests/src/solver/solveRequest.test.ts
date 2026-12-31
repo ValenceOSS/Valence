@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { aSitePage } from "@ValenceRequests/testing/aSitePage";
 import { anAnswer } from "@ValenceRequests/testing/anAnswer";
-import { solveRequest } from "./solveRequest";
+import { solveRequest } from "@ValenceRequests/solver/solveRequest";
 
 const A_GET = {
   url: "https://example.org/search?q=a",

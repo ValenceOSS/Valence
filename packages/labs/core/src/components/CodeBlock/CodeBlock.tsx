@@ -1,12 +1,12 @@
-import { codeTokenStyles } from "./codeTokenStyles";
+import { codeTokenStyles } from "@ValenceLabs/core/components/CodeBlock/codeTokenStyles";
 import { useCopied } from "@ValenceLabs/core/functions/useCopied";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { Check, Copy } from "@keyline-icons/react";
 import { useMemo } from "react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
-import { linesOf } from "./linesOf";
-import { tokensOf } from "./tokensOf";
-import type { CodeBlockProps } from "./CodeBlock.types";
+import { linesOf } from "@ValenceLabs/core/components/CodeBlock/linesOf";
+import { tokensOf } from "@ValenceLabs/core/components/CodeBlock/tokensOf";
+import type { CodeBlockProps } from "@ValenceLabs/core/components/CodeBlock/CodeBlock.types";
 
 const isMarked = (line: number, marked: CodeBlockProps["marked"]) =>
   marked?.some((m) => (typeof m === "number" ? m === line : line >= m[0] && line <= m[1])) ?? false;

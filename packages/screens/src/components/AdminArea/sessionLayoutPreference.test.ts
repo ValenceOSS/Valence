@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readSessionLayout, saveSessionLayout } from "./sessionLayoutPreference";
+import {
+  readSessionLayout,
+  saveSessionLayout,
+} from "@ValenceScreens/components/AdminArea/sessionLayoutPreference";
 
 afterEach(() => {
   window.localStorage.clear();

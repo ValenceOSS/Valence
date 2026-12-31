@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readPlaylistFile } from "./readPlaylistFile";
+import { readPlaylistFile } from "@ValenceServer/playlists/import/readPlaylistFile";
 
 describe("readPlaylistFile", () => {
   it("reads an M3U playlist from its descriptions and lengths, or else its file names", () => {

@@ -1,5 +1,5 @@
-import type { BrowserPlayerGap } from "./BrowserPlayerGap";
-import type { BrowserPlayerNeeds } from "./BrowserPlayerNeeds";
+import type { BrowserPlayerGap } from "@ValenceClient/playback/BrowserPlayerGap";
+import type { BrowserPlayerNeeds } from "@ValenceClient/playback/BrowserPlayerNeeds";
 
 /**
  * What stands in the way of a browser playing video with Valence's own player, taking the first

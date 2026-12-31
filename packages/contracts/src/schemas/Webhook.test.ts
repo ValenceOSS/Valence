@@ -9,7 +9,7 @@ import {
   WebhookPayloadSchema,
   WebhookFiltersSchema,
   WebhookSubscriptionSchema,
-} from "./Webhook";
+} from "@ValenceContracts/schemas/Webhook";
 
 const anEnvelope = {
   version: WEBHOOK_PAYLOAD_VERSION,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextEpisode } from "./nextEpisode";
+import { nextEpisode } from "@ValenceCore/functions/nextEpisode";
 import { findSiblings } from "@ValenceCore/functions/findSiblings";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 

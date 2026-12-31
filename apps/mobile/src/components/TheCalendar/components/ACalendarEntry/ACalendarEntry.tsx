@@ -10,7 +10,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ACalendarEntryProps } from "./ACalendarEntry.types";
+import type { ACalendarEntryProps } from "@ValenceMobile/components/TheCalendar/components/ACalendarEntry/ACalendarEntry.types";
 
 const styles = StyleSheet.create({
   poster: { borderRadius: 6, height: 66, width: 44 },

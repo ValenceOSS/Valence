@@ -2,8 +2,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { spring } from "@ValenceUI/animations/reveal";
 import { cn } from "@ValenceUI/cn";
-import { MenuPage } from "./components/MenuPage/MenuPage";
-import type { MenuPagesProps } from "./MenuPages.types";
+import { MenuPage } from "@ValenceUI/MenuPage";
+import type { MenuPagesProps } from "@ValenceUI/MenuPages.types";
 
 /**
  * The pages of a menu whose rows lead to pages of their own, such as the filters behind one choice

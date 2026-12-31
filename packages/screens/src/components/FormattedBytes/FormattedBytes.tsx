@@ -1,6 +1,6 @@
 import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
 import { sizeOfBytes } from "@ValenceCore/functions/sizeOfBytes";
-import type { FormattedBytesProps } from "./FormattedBytes.types";
+import type { FormattedBytesProps } from "@ValenceScreens/components/FormattedBytes/FormattedBytes.types";
 
 /**
  * A size written the way every other size in Valence is — `1.4 GB`, `356 MB` — with its digits set

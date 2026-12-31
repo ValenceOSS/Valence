@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { borderPaint } from "./borderPaint";
+import { borderPaint } from "@ValenceLabs/core/components/AvatarBorder/borderPaint";
 
 describe("borderPaint", () => {
   it("paints nothing without a border", () => {

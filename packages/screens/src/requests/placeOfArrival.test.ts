@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeOfArrival } from "./placeOfArrival";
+import { placeOfArrival } from "@ValenceScreens/requests/placeOfArrival";
 
 describe("placeOfArrival", () => {
   it("opens a film or series over where it is, and music in the music section", () => {

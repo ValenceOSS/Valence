@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isOutOfPlace } from "./isOutOfPlace";
+import { isOutOfPlace } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/isOutOfPlace";
 
 const at = (startSeconds: number | null) => ({
   key: String(startSeconds),

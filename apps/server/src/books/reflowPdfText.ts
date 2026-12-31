@@ -1,4 +1,4 @@
-import type { PdfLine, PdfPageText } from "./PdfText";
+import type { PdfLine, PdfPageText } from "@ValenceServer/books/PdfText";
 
 const MARGIN_SHARE = 0.08;
 

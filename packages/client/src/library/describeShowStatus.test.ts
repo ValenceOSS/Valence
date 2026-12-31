@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeShowStatus } from "./describeShowStatus";
+import { describeShowStatus } from "@ValenceClient/library/describeShowStatus";
 
 describe("describeShowStatus", () => {
   it("reads a status however it is written", () => {

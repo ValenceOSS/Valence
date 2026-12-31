@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 import { z } from "zod";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
-import { useDiscordPresence } from "./useDiscordPresence";
-import type { DiscordPresence } from "./useDiscordPresence";
+import { useDiscordPresence } from "@ValenceScreens/playback/useDiscordPresence";
+import type { DiscordPresence } from "@ValenceScreens/playback/useDiscordPresence";
 
 const WatchedSchema = z.object({
   title: z.string(),

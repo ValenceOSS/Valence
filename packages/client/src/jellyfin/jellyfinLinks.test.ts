@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { jellyfinLinks } from "./jellyfinLinks";
-import { aFakeStore } from "./testing/aFakeStore";
+import { jellyfinLinks } from "@ValenceClient/jellyfin/jellyfinLinks";
+import { aFakeStore } from "@ValenceClient/jellyfin/testing/aFakeStore";
 
 const LINK = {
   address: "http://jellyfin.test",

@@ -10,9 +10,9 @@ import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
 import { findDuplicates } from "@ValenceServer/health/findDuplicates";
 import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
 import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
-import { listedTitlesOf } from "./listedTitlesOf";
-import { pageOfTitles } from "./pageOfTitles";
-import { titlesAsked } from "./titlesAsked";
+import { listedTitlesOf } from "@ValenceServer/metadata/listedTitlesOf";
+import { pageOfTitles } from "@ValenceServer/metadata/pageOfTitles";
+import { titlesAsked } from "@ValenceServer/metadata/titlesAsked";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type {
@@ -25,7 +25,7 @@ import type {
   TitleValueField,
   TitleValues,
 } from "@ValenceContracts/schemas/TitleList";
-import type { ListedFile, ListedTitle } from "./listedTitlesOf";
+import type { ListedFile, ListedTitle } from "@ValenceServer/metadata/listedTitlesOf";
 
 type TitleListDependencies = {
   certificationRegion?: () => Promise<string>;

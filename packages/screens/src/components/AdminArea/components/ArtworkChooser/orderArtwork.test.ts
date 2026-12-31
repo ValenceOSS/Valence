@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { orderArtwork } from "./orderArtwork";
+import { orderArtwork } from "@ValenceScreens/components/AdminArea/components/ArtworkChooser/orderArtwork";
 
 const option = (url: string, votes: number, width: number, language: string | null) => ({
   url,

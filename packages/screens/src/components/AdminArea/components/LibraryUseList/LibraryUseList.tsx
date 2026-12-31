@@ -1,7 +1,7 @@
 import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
 import { libraryLookOf } from "@ValenceScreens/components/AdminArea/libraryLookOf";
 import { SwitchList } from "@ValenceScreens/components/AdminArea/components/SwitchList/SwitchList";
-import type { LibraryUseListProps } from "./LibraryUseList.types";
+import type { LibraryUseListProps } from "@ValenceScreens/components/AdminArea/components/LibraryUseList/LibraryUseList.types";
 import { t } from "@ValenceI18n/t";
 
 /**

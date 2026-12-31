@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupComponents } from "./groupComponents";
+import { groupComponents } from "@ValenceLanding/components/UiLibraryPage/groupComponents";
 import type { UiComponentDoc } from "virtual:ui-catalogue";
 
 const doc = (name: string): UiComponentDoc => ({

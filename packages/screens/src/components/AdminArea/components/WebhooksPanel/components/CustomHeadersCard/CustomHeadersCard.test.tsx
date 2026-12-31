@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CustomHeadersCard } from "./CustomHeadersCard";
+import { CustomHeadersCard } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomHeadersCard/CustomHeadersCard";
 import type { CustomWebhookHeader } from "@ValenceContracts/schemas/Webhook";
 
 const SECRET: CustomWebhookHeader = { name: "Authorization", value: "", isSecret: true };

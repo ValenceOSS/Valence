@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { songKeyOf } from "./songKeyOf";
+import { songKeyOf } from "@ValenceServer/requests/catalogue/songKeyOf";
 
 describe("songKeyOf", () => {
   it("knows a song on an album however its title is written", () => {

@@ -4,7 +4,7 @@ import {
   LinkAddressSchema,
   LinkIdentityChangeSchema,
   UseLinkInviteSchema,
-} from "./LinkedServer";
+} from "@ValenceContracts/schemas/LinkedServer";
 
 describe("LinkedServer", () => {
   it("takes an address on the web, without a slash at its end", () => {

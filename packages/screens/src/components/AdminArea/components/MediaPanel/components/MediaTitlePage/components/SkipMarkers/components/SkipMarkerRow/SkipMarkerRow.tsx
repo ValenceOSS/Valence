@@ -3,8 +3,8 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { nameOfSegment } from "@ValenceClient/playback/nameOfSegment";
 import type { SegmentOrigin } from "@ValenceContracts/schemas/SegmentMarker";
 import { clockToTheTenth } from "@ValenceScreens/admin/clockToTheTenth";
-import { SkipMarkerEditor } from "./components/SkipMarkerEditor/SkipMarkerEditor";
-import type { SkipMarkerRowProps } from "./SkipMarkerRow.types";
+import { SkipMarkerEditor } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/SkipMarkers/components/SkipMarkerRow/components/SkipMarkerEditor/SkipMarkerEditor";
+import type { SkipMarkerRowProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/SkipMarkers/components/SkipMarkerRow/SkipMarkerRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

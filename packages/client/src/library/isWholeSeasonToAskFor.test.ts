@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
-import { isWholeSeasonToAskFor } from "./isWholeSeasonToAskFor";
+import { isWholeSeasonToAskFor } from "@ValenceClient/library/isWholeSeasonToAskFor";
 
 const missing = (at: number) => ({ at, episode: null });
 

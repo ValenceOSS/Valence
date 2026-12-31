@@ -1,5 +1,5 @@
-import type { LogRangeId } from "./logRanges";
-import type { ParsedLogSearch } from "./parseLogSearch";
+import type { LogRangeId } from "@ValenceClient/admin/logRanges";
+import type { ParsedLogSearch } from "@ValenceClient/admin/parseLogSearch";
 import type { LogLevel, LogSort, LogSource } from "@ValenceContracts/schemas/Log";
 
 type LogView = {

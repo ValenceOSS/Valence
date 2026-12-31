@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, user } from "#dialect/Schema";
-import { createTitleEditStore } from "./createTitleEditStore";
+import { createTitleEditStore } from "@ValenceServer/metadata/createTitleEditStore";
 
 const STARTING_DATABASE_MS = 60_000;
 

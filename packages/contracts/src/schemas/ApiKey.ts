@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PermissionsReadSchema } from "./Permission";
+import { PermissionsReadSchema } from "@ValenceContracts/schemas/Permission";
 
 const ApiKeySchema = z.object({
   id: z.string(),

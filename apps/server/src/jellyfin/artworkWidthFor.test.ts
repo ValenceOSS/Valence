@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { artworkWidthFor } from "./artworkWidthFor";
+import { artworkWidthFor } from "@ValenceServer/jellyfin/artworkWidthFor";
 
 describe("artworkWidthFor", () => {
   it("sends the small copy for a grid", () => {

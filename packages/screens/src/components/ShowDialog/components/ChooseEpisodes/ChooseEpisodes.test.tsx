@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ChooseEpisodes } from "./ChooseEpisodes";
-import type { ChooseEpisodesProps } from "./ChooseEpisodes.types";
+import { ChooseEpisodes } from "@ValenceScreens/components/ShowDialog/components/ChooseEpisodes/ChooseEpisodes";
+import type { ChooseEpisodesProps } from "@ValenceScreens/components/ShowDialog/components/ChooseEpisodes/ChooseEpisodes.types";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const episode = (id: string, episodeNumber: number): MediaSummary => ({

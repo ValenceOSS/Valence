@@ -148,7 +148,7 @@ Icons come from `@keyline-icons/react` and are drawn by `@ValenceUI/Icon`. Other
 import { Icon } from "@ValenceUI/Icon";
 import { Home as HomeIcon } from "@keyline-icons/react";
 import { Home as HomeFilledIcon } from "@keyline-icons/react/fill";
-import type { HomeMarkProps } from "./HomeMark.types";
+import type { HomeMarkProps } from "@ValenceUI/HomeMark.types";
 
 const HomeMark = (props: HomeMarkProps) => (
   <Icon of={HomeIcon} whenActive={HomeFilledIcon} isActive={props.isCurrent} size={18} />
@@ -190,7 +190,7 @@ export { HomeMark };
    ```tsx
    import { cva } from "class-variance-authority";
    import { cn } from "@ValenceUI/cn";
-   import type { RibbonProps } from "./Ribbon.types";
+   import type { RibbonProps } from "@ValenceUI/Ribbon.types";
 
    const ribbonStyles = cva("inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium", {
      variants: {
@@ -220,7 +220,7 @@ export { HomeMark };
    ```tsx
    import { render, screen } from "@testing-library/react";
    import { describe, expect, it } from "vitest";
-   import { Ribbon } from "./Ribbon";
+   import { Ribbon } from "@ValenceUI/Ribbon";
 
    describe("Ribbon", () => {
      it("shows what it marks", () => {

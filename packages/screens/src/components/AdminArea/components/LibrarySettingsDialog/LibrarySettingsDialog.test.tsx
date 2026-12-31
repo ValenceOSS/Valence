@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import type { ReactElement } from "react";
-import { LibrarySettingsDialog } from "./LibrarySettingsDialog";
+import { LibrarySettingsDialog } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/LibrarySettingsDialog";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { ArrApp } from "@ValenceContracts/schemas/ArrApp";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
@@ -462,7 +462,7 @@ describe("LibrarySettingsDialog", () => {
 
     expect(screen.queryByRole("switch", { name: "Use original titles" })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("combobox", { name: "Holds" }));
+    await user.click(screen.getByRole("combobox", { name: "Type" }));
     await user.click(await screen.findByRole("option", { name: "Anime" }));
 
     expect(screen.getByRole("switch", { name: "Use original titles" })).toBeInTheDocument();
@@ -501,7 +501,7 @@ describe("LibrarySettingsDialog", () => {
     });
   });
 
-  it("makes a series library added as anime an anime library, once told to", async () => {
+  it("says what will happen before changing a library's type, and saves it on agreement", async () => {
     const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
     const added = films({ kind: "shows", name: "Anime", path: "/media/anime", flavour: "Anime" });
 
@@ -517,23 +517,30 @@ describe("LibrarySettingsDialog", () => {
       />,
     );
 
-    await user.hover(screen.getByRole("button", { name: /About holds/i }));
-
-    expect(await screen.findByText(/added as Anime/)).toBeInTheDocument();
-
-    await user.click(screen.getByRole("combobox", { name: "Holds" }));
+    await user.click(screen.getByRole("combobox", { name: "Type" }));
     await user.click(await screen.findByRole("option", { name: "Anime" }));
     await user.click(screen.getByRole("button", { name: "Save" }));
+
+    expect(
+      await screen.findByRole("alertdialog", { name: "Change the type of Anime?" }),
+    ).toHaveAccessibleDescription(/This affects 3 episodes,/);
+    expect(updateLibraryMock).not.toHaveBeenCalled();
+
+    await user.click(screen.getByRole("button", { name: "Change type" }));
 
     await waitFor(() => {
       expect(updateLibraryMock).toHaveBeenCalledWith(
         added.id,
-        expect.objectContaining({ kind: "anime" }),
+        expect.objectContaining({ kind: "anime", flavour: null }),
       );
     });
   });
 
-  it("asks what a library holds only of one that holds series", () => {
+  it("offers a library of films no type that reads other files, and relabels it without asking", async () => {
+    const user = userEvent.setup({ delay: null, pointerEventsCheck: 0 });
+
+    updateLibraryMock.mockResolvedValue(films({ flavour: "Documentaries" }));
+
     render(
       <LibrarySettingsDialog
         library={films()}
@@ -544,7 +551,20 @@ describe("LibrarySettingsDialog", () => {
       />,
     );
 
-    expect(screen.queryByRole("combobox", { name: "Holds" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("combobox", { name: "Type" }));
+
+    expect(screen.queryByRole("option", { name: "Music" })).not.toBeInTheDocument();
+
+    await user.click(await screen.findByRole("option", { name: "Custom" }));
+    await user.type(screen.getByRole("textbox", { name: "Media type" }), "Documentaries");
+    await user.click(screen.getByRole("button", { name: "Save" }));
+
+    await waitFor(() => {
+      expect(updateLibraryMock).toHaveBeenCalledWith(
+        films().id,
+        expect.objectContaining({ flavour: "Documentaries" }),
+      );
+    });
   });
 
   it("says what a later ask at a higher profile does", async () => {

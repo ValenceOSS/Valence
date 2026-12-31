@@ -1,7 +1,7 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
 import { t } from "@ValenceI18n/t";
-import type { SeeAllButtonProps } from "./SeeAllButton.types";
+import type { SeeAllButtonProps } from "@ValenceScreens/components/SeeAllButton/SeeAllButton.types";
 
 /**
  * The quiet "See all" beside a shelf's heading, opening the page that holds every one of what the

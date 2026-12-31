@@ -4,7 +4,7 @@ import { shellContext } from "@ValenceClient/shell/shellContext";
 import { aShell } from "@ValenceClient/testing/aShell";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AudiobookAutoMatchDialog } from "./AudiobookAutoMatchDialog";
+import { AudiobookAutoMatchDialog } from "@ValenceScreens/components/AdminArea/components/AudiobookAutoMatchDialog/AudiobookAutoMatchDialog";
 import type { AudiobookMatch } from "@ValenceContracts/schemas/AudiobookMatch";
 import type { Book } from "@ValenceContracts/schemas/Book";
 import type * as Matching from "@ValenceClient/admin/fetchAudiobookMatching";

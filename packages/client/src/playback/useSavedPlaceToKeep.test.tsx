@@ -2,7 +2,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
-import { useSavedPlaceToKeep } from "./useSavedPlaceToKeep";
+import { useSavedPlaceToKeep } from "@ValenceClient/playback/useSavedPlaceToKeep";
 import type { ReactNode } from "react";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shelfItemsOfUnreadable } from "./shelfItemsOfUnreadable";
+import { shelfItemsOfUnreadable } from "@ValenceScreens/components/AdminArea/components/MediaPanel/shelfItemsOfUnreadable";
 
 const fileAt = (path: string, message: string, isFolder = false) => ({
   path,

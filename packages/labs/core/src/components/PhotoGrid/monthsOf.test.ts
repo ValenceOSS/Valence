@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { monthsOf } from "./monthsOf";
+import { monthsOf } from "@ValenceLabs/core/components/PhotoGrid/monthsOf";
 
 const group = (id: string, month: string, count: number) => ({
   id,

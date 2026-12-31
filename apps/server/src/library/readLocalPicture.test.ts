@@ -3,9 +3,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { diskPictureAddress } from "./diskPictureAddress";
-import { readLocalPicture } from "./readLocalPicture";
-import { uploadPictureAddress } from "./uploadPictureAddress";
+import { diskPictureAddress } from "@ValenceServer/library/diskPictureAddress";
+import { readLocalPicture } from "@ValenceServer/library/readLocalPicture";
+import { uploadPictureAddress } from "@ValenceServer/library/uploadPictureAddress";
 
 const aPhoto = () =>
   sharp({ create: { width: 8, height: 12, channels: 3, background: "#3a8ee8" } })

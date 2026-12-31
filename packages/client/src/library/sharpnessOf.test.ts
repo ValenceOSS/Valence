@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sharpnessOf } from "./sharpnessOf";
+import { sharpnessOf } from "@ValenceClient/library/sharpnessOf";
 
 describe("sharpnessOf", () => {
   it("names a picture by the sharpest step it reaches", () => {

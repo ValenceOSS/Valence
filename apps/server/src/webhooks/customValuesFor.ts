@@ -1,9 +1,9 @@
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import { WEBHOOK_EVENT_LABELS } from "@ValenceContracts/schemas/Webhook";
-import { webhookNoticeFor } from "./webhookNoticeFor";
+import { webhookNoticeFor } from "@ValenceServer/webhooks/webhookNoticeFor";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { WebhookPayload } from "@ValenceContracts/schemas/Webhook";
-import type { WebhookBrand } from "./WebhookBrand";
+import type { WebhookBrand } from "@ValenceServer/webhooks/WebhookBrand";
 
 /**
  * Everything a Custom webhook's template can name for one event: the same headline, line and detail

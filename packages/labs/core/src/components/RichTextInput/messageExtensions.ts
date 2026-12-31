@@ -10,7 +10,7 @@ import {
 import { Plugin } from "@tiptap/pm/state";
 import { StarterKit } from "@tiptap/starter-kit";
 import { isWebAddress } from "@ValenceCore/functions/isWebAddress";
-import { fromEditorDocument } from "./fromEditorDocument";
+import { fromEditorDocument } from "@ValenceLabs/core/components/RichTextInput/fromEditorDocument";
 
 const TYPED_ELSEWHERE: readonly { name: string; pair: string; mark: string; before: string }[] = [
   { name: "italic", pair: String.raw`\*`, mark: "*", before: "*" },

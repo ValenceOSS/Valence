@@ -1,8 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { findProseComments } from "./findProseComments";
-import type { Language, ProseComment } from "./findProseComments";
+import { findProseComments } from "@ValenceLint/comments/findProseComments";
+import type { Language, ProseComment } from "@ValenceLint/comments/findProseComments";
 
 const ROOT = join(import.meta.dirname, "..", "..", "..", "..");
 

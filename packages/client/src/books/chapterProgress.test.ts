@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chapterProgress } from "./chapterProgress";
+import { chapterProgress } from "@ValenceClient/books/chapterProgress";
 import type { BookChapter, ReadingProgress } from "@ValenceContracts/schemas/Book";
 
 const chapter = (id: string, pageCount: number | null): BookChapter => ({

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { timeRangeChoice } from "./timeRangeChoice";
+import { timeRangeChoice } from "@ValenceScreens/components/ObservabilityPage/components/TimeRangeMenu/timeRangeChoice";
 
 describe("timeRangeChoice", () => {
   it("offers the usual spans, with the one in force chosen", () => {

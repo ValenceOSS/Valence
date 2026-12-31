@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { LyricLines } from "./LyricLines";
+import { LyricLines } from "@ValenceScreens/components/LyricLines/LyricLines";
 
 const LYRICS = {
   isSynced: true,

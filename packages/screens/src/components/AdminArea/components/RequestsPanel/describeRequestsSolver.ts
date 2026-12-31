@@ -4,7 +4,7 @@ import { t } from "@ValenceI18n/t";
 import { docsFor } from "@ValenceCore/functions/docsFor";
 import { saidWhen } from "@ValenceClient/format/saidWhen";
 import type { RequestsOverview } from "@ValenceContracts/schemas/Requests";
-import type { RequestsHealth } from "./RequestsHealth.types";
+import type { RequestsHealth } from "@ValenceScreens/components/AdminArea/components/RequestsPanel/RequestsHealth.types";
 
 const LATELY_MS = 60 * 60 * 1000;
 

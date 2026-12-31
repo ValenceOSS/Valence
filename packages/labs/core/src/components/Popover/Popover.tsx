@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { closeMorph } from "@ValenceLabs/core/animations/closeMorph";
 import { openMorph } from "@ValenceLabs/core/animations/openMorph";
 import { useSteadyAnchor } from "@ValenceLabs/core/components/Dropdown/useSteadyAnchor";
-import type { PopoverProps } from "./Popover.types";
+import type { PopoverProps } from "@ValenceLabs/core/components/Popover/Popover.types";
 import "@ValenceLabs/core/components/Dropdown/dropdown.css";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { usePortalContainer } from "@ValenceLabs/core/functions/usePortalContainer";

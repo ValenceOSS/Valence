@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { untilWhen } from "./untilWhen";
+import { untilWhen } from "@ValenceClient/sharing/untilWhen";
 import type { Share } from "@ValenceContracts/schemas/Share";
 
 const share = (overrides: Partial<Share> = {}): Share => ({

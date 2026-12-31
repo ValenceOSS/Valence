@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createLogScope } from "./createLogScope";
+import { createLogScope } from "@ValenceServer/logging/createLogScope";
 
 const pause = () => new Promise((resolve) => setTimeout(resolve, 1));
 

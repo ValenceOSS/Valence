@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { aManifest } from "@ValenceSDK/testing/aManifest";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
-import { packPlugin } from "./packPlugin";
-import { readPluginPackage } from "./readPluginPackage";
+import { packPlugin } from "@ValenceSDK/package/packPlugin";
+import { readPluginPackage } from "@ValenceSDK/package/readPluginPackage";
 
 describe("packPlugin", () => {
   it("packs a plugin that reads back the same", () => {

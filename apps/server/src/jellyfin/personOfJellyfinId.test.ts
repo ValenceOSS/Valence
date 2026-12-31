@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { personOfJellyfinId } from "./personOfJellyfinId";
+import { personOfJellyfinId } from "@ValenceServer/jellyfin/personOfJellyfinId";
 
 describe("personOfJellyfinId", () => {
   it("refuses an identifier that is not a person’s", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findGaps } from "./findGaps";
+import { findGaps } from "@ValenceCore/functions/findGaps";
 import type { ShowDetail } from "@ValenceContracts/schemas/Show";
 
 const episode = (seasonNumber: number | null, episodeNumber: number | null) => ({

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { linkSettingsOf } from "./linkSettingsOf";
-import { LINK_SETTINGS_DEFAULTS } from "./LinkSettings";
+import { linkSettingsOf } from "@ValenceServer/linking/linkSettingsOf";
+import { LINK_SETTINGS_DEFAULTS } from "@ValenceServer/linking/LinkSettings";
 import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
 import { ServerSettingsSchema } from "@ValenceServer/settings/ServerSettings";
 

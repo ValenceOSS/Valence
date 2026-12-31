@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { perRowOf } from "./perRowOf";
+import { perRowOf } from "@ValenceLabs/core/components/FileManager/perRowOf";
 
 const itemAt = (top: number) => {
   const item = document.createElement("div");

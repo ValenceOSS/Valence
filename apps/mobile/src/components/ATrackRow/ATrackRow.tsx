@@ -9,7 +9,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { AEqualiser } from "@ValenceMobile/components/AEqualiser/AEqualiser";
 import { asAClock } from "@ValenceMobile/components/Watching/asAClock";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ATrackRowProps } from "./ATrackRow.types";
+import type { ATrackRowProps } from "@ValenceMobile/components/ATrackRow/ATrackRow.types";
 import { t } from "@ValenceI18n/t";
 
 const ART = 48;

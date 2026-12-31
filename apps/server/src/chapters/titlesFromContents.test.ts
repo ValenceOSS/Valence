@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { titlesFromContents } from "./titlesFromContents";
+import { titlesFromContents } from "@ValenceServer/chapters/titlesFromContents";
 
 const at = (depth: number, ...titles: string[]) => titles.map((title) => ({ title, depth }));
 

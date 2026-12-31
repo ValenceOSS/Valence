@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { folderOfSeriesKey } from "./folderOfSeriesKey";
+import { folderOfSeriesKey } from "@ValenceServer/library/folderOfSeriesKey";
 
 describe("folderOfSeriesKey", () => {
   it("reads the folder a programme is kept under", () => {

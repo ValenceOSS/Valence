@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeSubtitleOffset } from "./describeSubtitleOffset";
+import { describeSubtitleOffset } from "@ValenceClient/playback/describeSubtitleOffset";
 
 describe("describeSubtitleOffset", () => {
   it("says subtitles that have not been moved are in time", () => {

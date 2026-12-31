@@ -6,7 +6,7 @@ import { anActiveSession } from "@ValenceScreens/testing/anActiveSession";
 import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
 import type { Account } from "@ValenceClient/admin/fetchAccounts";
 import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
-import { SessionCards } from "./SessionCards";
+import { SessionCards } from "@ValenceScreens/components/AdminArea/components/SessionCards/SessionCards";
 
 const ACCOUNT: Account = {
   id: "account-1",

@@ -3,7 +3,7 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { aSessionPlayback } from "@ValenceScreens/testing/aSessionPlayback";
 import { anActiveSession } from "@ValenceScreens/testing/anActiveSession";
-import { SessionStatsDialog } from "./SessionStatsDialog";
+import { SessionStatsDialog } from "@ValenceScreens/components/AdminArea/components/SessionStatsDialog/SessionStatsDialog";
 import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
 import type { PlaybackPlan, Reason } from "@ValenceContracts/schemas/PlaybackPlan";
 

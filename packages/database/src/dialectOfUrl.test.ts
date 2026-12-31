@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dialectOfUrl } from "./dialectOfUrl";
+import { dialectOfUrl } from "@ValenceDatabase/dialectOfUrl";
 
 describe("dialectOfUrl", () => {
   it("reads a Postgres address, under either of its names", () => {

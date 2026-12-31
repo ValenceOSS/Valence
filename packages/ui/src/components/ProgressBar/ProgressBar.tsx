@@ -1,7 +1,7 @@
 import * as RadixProgress from "@radix-ui/react-progress";
 import { motion, useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceUI/cn";
-import type { ProgressBarProps, ProgressTone } from "./ProgressBar.types";
+import type { ProgressBarProps, ProgressTone } from "@ValenceUI/ProgressBar.types";
 
 const TONES: Readonly<Record<ProgressTone, string>> = {
   primary: "bg-primary",

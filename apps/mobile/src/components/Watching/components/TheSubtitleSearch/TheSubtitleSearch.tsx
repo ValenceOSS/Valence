@@ -11,7 +11,7 @@ import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
 import { describeFoundSubtitle } from "@ValenceClient/library/describeFoundSubtitle";
 import { useSubtitleSearch } from "@ValenceClient/library/useSubtitleSearch";
 import { languageName } from "@ValenceClient/playback/languageName";
-import type { TheSubtitleSearchProps } from "./TheSubtitleSearch.types";
+import type { TheSubtitleSearchProps } from "@ValenceMobile/components/Watching/components/TheSubtitleSearch/TheSubtitleSearch.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

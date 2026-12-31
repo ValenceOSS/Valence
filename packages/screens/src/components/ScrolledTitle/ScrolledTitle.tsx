@@ -1,6 +1,6 @@
 import { motion, useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { ScrolledTitleProps } from "./ScrolledTitle.types";
+import type { ScrolledTitleProps } from "@ValenceScreens/components/ScrolledTitle/ScrolledTitle.types";
 
 /**
  * The bar that takes over from a heading once it has been scrolled away: the artwork shrunk to a

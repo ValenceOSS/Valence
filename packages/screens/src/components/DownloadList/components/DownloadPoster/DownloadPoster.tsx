@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/FramedPicture";
 import { posterForAFile } from "@ValenceClient/downloads/keepingFiles";
 import { artworkUrl } from "@ValenceClient/library/artworkUrl";
-import type { DownloadPosterProps } from "./DownloadPoster.types";
+import type { DownloadPosterProps } from "@ValenceScreens/components/DownloadList/components/DownloadPoster/DownloadPoster.types";
 
 const POSTER_ASPECT = 2 / 3;
 

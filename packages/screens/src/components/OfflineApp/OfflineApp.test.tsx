@@ -14,7 +14,7 @@ import { aKeptListening } from "@ValenceClient/testing/aKeptListening";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
 import type { Reachability } from "@ValenceClient/platform/Platform.types";
 import type { VideoPlayerProps } from "@ValenceScreens/components/VideoPlayer/VideoPlayer.types";
-import { OfflineApp } from "./OfflineApp";
+import { OfflineApp } from "@ValenceScreens/components/OfflineApp/OfflineApp";
 
 vi.mock("@ValenceClient/session/auth", () => ({ signOut: vi.fn().mockResolvedValue(true) }));
 

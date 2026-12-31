@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { HttpsUrlSchema } from "@ValenceSDK/manifest/HttpsUrlSchema";
-import { ImageSizeSchema } from "./ImageSizeSchema";
+import { ImageSizeSchema } from "@ValenceSDK/surface/ImageSizeSchema";
 
 const ImageRefSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("asset"), name: z.string().regex(/^[a-z0-9-]+\.(png|jpg|webp)$/) }),

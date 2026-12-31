@@ -1,21 +1,18 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  ArrowRight as ArrowRightIcon,
-  CircleCheck as CircleCheckIcon,
-} from "@keyline-icons/react/fill";
-import { Button } from "@ValenceUI/Button";
-import { Callout } from "@ValenceUI/Callout";
-import { Icon } from "@ValenceUI/Icon";
-import { Link } from "@ValenceUI/Link";
-import { Spinner } from "@ValenceUI/Spinner";
-import { TextField } from "@ValenceUI/TextField";
+import { CircleCheck as CircleCheckIcon } from "@keyline-icons/react";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { saveCatalogueKey } from "@ValenceClient/admin/fetchAdmin";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { t } from "@ValenceI18n/t";
 import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
-import type { CatalogueStepProps } from "./CatalogueStep.types";
+import type { CatalogueStepProps } from "@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep.types";
 
 const CATALOGUE_KEY_PAGE = "https://www.themoviedb.org/settings/api";
 
@@ -58,52 +55,47 @@ const CatalogueStep = ({ onBack, onSaved, onSkip }: CatalogueStepProps) => {
     <SetupStepFrame
       title={t("screens.setupWizard.catalogueStep.titlesAndArtwork")}
       lead={t("screens.setupWizard.catalogueStep.valenceLooksTitlesUpInTmdb")}
-      back={
-        <Button variant="ghost" onClick={onBack}>
-          {t("common.back")}
-        </Button>
-      }
+      onBack={onBack}
       actions={
         hasKey ? (
-          <Button variant="confirm" size="lg" onClick={onSaved}>
+          <Button variant="primary" morph={false} onClick={onSaved}>
             {t("common.continue")}
-            <Icon of={ArrowRightIcon} size={16} />
           </Button>
         ) : (
           <>
-            <Button variant="ghost" disabled={isSaving} onClick={onSkip}>
-              {t("screens.setupWizard.skipForNow")}
-            </Button>
-
             <Button
-              variant="confirm"
-              size="lg"
-              isLoading={isSaving}
+              variant="primary"
+              morph={false}
+              loading={isSaving}
               disabled={key.trim() === ""}
               onClick={() => {
                 void save();
               }}
             >
               {t("screens.setupWizard.catalogueStep.saveAndContinue")}
-              <Icon of={ArrowRightIcon} size={16} />
+            </Button>
+
+            <Button morph={false} disabled={isSaving} onClick={onSkip}>
+              {t("screens.setupWizard.skipForNow")}
             </Button>
           </>
         )
       }
     >
       {overview.isPending ? (
-        <Spinner size="sm" label={t("screens.setupWizard.catalogueStep.checkingForAKey")} />
+        <Spinner label={t("screens.setupWizard.catalogueStep.checkingForAKey")} />
       ) : hasKey ? (
-        <Callout
+        <Alert
+          tone="success"
           icon={CircleCheckIcon}
           title={t("screens.setupWizard.catalogueStep.aKeyIsAlreadySet")}
         >
           {t("screens.setupWizard.catalogueStep.itCanBeChangedInSettings")}
-        </Callout>
+        </Alert>
       ) : (
         <form
           noValidate
-          className="flex flex-col gap-3"
+          className="flex w-full flex-col gap-3"
           onSubmit={(event) => {
             event.preventDefault();
 
@@ -112,25 +104,26 @@ const CatalogueStep = ({ onBack, onSaved, onSkip }: CatalogueStepProps) => {
             }
           }}
         >
-          <TextField
+          <Field
             label={t("screens.adminArea.settingsPanel.catalogueKey")}
-            type="password"
-            value={key}
-            onValueChange={setKey}
-            placeholder={t("screens.adminArea.settingsPanel.pasteAKey")}
-            autoComplete="off"
-            descriptionPlacement="below"
+            description={
+              <Sentence
+                words="screens.setupWizard.catalogueStep.getAFreeKeyFromTmdb"
+                fillings={{
+                  link: <Link href={CATALOGUE_KEY_PAGE}>{t("common.getAFreeKey")}</Link>,
+                }}
+              />
+            }
             {...(problem === null ? {} : { error: problem })}
-          />
-
-          <p className="text-sm leading-relaxed text-text-muted">
-            <Sentence
-              words="screens.setupWizard.catalogueStep.getAFreeKeyFromTmdb"
-              fillings={{
-                link: <Link href={CATALOGUE_KEY_PAGE}>{t("common.getAFreeKey")}</Link>,
-              }}
+          >
+            <Input
+              type="password"
+              value={key}
+              onValueChange={setKey}
+              placeholder={t("screens.adminArea.settingsPanel.pasteAKey")}
+              autoComplete="off"
             />
-          </p>
+          </Field>
         </form>
       )}
     </SetupStepFrame>

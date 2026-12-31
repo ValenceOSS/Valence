@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasTrackPlaces } from "./hasTrackPlaces";
+import { hasTrackPlaces } from "@ValenceServer/requests/musicBrainz/hasTrackPlaces";
 import { RequestCatalogueSchema } from "@ValenceContracts/schemas/MediaRequest";
 import type { AlbumTrack, RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
 

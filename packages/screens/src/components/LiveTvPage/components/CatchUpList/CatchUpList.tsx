@@ -7,7 +7,7 @@ import { groupRecordingsByDay } from "@ValenceClient/live/groupRecordingsByDay";
 import { liveClockTime } from "@ValenceClient/live/liveClockTime";
 import { liveQueries } from "@ValenceClient/query/liveQueries";
 import { t } from "@ValenceI18n/t";
-import type { CatchUpListProps } from "./CatchUpList.types";
+import type { CatchUpListProps } from "@ValenceScreens/components/LiveTvPage/components/CatchUpList/CatchUpList.types";
 
 /**
  * A channel's earlier programmes that its provider keeps, newest first and grouped by the day they

@@ -18,7 +18,7 @@ import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PAS
 import { UsernameSchema } from "@ValenceContracts/schemas/SetupLink";
 import { isPasskeySupported } from "@ValenceScreens/passkeys/isPasskeySupported";
 import { t } from "@ValenceI18n/t";
-import type { WelcomePageProps } from "./WelcomePage.types";
+import type { WelcomePageProps } from "@ValenceScreens/components/WelcomePage/WelcomePage.types";
 import { EMAIL_PATTERN } from "@ValenceContracts/constants/EMAIL_PATTERN";
 
 type Finish = "choosing" | "passkeyFailed" | "needsSignIn";
@@ -148,8 +148,7 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
     (chosenEmail === "" || EMAIL_PATTERN.test(chosenEmail)) &&
     (isUsingPasskey || password.length >= MINIMUM_PASSWORD_LENGTH);
 
-  const title =
-    "text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text";
+  const title = "text-4xl font-semibold text-text sm:text-5xl";
 
   const passwordField = (error: string | null, isFirst: boolean) => (
     <Field
@@ -160,8 +159,6 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
     >
       <Input
         type="password"
-        size="lg"
-        shape="pill"
         autoComplete="new-password"
         autoFocus={isFirst}
         value={password}
@@ -213,8 +210,6 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
 
             <Button
               variant="primary"
-              size="lg"
-              shape="pill"
               icon={KeyIcon}
               morph={false}
               loading={isFinishing}
@@ -229,8 +224,6 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
 
             <Button
               variant="glass"
-              size="lg"
-              shape="pill"
               morph={false}
               disabled={password.length < MINIMUM_PASSWORD_LENGTH || isFinishing}
               onClick={() => {
@@ -266,8 +259,6 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
                 className="w-full"
               >
                 <Input
-                  size="lg"
-                  shape="pill"
                   autoComplete="username"
                   autoFocus
                   value={username ?? details.suggestedUsername}
@@ -290,14 +281,7 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
                   ? { description: t("screens.welcomePage.anAddressLetsYouResetYourPassword") }
                   : {})}
               >
-                <Input
-                  type="email"
-                  size="lg"
-                  shape="pill"
-                  autoComplete="email"
-                  value={email}
-                  onValueChange={setEmail}
-                />
+                <Input type="email" autoComplete="email" value={email} onValueChange={setEmail} />
               </Field>
             )}
 
@@ -319,8 +303,6 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
               <Button
                 type="submit"
                 variant="primary"
-                size="lg"
-                shape="pill"
                 morph={false}
                 loading={isFinishing}
                 disabled={!isReady}
@@ -332,8 +314,6 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
                 <Button
                   type="button"
                   variant="ghost"
-                  size="lg"
-                  shape="pill"
                   icon={KeyIcon}
                   morph={false}
                   onClick={() => {

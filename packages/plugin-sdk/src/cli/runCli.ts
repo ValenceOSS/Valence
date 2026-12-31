@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
-import { catalogueCommand } from "./catalogueCommand";
-import { keygenCommand } from "./keygenCommand";
-import { packCommand } from "./packCommand";
-import { readOptions } from "./readOptions";
-import { signCommand } from "./signCommand";
-import { USAGE } from "./USAGE";
+import { catalogueCommand } from "@ValenceSDK/cli/catalogueCommand";
+import { keygenCommand } from "@ValenceSDK/cli/keygenCommand";
+import { packCommand } from "@ValenceSDK/cli/packCommand";
+import { readOptions } from "@ValenceSDK/cli/readOptions";
+import { signCommand } from "@ValenceSDK/cli/signCommand";
+import { USAGE } from "@ValenceSDK/cli/USAGE";
 
 type Output = { say: (line: string) => void; complain: (line: string) => void };
 

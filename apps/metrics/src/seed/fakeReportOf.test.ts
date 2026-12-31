@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { TelemetryReportSchema } from "@ValenceContracts/schemas/TelemetryReport";
-import { fakeReportOf } from "./fakeReportOf";
-import { seededRandom } from "./seededRandom";
+import { fakeReportOf } from "@ValenceMetrics/seed/fakeReportOf";
+import { seededRandom } from "@ValenceMetrics/seed/seededRandom";
 
 const ID = "7d0b3c7e-2f0a-4c55-9d43-1c7a7a3e9b10";
 

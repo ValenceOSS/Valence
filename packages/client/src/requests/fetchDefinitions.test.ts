@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchCatalogue, fetchDefinition, refreshCatalogue } from "./fetchDefinitions";
+import {
+  fetchCatalogue,
+  fetchDefinition,
+  refreshCatalogue,
+} from "@ValenceClient/requests/fetchDefinitions";
 
 const CATALOGUE = {
   definitions: [],

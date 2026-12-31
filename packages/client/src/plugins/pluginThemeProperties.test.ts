@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pluginThemeProperties } from "./pluginThemeProperties";
+import { pluginThemeProperties } from "@ValenceClient/plugins/pluginThemeProperties";
 import type { PluginTheme } from "@ValenceSDK/theme/PluginThemeSchema";
 
 const DARK = {

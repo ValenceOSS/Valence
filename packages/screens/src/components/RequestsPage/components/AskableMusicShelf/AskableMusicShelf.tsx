@@ -1,6 +1,6 @@
 import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
 import { AskableMusicTile } from "@ValenceScreens/components/RequestsPage/components/AskableMusicTile/AskableMusicTile";
-import type { AskableMusicShelfProps } from "./AskableMusicShelf.types";
+import type { AskableMusicShelfProps } from "@ValenceScreens/components/RequestsPage/components/AskableMusicShelf/AskableMusicShelf.types";
 
 /**
  * One shelf of albums or artists to ask for, drawn as covers and faces rather than as posters.

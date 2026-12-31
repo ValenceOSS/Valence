@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { connectionPage } from "./connectionPage";
+import { connectionPage } from "@ValenceServer/plugins/accounts/connectionPage";
 
 describe("connectionPage", () => {
   it("says what happened and what to do next", () => {

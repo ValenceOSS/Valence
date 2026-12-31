@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aStreamOffer } from "@ValenceClient/testing/aStreamOffer";
-import { pickStreamOffer } from "./pickStreamOffer";
-import type { Screen } from "./pickStreamOffer";
+import { pickStreamOffer } from "@ValenceClient/streams/pickStreamOffer";
+import type { Screen } from "@ValenceClient/streams/pickStreamOffer";
 
 const A_4K_SCREEN: Screen = {
   maxHeight: 2160,

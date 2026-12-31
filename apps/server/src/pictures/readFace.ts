@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
-import { PICTURE_FOLDERS } from "./PICTURE_FOLDERS";
-import { MOVING_FACE_TYPES } from "./MOVING_FACE_TYPES";
-import { framedNameOf } from "./framedNameOf";
-import { processedNameOf } from "./processedNameOf";
+import { PICTURE_FOLDERS } from "@ValenceServer/pictures/PICTURE_FOLDERS";
+import { MOVING_FACE_TYPES } from "@ValenceServer/pictures/MOVING_FACE_TYPES";
+import { framedNameOf } from "@ValenceServer/pictures/framedNameOf";
+import { processedNameOf } from "@ValenceServer/pictures/processedNameOf";
 
 /**
  * Reads a picture a face is shown with, never the upload it was made from: the square its frame

@@ -10,7 +10,7 @@ import { fetchFacets } from "@ValenceClient/library/fetchFacets";
 import { fetchLinkedServerFaces } from "@ValenceClient/linking/fetchLinkedServerFaces";
 import { useServerHas } from "@ValenceClient/about/useServerHas";
 import { useHomePreferences } from "@ValenceClient/home/useHomePreferences";
-import { TheHomeChoices } from "./TheHomeChoices";
+import { TheHomeChoices } from "@ValenceMobile/components/TheAccount/components/TheHomeChoices/TheHomeChoices";
 
 type Change = ReturnType<typeof useHomePreferences>["change"];
 

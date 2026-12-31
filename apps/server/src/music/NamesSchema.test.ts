@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NamesSchema } from "./NamesSchema";
+import { NamesSchema } from "@ValenceServer/music/NamesSchema";
 
 describe("NamesSchema", () => {
   it("reads a list of names, and anything else as none", () => {

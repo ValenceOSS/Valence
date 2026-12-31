@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { requestableBookFormatsOf } from "./requestableBookFormatsOf";
+import { requestableBookFormatsOf } from "@ValenceContracts/functions/requestableBookFormatsOf";
 
 describe("requestableBookFormatsOf", () => {
   it("offers both formats where a books library takes requests", () => {

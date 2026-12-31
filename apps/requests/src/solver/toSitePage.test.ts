@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aFakeTab } from "@ValenceRequests/testing/aFakeTab";
-import { fetchHere } from "./fetchHere";
-import { toSitePage } from "./toSitePage";
+import { fetchHere } from "@ValenceRequests/solver/fetchHere";
+import { toSitePage } from "@ValenceRequests/solver/toSitePage";
 
 const THE_CHECK = "<html><title>Just a moment...</title></html>";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { fakeXtreamLineup } from "./fakeXtreamLineup";
-import { fakeXtreamPlaylist } from "./fakeXtreamPlaylist";
+import { fakeXtreamLineup } from "@ValenceTranscoder/xtream/fakeXtreamLineup";
+import { fakeXtreamPlaylist } from "@ValenceTranscoder/xtream/fakeXtreamPlaylist";
 
 const ORIGIN = "http://127.0.0.1:8440";
 

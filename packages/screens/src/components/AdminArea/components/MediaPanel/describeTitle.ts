@@ -1,7 +1,7 @@
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { describePicture } from "@ValenceClient/library/describePicture";
 import { t } from "@ValenceI18n/t";
-import type { MediaTitle } from "./MediaTitle.types";
+import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
 
 /**
  * Says what a row is at a glance, beneath its name: how long and how sharp a film or an episode

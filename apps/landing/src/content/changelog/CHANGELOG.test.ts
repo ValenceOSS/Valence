@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHANGELOG } from "./CHANGELOG";
+import { CHANGELOG } from "@ValenceLanding/content/changelog/CHANGELOG";
 
 const DASHES = /—|–|--/u;
 

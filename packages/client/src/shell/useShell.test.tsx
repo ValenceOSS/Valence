@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { useShell } from "./useShell";
+import { useShell } from "@ValenceClient/shell/useShell";
 
 describe("useShell", () => {
   it("refuses to guess where there is no shell above it", () => {

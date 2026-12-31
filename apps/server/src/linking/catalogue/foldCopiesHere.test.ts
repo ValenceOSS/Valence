@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, linkedServer, mediaItem, series } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { foldCopiesHere } from "./foldCopiesHere";
+import { foldCopiesHere } from "@ValenceServer/linking/catalogue/foldCopiesHere";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

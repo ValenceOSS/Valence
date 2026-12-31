@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { NetworkInfo } from "./NetworkInfo";
+import { NetworkInfo } from "@ValenceScreens/components/AdminArea/components/NetworkInfo/NetworkInfo";
 
 describe("NetworkInfo", () => {
   it("writes a dash, never zero, where the counters could not be read", () => {

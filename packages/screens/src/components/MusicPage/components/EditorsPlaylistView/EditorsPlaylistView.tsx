@@ -7,7 +7,7 @@ import { writeMusicView } from "@ValenceClient/music/musicView";
 import { EditorsArtwork } from "@ValenceScreens/components/EditorsArtwork/EditorsArtwork";
 import { CoverWaiting } from "@ValenceScreens/components/CoverWaiting/CoverWaiting";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
-import type { EditorsPlaylistViewProps } from "./EditorsPlaylistView.types";
+import type { EditorsPlaylistViewProps } from "@ValenceScreens/components/MusicPage/components/EditorsPlaylistView/EditorsPlaylistView.types";
 import { t } from "@ValenceI18n/t";
 
 /**

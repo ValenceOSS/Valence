@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ChooseEpisodeOrderSchema } from "./EpisodeOrder";
+import { ChooseEpisodeOrderSchema } from "@ValenceContracts/schemas/EpisodeOrder";
 
 describe("ChooseEpisodeOrderSchema", () => {
   it("takes an episode group id, or nothing to clear the choice", () => {

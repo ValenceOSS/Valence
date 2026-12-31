@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toEditorContent } from "./toEditorContent";
+import { toEditorContent } from "@ValenceLabs/core/components/RichTextInput/toEditorContent";
 
 describe("toEditorContent", () => {
   it("reads plain lines as paragraphs", () => {

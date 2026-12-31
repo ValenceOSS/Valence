@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aSetup } from "@ValenceRequests/arrImport/testing/aSetup";
 import type { DownloadClientRecord } from "@ValenceRequests/downloads/DownloadClientRecord";
-import { plannedClientsOf } from "./plannedClientsOf";
+import { plannedClientsOf } from "@ValenceRequests/arrImport/plannedClientsOf";
 
 const MAPPINGS = [{ from: "/data", to: "/mnt/storage" }];
 

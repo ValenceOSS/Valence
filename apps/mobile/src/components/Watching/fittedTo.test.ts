@@ -1,4 +1,4 @@
-import { fittedTo, pictureIn } from "./fittedTo";
+import { fittedTo, pictureIn } from "@ValenceMobile/components/Watching/fittedTo";
 
 const SCREEN = { width: 956, height: 440 };
 

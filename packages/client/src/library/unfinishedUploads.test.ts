@@ -6,7 +6,7 @@ import {
   keyOfUpload,
   readUnfinishedUploads,
   rememberUnfinishedUpload,
-} from "./unfinishedUploads";
+} from "@ValenceClient/library/unfinishedUploads";
 
 const upload = (key: string, libraryId = "films") => ({
   key,

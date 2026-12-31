@@ -25,7 +25,7 @@ import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu"
 import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
 import { deleteLibrary } from "@ValenceClient/library/fetchLibrary";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
-import { describeItemCount } from "./describeItemCount";
+import { describeItemCount } from "@ValenceScreens/components/AdminArea/components/LibrariesPanel/describeItemCount";
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
@@ -39,7 +39,10 @@ import { describeSince } from "@ValenceScreens/components/AdminArea/describeSinc
 import { libraryLookOf } from "@ValenceScreens/components/AdminArea/libraryLookOf";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { Library } from "@ValenceContracts/schemas/Library";
-import type { LibrariesPanelProps, LibraryRow } from "./LibrariesPanel.types";
+import type {
+  LibrariesPanelProps,
+  LibraryRow,
+} from "@ValenceScreens/components/AdminArea/components/LibrariesPanel/LibrariesPanel.types";
 import { PanelCardMenu } from "@ValenceScreens/components/PanelCardMenu/PanelCardMenu";
 import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
@@ -416,7 +419,7 @@ const LibrariesPanel = ({
     <Card
       title={t("common.libraries")}
       padding="none"
-      className="min-h-[calc(100dvh-5.5rem)] [&>.v-card-body]:flex [&>.v-card-body]:flex-col"
+      className="flex-1 [&>.v-card-body]:flex [&>.v-card-body]:flex-col"
       actions={
         <>
           <PanelCardAction

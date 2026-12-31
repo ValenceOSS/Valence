@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { baseOfSubject } from "./baseOfSubject";
+import { baseOfSubject } from "@ValenceServer/metadata/baseOfSubject";
 
 describe("baseOfSubject", () => {
   it("takes a season’s or an episode’s own part off its key", () => {

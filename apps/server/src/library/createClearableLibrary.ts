@@ -18,9 +18,9 @@ import {
   REGENERATE_PREVIEWS_JOB,
   REGENERATE_TRICKPLAY_JOB,
 } from "@ValenceServer/jobs/JobQueue";
-import { clearJobCompletions } from "./createMediaStore";
+import { clearJobCompletions } from "@ValenceServer/library/createMediaStore";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { ClearableLibrary } from "./clearLibraryParts";
+import type { ClearableLibrary } from "@ValenceServer/library/clearLibraryParts";
 
 /**
  * The addresses a part pointed at, each once, leaving out the items that pointed at nothing.

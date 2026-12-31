@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCalendarEntry } from "@ValenceClient/testing/aCalendarEntry";
-import { describeCalendarEntry } from "./describeCalendarEntry";
+import { describeCalendarEntry } from "@ValenceClient/calendar/describeCalendarEntry";
 
 describe("describeCalendarEntry", () => {
   it("names an episode by its season, number and title", () => {

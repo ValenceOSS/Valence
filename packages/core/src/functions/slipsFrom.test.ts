@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { searchFormsOf } from "./searchFormsOf";
-import { slipsFrom } from "./slipsFrom";
+import { searchFormsOf } from "@ValenceCore/functions/searchFormsOf";
+import { slipsFrom } from "@ValenceCore/functions/slipsFrom";
 
 describe("slipsFrom", () => {
   it.each([

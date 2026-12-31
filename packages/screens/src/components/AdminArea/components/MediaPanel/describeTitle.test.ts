@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { describeTitle } from "./describeTitle";
-import { gatherTitles } from "./gatherTitles";
+import { describeTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/describeTitle";
+import { gatherTitles } from "@ValenceScreens/components/AdminArea/components/MediaPanel/gatherTitles";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 
 const episodeOf = (id: string, season: number, number: number) =>

@@ -1,9 +1,9 @@
 import { ChapterTitlesCard } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesCard/ChapterTitlesCard";
 import { PreRollCard } from "@ValenceScreens/components/AdminArea/components/PreRollCard/PreRollCard";
-import { ServerCard } from "./components/ServerCard/ServerCard";
-import { SignInCard } from "./components/SignInCard/SignInCard";
-import { OnlineServicesCard } from "./components/OnlineServicesCard/OnlineServicesCard";
-import type { SettingsPanelProps } from "./SettingsPanel.types";
+import { ServerCard } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/ServerCard/ServerCard";
+import { SignInCard } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/SignInCard/SignInCard";
+import { OnlineServicesCard } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/OnlineServicesCard/OnlineServicesCard";
+import type { SettingsPanelProps } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/SettingsPanel.types";
 
 /**
  * The server's own settings, a card for each part: the server itself, the screen people sign in

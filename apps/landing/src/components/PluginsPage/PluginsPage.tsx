@@ -12,7 +12,7 @@ import { PluginCard } from "@ValenceLanding/components/PluginsPage/components/Pl
 import { PromiseCard } from "@ValenceLanding/components/PluginsPage/components/PromiseCard/PromiseCard";
 import { DOCS_URL } from "@ValenceLanding/content/DOCS_URL";
 import { readCatalogue } from "@ValenceLanding/content/plugins/readCatalogue";
-import type { PluginsPageProps } from "./PluginsPage.types";
+import type { PluginsPageProps } from "@ValenceLanding/components/PluginsPage/PluginsPage.types";
 import rawCatalogue from "virtual:plugin-catalogue";
 
 const OFFICIAL = readCatalogue(rawCatalogue);

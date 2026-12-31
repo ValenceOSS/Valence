@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deliveredBitrateKbps } from "./deliveredBitrateKbps";
+import { deliveredBitrateKbps } from "@ValenceClient/playback/deliveredBitrateKbps";
 
 describe("deliveredBitrateKbps", () => {
   it("takes the manifest figure where the manifest gives one", () => {

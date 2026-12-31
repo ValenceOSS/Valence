@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeLogDay, describeLogTime } from "./describeLogTime";
+import { describeLogDay, describeLogTime } from "@ValenceClient/admin/describeLogTime";
 
 describe("describeLogTime", () => {
   it("reads on a twenty-four hour clock, so 13:05 is not mistaken for 01:05", () => {

@@ -11,7 +11,7 @@ import { saveTrustedOrigins } from "@ValenceClient/admin/fetchAdmin";
 import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
 import { OriginList } from "@ValenceScreens/components/OriginList/OriginList";
 import { t } from "@ValenceI18n/t";
-import type { TrustedOriginsDialogProps } from "./TrustedOriginsDialog.types";
+import type { TrustedOriginsDialogProps } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/SignInCard/components/TrustedOriginsDialog/TrustedOriginsDialog.types";
 
 /**
  * Changes the addresses this server accepts sign-ins from, starting afresh from what is saved each

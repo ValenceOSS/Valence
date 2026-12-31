@@ -8,7 +8,7 @@ import {
   DETECTED_CREDITS_MARK,
   READ_CHAPTERS_MARK,
 } from "@ValenceServer/jobs/JobQueue";
-import { createClearableLibrary } from "./createClearableLibrary";
+import { createClearableLibrary } from "@ValenceServer/library/createClearableLibrary";
 
 const STARTING_DATABASE_MS = 60_000;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filtersOf } from "./filtersOf";
+import { filtersOf } from "@ValenceScreens/navigation/filtersOf";
 
 describe("filtersOf", () => {
   it("reads every filter the address listed", () => {

@@ -1,6 +1,6 @@
 import { nameSeason } from "@ValenceClient/library/nameSeason";
 import type { ShowDetail } from "@ValenceContracts/schemas/Show";
-import type { AWayToDownload } from "./waysToDownloadAProgramme.types";
+import type { AWayToDownload } from "@ValenceClient/downloads/waysToDownloadAProgramme.types";
 import { t } from "@ValenceI18n/t";
 
 /**

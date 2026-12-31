@@ -14,7 +14,7 @@ import { describeSince } from "@ValenceScreens/components/AdminArea/describeSinc
 import { useTicking } from "@ValenceScreens/clock/useTicking";
 import { A_CAPTION_AGES_EVERY } from "@ValenceScreens/clock/A_CAPTION_AGES_EVERY";
 import { t } from "@ValenceI18n/t";
-import type { WhatsNewCardProps } from "./WhatsNewCard.types";
+import type { WhatsNewCardProps } from "@ValenceScreens/components/AdminArea/components/WhatsNewCard/WhatsNewCard.types";
 
 const SHOWN = 10;
 

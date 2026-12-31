@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DiscordLookSchema } from "@ValenceContracts/schemas/DiscordPresence";
-import { whatIsPlaying } from "./whatIsPlaying";
+import { whatIsPlaying } from "@ValenceDesktop/main/whatIsPlaying";
 
 const LOOK = DiscordLookSchema.parse({});
 

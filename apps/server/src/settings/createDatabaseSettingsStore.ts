@@ -3,8 +3,8 @@ import { upsert } from "@ValenceDatabase/upsert";
 import { JsonObjectSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import { serverSetting } from "#dialect/Schema";
-import { ServerSettingsSchema, SETTINGS_KEY } from "./ServerSettings";
-import type { ServerSettings, SettingsStore } from "./ServerSettings";
+import { ServerSettingsSchema, SETTINGS_KEY } from "@ValenceServer/settings/ServerSettings";
+import type { ServerSettings, SettingsStore } from "@ValenceServer/settings/ServerSettings";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 type CreateDatabaseSettingsStoreOptions = {

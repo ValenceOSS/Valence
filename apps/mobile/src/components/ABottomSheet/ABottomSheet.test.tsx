@@ -1,7 +1,7 @@
 import { fireEvent, render, userEvent, waitFor } from "@testing-library/react-native";
 import { Text } from "react-native";
-import { ABottomSheet } from "./ABottomSheet";
-import { SHEETS_UP } from "./SHEETS_UP";
+import { ABottomSheet } from "@ValenceMobile/components/ABottomSheet/ABottomSheet";
+import { SHEETS_UP } from "@ValenceMobile/components/ABottomSheet/SHEETS_UP";
 import { IS_SHUT_AWAY } from "@ValenceMobile/components/SignedIn/IS_SHUT_AWAY";
 
 describe("ABottomSheet", () => {

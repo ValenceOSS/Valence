@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { pluginPath } from "./pluginPath";
-import { surfacePathOf } from "./surfacePathOf";
+import { pluginPath } from "@ValenceClient/plugins/pluginPath";
+import { surfacePathOf } from "@ValenceClient/plugins/surfacePathOf";
 
 describe("plugin addresses", () => {
   it("escapes every part of a path", () => {

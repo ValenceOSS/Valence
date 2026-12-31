@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mirroredMusicBrainzAddress } from "./mirroredMusicBrainzAddress";
+import { mirroredMusicBrainzAddress } from "@ValenceServer/music/web/mirroredMusicBrainzAddress";
 
 describe("mirroredMusicBrainzAddress", () => {
   it("asks the same lookup of the admin’s own server", () => {

@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { CatalogueGrid } from "./CatalogueGrid";
+import { CatalogueGrid } from "@ValenceScreens/components/RequestsPage/components/CatalogueGrid/CatalogueGrid";
 import type { CataloguePage } from "@ValenceContracts/schemas/CatalogueTitle";
 import type * as Askable from "@ValenceClient/requests/fetchAskable";
 

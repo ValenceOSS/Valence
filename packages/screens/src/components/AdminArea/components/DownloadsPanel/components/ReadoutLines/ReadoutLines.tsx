@@ -1,4 +1,4 @@
-import type { ReadoutLinesProps } from "./ReadoutLines.types";
+import type { ReadoutLinesProps } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/ReadoutLines/ReadoutLines.types";
 
 /**
  * Figures in a table's cell, each on a line of its own so none is ever split between two — how

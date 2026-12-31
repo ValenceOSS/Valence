@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSecureRequest } from "./isSecureRequest";
+import { isSecureRequest } from "@ValenceServer/plugins/accounts/isSecureRequest";
 
 describe("isSecureRequest", () => {
   it("is secure over HTTPS", () => {

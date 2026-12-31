@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { PluginManifestInput } from "@ValenceSDK/manifest/PluginManifestSchema";
-import { aManifest } from "./aManifest";
+import { aManifest } from "@ValenceSDK/testing/aManifest";
 
 /**
  * A plugin's working folder on disk, holding a manifest, its bundled code and an icon, for the

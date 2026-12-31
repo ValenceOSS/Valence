@@ -1,6 +1,6 @@
 import type { PhotoGroup } from "@ValenceLabs/core/components/PhotoGrid/PhotoGrid.types";
-import type { LibraryPhoto } from "./LibraryPhoto.types";
-import { SHOTS } from "./SHOTS";
+import type { LibraryPhoto } from "@ValenceLabsSite/pages/photos/LibraryPhoto.types";
+import { SHOTS } from "@ValenceLabsSite/pages/photos/SHOTS";
 
 const CAMERAS = ["iPhone 16 Pro", "Pixel 9", "Fujifilm X100VI", "Sony A7 IV"] as const;
 const SETTINGS = [

@@ -3,7 +3,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchLibraries } from "@ValenceClient/library/fetchLibrary";
-import { TheHidden } from "./TheHidden";
+import { TheHidden } from "@ValenceMobile/components/TheAccount/components/TheHidden/TheHidden";
 
 jest.mock("@ValenceClient/library/fetchLibrary", () => ({
   ...jest.requireActual<object>("@ValenceClient/library/fetchLibrary"),

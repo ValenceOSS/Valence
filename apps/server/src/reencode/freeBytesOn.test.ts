@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DiskUse } from "@ValenceServer/maintenance/DiskUse";
-import { freeBytesOn } from "./freeBytesOn";
+import { freeBytesOn } from "@ValenceServer/reencode/freeBytesOn";
 
 const disks: DiskUse[] = [
   { mountPoint: "/", totalBytes: 500_000_000_000, availableBytes: 100_000_000_000 },

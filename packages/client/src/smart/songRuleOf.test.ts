@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { blankRule } from "./blankRule";
-import { songRuleOf } from "./songRuleOf";
+import { blankRule } from "@ValenceClient/smart/blankRule";
+import { songRuleOf } from "@ValenceClient/smart/songRuleOf";
 
 describe("songRuleOf", () => {
   it("takes a finished rule about songs", () => {

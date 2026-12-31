@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { discordEmbedFor } from "./discordEmbedFor";
+import { discordEmbedFor } from "@ValenceServer/webhooks/discordEmbedFor";
 import type { WebhookPayload, WebhookRequest } from "@ValenceContracts/schemas/Webhook";
 
 const anEnvelope = {

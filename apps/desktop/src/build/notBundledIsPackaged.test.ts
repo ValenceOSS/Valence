@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { NOT_BUNDLED } from "./NOT_BUNDLED";
+import { NOT_BUNDLED } from "@ValenceDesktop/build/NOT_BUNDLED";
 
 const ManifestSchema = z.object({ dependencies: z.record(z.string(), z.string()) });
 

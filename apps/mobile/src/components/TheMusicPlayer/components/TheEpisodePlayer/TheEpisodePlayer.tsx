@@ -20,7 +20,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
 import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheEpisodePlayerProps } from "./TheEpisodePlayer.types";
+import type { TheEpisodePlayerProps } from "@ValenceMobile/components/TheMusicPlayer/components/TheEpisodePlayer/TheEpisodePlayer.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

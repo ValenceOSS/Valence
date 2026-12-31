@@ -5,7 +5,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchMusicDevices } from "@ValenceClient/music/musicDevices";
 import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
-import { ADevicesSheet } from "./ADevicesSheet";
+import { ADevicesSheet } from "@ValenceMobile/components/ADevicesSheet/ADevicesSheet";
 
 jest.mock("@ValenceClient/music/musicDevices", () => ({
   ...jest.requireActual<object>("@ValenceClient/music/musicDevices"),

@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { resetAccountPassword } from "@ValenceClient/admin/fetchAccounts";
-import { AccountPasswordDialog } from "./AccountPasswordDialog";
+import { AccountPasswordDialog } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountPasswordDialog/AccountPasswordDialog";
 
 const notify = vi.hoisted(() => ({ worked: vi.fn(), failed: vi.fn() }));
 

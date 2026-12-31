@@ -1,4 +1,4 @@
-import type { Family } from "./palette.types";
+import type { Family } from "@ValenceLabsSite/lab/palette.types";
 
 const FAMILIES: readonly Family[] = [
   {

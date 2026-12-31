@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { stopCalendarFeed } from "./stopCalendarFeed";
+import { stopCalendarFeed } from "@ValenceClient/calendar/stopCalendarFeed";
 
 describe("stopCalendarFeed", () => {
   afterEach(() => {

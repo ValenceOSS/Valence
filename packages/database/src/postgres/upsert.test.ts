@@ -1,10 +1,10 @@
 import { eq, sql } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
-import { PLAYGROUND } from "./PLAYGROUND";
-import { aPlayground } from "./aPlayground";
-import { incoming } from "./incoming";
-import { upsert } from "./upsert";
-import type { AnyDatabase } from "./AnyDatabase";
+import { PLAYGROUND } from "@ValenceDatabase/postgres/PLAYGROUND";
+import { aPlayground } from "@ValenceDatabase/postgres/aPlayground";
+import { incoming } from "@ValenceDatabase/postgres/incoming";
+import { upsert } from "@ValenceDatabase/postgres/upsert";
+import type { AnyDatabase } from "@ValenceDatabase/postgres/AnyDatabase";
 
 let db: AnyDatabase;
 

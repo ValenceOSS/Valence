@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { aFakeTabs } from "@ValenceClient/testing/aFakeTabs";
-import { answerOtherTabs, SETTLED_AFTER_MS } from "./answerOtherTabs";
-import { TABS_SAY } from "./TABS_SAY";
+import { answerOtherTabs, SETTLED_AFTER_MS } from "@ValenceClient/profiles/answerOtherTabs";
+import { TABS_SAY } from "@ValenceClient/profiles/TABS_SAY";
 
 describe("answerOtherTabs", () => {
   it("answers a tab asking whether any is open, once it has been open a moment", async () => {

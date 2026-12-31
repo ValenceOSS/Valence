@@ -2,11 +2,11 @@ import { readFile, stat } from "node:fs/promises";
 import { createExtractorFromData } from "node-unrar-js";
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { Message } from "@ValenceI18n/MessageSchema";
-import { imageTypeFor } from "./imageTypeFor";
-import { inPageOrder } from "./inPageOrder";
-import { COMIC_INFO, readComicInfo } from "./readComicInfo";
-import { MOST_XML_BYTES } from "./MOST_XML_BYTES";
-import type { BookAbout, FixedBook } from "./BookFile";
+import { imageTypeFor } from "@ValenceServer/books/imageTypeFor";
+import { inPageOrder } from "@ValenceServer/books/inPageOrder";
+import { COMIC_INFO, readComicInfo } from "@ValenceServer/books/readComicInfo";
+import { MOST_XML_BYTES } from "@ValenceServer/books/MOST_XML_BYTES";
+import type { BookAbout, FixedBook } from "@ValenceServer/books/BookFile";
 
 const MOST_ARCHIVE_BYTES = 1024 * 1024 * 1024;
 

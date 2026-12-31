@@ -4,7 +4,7 @@ import { worked } from "@ValenceLabs/core/components/Toast/worked";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useZodForm } from "@ValenceClient/forms/useZodForm";
 import { Form } from "@ValenceLabs/core/components/Form/Form";
-import { arrAppFormSchema } from "./arrAppFormSchema";
+import { arrAppFormSchema } from "@ValenceScreens/components/AdminArea/components/ArrAppDialog/arrAppFormSchema";
 import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
 import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
 import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
@@ -21,10 +21,14 @@ import { addArrApp, changeArrApp, tryArrApp } from "@ValenceClient/requests/fetc
 import { ARR_APP_KINDS } from "@ValenceContracts/schemas/ArrApp";
 import { ARR_APP_NAMES } from "@ValenceScreens/components/AdminArea/ARR_APP_NAMES";
 import { TryItButton } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton";
-import { USUAL_ADDRESSES, arrAppFormFor, choosingArrKind } from "./readArrAppForm";
+import {
+  USUAL_ADDRESSES,
+  arrAppFormFor,
+  choosingArrKind,
+} from "@ValenceScreens/components/AdminArea/components/ArrAppDialog/readArrAppForm";
 import type { TryVerdict } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types";
-import type { ArrAppForm } from "./readArrAppForm";
-import type { ArrAppDialogProps } from "./ArrAppDialog.types";
+import type { ArrAppForm } from "@ValenceScreens/components/AdminArea/components/ArrAppDialog/readArrAppForm";
+import type { ArrAppDialogProps } from "@ValenceScreens/components/AdminArea/components/ArrAppDialog/ArrAppDialog.types";
 
 const KINDS = ARR_APP_KINDS.map((kind) => ({ id: kind, label: ARR_APP_NAMES[kind] }));
 

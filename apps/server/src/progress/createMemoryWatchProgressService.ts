@@ -1,4 +1,4 @@
-import type { WatchProgressService } from "./WatchProgressService";
+import type { WatchProgressService } from "@ValenceServer/progress/WatchProgressService";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 type MemoryState = Record<string, WatchProgress[]>;

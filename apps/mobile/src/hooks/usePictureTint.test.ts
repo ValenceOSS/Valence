@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react-native";
 import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
-import { usePictureTint } from "./usePictureTint";
+import { usePictureTint } from "@ValenceMobile/hooks/usePictureTint";
 
 jest.mock("@ValenceMobile/hooks/usePictureLights", () => ({ usePictureLights: jest.fn() }));
 

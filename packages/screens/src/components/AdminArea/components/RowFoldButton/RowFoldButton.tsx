@@ -2,7 +2,7 @@ import { ChevronRight as ChevronRightIcon } from "@keyline-icons/react/fill";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { RowFoldButtonProps } from "./RowFoldButton.types";
+import type { RowFoldButtonProps } from "@ValenceScreens/components/AdminArea/components/RowFoldButton/RowFoldButton.types";
 
 /**
  * The chevron at the start of a table row with rows beneath it, turning down while they show.

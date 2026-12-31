@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CalendarFeedSchema } from "./CalendarFeed";
+import { CalendarFeedSchema } from "@ValenceContracts/schemas/CalendarFeed";
 
 const FEED = { token: "a-token", createdAt: "2026-10-02T10:00:00.000Z", lastReadAt: null };
 

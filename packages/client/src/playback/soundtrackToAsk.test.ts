@@ -1,6 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { soundtrackToAsk } from "./soundtrackToAsk";
+import { soundtrackToAsk } from "@ValenceClient/playback/soundtrackToAsk";
 import type * as FetchLibrary from "@ValenceClient/library/fetchLibrary";
 
 const fetchMediaDetail = vi.hoisted(() => vi.fn());

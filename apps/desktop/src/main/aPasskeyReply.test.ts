@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { aPasskeyReply } from "./aPasskeyReply";
+import { aPasskeyReply } from "@ValenceDesktop/main/aPasskeyReply";
 
 const ReplySchema = aPasskeyReply(z.string());
 

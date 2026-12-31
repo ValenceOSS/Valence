@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { playlist } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { createDatabasePlaylistImportStore } from "./createDatabasePlaylistImportStore";
+import { createDatabasePlaylistImportStore } from "@ValenceServer/playlists/import/createDatabasePlaylistImportStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 

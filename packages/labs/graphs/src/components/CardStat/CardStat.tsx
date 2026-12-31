@@ -1,5 +1,5 @@
 import { CardSparkline } from "@ValenceLabs/graphs/components/CardSparkline/CardSparkline";
-import type { CardStatProps } from "./CardStat.types";
+import type { CardStatProps } from "@ValenceLabs/graphs/components/CardStat/CardStat.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 
 /** One reading told big on a card, with a line under it and, when it has a history, a sparkline of how it has moved. */

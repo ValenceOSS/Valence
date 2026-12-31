@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { EpisodeRow } from "./EpisodeRow";
+import { EpisodeRow } from "@ValenceScreens/components/ShowDialog/components/EpisodeRow/EpisodeRow";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const episode: MediaSummary = {

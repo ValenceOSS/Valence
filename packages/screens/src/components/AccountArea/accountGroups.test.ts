@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { accountGroups } from "./accountGroups";
-import { PLUGIN_PAGE_ICONS } from "./PLUGIN_PAGE_ICONS";
-import { PLUGIN_PAGE_ACTIVE_ICONS } from "./PLUGIN_PAGE_ACTIVE_ICONS";
-import type { PluginAccountPage } from "./AccountArea.types";
+import { accountGroups } from "@ValenceScreens/components/AccountArea/accountGroups";
+import { PLUGIN_PAGE_ICONS } from "@ValenceScreens/components/AccountArea/PLUGIN_PAGE_ICONS";
+import { PLUGIN_PAGE_ACTIVE_ICONS } from "@ValenceScreens/components/AccountArea/PLUGIN_PAGE_ACTIVE_ICONS";
+import type { PluginAccountPage } from "@ValenceScreens/components/AccountArea/AccountArea.types";
 
 const TRACKING: PluginAccountPage = {
   id: "plugin.anilist.tracking",

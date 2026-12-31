@@ -1,8 +1,8 @@
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import { t } from "@ValenceI18n/t";
-import { readRows } from "./readRows";
-import type { AnyDatabase } from "./AnyDatabase";
+import { readRows } from "@ValenceDatabase/postgres/readRows";
+import type { AnyDatabase } from "@ValenceDatabase/postgres/AnyDatabase";
 
 const LOWEST = 150_000;
 

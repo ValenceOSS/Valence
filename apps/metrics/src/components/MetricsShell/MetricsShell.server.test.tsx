@@ -1,6 +1,6 @@
 import { renderToString } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { MetricsShell } from "./MetricsShell";
+import { MetricsShell } from "@ValenceMetrics/components/MetricsShell/MetricsShell";
 
 vi.mock("next/navigation", () => ({ usePathname: vi.fn(() => "/") }));
 

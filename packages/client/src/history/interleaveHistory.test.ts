@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { interleaveHistory } from "./interleaveHistory";
+import { interleaveHistory } from "@ValenceClient/history/interleaveHistory";
 import type { BookReading } from "@ValenceContracts/schemas/Book";
 import type { Viewing } from "@ValenceContracts/schemas/Viewing";
 

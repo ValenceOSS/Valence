@@ -3,7 +3,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { ArrAppsPanel } from "./ArrAppsPanel";
+import { ArrAppsPanel } from "@ValenceScreens/components/AdminArea/components/ArrAppsPanel/ArrAppsPanel";
 import type { ArrApp } from "@ValenceContracts/schemas/ArrApp";
 import type * as Apps from "@ValenceClient/requests/fetchArrApps";
 

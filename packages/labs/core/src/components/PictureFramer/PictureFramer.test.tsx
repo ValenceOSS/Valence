@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { PictureFramer } from "./PictureFramer";
+import { PictureFramer } from "@ValenceLabs/core/components/PictureFramer/PictureFramer";
 
 Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => 100 });
 Object.defineProperty(HTMLElement.prototype, "clientHeight", {

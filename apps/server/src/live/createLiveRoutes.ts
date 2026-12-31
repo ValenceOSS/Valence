@@ -1,4 +1,4 @@
-import { createLiveFetch } from "./createLiveFetch";
+import { createLiveFetch } from "@ValenceServer/live/createLiveFetch";
 
 type LiveRoute = "direct" | "proxy";
 

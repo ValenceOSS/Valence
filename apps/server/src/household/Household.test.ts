@@ -14,7 +14,7 @@ import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRa
 import { createMemoryProfileService } from "@ValenceServer/profiles/createMemoryProfileService";
 import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
 import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
-import { createMemoryHouseholdService } from "./createMemoryHouseholdService";
+import { createMemoryHouseholdService } from "@ValenceServer/household/createMemoryHouseholdService";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const BASE = "http://localhost:8420";

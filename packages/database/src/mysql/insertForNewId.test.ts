@@ -1,9 +1,9 @@
 import { sql } from "drizzle-orm";
 import { int, mysqlTable, varchar } from "drizzle-orm/mysql-core";
 import { beforeAll, describe, expect, it } from "vitest";
-import { aPlayground } from "./aPlayground";
-import { insertForNewId } from "./insertForNewId";
-import type { AnyDatabase } from "./AnyDatabase";
+import { aPlayground } from "@ValenceDatabase/mysql/aPlayground";
+import { insertForNewId } from "@ValenceDatabase/mysql/insertForNewId";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
 
 const NUMBERED = mysqlTable("numbered", {
   id: int("id").primaryKey().autoincrement(),

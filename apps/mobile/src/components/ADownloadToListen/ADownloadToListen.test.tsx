@@ -13,7 +13,7 @@ import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
 import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
 import { anAlbum } from "@ValenceMobile/testing/anAlbum";
 import { keptAlready } from "@ValenceMobile/testing/keptAlready";
-import { ADownloadToListen } from "./ADownloadToListen";
+import { ADownloadToListen } from "@ValenceMobile/components/ADownloadToListen/ADownloadToListen";
 import type { ListeningToKeep } from "@ValenceClient/downloads/keptListeningOf";
 import type { AudioQuality } from "@ValenceContracts/schemas/Music";
 

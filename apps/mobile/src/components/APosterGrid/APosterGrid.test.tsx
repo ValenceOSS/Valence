@@ -2,7 +2,7 @@ import { Text, View as mockView } from "react-native";
 import { createElement as mockCreateElement, useEffect as mockUseEffect } from "react";
 import { fireEvent, render } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { APosterGrid } from "./APosterGrid";
+import { APosterGrid } from "@ValenceMobile/components/APosterGrid/APosterGrid";
 import type { ReactNode } from "react";
 
 const mockArriving = jest.fn<undefined, [{ at: number; isArrived: boolean }]>();

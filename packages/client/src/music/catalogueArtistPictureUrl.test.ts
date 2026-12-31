@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalogueArtistPictureUrl } from "./catalogueArtistPictureUrl";
+import { catalogueArtistPictureUrl } from "@ValenceClient/music/catalogueArtistPictureUrl";
 
 describe("catalogueArtistPictureUrl", () => {
   it("asks for the artist by name", () => {

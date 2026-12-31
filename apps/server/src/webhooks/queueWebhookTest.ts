@@ -1,5 +1,5 @@
 import { stampWebhookEnvelope } from "@ValenceServer/events/stampWebhookEnvelope";
-import type { WebhookStore } from "./WebhookStore";
+import type { WebhookStore } from "@ValenceServer/webhooks/WebhookStore";
 
 type QueueWebhookTestOptions = {
   subscriptions: WebhookStore;

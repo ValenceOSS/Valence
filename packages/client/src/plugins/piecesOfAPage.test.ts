@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { piecesOfAPage } from "./piecesOfAPage";
+import { piecesOfAPage } from "@ValenceClient/plugins/piecesOfAPage";
 import type { SurfaceBlock } from "@ValenceSDK/surface/SurfaceBlockSchema";
 
 const INTRO: SurfaceBlock = { type: "text", text: "Intro" };

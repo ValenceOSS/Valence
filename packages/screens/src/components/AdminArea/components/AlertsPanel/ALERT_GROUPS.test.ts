@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ADMIN_ALERTS } from "@ValenceContracts/schemas/AdminAlert";
-import { ALERT_GROUPS } from "./ALERT_GROUPS";
+import { ALERT_GROUPS } from "@ValenceScreens/components/AdminArea/components/AlertsPanel/ALERT_GROUPS";
 
 describe("ALERT_GROUPS", () => {
   it("offers a switch for every alert, each once", () => {

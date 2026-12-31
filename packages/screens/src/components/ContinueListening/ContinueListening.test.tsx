@@ -5,7 +5,7 @@ import { forgetPlatform } from "@ValenceClient/platform/installPlatform";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aListening } from "@ValenceClient/testing/aListening";
-import { ContinueListening } from "./ContinueListening";
+import { ContinueListening } from "@ValenceScreens/components/ContinueListening/ContinueListening";
 import type { BookListening } from "@ValenceContracts/schemas/Book";
 
 /**

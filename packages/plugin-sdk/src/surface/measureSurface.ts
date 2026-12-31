@@ -1,4 +1,4 @@
-import type { SurfaceBlock } from "./SurfaceBlockSchema";
+import type { SurfaceBlock } from "@ValenceSDK/surface/SurfaceBlockSchema";
 
 /**
  * How many blocks a surface holds and how deeply its sections nest, which is what keeps a plugin

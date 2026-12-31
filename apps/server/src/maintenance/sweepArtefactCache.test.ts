@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { sweepArtefactCache } from "./sweepArtefactCache";
-import type { LiveItem } from "./sweepArtefactCache";
+import { sweepArtefactCache } from "@ValenceServer/maintenance/sweepArtefactCache";
+import type { LiveItem } from "@ValenceServer/maintenance/sweepArtefactCache";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 import type {
   MediaInput,

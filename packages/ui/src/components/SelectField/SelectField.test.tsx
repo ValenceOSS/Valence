@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SelectField } from "./SelectField";
+import { SelectField } from "@ValenceUI/SelectField";
 
 const OPTIONS = [
   { id: "none", label: "None" },

@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { z } from "zod";
-import { startExampleFileService } from "./startExampleFileService";
-import type { ExampleFileService } from "./startExampleFileService";
+import { startExampleFileService } from "@ValenceSDK/testing/startExampleFileService";
+import type { ExampleFileService } from "@ValenceSDK/testing/startExampleFileService";
 
 const READY = "a".repeat(40);
 

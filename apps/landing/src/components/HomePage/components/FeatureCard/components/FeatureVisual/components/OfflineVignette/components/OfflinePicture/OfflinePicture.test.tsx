@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { OfflinePicture } from "./OfflinePicture";
+import { OfflinePicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/OfflineVignette/components/OfflinePicture/OfflinePicture";
 
 describe("OfflinePicture", () => {
   it("says the chosen size fits on this device", () => {

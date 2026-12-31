@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aScratchDatabase } from "#dialect/aScratchDatabase";
-import { createDatabaseSettingStore } from "./createDatabaseSettingStore";
+import { createDatabaseSettingStore } from "@ValenceRequests/stores/createDatabaseSettingStore";
 
 describe("createDatabaseSettingStore", () => {
   it("keeps a value against a key, and reads it back", async () => {

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
-import { MoveToLibraryDialog } from "./MoveToLibraryDialog";
+import { MoveToLibraryDialog } from "@ValenceScreens/components/AdminArea/components/MoveToLibraryDialog/MoveToLibraryDialog";
 
 const { moving } = vi.hoisted(() => ({
   moving: vi.fn(() => Promise.resolve({ files: 1, jobId: "job" })),

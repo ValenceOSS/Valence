@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
-import { planReencodeSpec } from "./planReencodeSpec";
-import type { Capabilities } from "./selectEncoder";
+import { planReencodeSpec } from "@ValenceCore/functions/planReencodeSpec";
+import type { Capabilities } from "@ValenceCore/functions/selectEncoder";
 
 const remux: MediaItem = {
   id: "3f2504e0-4f89-41d3-9a0c-0305e82c3301",

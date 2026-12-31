@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { DownloadDialog } from "./DownloadDialog";
+import { DownloadDialog } from "@ValenceScreens/components/DownloadDialog/DownloadDialog";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const MEDIA: MediaSummary = {

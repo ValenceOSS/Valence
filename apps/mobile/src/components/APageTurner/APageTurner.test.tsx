@@ -1,13 +1,15 @@
 import { act, fireEvent, render } from "@testing-library/react-native";
 import { usePaperOf } from "@ValenceMobile/hooks/usePaperOf";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { ASpread } from "./components/ASpread/ASpread";
-import { APageTurner } from "./APageTurner";
-import type { APageTurnerProps } from "./APageTurner.types";
+import { ASpread } from "@ValenceMobile/components/APageTurner/components/ASpread/ASpread";
+import { APageTurner } from "@ValenceMobile/components/APageTurner/APageTurner";
+import type { APageTurnerProps } from "@ValenceMobile/components/APageTurner/APageTurner.types";
 
 jest.mock("@ValenceMobile/hooks/usePaperOf", () => ({ usePaperOf: jest.fn(() => null) }));
 
-jest.mock("./components/ASpread/ASpread", () => ({ ASpread: jest.fn(() => null) }));
+jest.mock("@ValenceMobile/components/APageTurner/components/ASpread/ASpread", () => ({
+  ASpread: jest.fn(() => null),
+}));
 
 const PAGES = ["http://one.local/p/0", "http://one.local/p/1", "http://one.local/p/2"];
 

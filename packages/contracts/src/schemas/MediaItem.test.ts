@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MediaItemSchema } from "./MediaItem";
+import { MediaItemSchema } from "@ValenceContracts/schemas/MediaItem";
 
 const validItem = {
   id: "3f2504e0-4f89-41d3-9a0c-0305e82c3301",

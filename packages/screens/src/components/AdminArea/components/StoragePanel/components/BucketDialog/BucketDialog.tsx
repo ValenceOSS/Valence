@@ -16,7 +16,7 @@ import { BUCKET_PROVIDERS } from "@ValenceContracts/schemas/Bucket";
 import { TryItButton } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton";
 import type { BucketChange } from "@ValenceContracts/schemas/Bucket";
 import type { TryVerdict } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types";
-import type { BucketDialogProps } from "./BucketDialog.types";
+import type { BucketDialogProps } from "@ValenceScreens/components/AdminArea/components/StoragePanel/components/BucketDialog/BucketDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const PROVIDER_NAMES: Record<(typeof BUCKET_PROVIDERS)[number], string> = {

@@ -1,4 +1,4 @@
-import type { ChangelogEntry } from "./ChangelogEntry";
+import type { ChangelogEntry } from "@ValenceLanding/content/changelog/ChangelogEntry";
 
 const liveTvAndTheBrowser: ChangelogEntry = {
   slug: "live-tv-and-the-browser",

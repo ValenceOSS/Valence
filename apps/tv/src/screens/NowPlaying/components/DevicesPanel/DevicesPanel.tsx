@@ -11,7 +11,7 @@ import { tokens } from "@ValenceTv/theme/tokens";
 import { whichTv } from "@ValenceTv/native/whichTv";
 import type { TvKind } from "@ValenceTv/platform/TvKind";
 import type { KeylineIcon } from "@ValenceTv/components/Icon/Icon.types";
-import type { DevicesPanelProps } from "./DevicesPanel.types";
+import type { DevicesPanelProps } from "@ValenceTv/screens/NowPlaying/components/DevicesPanel/DevicesPanel.types";
 import { t } from "@ValenceI18n/t";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";

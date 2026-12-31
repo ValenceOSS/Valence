@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { creditsFromChapters } from "./creditsFromChapters";
+import { creditsFromChapters } from "@ValenceServer/segments/creditsFromChapters";
 
 const chapter = (title: string | null, startSeconds: number, endSeconds: number) => ({
   title,

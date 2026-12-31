@@ -8,7 +8,7 @@ import { watchLiveRecording } from "@ValenceClient/live/watchLiveRecording";
 import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
 import { settleTheOrientation } from "@ValenceMobile/platform/settleTheOrientation";
 import { IS_SHUT_AWAY } from "@ValenceMobile/components/SignedIn/IS_SHUT_AWAY";
-import { TheLiveTv } from "./TheLiveTv";
+import { TheLiveTv } from "@ValenceMobile/components/TheLiveTv/TheLiveTv";
 
 jest.mock("@ValenceClient/query/readFromServer", () => ({ readFromServer: jest.fn() }));
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { roundUpToNice } from "./roundUpToNice";
+import { roundUpToNice } from "@ValenceCore/functions/roundUpToNice";
 
 describe("roundUpToNice", () => {
   it("rounds up to the next 1, 2 or 5 of its power of ten", () => {

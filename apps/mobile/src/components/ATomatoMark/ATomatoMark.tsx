@@ -1,6 +1,6 @@
 import { Image, StyleSheet } from "react-native";
 import { tomatoMarkOf } from "@ValenceNative/library/tomatoMarkOf";
-import type { ATomatoMarkProps } from "./ATomatoMark.types";
+import type { ATomatoMarkProps } from "@ValenceMobile/components/ATomatoMark/ATomatoMark.types";
 
 const SIZE = 16;
 

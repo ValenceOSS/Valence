@@ -1,4 +1,7 @@
-import type { LogoCanvas, LogoReading } from "./ProgrammeGuide.types";
+import type {
+  LogoCanvas,
+  LogoReading,
+} from "@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide.types";
 
 const SAMPLE = 64;
 

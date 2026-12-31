@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { TitleShelf } from "./TitleShelf";
+import { TitleShelf } from "@ValenceScreens/components/RequestsPage/components/TitleShelf/TitleShelf";
 import type { CatalogueShelf } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**

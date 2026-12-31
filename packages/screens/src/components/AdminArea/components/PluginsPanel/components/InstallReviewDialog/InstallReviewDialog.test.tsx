@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { anInstallPreview } from "@ValenceClient/testing/anInstallPreview";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { t } from "@ValenceI18n/t";
-import { InstallReviewDialog } from "./InstallReviewDialog";
+import { InstallReviewDialog } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/InstallReviewDialog";
 
 const installPlugin = vi.hoisted(() => vi.fn());
 

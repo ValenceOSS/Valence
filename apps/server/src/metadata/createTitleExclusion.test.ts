@@ -4,8 +4,8 @@ import { library, mediaItem, series } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { createMediaStore } from "@ValenceServer/library/createMediaStore";
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
-import { createTitleExclusion } from "./createTitleExclusion";
-import { createTitleListService } from "./createTitleListService";
+import { createTitleExclusion } from "@ValenceServer/metadata/createTitleExclusion";
+import { createTitleListService } from "@ValenceServer/metadata/createTitleListService";
 import type { TitleListQuery } from "@ValenceContracts/schemas/TitleList";
 
 const STARTING_DATABASE_MS = 60_000;

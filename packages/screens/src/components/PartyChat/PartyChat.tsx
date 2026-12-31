@@ -3,7 +3,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { PARTY_CHAT_LIMIT } from "@ValenceContracts/schemas/WatchParty";
-import type { PartyChatProps } from "./PartyChat.types";
+import type { PartyChatProps } from "@ValenceScreens/components/PartyChat/PartyChat.types";
 import { t } from "@ValenceI18n/t";
 
 /**

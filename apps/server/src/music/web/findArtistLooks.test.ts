@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { findArtistLooks, youtubeIdIn } from "./findArtistLooks";
+import { findArtistLooks, youtubeIdIn } from "@ValenceServer/music/web/findArtistLooks";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import type { MusicWeb } from "./createMusicWeb";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const FACE = new Uint8Array([1]);
 

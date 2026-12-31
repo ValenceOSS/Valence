@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { book, bookChapter, library } from "#dialect/Schema";
 import { aLinkedAskerAnswering } from "@ValenceServer/testing/aLinkedAskerAnswering";
-import { createLinkedBooks } from "./createLinkedBooks";
-import type { ReadsBooks } from "./createLinkedBooks";
+import { createLinkedBooks } from "@ValenceServer/linking/content/createLinkedBooks";
+import type { ReadsBooks } from "@ValenceServer/linking/content/createLinkedBooks";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

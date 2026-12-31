@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { slackMessageFor } from "./slackMessageFor";
-import type { WebhookNotice } from "./webhookNoticeFor";
+import { slackMessageFor } from "@ValenceServer/webhooks/slackMessageFor";
+import type { WebhookNotice } from "@ValenceServer/webhooks/webhookNoticeFor";
 
 const POSTER = "https://image.tmdb.org/t/p/w500/poster.jpg";
 

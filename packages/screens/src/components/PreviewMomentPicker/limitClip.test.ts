@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { limitClip } from "./limitClip";
+import { limitClip } from "@ValenceScreens/components/PreviewMomentPicker/limitClip";
 
 describe("limitClip", () => {
   it("leaves a clip within the limit alone", () => {

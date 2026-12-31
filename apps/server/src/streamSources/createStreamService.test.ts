@@ -3,8 +3,8 @@ import type { ResolveAnswer } from "@ValenceSDK/sources/ResolveAnswerSchema";
 import type { MediaRow } from "@ValenceServer/library/scanLibrary";
 import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
 import { asTheServer } from "@ValenceServer/visibility/asTheServer";
-import type { StreamedChoice } from "./createDatabaseStreamedFilms";
-import { createStreamService } from "./createStreamService";
+import type { StreamedChoice } from "@ValenceServer/streamSources/createDatabaseStreamedFilms";
+import { createStreamService } from "@ValenceServer/streamSources/createStreamService";
 
 const TITLE = {
   kind: "film",

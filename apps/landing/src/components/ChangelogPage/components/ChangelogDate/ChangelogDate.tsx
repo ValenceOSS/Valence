@@ -1,5 +1,5 @@
 import { describeReleaseDate } from "@ValenceLanding/content/changelog/describeReleaseDate";
-import type { ChangelogDateProps } from "./ChangelogDate.types";
+import type { ChangelogDateProps } from "@ValenceLanding/components/ChangelogPage/components/ChangelogDate/ChangelogDate.types";
 
 /**
  * When a release shipped and which version it was, set small and quiet without a frame, stacked beside its title on wide screens.

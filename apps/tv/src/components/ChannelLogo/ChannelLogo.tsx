@@ -4,7 +4,7 @@ import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
 import { liveChannelLogoUrl } from "@ValenceClient/live/liveChannelLogoUrl";
 import { channelInitials } from "@ValenceClient/live/channelInitials";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { ChannelLogoProps } from "./ChannelLogo.types";
+import type { ChannelLogoProps } from "@ValenceTv/components/ChannelLogo/ChannelLogo.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**

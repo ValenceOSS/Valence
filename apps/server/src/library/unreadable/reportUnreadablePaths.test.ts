@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
-import { reportUnreadablePaths } from "./reportUnreadablePaths";
+import { reportUnreadablePaths } from "@ValenceServer/library/unreadable/reportUnreadablePaths";
 
 describe("reportUnreadablePaths", () => {
   it("tells each place the walk could not read, with why", async () => {

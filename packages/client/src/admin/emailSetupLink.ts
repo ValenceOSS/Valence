@@ -4,8 +4,8 @@ import {
 } from "@ValenceContracts/schemas/SetupLink";
 import type { IssuedSetupLink, SetupLinkLifetime } from "@ValenceContracts/schemas/SetupLink";
 import { setupTokenOf } from "@ValenceContracts/functions/setupTokenOf";
-import { sendToServer } from "./sendToServer";
-import type { Answer } from "./sendToServer";
+import { sendToServer } from "@ValenceClient/admin/sendToServer";
+import type { Answer } from "@ValenceClient/admin/sendToServer";
 
 /**
  * Emails an account its setup link: the one on screen, when there is one, or else a new one made

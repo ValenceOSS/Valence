@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSameSeries } from "./isSameSeries";
+import { isSameSeries } from "@ValenceCore/functions/isSameSeries";
 
 describe("isSameSeries", () => {
   it("goes by the programme where both know which it is", () => {

@@ -4,15 +4,19 @@ import { Check, Plus, X } from "@keyline-icons/react";
 import { ChevronsUpDown } from "@keyline-icons/react/fill";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { DragEvent, KeyboardEvent } from "react";
-import { moved } from "./moved";
+import { moved } from "@ValenceLabs/core/components/Combobox/moved";
 import { closeMorph } from "@ValenceLabs/core/animations/closeMorph";
 import { openMorph } from "@ValenceLabs/core/animations/openMorph";
 import { useHighlightPill } from "@ValenceLabs/core/components/Dropdown/useHighlightPill";
 import { useInputGroup } from "@ValenceLabs/core/components/InputGroup/useInputGroup";
-import type { ComboboxOption, ComboboxProps, MultiComboboxProps } from "./Combobox.types";
+import type {
+  ComboboxOption,
+  ComboboxProps,
+  MultiComboboxProps,
+} from "@ValenceLabs/core/components/Combobox/Combobox.types";
 import "@ValenceLabs/core/components/Input/input.css";
 import "@ValenceLabs/core/components/Dropdown/dropdown.css";
-import { comboboxButtonStyles } from "./comboboxButtonStyles";
+import { comboboxButtonStyles } from "@ValenceLabs/core/components/Combobox/comboboxButtonStyles";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { dropdownEndStyles } from "@ValenceLabs/core/components/Dropdown/dropdownEndStyles";
 import { dropdownHighlightStyles } from "@ValenceLabs/core/components/Dropdown/dropdownHighlightStyles";

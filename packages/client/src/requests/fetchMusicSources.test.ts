@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MUSIC_SOURCES_DEFAULTS } from "@ValenceContracts/schemas/MusicSources";
 import type { MusicSourcesAnswer } from "@ValenceContracts/schemas/MusicSources";
-import { changeMusicSources, fetchMusicSources } from "./fetchMusicSources";
+import { changeMusicSources, fetchMusicSources } from "@ValenceClient/requests/fetchMusicSources";
 
 const ANSWER: MusicSourcesAnswer = { ...MUSIC_SOURCES_DEFAULTS, available: ["torrent", "usenet"] };
 

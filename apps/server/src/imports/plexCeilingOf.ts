@@ -1,6 +1,6 @@
-import { ageCeilingOf } from "./ageCeilingOf";
-import { ageOfRating } from "./ageOfRating";
-import type { SourceCeiling } from "./SourceReader";
+import { ageCeilingOf } from "@ValenceServer/imports/ageCeilingOf";
+import { ageOfRating } from "@ValenceServer/imports/ageOfRating";
+import type { SourceCeiling } from "@ValenceServer/imports/SourceReader";
 
 type PlexRestrictions = {
   filterMovies: string | null;

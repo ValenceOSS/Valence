@@ -8,7 +8,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchProfileList } from "@ValenceClient/profiles/fetchProfileList";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
-import { ACardHead } from "./ACardHead";
+import { ACardHead } from "@ValenceMobile/components/ACardHead/ACardHead";
 
 jest.mock("@ValenceClient/profiles/fetchProfileList", () => ({ fetchProfileList: jest.fn() }));
 

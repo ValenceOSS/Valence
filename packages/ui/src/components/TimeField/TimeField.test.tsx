@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { TimeField } from "./TimeField";
+import { TimeField } from "@ValenceUI/TimeField";
 
 const draw = (hourCycle: "h12" | "h23", value = 20 * 60, error?: string) => {
   const onChange = vi.fn();

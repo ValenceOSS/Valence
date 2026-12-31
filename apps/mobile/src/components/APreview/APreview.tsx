@@ -14,7 +14,7 @@ import { useArtworkSize } from "@ValenceMobile/hooks/useArtworkSize";
 import { useIsOnMobileData } from "@ValenceMobile/components/APreview/useIsOnMobileData";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import type { VideoSource } from "expo-video";
-import type { AClipPlayer, APreviewProps } from "./APreview.types";
+import type { AClipPlayer, APreviewProps } from "@ValenceMobile/components/APreview/APreview.types";
 
 const SETTLE_FOR = 2500;
 

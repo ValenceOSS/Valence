@@ -1,5 +1,5 @@
 import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
-import { heldCookies } from "./heldCookies";
+import { heldCookies } from "@ValenceMobile/platform/heldCookies";
 
 const SERVER = "https://valence.example";
 

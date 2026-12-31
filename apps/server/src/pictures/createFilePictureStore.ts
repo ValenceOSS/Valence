@@ -3,11 +3,11 @@ import {
   extensionFor,
   whatIsWrongWithThePicture,
 } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
-import { forgetPicture } from "./forgetPicture";
-import { keepPicture } from "./keepPicture";
-import { readPicture } from "./readPicture";
+import { forgetPicture } from "@ValenceServer/pictures/forgetPicture";
+import { keepPicture } from "@ValenceServer/pictures/keepPicture";
+import { readPicture } from "@ValenceServer/pictures/readPicture";
 import type { PictureLimits } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
-import type { PictureStore } from "./PictureStore";
+import type { PictureStore } from "@ValenceServer/pictures/PictureStore";
 
 /**
  * A picture the server keeps one of — the picture behind the way in, the server's own logo — as a

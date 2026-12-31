@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { episodeNumbersOf } from "./episodeNumbersOf";
+import { episodeNumbersOf } from "@ValenceCore/functions/episodeNumbersOf";
 
 describe("episodeNumbersOf", () => {
   it("holds one episode where the file names one", () => {

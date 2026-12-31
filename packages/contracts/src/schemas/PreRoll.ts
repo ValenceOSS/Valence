@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PreRollPlaysBeforeSchema } from "./PreRollSettings";
+import { PreRollPlaysBeforeSchema } from "@ValenceContracts/schemas/PreRollSettings";
 
 const PreRollChangeSchema = z.object({
   isOn: z.boolean(),

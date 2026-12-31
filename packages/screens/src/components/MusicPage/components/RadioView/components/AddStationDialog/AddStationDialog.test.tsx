@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { addOwnStation, importStations } from "@ValenceClient/radio/fetchRadio";
-import { AddStationDialog } from "./AddStationDialog";
+import { AddStationDialog } from "@ValenceScreens/components/MusicPage/components/RadioView/components/AddStationDialog/AddStationDialog";
 
 const notify = vi.hoisted(() => ({ say: vi.fn(), failed: vi.fn() }));
 

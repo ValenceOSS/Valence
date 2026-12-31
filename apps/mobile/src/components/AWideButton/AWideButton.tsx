@@ -4,7 +4,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AWideButtonProps } from "./AWideButton.types";
+import type { AWideButtonProps } from "@ValenceMobile/components/AWideButton/AWideButton.types";
 
 const TALL = 52;
 

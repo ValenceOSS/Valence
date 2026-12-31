@@ -5,7 +5,7 @@ import { Minus, Plus } from "@keyline-icons/react-native";
 import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import type { ATimeRowProps } from "./ATimeRow.types";
+import type { ATimeRowProps } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/ATimeRow/ATimeRow.types";
 import { t } from "@ValenceI18n/t";
 
 const STEP = 15;

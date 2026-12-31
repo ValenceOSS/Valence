@@ -10,7 +10,10 @@ import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
 import { trackMenuItems } from "@ValenceMobile/music/trackMenuItems";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import type { ScreenRows } from "@ValenceMobile/components/Screen/Screen.types";
-import type { ATrackListMissingSong, ATrackListProps } from "./ATrackList.types";
+import type {
+  ATrackListMissingSong,
+  ATrackListProps,
+} from "@ValenceMobile/components/ATrackList/ATrackList.types";
 
 type ARow = { kind: "track"; at: number } | { kind: "missing"; song: ATrackListMissingSong };
 

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { MusicWeb } from "./createMusicWeb";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const LyricsSchema = z.object({
   syncedLyrics: z.string().nullable().catch(null),

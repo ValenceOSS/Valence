@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { SectionIndex } from "./SectionIndex";
+import { SectionIndex } from "@ValenceLabs/core/components/SectionIndex/SectionIndex";
 
 const SECTIONS = [
   { id: "about", label: "About" },

@@ -55,6 +55,7 @@
     "jest": "30.5.2",
     "jest-expo": "57.0.5",
     "react-test-renderer": "19.2.3",
+    "tsx": "4.23.13",
     "typescript": "7.0.2"
   },
   "expo": {

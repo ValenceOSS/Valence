@@ -1,9 +1,9 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach } from "vitest";
-import { NothingIntersects } from "./NothingIntersects";
-import { NothingResizes } from "./NothingResizes";
-import { StillAnimation } from "./StillAnimation";
+import { NothingIntersects } from "@ValenceLabs/core/testing/NothingIntersects";
+import { NothingResizes } from "@ValenceLabs/core/testing/NothingResizes";
+import { StillAnimation } from "@ValenceLabs/core/testing/StillAnimation";
 
 /** Gives jsdom the browser parts the components reach for and it lacks, and clears the page after each test. */
 const prepareTests = (): void => {

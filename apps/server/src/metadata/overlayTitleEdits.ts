@@ -1,7 +1,7 @@
 import { TITLE_FIELD_SCHEMAS } from "@ValenceContracts/schemas/TitleEdit";
-import { columnOfField } from "./columnOfField";
+import { columnOfField } from "@ValenceServer/metadata/columnOfField";
 import type { CastEntry, TitleField, TitleValue } from "@ValenceContracts/schemas/TitleEdit";
-import type { EditableColumns, EditScope } from "./EditableColumns";
+import type { EditableColumns, EditScope } from "@ValenceServer/metadata/EditableColumns";
 
 type HeldEdit = { field: TitleField; value: TitleValue };
 

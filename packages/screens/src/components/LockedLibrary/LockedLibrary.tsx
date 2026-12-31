@@ -8,7 +8,7 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { unlockLibrary } from "@ValenceClient/library/unlockLibrary";
-import type { LockedLibraryProps } from "./LockedLibrary.types";
+import type { LockedLibraryProps } from "@ValenceScreens/components/LockedLibrary/LockedLibrary.types";
 import { t } from "@ValenceI18n/t";
 
 /**

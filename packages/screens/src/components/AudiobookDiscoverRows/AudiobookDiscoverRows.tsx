@@ -4,7 +4,7 @@ import { bookQueries } from "@ValenceClient/query/bookQueries";
 import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
 import { DiscoveredAudiobookTile } from "@ValenceScreens/components/DiscoveredAudiobookTile/DiscoveredAudiobookTile";
 import type { AudiobookShelf } from "@ValenceContracts/schemas/AudiobookDiscovery";
-import type { AudiobookDiscoverRowsProps } from "./AudiobookDiscoverRows.types";
+import type { AudiobookDiscoverRowsProps } from "@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows.types";
 import { t } from "@ValenceI18n/t";
 
 /**

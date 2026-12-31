@@ -4,7 +4,7 @@ import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { ATrackRow } from "@ValenceMobile/components/ATrackRow/ATrackRow";
 import { NOW_PLAYING } from "@ValenceMobile/components/ATrackList/NOW_PLAYING";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ATrackListRowProps } from "./ATrackListRow.types";
+import type { ATrackListRowProps } from "@ValenceMobile/components/ATrackList/components/ATrackListRow/ATrackListRow.types";
 
 const styles = StyleSheet.create({
   divided: { borderTopWidth: StyleSheet.hairlineWidth },

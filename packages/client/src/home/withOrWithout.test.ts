@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withOrWithout } from "./withOrWithout";
+import { withOrWithout } from "@ValenceClient/home/withOrWithout";
 
 describe("withOrWithout", () => {
   it("adds an entry at the end, once", () => {

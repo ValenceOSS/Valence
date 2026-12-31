@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { WEBHOOK_EVENT_GROUPS } from "@ValenceContracts/schemas/Webhook";
-import { WebhookEventsCard } from "./WebhookEventsCard";
+import { WebhookEventsCard } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/WebhookEventsCard/WebhookEventsCard";
 import type { WebhookSubscribableEvent } from "@ValenceContracts/schemas/Webhook";
 
 const OFFERED: readonly WebhookSubscribableEvent[] = WEBHOOK_EVENT_GROUPS.flatMap(

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPageSwipe } from "./isPageSwipe";
+import { isPageSwipe } from "@ValenceCore/functions/isPageSwipe";
 
 describe("isPageSwipe", () => {
   it("waits until the pointer has gone a little way sideways", () => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, linkedServer, mediaItem } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createLibraryHealthReader } from "./createLibraryHealthReader";
+import { createLibraryHealthReader } from "@ValenceServer/health/createLibraryHealthReader";
 
 const STARTING_DATABASE_MS = 60_000;
 

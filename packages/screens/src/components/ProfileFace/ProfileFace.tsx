@@ -9,7 +9,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { TILE_CORNERS } from "@ValenceScreens/components/FaceCircle/TILE_CORNERS";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
-import type { ProfileFaceProps } from "./ProfileFace.types";
+import type { ProfileFaceProps } from "@ValenceScreens/components/ProfileFace/ProfileFace.types";
 
 const MARK =
   "absolute -bottom-[4%] z-10 flex size-[36%] max-h-10 min-h-[1.125rem] max-w-10 min-w-[1.125rem] items-center justify-center rounded-full bg-raised shadow";

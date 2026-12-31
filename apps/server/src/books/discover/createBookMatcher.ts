@@ -1,4 +1,4 @@
-import { isSameBook } from "./isSameBook";
+import { isSameBook } from "@ValenceServer/books/discover/isSameBook";
 
 /**
  * Finds books among a known few the way {@link isSameBook} tells two listings apart, filed by the

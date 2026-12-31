@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameWithoutItsPort } from "./nameWithoutItsPort";
+import { nameWithoutItsPort } from "@ValenceClient/session/nameWithoutItsPort";
 
 describe("nameWithoutItsPort", () => {
   it("drops the port the address already says", () => {

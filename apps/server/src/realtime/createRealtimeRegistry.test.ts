@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { createRealtimeRegistry } from "./createRealtimeRegistry";
-import { createEntitlements } from "./createEntitlements";
-import type { RealtimeConnection } from "./createRealtimeRegistry";
-import type { Schedule } from "./createCoalescer";
+import { createRealtimeRegistry } from "@ValenceServer/realtime/createRealtimeRegistry";
+import { createEntitlements } from "@ValenceServer/realtime/createEntitlements";
+import type { RealtimeConnection } from "@ValenceServer/realtime/createRealtimeRegistry";
+import type { Schedule } from "@ValenceServer/realtime/createCoalescer";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
 import type { FromServer } from "@ValenceContracts/schemas/Realtime";
 

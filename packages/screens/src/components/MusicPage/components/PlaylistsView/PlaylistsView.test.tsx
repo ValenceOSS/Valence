@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { PlaylistsView } from "./PlaylistsView";
+import { PlaylistsView } from "@ValenceScreens/components/MusicPage/components/PlaylistsView/PlaylistsView";
 
 const held = vi.hoisted(() => ({ hasSmart: false }));
 

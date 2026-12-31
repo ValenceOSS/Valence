@@ -1,7 +1,7 @@
 import { ShieldCheck } from "@keyline-icons/react-native/fill";
 import { render, userEvent } from "@testing-library/react-native";
 import { theColours } from "@ValenceMobile/theme/theColours";
-import { AnAccountRow } from "./AnAccountRow";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
 
 describe("AnAccountRow", () => {
   it("draws something that cannot be taken back in red, with nothing to open", async () => {

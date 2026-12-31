@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { dotOf } from "./dotOf";
-import { vectorsOfTitles } from "./vectorsOfTitles";
+import { dotOf } from "@ValenceServer/taste/dotOf";
+import { vectorsOfTitles } from "@ValenceServer/taste/vectorsOfTitles";
 
 const NOTHING = { keywords: [], cast: [], crew: [] };
 

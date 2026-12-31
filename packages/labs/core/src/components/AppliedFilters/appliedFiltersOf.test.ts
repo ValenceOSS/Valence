@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appliedFiltersOf } from "./appliedFiltersOf";
+import { appliedFiltersOf } from "@ValenceLabs/core/components/AppliedFilters/appliedFiltersOf";
 
 const GROUPS = [
   {

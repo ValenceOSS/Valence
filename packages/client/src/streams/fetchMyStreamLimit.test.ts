@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchMyStreamLimit } from "./fetchMyStreamLimit";
+import { fetchMyStreamLimit } from "@ValenceClient/streams/fetchMyStreamLimit";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

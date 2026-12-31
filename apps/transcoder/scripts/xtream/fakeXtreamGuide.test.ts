@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { fakeXtreamGuide } from "./fakeXtreamGuide";
-import { fakeXtreamLineup } from "./fakeXtreamLineup";
-import { fakeProgrammeAt } from "./fakeProgrammeAt";
+import { fakeXtreamGuide } from "@ValenceTranscoder/xtream/fakeXtreamGuide";
+import { fakeXtreamLineup } from "@ValenceTranscoder/xtream/fakeXtreamLineup";
+import { fakeProgrammeAt } from "@ValenceTranscoder/xtream/fakeProgrammeAt";
 
 const NOW = new Date("2026-12-04T10:20:00Z");
 

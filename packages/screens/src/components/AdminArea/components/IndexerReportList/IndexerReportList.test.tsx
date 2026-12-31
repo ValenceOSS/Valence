@@ -1,7 +1,7 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { IndexerReportList } from "./IndexerReportList";
+import { IndexerReportList } from "@ValenceScreens/components/AdminArea/components/IndexerReportList/IndexerReportList";
 
 describe("IndexerReportList", () => {
   it("says what each indexer found, or why it could not answer", () => {

@@ -1,7 +1,7 @@
 import { motion, useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceUI/cn";
 import type { Variants } from "motion/react";
-import type { AnimatedIconProps, IconGesture } from "./AnimatedIcon.types";
+import type { AnimatedIconProps, IconGesture } from "@ValenceUI/AnimatedIcon.types";
 
 const ANSWER = { type: "spring", bounce: 0, duration: 0.25 } as const;
 

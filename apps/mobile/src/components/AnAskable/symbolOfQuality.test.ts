@@ -1,4 +1,4 @@
-import { symbolOfQuality } from "./symbolOfQuality";
+import { symbolOfQuality } from "@ValenceMobile/components/AnAskable/symbolOfQuality";
 
 describe("symbolOfQuality", () => {
   it("draws 4K as a 4K television", () => {

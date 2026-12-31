@@ -1,8 +1,8 @@
 import { mkdir, readFile, utimes, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
-import { snapWidth } from "./snapWidth";
-import type { BookPageBytes } from "./BookFile";
+import { snapWidth } from "@ValenceServer/books/snapWidth";
+import type { BookPageBytes } from "@ValenceServer/books/BookFile";
 
 type CreateBookPageCacheOptions = {
   directory: string;

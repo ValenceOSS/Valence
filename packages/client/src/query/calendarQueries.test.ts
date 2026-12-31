@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { calendarQueries } from "./calendarQueries";
+import { calendarQueries } from "@ValenceClient/query/calendarQueries";
 
 const fetchReleaseCalendar = vi.hoisted(() => vi.fn());
 

@@ -6,8 +6,8 @@ import { DropdownCheckboxItem } from "@ValenceLabs/core/components/DropdownCheck
 import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
 import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
-import { chooseFilter } from "./chooseFilter";
-import type { FilterMenuProps } from "./FilterMenu.types";
+import { chooseFilter } from "@ValenceLabs/core/components/FilterMenu/chooseFilter";
+import type { FilterMenuProps } from "@ValenceLabs/core/components/FilterMenu/FilterMenu.types";
 
 /**
  * A button that opens a menu of filters in named groups, each ticked or unticked as it is pressed

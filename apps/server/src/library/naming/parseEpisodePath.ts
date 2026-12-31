@@ -1,9 +1,12 @@
-import { EPISODE_EXPRESSIONS } from "./EPISODE_EXPRESSIONS";
-import { MULTIPLE_EPISODE_EXPRESSIONS } from "./MULTIPLE_EPISODE_EXPRESSIONS";
-import { readAirDate } from "./readAirDate";
-import { readWholeNumber } from "./readWholeNumber";
-import type { EpisodeExpression } from "./EpisodeExpression.types";
-import type { EpisodePath, EpisodePathOptions } from "./EpisodePath.types";
+import { EPISODE_EXPRESSIONS } from "@ValenceServer/library/naming/EPISODE_EXPRESSIONS";
+import { MULTIPLE_EPISODE_EXPRESSIONS } from "@ValenceServer/library/naming/MULTIPLE_EPISODE_EXPRESSIONS";
+import { readAirDate } from "@ValenceServer/library/naming/readAirDate";
+import { readWholeNumber } from "@ValenceServer/library/naming/readWholeNumber";
+import type { EpisodeExpression } from "@ValenceServer/library/naming/EpisodeExpression.types";
+import type {
+  EpisodePath,
+  EpisodePathOptions,
+} from "@ValenceServer/library/naming/EpisodePath.types";
 
 const NOTHING: EpisodePath = {
   isSuccess: false,

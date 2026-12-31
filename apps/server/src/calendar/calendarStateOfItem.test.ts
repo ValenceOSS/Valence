@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarStateOfItem } from "./calendarStateOfItem";
+import { calendarStateOfItem } from "@ValenceServer/calendar/calendarStateOfItem";
 
 describe("calendarStateOfItem", () => {
   it("calls something not yet released not out yet, and something released but not found wanted", () => {

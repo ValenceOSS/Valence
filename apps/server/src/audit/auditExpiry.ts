@@ -1,5 +1,5 @@
-import { AUDIT_KEPT_FOR_DAYS } from "./AUDIT_KEPT_FOR_DAYS";
-import { SIGN_INS_KEPT_FOR_DAYS } from "./SIGN_INS_KEPT_FOR_DAYS";
+import { AUDIT_KEPT_FOR_DAYS } from "@ValenceServer/audit/AUDIT_KEPT_FOR_DAYS";
+import { SIGN_INS_KEPT_FOR_DAYS } from "@ValenceServer/audit/SIGN_INS_KEPT_FOR_DAYS";
 
 const DAY_MS = 86_400_000;
 

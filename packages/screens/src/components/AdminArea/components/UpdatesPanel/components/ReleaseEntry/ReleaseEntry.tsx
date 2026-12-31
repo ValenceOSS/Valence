@@ -28,7 +28,7 @@ import { readReleaseNotes } from "@ValenceScreens/admin/readReleaseNotes";
 import { t } from "@ValenceI18n/t";
 import type { ReleaseSection } from "@ValenceScreens/admin/readReleaseNotes";
 import type { IconGlyph } from "@ValenceUI/Icon.types";
-import type { ReleaseEntryProps } from "./ReleaseEntry.types";
+import type { ReleaseEntryProps } from "@ValenceScreens/components/AdminArea/components/UpdatesPanel/components/ReleaseEntry/ReleaseEntry.types";
 
 const SCOPE_ICONS: Record<string, IconGlyph> = {
   auth: LockIcon,

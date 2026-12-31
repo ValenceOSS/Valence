@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { RecordingCompare } from "./RecordingCompare";
+import { RecordingCompare } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/RecordingCompare/RecordingCompare";
 import type { AudiobookMatchPreview } from "@ValenceContracts/schemas/AudiobookMatch";
 
 const PREVIEW: AudiobookMatchPreview = {

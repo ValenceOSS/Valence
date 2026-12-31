@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accepts } from "./accepts";
+import { accepts } from "@ValenceLabs/core/components/FileInput/accepts";
 
 const poster = new File(["x"], "Poster.JPG", { type: "image/jpeg" });
 

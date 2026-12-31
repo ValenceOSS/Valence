@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ShareRow } from "./ShareRow";
+import { ShareRow } from "@ValenceScreens/components/AccountArea/components/SharePanel/components/ShareRow/ShareRow";
 import type { Share } from "@ValenceContracts/schemas/Share";
 
 const NOW = Date.parse("2026-08-14T12:00:00.000Z");

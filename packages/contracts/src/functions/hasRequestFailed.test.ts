@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { toMessage } from "@ValenceI18n/toMessage";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
-import { hasRequestFailed } from "./hasRequestFailed";
+import { hasRequestFailed } from "@ValenceContracts/functions/hasRequestFailed";
 import type { RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 /**

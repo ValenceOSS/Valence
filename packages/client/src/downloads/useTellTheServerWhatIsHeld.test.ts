@@ -5,7 +5,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import type { DownloadQuality } from "@ValenceContracts/schemas/Download";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
-import { useTellTheServerWhatIsHeld } from "./useTellTheServerWhatIsHeld";
+import { useTellTheServerWhatIsHeld } from "@ValenceClient/downloads/useTellTheServerWhatIsHeld";
 
 const setHolding =
   vi.fn<(mediaId: string, quality: DownloadQuality, isHeld: boolean) => Promise<boolean>>();

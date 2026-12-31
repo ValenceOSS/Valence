@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { markSegment } from "./markSegment";
+import { markSegment } from "@ValenceClient/admin/markSegment";
 
 afterEach(() => {
   vi.unstubAllGlobals();

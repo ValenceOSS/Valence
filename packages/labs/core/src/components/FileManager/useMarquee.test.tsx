@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { useMarquee } from "./useMarquee";
+import { useMarquee } from "@ValenceLabs/core/components/FileManager/useMarquee";
 
 const rectAt = (top: number) => ({
   left: 0,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readReleaseNotes } from "./readReleaseNotes";
+import { readReleaseNotes } from "@ValenceScreens/admin/readReleaseNotes";
 
 const WRITTEN = `## [1.6.0](https://github.com/ValenceOSS/Valence/compare/v1.5.0...v1.6.0) (2026-10-13)
 

@@ -3,7 +3,7 @@ import { asc, desc, eq } from "drizzle-orm";
 import { mediaItem } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { firstOfEachShow } from "./firstOfEachShow";
+import { firstOfEachShow } from "@ValenceServer/library/firstOfEachShow";
 
 const STARTING_POSTGRES_MS = 60_000;
 

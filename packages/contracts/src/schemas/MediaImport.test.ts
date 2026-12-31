@@ -4,7 +4,7 @@ import {
   MediaImportReportPersonSchema,
   PlanMediaImportSchema,
   PlexPinSchema,
-} from "./MediaImport";
+} from "@ValenceContracts/schemas/MediaImport";
 
 describe("MediaImport", () => {
   it("takes a server to connect only with an address and a key", () => {

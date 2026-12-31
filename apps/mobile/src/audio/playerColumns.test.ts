@@ -1,4 +1,4 @@
-import { playerColumns } from "./playerColumns";
+import { playerColumns } from "@ValenceMobile/audio/playerColumns";
 
 describe("playerColumns", () => {
   it("sets a column beside a panel on a tablet held on its side", () => {

@@ -1,6 +1,6 @@
 import fresh from "@ValenceRatings/rotten-tomatoes-fresh.png";
 import rotten from "@ValenceRatings/rotten-tomatoes-rotten.png";
-import { tomatoMarkOf } from "./tomatoMarkOf";
+import { tomatoMarkOf } from "@ValenceNative/library/tomatoMarkOf";
 
 describe("tomatoMarkOf", () => {
   it("gives the fresh tomato from 60% up", () => {

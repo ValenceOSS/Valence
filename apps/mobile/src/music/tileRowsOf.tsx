@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
 import { howWideACell } from "@ValenceMobile/components/APosterGrid/howWideACell";
-import type { AudioTile } from "./AudioTile";
+import type { AudioTile } from "@ValenceMobile/music/AudioTile";
 import type { ScreenRows } from "@ValenceMobile/components/Screen/Screen.types";
 
 const AT_LEAST_ACROSS = 2;

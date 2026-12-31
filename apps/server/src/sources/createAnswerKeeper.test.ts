@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { createAnswerKeeper } from "./createAnswerKeeper";
-import { troubleWatch } from "./troubleWatch";
+import { createAnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
 
 const counting = (answer: () => Promise<string | null>) => {
   let asked = 0;

@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { BookRow } from "./BookRow";
+import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
 import type { Book } from "@ValenceContracts/schemas/Book";
 
 const A_BOOK: Book = {

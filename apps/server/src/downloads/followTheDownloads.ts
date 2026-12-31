@@ -1,4 +1,4 @@
-import type { FollowedDownload } from "./DownloadService";
+import type { FollowedDownload } from "@ValenceServer/downloads/DownloadService";
 import { t } from "@ValenceI18n/t";
 
 const EVERY_MS = 3000;

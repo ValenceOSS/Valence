@@ -1,8 +1,8 @@
 import { Slider as BaseSlider } from "@base-ui/react/slider";
 import { useState } from "react";
-import type { StepSliderProps } from "./StepSlider.types";
+import type { StepSliderProps } from "@ValenceLabs/core/components/StepSlider/StepSlider.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import "./step-slider.css";
+import "@ValenceLabs/core/components/StepSlider/step-slider.css";
 
 /** A choice between a few ordered steps, such as how hard to try, made by sliding along a rail of dots: the fill runs to the chosen step with a bar at its end, the step's name is told above and what it means below. */
 const StepSlider = ({

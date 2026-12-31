@@ -1,6 +1,6 @@
 import { Logo } from "@ValenceUI/Logo";
-import { monogramOf } from "./monogramOf";
-import type { MonogramArtProps } from "./MonogramArt.types";
+import { monogramOf } from "@ValenceUI/monogramOf";
+import type { MonogramArtProps } from "@ValenceUI/MonogramArt.types";
 
 /**
  * What stands in for a picture nothing was found for: a field of dots fading from one corner, the

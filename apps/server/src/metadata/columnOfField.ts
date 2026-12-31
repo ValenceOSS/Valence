@@ -1,5 +1,5 @@
 import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
-import type { EditableColumns, EditScope } from "./EditableColumns";
+import type { EditableColumns, EditScope } from "@ValenceServer/metadata/EditableColumns";
 
 const COLUMNS: Record<EditScope, readonly (readonly [TitleField, keyof EditableColumns])[]> = {
   film: [

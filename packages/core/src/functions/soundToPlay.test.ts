@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DeviceProfileSchema } from "@ValenceContracts/schemas/DeviceProfile";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
-import { soundToPlay } from "./soundToPlay";
+import { soundToPlay } from "@ValenceCore/functions/soundToPlay";
 
 const phone = DeviceProfileSchema.parse({
   schemaVersion: 1,

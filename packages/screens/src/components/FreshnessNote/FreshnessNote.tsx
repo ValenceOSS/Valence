@@ -4,7 +4,7 @@ import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
 import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { t } from "@ValenceI18n/t";
-import type { FreshnessNoteProps } from "./FreshnessNote.types";
+import type { FreshnessNoteProps } from "@ValenceScreens/components/FreshnessNote/FreshnessNote.types";
 
 const UP_TO_DATE_FOR_MS = 3000;
 

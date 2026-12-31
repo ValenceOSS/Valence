@@ -50,8 +50,8 @@ import { TheTracks } from "@ValenceMobile/components/AnAskable/components/TheTra
 import type { ASymbol } from "@ValenceMobile/components/AMenu/AMenu.types";
 import type { BookFormat, ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
 import { linkingQueries } from "@ValenceClient/query/linkingQueries";
-import type { AnAskableProps } from "./AnAskable.types";
-import { symbolOfQuality } from "./symbolOfQuality";
+import type { AnAskableProps } from "@ValenceMobile/components/AnAskable/AnAskable.types";
+import { symbolOfQuality } from "@ValenceMobile/components/AnAskable/symbolOfQuality";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 import { ABadgeRow } from "@ValenceMobile/components/ABadgeRow/ABadgeRow";

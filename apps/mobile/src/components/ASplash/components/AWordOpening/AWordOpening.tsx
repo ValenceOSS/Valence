@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
-import { ALetter } from "./components/ALetter/ALetter";
-import type { AWordOpeningProps } from "./AWordOpening.types";
+import { ALetter } from "@ValenceMobile/components/ASplash/components/AWordOpening/components/ALetter/ALetter";
+import type { AWordOpeningProps } from "@ValenceMobile/components/ASplash/components/AWordOpening/AWordOpening.types";
 
 const FIRST_WAITS = 80;
 

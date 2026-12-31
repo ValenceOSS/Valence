@@ -4,7 +4,7 @@ import {
   fetchTitleHistory,
   fetchTitleMetadata,
   undoTitleChange,
-} from "./fetchTitleMetadata";
+} from "@ValenceClient/admin/fetchTitleMetadata";
 
 const METADATA = {
   subject: { kind: "film", key: "movie:603", libraryId: "lib", isMatched: true },

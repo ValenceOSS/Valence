@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { UiPropsTable } from "./UiPropsTable";
+import { UiPropsTable } from "@ValenceLanding/components/UiLibraryPage/components/UiPropsTable/UiPropsTable";
 
 const DOC = {
   name: "Chip",

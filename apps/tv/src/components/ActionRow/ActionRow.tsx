@@ -3,7 +3,7 @@ import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { ActionRowProps } from "./ActionRow.types";
+import type { ActionRowProps } from "@ValenceTv/components/ActionRow/ActionRow.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const ICON_SIZE = 30;

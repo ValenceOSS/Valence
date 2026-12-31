@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useFileAddress } from "./useFileAddress";
+import { useFileAddress } from "@ValenceScreens/pictures/useFileAddress";
 
 const createObjectURL = vi.fn().mockReturnValue("blob:chosen");
 const revokeObjectURL = vi.fn();

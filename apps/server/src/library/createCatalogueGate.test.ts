@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createCatalogueGate } from "./createCatalogueGate";
+import { createCatalogueGate } from "@ValenceServer/library/createCatalogueGate";
 
 describe("createCatalogueGate", () => {
   it("lets a request through without ceremony", async () => {

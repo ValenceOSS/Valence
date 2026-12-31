@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CrashBoundary } from "./CrashBoundary";
+import { CrashBoundary } from "@ValenceScreens/components/CrashBoundary/CrashBoundary";
 
 const Fragile = ({ breaks }: { breaks: boolean }) => {
   if (breaks) {

@@ -1,5 +1,5 @@
 import { render, userEvent } from "@testing-library/react-native";
-import { DiscoverPointer } from "./DiscoverPointer";
+import { DiscoverPointer } from "@ValenceTv/screens/Search/components/DiscoverPointer/DiscoverPointer";
 
 describe("DiscoverPointer", () => {
   it("says how many Discover has and opens them", async () => {

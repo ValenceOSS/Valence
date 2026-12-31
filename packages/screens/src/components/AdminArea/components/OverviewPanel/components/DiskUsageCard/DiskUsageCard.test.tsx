@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { Library } from "@ValenceContracts/schemas/Library";
-import { DiskUsageCard } from "./DiskUsageCard";
+import { DiskUsageCard } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/DiskUsageCard/DiskUsageCard";
 
 vi.mock("@ValenceClient/admin/fetchAdmin", () => ({
   measureStorage: vi.fn(() => Promise.resolve(null)),

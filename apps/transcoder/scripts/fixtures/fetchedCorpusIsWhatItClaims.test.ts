@@ -2,9 +2,9 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { DERIVED } from "./derivedFixtures";
-import { FETCHED } from "./fetchedFixtures";
-import { fixturesDirectoryHere } from "./fixturesDirectory";
+import { DERIVED } from "@ValenceTranscoder/fixtures/derivedFixtures";
+import { FETCHED } from "@ValenceTranscoder/fixtures/fetchedFixtures";
+import { fixturesDirectoryHere } from "@ValenceTranscoder/fixtures/fixturesDirectory";
 
 const directory = fixturesDirectoryHere();
 

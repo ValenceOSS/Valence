@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { IAudioMetadata } from "music-metadata";
-import { soundOf } from "./soundOf";
+import { soundOf } from "@ValenceServer/library/unreadable/soundOf";
 
 /**
  * What a reader says of a file's format, with only the parts this looks at.

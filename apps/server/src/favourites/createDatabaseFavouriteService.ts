@@ -3,7 +3,7 @@ import { and, desc, eq, isNotNull, sql } from "drizzle-orm";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
 import { favourite } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { FavouriteService } from "./FavouriteService";
+import type { FavouriteService } from "@ValenceServer/favourites/FavouriteService";
 
 const LIMIT = 10_000;
 

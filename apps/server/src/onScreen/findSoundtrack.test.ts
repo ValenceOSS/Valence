@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { findSoundtrack } from "./findSoundtrack";
+import { findSoundtrack } from "@ValenceServer/onScreen/findSoundtrack";
 
 const PREVIEW = "https://cdnt-preview.dzcdn.net/a.mp3";
 

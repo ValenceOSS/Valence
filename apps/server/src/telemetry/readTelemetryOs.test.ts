@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readTelemetryOs } from "./readTelemetryOs";
+import { readTelemetryOs } from "@ValenceServer/telemetry/readTelemetryOs";
 
 describe("readTelemetryOs", () => {
   it("passes on a system the report knows", () => {

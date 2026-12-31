@@ -2,8 +2,8 @@ import { extname } from "node:path";
 import { t } from "@ValenceI18n/t";
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { Message } from "@ValenceI18n/MessageSchema";
-import { SoundlessFileError } from "./SoundlessFileError";
-import { readerFrameOf } from "./readerFrameOf";
+import { SoundlessFileError } from "@ValenceServer/library/unreadable/SoundlessFileError";
+import { readerFrameOf } from "@ValenceServer/library/unreadable/readerFrameOf";
 
 const READERS_DAMAGED = [
   "UnexpectedFileContentError",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isDecodedByFetch } from "./isDecodedByFetch";
+import { isDecodedByFetch } from "@ValenceServer/web/isDecodedByFetch";
 
 describe("isDecodedByFetch", () => {
   it("says so for every coding fetch undoes, alone or together, in any case", () => {

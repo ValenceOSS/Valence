@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
-import { reasonOfMediaServiceFailure } from "./reasonOfMediaServiceFailure";
+import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 
 const fetchFailed = (code: string) =>
   new TypeError("fetch failed", { cause: Object.assign(new Error(code), { code }) });

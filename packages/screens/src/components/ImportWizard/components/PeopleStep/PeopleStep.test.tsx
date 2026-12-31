@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Answer } from "@ValenceClient/admin/sendToServer";
 import type { MediaImportPerson, PlexPin } from "@ValenceContracts/schemas/MediaImport";
-import { PeopleStep } from "./PeopleStep";
+import { PeopleStep } from "@ValenceScreens/components/ImportWizard/components/PeopleStep/PeopleStep";
 
 const fetchImportPeople =
   vi.fn<(sourceId: string) => Promise<Answer<{ people: MediaImportPerson[] }>>>();

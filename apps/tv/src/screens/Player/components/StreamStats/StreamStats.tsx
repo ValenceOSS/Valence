@@ -3,12 +3,12 @@ import { describeStreamStats } from "@ValenceClient/playback/describeStreamStats
 import { roundUpToNice } from "@ValenceCore/functions/roundUpToNice";
 import { Glass } from "@ValenceTv/components/Glass/Glass";
 import { tokens } from "@ValenceTv/theme/tokens";
-import { StatsTile } from "./components/StatsTile/StatsTile";
-import { StatsGroup } from "./components/StatsGroup/StatsGroup";
-import { StreamTrend } from "./components/StreamTrend/StreamTrend";
-import { columnsOf } from "./columnsOf";
-import { summariseStream } from "./summariseStream";
-import type { StreamStatsProps } from "./StreamStats.types";
+import { StatsTile } from "@ValenceTv/screens/Player/components/StreamStats/components/StatsTile/StatsTile";
+import { StatsGroup } from "@ValenceTv/screens/Player/components/StreamStats/components/StatsGroup/StatsGroup";
+import { StreamTrend } from "@ValenceTv/screens/Player/components/StreamStats/components/StreamTrend/StreamTrend";
+import { columnsOf } from "@ValenceTv/screens/Player/components/StreamStats/columnsOf";
+import { summariseStream } from "@ValenceTv/screens/Player/components/StreamStats/summariseStream";
+import type { StreamStatsProps } from "@ValenceTv/screens/Player/components/StreamStats/StreamStats.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

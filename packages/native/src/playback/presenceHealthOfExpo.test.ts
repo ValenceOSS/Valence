@@ -1,4 +1,4 @@
-import { presenceHealthOfExpo } from "./presenceHealthOfExpo";
+import { presenceHealthOfExpo } from "@ValenceNative/playback/presenceHealthOfExpo";
 
 const PLAYING = {
   currentTime: 600.25,

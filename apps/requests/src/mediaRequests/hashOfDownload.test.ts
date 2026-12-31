@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hashOfDownload } from "./hashOfDownload";
+import { hashOfDownload } from "@ValenceRequests/mediaRequests/hashOfDownload";
 
 describe("hashOfDownload", () => {
   it("is the hash a torrent client names the torrent by", () => {

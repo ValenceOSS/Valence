@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
-import type { APlayerCircleProps } from "./APlayerCircle.types";
+import type { APlayerCircleProps } from "@ValenceMobile/components/Watching/components/APlayerCircle/APlayerCircle.types";
 
 const SIDES = { slot: PLAYER_LOOK.slot, small: 62, big: 84 } as const;
 

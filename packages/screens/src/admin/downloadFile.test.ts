@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { downloadFile } from "./downloadFile";
+import { downloadFile } from "@ValenceScreens/admin/downloadFile";
 
 afterEach(() => {
   vi.restoreAllMocks();

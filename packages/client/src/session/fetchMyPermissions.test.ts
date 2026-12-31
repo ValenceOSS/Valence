@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchMyPermissions } from "./fetchMyPermissions";
+import { fetchMyPermissions } from "@ValenceClient/session/fetchMyPermissions";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Answer = { ok: boolean; json: () => Promise<JsonValue> };

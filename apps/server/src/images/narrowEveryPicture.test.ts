@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { narrowEveryPicture } from "./narrowEveryPicture";
+import { narrowEveryPicture } from "@ValenceServer/images/narrowEveryPicture";
 
 describe("narrowEveryPicture", () => {
   it("narrows every picture once at every width, leaving out the missing and the repeated", async () => {

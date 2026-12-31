@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { libraryOrderFor } from "./libraryOrderFor";
+import { libraryOrderFor } from "@ValenceContracts/functions/libraryOrderFor";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 import type { BookFormat } from "@ValenceContracts/schemas/MediaRequest";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { spaceOutName } from "./spaceOutName";
+import { spaceOutName } from "@ValenceServer/library/naming/spaceOutName";
 
 describe("spaceOutName", () => {
   it("puts spaces between the words of a dotted name", () => {

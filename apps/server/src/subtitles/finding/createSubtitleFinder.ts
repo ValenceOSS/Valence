@@ -5,15 +5,15 @@ import { library, mediaItem, series } from "#dialect/Schema";
 import { diskRefusalOf } from "@ValenceServer/files/diskRefusalOf";
 import { isUnderAny } from "@ValenceServer/library/isUnderAny";
 import { readLanguage } from "@ValenceCore/functions/describeTrack";
-import { fetchOpenSubtitle } from "./fetchOpenSubtitle";
-import { fetchSubdlSubtitle } from "./fetchSubdlSubtitle";
-import { openSubtitlesHash } from "./openSubtitlesHash";
-import { searchOpenSubtitles } from "./searchOpenSubtitles";
-import { rankSubtitles } from "./rankSubtitles";
-import { bazarrMinimumOf } from "./bazarrMinimumOf";
-import { scoreSubtitle } from "./scoreSubtitle";
-import { subtitleVideoOf } from "./subtitleVideoOf";
-import { searchSubdl } from "./searchSubdl";
+import { fetchOpenSubtitle } from "@ValenceServer/subtitles/finding/fetchOpenSubtitle";
+import { fetchSubdlSubtitle } from "@ValenceServer/subtitles/finding/fetchSubdlSubtitle";
+import { openSubtitlesHash } from "@ValenceServer/subtitles/finding/openSubtitlesHash";
+import { searchOpenSubtitles } from "@ValenceServer/subtitles/finding/searchOpenSubtitles";
+import { rankSubtitles } from "@ValenceServer/subtitles/finding/rankSubtitles";
+import { bazarrMinimumOf } from "@ValenceServer/subtitles/finding/bazarrMinimumOf";
+import { scoreSubtitle } from "@ValenceServer/subtitles/finding/scoreSubtitle";
+import { subtitleVideoOf } from "@ValenceServer/subtitles/finding/subtitleVideoOf";
+import { searchSubdl } from "@ValenceServer/subtitles/finding/searchSubdl";
 import { z } from "zod";
 import { SUBTITLE_SOURCES } from "@ValenceContracts/constants/SUBTITLE_SOURCES";
 import { AudioStreamSchema } from "@ValenceContracts/schemas/MediaItem";
@@ -25,9 +25,9 @@ import {
 } from "@ValenceContracts/schemas/SubtitleSettings";
 import type { SubtitleSettings } from "@ValenceContracts/schemas/SubtitleSettings";
 import type { FoundSubtitle, SubtitleSetup } from "@ValenceContracts/schemas/SubtitleFinding";
-import type { FetchedSubtitleStore } from "./createFetchedSubtitleStore";
-import type { SubtitleFinder } from "./SubtitleFinder";
-import type { SubtitleLookup } from "./SubtitleLookup";
+import type { FetchedSubtitleStore } from "@ValenceServer/subtitles/finding/createFetchedSubtitleStore";
+import type { SubtitleFinder } from "@ValenceServer/subtitles/finding/SubtitleFinder";
+import type { SubtitleLookup } from "@ValenceServer/subtitles/finding/SubtitleLookup";
 
 const REMEMBERED_SEARCHES = 50;
 

@@ -1,4 +1,4 @@
-import type { XmlElement } from "./readXmlElements";
+import type { XmlElement } from "@ValenceServer/imports/readXmlElements";
 
 /**
  * Every element of a name anywhere in a tree, outermost first.

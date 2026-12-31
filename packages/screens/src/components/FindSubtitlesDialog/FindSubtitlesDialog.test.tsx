@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { FindSubtitlesDialog } from "./FindSubtitlesDialog";
+import { FindSubtitlesDialog } from "@ValenceScreens/components/FindSubtitlesDialog/FindSubtitlesDialog";
 import type {
   FetchedSubtitle,
   FoundSubtitle,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalogueTabsOf } from "./catalogueTabsOf";
+import { catalogueTabsOf } from "@ValenceClient/requests/catalogueTabsOf";
 
 describe("catalogueTabsOf", () => {
   it("has a tab for each kind of library the server has, and none for any it lacks", () => {

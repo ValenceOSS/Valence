@@ -1,4 +1,4 @@
-import type { ClipFraming } from "./ClipFraming";
+import type { ClipFraming } from "@ValenceClient/playback/ClipFraming";
 
 const FRAMING_HEADER = "x-valence-picture-framing";
 

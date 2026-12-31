@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameSeason } from "./nameSeason";
+import { nameSeason } from "@ValenceClient/library/nameSeason";
 
 describe("nameSeason", () => {
   it("names a season by its number", () => {

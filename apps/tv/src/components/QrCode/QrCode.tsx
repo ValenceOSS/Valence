@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { PixelRatio, StyleSheet, View } from "react-native";
 import { encode } from "uqr";
-import type { QrCodeProps } from "./QrCode.types";
+import type { QrCodeProps } from "@ValenceTv/components/QrCode/QrCode.types";
 
 const QUIET_MODULES = 2;
 

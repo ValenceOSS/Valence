@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { summarisePermissions } from "./summarisePermissions";
+import { summarisePermissions } from "@ValenceLanding/content/plugins/summarisePermissions";
 
 describe("summarisePermissions", () => {
   it("names each connected account and the things in Valence a plugin touches", () => {

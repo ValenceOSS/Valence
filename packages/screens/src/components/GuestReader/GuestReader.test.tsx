@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetPlatform } from "@ValenceClient/platform/installPlatform";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { GuestReader } from "./GuestReader";
+import { GuestReader } from "@ValenceScreens/components/GuestReader/GuestReader";
 import type { Book, BookChapter } from "@ValenceContracts/schemas/Book";
 
 const BOOK_ID = "6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0001";

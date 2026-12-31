@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { UiBuiltOn } from "./UiBuiltOn";
+import { UiBuiltOn } from "@ValenceLanding/components/UiLibraryPage/components/UiBuiltOn/UiBuiltOn";
 
 const DOC = {
   name: "DataTable",

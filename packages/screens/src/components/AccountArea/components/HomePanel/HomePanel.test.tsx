@@ -6,7 +6,7 @@ import type {
   HomePreferences,
   HomePreferencesChange,
 } from "@ValenceContracts/schemas/HomePreferences";
-import { HomePanel } from "./HomePanel";
+import { HomePanel } from "@ValenceScreens/components/AccountArea/components/HomePanel/HomePanel";
 
 type Asked = HomePreferencesChange | ((was: HomePreferences) => HomePreferencesChange);
 

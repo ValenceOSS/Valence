@@ -14,8 +14,8 @@ import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
 import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";
 import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
 import type { Permission, Role } from "@ValenceContracts/schemas/Permission";
-import { RoleEditor } from "./components/RoleEditor/RoleEditor";
-import { RoleList } from "./components/RoleList/RoleList";
+import { RoleEditor } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleEditor/RoleEditor";
+import { RoleList } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleList/RoleList";
 import { t } from "@ValenceI18n/t";
 
 const NEW_ROLE = "new";

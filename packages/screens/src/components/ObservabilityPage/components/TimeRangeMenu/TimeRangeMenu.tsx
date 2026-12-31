@@ -3,7 +3,7 @@ import { Icon } from "@ValenceUI/Icon";
 import { OptionMenu } from "@ValenceUI/OptionMenu";
 import { defaultLogView } from "@ValenceClient/admin/defaultLogView";
 import { LOG_RANGES } from "@ValenceClient/admin/logRanges";
-import type { TimeRangeMenuProps } from "./TimeRangeMenu.types";
+import type { TimeRangeMenuProps } from "@ValenceScreens/components/ObservabilityPage/components/TimeRangeMenu/TimeRangeMenu.types";
 import { t } from "@ValenceI18n/t";
 
 /**

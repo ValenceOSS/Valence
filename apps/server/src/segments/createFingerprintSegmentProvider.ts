@@ -2,12 +2,12 @@ import type { Message } from "@ValenceI18n/MessageSchema";
 import { toMessage } from "@ValenceI18n/toMessage";
 import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
 import { agreeRange } from "@ValenceCore/functions/findSharedAudio";
-import { printsInOrder } from "./printsInOrder";
-import { INTRO_BOUNDS } from "./SegmentProvider";
-import type { SegmentCandidate, SegmentProvider } from "./SegmentProvider";
+import { printsInOrder } from "@ValenceServer/segments/printsInOrder";
+import { INTRO_BOUNDS } from "@ValenceServer/segments/SegmentProvider";
+import type { SegmentCandidate, SegmentProvider } from "@ValenceServer/segments/SegmentProvider";
 import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
-import type { AudioMatcher } from "./AudioMatcher";
+import type { AudioMatcher } from "@ValenceServer/segments/AudioMatcher";
 import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 
 const LONGEST_WINDOW_SECONDS = 600;

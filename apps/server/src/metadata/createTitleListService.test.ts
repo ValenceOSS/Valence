@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, linkedServer, mediaItem, series } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createTitleListService } from "./createTitleListService";
+import { createTitleListService } from "@ValenceServer/metadata/createTitleListService";
 import type { TitleListQuery } from "@ValenceContracts/schemas/TitleList";
 
 const STARTING_DATABASE_MS = 60_000;

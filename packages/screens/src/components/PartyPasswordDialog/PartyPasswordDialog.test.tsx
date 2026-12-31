@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { PartyPasswordDialog } from "./PartyPasswordDialog";
+import { PartyPasswordDialog } from "@ValenceScreens/components/PartyPasswordDialog/PartyPasswordDialog";
 
 describe("PartyPasswordDialog", () => {
   it("joins with what was typed", async () => {

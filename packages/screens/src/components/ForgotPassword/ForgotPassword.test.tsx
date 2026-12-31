@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { PasswordResetAsk } from "@ValenceContracts/schemas/PasswordResetRequest";
-import { ForgotPassword } from "./ForgotPassword";
+import { ForgotPassword } from "@ValenceScreens/components/ForgotPassword/ForgotPassword";
 
 const askForPasswordReset =
   vi.fn<(ask: PasswordResetAsk, redirectTo: string) => Promise<boolean>>();

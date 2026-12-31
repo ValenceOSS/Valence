@@ -2,7 +2,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { ArtworkTileProps } from "./ArtworkTile.types";
+import type { ArtworkTileProps } from "@ValenceScreens/components/AdminArea/components/ArtworkPicker/components/ArtworkTile/ArtworkTile.types";
 import { t } from "@ValenceI18n/t";
 
 const SHAPES = {

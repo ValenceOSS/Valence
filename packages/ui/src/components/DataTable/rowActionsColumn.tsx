@@ -1,7 +1,7 @@
 import { ActionMenu } from "@ValenceUI/ActionMenu";
 import type { ActionMenuGroup } from "@ValenceUI/ActionMenu.types";
 import type { RowData } from "@tanstack/react-table";
-import type { DataTableColumn } from "./DataTable.types";
+import type { DataTableColumn } from "@ValenceUI/DataTable.types";
 import { t } from "@ValenceI18n/t";
 
 /**

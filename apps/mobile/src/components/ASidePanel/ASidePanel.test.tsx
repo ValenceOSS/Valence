@@ -1,6 +1,6 @@
 import { render, userEvent, waitFor } from "@testing-library/react-native";
 import { Text } from "react-native";
-import { ASidePanel } from "./ASidePanel";
+import { ASidePanel } from "@ValenceMobile/components/ASidePanel/ASidePanel";
 
 describe("ASidePanel", () => {
   it.each([

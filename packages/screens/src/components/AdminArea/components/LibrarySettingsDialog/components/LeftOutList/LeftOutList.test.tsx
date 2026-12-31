@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { LeftOutList } from "./LeftOutList";
+import { LeftOutList } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/components/LeftOutList/LeftOutList";
 
 const fetchLeftOutMock = vi.hoisted(() => vi.fn());
 const bringBackMock = vi.hoisted(() => vi.fn());

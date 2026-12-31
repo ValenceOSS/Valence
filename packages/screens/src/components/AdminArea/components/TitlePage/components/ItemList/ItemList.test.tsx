@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
-import { ItemList } from "./ItemList";
+import { ItemList } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/ItemList/ItemList";
 
 const ALBUM = aRequestItem({
   id: "a",

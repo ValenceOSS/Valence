@@ -1,7 +1,7 @@
-import type { SkeletonProps } from "./Skeleton.types";
+import type { SkeletonProps } from "@ValenceLabs/core/components/Skeleton/Skeleton.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import "./skeleton.css";
-import { skeletonStyles } from "./skeletonStyles";
+import "@ValenceLabs/core/components/Skeleton/skeleton.css";
+import { skeletonStyles } from "@ValenceLabs/core/components/Skeleton/skeletonStyles";
 
 /** Holds the space something will take while it's still being fetched, so the page settles into place instead of jumping as each part lands. */
 const Skeleton = ({

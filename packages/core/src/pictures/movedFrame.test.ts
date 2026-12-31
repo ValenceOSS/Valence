@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { movedFrame } from "./movedFrame";
+import { movedFrame } from "@ValenceCore/pictures/movedFrame";
 
 const WIDE = { width: 2000, height: 1000 };
 

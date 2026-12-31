@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickForYou } from "./pickForYou";
+import { pickForYou } from "@ValenceClient/library/pickForYou";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const media = (

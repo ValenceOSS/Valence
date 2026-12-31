@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ReleaseCalendarQuerySchema } from "./ReleaseCalendar";
+import { ReleaseCalendarQuerySchema } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 describe("ReleaseCalendarQuerySchema", () => {
   it("asks for the viewer’s own requests unless everybody’s are asked for", () => {

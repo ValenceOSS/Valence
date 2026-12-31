@@ -4,8 +4,8 @@ import {
   ALBUM_MUSICBRAINZ,
   ARTIST_MUSICBRAINZ,
   aLibraryToImportInto,
-} from "./aLibraryToImportInto";
-import { readValenceIndex } from "./readValenceIndex";
+} from "@ValenceServer/imports/aLibraryToImportInto";
+import { readValenceIndex } from "@ValenceServer/imports/readValenceIndex";
 
 describe("readValenceIndex", { timeout: 60_000 }, () => {
   it("indexes films, episodes, programmes, tracks and artists the ways an import matches them", async () => {

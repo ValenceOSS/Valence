@@ -1,8 +1,8 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AdminSetupGuide } from "./AdminSetupGuide";
-import type { AdminSetupGuideProps } from "./AdminSetupGuide.types";
+import { AdminSetupGuide } from "@ValenceScreens/components/AdminArea/components/AdminSetupGuide/AdminSetupGuide";
+import type { AdminSetupGuideProps } from "@ValenceScreens/components/AdminArea/components/AdminSetupGuide/AdminSetupGuide.types";
 
 const draw = (overrides: Partial<AdminSetupGuideProps> = {}) => {
   const props: AdminSetupGuideProps = {

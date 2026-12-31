@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { artworkUrl } from "@ValenceClient/library/artworkUrl";
-import type { WallTitle } from "./PosterWall.types";
+import type { WallTitle } from "@ValenceScreens/components/PosterWall/PosterWall.types";
 
 /**
  * Where a title falls in an order that holds for one seed and changes with the next.

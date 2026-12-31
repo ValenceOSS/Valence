@@ -7,7 +7,7 @@ import { correctMatch } from "@ValenceClient/library/fetchLibrary";
 import { CatalogueMatchList } from "@ValenceScreens/components/AdminArea/components/CatalogueMatchList/CatalogueMatchList";
 import type { CatalogueMatch } from "@ValenceClient/admin/fetchAdmin";
 import type { QuickMatchTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/QuickMatchDialog/QuickMatchDialog.types";
-import type { MatchReviewProps } from "./MatchReview.types";
+import type { MatchReviewProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/QuickMatchDialog/components/MatchReview/MatchReview.types";
 import { t } from "@ValenceI18n/t";
 
 type Found = { kind: "found"; matches: CatalogueMatch[] } | { kind: "failed"; problem: string };

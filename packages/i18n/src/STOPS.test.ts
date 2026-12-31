@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { STOP_MARK } from "./STOP_MARK";
-import { STOPS } from "./STOPS";
+import { STOP_MARK } from "@ValenceI18n/STOP_MARK";
+import { STOPS } from "@ValenceI18n/STOPS";
 
 describe("STOPS", () => {
   it("drops the full stop after marked words, and the mark wherever it is", () => {

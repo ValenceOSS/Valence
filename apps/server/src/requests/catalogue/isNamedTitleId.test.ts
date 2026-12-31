@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { APPLE_ID_PREFIX } from "@ValenceServer/requests/apple/APPLE_ID_PREFIX";
 import { DEEZER_ID_PREFIX } from "@ValenceServer/requests/catalogue/DEEZER_ID_PREFIX";
-import { isNamedTitleId } from "./isNamedTitleId";
+import { isNamedTitleId } from "@ValenceServer/requests/catalogue/isNamedTitleId";
 
 describe("isNamedTitleId", () => {
   it("knows a title found by name on Deezer or Apple from one MusicBrainz knows", () => {

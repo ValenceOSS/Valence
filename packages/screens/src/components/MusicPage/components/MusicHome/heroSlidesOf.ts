@@ -1,7 +1,7 @@
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
 import type { MusicMixSummary } from "@ValenceContracts/schemas/MusicMix";
-import type { MusicFeatured } from "./components/MusicFeature/MusicFeature.types";
+import type { MusicFeatured } from "@ValenceScreens/components/MusicPage/components/MusicHome/components/MusicFeature/MusicFeature.types";
 
 const MOST_SLIDES = 5;
 

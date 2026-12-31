@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
-import { APhotoFilters } from "./APhotoFilters";
+import { APhotoFilters } from "@ValenceMobile/components/AFaceEditor/components/APhotoFilters/APhotoFilters";
 
 describe("APhotoFilters", () => {
   it("offers every filter, the chosen one marked, and tells which is pressed", async () => {

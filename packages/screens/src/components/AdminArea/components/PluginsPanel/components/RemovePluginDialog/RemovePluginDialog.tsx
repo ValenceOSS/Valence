@@ -8,7 +8,7 @@ import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { describeRemoval } from "@ValenceClient/plugins/describeRemoval";
 import { pluginQueries } from "@ValenceClient/query/pluginQueries";
-import type { RemovePluginDialogProps } from "./RemovePluginDialog.types";
+import type { RemovePluginDialogProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/RemovePluginDialog/RemovePluginDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

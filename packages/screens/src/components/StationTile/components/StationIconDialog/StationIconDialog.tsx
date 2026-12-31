@@ -28,7 +28,7 @@ import {
 } from "@ValenceClient/radio/fetchRadio";
 import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 import { FramePictureDialog } from "@ValenceScreens/components/FramePictureDialog/FramePictureDialog";
-import type { StationIconDialogProps } from "./StationIconDialog.types";
+import type { StationIconDialogProps } from "@ValenceScreens/components/StationTile/components/StationIconDialog/StationIconDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const PICTURES = "image/jpeg,image/png,image/webp,image/avif,image/gif";

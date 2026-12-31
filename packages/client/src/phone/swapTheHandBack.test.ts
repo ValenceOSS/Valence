@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { swapTheHandBack } from "./swapTheHandBack";
+import { swapTheHandBack } from "@ValenceClient/phone/swapTheHandBack";
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 

@@ -2,7 +2,11 @@ import { accessProblemOf } from "@ValenceServer/library/unreadable/accessProblem
 import { problemOfUnreadablePath } from "@ValenceServer/library/unreadable/problemOfUnreadablePath";
 import { readFile, readdir, realpath, stat } from "node:fs/promises";
 import { join } from "node:path";
-import type { MediaFileSystem, ScanFindings, ScannedFile } from "./scanLibrary";
+import type {
+  MediaFileSystem,
+  ScanFindings,
+  ScannedFile,
+} from "@ValenceServer/library/scanLibrary";
 
 const MAX_DEPTH = 12;
 

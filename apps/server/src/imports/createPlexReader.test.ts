@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { aFakeSourceFetch } from "./aFakeSourceFetch";
-import type { FakeAnswer, FakeAsked } from "./aFakeSourceFetch";
-import { createSourceReader } from "./createSourceReader";
-import { readFixture } from "./readFixture";
-import type { SourceUser } from "./SourceReader";
+import { aFakeSourceFetch } from "@ValenceServer/imports/aFakeSourceFetch";
+import type { FakeAnswer, FakeAsked } from "@ValenceServer/imports/aFakeSourceFetch";
+import { createSourceReader } from "@ValenceServer/imports/createSourceReader";
+import { readFixture } from "@ValenceServer/imports/readFixture";
+import type { SourceUser } from "@ValenceServer/imports/SourceReader";
 
 const SERVER = "http://192.168.1.12:32400";
 

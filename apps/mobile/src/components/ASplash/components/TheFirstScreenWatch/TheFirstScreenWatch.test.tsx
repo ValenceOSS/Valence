@@ -2,7 +2,7 @@ import { act, render } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { TheFirstScreenWatch } from "./TheFirstScreenWatch";
+import { TheFirstScreenWatch } from "@ValenceMobile/components/ASplash/components/TheFirstScreenWatch/TheFirstScreenWatch";
 
 describe("TheFirstScreenWatch", () => {
   beforeEach(() => {

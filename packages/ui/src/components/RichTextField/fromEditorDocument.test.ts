@@ -1,9 +1,9 @@
 import { Editor } from "@tiptap/core";
 import type { JSONContent } from "@tiptap/core";
 import { afterEach, describe, expect, it } from "vitest";
-import { fromEditorDocument } from "./fromEditorDocument";
-import { messageExtensions } from "./messageExtensions";
-import { toEditorContent } from "./toEditorContent";
+import { fromEditorDocument } from "@ValenceUI/fromEditorDocument";
+import { messageExtensions } from "@ValenceUI/messageExtensions";
+import { toEditorContent } from "@ValenceUI/toEditorContent";
 
 const editors: Editor[] = [];
 

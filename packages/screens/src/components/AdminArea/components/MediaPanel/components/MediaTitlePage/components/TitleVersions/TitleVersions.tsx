@@ -6,9 +6,9 @@ import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { chooseVersion } from "@ValenceClient/admin/chooseVersion";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
-import { VersionRow } from "./components/VersionRow/VersionRow";
+import { VersionRow } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleVersions/components/VersionRow/VersionRow";
 import type { VersionChoiceRequest } from "@ValenceContracts/schemas/VersionChoice";
-import type { TitleVersionsProps } from "./TitleVersions.types";
+import type { TitleVersionsProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleVersions/TitleVersions.types";
 import { t } from "@ValenceI18n/t";
 
 /**

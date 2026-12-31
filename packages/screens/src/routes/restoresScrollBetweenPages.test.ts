@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { scrollKeyOf } from "@ValenceScreens/routes/scrollKeyOf";
 import { scrollKeysByVisit } from "@ValenceScreens/routes/scrollKeysByVisit";
-import { restoresScrollBetweenPages } from "./restoresScrollBetweenPages";
+import { restoresScrollBetweenPages } from "@ValenceScreens/routes/restoresScrollBetweenPages";
 
 /**
  * An address, as much of one as the rule reads.

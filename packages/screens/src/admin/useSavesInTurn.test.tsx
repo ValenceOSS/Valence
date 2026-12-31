@@ -2,7 +2,7 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { useSavesInTurn } from "./useSavesInTurn";
+import { useSavesInTurn } from "@ValenceScreens/admin/useSavesInTurn";
 
 const KEY = ["settings"];
 

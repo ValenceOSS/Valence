@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { webAlbumTitleKey } from "./webAlbumTitleKey";
+import { webAlbumTitleKey } from "@ValenceServer/music/web/webAlbumTitleKey";
 
 describe("webAlbumTitleKey", () => {
   it("sets aside how Apple marks a single or an EP", () => {

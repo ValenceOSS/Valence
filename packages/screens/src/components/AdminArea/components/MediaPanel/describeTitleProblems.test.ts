@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { HealthItem, LibraryHealth } from "@ValenceContracts/schemas/LibraryHealth";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import { describeTitleProblems } from "./describeTitleProblems";
-import type { MediaTitle } from "./MediaTitle.types";
+import { describeTitleProblems } from "@ValenceScreens/components/AdminArea/components/MediaPanel/describeTitleProblems";
+import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
 
 const summary = (id: string): MediaSummary => ({
   id,

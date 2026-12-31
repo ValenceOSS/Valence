@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { CHAPTER_SETTINGS_DEFAULTS } from "@ValenceContracts/schemas/ChapterSettings";
-import { findAudiobookChapters } from "./findAudiobookChapters";
-import type { AudiobookToName, EbookBeside } from "./ChapterFindingStore";
-import type { AudiobookChapterMeans } from "./findAudiobookChapters";
+import { findAudiobookChapters } from "@ValenceServer/chapters/findAudiobookChapters";
+import type { AudiobookToName, EbookBeside } from "@ValenceServer/chapters/ChapterFindingStore";
+import type { AudiobookChapterMeans } from "@ValenceServer/chapters/findAudiobookChapters";
 
 const book = (overrides: Partial<AudiobookToName> = {}): AudiobookToName => ({
   id: "book",

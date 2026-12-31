@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createImportLibraries } from "./createImportLibraries";
+import { createImportLibraries } from "@ValenceClient/imports/createImportLibraries";
 
 afterEach(() => {
   vi.unstubAllGlobals();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeCommand } from "./describeCommand";
+import { describeCommand } from "@ValenceClient/party/describeCommand";
 import type { PartyCommand, SequencedCommand } from "@ValenceContracts/schemas/WatchParty";
 
 const issued = (command: PartyCommand, byConnectionId = "dan"): SequencedCommand => ({

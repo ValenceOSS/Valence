@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sideOf } from "./sideOf";
+import { sideOf } from "@ValenceLabs/core/animations/sideOf";
 
 const trigger = new DOMRect(100, 100, 40, 40);
 

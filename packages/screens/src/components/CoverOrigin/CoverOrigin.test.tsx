@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { endCoverFlight, readCoverFlight, takeOffCover } from "@ValenceScreens/music/coverFlight";
-import { CoverOrigin } from "./CoverOrigin";
+import { CoverOrigin } from "@ValenceScreens/components/CoverOrigin/CoverOrigin";
 
 afterEach(() => {
   const flight = readCoverFlight();

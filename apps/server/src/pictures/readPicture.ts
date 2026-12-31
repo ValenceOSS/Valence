@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { PICTURE_FOLDERS } from "./PICTURE_FOLDERS";
-import { processedNameOf } from "./processedNameOf";
+import { PICTURE_FOLDERS } from "@ValenceServer/pictures/PICTURE_FOLDERS";
+import { processedNameOf } from "@ValenceServer/pictures/processedNameOf";
 
 /**
  * Reads the cleaned copy of a kept picture, never the upload it was made from.

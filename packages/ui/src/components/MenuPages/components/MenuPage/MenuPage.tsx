@@ -1,7 +1,7 @@
 import { motion, useIsPresent, useReducedMotionConfig } from "motion/react";
 import { revealTransition } from "@ValenceUI/animations/reveal";
 import { stepSlide } from "@ValenceUI/animations/stepSlide";
-import type { MenuPageProps } from "./MenuPage.types";
+import type { MenuPageProps } from "@ValenceUI/MenuPage.types";
 
 /**
  * One page of a menu that goes deeper, arriving from the side it was reached from and leaving by the

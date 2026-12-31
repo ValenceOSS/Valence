@@ -3,7 +3,7 @@ import { AccessibilityInfo, Animated, Easing, StyleSheet, View } from "react-nat
 import { ACCOUNT_LAYOUT } from "@ValenceTv/screens/Account/ACCOUNT_LAYOUT";
 import { ShowsThePane } from "@ValenceTv/screens/Account/ShowsThePane";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { ShelfSkeletonProps } from "./ShelfSkeleton.types";
+import type { ShelfSkeletonProps } from "@ValenceTv/screens/Account/components/ShelfSkeleton/ShelfSkeleton.types";
 
 const CARDS = [0, 1, 2, 3, 4];
 const BREATH_MS = 900;

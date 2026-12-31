@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clipText } from "./clipText";
+import { clipText } from "@ValenceServer/webhooks/clipText";
 
 describe("clipText", () => {
   it("leaves text that fits as it is", () => {

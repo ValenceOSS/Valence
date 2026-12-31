@@ -1,4 +1,4 @@
-import type { AudioSpec, Fixture, VideoSpec } from "./fixtureMatrix";
+import type { AudioSpec, Fixture, VideoSpec } from "@ValenceTranscoder/fixtures/fixtureMatrix";
 
 const VIDEO_ENCODERS: Record<VideoSpec["codec"], string> = {
   h264: "libx264",

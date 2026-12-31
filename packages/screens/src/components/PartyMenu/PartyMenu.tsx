@@ -4,7 +4,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
 import { PartyPanel } from "@ValenceScreens/components/PartyPanel/PartyPanel";
 import { PLAYER_MENU_OFFSET } from "@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET";
-import type { PartyMenuProps } from "./PartyMenu.types";
+import type { PartyMenuProps } from "@ValenceScreens/components/PartyMenu/PartyMenu.types";
 import { t } from "@ValenceI18n/t";
 
 /**

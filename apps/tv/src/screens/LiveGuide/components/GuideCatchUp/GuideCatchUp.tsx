@@ -2,7 +2,7 @@ import { useMenuToClose } from "@ValenceTv/navigation/useMenuToClose";
 import { CatchUpPanel } from "@ValenceTv/screens/LivePlayer/components/CatchUpPanel/CatchUpPanel";
 import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
 import { t } from "@ValenceI18n/t";
-import type { GuideCatchUpProps } from "./GuideCatchUp.types";
+import type { GuideCatchUpProps } from "@ValenceTv/screens/LiveGuide/components/GuideCatchUp/GuideCatchUp.types";
 
 /**
  * A channel's earlier programmes over the guide, titled by the channel, on a sheet with the guide

@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { BarList } from "./BarList";
-import type { BarListProps } from "./BarList.types";
+import { BarList } from "@ValenceUI/BarList";
+import type { BarListProps } from "@ValenceUI/BarList.types";
 
 const ITEMS = [
   { id: "jobs", label: "jobs", value: 40 },

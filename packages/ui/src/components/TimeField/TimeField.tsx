@@ -7,7 +7,7 @@ import { OptionMenu } from "@ValenceUI/OptionMenu";
 import { PartsField } from "@ValenceUI/PartsField";
 import { FIELD_TEXT } from "@ValenceUI/tokens/FIELD_TEXT";
 import { PARTS_FIELD_END } from "@ValenceUI/tokens/PARTS_FIELD_END";
-import type { TimeFieldProps } from "./TimeField.types";
+import type { TimeFieldProps } from "@ValenceUI/TimeField.types";
 import { t } from "@ValenceI18n/t";
 
 const WHOLE = /^\d{1,2}$/u;

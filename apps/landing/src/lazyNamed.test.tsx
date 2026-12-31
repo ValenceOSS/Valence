@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { Suspense } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { lazyNamed } from "./lazyNamed";
+import { lazyNamed } from "@ValenceLanding/lazyNamed";
 
 const Hello = () => <p>Hello</p>;
 

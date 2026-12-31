@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SurfaceActionSchema } from "./SurfaceActionSchema";
+import { SurfaceActionSchema } from "@ValenceSDK/surface/SurfaceActionSchema";
 
 const SurfaceActRequestSchema = z.object({
   action: SurfaceActionSchema,

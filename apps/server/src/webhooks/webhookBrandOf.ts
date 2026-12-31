@@ -1,5 +1,5 @@
 import { t } from "@ValenceI18n/t";
-import type { WebhookBrand } from "./WebhookBrand";
+import type { WebhookBrand } from "@ValenceServer/webhooks/WebhookBrand";
 
 /**
  * How the server signs its webhook messages: by the name and accent its administrator gave it under

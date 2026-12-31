@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSmtpFrom } from "./parseSmtpFrom";
+import { parseSmtpFrom } from "@ValenceServer/email/parseSmtpFrom";
 
 describe("parseSmtpFrom", () => {
   it("splits a name from its address", () => {

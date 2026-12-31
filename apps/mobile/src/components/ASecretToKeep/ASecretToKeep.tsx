@@ -8,7 +8,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { MONOSPACE } from "@ValenceMobile/theme/MONOSPACE";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { t } from "@ValenceI18n/t";
-import type { ASecretToKeepProps } from "./ASecretToKeep.types";
+import type { ASecretToKeepProps } from "@ValenceMobile/components/ASecretToKeep/ASecretToKeep.types";
 
 const styles = StyleSheet.create({
   one: { gap: 6 },

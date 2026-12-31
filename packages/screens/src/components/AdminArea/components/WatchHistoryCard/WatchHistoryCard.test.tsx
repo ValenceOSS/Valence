@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { WatchHistoryCard } from "./WatchHistoryCard";
+import { WatchHistoryCard } from "@ValenceScreens/components/AdminArea/components/WatchHistoryCard/WatchHistoryCard";
 
 const fetchRecentViewings = vi.hoisted(() => vi.fn());
 const fetchAccounts = vi.hoisted(() => vi.fn());

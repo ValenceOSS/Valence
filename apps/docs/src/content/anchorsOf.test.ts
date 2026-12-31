@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PROBLEM_DOCS } from "@ValenceContracts/constants/PROBLEM_DOCS";
-import { anchorsOf } from "./anchorsOf";
+import { anchorsOf } from "@ValenceDocs/content/anchorsOf";
 
 describe("anchorsOf", () => {
   it("turns headings into the anchors the built page gives them", () => {

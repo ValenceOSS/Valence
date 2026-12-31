@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeOfMusicQuality } from "./placeOfMusicQuality";
+import { placeOfMusicQuality } from "@ValenceRequests/profiles/placeOfMusicQuality";
 
 describe("placeOfMusicQuality", () => {
   it("counts every lossless quality at the place of the first one taken", () => {

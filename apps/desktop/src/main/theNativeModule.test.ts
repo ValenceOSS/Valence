@@ -15,7 +15,8 @@ vi.mock("node:module", async (importOriginal) => {
   };
 });
 
-const { theNativeModule, whereTheNativeModuleIs } = await import("./theNativeModule");
+const { theNativeModule, whereTheNativeModuleIs } =
+  await import("@ValenceDesktop/main/theNativeModule");
 
 describe("whereTheNativeModuleIs", () => {
   it("reads it from beside the archive in a build, since it cannot be loaded from inside one", () => {

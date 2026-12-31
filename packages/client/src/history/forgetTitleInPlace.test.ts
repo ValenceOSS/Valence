@@ -5,7 +5,7 @@ import { aViewing } from "@ValenceClient/testing/aViewing";
 import { groupHistory } from "@ValenceClient/history/groupHistory";
 import type { InfiniteData } from "@tanstack/react-query";
 import type { Viewing } from "@ValenceContracts/schemas/Viewing";
-import { forgetTitleInPlace } from "./forgetTitleInPlace";
+import { forgetTitleInPlace } from "@ValenceClient/history/forgetTitleInPlace";
 
 const { forgetViewing, fetchHistory, forgetWatchedTitle } = vi.hoisted(() => ({
   forgetViewing: vi.fn<(viewingId: string) => Promise<boolean>>(),

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { jellyfinSessionOf } from "./jellyfinSessionOf";
-import { aJellyfinCaller } from "./testing/aJellyfinCaller";
+import { jellyfinSessionOf } from "@ValenceServer/jellyfin/jellyfinSessionOf";
+import { aJellyfinCaller } from "@ValenceServer/jellyfin/testing/aJellyfinCaller";
 
 describe("jellyfinSessionOf", () => {
   it("describes the app’s own session, the same for the same device and profile", () => {

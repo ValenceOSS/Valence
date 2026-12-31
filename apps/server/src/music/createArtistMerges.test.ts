@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { createArtistMerges } from "./createArtistMerges";
-import type { ArtistMergingStore } from "./ArtistMergingStore";
-import type { MusicWeb } from "./web/createMusicWeb";
+import { createArtistMerges } from "@ValenceServer/music/createArtistMerges";
+import type { ArtistMergingStore } from "@ValenceServer/music/ArtistMergingStore";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 /**
  * A store that separates a name from one artist, with the songs given.

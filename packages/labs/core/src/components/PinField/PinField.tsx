@@ -3,8 +3,8 @@ import { reduced } from "@ValenceLabs/core/animations/reduced";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { OtpInput } from "@ValenceLabs/core/components/OtpInput/OtpInput";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { PinPad } from "./components/PinPad/PinPad";
-import type { PinFieldProps } from "./PinField.types";
+import { PinPad } from "@ValenceLabs/core/components/PinField/components/PinPad/PinPad";
+import type { PinFieldProps } from "@ValenceLabs/core/components/PinField/PinField.types";
 
 const FULL_AFTER = 180;
 

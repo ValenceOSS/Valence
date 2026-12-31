@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardTintOf } from "./cardTintOf";
+import { cardTintOf } from "@ValenceCore/functions/cardTintOf";
 
 describe("cardTintOf", () => {
   it("takes its colour from the foot of the picture, not from what is most vivid above it", () => {

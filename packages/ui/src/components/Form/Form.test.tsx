@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Form } from "./Form";
+import { Form } from "@ValenceUI/Form";
 
 describe("Form", () => {
   it("is sent by pressing Enter in a field, the same as by its button", async () => {

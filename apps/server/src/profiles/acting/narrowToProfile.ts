@@ -1,7 +1,7 @@
 import { EVERY_PROFILE_MAY } from "@ValenceContracts/constants/EVERY_PROFILE_MAY";
 import { REQUESTING_PERMISSIONS } from "@ValenceContracts/constants/REQUESTING_PERMISSIONS";
 import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
-import type { Acting } from "./Acting";
+import type { Acting } from "@ValenceServer/profiles/acting/Acting";
 
 /**
  * Works out what the acting profile may do with what its account holds: everything, for the

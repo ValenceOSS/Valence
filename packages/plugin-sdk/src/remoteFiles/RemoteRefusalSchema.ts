@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { REMOTE_REFUSAL_REASONS } from "./REMOTE_REFUSAL_REASONS";
+import { REMOTE_REFUSAL_REASONS } from "@ValenceSDK/remoteFiles/REMOTE_REFUSAL_REASONS";
 
 const RemoteRefusalSchema = z.object({
   reason: z.enum(REMOTE_REFUSAL_REASONS),

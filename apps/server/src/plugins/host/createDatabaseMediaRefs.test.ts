@@ -15,7 +15,7 @@ import {
   user,
   viewerProfile,
 } from "#dialect/Schema";
-import { createDatabaseMediaRefs } from "./createDatabaseMediaRefs";
+import { createDatabaseMediaRefs } from "@ValenceServer/plugins/host/createDatabaseMediaRefs";
 import { asTheServer } from "@ValenceServer/visibility/asTheServer";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 

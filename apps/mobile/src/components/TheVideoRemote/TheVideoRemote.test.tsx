@@ -3,7 +3,7 @@ import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
 import { fireEvent, render, userEvent, waitFor } from "@testing-library/react-native";
 import { z } from "zod";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
-import { TheVideoRemote } from "./TheVideoRemote";
+import { TheVideoRemote } from "@ValenceMobile/components/TheVideoRemote/TheVideoRemote";
 import type { VideoRemote } from "@ValenceClient/video/useVideoRemote";
 import type { VideoNowWatching } from "@ValenceContracts/schemas/VideoRemote";
 

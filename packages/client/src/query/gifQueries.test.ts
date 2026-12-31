@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gifQueries } from "./gifQueries";
+import { gifQueries } from "@ValenceClient/query/gifQueries";
 
 describe("gifQueries", () => {
   it("keeps the categories and each search under keys of their own", () => {

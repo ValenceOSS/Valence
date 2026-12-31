@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { OriginBadge } from "./OriginBadge";
+import { OriginBadge } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/OriginBadge/OriginBadge";
 
 describe("OriginBadge", () => {
   it("says where a file came from", () => {

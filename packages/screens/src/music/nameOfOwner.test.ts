@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameOfOwner } from "./nameOfOwner";
+import { nameOfOwner } from "@ValenceScreens/music/nameOfOwner";
 
 describe("nameOfOwner", () => {
   it("calls a playlist by whoever it belongs to", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aValenceHost } from "./aValenceHost";
+import { aValenceHost } from "@ValenceSDK/testing/aValenceHost";
 
 describe("a stand-in for the host", () => {
   it("uses the parts a test supplies", async () => {

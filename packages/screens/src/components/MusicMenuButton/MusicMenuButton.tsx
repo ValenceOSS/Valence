@@ -3,7 +3,7 @@ import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
 import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
 import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
 import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
-import type { MusicMenuButtonProps } from "./MusicMenuButton.types";
+import type { MusicMenuButtonProps } from "@ValenceScreens/components/MusicMenuButton/MusicMenuButton.types";
 
 /**
  * A button in a music page's top bar that says what is picked and opens a menu of the choices to

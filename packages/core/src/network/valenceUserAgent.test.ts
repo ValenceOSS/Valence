@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { valenceUserAgent } from "./valenceUserAgent";
+import { valenceUserAgent } from "@ValenceCore/network/valenceUserAgent";
 
 describe("valenceUserAgent", () => {
   it("names Valence and its version, as a media player names itself", () => {

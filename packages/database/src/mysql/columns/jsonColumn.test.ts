@@ -1,6 +1,6 @@
 import { getTableConfig, mysqlTable } from "drizzle-orm/mysql-core";
 import { describe, expect, it } from "vitest";
-import { jsonColumn } from "./jsonColumn";
+import { jsonColumn } from "@ValenceDatabase/mysql/columns/jsonColumn";
 
 const [column] = getTableConfig(mysqlTable("t", { tags: jsonColumn("tags") })).columns;
 

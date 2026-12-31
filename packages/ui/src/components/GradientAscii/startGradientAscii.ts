@@ -4,9 +4,9 @@ import {
   fieldShader,
   haloShader,
   vertexShader,
-} from "./gradientAsciiShaders";
-import { toOklab } from "./toOklab";
-import type { GradientAsciiLook } from "./GradientAscii.types";
+} from "@ValenceUI/gradientAsciiShaders";
+import { toOklab } from "@ValenceUI/toOklab";
+import type { GradientAsciiLook } from "@ValenceUI/GradientAscii.types";
 
 type Program = { program: WebGLProgram; uniforms: Map<string, WebGLUniformLocation | null> };
 

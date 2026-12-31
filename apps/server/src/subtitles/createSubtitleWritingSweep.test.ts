@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createSubtitleWritingSweep } from "./createSubtitleWritingSweep";
+import { createSubtitleWritingSweep } from "@ValenceServer/subtitles/createSubtitleWritingSweep";
 
 const aSweep = (overrides: Partial<Parameters<typeof createSubtitleWritingSweep>[0]> = {}) => {
   const write = vi.fn(() => Promise.resolve(true));

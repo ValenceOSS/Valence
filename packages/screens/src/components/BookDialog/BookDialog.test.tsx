@@ -9,7 +9,7 @@ import {
 import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
-import { BookDialog } from "./BookDialog";
+import { BookDialog } from "@ValenceScreens/components/BookDialog/BookDialog";
 import type { useAudiobookCoverShape } from "@ValenceClient/books/useAudiobookCoverShape";
 import type {
   BookChapter,

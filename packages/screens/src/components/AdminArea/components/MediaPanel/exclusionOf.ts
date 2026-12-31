@@ -1,5 +1,5 @@
-import { filesOf } from "./filesOf";
-import type { MediaTitle } from "./MediaTitle.types";
+import { filesOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/filesOf";
+import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
 
 /**
  * How many of a row's files are excluded, out of how many: as the server counted them for a title

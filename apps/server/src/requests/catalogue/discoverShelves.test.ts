@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { discoverShelves } from "./discoverShelves";
-import type { ShelfSources } from "./discoverShelves";
+import { discoverShelves } from "@ValenceServer/requests/catalogue/discoverShelves";
+import type { ShelfSources } from "@ValenceServer/requests/catalogue/discoverShelves";
 
 /**
  * Sources that list one title everywhere, and chart one album and one artist.

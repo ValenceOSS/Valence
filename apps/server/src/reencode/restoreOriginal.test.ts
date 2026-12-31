@@ -3,8 +3,8 @@ import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { restoreOriginal } from "./restoreOriginal";
-import { swapIntoPlace } from "./swapIntoPlace";
+import { restoreOriginal } from "@ValenceServer/reencode/restoreOriginal";
+import { swapIntoPlace } from "@ValenceServer/reencode/swapIntoPlace";
 
 const made: string[] = [];
 

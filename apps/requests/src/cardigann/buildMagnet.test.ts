@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildMagnet } from "./buildMagnet";
+import { buildMagnet } from "@ValenceRequests/cardigann/buildMagnet";
 
 describe("buildMagnet", () => {
   it("names the hash and the title, and lists public trackers", () => {

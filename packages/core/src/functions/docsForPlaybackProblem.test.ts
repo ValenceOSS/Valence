@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { docsForPlaybackProblem } from "./docsForPlaybackProblem";
+import { docsForPlaybackProblem } from "@ValenceCore/functions/docsForPlaybackProblem";
 
 describe("docsForPlaybackProblem", () => {
   it("points at the entry for the problem’s code", () => {

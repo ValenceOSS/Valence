@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RouteSignInSchema } from "./RouteSignInSchema";
+import { RouteSignInSchema } from "@ValenceSDK/manifest/RouteSignInSchema";
 
 describe("RouteSignInSchema", () => {
   it("refuses a parameter name that is not a plain word, and anything it does not know", () => {

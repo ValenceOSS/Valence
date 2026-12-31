@@ -1,7 +1,7 @@
 import { AUDIO_FILE_EXTENSIONS } from "@ValenceContracts/constants/AUDIO_FILE_EXTENSIONS";
 import { VIDEO_FILE_EXTENSIONS } from "@ValenceContracts/constants/VIDEO_FILE_EXTENSIONS";
 import { extname, isAbsolute, join, normalize, resolve, sep } from "node:path";
-import { AUDIO_RECIPES } from "./audioClipArguments";
+import { AUDIO_RECIPES } from "@ValenceTranscoder/library/audioClipArguments";
 
 type LibraryFill =
   | {

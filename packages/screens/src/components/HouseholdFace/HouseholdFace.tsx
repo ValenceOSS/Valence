@@ -1,6 +1,6 @@
 import { accountAvatarUrl, householdAvatarUrl } from "@ValenceContracts/schemas/Household";
 import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
-import type { HouseholdFaceProps } from "./HouseholdFace.types";
+import type { HouseholdFaceProps } from "@ValenceScreens/components/HouseholdFace/HouseholdFace.types";
 
 /**
  * Draws what a household looks like — its picture, its drawn avatar, or its initial.

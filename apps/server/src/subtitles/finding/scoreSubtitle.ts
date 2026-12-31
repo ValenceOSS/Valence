@@ -1,9 +1,9 @@
 import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
-import { SUBTITLE_SCORES } from "./SUBTITLE_SCORES";
-import { releasePartsOf } from "./releasePartsOf";
+import { SUBTITLE_SCORES } from "@ValenceServer/subtitles/finding/SUBTITLE_SCORES";
+import { releasePartsOf } from "@ValenceServer/subtitles/finding/releasePartsOf";
 import { SUBTITLE_CRITERIA } from "@ValenceContracts/schemas/SubtitleFinding";
 import type { SubtitleCriterion, SubtitleReason } from "@ValenceContracts/schemas/SubtitleFinding";
-import type { SubtitleVideo } from "./SubtitleVideo";
+import type { SubtitleVideo } from "@ValenceServer/subtitles/finding/SubtitleVideo";
 
 const SAME_FRAME_RATE = 0.01;
 

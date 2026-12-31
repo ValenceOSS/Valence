@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { RequestAlbumsDialog } from "@ValenceScreens/components/RequestAlbumsDialog/RequestAlbumsDialog";
-import type { RequestMissingSongsDialogProps } from "./RequestMissingSongsDialog.types";
+import type { RequestMissingSongsDialogProps } from "@ValenceScreens/components/RequestMissingSongsDialog/RequestMissingSongsDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

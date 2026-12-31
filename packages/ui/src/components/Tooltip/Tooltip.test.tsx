@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { Tooltip } from "./Tooltip";
+import { Tooltip } from "@ValenceUI/Tooltip";
 
 describe("Tooltip", () => {
   it("names the control once a pointer has rested on it", async () => {

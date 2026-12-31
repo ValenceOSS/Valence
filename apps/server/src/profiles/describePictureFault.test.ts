@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { describePictureFault } from "./describePictureFault";
-import { MOST_BYTES, MOST_PIXELS_AN_EDGE } from "./whatIsWrongWithThePicture";
+import { describePictureFault } from "@ValenceServer/profiles/describePictureFault";
+import { MOST_BYTES, MOST_PIXELS_AN_EDGE } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
 
 describe("saying why a picture was turned away", () => {
   it("says which thing was wrong, rather than that something was", () => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
 import { aPluginHostForTest } from "@ValenceServer/plugins/broker/aPluginHostForTest";
 import { createMemoryPluginStore } from "@ValenceServer/plugins/store/createMemoryPluginStore";
-import { personForPlugin } from "./personForPlugin";
+import { personForPlugin } from "@ValenceServer/plugins/children/personForPlugin";
 
 const SUITABLE = PluginManifestSchema.parse({
   manifestVersion: 2,

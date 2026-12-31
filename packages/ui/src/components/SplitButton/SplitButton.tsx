@@ -6,7 +6,7 @@ import { cn } from "@ValenceUI/cn";
 import { JOINED_LOOKS } from "@ValenceUI/tokens/joinedLooks";
 import { PLAY_FACE } from "@ValenceUI/tokens/PLAY_FACE";
 import { PRESS_MOTION } from "@ValenceUI/animations/motion";
-import type { SplitButtonProps } from "./SplitButton.types";
+import type { SplitButtonProps } from "@ValenceUI/SplitButton.types";
 
 const JOINED_SHAPES = {
   confirm: "confirmJoined",

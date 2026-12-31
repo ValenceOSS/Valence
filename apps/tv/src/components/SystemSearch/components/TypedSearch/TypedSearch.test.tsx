@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import { Text } from "react-native";
-import { TypedSearch } from "./TypedSearch";
+import { TypedSearch } from "@ValenceTv/components/SystemSearch/components/TypedSearch/TypedSearch";
 
 describe("TypedSearch", () => {
   it("says how much room the results have", async () => {

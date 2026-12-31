@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createShareCreatorCheck } from "./createShareCreatorCheck";
+import { createShareCreatorCheck } from "@ValenceServer/sharing/createShareCreatorCheck";
 import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
 
 const ITEM = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";

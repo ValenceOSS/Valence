@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { HistoryRow } from "./HistoryRow";
+import { HistoryRow } from "@ValenceScreens/components/HistoryPanel/components/HistoryRow/HistoryRow";
 
 const ROW = {
   name: "Severance",

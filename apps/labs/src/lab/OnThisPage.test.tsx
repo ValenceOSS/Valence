@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { OnThisPage } from "./OnThisPage";
+import { OnThisPage } from "@ValenceLabsSite/lab/OnThisPage";
 
 describe("OnThisPage", () => {
   it("lists the sections of the page", async () => {

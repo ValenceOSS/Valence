@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { withAskerProfiles } from "./withAskerProfiles";
+import { withAskerProfiles } from "@ValenceServer/requests/withAskerProfiles";
 import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 /**

@@ -20,13 +20,15 @@ reference, not a substitute for reading it.
    capability for TypeScript to use, and Python in `apps/kodi/`, because Kodi
    only runs add-ons written in it — see the standard for their limits.
 2. **No duplication across modules.** Needed twice means extracted and shared.
-3. **No `../` imports.** Use `@ValenceUI/*`, `@ValenceClient/*`, `@ValenceContracts/*`,
+3. **No `./` or `../` imports.** Use `@ValenceUI/*`, `@ValenceClient/*`, `@ValenceContracts/*`,
    `@ValenceCore/*`, `@ValenceSDK/*`, `@ValenceDatabase/*`, `@ValenceI18n/*`,
    `@ValenceNative/*`, `@ValenceLabs/core/*`, `@ValenceLabs/graphs/*`,
-   `@ValenceLabs/screens/*`, `@ValenceLabsSite/*`. The one exception is `#dialect/*` inside `apps/server`,
+   `@ValenceLabs/screens/*`, `@ValenceLabsSite/*` and the rest of `tsconfig.paths.json`, for a
+   file in the same folder too. The exceptions are `#dialect/*` inside `apps/server`,
    `apps/requests` and `packages/database`, a package subpath import resolved by
    build condition to the package's postgres folder, or its mysql folder under
-   the `mysql` condition.
+   the `mysql` condition; `#sandbox/*` for the plugin sandbox, which Node runs as written; and
+   `@import`, `@source` and `url()` inside a `.css` file.
 4. **No `index.ts` / `index.tsx`.** No barrel files, ever.
 5. **`export { ComponentName }`** — named exports only, no default exports and
    no module objects. One member per file, filename matches the member. Set

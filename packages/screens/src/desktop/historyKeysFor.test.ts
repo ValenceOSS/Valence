@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { historyKeysFor } from "./historyKeysFor";
+import { historyKeysFor } from "@ValenceScreens/desktop/historyKeysFor";
 
 describe("historyKeysFor", () => {
   it("uses command and the brackets on a Mac", () => {

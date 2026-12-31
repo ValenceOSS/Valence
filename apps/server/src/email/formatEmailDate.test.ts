@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatEmailDate } from "./formatEmailDate";
+import { formatEmailDate } from "@ValenceServer/email/formatEmailDate";
 
 describe("formatEmailDate", () => {
   it("writes the day, month, year, time and zone", () => {

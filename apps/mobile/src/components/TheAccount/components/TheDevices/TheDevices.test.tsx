@@ -7,7 +7,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { Alert } from "react-native";
 import { endOtherDevices, fetchDevices } from "@ValenceClient/account/fetchDevices";
 import { fetchMyPermissions } from "@ValenceClient/session/fetchMyPermissions";
-import { TheDevices } from "./TheDevices";
+import { TheDevices } from "@ValenceMobile/components/TheAccount/components/TheDevices/TheDevices";
 
 jest.mock("@ValenceClient/account/fetchDevices");
 jest.mock("@ValenceClient/session/fetchMyPermissions");

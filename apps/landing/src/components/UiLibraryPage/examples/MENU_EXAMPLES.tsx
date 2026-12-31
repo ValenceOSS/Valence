@@ -19,7 +19,7 @@ import { ConfirmDialogDemo } from "@ValenceLanding/components/UiLibraryPage/exam
 import { DialogCompanionDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/DialogCompanionDemo";
 import { DialogDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/DialogDemo";
 import { DrawerDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/DrawerDemo";
-import type { UiExample } from "./UiExample.types";
+import type { UiExample } from "@ValenceLanding/components/UiLibraryPage/examples/UiExample.types";
 
 const nothing = () => undefined;
 

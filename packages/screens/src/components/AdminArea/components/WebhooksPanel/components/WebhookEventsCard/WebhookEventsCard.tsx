@@ -15,7 +15,7 @@ import {
 import { cn } from "@ValenceUI/cn";
 import type { WebhookSubscribableEvent } from "@ValenceContracts/schemas/Webhook";
 import { t } from "@ValenceI18n/t";
-import type { WebhookEventsCardProps } from "./WebhookEventsCard.types";
+import type { WebhookEventsCardProps } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/WebhookEventsCard/WebhookEventsCard.types";
 
 const RECOVERIES: Partial<Record<WebhookSubscribableEvent, WebhookSubscribableEvent>> = {
   "job.stalled": "job.working",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
-import { nodesHeldBy } from "./nodesHeldBy";
+import { nodesHeldBy } from "@ValenceServer/plugins/service/nodesHeldBy";
 import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
 
 const MANIFEST = PluginManifestSchema.parse({

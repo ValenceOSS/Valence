@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { CalendarSubscribe } from "./CalendarSubscribe";
+import { CalendarSubscribe } from "@ValenceScreens/components/CalendarSubscribe/CalendarSubscribe";
 import type { CalendarFeed } from "@ValenceContracts/schemas/CalendarFeed";
 
 const fetchCalendarFeed = vi.fn<() => Promise<CalendarFeed | null>>();

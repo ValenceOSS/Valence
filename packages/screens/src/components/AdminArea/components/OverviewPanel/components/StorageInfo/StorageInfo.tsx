@@ -7,7 +7,7 @@ import { ListHeading } from "@ValenceLabs/core/components/ListHeading/ListHeadin
 import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
 import { useTicking } from "@ValenceScreens/clock/useTicking";
 import { A_CAPTION_AGES_EVERY } from "@ValenceScreens/clock/A_CAPTION_AGES_EVERY";
-import type { StorageInfoProps } from "./StorageInfo.types";
+import type { StorageInfoProps } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/StorageInfo/StorageInfo.types";
 import { t } from "@ValenceI18n/t";
 
 /**

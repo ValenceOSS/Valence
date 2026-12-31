@@ -16,10 +16,14 @@ import {
   watchHistory,
   watchProgress,
 } from "#dialect/Schema";
-import { createMediaStore, listOutstandingFor, markJobComplete } from "./createMediaStore";
+import {
+  createMediaStore,
+  listOutstandingFor,
+  markJobComplete,
+} from "@ValenceServer/library/createMediaStore";
 import { createTitleEditStore } from "@ValenceServer/metadata/createTitleEditStore";
 import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
-import type { MediaRow } from "./scanLibrary";
+import type { MediaRow } from "@ValenceServer/library/scanLibrary";
 
 const STARTING_POSTGRES_MS = 60_000;
 

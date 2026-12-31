@@ -14,7 +14,7 @@ import { OnItsWayShelf } from "@ValenceScreens/components/RequestsPage/component
 import { StudiosRail } from "@ValenceScreens/components/RequestsPage/components/StudiosRail/StudiosRail";
 import { TitleShelf } from "@ValenceScreens/components/RequestsPage/components/TitleShelf/TitleShelf";
 import type { CatalogueShelf } from "@ValenceContracts/schemas/CatalogueTitle";
-import type { DiscoverShelvesProps } from "./DiscoverShelves.types";
+import type { DiscoverShelvesProps } from "@ValenceScreens/components/RequestsPage/components/DiscoverShelves/DiscoverShelves.types";
 import { t } from "@ValenceI18n/t";
 
 /**

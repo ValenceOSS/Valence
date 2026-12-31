@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DiscordLookSchema } from "@ValenceContracts/schemas/DiscordPresence";
-import { aDiscordActivity } from "./aDiscordActivity";
-import type { WhatIsPlaying } from "./aDiscordActivity";
+import { aDiscordActivity } from "@ValenceClient/discord/aDiscordActivity";
+import type { WhatIsPlaying } from "@ValenceClient/discord/aDiscordActivity";
 
 const STARTED = 1_755_000_000_000;
 

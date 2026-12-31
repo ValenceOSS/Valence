@@ -1,10 +1,10 @@
 import { join } from "node:path";
 import { t } from "@ValenceI18n/t";
-import { mountArguments } from "./mountArguments";
-import { rcloneEnvironment } from "./rcloneEnvironment";
-import { remoteOf } from "./remoteOf";
-import type { BucketMounts } from "./BucketMounts";
-import type { MountMachinery, MountProcess } from "./MountMachinery";
+import { mountArguments } from "@ValenceServer/buckets/mountArguments";
+import { rcloneEnvironment } from "@ValenceServer/buckets/rcloneEnvironment";
+import { remoteOf } from "@ValenceServer/buckets/remoteOf";
+import type { BucketMounts } from "@ValenceServer/buckets/BucketMounts";
+import type { MountMachinery, MountProcess } from "@ValenceServer/buckets/MountMachinery";
 import type { BucketState, StoredBucket } from "@ValenceContracts/schemas/Bucket";
 
 const MOUNTED_WITHIN_MS = 30_000;

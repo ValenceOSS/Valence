@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { MergeTitlesDialog } from "./MergeTitlesDialog";
+import { MergeTitlesDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MergeTitlesDialog/MergeTitlesDialog";
 
 const { correcting } = vi.hoisted(() => ({
   correcting: vi.fn(() => Promise.resolve({ corrected: 1, jobId: null })),

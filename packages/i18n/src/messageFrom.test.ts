@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { messageFrom } from "./messageFrom";
+import { messageFrom } from "@ValenceI18n/messageFrom";
 
 describe("messageFrom", () => {
   it("reads a refusal as the message it gave", () => {

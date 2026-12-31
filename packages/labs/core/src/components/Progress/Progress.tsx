@@ -1,11 +1,11 @@
 import { Progress as BaseProgress } from "@base-ui/react/progress";
-import type { ProgressProps } from "./Progress.types";
+import type { ProgressProps } from "@ValenceLabs/core/components/Progress/Progress.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import "./progress.css";
-import { progressFillStyles } from "./progressFillStyles";
-import { progressRestStyles } from "./progressRestStyles";
-import { progressStyles } from "./progressStyles";
-import { progressTrackStyles } from "./progressTrackStyles";
+import "@ValenceLabs/core/components/Progress/progress.css";
+import { progressFillStyles } from "@ValenceLabs/core/components/Progress/progressFillStyles";
+import { progressRestStyles } from "@ValenceLabs/core/components/Progress/progressRestStyles";
+import { progressStyles } from "@ValenceLabs/core/components/Progress/progressStyles";
+import { progressTrackStyles } from "@ValenceLabs/core/components/Progress/progressTrackStyles";
 
 /** Shows how far through long-running work something is, or slides along the track while the total isn't known yet. */
 const Progress = ({

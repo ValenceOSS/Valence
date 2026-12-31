@@ -2,7 +2,7 @@ import { PanelCard } from "@ValenceUI/PanelCard";
 import { Link } from "@ValenceUI/Link";
 import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
 import { t } from "@ValenceI18n/t";
-import type { DevBuildCardProps } from "./DevBuildCard.types";
+import type { DevBuildCardProps } from "@ValenceScreens/components/AdminArea/components/UpdatesPanel/components/DevBuildCard/DevBuildCard.types";
 
 /**
  * What the newest dev build has that this one does not: each commit by its title, newest

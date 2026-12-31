@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readSource } from "./readSource";
+import { readSource } from "@ValenceCore/releases/readSource";
 
 describe("readSource", () => {
   it.each([

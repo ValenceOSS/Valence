@@ -1,4 +1,4 @@
-import { LINKED_SCHEME } from "./LINKED_SCHEME";
+import { LINKED_SCHEME } from "@ValenceServer/linking/catalogue/LINKED_SCHEME";
 
 /**
  * Where something a linked server shares is read from, written where this server would keep a path

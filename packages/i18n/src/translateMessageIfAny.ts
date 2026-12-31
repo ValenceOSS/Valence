@@ -1,5 +1,5 @@
-import type { Message } from "./MessageSchema";
-import { translateMessage } from "./translateMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { translateMessage } from "@ValenceI18n/translateMessage";
 
 /**
  * Translates something a server said, or gives nothing where it said nothing.

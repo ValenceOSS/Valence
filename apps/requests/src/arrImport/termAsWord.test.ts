@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { termAsWord } from "./termAsWord";
+import { termAsWord } from "@ValenceRequests/arrImport/termAsWord";
 
 describe("termAsWord", () => {
   it("keeps a plain word as it is", () => {

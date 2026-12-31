@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { CHANGELOG } from "./changelog/CHANGELOG";
-import { landingSitemap } from "./landingSitemap";
+import { CHANGELOG } from "@ValenceLanding/content/changelog/CHANGELOG";
+import { landingSitemap } from "@ValenceLanding/content/landingSitemap";
 
 describe("landingSitemap", () => {
   it("lists every page and every release on the www host", () => {

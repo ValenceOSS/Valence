@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldsOf } from "./fieldsOf";
+import { fieldsOf } from "@ValenceRequests/arrImport/fieldsOf";
 
 const FIELDS = [
   { name: "host", value: " qbittorrent " },

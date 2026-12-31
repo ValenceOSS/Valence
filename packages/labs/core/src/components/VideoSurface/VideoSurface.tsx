@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { VideoSurfaceProps } from "./VideoSurface.types";
+import type { VideoSurfaceProps } from "@ValenceLabs/core/components/VideoSurface/VideoSurface.types";
 
 const HAS_FUTURE_DATA = 3;
 

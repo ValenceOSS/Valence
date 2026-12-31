@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ShareDialog } from "./ShareDialog";
+import { ShareDialog } from "@ValenceScreens/components/ShareDialog/ShareDialog";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { NewShare } from "@ValenceContracts/schemas/Share";
 import type { Book } from "@ValenceContracts/schemas/Book";

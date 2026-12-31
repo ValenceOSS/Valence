@@ -3,7 +3,7 @@ import { cn } from "@ValenceUI/cn";
 import { Badge } from "@ValenceUI/Badge";
 import { Icon } from "@ValenceUI/Icon";
 import { PanelCard } from "@ValenceUI/PanelCard";
-import type { StatTileProps } from "./StatTile.types";
+import type { StatTileProps } from "@ValenceUI/StatTile.types";
 
 /**
  * One figure about the server, said plainly: the number first, then what it means. Can carry a

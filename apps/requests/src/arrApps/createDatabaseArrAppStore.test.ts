@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aScratchDatabase } from "#dialect/aScratchDatabase";
 import { anArrApp } from "@ValenceRequests/arrApps/testing/anArrApp";
-import { createDatabaseArrAppStore } from "./createDatabaseArrAppStore";
+import { createDatabaseArrAppStore } from "@ValenceRequests/arrApps/createDatabaseArrAppStore";
 
 const MISSING = "7c9e6679-7425-40de-944b-e07fc1f90ae7";
 

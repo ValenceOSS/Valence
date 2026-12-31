@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createRateLimiter } from "./createRateLimiter";
+import { createRateLimiter } from "@ValenceServer/linking/createRateLimiter";
 
 describe("createRateLimiter", () => {
   it("allows each caller so many requests in a window, and then refuses them", () => {

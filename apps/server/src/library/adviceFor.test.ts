@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adviceFor } from "./adviceFor";
+import { adviceFor } from "@ValenceServer/library/adviceFor";
 
 describe("adviceFor", () => {
   it("reads what the server’s own country says a title contains", () => {

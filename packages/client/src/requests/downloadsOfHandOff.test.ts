@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
-import { downloadsOfHandOff } from "./downloadsOfHandOff";
+import { downloadsOfHandOff } from "@ValenceClient/requests/downloadsOfHandOff";
 
 describe("downloadsOfHandOff", () => {
   it("shows each download an app has as a row, holding the items it says it holds", () => {

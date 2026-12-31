@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Avatar } from "./Avatar";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
 
 describe("Avatar", () => {
   it("shows initials until there is a picture", () => {

@@ -2,7 +2,7 @@ import { folderOf } from "@ValenceCore/functions/folderOf";
 import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
 import { sortKeyOf } from "@ValenceCore/functions/sortKeyOf";
 import { titleFolderOf } from "@ValenceCore/functions/titleFolderOf";
-import { subjectKeysOf } from "./subjectKeysOf";
+import { subjectKeysOf } from "@ValenceServer/metadata/subjectKeysOf";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { TitleRow } from "@ValenceContracts/schemas/TitleList";
 

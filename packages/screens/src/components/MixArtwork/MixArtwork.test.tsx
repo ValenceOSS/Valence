@@ -2,8 +2,8 @@ import { screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { MixArtwork } from "./MixArtwork";
-import type { MixArtworkProps } from "./MixArtwork.types";
+import { MixArtwork } from "@ValenceScreens/components/MixArtwork/MixArtwork";
+import type { MixArtworkProps } from "@ValenceScreens/components/MixArtwork/MixArtwork.types";
 
 const MIX: MixArtworkProps["mix"] = {
   id: "genre-indie",

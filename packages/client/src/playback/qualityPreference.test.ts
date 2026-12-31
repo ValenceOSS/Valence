@@ -6,7 +6,7 @@ import {
   saveQualityPreference,
   DEFAULT_QUALITY_PREFERENCE,
   STORAGE_KEY,
-} from "./qualityPreference";
+} from "@ValenceClient/playback/qualityPreference";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

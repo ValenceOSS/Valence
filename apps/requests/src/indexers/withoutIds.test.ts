@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withoutIds } from "./withoutIds";
+import { withoutIds } from "@ValenceRequests/indexers/withoutIds";
 
 describe("withoutIds", () => {
   it("keeps the words and the episode, and drops the ids", () => {

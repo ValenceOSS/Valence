@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isInRenditionDirectory } from "@ValenceServer/library/isInRenditionDirectory";
-import { reencodePathsFor } from "./reencodePathsFor";
+import { reencodePathsFor } from "@ValenceServer/reencode/reencodePathsFor";
 
 const LIBRARY = "/Users/dan/Flux/Movies";
 

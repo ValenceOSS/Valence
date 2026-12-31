@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
 import { aRadioStation } from "@ValenceScreens/testing/aRadioStation";
-import { RadioView } from "./RadioView";
+import { RadioView } from "@ValenceScreens/components/MusicPage/components/RadioView/RadioView";
 
 vi.mock("@ValenceClient/radio/usePlayStation", () => ({ usePlayStation: () => vi.fn() }));
 vi.mock("@ValenceScreens/radio/useFavouriteStation", () => ({

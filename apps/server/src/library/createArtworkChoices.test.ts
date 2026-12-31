@@ -3,12 +3,12 @@ import sharp from "sharp";
 import { mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { diskPictureAddress } from "./diskPictureAddress";
+import { diskPictureAddress } from "@ValenceServer/library/diskPictureAddress";
 import { describe, expect, it, vi } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaArtworkChoice, mediaItem } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createArtworkChoices } from "./createArtworkChoices";
+import { createArtworkChoices } from "@ValenceServer/library/createArtworkChoices";
 import type { ArtworkChoices } from "@ValenceContracts/schemas/ArtworkChoice";
 
 const STARTING_THE_DATABASE_MS = 60_000;

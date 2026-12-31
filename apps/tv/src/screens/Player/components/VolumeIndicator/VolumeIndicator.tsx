@@ -5,7 +5,7 @@ import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { BANNER_CARD } from "@ValenceTv/theme/BANNER_CARD";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { VolumeIndicatorProps } from "./VolumeIndicator.types";
+import type { VolumeIndicatorProps } from "@ValenceTv/screens/Player/components/VolumeIndicator/VolumeIndicator.types";
 import { t } from "@ValenceI18n/t";
 
 const FADES_MS = 250;

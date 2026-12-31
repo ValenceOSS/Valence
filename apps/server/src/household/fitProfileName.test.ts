@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fitProfileName } from "./fitProfileName";
+import { fitProfileName } from "@ValenceServer/household/fitProfileName";
 import { NAME_MAX, ViewerProfileSchema } from "@ValenceContracts/schemas/ViewerProfile";
 
 const NAME_SCHEMA = ViewerProfileSchema.shape.name;

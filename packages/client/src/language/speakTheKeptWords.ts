@@ -1,7 +1,7 @@
 import type { Language } from "@ValenceI18n/LANGUAGES";
 import { switchLanguage } from "@ValenceI18n/switchLanguage";
-import { languageToSpeak } from "./languageToSpeak";
-import { readKeptWords } from "./readKeptWords";
+import { languageToSpeak } from "@ValenceClient/language/languageToSpeak";
+import { readKeptWords } from "@ValenceClient/language/readKeptWords";
 
 /**
  * Gets an app that fetches its words from its server speaking at once, before it has asked the

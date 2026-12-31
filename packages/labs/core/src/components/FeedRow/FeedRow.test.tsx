@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { FeedRow } from "./FeedRow";
+import { FeedRow } from "@ValenceLabs/core/components/FeedRow/FeedRow";
 
 describe("FeedRow", () => {
   it("says its title, when it came and what more there is, as one press", async () => {

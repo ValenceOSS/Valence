@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { RadioStation } from "@ValenceContracts/schemas/RadioStation";
-import { withIcons } from "./withIcons";
+import { withIcons } from "@ValenceServer/radio/withIcons";
 
 const STATION: RadioStation = {
   key: "abc",

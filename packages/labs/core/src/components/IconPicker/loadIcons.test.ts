@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { iconByName } from "./iconByName";
-import { loadIcons } from "./loadIcons";
+import { iconByName } from "@ValenceLabs/core/components/IconPicker/iconByName";
+import { loadIcons } from "@ValenceLabs/core/components/IconPicker/loadIcons";
 
 describe("loadIcons", () => {
   it("puts the hand-picked groups first and every other icon after", async () => {

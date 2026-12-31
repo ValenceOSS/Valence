@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rcloneEnvironment } from "./rcloneEnvironment";
+import { rcloneEnvironment } from "@ValenceServer/buckets/rcloneEnvironment";
 import type { StoredBucket } from "@ValenceContracts/schemas/Bucket";
 
 const BUCKET: StoredBucket = {

@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { MediaSummarySchema } from "./Library";
-import { PlaylistOwnerSchema } from "./Playlist";
-import { TitleRulesSchema } from "./SmartRules";
+import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
+import { PlaylistOwnerSchema } from "@ValenceContracts/schemas/Playlist";
+import { TitleRulesSchema } from "@ValenceContracts/schemas/SmartRules";
 
 const COLLECTION_ENTRY_KINDS = ["film", "series"] as const;
 

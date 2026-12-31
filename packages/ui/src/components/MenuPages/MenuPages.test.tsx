@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { MenuPages } from "./MenuPages";
+import { MenuPages } from "@ValenceUI/MenuPages";
 
 describe("MenuPages", () => {
   it("shows the page it is on, and lets the one it leaves go out of reach", async () => {

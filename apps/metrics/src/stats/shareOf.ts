@@ -1,4 +1,4 @@
-import type { ShareRow } from "./MetricsStats";
+import type { ShareRow } from "@ValenceMetrics/stats/MetricsStats";
 
 const FEWEST_SERVERS_SHOWN = 3;
 

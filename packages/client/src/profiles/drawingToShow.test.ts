@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { drawingToShow } from "./drawingToShow";
+import { drawingToShow } from "@ValenceClient/profiles/drawingToShow";
 
 describe("drawingToShow", () => {
   it("reads a style clear, whatever colour it is drawn on, so the colour is painted behind it", () => {

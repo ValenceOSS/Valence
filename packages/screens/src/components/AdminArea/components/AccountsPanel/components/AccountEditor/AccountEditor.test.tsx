@@ -5,9 +5,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { Button } from "@ValenceUI/Button";
 import { Dialog } from "@ValenceUI/Dialog";
-import { AccountEditor } from "./AccountEditor";
+import { AccountEditor } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/AccountEditor";
 import type { Account } from "@ValenceContracts/schemas/Account";
-import type { AccountEditorPage, AccountEditorProps } from "./AccountEditor.types";
+import type {
+  AccountEditorPage,
+  AccountEditorProps,
+} from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/AccountEditor.types";
 import type { HouseholdProfilesProps } from "@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles.types";
 import type { DeviceListProps } from "@ValenceScreens/components/DeviceList/DeviceList.types";
 import type { AccountStreamLimitsProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountStreamLimits/AccountStreamLimits.types";

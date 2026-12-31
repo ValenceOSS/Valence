@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tallyWork } from "./tallyWork";
+import { tallyWork } from "@ValenceScreens/components/AdminArea/components/RunningWorkDialog/tallyWork";
 import type { Job } from "@ValenceClient/admin/fetchAdmin";
 
 const task = (id: number, state: Job["state"]): Job => ({

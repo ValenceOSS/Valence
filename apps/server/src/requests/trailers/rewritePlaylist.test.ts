@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rewritePlaylist } from "./rewritePlaylist";
+import { rewritePlaylist } from "@ValenceServer/requests/trailers/rewritePlaylist";
 
 const MASTER = `#EXTM3U
 #EXT-X-INDEPENDENT-SEGMENTS

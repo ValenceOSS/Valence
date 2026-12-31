@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { CornerPillProps } from "./CornerPill.types";
+import type { CornerPillProps } from "@ValenceTv/components/CornerPill/CornerPill.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**

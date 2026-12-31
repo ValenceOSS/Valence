@@ -16,13 +16,13 @@ import {
   user,
   viewerProfile,
 } from "#dialect/Schema";
-import { createDatabaseBookService } from "./createDatabaseBookService";
-import { openBookFile } from "./openBookFile";
-import type { AudiobookFound } from "./matching/AudiobookFound";
-import type { BookMatching } from "./BookMatching";
-import type { BookRow } from "./scanBookLibrary";
+import { createDatabaseBookService } from "@ValenceServer/books/createDatabaseBookService";
+import { openBookFile } from "@ValenceServer/books/openBookFile";
+import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
+import type { BookMatching } from "@ValenceServer/books/BookMatching";
+import type { BookRow } from "@ValenceServer/books/scanBookLibrary";
 
-vi.mock("./openBookFile", () => ({ openBookFile: vi.fn() }));
+vi.mock("@ValenceServer/books/openBookFile", () => ({ openBookFile: vi.fn() }));
 
 const STARTING_POSTGRES_MS = 60_000;
 

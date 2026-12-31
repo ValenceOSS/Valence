@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { LogSource } from "@ValenceContracts/schemas/Log";
-import type { Logger } from "./Logger";
-import { createConsoleIntake } from "./createConsoleIntake";
+import type { Logger } from "@ValenceServer/logging/Logger";
+import { createConsoleIntake } from "@ValenceServer/logging/createConsoleIntake";
 
 /**
  * A logger that keeps what it was told.

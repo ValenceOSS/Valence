@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createVersionChoices } from "./createVersionChoices";
+import { createVersionChoices } from "@ValenceServer/library/createVersionChoices";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

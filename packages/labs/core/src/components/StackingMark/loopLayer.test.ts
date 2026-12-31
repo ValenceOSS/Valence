@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import type { LayerAnimation } from "./LayerAnimation";
-import { loopLayer } from "./loopLayer";
+import type { LayerAnimation } from "@ValenceLabs/core/components/StackingMark/LayerAnimation";
+import { loopLayer } from "@ValenceLabs/core/components/StackingMark/loopLayer";
 
 const TURN = 3200;
 

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem, series } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createNfoWriter } from "./createNfoWriter";
+import { createNfoWriter } from "@ValenceServer/nfo/createNfoWriter";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

@@ -5,7 +5,7 @@ import {
   failureOfRefusal,
   failureOfSent,
   failureOfThrown,
-} from "./failureOf";
+} from "@ValenceScreens/admin/failureOf";
 
 describe("failureOfAnswer", () => {
   it("is nothing where it worked, and says something where it did not", () => {

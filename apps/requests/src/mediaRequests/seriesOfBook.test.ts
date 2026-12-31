@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seriesOfBook } from "./seriesOfBook";
+import { seriesOfBook } from "@ValenceRequests/mediaRequests/seriesOfBook";
 
 const NARRATIONS = [
   { asin: "A", narrators: ["Somebody"], runtimeMinutes: 600, series: null },

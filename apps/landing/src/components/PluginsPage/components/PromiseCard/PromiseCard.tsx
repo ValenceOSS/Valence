@@ -1,4 +1,4 @@
-import type { PromiseCardProps } from "./PromiseCard.types";
+import type { PromiseCardProps } from "@ValenceLanding/components/PluginsPage/components/PromiseCard/PromiseCard.types";
 
 /**
  * One thing that keeps a plugin safe, as a borderless column: a mark, a short name for the promise,

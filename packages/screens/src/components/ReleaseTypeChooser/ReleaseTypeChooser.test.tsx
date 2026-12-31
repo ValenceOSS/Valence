@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ReleaseTypeChooser } from "./ReleaseTypeChooser";
+import { ReleaseTypeChooser } from "@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser";
 
 describe("ReleaseTypeChooser", () => {
   it("chooses kinds of release from one field, keeping the order they are offered", async () => {

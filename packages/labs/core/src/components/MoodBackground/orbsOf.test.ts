@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { HOUSE_LIGHTS } from "./HOUSE_LIGHTS";
-import { orbsOf } from "./orbsOf";
+import { HOUSE_LIGHTS } from "@ValenceLabs/core/components/MoodBackground/HOUSE_LIGHTS";
+import { orbsOf } from "@ValenceLabs/core/components/MoodBackground/orbsOf";
 
 describe("orbsOf", () => {
   it("makes twenty-four orbs, placing the first lights where they ask", () => {

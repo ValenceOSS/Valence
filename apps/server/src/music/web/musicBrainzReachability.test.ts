@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { musicBrainzReachability } from "./musicBrainzReachability";
+import { musicBrainzReachability } from "@ValenceServer/music/web/musicBrainzReachability";
 
 describe("musicBrainzReachability", () => {
   it("knows nothing of a server until it is asked, then whether it answered, and when that changes", () => {

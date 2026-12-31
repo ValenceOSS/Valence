@@ -2,7 +2,7 @@ import { render, userEvent, waitFor } from "@testing-library/react-native";
 import { getStringAsync, hasStringAsync } from "expo-clipboard";
 import * as Haptics from "expo-haptics";
 import { AccessibilityInfo } from "react-native";
-import { APinEntry } from "./APinEntry";
+import { APinEntry } from "@ValenceMobile/components/APinEntry/APinEntry";
 
 jest.mock("expo-clipboard", () => ({
   setStringAsync: jest.fn(() => Promise.resolve(true)),

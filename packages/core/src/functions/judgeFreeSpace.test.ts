@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { judgeFreeSpace } from "./judgeFreeSpace";
+import { judgeFreeSpace } from "@ValenceCore/functions/judgeFreeSpace";
 
 describe("judgeFreeSpace", () => {
   it("says a small download on a roomy device fits", () => {

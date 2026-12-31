@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { movePhotographsOnce } from "./movePhotographsOnce";
-import type { PhotographFileSystem } from "./movePhotographsOnce";
+import { movePhotographsOnce } from "@ValenceServer/profiles/movePhotographsOnce";
+import type { PhotographFileSystem } from "@ValenceServer/profiles/movePhotographsOnce";
 
 const OLD = "/cache/images/profiles";
 const NEW = "/config/profiles";

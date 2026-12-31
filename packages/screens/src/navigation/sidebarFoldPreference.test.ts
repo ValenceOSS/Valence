@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readSidebarFolds, saveSidebarFolds } from "./sidebarFoldPreference";
+import {
+  readSidebarFolds,
+  saveSidebarFolds,
+} from "@ValenceScreens/navigation/sidebarFoldPreference";
 
 afterEach(() => {
   window.localStorage.clear();

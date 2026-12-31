@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { accumulateWatchTime, watchedBetween, MOST_PER_GAP_SECONDS } from "./accumulateWatchTime";
-import type { Beat } from "./accumulateWatchTime";
+import {
+  accumulateWatchTime,
+  watchedBetween,
+  MOST_PER_GAP_SECONDS,
+} from "@ValenceServer/progress/accumulateWatchTime";
+import type { Beat } from "@ValenceServer/progress/accumulateWatchTime";
 
 /**
  * A run of reports thirty seconds apart, playing, moving at ordinary speed.

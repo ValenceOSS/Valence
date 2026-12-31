@@ -1,5 +1,5 @@
 import { createAnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
-import { isPlaceholderChapterTitle } from "./isPlaceholderChapterTitle";
+import { isPlaceholderChapterTitle } from "@ValenceServer/books/isPlaceholderChapterTitle";
 
 const LOOKED_UP_FOR = 24 * 60 * 60 * 1000;
 

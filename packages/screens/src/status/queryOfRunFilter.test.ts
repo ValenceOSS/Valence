@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { queryOfRunFilter } from "./queryOfRunFilter";
+import { queryOfRunFilter } from "@ValenceScreens/status/queryOfRunFilter";
 
 describe("queryOfRunFilter", () => {
   it("narrows nothing where no status is chosen", () => {

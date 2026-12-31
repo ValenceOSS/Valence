@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { upsert } from "@ValenceDatabase/upsert";
 import { homePreference } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { HomePreferenceStore } from "./HomePreferenceStore";
+import type { HomePreferenceStore } from "@ValenceServer/home/HomePreferenceStore";
 
 /**
  * What each profile keeps off its home page, kept in the database.

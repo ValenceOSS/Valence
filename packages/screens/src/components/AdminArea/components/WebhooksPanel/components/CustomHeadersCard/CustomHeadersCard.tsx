@@ -10,9 +10,9 @@ import { Icon } from "@ValenceUI/Icon";
 import { PanelCard } from "@ValenceUI/PanelCard";
 import { TextField } from "@ValenceUI/TextField";
 import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
-import { isBadHeader } from "./isBadHeader";
+import { isBadHeader } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomHeadersCard/isBadHeader";
 import type { CustomWebhookHeader } from "@ValenceContracts/schemas/Webhook";
-import type { CustomHeadersCardProps } from "./CustomHeadersCard.types";
+import type { CustomHeadersCardProps } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomHeadersCard/CustomHeadersCard.types";
 import { t } from "@ValenceI18n/t";
 
 const SETTLES_MS = 700;

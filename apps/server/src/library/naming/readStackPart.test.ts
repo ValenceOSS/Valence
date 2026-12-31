@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readStackPart } from "./readStackPart";
+import { readStackPart } from "@ValenceServer/library/naming/readStackPart";
 
 describe("readStackPart", () => {
   it.each([

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { askAgainWhileMatching } from "./askAgainWhileMatching";
+import { askAgainWhileMatching } from "@ValenceClient/requests/askAgainWhileMatching";
 
 describe("askAgainWhileMatching", () => {
   it("asks again until the server says it is done", () => {

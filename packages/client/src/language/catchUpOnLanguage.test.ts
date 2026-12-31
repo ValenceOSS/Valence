@@ -4,7 +4,7 @@ import { switchLanguage } from "@ValenceI18n/switchLanguage";
 import { currentLanguage } from "@ValenceI18n/currentLanguage";
 import { aStillPlatform } from "@ValenceClient/platform/aStillPlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
-import { catchUpOnLanguage } from "./catchUpOnLanguage";
+import { catchUpOnLanguage } from "@ValenceClient/language/catchUpOnLanguage";
 
 beforeEach(() => {
   installPlatform(aStillPlatform());

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { wordsBesideTheFormat } from "./wordsBesideTheFormat";
+import { wordsBesideTheFormat } from "@ValenceCore/functions/wordsBesideTheFormat";
 
 describe("wordsBesideTheFormat", () => {
   it.each([

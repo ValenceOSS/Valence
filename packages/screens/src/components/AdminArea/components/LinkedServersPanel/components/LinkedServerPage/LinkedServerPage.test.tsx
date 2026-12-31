@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aLinkedServer } from "@ValenceClient/testing/aLinkedServer";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { LinkedServerPage } from "./LinkedServerPage";
+import { LinkedServerPage } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerPage/LinkedServerPage";
 import type { Refusal } from "@ValenceClient/admin/readRefusal";
 
 const unlinkServer = vi.fn<(id: string) => Promise<Refusal>>();

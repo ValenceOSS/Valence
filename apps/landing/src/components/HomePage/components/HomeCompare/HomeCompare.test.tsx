@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { HomeCompare } from "./HomeCompare";
+import { HomeCompare } from "@ValenceLanding/components/HomePage/components/HomeCompare/HomeCompare";
 
 describe("HomeCompare", () => {
   it("says in words what each mark means, for a screen with nothing to hover with", () => {

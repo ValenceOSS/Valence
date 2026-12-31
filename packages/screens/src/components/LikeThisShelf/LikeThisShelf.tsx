@@ -9,7 +9,7 @@ import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSe
 import { t } from "@ValenceI18n/t";
 import { useContext } from "react";
 import { AreSectionsOpen } from "@ValenceScreens/components/DialogSections/AreSectionsOpen";
-import type { LikeThisShelfProps } from "./LikeThisShelf.types";
+import type { LikeThisShelfProps } from "@ValenceScreens/components/LikeThisShelf/LikeThisShelf.types";
 
 /**
  * A row of the films and programmes most like a title, on that title's page: those in the libraries

@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { LayersMark } from "./LayersMark";
+import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
 
 describe("LayersMark", () => {
   it("is a picture named for anybody who cannot see it, where it is given a name", async () => {

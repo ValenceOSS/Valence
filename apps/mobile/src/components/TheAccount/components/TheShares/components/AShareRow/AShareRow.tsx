@@ -15,7 +15,7 @@ import { saidOpened } from "@ValenceClient/sharing/saidOpened";
 import { shareStanding } from "@ValenceClient/sharing/shareStanding";
 import { untilWhen } from "@ValenceClient/sharing/untilWhen";
 import { t } from "@ValenceI18n/t";
-import type { AShareRowProps } from "./AShareRow.types";
+import type { AShareRowProps } from "@ValenceMobile/components/TheAccount/components/TheShares/components/AShareRow/AShareRow.types";
 
 const POSTER_WIDE = 48;
 

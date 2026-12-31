@@ -4,7 +4,10 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { NoticeCardProps, NoticeTone } from "./NoticeCard.types";
+import type {
+  NoticeCardProps,
+  NoticeTone,
+} from "@ValenceScreens/components/NoticeCard/NoticeCard.types";
 import { t } from "@ValenceI18n/t";
 
 const SECOND_MS = 1000;

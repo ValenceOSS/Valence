@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inkOverPixels } from "./inkOverPixels";
+import { inkOverPixels } from "@ValenceScreens/library/inkOverPixels";
 
 const SIZE = 4;
 

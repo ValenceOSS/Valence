@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupHolding, spreadsFor } from "./spreadsFor";
+import { groupHolding, spreadsFor } from "@ValenceClient/books/spreadsFor";
 
 const none = new Set<number>();
 

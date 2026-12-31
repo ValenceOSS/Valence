@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { summariseNewMedia } from "./summariseNewMedia";
-import type { AddedItem } from "./summariseNewMedia";
+import { summariseNewMedia } from "@ValenceServer/notifications/summariseNewMedia";
+import type { AddedItem } from "@ValenceServer/notifications/summariseNewMedia";
 
 const film = (id: string, title: string): AddedItem => ({
   id,

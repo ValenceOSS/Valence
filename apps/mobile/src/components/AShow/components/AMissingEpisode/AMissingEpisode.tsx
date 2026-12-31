@@ -6,7 +6,7 @@ import { GREY_TONE } from "@ValenceMobile/pictures/GREY_TONE";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { EPISODE_STILL } from "@ValenceMobile/components/AShow/components/EPISODE_STILL";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AMissingEpisodeProps } from "./AMissingEpisode.types";
+import type { AMissingEpisodeProps } from "@ValenceMobile/components/AShow/components/AMissingEpisode/AMissingEpisode.types";
 import { describeMissingEpisode } from "@ValenceClient/library/describeMissingEpisode";
 import { nameEpisodeOnTheWay } from "@ValenceClient/requests/nameEpisodeOnTheWay";
 import { t } from "@ValenceI18n/t";

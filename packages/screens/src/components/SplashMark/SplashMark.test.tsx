@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { StackingMarkProps } from "@ValenceLabs/core/components/StackingMark/StackingMark.types";
-import { SplashMark } from "./SplashMark";
-import { splashMarkTurn } from "./splashMarkTurn";
+import { SplashMark } from "@ValenceScreens/components/SplashMark/SplashMark";
+import { splashMarkTurn } from "@ValenceScreens/components/SplashMark/splashMarkTurn";
 
 vi.mock("@ValenceLabs/core/components/StackingMark/StackingMark", () => ({
   StackingMark: ({ startedAt, isLooping, wasLooping, label }: StackingMarkProps) => (

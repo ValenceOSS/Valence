@@ -1,7 +1,7 @@
 import { sql } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { aScratchDatabase } from "./aScratchDatabase";
+import { aScratchDatabase } from "@ValenceRequests/db/mysql/aScratchDatabase";
 
 describe("aScratchDatabase", () => {
   it("applies every migration the service carries", async () => {

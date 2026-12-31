@@ -4,7 +4,7 @@ import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThis
 import { heldCookies } from "@ValenceMobile/platform/heldCookies";
 import { act, fireEvent, render, waitFor } from "@testing-library/react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { ARemotePicture } from "./ARemotePicture";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
 
 type MockImageProps = {
   source: { uri: string; headers?: Record<string, string> };

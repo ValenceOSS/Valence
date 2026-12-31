@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { onlyUsedStrings } from "./onlyUsedStrings";
+import { onlyUsedStrings } from "@ValenceI18n/onlyUsedStrings";
 
 const ENGLISH_ID = "/repo/packages/i18n/src/locales/en.json";
 

@@ -12,7 +12,7 @@ import { groupRecordingsByDay } from "@ValenceClient/live/groupRecordingsByDay";
 import { liveClockTime } from "@ValenceClient/live/liveClockTime";
 import { liveQueries } from "@ValenceClient/query/liveQueries";
 import { t } from "@ValenceI18n/t";
-import type { ACatchUpSheetProps } from "./ACatchUpSheet.types";
+import type { ACatchUpSheetProps } from "@ValenceMobile/components/TheLiveTv/components/ACatchUpSheet/ACatchUpSheet.types";
 
 const styles = StyleSheet.create({
   days: { gap: 20, paddingBottom: 8 },

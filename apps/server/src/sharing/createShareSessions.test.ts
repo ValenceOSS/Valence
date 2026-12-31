@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createShareSessions } from "./createShareSessions";
+import { createShareSessions } from "@ValenceServer/sharing/createShareSessions";
 
 describe("createShareSessions", () => {
   it("holds both claims where two links start the same session", () => {

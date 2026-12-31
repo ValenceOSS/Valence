@@ -1,7 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { DISK_PICTURE } from "@ValenceServer/library/DISK_PICTURE";
-import { artworkNameOf } from "./artworkNameOf";
+import { artworkNameOf } from "@ValenceServer/images/artworkNameOf";
 
 const NAME = /^[0-9a-f]{32}$/u;
 

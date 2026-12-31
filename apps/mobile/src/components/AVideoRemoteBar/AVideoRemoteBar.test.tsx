@@ -1,7 +1,7 @@
 import { fireEvent, render, userEvent } from "@testing-library/react-native";
 import { dismissDevice } from "@ValenceClient/video/controlledDevice";
 import { t } from "@ValenceI18n/t";
-import { AVideoRemoteBar } from "./AVideoRemoteBar";
+import { AVideoRemoteBar } from "@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar";
 import type { VideoRemote } from "@ValenceClient/video/useVideoRemote";
 import type { VideoNowWatching } from "@ValenceContracts/schemas/VideoRemote";
 

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { describe, expect, it } from "vitest";
-import { TooltipAt } from "./TooltipAt";
+import { TooltipAt } from "@ValenceLabs/core/components/TooltipAt/TooltipAt";
 
 describe("TooltipAt", () => {
   it("shows at a point within a box", () => {

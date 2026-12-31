@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderEmail } from "./renderEmail";
+import { renderEmail } from "@ValenceServer/email/renderEmail";
 
 const CONTENT = {
   subject: "Your account on Home",

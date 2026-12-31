@@ -3,23 +3,23 @@ import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { basename, join, relative, sep } from "node:path";
 import { contentsOfBook } from "@ValenceCore/books/contentsOfBook";
 import { AudiobookMatchStateSchema } from "@ValenceContracts/schemas/AudiobookMatch";
-import { asinOfPath } from "./matching/asinOfPath";
-import { fieldsIn } from "./matching/fieldsIn";
-import { matchSourceOf } from "./matching/matchSourceOf";
+import { asinOfPath } from "@ValenceServer/books/matching/asinOfPath";
+import { fieldsIn } from "@ValenceServer/books/matching/fieldsIn";
+import { matchSourceOf } from "@ValenceServer/books/matching/matchSourceOf";
 import { chaptersAcross } from "@ValenceServer/chapters/chaptersAcross";
 import { chooseBookChapters } from "@ValenceServer/chapters/chooseBookChapters";
 import { KeptEditsSchema } from "@ValenceServer/chapters/KeptEditsSchema";
 import { KeptFoundSchema } from "@ValenceServer/chapters/KeptFoundSchema";
 import type { AudiobookField, AudiobookMatchState } from "@ValenceContracts/schemas/AudiobookMatch";
-import type { AudiobookFound } from "./matching/AudiobookFound";
-import type { MatchedChapter } from "./matching/MatchedChapter";
-import type { BookMatchSubject } from "./matching/BookMatchSubject";
+import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
+import type { MatchedChapter } from "@ValenceServer/books/matching/MatchedChapter";
+import type { BookMatchSubject } from "@ValenceServer/books/matching/BookMatchSubject";
 import type { BookTextLine } from "@ValenceContracts/schemas/BookText";
-import { KeptBookTextSchema } from "./KeptBookText";
-import type { KeptBookText } from "./KeptBookText";
-import { readBookText } from "./readBookText";
-import { linesOf } from "./linesOf";
-import type { BookTextPart } from "./BookTextPart";
+import { KeptBookTextSchema } from "@ValenceServer/books/KeptBookText";
+import type { KeptBookText } from "@ValenceServer/books/KeptBookText";
+import { readBookText } from "@ValenceServer/books/readBookText";
+import { linesOf } from "@ValenceServer/books/linesOf";
+import type { BookTextPart } from "@ValenceServer/books/BookTextPart";
 import {
   and,
   asc,
@@ -59,13 +59,13 @@ import {
   ReadingDirectionSchema,
   isAudiobookFormat,
 } from "@ValenceContracts/schemas/Book";
-import { createBookPageCache } from "./createBookPageCache";
-import { drawBookCover } from "./drawBookCover";
-import { isSameBook } from "./isSameBook";
-import { readFolderArt } from "./readFolderArt";
-import { openBookFile } from "./openBookFile";
+import { createBookPageCache } from "@ValenceServer/books/createBookPageCache";
+import { drawBookCover } from "@ValenceServer/books/drawBookCover";
+import { isSameBook } from "@ValenceServer/books/isSameBook";
+import { readFolderArt } from "@ValenceServer/books/readFolderArt";
+import { openBookFile } from "@ValenceServer/books/openBookFile";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { ChapterShelf, ComicChapters } from "./createChapterNamer";
+import type { ChapterShelf, ComicChapters } from "@ValenceServer/books/createChapterNamer";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type {
   Book,
@@ -82,10 +82,10 @@ import type {
   SaveListeningProgress,
   SaveReadingProgress,
 } from "@ValenceContracts/schemas/Book";
-import type { BookPageBytes } from "./BookFile";
-import type { BookMatching } from "./BookMatching";
+import type { BookPageBytes } from "@ValenceServer/books/BookFile";
+import type { BookMatching } from "@ValenceServer/books/BookMatching";
 import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
-import type { BookStore } from "./scanBookLibrary";
+import type { BookStore } from "@ValenceServer/books/scanBookLibrary";
 import { booksVisibleToViewer } from "@ValenceServer/visibility/booksVisibleToViewer";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 import { booksAnsweringSearch } from "@ValenceServer/books/booksAnsweringSearch";

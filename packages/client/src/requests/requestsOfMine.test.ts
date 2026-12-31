@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { requestsOfMine } from "./requestsOfMine";
+import { requestsOfMine } from "@ValenceClient/requests/requestsOfMine";
 
 const ME = { accountId: "someone", profileId: "b1a7e1c0-0000-4000-8000-000000000001" };
 const SISTER = "b1a7e1c0-0000-4000-8000-000000000002";

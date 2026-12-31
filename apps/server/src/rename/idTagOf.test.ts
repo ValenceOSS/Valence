@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { idTagOf } from "./idTagOf";
+import { idTagOf } from "@ValenceServer/rename/idTagOf";
 
 describe("idTagOf", () => {
   it("finds the catalogue number a folder carries, in either way media servers write it", () => {

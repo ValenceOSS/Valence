@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchSetupStatus } from "./fetchSetupStatus";
+import { fetchSetupStatus } from "@ValenceClient/setup/fetchSetupStatus";
 
 const fetchMock = vi.fn();
 

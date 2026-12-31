@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { catalogueIdOfRequest } from "./catalogueIdOfRequest";
+import { catalogueIdOfRequest } from "@ValenceClient/requests/catalogueIdOfRequest";
 
 describe("catalogueIdOfRequest", () => {
   it("opens a book by its Open Library number", () => {

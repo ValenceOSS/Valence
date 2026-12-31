@@ -1,4 +1,4 @@
-import type { ViewingTally } from "./ViewingTally";
+import type { ViewingTally } from "@ValenceServer/history/ViewingTally";
 
 /**
  * Adds viewings up into one tally for each profile and title, which is what is kept of them once

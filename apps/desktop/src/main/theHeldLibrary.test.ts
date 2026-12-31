@@ -3,9 +3,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { HeldFile, WhatToKeep } from "@ValenceContracts/schemas/HeldFile";
-import { theHeldLibrary } from "./theHeldLibrary";
+import { theHeldLibrary } from "@ValenceDesktop/main/theHeldLibrary";
 import { thePosterKept } from "@ValenceDesktop/main/theHeldFolder";
-import type { HeldIndex } from "./theHeldIndex";
+import type { HeldIndex } from "@ValenceDesktop/main/theHeldIndex";
 
 const WHERE = "https://valence.test";
 

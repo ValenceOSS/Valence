@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clientAddressOf } from "./clientAddressOf";
+import { clientAddressOf } from "@ValenceRequests/arrImport/clientAddressOf";
 
 describe("clientAddressOf", () => {
   it("reaches a client at its host, port and URL base", () => {

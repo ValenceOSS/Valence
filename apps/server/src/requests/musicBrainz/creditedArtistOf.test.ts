@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { creditedArtistOf } from "./creditedArtistOf";
+import { creditedArtistOf } from "@ValenceServer/requests/musicBrainz/creditedArtistOf";
 
 describe("creditedArtistOf", () => {
   it("joins each artist credited with the words between them", () => {

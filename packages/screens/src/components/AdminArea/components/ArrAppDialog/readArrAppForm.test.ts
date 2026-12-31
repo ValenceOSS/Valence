@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { ARR_APP_NAMES } from "@ValenceScreens/components/AdminArea/ARR_APP_NAMES";
-import { arrAppFormFor, choosingArrKind } from "./readArrAppForm";
+import {
+  arrAppFormFor,
+  choosingArrKind,
+} from "@ValenceScreens/components/AdminArea/components/ArrAppDialog/readArrAppForm";
 
 const APP = {
   id: "3f0e8a52-7b1c-4d2e-9f3a-5b6c7d8e9f01",

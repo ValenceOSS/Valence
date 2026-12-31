@@ -1,7 +1,7 @@
 import type { HomeScreenProps } from "@ValenceLabs/screens/media/HomeScreen.types";
-import { FILMS } from "./FILMS";
-import { filmOf } from "./filmOf";
-import { PROFILE } from "./PROFILE";
+import { FILMS } from "@ValenceLabsSite/pages/media/FILMS";
+import { filmOf } from "@ValenceLabsSite/pages/media/filmOf";
+import { PROFILE } from "@ValenceLabsSite/pages/media/PROFILE";
 
 const HOME = {
   featured: [filmOf("dune-part-two"), filmOf("interstellar"), filmOf("blade-runner-2049")],

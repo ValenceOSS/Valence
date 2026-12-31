@@ -2,7 +2,7 @@ import { theSheetsAsked } from "@ValenceMobile/platform/theSheetsAsked";
 import { Alert } from "react-native";
 import { addToPlaylist, createPlaylist } from "@ValenceClient/music/fetchPlaylists";
 import { aPlaylist } from "@ValenceMobile/testing/aPlaylist";
-import { askWhichPlaylist } from "./askWhichPlaylist";
+import { askWhichPlaylist } from "@ValenceMobile/music/askWhichPlaylist";
 
 jest.mock("@ValenceClient/music/fetchPlaylists");
 

@@ -5,7 +5,7 @@ import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
-import type { SeriesDialogProps } from "./SeriesDialog.types";
+import type { SeriesDialogProps } from "@ValenceScreens/components/SeriesDialog/SeriesDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { separateDestructive } from "./separateDestructive";
+import { separateDestructive } from "@ValenceUI/separateDestructive";
 
 const item = (id: string, isDestructive = false) => ({
   id,

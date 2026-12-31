@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { gatheredScheduler } from "./gatheredScheduler";
+import { gatheredScheduler } from "@ValenceClient/query/gatheredScheduler";
 
 beforeEach(() => {
   vi.useFakeTimers();

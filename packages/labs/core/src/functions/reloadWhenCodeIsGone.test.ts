@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { reloadWhenCodeIsGone } from "./reloadWhenCodeIsGone";
+import { reloadWhenCodeIsGone } from "@ValenceLabs/core/functions/reloadWhenCodeIsGone";
 
 const aWindow = () => {
   const events = new EventTarget();

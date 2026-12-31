@@ -1,7 +1,7 @@
 import { Linking, StyleSheet, View } from "react-native";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import type { APersonFactsProps } from "./APersonFacts.types";
+import type { APersonFactsProps } from "@ValenceMobile/components/APerson/components/APersonFacts/APersonFacts.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

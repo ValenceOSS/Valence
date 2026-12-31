@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { openLockSession } from "./openLockSession";
+import { openLockSession } from "@ValenceServer/db/postgres/openLockSession";
 
 /**
  * A pool of one connection that answers each lock query as Postgres would, holding what it is told.

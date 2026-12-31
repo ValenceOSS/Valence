@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeStreamLimit } from "./describeStreamLimit";
+import { describeStreamLimit } from "@ValenceClient/admin/describeStreamLimit";
 
 describe("describeStreamLimit", () => {
   it("says how many streams are running out of how many, and the bitrate held to", () => {

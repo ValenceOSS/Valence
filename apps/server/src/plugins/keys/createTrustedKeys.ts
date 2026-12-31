@@ -1,8 +1,8 @@
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { TrustedKey } from "@ValenceContracts/schemas/Plugin";
-import { publicKeyPemOf } from "./publicKeyPemOf";
-import { readTrustedKeysVariable } from "./readTrustedKeysVariable";
+import { publicKeyPemOf } from "@ValenceServer/plugins/keys/publicKeyPemOf";
+import { readTrustedKeysVariable } from "@ValenceServer/plugins/keys/readTrustedKeysVariable";
 
 type Keys = Readonly<Record<string, string>>;
 

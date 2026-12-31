@@ -5,11 +5,11 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { PhotoMoment } from "@ValenceLabs/core/components/PhotoMoment/PhotoMoment";
 import { TickRail } from "@ValenceLabs/core/components/TickRail/TickRail";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { PhotoGridProps } from "./PhotoGrid.types";
-import { columnsFor } from "./columnsFor";
-import { monthsOf } from "./monthsOf";
-import { rangeOf } from "./rangeOf";
-import "./photo-grid.css";
+import type { PhotoGridProps } from "@ValenceLabs/core/components/PhotoGrid/PhotoGrid.types";
+import { columnsFor } from "@ValenceLabs/core/components/PhotoGrid/columnsFor";
+import { monthsOf } from "@ValenceLabs/core/components/PhotoGrid/monthsOf";
+import { rangeOf } from "@ValenceLabs/core/components/PhotoGrid/rangeOf";
+import "@ValenceLabs/core/components/PhotoGrid/photo-grid.css";
 
 const EMPTY: ReadonlySet<string> = new Set();
 const GUESS = 460;

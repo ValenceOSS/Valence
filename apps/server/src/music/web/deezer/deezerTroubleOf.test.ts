@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deezerTroubleOf } from "./deezerTroubleOf";
+import { deezerTroubleOf } from "@ValenceServer/music/web/deezer/deezerTroubleOf";
 
 describe("deezerTroubleOf", () => {
   it("says Deezer is over its quota, or busy, where it answers so", () => {

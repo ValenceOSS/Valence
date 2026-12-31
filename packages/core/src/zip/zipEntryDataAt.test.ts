@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { aStoredZip } from "@ValenceCore/testing/aStoredZip";
 import { readZipDirectory } from "@ValenceCore/zip/readZipDirectory";
-import { zipEntryDataAt } from "./zipEntryDataAt";
+import { zipEntryDataAt } from "@ValenceCore/zip/zipEntryDataAt";
 
 describe("zipEntryDataAt", () => {
   it("finds where an entry starts, past its local header and name", async () => {

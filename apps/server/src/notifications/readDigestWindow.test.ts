@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readDigestWindow } from "./readDigestWindow";
+import { readDigestWindow } from "@ValenceServer/notifications/readDigestWindow";
 
 const now = new Date("2026-08-15T20:00:00.000Z");
 

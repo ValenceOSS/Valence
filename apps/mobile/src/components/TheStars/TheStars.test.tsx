@@ -4,7 +4,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { t } from "@ValenceI18n/t";
-import { TheStars } from "./TheStars";
+import { TheStars } from "@ValenceMobile/components/TheStars/TheStars";
 
 jest.mock("@ValenceClient/library/fetchRatings", () => ({
   ...jest.requireActual<object>("@ValenceClient/library/fetchRatings"),

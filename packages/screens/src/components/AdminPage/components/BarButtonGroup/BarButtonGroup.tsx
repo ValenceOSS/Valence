@@ -1,5 +1,5 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { BarButtonGroupProps } from "./BarButtonGroup.types";
+import type { BarButtonGroupProps } from "@ValenceScreens/components/AdminPage/components/BarButtonGroup/BarButtonGroup.types";
 
 const SEGMENT = [
   "[&_li]:flex [&_li]:rounded-[4px] [&_li]:bg-wash [&_li]:[--surface-hover:var(--color-wash-hover)]",

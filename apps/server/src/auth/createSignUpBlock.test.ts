@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { describe, expect, it } from "vitest";
-import { createSignUpBlock } from "./createSignUpBlock";
+import { createSignUpBlock } from "@ValenceServer/auth/createSignUpBlock";
 
 const anApp = () => {
   const app = new Hono();

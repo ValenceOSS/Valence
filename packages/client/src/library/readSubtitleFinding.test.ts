@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readSubtitleFinding } from "./readSubtitleFinding";
+import { readSubtitleFinding } from "@ValenceClient/library/readSubtitleFinding";
 
 afterEach(() => {
   vi.unstubAllGlobals();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { plainly } from "./plainly";
+import { plainly } from "@ValenceServer/text/plainly";
 
 describe("plainly", () => {
   it("drops case, punctuation and what is in brackets", () => {

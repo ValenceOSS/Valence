@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { aCatalogueEntry } from "@ValenceClient/testing/aCatalogueEntry";
-import { CatalogueGrid } from "./CatalogueGrid";
+import { CatalogueGrid } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/components/CatalogueGrid/CatalogueGrid";
 import type * as Grid from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid";
 
 const askedFor: number[] = [];

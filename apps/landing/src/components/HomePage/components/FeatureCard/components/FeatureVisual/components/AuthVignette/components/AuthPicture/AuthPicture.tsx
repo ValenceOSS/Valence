@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { TwoFactorChallenge } from "@ValenceScreens/components/TwoFactorChallenge/TwoFactorChallenge";
 import { ShowcaseScope } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope";
 import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
-import type { AuthPictureProps } from "./AuthPicture.types";
+import type { AuthPictureProps } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/AuthVignette/components/AuthPicture/AuthPicture.types";
 
 /**
  * Types into a field the way a person does, so the component holding it hears the change.

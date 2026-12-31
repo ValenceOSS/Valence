@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readLookedUpPicture } from "./readLookedUpPicture";
+import { readLookedUpPicture } from "@ValenceClient/music/readLookedUpPicture";
 
 afterEach(() => {
   vi.unstubAllGlobals();

@@ -1,5 +1,5 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
-import type { EmptyStateProps } from "./EmptyState.types";
+import type { EmptyStateProps } from "@ValenceLabs/core/components/EmptyState/EmptyState.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 
 /** Says why a place is empty and what would fill it, in the one shape every empty screen uses. */

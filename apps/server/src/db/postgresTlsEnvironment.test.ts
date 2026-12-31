@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { postgresTlsEnvironment } from "./postgresTlsEnvironment";
+import { postgresTlsEnvironment } from "@ValenceServer/db/postgresTlsEnvironment";
 
 describe("postgresTlsEnvironment", () => {
   it("leaves the tools to the address where TLS is off", () => {

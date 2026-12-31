@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { PasskeyAsk } from "./theNativeModule";
+import type { PasskeyAsk } from "@ValenceDesktop/main/theNativeModule";
 
 const { askForAPasskey, isBuilt } = vi.hoisted(() => ({
   askForAPasskey: vi.fn<(window: Buffer, ask: PasskeyAsk) => Promise<object>>(),
@@ -10,7 +10,7 @@ vi.mock("@ValenceDesktop/main/theNativeModule", () => ({
   theNativeModule: () => (isBuilt.now ? { askForAPasskey } : {}),
 }));
 
-const { askWindowsForAPasskey } = await import("./askWindowsForAPasskey");
+const { askWindowsForAPasskey } = await import("@ValenceDesktop/main/askWindowsForAPasskey");
 
 const WINDOW = Buffer.alloc(8);
 

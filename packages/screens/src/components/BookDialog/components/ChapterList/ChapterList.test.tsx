@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ChapterList } from "./ChapterList";
+import { ChapterList } from "@ValenceScreens/components/BookDialog/components/ChapterList/ChapterList";
 import type { BookChapter } from "@ValenceContracts/schemas/Book";
 
 const chapter = (

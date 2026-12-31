@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { includesTitle } from "./includesTitle";
+import { includesTitle } from "@ValenceServer/books/about/includesTitle";
 
 describe("includesTitle", () => {
   it("knows a book and a collection holding it, but not one whose title only shares a word", () => {

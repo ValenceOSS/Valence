@@ -4,7 +4,7 @@ import {
   finishOnboarding,
   saveHousehold,
   uploadHouseholdPhoto,
-} from "./fetchHousehold";
+} from "@ValenceClient/household/fetchHousehold";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const A_HOUSEHOLD = {

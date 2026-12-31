@@ -10,7 +10,7 @@ import { useHasLinkedServers } from "@ValenceClient/linking/useHasLinkedServers"
 import { STILL_WATCHING_OFF } from "@ValenceContracts/schemas/StillWatching";
 import type { ProfileChange } from "@ValenceClient/profiles/ProfileChange";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { WhileWatchingRows } from "./WhileWatchingRows";
+import { WhileWatchingRows } from "@ValenceScreens/components/AccountArea/components/WhileWatchingRows/WhileWatchingRows";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 

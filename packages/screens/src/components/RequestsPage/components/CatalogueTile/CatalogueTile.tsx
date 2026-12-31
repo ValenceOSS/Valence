@@ -9,7 +9,7 @@ import { STATUS_BADGE_TONES } from "@ValenceScreens/requests/STATUS_BADGE_TONES"
 import { useStandingOrigin } from "@ValenceScreens/linking/useStandingOrigin";
 import { IN_LIBRARY_BADGE } from "@ValenceScreens/library/IN_LIBRARY_BADGE";
 import { t } from "@ValenceI18n/t";
-import type { CatalogueTileProps } from "./CatalogueTile.types";
+import type { CatalogueTileProps } from "@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile.types";
 
 /**
  * A film or series from the catalogue as a poster to ask for: where it stands, ticked where it is

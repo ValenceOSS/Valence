@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { theJellyfinAnswers } from "./theJellyfinAnswers";
-import { aFakeJellyfin } from "./testing/aFakeJellyfin";
-import { aFakeStore } from "./testing/aFakeStore";
+import { theJellyfinAnswers } from "@ValenceClient/jellyfin/theJellyfinAnswers";
+import { aFakeJellyfin } from "@ValenceClient/jellyfin/testing/aFakeJellyfin";
+import { aFakeStore } from "@ValenceClient/jellyfin/testing/aFakeStore";
 
 describe("theJellyfinAnswers", () => {
   it("signs in to Jellyfin as this device, once, from the device’s own store", async () => {

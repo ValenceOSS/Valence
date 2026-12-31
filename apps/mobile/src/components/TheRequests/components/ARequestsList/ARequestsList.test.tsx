@@ -5,7 +5,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { fetchMediaRequests } from "@ValenceClient/requests/fetchMediaRequests";
 import { fetchEveryone } from "@ValenceClient/profiles/fetchEveryone";
-import { ARequestsList } from "./ARequestsList";
+import { ARequestsList } from "@ValenceMobile/components/TheRequests/components/ARequestsList/ARequestsList";
 
 jest.mock("@ValenceClient/requests/fetchMediaRequests");
 

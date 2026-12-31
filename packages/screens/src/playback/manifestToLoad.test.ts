@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { manifestToLoad } from "./manifestToLoad";
-import { writePlaybackPreferences } from "./playbackPreferences";
+import { manifestToLoad } from "@ValenceScreens/playback/manifestToLoad";
+import { writePlaybackPreferences } from "@ValenceScreens/playback/playbackPreferences";
 
 const DELIVERY = {
   manifestUrl: "/api/playback/session/a/index.m3u8",

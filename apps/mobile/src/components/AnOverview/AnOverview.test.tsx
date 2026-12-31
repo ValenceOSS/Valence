@@ -1,5 +1,5 @@
 import { fireEvent, render, userEvent } from "@testing-library/react-native";
-import { AnOverview } from "./AnOverview";
+import { AnOverview } from "@ValenceMobile/components/AnOverview/AnOverview";
 
 const PASSAGE = "A scheming raccoon fools a mismatched family of forest creatures.";
 

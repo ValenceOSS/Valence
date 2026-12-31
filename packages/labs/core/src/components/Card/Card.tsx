@@ -1,8 +1,8 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { useId } from "react";
-import type { CardProps } from "./Card.types";
+import type { CardProps } from "@ValenceLabs/core/components/Card/Card.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { cardStyles } from "./cardStyles";
+import { cardStyles } from "@ValenceLabs/core/components/Card/cardStyles";
 
 /** The surface things sit on, in one of five finishes, with an optional heading and actions held above its content. */
 const Card = ({

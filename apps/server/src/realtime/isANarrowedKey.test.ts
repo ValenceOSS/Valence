@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { isANarrowedKey } from "./isANarrowedKey";
+import { isANarrowedKey } from "@ValenceServer/realtime/isANarrowedKey";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
 
 const MEDIA_ONLY: ReadonlySet<Permission> = new Set<Permission>(["streaming.view"]);

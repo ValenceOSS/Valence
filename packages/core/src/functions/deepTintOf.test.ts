@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { channelsOf } from "./channelsOf";
-import { deepTintOf } from "./deepTintOf";
+import { channelsOf } from "@ValenceCore/functions/channelsOf";
+import { deepTintOf } from "@ValenceCore/functions/deepTintOf";
 
 /**
  * The lightness of a colour written as `rgb(…)`, from 0 to 1.

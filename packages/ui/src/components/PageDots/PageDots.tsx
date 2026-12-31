@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { Button } from "@ValenceUI/Button";
 import { Tooltip } from "@ValenceUI/Tooltip";
 import { cn } from "@ValenceUI/cn";
-import type { PageDotsProps } from "./PageDots.types";
+import type { PageDotsProps } from "@ValenceUI/PageDots.types";
 import { t } from "@ValenceI18n/t";
 
 const TONES = {

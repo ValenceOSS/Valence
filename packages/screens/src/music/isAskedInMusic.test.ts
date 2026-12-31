@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAskedInMusic } from "./isAskedInMusic";
+import { isAskedInMusic } from "@ValenceScreens/music/isAskedInMusic";
 
 describe("isAskedInMusic", () => {
   it("opens an artist or album as a page of the music section", () => {

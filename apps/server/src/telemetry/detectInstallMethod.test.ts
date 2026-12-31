@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectInstallMethod } from "./detectInstallMethod";
+import { detectInstallMethod } from "@ValenceServer/telemetry/detectInstallMethod";
 
 /**
  * A filesystem holding only the files named, each with what it says.

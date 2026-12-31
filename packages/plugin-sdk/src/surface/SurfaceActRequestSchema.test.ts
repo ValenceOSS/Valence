@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SurfaceActRequestSchema } from "./SurfaceActRequestSchema";
+import { SurfaceActRequestSchema } from "@ValenceSDK/surface/SurfaceActRequestSchema";
 
 describe("SurfaceActRequestSchema", () => {
   it("refuses more than sixty fields, and a field name that is not a simple name", () => {

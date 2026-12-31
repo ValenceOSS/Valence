@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { SettingListProps } from "./SettingList.types";
+import type { SettingListProps } from "@ValenceUI/SettingList.types";
 
 /**
  * Stacks settings with a hairline between them and nothing around them, so a panel of settings

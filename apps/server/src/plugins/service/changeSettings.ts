@@ -3,7 +3,7 @@ import { toMessage } from "@ValenceI18n/toMessage";
 import { sealSecret } from "@ValenceServer/plugins/sealSecret";
 import type { PluginManifest } from "@ValenceSDK/manifest/PluginManifestSchema";
 import type { PluginSettingValues } from "@ValenceServer/plugins/store/PluginStore";
-import { problemWith } from "./problemWith";
+import { problemWith } from "@ValenceServer/plugins/service/problemWith";
 
 /**
  * Applies an administrator's changes to a plugin's settings: each checked against the kind the

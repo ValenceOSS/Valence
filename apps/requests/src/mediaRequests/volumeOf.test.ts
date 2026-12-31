@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { volumeOf } from "./volumeOf";
+import { volumeOf } from "@ValenceRequests/mediaRequests/volumeOf";
 
 describe("volumeOf", () => {
   it("reads the series and the volume a title names", () => {

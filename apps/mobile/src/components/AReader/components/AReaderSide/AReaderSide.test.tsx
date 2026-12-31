@@ -1,6 +1,6 @@
 import { render, screen, userEvent } from "@testing-library/react-native";
-import { AReaderSide } from "./AReaderSide";
-import type { AReaderSideProps } from "./AReaderSide.types";
+import { AReaderSide } from "@ValenceMobile/components/AReader/components/AReaderSide/AReaderSide";
+import type { AReaderSideProps } from "@ValenceMobile/components/AReader/components/AReaderSide/AReaderSide.types";
 
 const aSide = (overrides: Partial<AReaderSideProps> = {}) => (
   <AReaderSide

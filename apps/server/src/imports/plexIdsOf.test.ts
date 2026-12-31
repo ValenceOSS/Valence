@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { plexIdsOf } from "./plexIdsOf";
+import { plexIdsOf } from "@ValenceServer/imports/plexIdsOf";
 
 describe("plexIdsOf", () => {
   it("reads the new agents’ Guid list", () => {

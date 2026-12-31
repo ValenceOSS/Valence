@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { toMessage } from "./toMessage";
-import { verbatimMessage } from "./verbatimMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 
 describe("toMessage", () => {
   it("holds the key, the English and the values", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fetchReleaseLink } from "./fetchReleaseLink";
+import { fetchReleaseLink } from "@ValenceRequests/indexers/fetchReleaseLink";
 
 const MAGNET = "magnet:?xt=urn:btih:8ecdddd1a683e58b23568a3664adb620a579b2d3&dn=Some.Film.2010";
 

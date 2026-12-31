@@ -1,5 +1,5 @@
 import { segmentsLitAt } from "@ValenceCore/functions/segmentsLitAt";
-import { glowOverATurn } from "./glowOverATurn";
+import { glowOverATurn } from "@ValenceMobile/components/ASpinner/components/ARing/glowOverATurn";
 
 const COUNT = 8;
 

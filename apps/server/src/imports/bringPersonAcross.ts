@@ -5,8 +5,8 @@ import { t } from "@ValenceI18n/t";
 import { toMessage } from "@ValenceI18n/toMessage";
 import { user as userTable } from "#dialect/Schema";
 import { deriveUsername } from "@ValenceServer/auth/deriveUsername";
-import type { ImportServices } from "./ImportServices";
-import type { SourceReader, SourceUser } from "./SourceReader";
+import type { ImportServices } from "@ValenceServer/imports/ImportServices";
+import type { SourceReader, SourceUser } from "@ValenceServer/imports/SourceReader";
 
 type BroughtAcross = {
   userId: string;

@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { MusicCover } from "@ValenceTv/components/MusicCover/MusicCover";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { MusicShortcutProps } from "./MusicShortcut.types";
+import type { MusicShortcutProps } from "@ValenceTv/components/MusicShortcut/MusicShortcut.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const HEIGHT = 96;

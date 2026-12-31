@@ -11,7 +11,7 @@ import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
 import { chooseExtra } from "@ValenceClient/admin/chooseExtra";
 import { EXTRA_KIND_LABELS, EXTRA_KINDS } from "@ValenceContracts/schemas/Library";
-import type { ExtraChoiceDialogProps } from "./ExtraChoiceDialog.types";
+import type { ExtraChoiceDialogProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/ExtraChoiceDialog/ExtraChoiceDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const NOT_AN_EXTRA = "none";

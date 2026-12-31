@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { libraryDisks } from "./libraryDisks";
-import type { DiskUse } from "./libraryDisks";
+import { libraryDisks } from "@ValenceScreens/components/AdminArea/libraryDisks";
+import type { DiskUse } from "@ValenceScreens/components/AdminArea/libraryDisks";
 
 const disk = (mountPoint: string, totalBytes: number, availableBytes: number): DiskUse => ({
   mountPoint,

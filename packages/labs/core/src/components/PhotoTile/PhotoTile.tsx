@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { CheckboxMark } from "@ValenceLabs/core/components/CheckboxMark/CheckboxMark";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { PhotoTileProps } from "./PhotoTile.types";
-import { photoTileCheckStyles } from "./photoTileCheckStyles";
-import { photoTileCoverStyles } from "./photoTileCoverStyles";
-import { photoTileStyles } from "./photoTileStyles";
+import type { PhotoTileProps } from "@ValenceLabs/core/components/PhotoTile/PhotoTile.types";
+import { photoTileCheckStyles } from "@ValenceLabs/core/components/PhotoTile/photoTileCheckStyles";
+import { photoTileCoverStyles } from "@ValenceLabs/core/components/PhotoTile/photoTileCoverStyles";
+import { photoTileStyles } from "@ValenceLabs/core/components/PhotoTile/photoTileStyles";
 
 const HOLD_MS = 450;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanString } from "./cleanString";
+import { cleanString } from "@ValenceServer/library/naming/cleanString";
 
 const CLEANED: [string, string][] = [
   ["Super movie 480p.mp4", "Super movie"],

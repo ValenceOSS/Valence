@@ -1,7 +1,7 @@
 import { newestTitles } from "@ValenceServer/subtitles/newestTitles";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { FetchedSubtitleStore } from "./createFetchedSubtitleStore";
-import type { SubtitleFinder } from "./SubtitleFinder";
+import type { FetchedSubtitleStore } from "@ValenceServer/subtitles/finding/createFetchedSubtitleStore";
+import type { SubtitleFinder } from "@ValenceServer/subtitles/finding/SubtitleFinder";
 
 const MOST_A_ROUND = 40;
 

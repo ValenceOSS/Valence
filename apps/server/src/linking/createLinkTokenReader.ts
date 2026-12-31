@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { decodeJwt, importJWK, jwtVerify } from "jose";
-import { LINK_TOKEN_SECONDS } from "./LINK_TOKEN_SECONDS";
-import { boundRouteOf } from "./boundRouteOf";
+import { LINK_TOKEN_SECONDS } from "@ValenceServer/linking/LINK_TOKEN_SECONDS";
+import { boundRouteOf } from "@ValenceServer/linking/boundRouteOf";
 import type { PublicServerKey } from "@ValenceContracts/schemas/LinkedServer";
-import type { LinkTokenSigner } from "./LinkTokenPerson";
+import type { LinkTokenSigner } from "@ValenceServer/linking/LinkTokenPerson";
 
 const CLOCK_SKEW_SECONDS = 30;
 

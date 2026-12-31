@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { findArtistBio } from "./findArtistBio";
+import { findArtistBio } from "@ValenceServer/music/web/findArtistBio";
 
 const LINKED = {
   "musicbrainz.org/ws/2/artist/mb-1": {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { radarrMovieOf } from "./radarrMovieOf";
-import { aSeerrRequest } from "./testing/aSeerrRequest";
+import { radarrMovieOf } from "@ValenceServer/arrEmulation/radarrMovieOf";
+import { aSeerrRequest } from "@ValenceServer/arrEmulation/testing/aSeerrRequest";
 
 const ARRIVAL = { title: "Arrival", year: 2016, overview: null, posterUrl: null };
 

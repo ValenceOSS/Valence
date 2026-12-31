@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { NAME_MAX } from "@ValenceContracts/schemas/ViewerProfile";
-import { whatIsWrongWithTheName } from "./whatIsWrongWithTheName";
+import { whatIsWrongWithTheName } from "@ValenceScreens/components/HouseholdOnboarding/whatIsWrongWithTheName";
 
 describe("what somebody may be called", () => {
   it("treats a name of only spaces as none at all", () => {

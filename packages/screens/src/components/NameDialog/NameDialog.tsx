@@ -7,7 +7,7 @@ import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Form } from "@ValenceLabs/core/components/Form/Form";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
-import type { NameDialogProps } from "./NameDialog.types";
+import type { NameDialogProps } from "@ValenceScreens/components/NameDialog/NameDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

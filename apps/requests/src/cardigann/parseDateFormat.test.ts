@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseDateFormat } from "./parseDateFormat";
+import { parseDateFormat } from "@ValenceRequests/cardigann/parseDateFormat";
 
 describe("parseDateFormat", () => {
   it.each([

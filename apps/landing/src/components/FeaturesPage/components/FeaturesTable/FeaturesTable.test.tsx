@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { FEATURE_GROUPS } from "@ValenceLanding/content/features/FEATURE_GROUPS";
-import { FeaturesTable } from "./FeaturesTable";
+import { FeaturesTable } from "@ValenceLanding/components/FeaturesPage/components/FeaturesTable/FeaturesTable";
 
 describe("FeaturesTable", () => {
   it("opens only the first area to begin with and toggles an area when its heading is pressed", () => {

@@ -5,7 +5,7 @@ import { nameTheWeekday } from "@ValenceClient/calendar/nameTheWeekday";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { calendarDayArrival } from "@ValenceScreens/calendar/calendarDayArrival";
-import type { CalendarDayGridProps } from "./CalendarDayGrid.types";
+import type { CalendarDayGridProps } from "@ValenceScreens/components/DayPickerPanel/components/CalendarDayGrid/CalendarDayGrid.types";
 
 const DOTS_A_DAY = 3;
 

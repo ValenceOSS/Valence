@@ -4,7 +4,7 @@ import { Check, ChevronDown } from "@keyline-icons/react-native";
 import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import type { ASelectBlockProps } from "./ASelectBlock.types";
+import type { ASelectBlockProps } from "@ValenceMobile/components/APluginSurface/components/ASelectBlock/ASelectBlock.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

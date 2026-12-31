@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Animated, PanResponder, Pressable, View } from "react-native";
 import type { GestureResponderEvent } from "react-native";
-import { ALeaf } from "./components/ALeaf/ALeaf";
-import type { ASpreadProps } from "./ASpread.types";
+import { ALeaf } from "@ValenceMobile/components/APageTurner/components/ASpread/components/ALeaf/ALeaf";
+import type { ASpreadProps } from "@ValenceMobile/components/APageTurner/components/ASpread/ASpread.types";
 
 const MOST_ZOOM = 4;
 

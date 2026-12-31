@@ -10,7 +10,7 @@ import {
   IconBrandYoutubeFilled,
 } from "@tabler/icons-react";
 import { cn } from "@ValenceUI/cn";
-import type { PluginMarkProps } from "./PluginMark.types";
+import type { PluginMarkProps } from "@ValenceLanding/components/PluginsPage/components/PluginMark/PluginMark.types";
 
 const BRANDS = [
   { site: "spotify.com", glyph: IconBrandSpotifyFilled },

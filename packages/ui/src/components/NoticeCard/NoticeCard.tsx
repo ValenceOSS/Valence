@@ -4,7 +4,7 @@ import { Button } from "@ValenceUI/Button";
 import { Icon } from "@ValenceUI/Icon";
 import { StatusRing } from "@ValenceUI/StatusRing";
 import { cn } from "@ValenceUI/cn";
-import type { NoticeCardProps, NoticeTone } from "./NoticeCard.types";
+import type { NoticeCardProps, NoticeTone } from "@ValenceUI/NoticeCard.types";
 import { t } from "@ValenceI18n/t";
 
 const SECOND_MS = 1000;

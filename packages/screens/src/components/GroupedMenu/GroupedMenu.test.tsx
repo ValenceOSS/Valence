@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Plus as PlusIcon } from "@keyline-icons/react";
 import { describe, expect, it, vi } from "vitest";
-import { GroupedMenu } from "./GroupedMenu";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
 
 describe("GroupedMenu", () => {
   it("says more under a choice, and names a worded button by its label", async () => {

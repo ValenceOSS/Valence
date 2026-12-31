@@ -5,10 +5,10 @@ import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingChoice";
 import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
-import { describeOptionLabel } from "./describeOptionLabel";
-import { gatherSettingRows } from "./gatherSettingRows";
-import { splitSettingLabel } from "./splitSettingLabel";
-import type { DefinitionSettingsFieldsProps } from "./DefinitionSettingsFields.types";
+import { describeOptionLabel } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/DefinitionSettingsFields/describeOptionLabel";
+import { gatherSettingRows } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/DefinitionSettingsFields/gatherSettingRows";
+import { splitSettingLabel } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/DefinitionSettingsFields/splitSettingLabel";
+import type { DefinitionSettingsFieldsProps } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/DefinitionSettingsFields/DefinitionSettingsFields.types";
 import { t } from "@ValenceI18n/t";
 
 /**

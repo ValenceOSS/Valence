@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
-import { CommandPaletteDemo } from "./CommandPaletteDemo";
+import { CommandPaletteDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/CommandPaletteDemo";
 
 beforeEach(() => {
   Element.prototype.scrollIntoView = () => undefined;

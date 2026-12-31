@@ -23,12 +23,12 @@ import { accelerationOptions } from "@ValenceScreens/components/AdminArea/accele
 import { downloadKeepingChoices } from "@ValenceScreens/components/AdminArea/downloadKeepingChoices";
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
 import { SettingMenu } from "@ValenceScreens/components/AdminArea/components/SettingMenu/SettingMenu";
-import { DevicePlacement } from "./components/DevicePlacement/DevicePlacement";
-import { HardwareTestResult } from "./components/HardwareTestResult/HardwareTestResult";
+import { DevicePlacement } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/components/DevicePlacement/DevicePlacement";
+import { HardwareTestResult } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/components/HardwareTestResult/HardwareTestResult";
 import { t } from "@ValenceI18n/t";
 import type { ReactNode } from "react";
 import type { HardwareTestReport } from "@ValenceContracts/schemas/HardwareTestReport";
-import type { EncodingSettingsProps } from "./EncodingSettings.types";
+import type { EncodingSettingsProps } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/EncodingSettings.types";
 
 const PREVIEW_QUALITY_CHOICES = [
   { id: "low", label: t("screens.adminArea.settingsPanel.low") },

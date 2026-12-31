@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readRevision } from "./readRevision";
+import { readRevision } from "@ValenceCore/releases/readRevision";
 
 describe("readRevision", () => {
   it("reads a proper, a real proper, a repack and a rerip", () => {

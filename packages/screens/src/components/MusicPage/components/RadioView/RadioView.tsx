@@ -17,7 +17,7 @@ import { radioQueries } from "@ValenceClient/query/radioQueries";
 import { useMusicPreferences } from "@ValenceClient/music/useMusicPreferences";
 import { StationShelf } from "@ValenceScreens/components/StationShelf/StationShelf";
 import { regionName } from "@ValenceScreens/live/regionName";
-import { AddStationDialog } from "./components/AddStationDialog/AddStationDialog";
+import { AddStationDialog } from "@ValenceScreens/components/MusicPage/components/RadioView/components/AddStationDialog/AddStationDialog";
 import { t } from "@ValenceI18n/t";
 import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
 import { MusicMenuButton } from "@ValenceScreens/components/MusicMenuButton/MusicMenuButton";

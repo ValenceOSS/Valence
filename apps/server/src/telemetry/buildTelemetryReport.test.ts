@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { TranscodeDeviceSchema } from "@ValenceContracts/schemas/TranscodeDevice";
-import { buildTelemetryReport } from "./buildTelemetryReport";
-import type { TelemetryReading } from "./buildTelemetryReport";
+import { buildTelemetryReport } from "@ValenceServer/telemetry/buildTelemetryReport";
+import type { TelemetryReading } from "@ValenceServer/telemetry/buildTelemetryReport";
 
 const GIGABYTE = 1024 ** 3;
 

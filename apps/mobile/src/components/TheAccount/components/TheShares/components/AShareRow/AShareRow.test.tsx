@@ -2,7 +2,7 @@ import { render } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import type { Share } from "@ValenceContracts/schemas/Share";
-import { AShareRow } from "./AShareRow";
+import { AShareRow } from "@ValenceMobile/components/TheAccount/components/TheShares/components/AShareRow/AShareRow";
 
 const NOW = Date.parse("2026-12-14T12:00:00.000Z");
 

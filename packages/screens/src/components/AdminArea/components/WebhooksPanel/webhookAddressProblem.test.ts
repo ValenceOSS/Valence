@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { webhookAddressProblem } from "./webhookAddressProblem";
+import { webhookAddressProblem } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/webhookAddressProblem";
 
 describe("webhookAddressProblem", () => {
   it("refuses what is not a web address", () => {

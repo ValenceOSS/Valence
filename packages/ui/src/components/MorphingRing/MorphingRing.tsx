@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotionConfig } from "motion/react";
 import { segmentsLitAt } from "@ValenceCore/functions/segmentsLitAt";
-import { RingSegments } from "./components/RingSegments/RingSegments";
-import type { MorphingRingProps } from "./MorphingRing.types";
+import { RingSegments } from "@ValenceUI/RingSegments";
+import type { MorphingRingProps } from "@ValenceUI/MorphingRing.types";
 
 const SEGMENTS = 8;
 

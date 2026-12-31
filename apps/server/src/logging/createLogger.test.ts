@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createLogger } from "./createLogger";
-import type { LogStore, StoredLog } from "./Logger";
+import { createLogger } from "@ValenceServer/logging/createLogger";
+import type { LogStore, StoredLog } from "@ValenceServer/logging/Logger";
 import type { Schedule } from "@ValenceServer/realtime/createCoalescer";
 import type { LogContext, LogRecord } from "@ValenceContracts/schemas/Log";
 

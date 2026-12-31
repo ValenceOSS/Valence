@@ -1,9 +1,11 @@
 import { z } from "zod";
-import { EVENT_PERMISSIONS } from "./EVENT_PERMISSIONS";
-import { mayHearEvent } from "./mayHearEvent";
-import { ContributionsSchema } from "./ContributionsSchema";
-import { HttpsUrlSchema } from "./HttpsUrlSchema";
-import { PermissionSchema } from "./PermissionSchema";
+import { EVENT_PERMISSIONS } from "@ValenceSDK/manifest/EVENT_PERMISSIONS";
+import { mayHearEvent } from "@ValenceSDK/manifest/mayHearEvent";
+import { ContributionsSchema } from "@ValenceSDK/manifest/ContributionsSchema";
+import { HttpsUrlSchema } from "@ValenceSDK/manifest/HttpsUrlSchema";
+import { PermissionSchema } from "@ValenceSDK/manifest/PermissionSchema";
+import { API_VERSION_RANGE } from "@ValenceSDK/manifest/API_VERSION_RANGE";
+import { PluginVersionSchema } from "@ValenceSDK/manifest/PluginVersionSchema";
 
 const TOPICS_FROM_1_4 = new Set([
   "playback.paused",
@@ -18,10 +20,6 @@ const TOPICS_FROM_1_4 = new Set([
 
 const HIDDEN_CHARACTERS = /[\p{Cc}\p{Cf}]/u;
 
-const SEMVER = /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/;
-
-const SEMVER_RANGE = /^[\^~]?\d+(\.\d+){0,2}$/;
-
 const PluginManifestSchema = z
   .object({
     manifestVersion: z.literal(2),
@@ -31,8 +29,8 @@ const PluginManifestSchema = z
       .max(64)
       .regex(/^[a-z][a-z0-9-]*$/, "Plugin ids are lower-case kebab-case"),
     name: z.string().min(1).max(60),
-    version: z.string().regex(SEMVER, "A plugin version is a full semver version"),
-    apiVersion: z.string().regex(SEMVER_RANGE, "apiVersion is a semver range such as ^1.0"),
+    version: PluginVersionSchema,
+    apiVersion: z.string().regex(API_VERSION_RANGE, "apiVersion is a semver range such as ^1.0"),
     author: z.object({ name: z.string().min(1).max(80), url: HttpsUrlSchema.optional() }),
     description: z.string().min(1).max(500),
     homepage: HttpsUrlSchema.optional(),

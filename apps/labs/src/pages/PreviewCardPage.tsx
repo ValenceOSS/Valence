@@ -7,7 +7,7 @@ import { PreviewCardGroup } from "@ValenceLabs/core/components/PreviewCardGroup/
 import { FILMS } from "@ValenceLabsSite/pages/media/FILMS";
 import { TitlePreview } from "@ValenceLabs/screens/media/TitlePreview";
 import "@ValenceLabs/screens/media/media.css";
-import "./media-lab.css";
+import "@ValenceLabsSite/pages/media-lab.css";
 
 const Shelf = () => (
   <div className="mx-pc-shelf">

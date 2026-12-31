@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { videoRangeOfJellyfin } from "./videoRangeOfJellyfin";
+import { videoRangeOfJellyfin } from "@ValenceClient/jellyfin/videoRangeOfJellyfin";
 
 describe("videoRangeOfJellyfin", () => {
   it("names Jellyfin’s ranges as Valence names them", () => {

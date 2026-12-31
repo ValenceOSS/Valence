@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { SidePanelProps } from "./SidePanel.types";
+import type { SidePanelProps } from "@ValenceTv/components/SidePanel/SidePanel.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

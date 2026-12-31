@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { flattenMarks } from "@ValenceCore/functions/flattenMarks";
 import { readMarks } from "@ValenceCore/functions/readMarks";
 import type { MarkRun, MarkStyle } from "@ValenceCore/functions/readMarks.types";
-import { writeMarks } from "./writeMarks";
+import { writeMarks } from "@ValenceCore/functions/writeMarks";
 
 const STYLES: readonly MarkStyle[] = ["bold", "italic", "underline", "strike", "spoiler"];
 

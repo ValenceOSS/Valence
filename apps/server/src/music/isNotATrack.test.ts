@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { createDatabase } from "#dialect/createDatabase";
 import { mediaItem } from "#dialect/Schema";
-import { isNotATrack } from "./isNotATrack";
+import { isNotATrack } from "@ValenceServer/music/isNotATrack";
 
 const { db, pool } = createDatabase("postgres://nobody@localhost:1/none");
 

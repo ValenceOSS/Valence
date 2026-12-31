@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { writeICalendar } from "./writeICalendar";
+import { writeICalendar } from "@ValenceServer/calendar/writeICalendar";
 
 const STAMP = new Date("2026-10-02T21:05:09.123Z");
 

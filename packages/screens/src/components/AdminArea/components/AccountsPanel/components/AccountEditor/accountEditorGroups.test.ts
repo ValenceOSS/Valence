@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accountEditorGroups } from "./accountEditorGroups";
+import { accountEditorGroups } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/accountEditorGroups";
 
 /**
  * The pages each group lists, by id, for what the administrator may do.

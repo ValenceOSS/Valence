@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addedAtOfDay } from "./addedAtOfDay";
+import { addedAtOfDay } from "@ValenceServer/metadata/addedAtOfDay";
 
 describe("addedAtOfDay", () => {
   it("takes midday of the day given, so it reads as that day everywhere", () => {

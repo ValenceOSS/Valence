@@ -5,7 +5,7 @@ import { CountMark } from "@ValenceUI/CountMark";
 import { FACE_PX, FANNED_LIFT_PX, placeFaces } from "@ValenceUI/placeFaces";
 import { Tooltip } from "@ValenceUI/Tooltip";
 import { useElementWidth } from "@ValenceUI/useElementWidth";
-import type { SharedTimelineProps } from "./SharedTimeline.types";
+import type { SharedTimelineProps } from "@ValenceUI/SharedTimeline.types";
 import { t } from "@ValenceI18n/t";
 import { formatList } from "@ValenceI18n/formatList";
 

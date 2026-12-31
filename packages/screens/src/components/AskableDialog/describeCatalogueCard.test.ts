@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeCatalogueCard } from "./describeCatalogueCard";
+import { describeCatalogueCard } from "@ValenceScreens/components/AskableDialog/describeCatalogueCard";
 import { IN_LIBRARY_BADGE } from "@ValenceScreens/library/IN_LIBRARY_BADGE";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 

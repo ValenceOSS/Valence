@@ -2,7 +2,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { TooltipAt } from "@ValenceLabs/core/components/TooltipAt/TooltipAt";
-import type { TickRailProps } from "./TickRail.types";
+import type { TickRailProps } from "@ValenceLabs/core/components/TickRail/TickRail.types";
 
 const ROW = 24;
 const REACH = 3;

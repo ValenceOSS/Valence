@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { PermissionOrRetiredSchema } from "@ValenceContracts/schemas/Permission";
-import type { ApiKeyService } from "./ApiKeyService";
-import type { ValenceAuth } from "./Auth";
+import type { ApiKeyService } from "@ValenceServer/auth/ApiKeyService";
+import type { ValenceAuth } from "@ValenceServer/auth/Auth";
 import type { ApiKey } from "@ValenceContracts/schemas/ApiKey";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
 

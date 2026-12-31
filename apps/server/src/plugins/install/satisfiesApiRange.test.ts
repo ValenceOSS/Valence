@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { satisfiesApiRange } from "./satisfiesApiRange";
+import { satisfiesApiRange } from "@ValenceServer/plugins/install/satisfiesApiRange";
 
 describe("whether a plugin works with this server", () => {
   it.each([

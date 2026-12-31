@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { movedBy } from "./movedBy";
+import { movedBy } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/movedBy";
 
 const at = (startSeconds: number | null) => ({
   key: String(startSeconds),

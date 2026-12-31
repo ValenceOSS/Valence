@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ErrorState } from "./ErrorState";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
 
 describe("ErrorState", () => {
   it("says it quietly, with its own mark and no alert, and offers nothing to press unless asked", () => {

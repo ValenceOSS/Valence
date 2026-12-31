@@ -2,7 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { takeAdminCommand } from "@ValenceScreens/admin/pendingAdminCommand";
-import { AdminSearch } from "./AdminSearch";
+import { AdminSearch } from "@ValenceScreens/components/AdminPage/components/AdminSearch/AdminSearch";
 
 const SECTIONS = [
   { label: null, items: [{ id: "overview", label: "Overview" }] },

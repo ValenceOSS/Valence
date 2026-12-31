@@ -4,7 +4,7 @@ import { Reorder } from "motion/react";
 import { describe, expect, it, vi } from "vitest";
 import { Button } from "@ValenceUI/Button";
 import type { Role } from "@ValenceContracts/schemas/Permission";
-import { MovableRole } from "./MovableRole";
+import { MovableRole } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleList/components/MovableRole/MovableRole";
 
 const MEMBER: Role = {
   id: "role_2",

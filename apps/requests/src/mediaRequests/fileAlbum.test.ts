@@ -2,9 +2,9 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { fileAlbum } from "./fileAlbum";
-import type { AskedTags } from "./AskedTags";
-import type { AudioTags } from "./AudioTags";
+import { fileAlbum } from "@ValenceRequests/mediaRequests/fileAlbum";
+import type { AskedTags } from "@ValenceRequests/mediaRequests/AskedTags";
+import type { AudioTags } from "@ValenceRequests/mediaRequests/AudioTags";
 
 let root = "";
 

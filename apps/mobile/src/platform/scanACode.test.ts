@@ -1,5 +1,5 @@
 import { requireOptionalNativeModule } from "expo";
-import { scanACode } from "./scanACode";
+import { scanACode } from "@ValenceMobile/platform/scanACode";
 
 jest.mock("expo", () => ({
   ...jest.requireActual<object>("expo"),

@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { useIsWatching } from "./useIsWatching";
+import { useIsWatching } from "@ValenceScreens/playback/useIsWatching";
 
 afterEach(() => {
   delete document.documentElement.dataset["valenceWatching"];

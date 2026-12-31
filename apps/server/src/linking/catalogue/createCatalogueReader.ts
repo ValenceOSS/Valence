@@ -11,10 +11,10 @@ import {
   musicTrackArtist,
   series,
 } from "#dialect/Schema";
-import { SHARED_ELSEWHERE } from "./SHARED_ELSEWHERE";
+import { SHARED_ELSEWHERE } from "@ValenceServer/linking/catalogue/SHARED_ELSEWHERE";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import { CataloguePageSchema } from "./CataloguePageSchema";
-import type { CataloguePage } from "./CataloguePageSchema";
+import { CataloguePageSchema } from "@ValenceServer/linking/catalogue/CataloguePageSchema";
+import type { CataloguePage } from "@ValenceServer/linking/catalogue/CataloguePageSchema";
 import { peerMayReach } from "@ValenceServer/linking/peerMayReach";
 import type { LinkSharing } from "@ValenceContracts/schemas/LinkSharing";
 

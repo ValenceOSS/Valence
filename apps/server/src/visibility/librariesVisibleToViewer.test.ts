@@ -5,7 +5,7 @@ import { NOWHERE } from "#dialect/NOWHERE";
 import { sqlAsPostgresQuotes } from "@ValenceServer/testing/sqlAsPostgresQuotes";
 import { library, profileLibraryBlock, viewerProfile } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import { librariesVisibleToViewer } from "./librariesVisibleToViewer";
+import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 import { aVisibilityPlayground } from "@ValenceServer/visibility/aVisibilityPlayground";
 

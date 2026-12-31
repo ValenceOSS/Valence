@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
-import { cleanSurface } from "./cleanSurface";
+import { cleanSurface } from "@ValenceServer/plugins/surfaces/cleanSurface";
 
 const manifest = PluginManifestSchema.parse({
   manifestVersion: 2,

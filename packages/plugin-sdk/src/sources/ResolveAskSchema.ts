@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { StreamSchema } from "./StreamSchema";
-import { StreamTitleSchema } from "./StreamTitleSchema";
+import { StreamSchema } from "@ValenceSDK/sources/StreamSchema";
+import { StreamTitleSchema } from "@ValenceSDK/sources/StreamTitleSchema";
 
 const ResolveAskSchema = z.object({
   title: StreamTitleSchema,

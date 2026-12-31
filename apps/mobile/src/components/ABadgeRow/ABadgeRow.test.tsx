@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { ABadgeRow } from "./ABadgeRow";
+import { ABadgeRow } from "@ValenceMobile/components/ABadgeRow/ABadgeRow";
 
 describe("ABadgeRow", () => {
   it("draws nothing where there is nothing to say", async () => {

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { aBookArrangement } from "@ValenceScreens/testing/aBookArrangement";
 import type { Book } from "@ValenceContracts/schemas/Book";
-import { BookArrangeBar } from "./BookArrangeBar";
+import { BookArrangeBar } from "@ValenceScreens/components/BookSection/components/BookArrangeBar/BookArrangeBar";
 
 const BOOKS: Book[] = [
   { ...anAudiobook().book, id: "6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0b01", genres: ["Fantasy"] },

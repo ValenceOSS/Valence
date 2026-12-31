@@ -10,7 +10,7 @@ import { isLanguage } from "@ValenceI18n/isLanguage";
 import { languageName } from "@ValenceI18n/languageName";
 import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
 import { t } from "@ValenceI18n/t";
-import type { LanguageRowProps } from "./LanguageRow.types";
+import type { LanguageRowProps } from "@ValenceScreens/components/LanguageRow/LanguageRow.types";
 
 /**
  * The language the profile watching speaks wherever it watches, kept the moment it is chosen.

@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useGlide } from "@ValenceLabs/core/components/Sidebar/useGlide";
-import type { SlidingListProps } from "./SlidingList.types";
+import type { SlidingListProps } from "@ValenceScreens/components/SlidingList/SlidingList.types";
 
 /**
  * A list of rows inside a dialog's panel — episodes, chapters — with one highlight that glides from
