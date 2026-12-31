@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { reduceMotion } from "@ValenceLabs/core/testing/reduceMotion";
@@ -12,6 +12,19 @@ const panel = (props: Partial<ResizableProps> = {}) => (
 );
 
 const edge = () => screen.getByRole("separator", { name: "Resize" });
+
+/**
+ * Presses a key on the edge and lets the panel finish opening, which it does once its width has
+ * settled.
+ *
+ * @param key - The key pressed.
+ */
+const pressOnTheEdge = async (key: string) => {
+  await act(async () => {
+    fireEvent.keyDown(edge(), { key });
+    await Promise.resolve();
+  });
+};
 
 describe("Resizable", () => {
   afterEach(() => {
@@ -76,24 +89,24 @@ describe("Resizable", () => {
     expect(edge().parentElement).toHaveAttribute("data-phase", "resting");
   });
 
-  it("folds away on a press, or a drag well past its narrowest, and opens again", () => {
+  it("folds away on a press, or a drag well past its narrowest, and opens again", async () => {
     reduceMotion();
     const onWidthChange = vi.fn();
     render(panel({ canFold: true, onWidthChange }));
     fireEvent.pointerDown(edge(), { button: 0, clientX: 100 });
     fireEvent.pointerUp(edge(), { clientX: 101 });
     expect(edge().parentElement).toHaveAttribute("data-folded");
-    fireEvent.keyDown(edge(), { key: "Enter" });
+    await pressOnTheEdge("Enter");
     expect(edge().parentElement).not.toHaveAttribute("data-folded");
     expect(onWidthChange).toHaveBeenLastCalledWith(300);
     fireEvent.pointerDown(edge(), { button: 0, clientX: 300 });
     fireEvent.pointerMove(edge(), { clientX: 100 });
     fireEvent.pointerCancel(edge(), { clientX: 100 });
     expect(edge().parentElement).toHaveAttribute("data-folded");
-    fireEvent.keyDown(edge(), { key: "ArrowRight" });
+    await pressOnTheEdge("ArrowRight");
     expect(edge().parentElement).not.toHaveAttribute("data-folded");
-    fireEvent.keyDown(edge(), { key: " " });
-    fireEvent.keyDown(edge(), { key: " " });
+    await pressOnTheEdge(" ");
+    await pressOnTheEdge(" ");
     expect(edge().parentElement).not.toHaveAttribute("data-folded");
   });
 

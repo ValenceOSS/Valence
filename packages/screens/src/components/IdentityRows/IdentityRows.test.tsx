@@ -164,6 +164,11 @@ describe("IdentityRows", () => {
 
       expect(change).toHaveBeenCalledTimes(1);
       expect(change).toHaveBeenCalledWith({ colour: VIOLET });
+
+      await act(async () => {
+        vi.runOnlyPendingTimers();
+        await Promise.resolve();
+      });
     } finally {
       vi.useRealTimers();
     }

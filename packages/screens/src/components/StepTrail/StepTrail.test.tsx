@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { StepTrail } from "@ValenceScreens/components/StepTrail/StepTrail";
 import type { StepTrailStep } from "@ValenceScreens/components/StepTrail/StepTrail.types";
@@ -54,7 +54,7 @@ describe("StepTrail", () => {
     expect(items[2]).not.toHaveAttribute("aria-current");
   });
 
-  it("keeps a done step folded until its row is pressed, and folds it again", () => {
+  it("keeps a done step folded until its row is pressed, and folds it again", async () => {
     render(<StepTrail label="Fetching Dune" steps={STEPS} />);
 
     const row = screen.getByRole("button", { name: "Found a release" });
@@ -70,6 +70,9 @@ describe("StepTrail", () => {
     fireEvent.click(row);
 
     expect(row).toHaveAttribute("aria-expanded", "false");
+    await waitFor(() => {
+      expect(screen.queryByText("Asked three indexers")).toBeNull();
+    });
   });
 
   it("shows the lines of a step open at first, and folds and opens them again", () => {

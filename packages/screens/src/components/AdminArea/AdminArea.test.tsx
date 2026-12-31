@@ -448,9 +448,11 @@ const connect: Connect = (handlers) => {
 };
 
 const monitorArrives = (reading: JsonValue) => {
-  listening?.onMessage(
-    JSON.stringify({ kind: "event", topic: "monitor", atMs: 1, folded: 0, payload: reading }),
-  );
+  act(() => {
+    listening?.onMessage(
+      JSON.stringify({ kind: "event", topic: "monitor", atMs: 1, folded: 0, payload: reading }),
+    );
+  });
 };
 
 beforeEach(() => {
@@ -1189,8 +1191,7 @@ describe("AdminArea", () => {
   });
 
   it("reports how many files have actually been probed as the scan goes", async () => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
-    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null });
 
     const scanUrl = `/api/libraries/${MOVIES_LIBRARY_ID}/scan`;
     let readings = 0;
@@ -1239,18 +1240,13 @@ describe("AdminArea", () => {
 
     expect(await screen.findByText("Reading")).toBeInTheDocument();
 
-    await vi.advanceTimersByTimeAsync(1000);
-
     await waitFor(() => {
       expect(screen.getByText("Up to date")).toBeInTheDocument();
     });
-
-    vi.useRealTimers();
   });
 
   it("moves the label on to the next stage once probing finishes", async () => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
-    const actor = userEvent.setup({ delay: null, advanceTimers: vi.advanceTimersByTime });
+    const actor = userEvent.setup({ delay: null });
 
     const scanUrl = `/api/libraries/${MOVIES_LIBRARY_ID}/scan`;
     let readings = 0;
@@ -1304,17 +1300,15 @@ describe("AdminArea", () => {
 
     expect(await screen.findByText("Reading")).toBeInTheDocument();
 
-    await vi.advanceTimersByTimeAsync(1000);
+    await waitFor(() => {
+      expect(readings).toBe(2);
+    });
 
-    expect(await screen.findByText("Reading")).toBeInTheDocument();
-
-    await vi.advanceTimersByTimeAsync(1000);
+    expect(screen.getByText("Reading")).toBeInTheDocument();
 
     await waitFor(() => {
       expect(screen.getByText("Up to date")).toBeInTheDocument();
     });
-
-    vi.useRealTimers();
   });
 
   it("says every library is being read when scanning them all", async () => {

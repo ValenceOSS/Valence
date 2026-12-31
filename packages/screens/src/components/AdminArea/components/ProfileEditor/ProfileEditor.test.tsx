@@ -7,6 +7,7 @@ import type { Library } from "@ValenceContracts/schemas/Library";
 import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 import type * as Profiles from "@ValenceClient/requests/fetchProfiles";
 import { aQualityProfile } from "@ValenceScreens/testing/aQualityProfile";
+import { letItSettle } from "@ValenceScreens/testing/letItSettle";
 
 const addProfile = vi.fn<typeof Profiles.addProfile>();
 const changeProfile = vi.fn<typeof Profiles.changeProfile>();
@@ -300,8 +301,10 @@ describe("ProfileEditor", () => {
     });
   });
 
-  it("asks a music profile for formats and sizes an album, with nothing to say about who it is for", () => {
+  it("asks a music profile for formats and sizes an album, with nothing to say about who it is for", async () => {
     open(null, "Music");
+    await letItSettle();
+
     expect(screen.getByRole("list", { name: "Formats" })).toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Resolutions" })).not.toBeInTheDocument();
     expect(screen.getByRole("spinbutton", { name: "Maximum (MB per album)" })).toBeInTheDocument();

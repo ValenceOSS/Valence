@@ -1,7 +1,9 @@
 import "@testing-library/jest-dom/vitest";
 import { configure } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { afterEach, beforeEach } from "vitest";
+import { failOnConsole } from "@ValenceCore/testing/failOnConsole";
 import { tidyAfterATest } from "@ValenceDesktop/testing/tidyAfterATest";
+import "@ValenceUI/stubCanvas";
 
 if (typeof Element !== "undefined" && !("animate" in Element.prototype)) {
   Object.defineProperty(Element.prototype, "animate", {
@@ -21,6 +23,8 @@ if (typeof Element !== "undefined" && !("animate" in Element.prototype)) {
 }
 
 afterEach(tidyAfterATest);
+
+failOnConsole({ beforeEach, afterEach }, console);
 
 /**
  * Gives a screen longer to arrive than a second.

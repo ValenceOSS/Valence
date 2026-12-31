@@ -33,12 +33,7 @@ const ALayersMark = ({
   const layersDrawn = useRef(0);
   const { drawn } = useSayingWhenDrawn(base.toString());
 
-  const styles = layersStylesOf(
-    width,
-    height,
-    useLayersStacking({ arrives: isAnimated, loops }),
-    ink,
-  );
+  const styles = layersStylesOf(width, height, useLayersStacking({ arrives: isAnimated, loops }));
 
   const drew = () => {
     layersDrawn.current += 1;
@@ -64,6 +59,7 @@ const ALayersMark = ({
             key={at.toString()}
             source={picture}
             resizeMode="contain"
+            tintColor={ink}
             style={styles.layers[at]}
             onLoad={drew}
             onError={drew}

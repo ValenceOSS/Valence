@@ -1,6 +1,6 @@
-import { render, userEvent } from "@testing-library/react-native";
-import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { userEvent } from "@testing-library/react-native";
 import { CatalogueShelf } from "@ValenceTv/components/CatalogueShelf/CatalogueShelf";
+import { drawInACache } from "@ValenceTv/testing/drawInACache";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const aTitle = (id: string, title: string): CatalogueTitle => ({
@@ -19,9 +19,8 @@ const TITLES = [aTitle("1", "Dune"), aTitle("2", "Arrival"), aTitle("3", "Sicari
 describe("CatalogueShelf", () => {
   it("says which title was chosen", async () => {
     const onOpen = jest.fn();
-    const drawn = await render(
+    const drawn = await drawInACache(
       <CatalogueShelf title="Trending" titles={TITLES} onOpen={onOpen} />,
-      { wrapper: CacheScope },
     );
 
     await userEvent.press(drawn.getByRole("button", { name: "Arrival" }));
@@ -30,13 +29,12 @@ describe("CatalogueShelf", () => {
   });
 
   it("keeps a film and a show that share a number apart", async () => {
-    const drawn = await render(
+    const drawn = await drawInACache(
       <CatalogueShelf
         title="Popular"
         titles={[aTitle("7", "Film seven"), { ...aTitle("7", "Show seven"), kind: "series" }]}
         onOpen={jest.fn()}
       />,
-      { wrapper: CacheScope },
     );
 
     expect(drawn.getByRole("button", { name: "Film seven" })).toBeTruthy();

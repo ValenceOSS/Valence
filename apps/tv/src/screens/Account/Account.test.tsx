@@ -19,6 +19,7 @@ import type { View } from "react-native";
 import type { Viewing } from "@ValenceContracts/schemas/Viewing";
 import type { ServerFeature } from "@ValenceContracts/schemas/ServerFeature";
 import { layOutTheRoom } from "@ValenceTv/testing/layOutTheRoom";
+import { letTheCacheSettle } from "@ValenceTv/testing/letTheCacheSettle";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
@@ -517,5 +518,6 @@ describe("Account", () => {
     await waitFor(() => {
       expect(forgetting).toHaveBeenCalled();
     });
+    await letTheCacheSettle(cache);
   });
 });

@@ -11,6 +11,7 @@ import type { PluginAccountPage } from "@ValenceScreens/components/AccountArea/A
 import type { IdentityRowsProps } from "@ValenceScreens/components/IdentityRows/IdentityRows.types";
 import type { LanguageRowProps } from "@ValenceScreens/components/LanguageRow/LanguageRow.types";
 import type { PluginSurfaceViewProps } from "@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView.types";
+import { letItSettle } from "@ValenceScreens/testing/letItSettle";
 
 vi.mock("@ValenceClient/profiles/fetchProfileList", () => ({ fetchProfileList: vi.fn() }));
 
@@ -226,17 +227,19 @@ describe("AccountArea", () => {
     expect(onChanged).toHaveBeenCalledOnce();
   });
 
-  it("leaves the sign-in off the security page of a shared demo account", () => {
+  it("leaves the sign-in off the security page of a shared demo account", async () => {
     isDemo.mockReturnValue(true);
 
     drawOn("security");
+    await letItSettle();
 
     expect(screen.queryByText("Two-factor authentication")).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "API keys", level: 3 })).toBeInTheDocument();
   });
 
-  it("gives app passwords a card of their own only where a plugin takes them", () => {
+  it("gives app passwords a card of their own only where a plugin takes them", async () => {
     const without = drawOn("security");
+    await letItSettle();
 
     expect(
       screen.queryByRole("heading", { name: "App passwords", level: 3 }),
@@ -245,6 +248,7 @@ describe("AccountArea", () => {
     without.unmount();
 
     drawOn("security", { appPlugins: [{ pluginId: "music", pluginName: "Music apps" }] });
+    await letItSettle();
 
     expect(screen.getByRole("heading", { name: "App passwords", level: 3 })).toBeInTheDocument();
   });

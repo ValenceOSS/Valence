@@ -1,11 +1,15 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { afterEach, beforeEach } from "vitest";
+import { failOnConsole } from "@ValenceCore/testing/failOnConsole";
 import { NothingIntersects } from "@ValenceLabs/core/testing/NothingIntersects";
 import { NothingResizes } from "@ValenceLabs/core/testing/NothingResizes";
 import { StillAnimation } from "@ValenceLabs/core/testing/StillAnimation";
 
-/** Gives jsdom the browser parts the components reach for and it lacks, and clears the page after each test. */
+/**
+ * Gives jsdom the browser parts the components reach for and it lacks, clears the page after each
+ * test, and fails any test that writes to `console.error` or `console.warn`.
+ */
 const prepareTests = (): void => {
   if (!("ResizeObserver" in globalThis)) globalThis.ResizeObserver = NothingResizes;
   if (!("IntersectionObserver" in globalThis)) globalThis.IntersectionObserver = NothingIntersects;
@@ -40,7 +44,13 @@ const prepareTests = (): void => {
     Element.prototype.getAnimations = () => [];
   }
   HTMLCanvasElement.prototype.getContext = () => null;
+  Object.defineProperty(window, "scrollTo", {
+    configurable: true,
+    writable: true,
+    value: () => undefined,
+  });
   afterEach(cleanup);
+  failOnConsole({ beforeEach, afterEach }, console);
 };
 
 export { prepareTests };

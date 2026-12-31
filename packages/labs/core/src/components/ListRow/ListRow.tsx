@@ -38,7 +38,7 @@ const ListRow = ({
           </div>
         )}
         {description === undefined ? null : (
-          <p className={listDescriptionStyles()}>{description}</p>
+          <div className={listDescriptionStyles()}>{description}</div>
         )}
       </div>
       {children === undefined ? null : (

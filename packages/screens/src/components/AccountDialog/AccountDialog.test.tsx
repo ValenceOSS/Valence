@@ -12,6 +12,7 @@ import { AccountDialog } from "@ValenceScreens/components/AccountDialog/AccountD
 import type { AccountAreaProps } from "@ValenceScreens/components/AccountArea/AccountArea.types";
 import type { AccountHeadProps } from "@ValenceScreens/components/AccountDialog/components/AccountHead/AccountHead.types";
 import type * as Auth from "@ValenceClient/session/auth";
+import { letItSettle } from "@ValenceScreens/testing/letItSettle";
 
 vi.mock("@ValenceClient/platform/chooseTheLayout", () => ({ chooseTheLayout: vi.fn() }));
 
@@ -297,8 +298,9 @@ describe("what each client and server offers", () => {
     expect(notify.say).toHaveBeenCalledWith("AniList was turned off by an administrator.");
   });
 
-  it("listens for no plugin while one of Valence’s own pages is open", () => {
+  it("listens for no plugin while one of Valence’s own pages is open", async () => {
     draw("security");
+    await letItSettle();
 
     expect(withdrawn.pluginId).toBeNull();
   });

@@ -1,4 +1,6 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
+import type { RenderResult } from "@testing-library/react";
+import type { ReactElement } from "react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NavBar } from "@ValenceUI/NavBar";
@@ -19,6 +21,17 @@ const ITEMS = [
 ];
 
 const props = { items: ITEMS, selectedId: "home", onSelect: vi.fn() };
+
+const drawBar = async (bar: ReactElement): Promise<RenderResult> => {
+  const drawn = render(bar);
+  const capsule = drawn.container.querySelector(".valence-rail")?.parentElement;
+
+  await waitFor(() => {
+    expect(capsule).toHaveStyle({ width: "auto" });
+  });
+
+  return drawn;
+};
 
 afterEach(() => {
   motion.isReduced = false;
@@ -95,22 +108,22 @@ describe("NavBar", () => {
     expect(onSelect).toHaveBeenCalledWith("films");
   });
 
-  it("offers no choice beside a place that has only the one library", () => {
-    render(<NavBar {...props} />);
+  it("offers no choice beside a place that has only the one library", async () => {
+    await drawBar(<NavBar {...props} />);
 
     expect(screen.queryByRole("button", { name: /Which/ })).not.toBeInTheDocument();
   });
 
-  it("is clear at the top of a page, and painted in as far as the page says", () => {
-    const { container: top } = render(<NavBar {...props} solidity={0} />);
-    const { container: halfway } = render(<NavBar {...props} solidity={0.5} />);
+  it("is clear at the top of a page, and painted in as far as the page says", async () => {
+    const { container: top } = await drawBar(<NavBar {...props} solidity={0} />);
+    const { container: halfway } = await drawBar(<NavBar {...props} solidity={0.5} />);
 
     expect(top.querySelector('[data-slot="nav-bar-fill"]')).toHaveStyle({ opacity: "0" });
     expect(halfway.querySelector('[data-slot="nav-bar-fill"]')).toHaveStyle({ opacity: "0.5" });
   });
 
-  it("says which place is being stood on", () => {
-    render(<NavBar {...props} />);
+  it("says which place is being stood on", async () => {
+    await drawBar(<NavBar {...props} />);
 
     expect(screen.getByRole("button", { name: "Home" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("button", { name: "Films" })).not.toHaveAttribute("aria-current");
@@ -190,8 +203,8 @@ describe("NavBar", () => {
     expect(onSelect).toHaveBeenCalled();
   });
 
-  it("draws a tool that opens something as itself, not wrapped in a button", () => {
-    render(
+  it("draws a tool that opens something as itself, not wrapped in a button", async () => {
+    await drawBar(
       <NavBar
         {...props}
         actions={[
@@ -209,8 +222,8 @@ describe("NavBar", () => {
     expect(screen.queryByRole("button", { name: "Notifications" })).not.toBeInTheDocument();
   });
 
-  it("says a tool is the current place, since search is both", () => {
-    render(
+  it("says a tool is the current place, since search is both", async () => {
+    await drawBar(
       <NavBar
         {...props}
         actions={[
@@ -224,8 +237,8 @@ describe("NavBar", () => {
 });
 
 describe("what the bar can carry besides places", () => {
-  it("fills the icon in for the place being stood on", () => {
-    render(
+  it("fills the icon in for the place being stood on", async () => {
+    await drawBar(
       <NavBar
         {...props}
         items={[
@@ -243,8 +256,8 @@ describe("what the bar can carry besides places", () => {
     expect(screen.queryByTestId("outline")).not.toBeInTheDocument();
   });
 
-  it("falls back to the ordinary icon when a place has no filled one", () => {
-    render(
+  it("falls back to the ordinary icon when a place has no filled one", async () => {
+    await drawBar(
       <NavBar
         {...props}
         items={[{ id: "home", label: "Home", icon: <span data-testid="outline" /> }]}

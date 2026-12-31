@@ -1,4 +1,4 @@
-import { screen } from "@testing-library/react";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
@@ -62,7 +62,7 @@ describe("BookGrid", () => {
       <BookGrid books={[BOOK]} label="Audiobooks" onOpen={vi.fn()} isHeard />,
     );
 
-    await vi.waitFor(() => {
+    await waitFor(() => {
       expect(container.querySelector('[class*="aspect-[2/3]"]')).not.toBeNull();
     });
     expect(container.querySelector("img.object-contain")).not.toBeNull();

@@ -17,13 +17,13 @@ vi.mock("motion/react", async (actual) => ({
 }));
 
 /**
- * Stands in for a browser whose window is wide, or is not.
+ * Stands in for a browser whose window is wide, or is not, and which asks for no less motion.
  *
  * @param isWide - Whether it is wide.
  */
 const on = (isWide: boolean) => {
-  vi.stubGlobal("matchMedia", () => ({
-    matches: isWide,
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: query === "(min-width: 64rem)" && isWide,
     addEventListener: () => undefined,
     removeEventListener: () => undefined,
   }));

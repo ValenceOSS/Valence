@@ -79,6 +79,7 @@ beforeEach(() => {
     total: 134,
   });
   previewOf.mockResolvedValue(PREVIEW);
+  filesOf.mockResolvedValue({ files: [], paths: {} });
   correct.mockResolvedValue({ corrected: 1, jobId: "job" });
 });
 
@@ -135,6 +136,20 @@ describe("FixMatchDialog", () => {
     expect(await screen.findByText("Showing 1 of 134")).toBeInTheDocument();
     expect(screen.getByText("40%")).toBeInTheDocument();
 
+    search.mockResolvedValueOnce({
+      matches: [
+        {
+          externalId: "605",
+          kind: "movie",
+          title: "The right film, again",
+          year: 2003,
+          overview: null,
+          posterUrl: null,
+        },
+      ],
+      hasMore: true,
+      total: 134,
+    });
     await user.click(screen.getByRole("button", { name: "Show more" }));
 
     expect(search).toHaveBeenLastCalledWith("A wrong film", "movie", 2);

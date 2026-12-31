@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react-native";
+import { letTheCacheSettle } from "@ValenceTv/testing/letTheCacheSettle";
 import { useMayRequest } from "@ValenceTv/requests/useMayRequest";
 import type { ReactNode } from "react";
 
@@ -32,7 +33,7 @@ const aCache = () => {
 
   WithTheCache.displayName = "WithTheCache";
 
-  return WithTheCache;
+  return { client, wrapper: WithTheCache };
 };
 
 beforeEach(() => {
@@ -44,7 +45,7 @@ describe("useMayRequest", () => {
   it("offers asking where requests are on and the viewer may ask", async () => {
     mockHeld.add("requests.ask");
 
-    const { result } = await renderHook(() => useMayRequest(), { wrapper: aCache() });
+    const { result } = await renderHook(() => useMayRequest(), { wrapper: aCache().wrapper });
 
     await waitFor(() => {
       expect(result.current).toBe(true);
@@ -52,11 +53,14 @@ describe("useMayRequest", () => {
   });
 
   it("does not offer asking to a viewer who may not", async () => {
-    const { result } = await renderHook(() => useMayRequest(), { wrapper: aCache() });
+    const { client, wrapper } = aCache();
+    const { result } = await renderHook(() => useMayRequest(), { wrapper });
 
     await waitFor(() => {
       expect(mockAvailability).toHaveBeenCalled();
     });
+    await letTheCacheSettle(client);
+
     expect(result.current).toBe(false);
   });
 
@@ -67,11 +71,14 @@ describe("useMayRequest", () => {
       kinds: ["film", "series", "artist", "album", "book"],
     });
 
-    const { result } = await renderHook(() => useMayRequest(), { wrapper: aCache() });
+    const { client, wrapper } = aCache();
+    const { result } = await renderHook(() => useMayRequest(), { wrapper });
 
     await waitFor(() => {
       expect(mockAvailability).toHaveBeenCalled();
     });
+    await letTheCacheSettle(client);
+
     expect(result.current).toBe(false);
   });
 });

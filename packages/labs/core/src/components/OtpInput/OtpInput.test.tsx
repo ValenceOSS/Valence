@@ -44,12 +44,13 @@ describe("OtpInput", () => {
     expect(onBlur).toHaveBeenCalled();
   });
 
-  it("hides a PIN and keeps the caret at its end", () => {
+  it("hides a PIN and keeps the caret at its end", async () => {
     render(<OtpInput aria-label="PIN" length={4} mask defaultValue="12" />);
     const field = screen.getByLabelText("PIN");
     expect(field).toHaveAttribute("type", "password");
     expect(field).toHaveAttribute("autocomplete", "current-password");
     if (!(field instanceof HTMLInputElement)) throw new Error("not an input");
+    await userEvent.click(field);
     field.setSelectionRange(0, 0);
     fireEvent.select(field);
     expect(field.selectionStart).toBe(2);

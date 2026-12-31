@@ -86,7 +86,9 @@ const SpanPicker = ({
     change({ start: span.start + shift, end: span.end + shift });
   };
 
-  const ticks = Array.from({ length: TICKS }, (_, at) => Math.round((at / (TICKS - 1)) * last));
+  const ticks = [
+    ...new Set(Array.from({ length: TICKS }, (_, at) => Math.round((at / (TICKS - 1)) * last))),
+  ];
   const shape = monotoneArea(
     values.map((v, i) => ({
       x: (i / last) * WIDE,

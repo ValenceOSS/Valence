@@ -1,5 +1,5 @@
 import { createMemoryHistory } from "@tanstack/react-router";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -18,7 +18,12 @@ vi.mock("@ValenceLabs/core/components/MoodBackground/MoodBackground", () => ({
   ),
 }));
 
-const draw = (overrides: Partial<AppShellProps> = {}) => {
+/**
+ * Draws the shell, and lets the bar finish opening its places before handing it over.
+ *
+ * @returns The props it was drawn with, and what was drawn.
+ */
+const draw = async (overrides: Partial<AppShellProps> = {}) => {
   const props: AppShellProps = {
     section: "home",
     onSectionChange: vi.fn(),
@@ -34,6 +39,8 @@ const draw = (overrides: Partial<AppShellProps> = {}) => {
   };
 
   const view = render(<AppShell {...props} />, { wrapper: CacheScope });
+
+  await act(async () => {});
 
   return { props, view };
 };
@@ -54,14 +61,14 @@ afterEach(() => {
 });
 
 describe("AppShell", () => {
-  it("puts back and forward beside Valence’s name where it is given a history, and not where not", () => {
-    const { view } = draw({ history: createMemoryHistory({ initialEntries: ["/"] }) });
+  it("puts back and forward beside Valence’s name where it is given a history, and not where not", async () => {
+    const { view } = await draw({ history: createMemoryHistory({ initialEntries: ["/"] }) });
 
     expect(screen.getByRole("button", { name: "Go back" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Go forward" })).toBeInTheDocument();
 
     view.unmount();
-    draw();
+    await draw();
 
     expect(screen.queryByRole("button", { name: "Go back" })).not.toBeInTheDocument();
   });
@@ -70,7 +77,7 @@ describe("AppShell", () => {
     const onSelect = vi.fn();
     const user = userEvent.setup();
 
-    draw({
+    await draw({
       libraryChoices: {
         films: {
           label: "Film library",
@@ -91,16 +98,16 @@ describe("AppShell", () => {
     expect(screen.queryByRole("button", { name: "Shows" })).not.toBeInTheDocument();
   });
 
-  it("stays in a section when Escape is pressed, which only closes what is open", () => {
-    const { props } = draw({ section: "music" });
+  it("stays in a section when Escape is pressed, which only closes what is open", async () => {
+    const { props } = await draw({ section: "music" });
 
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", cancelable: true }));
 
     expect(props.onSectionChange).not.toHaveBeenCalled();
   });
 
-  it("keeps what is docked along the foot the same thing from one section to the next", () => {
-    const { props, view } = draw({ dock: <p>Now playing</p> });
+  it("keeps what is docked along the foot the same thing from one section to the next", async () => {
+    const { props, view } = await draw({ dock: <p>Now playing</p> });
     const docked = screen.getByText("Now playing");
 
     view.rerender(
@@ -115,7 +122,7 @@ describe("AppShell", () => {
   it("hides administration from everyone who does not administer", async () => {
     const user = userEvent.setup();
 
-    draw();
+    await draw();
 
     await user.click(screen.getByRole("button", { name: "Account" }));
 
@@ -126,7 +133,7 @@ describe("AppShell", () => {
 
   it("offers administration to someone who does, in the menu on their face", async () => {
     const user = userEvent.setup();
-    const { props } = draw({ isAdministrator: true });
+    const { props } = await draw({ isAdministrator: true });
 
     await user.click(screen.getByRole("button", { name: "Account" }));
     await user.click(await screen.findByRole("menuitem", { name: "Admin" }));
@@ -137,7 +144,7 @@ describe("AppShell", () => {
   it("offers no way to sign in to another account beside signing out", async () => {
     const user = userEvent.setup();
 
-    draw({ onSignOut: vi.fn() });
+    await draw({ onSignOut: vi.fn() });
 
     await user.click(screen.getByRole("button", { name: "Account" }));
 
@@ -151,7 +158,7 @@ describe("AppShell", () => {
     const user = userEvent.setup();
     const onManageProfiles = vi.fn();
 
-    draw({ onManageProfiles });
+    await draw({ onManageProfiles });
 
     await user.click(screen.getByRole("button", { name: "Account" }));
     await user.click(await screen.findByRole("menuitem", { name: "Manage profiles" }));
@@ -162,7 +169,7 @@ describe("AppShell", () => {
   it("offers nobody but the owner the account’s profiles", async () => {
     const user = userEvent.setup();
 
-    draw();
+    await draw();
 
     await user.click(screen.getByRole("button", { name: "Account" }));
 
@@ -174,7 +181,7 @@ describe("AppShell", () => {
     const user = userEvent.setup();
     const onChooseProfile = vi.fn();
 
-    draw({
+    await draw({
       profiles: [
         { id: "p-1", name: "Sam", face: null, isCurrent: true },
         { id: "p-2", name: "Alex", face: null, isCurrent: false },
@@ -197,7 +204,7 @@ describe("AppShell", () => {
   it("lists no profiles where there is nobody else", async () => {
     const user = userEvent.setup();
 
-    draw({
+    await draw({
       profiles: [{ id: "p-1", name: "Sam", face: null, isCurrent: true }],
     });
 
@@ -210,7 +217,7 @@ describe("AppShell", () => {
   it("keeps My Account and Admin together, apart from the rest of the menu", async () => {
     const user = userEvent.setup();
 
-    draw({ isAdministrator: true });
+    await draw({ isAdministrator: true });
 
     await user.click(screen.getByRole("button", { name: "Account" }));
 
@@ -223,19 +230,19 @@ describe("AppShell", () => {
     expect(mine?.textContent).not.toContain("Favourites");
   });
 
-  it("keeps administration off the bar itself, since it lives behind the face", () => {
-    draw({ isAdministrator: true });
+  it("keeps administration off the bar itself, since it lives behind the face", async () => {
+    await draw({ isAdministrator: true });
 
     expect(screen.queryByRole("button", { name: "Admin" })).not.toBeInTheDocument();
   });
 
-  it("says which section the viewer is in", () => {
-    draw({ isSearchOpen: true });
+  it("says which section the viewer is in", async () => {
+    await draw({ isSearchOpen: true });
 
     expect(screen.getByRole("button", { name: "Search" })).toHaveAttribute("aria-current", "page");
   });
 
-  it("offers no downloads where it is not told how to raise them, as for a child", () => {
+  it("offers no downloads where it is not told how to raise them, as for a child", async () => {
     render(
       <AppShell
         section="home"
@@ -252,21 +259,23 @@ describe("AppShell", () => {
       { wrapper: CacheScope },
     );
 
+    await act(async () => {});
+
     expect(screen.queryByRole("button", { name: "Downloads" })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Search" })).toBeInTheDocument();
   });
 
-  it("offers downloads in a browser too, to see how far along each has got", () => {
+  it("offers downloads in a browser too, to see how far along each has got", async () => {
     installPlatform(aFakePlatform({ canKeepFiles: () => false }));
 
-    draw();
+    await draw();
 
     expect(screen.getByRole("button", { name: "Downloads" })).toBeInTheDocument();
   });
 
   it("raises the account rather than going to it, since it is a dialog and not a section", async () => {
     const user = userEvent.setup();
-    const { props } = draw();
+    const { props } = await draw();
 
     await user.click(screen.getByRole("button", { name: "Account" }));
     await user.click(await screen.findByRole("menuitem", { name: "My account" }));
@@ -275,8 +284,8 @@ describe("AppShell", () => {
     expect(props.onSectionChange).not.toHaveBeenCalled();
   });
 
-  it("lights the face while the account is open, since no section is current then", () => {
-    draw({ isAccountOpen: true });
+  it("lights the face while the account is open, since no section is current then", async () => {
+    await draw({ isAccountOpen: true });
 
     expect(screen.getByRole("button", { name: "Account" })).toHaveAttribute("aria-current", "page");
   });
@@ -284,7 +293,7 @@ describe("AppShell", () => {
   it("changes the theme from a row of segments in the menu on the face, marking the one in force", async () => {
     const user = userEvent.setup();
 
-    draw();
+    await draw();
 
     await user.click(screen.getByRole("button", { name: "Account" }));
 
@@ -303,7 +312,7 @@ describe("AppShell", () => {
   it("changes how much moves from the same menu", async () => {
     const user = userEvent.setup();
 
-    draw();
+    await draw();
 
     await user.click(screen.getByRole("button", { name: "Account" }));
 
@@ -317,7 +326,7 @@ describe("AppShell", () => {
   it("offers a way back to the machine for the theme and for movement alike", async () => {
     const user = userEvent.setup();
 
-    draw();
+    await draw();
 
     await user.click(screen.getByRole("button", { name: "Account" }));
 
@@ -330,7 +339,7 @@ describe("AppShell", () => {
     const user = userEvent.setup();
 
     vi.stubGlobal("open", open);
-    draw();
+    await draw();
 
     await user.click(screen.getByRole("button", { name: "Account" }));
     await user.click(await screen.findByRole("menuitem", { name: "Help" }));
@@ -350,7 +359,7 @@ describe("AppShell", () => {
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue(
       "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
     );
-    draw();
+    await draw();
 
     await user.click(screen.getByRole("button", { name: "Account" }));
     await user.click(await screen.findByRole("menuitem", { name: "Get Valence for Linux" }));
@@ -365,7 +374,7 @@ describe("AppShell", () => {
   it("offers no desktop app from the menu inside a browser that is not on a computer", async () => {
     const user = userEvent.setup();
 
-    draw();
+    await draw();
 
     await user.click(screen.getByRole("button", { name: "Account" }));
     await screen.findByRole("menuitem", { name: "Help" });
@@ -376,7 +385,7 @@ describe("AppShell", () => {
   it("offers no way to sign out where the page was given none", async () => {
     const user = userEvent.setup();
 
-    draw();
+    await draw();
 
     await user.click(screen.getByRole("button", { name: "Account" }));
     await screen.findByRole("menuitem", { name: "My account" });
@@ -388,7 +397,7 @@ describe("AppShell", () => {
     const user = userEvent.setup();
     const onSurprise = vi.fn();
 
-    draw({ onSurprise, libraryKinds: ["movies"] });
+    await draw({ onSurprise, libraryKinds: ["movies"] });
 
     await user.click(screen.getByRole("button", { name: "Randomiser" }));
 
@@ -399,7 +408,7 @@ describe("AppShell", () => {
     const user = userEvent.setup();
     const onSurprise = vi.fn();
 
-    draw({ onSurprise, libraryKinds: ["movies", "shows"] });
+    await draw({ onSurprise, libraryKinds: ["movies", "shows"] });
 
     await user.click(screen.getByRole("button", { name: "Choose something at random" }));
 
@@ -414,7 +423,7 @@ describe("AppShell", () => {
   it("names only the kinds the server actually holds", async () => {
     const user = userEvent.setup();
 
-    draw({ onSurprise: vi.fn(), libraryKinds: ["movies", "shows"] });
+    await draw({ onSurprise: vi.fn(), libraryKinds: ["movies", "shows"] });
 
     await user.click(screen.getByRole("button", { name: "Choose something at random" }));
 
@@ -442,20 +451,20 @@ describe("the places the bar offers", () => {
     Object.defineProperty(window, "scrollY", { value: 0, configurable: true });
   });
 
-  it("offers every place until it is known which of them hold anything", () => {
-    draw();
+  it("offers every place until it is known which of them hold anything", async () => {
+    await draw();
 
     expect(offered()).toEqual(["Home", "Shows", "Films", "Books"]);
   });
 
-  it("offers films, programmes and books only where they hold something", () => {
-    draw({ stocked: ["films"] });
+  it("offers films, programmes and books only where they hold something", async () => {
+    await draw({ stocked: ["films"] });
 
     expect(offered()).toEqual(["Home", "Films"]);
   });
 
-  it("keeps the places that are never empty however little there is", () => {
-    draw({ stocked: [] });
+  it("keeps the places that are never empty however little there is", async () => {
+    await draw({ stocked: [] });
 
     expect(offered()).toEqual(["Home"]);
   });
@@ -465,7 +474,7 @@ describe("the places the bar offers", () => {
 
     const asking = (): string[] =>
       ["Explore", "Calendar"].filter((name) => inTheBar(name) !== null);
-    const { props, view } = draw();
+    const { props, view } = await draw();
 
     expect(asking()).toEqual([]);
 
@@ -482,7 +491,7 @@ describe("the places the bar offers", () => {
       vi.fn(() => Promise.resolve(Response.json({}))),
     );
 
-    draw({ mayRequest: true });
+    await draw({ mayRequest: true });
 
     expect(
       await within(screen.getByRole("navigation", { name: "Sections" })).findByRole("link", {
@@ -497,7 +506,7 @@ describe("the places the bar offers", () => {
 
     showsTheCalendar();
 
-    const { props } = draw({ mayRequest: true });
+    const { props } = await draw({ mayRequest: true });
 
     await user.click(
       await within(screen.getByRole("navigation", { name: "Sections" })).findByRole("link", {
@@ -508,10 +517,10 @@ describe("the places the bar offers", () => {
     expect(props.onSectionChange).toHaveBeenCalledWith("calendar");
   });
 
-  it("fills it in proportion on the way there, rather than all at once", () => {
+  it("fills it in proportion on the way there, rather than all at once", async () => {
     Object.defineProperty(window, "scrollY", { value: 16, configurable: true });
 
-    const { view } = draw();
+    const { view } = await draw();
 
     expect(
       view.container

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { SharedTimeline } from "@ValenceUI/SharedTimeline";
 
@@ -90,7 +90,7 @@ describe("SharedTimeline", () => {
     offsetWidth.mockRestore();
   });
 
-  it("fans out the group under the pointer, and gathers it again after", () => {
+  it("fans out the group under the pointer, and gathers it again after", async () => {
     render(timeline(TOGETHER));
 
     const strip = screen.getByRole("group", {
@@ -105,7 +105,9 @@ describe("SharedTimeline", () => {
 
     fireEvent.pointerLeave(strip ?? document.body);
 
-    expect(strip).toHaveAttribute("data-fanned", "");
+    await waitFor(() => {
+      expect(strip).toHaveAttribute("data-fanned", "");
+    });
   });
 
   it("does not fan anything for a pointer beside the faces rather than over them", () => {

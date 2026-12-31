@@ -29,7 +29,7 @@ const Tracker = ({ items }: { items: readonly Item[] }) => {
               {items
                 .filter((i) => i.group === g)
                 .map((i) => (
-                  <tr key={i.slug}>
+                  <tr key={i.name}>
                     <td>
                       <Link href={`#/${i.slug}`}>{i.name}</Link>
                     </td>

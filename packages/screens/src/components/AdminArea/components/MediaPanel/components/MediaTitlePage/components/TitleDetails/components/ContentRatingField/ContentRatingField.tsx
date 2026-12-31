@@ -76,7 +76,7 @@ const ContentRatingField = ({
           <Field
             label={regionName(region)}
             hideLabel
-            {...(ownAge === null ? {} : { description: ownAge, descriptionPlacement: "below" })}
+            {...(ownAge === null ? {} : { description: ownAge })}
           >
             <Input
               value={own}

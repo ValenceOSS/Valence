@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -513,7 +513,6 @@ describe("a card drawn as its picture alone", () => {
 describe("what the open card offers besides playing", () => {
   it("folds everything else into a menu where there is more than one thing", async () => {
     const onHide = vi.fn();
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const { container } = renderInAnAddress(
       <RailCard
         media={MEDIA}
@@ -526,8 +525,12 @@ describe("what the open card offers besides playing", () => {
     );
 
     await restOn(cardHolder(container));
-    await actor.click(screen.getByRole("button", { name: "More options for Parasite" }));
-    await actor.click(await screen.findByRole("menuitem", { name: "Hide" }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "More options for Parasite" }));
+      await Promise.resolve();
+    });
+    fireEvent.click(await screen.findByRole("menuitem", { name: "Hide" }));
+    await flush();
 
     expect(onHide).toHaveBeenCalledWith(MEDIA);
   });

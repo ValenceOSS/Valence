@@ -280,6 +280,7 @@ describe("APageStack", () => {
         onBack={jest.fn()}
       />,
     );
+    await letThemFreeze();
 
     expect(theActivities()).toEqual([0, 0, 1, 2]);
   });
@@ -291,6 +292,7 @@ describe("APageStack", () => {
         onBack={jest.fn()}
       />,
     );
+    await letThemFreeze();
 
     expect(theActivities().slice(0, 4)).toEqual([0, 1, 1, 2]);
   });

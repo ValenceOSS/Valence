@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { StepSlider } from "@ValenceLabs/core/components/StepSlider/StepSlider";
@@ -14,7 +14,9 @@ describe("StepSlider", () => {
     render(
       <StepSlider label="Quality" steps={steps} defaultValue="low" onValueChange={onValueChange} />,
     );
-    screen.getByRole("slider", { name: "Quality" }).focus();
+    act(() => {
+      screen.getByRole("slider", { name: "Quality" }).focus();
+    });
     await userEvent.keyboard("{ArrowRight}");
     expect(onValueChange).toHaveBeenCalledWith("high");
     expect(screen.getByText("Sharpest picture")).toBeInTheDocument();

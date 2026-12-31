@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { SplashScreen } from "@ValenceScreens/components/SplashScreen/SplashScreen";
 import { splashIntro } from "@ValenceScreens/components/SplashScreen/splashIntro";
 import type * as MotionReact from "motion/react";
+import { letItSettle } from "@ValenceScreens/testing/letItSettle";
 
 const motion = vi.hoisted(() => ({ isReduced: false }));
 
@@ -24,12 +25,13 @@ describe("SplashScreen", () => {
     expect(screen.getByRole("status", { name: "Loading" })).toHaveAttribute("aria-busy", "true");
   });
 
-  it("keeps its ground once the mark has been handed on, and only then lets it go", () => {
+  it("keeps its ground once the mark has been handed on, and only then lets it go", async () => {
     const { rerender } = render(<SplashScreen label="Loading" />);
 
     expect(screen.getByRole("status", { name: "Loading" })).not.toHaveClass("pointer-events-none");
 
     rerender(<SplashScreen label="Loading" hasMark={false} isLeaving />);
+    await letItSettle();
 
     const ground = screen.getByRole("status", { name: "Loading" });
 

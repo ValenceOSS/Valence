@@ -1,4 +1,5 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
+import type { ReactElement } from "react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { rememberServerName } from "@ValenceClient/session/rememberServerName";
@@ -7,6 +8,20 @@ import { ConnectToServer } from "@ValenceScreens/components/ConnectToServer/Conn
 vi.mock("@ValenceClient/session/readServerBrand", () => ({
   readServerBrand: () => Promise.resolve(null),
 }));
+
+/**
+ * Draws the picker, and lets what it asks of each server it offers answer before handing it over.
+ *
+ * @param picker - The picker to draw.
+ * @returns What was drawn.
+ */
+const drawn = async (picker: ReactElement) => {
+  const view = render(picker);
+
+  await act(async () => {});
+
+  return view;
+};
 
 const shown = (reach: (address: string) => Promise<boolean>) => {
   const onConnected = vi.fn();
@@ -104,8 +119,8 @@ describe("ConnectToServer", () => {
 });
 
 describe("coming back because the server stopped answering", () => {
-  it("says which server, rather than showing an empty box and no reason", () => {
-    render(
+  it("says which server, rather than showing an empty box and no reason", async () => {
+    await drawn(
       <ConnectToServer
         onConnected={vi.fn()}
         startWith="https://valence.example.com"
@@ -123,15 +138,15 @@ describe("what it found on this machine", () => {
   it("connects to it when pressed, without asking again what has already answered", async () => {
     const onConnected = vi.fn();
 
-    render(<ConnectToServer onConnected={onConnected} found={["http://localhost:8420"]} />);
+    await drawn(<ConnectToServer onConnected={onConnected} found={["http://localhost:8420"]} />);
 
     await userEvent.click(screen.getByRole("button", { name: "localhost:8420" }));
 
     expect(onConnected).toHaveBeenCalledWith("http://localhost:8420");
   });
 
-  it("offers each of them where somebody runs more than one", () => {
-    render(
+  it("offers each of them where somebody runs more than one", async () => {
+    await drawn(
       <ConnectToServer
         onConnected={vi.fn()}
         found={["http://localhost:8420", "http://127.0.0.1:9000"]}
@@ -142,8 +157,8 @@ describe("what it found on this machine", () => {
     expect(screen.getByRole("button", { name: "127.0.0.1:9000" })).toBeInTheDocument();
   });
 
-  it("still lets somebody give an address of their own beside what it found", () => {
-    render(<ConnectToServer onConnected={vi.fn()} found={["http://localhost:8420"]} />);
+  it("still lets somebody give an address of their own beside what it found", async () => {
+    await drawn(<ConnectToServer onConnected={vi.fn()} found={["http://localhost:8420"]} />);
 
     const field = screen.getByLabelText("Server address");
 
@@ -152,7 +167,7 @@ describe("what it found on this machine", () => {
   });
 
   it("keeps the box open once somebody has typed in it, even after a server turns up", async () => {
-    const { rerender } = render(<ConnectToServer onConnected={vi.fn()} />);
+    const { rerender } = await drawn(<ConnectToServer onConnected={vi.fn()} />);
 
     await userEvent.type(screen.getByLabelText("Server address"), "valence.home", { delay: null });
     rerender(<ConnectToServer onConnected={vi.fn()} found={["http://localhost:8420"]} />);
@@ -161,13 +176,13 @@ describe("what it found on this machine", () => {
     expect(screen.getByLabelText("Server address")).toBeInTheDocument();
   });
 
-  it("waits in the box at once where there is nothing to choose, and keeps an address to correct", () => {
-    const { unmount } = render(<ConnectToServer onConnected={vi.fn()} />);
+  it("waits in the box at once where there is nothing to choose, and keeps an address to correct", async () => {
+    const { unmount } = await drawn(<ConnectToServer onConnected={vi.fn()} />);
 
     expect(screen.getByLabelText("Server address")).toHaveFocus();
     unmount();
 
-    render(
+    await drawn(
       <ConnectToServer
         onConnected={vi.fn()}
         found={["http://localhost:8420"]}
@@ -183,8 +198,8 @@ describe("what it found on this machine", () => {
 describe("what it heard on the network", () => {
   const MEDIA_BOX = { address: "http://192.168.1.224:8420", name: "Valence on media-box" };
 
-  it("offers a server announced elsewhere on the network, by the name it announced", () => {
-    render(<ConnectToServer onConnected={vi.fn()} nearby={[MEDIA_BOX]} />);
+  it("offers a server announced elsewhere on the network, by the name it announced", async () => {
+    await drawn(<ConnectToServer onConnected={vi.fn()} nearby={[MEDIA_BOX]} />);
 
     const heard = screen.getByRole("region", { name: "Found on your network" });
 
@@ -196,7 +211,7 @@ describe("what it heard on the network", () => {
     const onConnected = vi.fn();
     const reach = answering();
 
-    render(<ConnectToServer onConnected={onConnected} reach={reach} nearby={[MEDIA_BOX]} />);
+    await drawn(<ConnectToServer onConnected={onConnected} reach={reach} nearby={[MEDIA_BOX]} />);
 
     await userEvent.click(screen.getByRole("button", { name: /Valence on media-box/u }));
 
@@ -204,8 +219,8 @@ describe("what it heard on the network", () => {
     expect(reach).not.toHaveBeenCalled();
   });
 
-  it("lists it with the one on this machine, which comes first, under one heading", () => {
-    render(
+  it("lists it with the one on this machine, which comes first, under one heading", async () => {
+    await drawn(
       <ConnectToServer
         onConnected={vi.fn()}
         found={["http://localhost:8420"]}
@@ -221,19 +236,19 @@ describe("what it heard on the network", () => {
 });
 
 describe("what it was pointed at before", () => {
-  it("offers the servers used before, so nobody types an address twice", () => {
-    render(<ConnectToServer onConnected={vi.fn()} recent={["https://demo.getvalence.app"]} />);
+  it("offers the servers used before, so nobody types an address twice", async () => {
+    await drawn(<ConnectToServer onConnected={vi.fn()} recent={["https://demo.getvalence.app"]} />);
 
     expect(screen.getByRole("region", { name: "Recently used" })).toHaveTextContent(
       "demo.getvalence.app",
     );
   });
 
-  it("offers one by the name it was known by, its address beneath, and Valence for one unbranded", () => {
+  it("offers one by the name it was known by, its address beneath, and Valence for one unbranded", async () => {
     rememberServerName("http://192.168.1.36:8433", "Home Cinema on studio", true);
     rememberServerName("http://localhost:8431", null, false);
 
-    render(
+    await drawn(
       <ConnectToServer
         onConnected={vi.fn()}
         recent={["http://192.168.1.36:8433", "http://localhost:8431"]}
@@ -248,7 +263,7 @@ describe("what it was pointed at before", () => {
   });
 
   it("draws each server’s sign-in picture behind its own choice, and none for one without", async () => {
-    render(
+    await drawn(
       <ConnectToServer
         onConnected={vi.fn()}
         recent={["http://localhost:8431", "http://localhost:8433"]}
@@ -271,10 +286,10 @@ describe("what it was pointed at before", () => {
     ).toBeNull();
   });
 
-  it("keeps a brand whole that happens to end in its port", () => {
+  it("keeps a brand whole that happens to end in its port", async () => {
     rememberServerName("http://studio:8433", "Cinema (8433)", false);
 
-    render(<ConnectToServer onConnected={vi.fn()} recent={["http://studio:8433"]} />);
+    await drawn(<ConnectToServer onConnected={vi.fn()} recent={["http://studio:8433"]} />);
 
     expect(screen.getByRole("region", { name: "Recently used" })).toHaveTextContent(
       "Cinema (8433)studio:8433",
@@ -282,7 +297,7 @@ describe("what it was pointed at before", () => {
   });
 
   it("names a server found on this machine by its brand, with its logo, once it answers", async () => {
-    render(
+    await drawn(
       <ConnectToServer
         onConnected={vi.fn()}
         found={["http://localhost:8433"]}
@@ -304,7 +319,7 @@ describe("what it was pointed at before", () => {
     const onConnected = vi.fn();
     const reach = answering();
 
-    render(
+    await drawn(
       <ConnectToServer
         onConnected={onConnected}
         reach={reach}
@@ -323,7 +338,7 @@ describe("what it was pointed at before", () => {
   it("says so where one used before no longer answers, and leaves it in the box to correct", async () => {
     const onConnected = vi.fn();
 
-    render(
+    await drawn(
       <ConnectToServer
         onConnected={onConnected}
         reach={vi.fn(() => Promise.resolve(false))}
@@ -340,8 +355,8 @@ describe("what it was pointed at before", () => {
     expect(onConnected).not.toHaveBeenCalled();
   });
 
-  it("does not offer one again that is already offered as found", () => {
-    render(
+  it("does not offer one again that is already offered as found", async () => {
+    await drawn(
       <ConnectToServer
         onConnected={vi.fn()}
         found={["http://localhost:8420"]}

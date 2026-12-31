@@ -6,6 +6,7 @@ import { aLiveProgramme } from "@ValenceClient/testing/aLiveProgramme";
 import { useState } from "react";
 import { View } from "react-native";
 import { LiveGuide } from "@ValenceTv/screens/LiveGuide/LiveGuide";
+import { letTheCacheSettle } from "@ValenceTv/testing/letTheCacheSettle";
 import { startInsideAHalfHour } from "@ValenceTv/testing/startInsideAHalfHour";
 import type { LiveGuide as LiveGuideData } from "@ValenceContracts/schemas/LiveTv";
 
@@ -158,6 +159,7 @@ describe("LiveGuide", () => {
     await waitFor(() => {
       expect(drawn.getAllByRole("button")[0]?.props.accessibilityLabel).toMatch(/News 24, /);
     });
+    await letTheCacheSettle(drawn.cache);
   });
 
   it("moves the guide on an hour when the remote presses on past the last programme", async () => {

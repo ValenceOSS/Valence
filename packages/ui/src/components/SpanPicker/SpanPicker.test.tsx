@@ -25,4 +25,20 @@ describe("SpanPicker", () => {
 
     expect(onSpanChange.mock.calls).toEqual([[{ start: 68, end: 88 }], [{ start: 72, end: 92 }]]);
   });
+
+  it("names each tick once when there are fewer readings than ticks", () => {
+    render(
+      <SpanPicker
+        values={[1, 2]}
+        ceiling={2}
+        span={{ start: 0, end: 1 }}
+        onSpanChange={vi.fn()}
+        tickOf={(at) => `tick ${String(at)}`}
+        label="Which part of the week the chart shows"
+      />,
+    );
+
+    expect(screen.getAllByText("tick 0")).toHaveLength(1);
+    expect(screen.getAllByText("tick 1")).toHaveLength(1);
+  });
 });

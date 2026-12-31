@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { configure } from "@testing-library/react";
 import { afterEach, beforeEach } from "vitest";
+import { failOnConsole } from "@ValenceCore/testing/failOnConsole";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { tidyAfterATest } from "@ValenceClient/testing/tidyAfterATest";
@@ -35,3 +36,5 @@ const waitLongEnoughForAScreen = (): void => {
 };
 
 waitLongEnoughForAScreen();
+
+failOnConsole({ beforeEach, afterEach }, console);

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import { startQueue } from "@ValenceClient/music/playQueue";
@@ -47,7 +47,9 @@ describe("MusicTransport", () => {
 
     render(<MusicTransport state={player.read()} shown={SHOWN} player={player} />);
 
-    screen.getByRole("slider", { name: "Song position" }).focus();
+    act(() => {
+      screen.getByRole("slider", { name: "Song position" }).focus();
+    });
     await userEvent.keyboard("{ArrowRight}");
 
     expect(player.seek).toHaveBeenCalledTimes(1);

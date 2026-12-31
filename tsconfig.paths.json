@@ -831,9 +831,8 @@
       ],
       "@ValenceUI/useCurlTurn.types": ["./packages/ui/src/functions/useCurlTurn.types.ts"],
       "@ValenceUI/stubLayout": ["./packages/ui/src/testing/stubLayout.ts"],
-      "@ValenceUI/quietLateRenderWarnings": [
-        "./packages/ui/src/testing/quietLateRenderWarnings.ts"
-      ],
+      "@ValenceUI/stubCanvas": ["./packages/ui/src/testing/stubCanvas.ts"],
+      "@ValenceUI/stubChartLayout": ["./packages/ui/src/testing/stubChartLayout.ts"],
       "@ValenceUI/tidyAfterATest": ["./packages/ui/src/testing/tidyAfterATest.ts"],
       "@ValenceWeb/*": ["./apps/web/src/*"]
     }

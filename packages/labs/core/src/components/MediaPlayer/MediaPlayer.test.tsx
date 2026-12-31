@@ -62,7 +62,9 @@ describe("MediaPlayer", () => {
       throw new Error("no video");
     }
 
-    video.muted = true;
+    act(() => {
+      video.muted = true;
+    });
     fireEvent(video, new Event("volumechange"));
 
     expect(screen.getByRole("button", { name: "Unmute" })).toBeInTheDocument();

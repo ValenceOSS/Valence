@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CaptionSettings } from "@ValenceScreens/components/VideoPlayer/components/CaptionSettings/CaptionSettings";
@@ -32,7 +32,9 @@ describe("CaptionSettings", () => {
     const user = userEvent.setup();
     const props = draw();
 
-    screen.getByRole("slider", { name: "Caption size" }).focus();
+    act(() => {
+      screen.getByRole("slider", { name: "Caption size" }).focus();
+    });
     await user.keyboard("{ArrowRight}");
 
     expect(props.onChange).toHaveBeenCalledWith(expect.objectContaining({ fontScale: 105 }));
@@ -46,7 +48,9 @@ describe("CaptionSettings", () => {
     expect(size).toHaveAttribute("min", "10");
     expect(size).toHaveAttribute("max", "500");
 
-    size.focus();
+    act(() => {
+      size.focus();
+    });
     await user.keyboard("{ArrowLeft}");
 
     expect(props.onChange).toHaveBeenCalledWith(expect.objectContaining({ fontScale: 45 }));
@@ -56,7 +60,9 @@ describe("CaptionSettings", () => {
     const user = userEvent.setup();
     const props = draw({ style: { ...DEFAULT_CAPTION_STYLE, backgroundOpacity: 0.5 } });
 
-    screen.getByRole("slider", { name: "Caption background opacity" }).focus();
+    act(() => {
+      screen.getByRole("slider", { name: "Caption background opacity" }).focus();
+    });
     await user.keyboard("{ArrowRight}");
 
     expect(props.onChange).toHaveBeenCalledWith(
@@ -108,7 +114,9 @@ describe("CaptionSettings", () => {
 
     expect(screen.getByText("Thick")).toBeInTheDocument();
 
-    screen.getByRole("slider", { name: "Caption outline thickness" }).focus();
+    act(() => {
+      screen.getByRole("slider", { name: "Caption outline thickness" }).focus();
+    });
     await user.keyboard("{ArrowRight}");
 
     expect(props.onChange).toHaveBeenCalledWith(expect.objectContaining({ outlineThickness: 4 }));

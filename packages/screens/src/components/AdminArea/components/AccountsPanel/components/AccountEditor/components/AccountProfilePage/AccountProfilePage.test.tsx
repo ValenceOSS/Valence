@@ -7,6 +7,7 @@ import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFon
 import { NAME_MAX } from "@ValenceContracts/schemas/ViewerProfile";
 import type { Account } from "@ValenceContracts/schemas/Account";
 import { AccountProfilePage } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountProfilePage/AccountProfilePage";
+import { letItSettle } from "@ValenceScreens/testing/letItSettle";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn(), worked: vi.fn() }));
 
@@ -156,8 +157,9 @@ describe("AccountProfilePage", () => {
     expect(screen.getByText("Enter a username.")).toBeInTheDocument();
   });
 
-  it("asks for no username on an account that never had one", () => {
+  it("asks for no username on an account that never had one", async () => {
     draw(account({ username: null }));
+    await letItSettle();
 
     expect(screen.queryByText("Enter a username.")).not.toBeInTheDocument();
   });
@@ -236,8 +238,9 @@ describe("AccountProfilePage", () => {
     );
   });
 
-  it("keeps a colour once it has settled, and only the last of several chosen quickly", () => {
+  it("keeps a colour once it has settled, and only the last of several chosen quickly", async () => {
     draw();
+    await letItSettle();
     vi.useFakeTimers();
 
     try {
@@ -257,6 +260,11 @@ describe("AccountProfilePage", () => {
       expect(setAccountAvatar).toHaveBeenCalledTimes(1);
       expect(setAccountAvatar).toHaveBeenCalledWith("usr-1", { colour: PURPLE });
       expect(editAccount).not.toHaveBeenCalled();
+
+      await act(async () => {
+        vi.runOnlyPendingTimers();
+        await Promise.resolve();
+      });
     } finally {
       vi.useRealTimers();
     }

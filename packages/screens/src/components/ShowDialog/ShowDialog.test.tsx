@@ -147,6 +147,8 @@ const detail = (seasons: { seasonNumber: number; episodes: number[] }[]): ShowDe
 
 beforeEach(() => {
   fetchShowMock.mockReset();
+  fetchAskableMock.mockReset();
+  fetchAskableMock.mockResolvedValue(aCatalogueTitleDetail({ kind: "series", id: "95396" }));
   collectionsMock.mockReset();
   collectionsMock.mockResolvedValue([]);
 });

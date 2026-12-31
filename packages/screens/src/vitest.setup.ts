@@ -5,9 +5,10 @@ import { toast } from "sonner";
 import { MotionGlobalConfig } from "motion/react";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { tidyAfterATest } from "@ValenceScreens/testing/tidyAfterATest";
-import { quietLateRenderWarnings } from "@valence/ui/src/testing/quietLateRenderWarnings";
+import { failOnConsole } from "@ValenceCore/testing/failOnConsole";
 import "@valence/ui/src/testing/stubMediaElements";
-import "@valence/ui/src/testing/stubLayout";
+import "@ValenceUI/stubLayout";
+import "@ValenceUI/stubChartLayout";
 
 /**
  * Gives the tests web storage back, on a Node that has taken it away.
@@ -195,6 +196,8 @@ answerAnimationFrames();
 
 MotionGlobalConfig.skipAnimations = true;
 
+Reflect.set(globalThis, "BASE_UI_ANIMATIONS_DISABLED", true);
+
 /**
  * Gives a screen longer to arrive than a second.
  *
@@ -279,7 +282,9 @@ if (typeof Element !== "undefined" && !("animate" in Element.prototype)) {
 
 afterEach(tidyAfterATest);
 
-quietLateRenderWarnings(console);
+failOnConsole({ beforeEach, afterEach }, console, [
+  /You have Reduced Motion enabled on your device/u,
+]);
 
 /**
  * Takes back everything that outlives the component that made it.
