@@ -16,6 +16,7 @@ import {
 } from "react-native";
 import type { ImageStyle, StyleProp, ViewProps } from "react-native";
 import { drawListsAtOnce } from "@ValenceNative/testing/drawListsAtOnce";
+import { cleanUpInsteadOfTestingLibrary } from "@ValenceNative/testing/cleanUpInsteadOfTestingLibrary";
 
 jest.mock("@react-native-async-storage/async-storage", () => mockAsyncStorage);
 
@@ -311,3 +312,5 @@ jest.mock("react-native-google-cast", () => ({
 }));
 
 drawListsAtOnce();
+
+cleanUpInsteadOfTestingLibrary(process.env);

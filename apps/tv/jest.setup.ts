@@ -3,6 +3,7 @@ import { createElement as mockCreateElement } from "react";
 import { View as mockView } from "react-native";
 import type { ReactNode } from "react";
 import { drawListsAtOnce } from "@ValenceNative/testing/drawListsAtOnce";
+import { cleanUpInsteadOfTestingLibrary } from "@ValenceNative/testing/cleanUpInsteadOfTestingLibrary";
 
 const mockPalette = {
   "color-surface": "#0d0d0d",
@@ -95,3 +96,5 @@ jest.mock("expo", () => ({
 }));
 
 drawListsAtOnce();
+
+cleanUpInsteadOfTestingLibrary(process.env);
