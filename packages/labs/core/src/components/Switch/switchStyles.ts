@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority';
 const switchStyles = cva(
   [
     'group/switch v-switch inline-flex cursor-pointer items-center gap-3 font-sans text-(length:--fs) leading-[1.35] font-normal text-text select-none [-webkit-tap-highlight-color:transparent]',
-    '[--fs:14.5px] [--gap:max(4px,calc(var(--h)*0.14))] [--h:26px] [--kh:calc(var(--h)-var(--gap)*2)] [--knob-off:var(--color-white)] [--knob-on:color-mix(in_oklab,var(--color-text)_10%,var(--color-raised))] [--kw:calc(var(--h)*1.231)] [--off:color-mix(in_srgb,var(--color-muted)_25%,transparent)] [--on:var(--color-text)] [--w:calc(var(--h)*2.15)]',
+    '[--fs:14.5px] [--gap:max(4px,calc(var(--h)*0.14))] [--h:26px] [--kh:calc(var(--h)-var(--gap)*2)] [--knob-off:var(--color-white)] [--knob-on:var(--ghost-mark-on,light-dark(color-mix(in_oklab,var(--color-text)_10%,var(--color-raised)),var(--color-text)))] [--kw:calc(var(--h)*1.231)] [--off:var(--ghost-track,color-mix(in_srgb,var(--color-muted)_25%,transparent))] [--on:var(--ghost-mark,light-dark(var(--color-text),var(--color-field)))] [--w:calc(var(--h)*2.15)]',
     'data-disabled:cursor-not-allowed data-disabled:opacity-50 has-data-readonly:cursor-default',
   ].join(' '),
   {

@@ -13,7 +13,7 @@ import { DeviceLabel } from '@ValenceScreens/components/DeviceLabel/DeviceLabel'
 import { translateMessage } from '@ValenceI18n/translateMessage';
 import { t } from '@ValenceI18n/t';
 import { tidyTheCode } from '@ValenceCore/functions/tidyTheCode';
-import type { DeviceApprovalProps } from './DeviceApproval.types';
+import type { DeviceApprovalProps } from '@ValenceScreens/components/DeviceApproval/DeviceApproval.types';
 
 type Standing = 'asking' | 'reading' | 'unknown' | 'allowed' | 'refused' | 'wrong';
 
@@ -78,7 +78,7 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
       </header>
 
       <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
-        <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
+        <h1 className="text-4xl font-semibold text-text sm:text-5xl">
           {isKodi ? t('common.signInToKodi') : t('common.signInATelevision')}
         </h1>
 
@@ -125,8 +125,6 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
             <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant="primary"
-                size="lg"
-                shape="pill"
                 morph={false}
                 loading={isAnswering}
                 onClick={() => {
@@ -138,8 +136,6 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
 
               <Button
                 variant="ghost"
-                size="lg"
-                shape="pill"
                 morph={false}
                 disabled={isAnswering}
                 onClick={() => {
@@ -163,8 +159,6 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
               {...(standing === 'wrong' ? { error: t('common.thatCodeHasRunOutOr') } : {})}
             >
               <Input
-                size="lg"
-                shape="pill"
                 code
                 autoFocus
                 autoComplete="one-time-code"
@@ -176,7 +170,6 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
                   <Button
                     type="submit"
                     variant="primary"
-                    shape="pill"
                     icon={ArrowRightIcon}
                     label={t('common.continue')}
                     tooltip={false}

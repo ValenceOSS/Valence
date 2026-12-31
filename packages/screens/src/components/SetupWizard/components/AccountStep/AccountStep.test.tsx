@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { AccountStep } from './AccountStep';
+import { AccountStep } from '@ValenceScreens/components/SetupWizard/components/AccountStep/AccountStep';
 import type { AccountDraft } from '@ValenceScreens/components/SetupWizard/SetupWizard.types';
 
 const EMPTY: AccountDraft = { name: '', username: '', email: '', password: '', again: '' };

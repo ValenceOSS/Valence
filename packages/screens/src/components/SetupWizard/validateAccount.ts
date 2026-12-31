@@ -1,7 +1,10 @@
 import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
 import { UsernameSchema } from '@ValenceContracts/schemas/SetupLink';
 import { t } from '@ValenceI18n/t';
-import type { AccountDraft, AccountErrors } from './SetupWizard.types';
+import type {
+  AccountDraft,
+  AccountErrors,
+} from '@ValenceScreens/components/SetupWizard/SetupWizard.types';
 import { EMAIL_PATTERN } from '@ValenceContracts/constants/EMAIL_PATTERN';
 
 /**

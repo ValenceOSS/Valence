@@ -27,7 +27,7 @@ import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayI
 import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
 import type { ChoosingStep } from '@ValenceClient/profiles/ChoosingStep';
 import { WayInMark } from '@ValenceScreens/components/WayInMark/WayInMark';
-import type { WhoIsWatchingProps } from './WhoIsWatching.types';
+import type { WhoIsWatchingProps } from '@ValenceScreens/components/WhoIsWatching/WhoIsWatching.types';
 import { t } from '@ValenceI18n/t';
 import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
 import { useChoosingAPin } from '@ValenceClient/profiles/useChoosingAPin';
@@ -246,48 +246,48 @@ const WhoIsWatching = ({
                       pick(profile);
                     }}
                     className={cn(
-                      profiles.length <= 6
-                        ? '[&&]:w-[clamp(7rem,11vw,10rem)]'
-                        : '[&&]:w-[clamp(6rem,8.5vw,8rem)]',
-                      '[&&]:h-auto [&&]:bg-transparent [&&]:p-0 [&&]:outline-offset-8 [&_.v-btn-text]:w-full [&_.v-btn-text]:flex-col-reverse [&_.v-btn-text]:gap-3',
+                      '[&>.v-btn-text]:w-full',
+                      profiles.length <= 6 ? 'w-28 sm:w-36 lg:w-40' : 'w-24 sm:w-28 lg:w-32',
                     )}
                   >
-                    <span className="flex w-full flex-col items-center gap-0.5">
-                      <span
-                        className={cn(
-                          'w-full truncate text-center text-sm font-medium transition-colors duration-200 sm:text-base',
-                          pointed === profile.id ? 'text-text' : 'text-text/60',
-                        )}
-                      >
-                        {profile.name}
+                    <span className="flex w-full flex-col-reverse gap-3">
+                      <span className="flex w-full flex-col items-center gap-0.5">
+                        <span
+                          className={cn(
+                            'w-full truncate text-center text-sm font-medium transition-colors duration-200 sm:text-base',
+                            pointed === profile.id ? 'text-text' : 'text-muted',
+                          )}
+                        >
+                          {profile.name}
+                        </span>
+
+                        {profile.needsAPin === true ? (
+                          <span aria-hidden className="text-xs text-muted">
+                            {t('screens.profileFace.pinSetupRequired')}
+                          </span>
+                        ) : null}
                       </span>
 
-                      {profile.needsAPin === true ? (
-                        <span aria-hidden className="text-xs text-muted">
-                          {t('screens.profileFace.pinSetupRequired')}
-                        </span>
-                      ) : null}
+                      <motion.span
+                        layoutId={`chosen-${round.toString()}-${profile.id}`}
+                        transition={move}
+                        {...(prefersReducedMotion === true ? {} : { whileTap: { scale: 0.97 } })}
+                        data-face-lands={profile.id === arriving ? true : undefined}
+                        className={cn(
+                          'relative block w-full',
+                          profile.id === arriving ? ARRIVING : '',
+                        )}
+                      >
+                        <FaceTileRing isLit={pointed === profile.id}>
+                          <ProfileFace
+                            profile={profile}
+                            shape="tile"
+                            showsPin
+                            className="aspect-square w-full text-5xl"
+                          />
+                        </FaceTileRing>
+                      </motion.span>
                     </span>
-
-                    <motion.span
-                      layoutId={`chosen-${round.toString()}-${profile.id}`}
-                      transition={move}
-                      {...(prefersReducedMotion === true ? {} : { whileTap: { scale: 0.97 } })}
-                      data-face-lands={profile.id === arriving ? true : undefined}
-                      className={cn(
-                        'relative block w-full',
-                        profile.id === arriving ? ARRIVING : '',
-                      )}
-                    >
-                      <FaceTileRing isLit={pointed === profile.id}>
-                        <ProfileFace
-                          profile={profile}
-                          shape="tile"
-                          showsPin
-                          className="aspect-square w-full text-[clamp(2.5rem,4vw,3.5rem)]"
-                        />
-                      </FaceTileRing>
-                    </motion.span>
                   </Button>
                 </motion.li>
               ))}
@@ -335,7 +335,7 @@ const WhoIsWatching = ({
 
               <motion.h1
                 {...rise(0.08)}
-                className="min-w-0 text-3xl leading-tight font-semibold tracking-[-0.02em] break-words text-text sm:text-4xl"
+                className="min-w-0 text-3xl font-semibold break-words text-text sm:text-4xl"
               >
                 {step.kind === 'newPin' ? t('screens.whoIsWatching.choosePin') : chosen.name}
               </motion.h1>
@@ -379,8 +379,6 @@ const WhoIsWatching = ({
                   >
                     <Input
                       type="password"
-                      size="lg"
-                      shape="pill"
                       placeholder={t('common.password')}
                       autoFocus
                       value={password}
@@ -394,7 +392,6 @@ const WhoIsWatching = ({
                           type="submit"
                           variant="primary"
                           size="sm"
-                          shape="pill"
                           icon={ArrowRightIcon}
                           label={t('common.continue')}
                           tooltip={false}
@@ -426,7 +423,6 @@ const WhoIsWatching = ({
                     <OtpInput
                       length={PIN_DIGITS}
                       mask
-                      size="lg"
                       autoFocus
                       disabled={isAsking}
                       value={isSettingAPin ? choosing.typed : pin}

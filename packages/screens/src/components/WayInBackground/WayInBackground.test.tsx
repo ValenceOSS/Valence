@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { WayInBackground } from './WayInBackground';
+import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
 
 describe('WayInBackground', () => {
   it('draws the picture an operator put behind the way in', () => {

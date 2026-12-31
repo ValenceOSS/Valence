@@ -5,7 +5,7 @@ import { cn } from '@ValenceLabs/core/functions/cn';
 import { registerPasskey } from '@ValenceClient/session/auth';
 import { t } from '@ValenceI18n/t';
 import { describePasskeyUnavailability } from '@ValenceScreens/passkeys/isPasskeySupported';
-import type { PasskeyOfferProps } from './PasskeyOffer.types';
+import type { PasskeyOfferProps } from '@ValenceScreens/components/PasskeyOffer/PasskeyOffer.types';
 
 /**
  * The offer of a passkey for the account signed in, as something to take or leave: a way to make one
@@ -60,8 +60,6 @@ const PasskeyOffer = ({ onMade, className }: PasskeyOfferProps) => {
   return (
     <div className={cn('flex flex-col gap-2', className)}>
       <Button
-        variant="glass"
-        shape="pill"
         icon={KeyIcon}
         morph={false}
         loading={isMaking}

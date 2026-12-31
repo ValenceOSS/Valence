@@ -1,17 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Spinner } from '@ValenceUI/Spinner';
-import { TextField } from '@ValenceUI/TextField';
+import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
+import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
+import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
 import { fetchImportPeople } from '@ValenceClient/imports/fetchImportPeople';
 import { givePlexPin } from '@ValenceClient/imports/givePlexPin';
 import type { MediaImportPerson } from '@ValenceContracts/schemas/MediaImport';
 import { t } from '@ValenceI18n/t';
 import { Choice } from '@ValenceScreens/components/Choice/Choice';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import type { PeopleStepProps } from './PeopleStep.types';
+import { Card } from '@ValenceLabs/core/components/Card/Card';
+import type { PeopleStepProps } from '@ValenceScreens/components/ImportWizard/components/PeopleStep/PeopleStep.types';
 
 const NOBODY = '';
 
@@ -53,9 +54,10 @@ const PeopleStep = ({ source, onContinue, onBack }: PeopleStepProps) => {
 
   if (problem !== null) {
     return (
-      <CouldNotRead
-        said={problem}
-        isTryingAgain={false}
+      <ErrorState
+        size="section"
+        title={t('error.common.thatCouldNotBeDone')}
+        detail={problem}
         onTryAgain={() => {
           void read();
         }}
@@ -64,9 +66,7 @@ const PeopleStep = ({ source, onContinue, onBack }: PeopleStepProps) => {
   }
 
   if (people === null) {
-    return (
-      <Spinner isCentered size="sm" label={t('screens.importWizard.peopleStep.readingWhoIsOnIt')} />
-    );
+    return <Spinner center="area" label={t('screens.importWizard.peopleStep.readingWhoIsOnIt')} />;
   }
 
   const giveTheirPin = async (person: MediaImportPerson) => {
@@ -87,9 +87,7 @@ const PeopleStep = ({ source, onContinue, onBack }: PeopleStepProps) => {
 
   return (
     <div className="flex flex-col gap-6">
-      <PanelCard
-        title={t('screens.importWizard.peopleStep.everybodyOnSource', { source: source.name })}
-      >
+      <Card title={t('screens.importWizard.peopleStep.everybodyOnSource', { source: source.name })}>
         <div className="flex flex-col gap-5">
           <Choice
             label={t('screens.importWizard.peopleStep.whichOfThemIsYou')}
@@ -103,7 +101,7 @@ const PeopleStep = ({ source, onContinue, onBack }: PeopleStepProps) => {
             }}
           />
 
-          <p className="text-sm text-text-muted">
+          <p className="text-sm text-muted">
             {t('screens.importWizard.peopleStep.yourOwnAccountIsUsedForYou')}
           </p>
 
@@ -130,35 +128,34 @@ const PeopleStep = ({ source, onContinue, onBack }: PeopleStepProps) => {
                   />
 
                   {person.isAdministrator ? (
-                    <Badge size="sm" tone="quiet">
-                      {t('common.administrator')}
-                    </Badge>
+                    <Badge tone="quiet">{t('common.administrator')}</Badge>
                   ) : null}
 
                   {person.isDisabled ? (
-                    <Badge size="sm" tone="quiet">
-                      {t('screens.importWizard.peopleStep.disabled')}
-                    </Badge>
+                    <Badge tone="quiet">{t('screens.importWizard.peopleStep.disabled')}</Badge>
                   ) : null}
                 </div>
 
                 {person.access === 'needsPin' ? (
                   <div className="flex flex-wrap items-end gap-2 ps-7">
-                    <TextField
+                    <Field
                       label={t('screens.importWizard.peopleStep.theirPin')}
-                      type="password"
-                      value={pins[person.id] ?? ''}
-                      onValueChange={(pin) => {
-                        setPins((held) => ({ ...held, [person.id]: pin }));
-                      }}
                       description={t(
                         'screens.importWizard.peopleStep.withoutTheirPinTheyAreLeftOut',
                       )}
-                      autoComplete="new-password"
                       {...(pinProblems[person.id] === undefined || pinProblems[person.id] === ''
                         ? {}
                         : { error: pinProblems[person.id] })}
-                    />
+                    >
+                      <Input
+                        type="password"
+                        value={pins[person.id] ?? ''}
+                        onValueChange={(pin) => {
+                          setPins((held) => ({ ...held, [person.id]: pin }));
+                        }}
+                        autoComplete="new-password"
+                      />
+                    </Field>
 
                     <Button
                       variant="secondary"
@@ -173,7 +170,7 @@ const PeopleStep = ({ source, onContinue, onBack }: PeopleStepProps) => {
                 ) : null}
 
                 {person.access === 'unreadable' ? (
-                  <p className="ps-7 text-sm text-text-muted">
+                  <p className="ps-7 text-sm text-muted">
                     {t('screens.importWizard.peopleStep.plexWillNotShareTheirWatching')}
                   </p>
                 ) : null}
@@ -181,16 +178,13 @@ const PeopleStep = ({ source, onContinue, onBack }: PeopleStepProps) => {
             ))}
           </ul>
         </div>
-      </PanelCard>
+      </Card>
 
       <div className="flex items-center justify-between gap-3">
-        <Button variant="ghost" className="-ms-3" onClick={onBack}>
-          {t('common.back')}
-        </Button>
+        <Button onClick={onBack}>{t('common.back')}</Button>
 
         <Button
-          variant="confirm"
-          size="lg"
+          variant="primary"
           onClick={() => {
             onContinue({ skipUserIds: [...left], meUserId: me });
           }}

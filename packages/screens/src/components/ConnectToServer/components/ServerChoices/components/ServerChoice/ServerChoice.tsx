@@ -5,7 +5,7 @@ import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/Framed
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
 import { cn } from '@ValenceLabs/core/functions/cn';
-import type { ServerChoiceProps } from './ServerChoice.types';
+import type { ServerChoiceProps } from '@ValenceScreens/components/ConnectToServer/components/ServerChoices/components/ServerChoice/ServerChoice.types';
 import { t } from '@ValenceI18n/t';
 
 const TWO_LINES = '\u00a0';
@@ -33,13 +33,12 @@ const ServerChoice = ({ choice, onChoose, isDisabled }: ServerChoiceProps) => {
   return (
     <Button
       type="button"
-      variant="ghost"
-      size="lg"
+      variant="plain"
       morph={false}
       tooltip={false}
       className={cn(
-        'relative overflow-hidden [&&]:h-auto [&&]:w-full [&&]:justify-start [&&]:rounded-none [&&]:px-4 [&&]:py-3 [&&]:text-start [&_.v-btn-text]:flex [&_.v-btn-text]:w-full [&_.v-btn-text]:items-center [&_.v-btn-text]:gap-3 [&+&]:border-t [&+&]:border-line',
-        hasBackdrop && '[&&]:text-on-scrim',
+        'relative w-full justify-start overflow-hidden rounded-none px-4 py-3 text-start pointer-fine:hover:bg-wash [&+&]:border-t [&+&]:border-line [&>.v-btn-text]:flex [&>.v-btn-text]:w-full [&>.v-btn-text]:items-center [&>.v-btn-text]:gap-3',
+        hasBackdrop && 'text-on-scrim',
       )}
       disabled={isDisabled}
       aria-label={choice.detail === undefined ? choice.label : `${choice.label}, ${choice.detail}`}

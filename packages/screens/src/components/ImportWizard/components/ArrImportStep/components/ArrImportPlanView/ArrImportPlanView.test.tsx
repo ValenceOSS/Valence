@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
 import type { ArrImportPlan } from '@ValenceContracts/schemas/ArrImport';
-import { ArrImportPlanView } from './ArrImportPlanView';
+import { ArrImportPlanView } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/ArrImportPlanView';
 
 const PLAN: ArrImportPlan = {
   sources: [

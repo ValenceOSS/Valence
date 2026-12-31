@@ -67,8 +67,9 @@ describe('SignInCard', () => {
     renderWithAnswers(<SignInCard overview={anAdminOverview()} />);
 
     await user.click(screen.getByRole('button', { name: 'Change' }));
+    await user.click(await screen.findByRole('button', { name: 'Add another address' }));
     await user.type(
-      await screen.findByLabelText('Add another address'),
+      screen.getByRole('textbox', { name: 'Add another address' }),
       'http://192.168.1.40:8420{Enter}',
     );
     await user.click(screen.getByRole('button', { name: 'Save' }));

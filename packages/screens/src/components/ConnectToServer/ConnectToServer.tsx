@@ -11,15 +11,15 @@ import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
 import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
 import { WayInMark } from '@ValenceScreens/components/WayInMark/WayInMark';
 import { readServerAddress } from '@ValenceClient/session/readServerAddress';
-import { reachServer } from './reachServer';
-import { ServerChoices } from './components/ServerChoices/ServerChoices';
-import type { ConnectToServerProps } from './ConnectToServer.types';
+import { reachServer } from '@ValenceScreens/components/ConnectToServer/reachServer';
+import { ServerChoices } from '@ValenceScreens/components/ConnectToServer/components/ServerChoices/ServerChoices';
+import type { ConnectToServerProps } from '@ValenceScreens/components/ConnectToServer/ConnectToServer.types';
 import { t } from '@ValenceI18n/t';
 import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
 import { readServerBrand } from '@ValenceClient/session/readServerBrand';
 import { useServerBrands } from '@ValenceClient/session/useServerBrands';
 import { useServerBackdrops } from '@ValenceClient/session/useServerBackdrops';
-import type { ServerChoice } from './components/ServerChoices/ServerChoices.types';
+import type { ServerChoice } from '@ValenceScreens/components/ConnectToServer/components/ServerChoices/ServerChoices.types';
 
 /**
  * An address as somebody would say it, without the part a browser adds for them.
@@ -36,7 +36,7 @@ const withoutScheme = (address: string): string => address.replace(/^https?:\/\/
  *
  * Dressed as the way in, because it is the way in. This and the profile gate are the two screens
  * somebody meets before there is anything of theirs to look at, and they are one moment rather than
- * two: the same backdrop, the same mark above the same size of heading, the same pill of a field and
+ * two: the same backdrop, the same mark above the same size of heading, the same field and
  * the same button under it. Drawn as an ordinary form on a flat page, the first screen of the
  * application looked like a setup step for something else.
  *
@@ -187,7 +187,7 @@ const ConnectToServer = ({
         <motion.h1
           variants={revealVariants(prefersReducedMotion)}
           transition={revealTransition(prefersReducedMotion, 'heavy')}
-          className="text-center text-3xl leading-tight font-semibold tracking-[-0.03em] text-balance text-text sm:text-4xl"
+          className="text-center text-3xl font-semibold text-balance text-text sm:text-4xl"
         >
           {t('common.whichValenceIsYours')}
         </motion.h1>
@@ -239,7 +239,6 @@ const ConnectToServer = ({
               value={typed}
               onValueChange={setTyped}
               placeholder="valence.example.com"
-              size="lg"
               autoComplete="url"
               inputMode="url"
               {...(isFoundOffered || usedBefore.length > 0 ? {} : { autoFocus: true })}
@@ -260,7 +259,7 @@ const ConnectToServer = ({
         </motion.form>
       </motion.div>
 
-      <p className="absolute inset-x-6 bottom-8 truncate text-center text-xs text-text/40">
+      <p className="absolute inset-x-6 bottom-8 truncate text-center text-xs text-muted">
         {build ?? '© Valence'}
       </p>
     </main>

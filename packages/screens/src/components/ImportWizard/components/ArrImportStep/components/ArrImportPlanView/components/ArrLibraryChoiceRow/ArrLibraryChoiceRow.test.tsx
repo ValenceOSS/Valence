@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { ArrLibraryChoiceRow } from './ArrLibraryChoiceRow';
+import { ArrLibraryChoiceRow } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/components/ArrLibraryChoiceRow/ArrLibraryChoiceRow';
 
 const LIBRARY = {
   libraryId: 'films',

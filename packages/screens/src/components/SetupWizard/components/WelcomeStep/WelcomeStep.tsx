@@ -1,18 +1,17 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'motion/react';
-import { ArrowRight as ArrowRightIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SelectField } from '@ValenceUI/SelectField';
-import { TextField } from '@ValenceUI/TextField';
-import { popArrival } from '@ValenceUI/animations/reveal';
+import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { Field } from '@ValenceLabs/core/components/Field/Field';
+import { Input } from '@ValenceLabs/core/components/Input/Input';
+import { Select } from '@ValenceLabs/core/components/Select/Select';
+import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
+import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
 import { t } from '@ValenceI18n/t';
 import { languageChoices } from '@ValenceClient/language/languageChoices';
 import { CopyableAddress } from '@ValenceScreens/components/CopyableAddress/CopyableAddress';
 import { DOCKER_COMMANDS } from '@ValenceScreens/admin/DOCKER_COMMANDS';
 import { SetupStepFrame } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame';
-import { PosterDrift } from './components/PosterDrift/PosterDrift';
-import type { WelcomeStepProps } from './WelcomeStep.types';
+import type { WelcomeStepProps } from '@ValenceScreens/components/SetupWizard/components/WelcomeStep/WelcomeStep.types';
 
 const BUTTON_LEAD = 0.45;
 
@@ -39,51 +38,76 @@ const WelcomeStep = ({
   const prefersReducedMotion = useReducedMotionConfig();
   const formId = useId();
   const hasCode = setupCode.trim() !== '';
+  const [isAsked, setIsAsked] = useState(false);
+  const shown =
+    problem ??
+    (isAsked && !hasCode ? t('screens.setupWizard.welcomeStep.enterTheSetupCode') : null);
 
   return (
     <SetupStepFrame
       title={t('screens.setupWizard.setUpValence')}
-      lead={t('screens.setupWizard.welcomeStep.nobodyHasAnAccountHereYet')}
       actions={
-        <motion.span className="flex" {...popArrival(BUTTON_LEAD, prefersReducedMotion === true)}>
-          <Button type="submit" form={formId} variant="confirm" size="lg" disabled={!hasCode}>
+        <motion.span
+          className="flex"
+          initial={{ opacity: 0, scale: prefersReducedMotion === true ? 1 : 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ ...revealTransition(prefersReducedMotion, 'bouncy'), delay: BUTTON_LEAD }}
+        >
+          <Button type="submit" form={formId} variant="primary" morph={false}>
             {t('screens.setupWizard.welcomeStep.makeYourAccount')}
-            <Icon of={ArrowRightIcon} size={16} />
           </Button>
         </motion.span>
       }
-      aside={<PosterDrift />}
     >
       <form
         id={formId}
         noValidate
-        className="flex max-w-sm flex-col gap-5"
+        className="flex w-full flex-col gap-5"
         onSubmit={(event) => {
           event.preventDefault();
+
+          setIsAsked(true);
 
           if (hasCode) {
             onBegin();
           }
         }}
       >
-        <SelectField
+        <Field
           label={t('common.language')}
-          options={languageChoices(t('screens.adminArea.serverCard.eachDevicesOwn'))}
-          value={language}
-          onSelect={onLanguageChange}
           description={t('screens.setupWizard.welcomeStep.languageDetail')}
-        />
+        >
+          <Select
+            value={language}
+            onValueChange={(picked) => {
+              if (picked !== null) {
+                onLanguageChange(picked);
+              }
+            }}
+            className="w-full"
+          >
+            {languageChoices(t('screens.adminArea.serverCard.userDefined')).map((choice) => (
+              <SelectItem key={choice.id} value={choice.id}>
+                {choice.label}
+              </SelectItem>
+            ))}
+          </Select>
+        </Field>
 
-        <TextField
+        <Field
           label={t('screens.setupWizard.welcomeStep.setupCode')}
-          value={setupCode}
-          onValueChange={onSetupCodeChange}
-          autoComplete="off"
-          hasFocusOnMount
           description={t('screens.setupWizard.welcomeStep.onlyTheLatestCodeWorks')}
-          descriptionPlacement="below"
-          {...(problem === null ? {} : { error: problem })}
-        />
+          {...(shown === null ? {} : { error: shown })}
+        >
+          <Input
+            code
+            autoComplete="off"
+            spellCheck={false}
+            autoFocus
+            value={setupCode}
+            onValueChange={onSetupCodeChange}
+          />
+        </Field>
 
         <CopyableAddress
           title={t('screens.setupWizard.welcomeStep.showTheSetupCode')}

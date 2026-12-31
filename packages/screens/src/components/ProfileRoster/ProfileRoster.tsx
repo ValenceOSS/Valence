@@ -139,7 +139,6 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
                 {mayMakeKids ? (
                   <ToggleGroup
                     label={t('screens.householdProfiles.ageGroup')}
-                    size="sm"
                     value={isKids ? 'child' : 'adult'}
                     onValueChange={(id) => {
                       setIsKids(id === 'child');
@@ -152,9 +151,7 @@ const ProfileRoster = ({ profiles, menuFor, mayMakeKids = false, onAdd }: Profil
               </div>
 
               <div className="flex justify-end gap-2">
-                <Button variant="ghost" onClick={close}>
-                  {t('common.cancel')}
-                </Button>
+                <Button onClick={close}>{t('common.cancel')}</Button>
 
                 <Button
                   type="submit"

@@ -264,7 +264,7 @@ const ServerCard = ({ overview }: ServerCardProps) => {
           <SettingMenu
             label={t('common.language')}
             value={language ?? SAME_AS_THE_DEVICE}
-            options={languageChoices(t('screens.adminArea.serverCard.eachDevicesOwn'))}
+            options={languageChoices(t('screens.adminArea.serverCard.userDefined'))}
             onSelect={(id) => {
               changeLanguage(isLanguage(id) ? id : null);
             }}

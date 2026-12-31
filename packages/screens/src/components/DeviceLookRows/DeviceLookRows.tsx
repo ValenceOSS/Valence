@@ -90,7 +90,6 @@ const DeviceLookRows = () => {
         }
       >
         <ToggleGroup
-          size="sm"
           fill
           className="w-64 max-w-full"
           label={t('common.accentColour')}
@@ -109,7 +108,6 @@ const DeviceLookRows = () => {
 
       <ListRow title={t('common.textSize')} description={t('screens.accountArea.short.textSize')}>
         <ToggleGroup
-          size="sm"
           fill
           className="w-64 max-w-full"
           label={t('common.textSize')}
@@ -137,7 +135,6 @@ const DeviceLookRows = () => {
         }
       >
         <ToggleGroup
-          size="sm"
           fill
           className="w-64 max-w-full"
           label={t('common.movement')}
@@ -165,7 +162,6 @@ const DeviceLookRows = () => {
         }
       >
         <ToggleGroup
-          size="sm"
           fill
           className="w-64 max-w-full"
           label={t('screens.accountArea.transparency')}
@@ -188,7 +184,6 @@ const DeviceLookRows = () => {
           description={t('screens.accountArea.profileSettings.theIconOnTheTaskbar')}
         >
           <ToggleGroup
-            size="sm"
             fill
             className="w-64 max-w-full"
             label={t('screens.accountArea.profileSettings.appIcon')}

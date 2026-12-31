@@ -2,8 +2,8 @@ import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Answer } from '@ValenceClient/admin/sendToServer';
 import type { MediaImportRun } from '@ValenceContracts/schemas/MediaImport';
-import { aMediaImportRun } from './aMediaImportRun';
-import { useImportRun } from './useImportRun';
+import { aMediaImportRun } from '@ValenceScreens/components/ImportWizard/aMediaImportRun';
+import { useImportRun } from '@ValenceScreens/components/ImportWizard/useImportRun';
 
 const fetchImportRun = vi.fn<(runId: string) => Promise<Answer<MediaImportRun>>>();
 

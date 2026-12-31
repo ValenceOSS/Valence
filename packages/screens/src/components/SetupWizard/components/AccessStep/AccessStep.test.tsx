@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { AccessStep } from './AccessStep';
-import type { AccessStepProps } from './AccessStep.types';
+import { AccessStep } from '@ValenceScreens/components/SetupWizard/components/AccessStep/AccessStep';
+import type { AccessStepProps } from '@ValenceScreens/components/SetupWizard/components/AccessStep/AccessStep.types';
 
 const DETECTED = 'http://192.168.1.40:8420';
 
@@ -51,10 +51,8 @@ describe('AccessStep', () => {
   it('lists the trusted addresses, marking the one this browser came in on', () => {
     render(<Held />);
 
-    const list = screen.getByRole('list');
-
-    expect(list).toHaveTextContent(DETECTED);
-    expect(list).toHaveTextContent('This browser');
+    expect(screen.getByDisplayValue(DETECTED)).toBeInTheDocument();
+    expect(screen.getByText('This browser')).toBeInTheDocument();
   });
 
   it('stops trusting an address, and will not make the account with none', async () => {
@@ -62,8 +60,10 @@ describe('AccessStep', () => {
 
     await userEvent.click(screen.getByRole('button', { name: `Remove ${DETECTED}` }));
 
-    expect(screen.getByText('Enter at least one origin.')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Create my account' })).toBeDisabled();
+    expect(await screen.findByText('Enter at least one origin.')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'Create my account' })).toBeDisabled();
+    });
   });
 
   it('explains what secure cookies mean either way', async () => {
@@ -119,21 +119,21 @@ describe('AccessStep', () => {
     const sharing = screen.getByRole('switch', { name: 'Share anonymous usage statistics' });
 
     expect(sharing).toBeChecked();
-    expect(screen.getByRole('link', { name: 'What is sent, and why' })).toHaveAttribute(
-      'href',
-      'https://docs.getvalence.app/use/telemetry',
-    );
+    expect(
+      screen.getByRole('link', { name: 'What is sent, and why(opens in a new tab)' }),
+    ).toHaveAttribute('href', 'https://docs.getvalence.app/use/telemetry');
 
     await userEvent.click(sharing);
 
     expect(sharing).not.toBeChecked();
   });
 
-  it('says sharing is turned off by the environment, and offers no choice', () => {
+  it('leaves out the choice to share statistics when the environment has turned it off', () => {
     render(<Held isTelemetryOffByEnvironment />);
 
-    expect(screen.getByRole('switch', { name: 'Share anonymous usage statistics' })).toBeDisabled();
-    expect(screen.getByText(/VALENCE_TELEMETRY or DO_NOT_TRACK/u)).toBeInTheDocument();
+    expect(
+      screen.queryByRole('switch', { name: 'Share anonymous usage statistics' }),
+    ).not.toBeInTheDocument();
   });
 
   it('says why making the account failed', () => {

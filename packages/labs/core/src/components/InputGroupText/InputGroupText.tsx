@@ -10,7 +10,7 @@ const InputGroupText = ({ className, ...rest }: ComponentProps<'span'>) => {
       {...rest}
       aria-hidden="true"
       className={cn(
-        'v-input-addon [--radius:calc(var(--h)*var(--round))] [--px:12px] [--fs:14px] flex items-center px-(--px) bg-wash [box-shadow:inset_0_0_0_1px_var(--color-border)] text-muted [font:400_var(--fs)/1_var(--font-sans)] whitespace-nowrap select-none data-[size=xs]:[--px:8px] data-[size=xs]:[--fs:12.5px] data-[size=sm]:[--px:10px] data-[size=sm]:[--fs:13px] data-[size=lg]:[--px:16px] data-[size=lg]:[--fs:16px] data-[size=xl]:[--px:20px] data-[size=xl]:[--fs:19px]',
+        'v-input-addon [--radius:calc(var(--h)*var(--round))] [--px:12px] [--fs:14px] flex items-center px-(--px) bg-field [box-shadow:inset_0_0_0_1px_var(--color-border)] text-muted [font:400_var(--fs)/1_var(--font-sans)] whitespace-nowrap select-none data-[size=xs]:[--px:8px] data-[size=xs]:[--fs:12.5px] data-[size=sm]:[--px:10px] data-[size=sm]:[--fs:13px] data-[size=lg]:[--px:16px] data-[size=lg]:[--fs:16px] data-[size=xl]:[--px:20px] data-[size=xl]:[--fs:19px]',
         className,
       )}
       data-size={group?.size ?? 'md'}

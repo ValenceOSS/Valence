@@ -4,7 +4,7 @@ import { Smartphone as SmartphoneIcon } from '@keyline-icons/react';
 import { revealTransition, revealVariants, staggerVariants } from '@ValenceUI/animations/reveal';
 import { BrandGlyph } from '@ValenceUI/BrandGlyph';
 import { Doodle } from '@ValenceUI/Doodle';
-import { BubbleWord } from '@ValenceLanding/components/HomePage/components/HomeIntro/components/BubbleWord/BubbleWord';
+import { BubbleWord } from '@ValenceLabs/core/components/BubbleWord/BubbleWord';
 import { Button } from '@ValenceUI/Button';
 import { Icon } from '@ValenceUI/Icon';
 import { TooltipScope } from '@ValenceUI/TooltipScope';

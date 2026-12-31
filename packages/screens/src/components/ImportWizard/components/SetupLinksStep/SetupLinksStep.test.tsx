@@ -6,7 +6,7 @@ import type { ImportedSetupLinks } from '@ValenceContracts/schemas/MediaImport';
 import type { IssuedSetupLink } from '@ValenceContracts/schemas/SetupLink';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
 import { A_REPORT, aMediaImportRun } from '@ValenceScreens/components/ImportWizard/aMediaImportRun';
-import { SetupLinksStep } from './SetupLinksStep';
+import { SetupLinksStep } from '@ValenceScreens/components/ImportWizard/components/SetupLinksStep/SetupLinksStep';
 
 const makeImportSetupLinks =
   vi.fn<(runId: string, lifetimeDays: number) => Promise<Answer<ImportedSetupLinks>>>();

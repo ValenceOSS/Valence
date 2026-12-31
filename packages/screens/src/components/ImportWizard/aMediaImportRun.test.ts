@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MediaImportRunSchema } from '@ValenceContracts/schemas/MediaImport';
-import { A_REPORT, aMediaImportRun } from './aMediaImportRun';
+import { A_REPORT, aMediaImportRun } from '@ValenceScreens/components/ImportWizard/aMediaImportRun';
 
 describe('aMediaImportRun', () => {
   it('describes an import the way the server does', () => {

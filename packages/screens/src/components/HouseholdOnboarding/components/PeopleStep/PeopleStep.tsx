@@ -6,7 +6,7 @@ import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
 import { ProfileRoster } from '@ValenceScreens/components/ProfileRoster/ProfileRoster';
 import { ForgetProfileButton } from '@ValenceScreens/components/ForgetProfileButton/ForgetProfileButton';
 import type { ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
-import type { PeopleStepProps } from './PeopleStep.types';
+import type { PeopleStepProps } from '@ValenceScreens/components/HouseholdOnboarding/components/PeopleStep/PeopleStep.types';
 import { t } from '@ValenceI18n/t';
 
 /**
@@ -59,8 +59,6 @@ const PeopleStep = ({ onDone }: PeopleStepProps) => {
 
       <Button
         variant="primary"
-        size="lg"
-        shape="pill"
         morph={false}
         className="self-start"
         disabled={!list.isSuccess}

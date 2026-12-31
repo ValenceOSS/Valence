@@ -23,8 +23,16 @@ vi.mock('motion/react', async (original) => {
 
       return [
         scope,
-        (_: Element, to: Record<string, number>) => {
-          motion.moves.push(to);
+        (
+          what: Element | number,
+          to: Record<string, number> | number,
+          options?: { onUpdate?: (now: number) => void },
+        ) => {
+          if (typeof what === 'number' && typeof to === 'number') {
+            options?.onUpdate?.(to);
+          } else if (typeof to !== 'number') {
+            motion.moves.push(to);
+          }
 
           return Promise.resolve();
         },
@@ -79,14 +87,16 @@ describe('FaceFlight', () => {
 
     const onLanded = vi.fn();
 
-    render(<FaceFlight profile={PROFILE} at={AT} onLanded={onLanded} />);
+    const { container } = render(<FaceFlight profile={PROFILE} at={AT} onLanded={onLanded} />);
 
     await waitFor(() => {
       expect(onLanded).toHaveBeenCalled();
     });
 
     expect(motion.moves[0]).toMatchObject({ borderRadius: 80 });
-    expect(motion.moves[1]).toEqual({ x: 736, y: -252, scale: 0.2 });
+    expect(container.firstElementChild).toHaveStyle({
+      transform: 'translate(736px, -252px) scale(0.2)',
+    });
     expect(document.documentElement.dataset['faceArriving']).toBeUndefined();
   });
 
@@ -107,13 +117,39 @@ describe('FaceFlight', () => {
 
     const onLanded = vi.fn();
 
-    render(<FaceFlight profile={PROFILE} at={AT} onLanded={onLanded} />);
+    const { container } = render(<FaceFlight profile={PROFILE} at={AT} onLanded={onLanded} />);
 
     await waitFor(() => {
       expect(onLanded).toHaveBeenCalled();
     });
 
-    expect(motion.moves[1]).toEqual({ x: 0, y: -100, scale: 1 });
+    expect(container.firstElementChild).toHaveStyle({
+      transform: 'translate(0px, -100px) scale(1)',
+    });
+  });
+
+  it('follows its place should it shift while the face is on its way', async () => {
+    const place = document.createElement('span');
+    let looked = 0;
+
+    place.dataset['faceLands'] = '';
+    place.getBoundingClientRect = () => {
+      looked += 1;
+
+      return DOMRect.fromRect({ x: looked > 2 ? 860 : 900, y: 12, width: 32, height: 32 });
+    };
+    document.body.append(place);
+
+    const onLanded = vi.fn();
+    const { container } = render(<FaceFlight profile={PROFILE} at={AT} onLanded={onLanded} />);
+
+    await waitFor(() => {
+      expect(onLanded).toHaveBeenCalled();
+    });
+
+    expect(container.firstElementChild).toHaveStyle({
+      transform: 'translate(696px, -252px) scale(0.2)',
+    });
   });
 
   it('says the face is in the air while it flies, so the bar hides its own', () => {

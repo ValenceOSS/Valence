@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { BATCH, wantedBatchesOf } from './wantedBatchesOf';
+import {
+  BATCH,
+  wantedBatchesOf,
+} from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/wantedBatchesOf';
 
 describe('wantedBatchesOf', () => {
   it('splits things into batches the server takes', () => {

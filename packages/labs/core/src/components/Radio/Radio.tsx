@@ -29,12 +29,12 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
         style={picture === undefined ? { backgroundColor: colour ?? value } : undefined}
       >
         {picture === undefined ? null : (
-          <span className="v-radio-swatch-picture absolute inset-0 grid overflow-hidden rounded-[50%] [corner-shape:round] *:size-full">
+          <span className="v-radio-swatch-picture absolute inset-0 grid overflow-hidden rounded-[calc(8px*var(--round))] *:size-full">
             {picture}
           </span>
         )}
         <BaseRadio.Indicator
-          className="v-radio-swatch-ring [corner-shape:round] absolute -inset-1 rounded-[50%] opacity-0 [box-shadow:0_0_0_2px_var(--color-text)] [transform:scale(0.7)] transition-[transform,opacity] duration-[0.15s,0.15s] ease-[ease-out,ease] data-checked:opacity-100 data-checked:[transform:scale(1)] data-checked:duration-[0.35s,0.1s] data-checked:ease-[var(--bounce-ease),ease] motion-reduce:transition-[opacity]! motion-reduce:duration-[0.15s]! motion-reduce:ease-[ease]!"
+          className="v-radio-swatch-ring absolute -inset-1 rounded-[calc(12px*var(--round))] opacity-0 [box-shadow:0_0_0_2px_var(--color-text)] [transform:scale(0.7)] transition-[transform,opacity] duration-[0.15s,0.15s] ease-[ease-out,ease] data-checked:opacity-100 data-checked:[transform:scale(1)] data-checked:duration-[0.35s,0.1s] data-checked:ease-[var(--bounce-ease),ease] motion-reduce:transition-[opacity]! motion-reduce:duration-[0.15s]! motion-reduce:ease-[ease]!"
           keepMounted
         />
       </BaseRadio.Root>
@@ -55,7 +55,7 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
         >
           {picture ?? (colour === undefined ? null : <span style={{ background: colour }} />)}
           <BaseRadio.Indicator
-            className="v-radio-picture-check [corner-shape:round] absolute -end-0.5 -bottom-0.5 grid size-5 place-items-center rounded-[50%] bg-primary text-on-primary opacity-0 [box-shadow:0_0_0_2.5px_var(--color-surface)] [transform:scale(0.5)] transition-[transform,opacity] duration-[0.15s,0.15s] ease-[ease-out,ease] data-checked:opacity-100 data-checked:[transform:scale(1)] data-checked:duration-[0.35s,0.1s] data-checked:ease-[var(--bounce-ease),ease] motion-reduce:transition-[opacity]! [&>svg]:size-3"
+            className="v-radio-picture-check [corner-shape:round] absolute -end-0.5 -bottom-0.5 grid size-5 place-items-center rounded-[50%] bg-[var(--ghost-mark,light-dark(var(--color-primary),var(--color-field)))] text-[var(--ghost-mark-on,light-dark(var(--color-on-primary),var(--color-text)))] opacity-0 [box-shadow:0_0_0_2.5px_var(--color-surface)] [transform:scale(0.5)] transition-[transform,opacity] duration-[0.15s,0.15s] ease-[ease-out,ease] data-checked:opacity-100 data-checked:[transform:scale(1)] data-checked:duration-[0.35s,0.1s] data-checked:ease-[var(--bounce-ease),ease] motion-reduce:transition-[opacity]! [&>svg]:size-3"
             keepMounted
           >
             <Check aria-hidden="true" />
@@ -166,7 +166,7 @@ const Radio = ({ value, label, description, aside, picture, colour, disabled }: 
         {...described}
       >
         <BaseRadio.Indicator
-          className="v-radio-pip [corner-shape:round] size-[40%] rounded-[50%] bg-on-primary [transform:scale(0)] transition-[transform] duration-[0.15s] ease-[ease-out] data-checked:[transform:scale(1)] data-checked:duration-[0.35s] data-checked:ease-(--bounce-ease) motion-reduce:transition-[opacity]! motion-reduce:duration-[0.15s]! motion-reduce:ease-[ease]!"
+          className="v-radio-pip [corner-shape:round] size-[40%] rounded-[50%] bg-[var(--ghost-mark-on,light-dark(var(--color-on-primary),var(--color-text)))] [transform:scale(0)] transition-[transform] duration-[0.15s] ease-[ease-out] data-checked:[transform:scale(1)] data-checked:duration-[0.35s] data-checked:ease-(--bounce-ease) motion-reduce:transition-[opacity]! motion-reduce:duration-[0.15s]! motion-reduce:ease-[ease]!"
           keepMounted
         />
       </BaseRadio.Root>

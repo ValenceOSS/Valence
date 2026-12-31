@@ -10,7 +10,7 @@ import type {
   MediaImportLibraries,
   PathMapping,
 } from '@ValenceContracts/schemas/MediaImport';
-import { LibrariesStep } from './LibrariesStep';
+import { LibrariesStep } from '@ValenceScreens/components/ImportWizard/components/LibrariesStep/LibrariesStep';
 
 const fetchImportLibraries = vi.fn<(sourceId: string) => Promise<Answer<MediaImportLibraries>>>();
 const saveImportMappings =

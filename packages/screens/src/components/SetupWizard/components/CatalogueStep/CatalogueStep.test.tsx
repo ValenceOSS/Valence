@@ -2,9 +2,9 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { CatalogueStep } from './CatalogueStep';
+import { CatalogueStep } from '@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep';
 import type * as FetchAdmin from '@ValenceClient/admin/fetchAdmin';
-import type { CatalogueStepProps } from './CatalogueStep.types';
+import type { CatalogueStepProps } from '@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep.types';
 
 const fetchAdminOverview = vi.hoisted(() =>
   vi.fn(() => Promise.resolve({ settings: { hasCatalogueKey: false } })),
@@ -38,10 +38,9 @@ describe('CatalogueStep', () => {
     renderStep();
 
     expect(await screen.findByLabelText('Catalogue key')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Get a free key' })).toHaveAttribute(
-      'href',
-      'https://www.themoviedb.org/settings/api',
-    );
+    expect(
+      screen.getByRole('link', { name: 'Get a free key(opens in a new tab)' }),
+    ).toHaveAttribute('href', 'https://www.themoviedb.org/settings/api');
   });
 
   it('cannot save an empty key', async () => {

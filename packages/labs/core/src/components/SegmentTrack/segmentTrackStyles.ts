@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority';
 
 const segmentTrackStyles = cva(
-  'v-segment-track inline-flex w-fit max-w-full shrink-0 items-center gap-0.5 bg-wash [box-shadow:inset_0_0_0_1px_color-mix(in_oklab,var(--color-text)_6%,transparent)] [&>.v-btn]:[--fs:13px]',
+  'v-segment-track inline-flex w-fit max-w-full shrink-0 items-center gap-0.5 bg-field [box-shadow:inset_0_0_0_1px_color-mix(in_oklab,var(--color-text)_6%,transparent)] [&>.v-btn]:[--fs:13px]',
   {
     variants: {
       size: {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { libraryNameFor } from './libraryNameFor';
+import { libraryNameFor } from '@ValenceScreens/components/ImportWizard/components/LibrariesStep/libraryNameFor';
 
 describe('libraryNameFor', () => {
   it('keeps the name of a library with one folder, and numbers one with several', () => {

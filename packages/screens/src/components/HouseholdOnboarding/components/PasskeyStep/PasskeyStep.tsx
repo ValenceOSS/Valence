@@ -9,7 +9,7 @@ import { giveFirstPassword } from '@ValenceClient/setup/giveFirstPassword';
 import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
 import { PasskeyOffer } from '@ValenceScreens/components/PasskeyOffer/PasskeyOffer';
 import { useSignInStanding } from '@ValenceScreens/passkeys/useSignInStanding';
-import type { PasskeyStepProps } from './PasskeyStep.types';
+import type { PasskeyStepProps } from '@ValenceScreens/components/HouseholdOnboarding/components/PasskeyStep/PasskeyStep.types';
 import { t } from '@ValenceI18n/t';
 
 /**
@@ -74,8 +74,6 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
           >
             <Input
               type="password"
-              size="lg"
-              shape="pill"
               autoComplete="new-password"
               autoFocus
               value={password}
@@ -86,8 +84,6 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
           <Button
             type="submit"
             variant="secondary"
-            size="lg"
-            shape="pill"
             morph={false}
             className="self-start"
             loading={isKeeping}
@@ -108,7 +104,6 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
         <Button
           variant="ghost"
           size="sm"
-          shape="pill"
           morph={false}
           className="self-start"
           onClick={() => {
@@ -123,8 +118,6 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
 
       <Button
         variant="primary"
-        size="lg"
-        shape="pill"
         morph={false}
         className="self-start"
         loading={isFinishing}

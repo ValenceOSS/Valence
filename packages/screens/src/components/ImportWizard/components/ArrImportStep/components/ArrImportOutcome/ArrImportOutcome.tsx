@@ -1,6 +1,6 @@
-import { Callout } from '@ValenceUI/Callout';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import type { ArrImportOutcomeProps } from './ArrImportOutcome.types';
+import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
+import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import type { ArrImportOutcomeProps } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportOutcome/ArrImportOutcome.types';
 import { t } from '@ValenceI18n/t';
 import { translateMessage } from '@ValenceI18n/translateMessage';
 
@@ -58,11 +58,12 @@ const ArrImportOutcome = ({ applied, asked, isAsking }: ArrImportOutcomeProps) =
       </ul>
 
       {total === 0 ? null : (
-        <ProgressBar
+        <Progress
           label={t('screens.importWizard.arrImportStep.askingForWhatWasWaitedFor')}
           value={asked.done}
           max={total}
-          readout={t('common.doneOfTotal', {
+          showLabel
+          detail={t('common.doneOfTotal', {
             done: asked.done.toString(),
             total: total.toString(),
           })}
@@ -79,7 +80,7 @@ const ArrImportOutcome = ({ applied, asked, isAsking }: ArrImportOutcomeProps) =
       )}
 
       {problems.length === 0 ? null : (
-        <Callout
+        <Alert
           tone="warning"
           title={t('screens.importWizard.arrImportStep.someThingsCouldNotBeDone')}
         >
@@ -88,7 +89,7 @@ const ArrImportOutcome = ({ applied, asked, isAsking }: ArrImportOutcomeProps) =
               <li key={index}>{problem}</li>
             ))}
           </ul>
-        </Callout>
+        </Alert>
       )}
     </div>
   );

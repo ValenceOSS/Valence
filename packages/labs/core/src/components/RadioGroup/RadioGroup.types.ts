@@ -15,6 +15,7 @@ type RadioGroupProps = {
   disabled?: boolean | undefined;
   readOnly?: boolean | undefined;
   size?: 'sm' | 'md' | 'lg' | undefined;
+  fill?: boolean | undefined;
   className?: string | undefined;
   children?: ReactNode | undefined;
 };

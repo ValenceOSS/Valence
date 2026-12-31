@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { askOf } from './askOf';
+import { askOf } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/askOf';
 
 const RADARR = { id: 1, kind: 'radarr' as const, url: ' http://radarr:7878 ', apiKey: ' key ' };
 

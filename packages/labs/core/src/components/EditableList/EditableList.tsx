@@ -92,7 +92,7 @@ const EditableList = ({
         role="group"
         aria-label={label}
         className={cn(
-          'v-editable-list overflow-hidden rounded-[calc(2.75rem*var(--round))] bg-wash',
+          'v-editable-list overflow-hidden rounded-[calc(2.75rem*var(--round))] bg-field',
           className,
         )}
       >

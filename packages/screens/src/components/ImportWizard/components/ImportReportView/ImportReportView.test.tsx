@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { waitForArrivals } from '@ValenceScreens/testing/waitForArrivals';
 import { A_REPORT } from '@ValenceScreens/components/ImportWizard/aMediaImportRun';
-import { ImportReportView } from './ImportReportView';
+import { ImportReportView } from '@ValenceScreens/components/ImportWizard/components/ImportReportView/ImportReportView';
 
 describe('ImportReportView', () => {
   it('shows how much comes across, and what each person gets', async () => {

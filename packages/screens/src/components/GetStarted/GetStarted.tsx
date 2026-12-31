@@ -10,7 +10,10 @@ import { Circle as CircleIcon } from '@keyline-icons/react';
 import { Button } from '@ValenceLabs/core/components/Button/Button';
 import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
 import { cn } from '@ValenceLabs/core/functions/cn';
-import type { GetStartedProps, GetStartedStep } from './GetStarted.types';
+import type {
+  GetStartedProps,
+  GetStartedStep,
+} from '@ValenceScreens/components/GetStarted/GetStarted.types';
 import { t } from '@ValenceI18n/t';
 
 const OPENS = { duration: 0.24, ease: [0.22, 1, 0.36, 1] } as const;
@@ -68,7 +71,7 @@ const GetStarted = ({
         onClick={() => {
           onCollapsedChange(!isCollapsed);
         }}
-        className="[&&]:flex [&&]:w-full [&&]:rounded-none [&_.v-btn-text]:w-full [&_.v-btn-text]:items-center [&_.v-btn-text]:justify-between [&_.v-btn-text]:gap-3 [&_.v-btn-text]:text-start [&&]:px-5 [&&]:py-4"
+        className="flex w-full rounded-none [&>.v-btn-text]:w-full [&>.v-btn-text]:items-center [&>.v-btn-text]:justify-between [&>.v-btn-text]:gap-3 [&>.v-btn-text]:text-start px-5 py-4"
       >
         <span className="font-sans text-base font-semibold">{title}</span>
         <span className="flex items-center gap-2 text-sm text-muted">
@@ -111,7 +114,7 @@ const GetStarted = ({
                         setOpenSection(isOpen ? '' : section.id);
                         setOpenStep(null);
                       }}
-                      className="[&&]:flex [&&]:w-full [&&]:rounded-none [&_.v-btn-text]:w-full [&_.v-btn-text]:items-center [&_.v-btn-text]:justify-between [&_.v-btn-text]:gap-3 [&_.v-btn-text]:text-start [&&]:px-5 [&&]:py-3.5 [&&]:text-[0.9375rem] [&&]:text-muted"
+                      className="flex w-full rounded-none [&>.v-btn-text]:w-full [&>.v-btn-text]:items-center [&>.v-btn-text]:justify-between [&>.v-btn-text]:gap-3 [&>.v-btn-text]:text-start px-5 py-3.5 text-[0.9375rem] text-muted"
                     >
                       {section.title}
                       <Icon of={isOpen ? ChevronDownIcon : ChevronRightIcon} size={15} />
@@ -146,7 +149,7 @@ const GetStarted = ({
                                   onClick={() => {
                                     setOpenStep(isStepOpen ? '' : step.id);
                                   }}
-                                  className="[&&]:flex [&&]:w-full [&&]:rounded-[0.875rem] [&&]:px-3 [&&]:py-3 [&_.v-btn-text]:w-full [&_.v-btn-text]:items-center [&_.v-btn-text]:gap-3 [&_.v-btn-text]:text-start"
+                                  className="flex w-full rounded-[0.875rem] px-3 py-3 [&>.v-btn-text]:w-full [&>.v-btn-text]:items-center [&>.v-btn-text]:gap-3 [&>.v-btn-text]:text-start"
                                 >
                                   <span
                                     className={cn(
@@ -208,7 +211,6 @@ const GetStarted = ({
                                           <Button
                                             variant="primary"
                                             size="sm"
-                                            shape="pill"
                                             morph={false}
                                             onClick={step.onAction}
                                           >
@@ -217,7 +219,6 @@ const GetStarted = ({
                                           <Button
                                             variant="ghost"
                                             size="sm"
-                                            shape="pill"
                                             morph={false}
                                             onClick={() => {
                                               onSkip(step.id);
@@ -247,7 +248,7 @@ const GetStarted = ({
                 <span className="text-text">{finished}</span>
                 {t('screens.getStarted.ofTotalCompleted', { total: steps.length })}
               </span>
-              <Button variant="ghost" size="xs" shape="pill" morph={false} onClick={onSkipAll}>
+              <Button variant="ghost" size="xs" morph={false} onClick={onSkipAll}>
                 {t('screens.getStarted.skipAll')}
               </Button>
             </div>

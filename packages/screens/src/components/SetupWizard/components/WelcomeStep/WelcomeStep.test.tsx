@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { WelcomeStep } from './WelcomeStep';
+import { WelcomeStep } from '@ValenceScreens/components/SetupWizard/components/WelcomeStep/WelcomeStep';
 
 /**
  * The welcome, with the setup code typed so far.
@@ -33,19 +33,18 @@ describe('WelcomeStep', () => {
   it('asks which language the server speaks, following each device until one is chosen', async () => {
     const { onLanguageChange } = welcome();
 
-    expect(screen.getByRole('button', { name: 'Language' })).toHaveTextContent('Each device’s own');
+    expect(screen.getByRole('combobox', { name: 'Language' })).toHaveTextContent('User defined');
 
-    await userEvent.click(screen.getByRole('button', { name: 'Language' }));
-    await userEvent.click(await screen.findByRole('menuitemradio', { name: 'Deutsch' }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'Language' }));
+    await userEvent.click(await screen.findByRole('option', { name: 'Deutsch' }));
 
     expect(onLanguageChange).toHaveBeenCalledWith('de');
   });
 
-  it('says what setting up is about to ask', () => {
+  it('opens on setting up Valence', () => {
     welcome();
 
     expect(screen.getByRole('heading', { name: 'Set up Valence' })).toBeInTheDocument();
-    expect(screen.getByText(/No one has an account on this server yet/)).toBeInTheDocument();
   });
 
   it('asks for the setup code, and says that only the latest works', async () => {
@@ -53,7 +52,7 @@ describe('WelcomeStep', () => {
 
     await userEvent.type(screen.getByLabelText('Setup code'), 'K', { delay: null });
 
-    expect(onSetupCodeChange).toHaveBeenCalledWith('K');
+    expect(onSetupCodeChange).toHaveBeenCalledWith('K', expect.anything());
     expect(screen.getByText(/only the latest works/)).toBeInTheDocument();
   });
 
@@ -66,10 +65,12 @@ describe('WelcomeStep', () => {
     expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument();
   });
 
-  it('goes on to the account only once a code is typed', () => {
+  it('asks for the setup code instead of going on without one', async () => {
     const { onBegin } = welcome();
 
-    expect(screen.getByRole('button', { name: 'Create your account' })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'Create your account' }));
+
+    expect(screen.getByText('Enter the setup code from Valence’s log.')).toBeInTheDocument();
     expect(onBegin).not.toHaveBeenCalled();
   });
 

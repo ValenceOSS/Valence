@@ -69,7 +69,7 @@ describe('ServerCard', () => {
     expect(saved.saveServerLanguage).toHaveBeenCalledWith('de');
 
     await user.click(screen.getByRole('combobox', { name: /^Language/ }));
-    await user.click(await screen.findByRole('option', { name: 'Each device’s own' }));
+    await user.click(await screen.findByRole('option', { name: 'User defined' }));
 
     expect(saved.saveServerLanguage).toHaveBeenCalledWith(null);
   });

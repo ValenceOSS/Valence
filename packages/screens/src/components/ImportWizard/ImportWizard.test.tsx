@@ -4,8 +4,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Answer } from '@ValenceClient/admin/sendToServer';
 import type { MediaImportStatus } from '@ValenceContracts/schemas/MediaImport';
 import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { A_REPORT, aMediaImportRun } from './aMediaImportRun';
-import { ImportWizard } from './ImportWizard';
+import { A_REPORT, aMediaImportRun } from '@ValenceScreens/components/ImportWizard/aMediaImportRun';
+import { ImportWizard } from '@ValenceScreens/components/ImportWizard/ImportWizard';
 
 const fetchImportStatus = vi.fn<() => Promise<Answer<MediaImportStatus>>>();
 
