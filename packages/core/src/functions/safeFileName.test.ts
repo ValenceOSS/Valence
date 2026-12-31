@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { safeFileName } from "./safeFileName";
+import { safeFileName } from "@ValenceCore/functions/safeFileName";
 
 describe("safeFileName", () => {
   it("keeps what a file name may hold", () => {

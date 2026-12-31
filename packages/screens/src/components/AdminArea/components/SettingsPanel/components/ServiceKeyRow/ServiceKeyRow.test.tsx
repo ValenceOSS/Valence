@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ServiceKeyRow } from "./ServiceKeyRow";
+import { ServiceKeyRow } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/ServiceKeyRow/ServiceKeyRow";
 
 const notified = vi.hoisted(() => ({ worked: vi.fn(), failed: vi.fn() }));
 

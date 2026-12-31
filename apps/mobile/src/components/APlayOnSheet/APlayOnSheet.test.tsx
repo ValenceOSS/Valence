@@ -5,7 +5,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { sendVideoCommand } from "@ValenceClient/video/videoDevices";
 import { useVideoDevices } from "@ValenceClient/video/useVideoDevices";
 import { saveSubtitleLanguage } from "@ValenceClient/playback/languagePreference";
-import { APlayOnSheet } from "./APlayOnSheet";
+import { APlayOnSheet } from "@ValenceMobile/components/APlayOnSheet/APlayOnSheet";
 
 jest.mock("@ValenceClient/video/useVideoDevices", () => ({ useVideoDevices: jest.fn() }));
 jest.mock("@ValenceClient/video/videoDevices", () => ({

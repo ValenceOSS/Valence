@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { AControlRow } from "./AControlRow";
+import { AControlRow } from "@ValenceMobile/components/AControlRow/AControlRow";
 
 describe("AControlRow", () => {
   it("names its switch for anybody who cannot see the row, and shows whether it is on", async () => {

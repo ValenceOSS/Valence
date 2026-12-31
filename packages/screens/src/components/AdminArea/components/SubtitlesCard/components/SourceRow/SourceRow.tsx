@@ -3,7 +3,7 @@ import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 import { t } from "@ValenceI18n/t";
-import type { SourceRowProps } from "./SourceRow.types";
+import type { SourceRowProps } from "@ValenceScreens/components/AdminArea/components/SubtitlesCard/components/SourceRow/SourceRow.types";
 
 /**
  * One subtitle source with a key: whether one is saved, and a button that opens the fields to set

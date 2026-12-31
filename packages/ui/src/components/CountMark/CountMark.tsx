@@ -1,6 +1,6 @@
 import { cn } from "@ValenceUI/cn";
 import { Tooltip } from "@ValenceUI/Tooltip";
-import type { CountMarkProps } from "./CountMark.types";
+import type { CountMarkProps } from "@ValenceUI/CountMark.types";
 import { t } from "@ValenceI18n/t";
 
 /**

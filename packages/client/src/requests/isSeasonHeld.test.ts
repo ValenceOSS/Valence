@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSeasonHeld } from "./isSeasonHeld";
+import { isSeasonHeld } from "@ValenceClient/requests/isSeasonHeld";
 
 describe("isSeasonHeld", () => {
   it("holds a season the library has every episode of", () => {

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { SeriesDialog } from "./SeriesDialog";
+import { SeriesDialog } from "@ValenceScreens/components/SeriesDialog/SeriesDialog";
 
 const RED_RISING = {
   ...anAudiobook().book,

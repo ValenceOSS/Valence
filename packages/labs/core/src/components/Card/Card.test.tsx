@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Card } from "./Card";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
 
 describe("Card", () => {
   it("is a part named by its heading", () => {

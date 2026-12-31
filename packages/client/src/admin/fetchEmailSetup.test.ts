@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchEmailSetup } from "./fetchEmailSetup";
+import { fetchEmailSetup } from "@ValenceClient/admin/fetchEmailSetup";
 
 const SETUP = {
   isEnabled: true,

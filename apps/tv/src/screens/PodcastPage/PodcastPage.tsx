@@ -14,7 +14,7 @@ import { MusicCover } from "@ValenceTv/components/MusicCover/MusicCover";
 import { NumberedRow } from "@ValenceTv/components/NumberedRow/NumberedRow";
 import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { PodcastPageProps } from "./PodcastPage.types";
+import type { PodcastPageProps } from "@ValenceTv/screens/PodcastPage/PodcastPage.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

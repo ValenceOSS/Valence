@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitJellyfinUsername } from "./splitJellyfinUsername";
+import { splitJellyfinUsername } from "@ValenceServer/jellyfin/splitJellyfinUsername";
 
 describe("splitJellyfinUsername", () => {
   it("reads an account alone as its owner", () => {

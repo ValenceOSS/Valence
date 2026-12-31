@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { bookQueries } from "@ValenceClient/query/bookQueries";
 import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
 import { stillListening } from "@ValenceClient/books/stillListening";
-import type { ContinueListeningProps } from "./ContinueListening.types";
+import type { ContinueListeningProps } from "@ValenceScreens/components/ContinueListening/ContinueListening.types";
 import { t } from "@ValenceI18n/t";
 
 /**

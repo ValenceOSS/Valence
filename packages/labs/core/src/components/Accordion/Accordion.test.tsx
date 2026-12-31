@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { Accordion } from "./Accordion";
+import { Accordion } from "@ValenceLabs/core/components/Accordion/Accordion";
 
 const items = [
   { value: "what", title: "What is Valence?", children: "A media server." },

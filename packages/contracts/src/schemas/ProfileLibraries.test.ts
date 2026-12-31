@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { ProfileCeilingRequestSchema, ProfileLibrarySchema } from "./ProfileLibraries";
+import {
+  ProfileCeilingRequestSchema,
+  ProfileLibrarySchema,
+} from "@ValenceContracts/schemas/ProfileLibraries";
 
 const library = {
   id: "lib-1",

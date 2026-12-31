@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { theDiscordLogo } from "./theDiscordLogo";
+import { theDiscordLogo } from "@ValenceClient/discord/theDiscordLogo";
 
 describe("theDiscordLogo", () => {
   it("names the light or dark logo a release wears, whatever a dev build chose", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { secondsOfClock } from "./secondsOfClock";
+import { secondsOfClock } from "@ValenceCore/functions/secondsOfClock";
 
 describe("secondsOfClock", () => {
   it("reads hours, minutes and seconds as a clock writes them", () => {

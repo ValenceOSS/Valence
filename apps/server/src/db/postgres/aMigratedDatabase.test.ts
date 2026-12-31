@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { serverSetting } from "@ValenceServer/db/postgres/Schema";
-import { aMigratedDatabase } from "./aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/postgres/aMigratedDatabase";
 
 const STARTING_POSTGRES_MS = 60_000;
 

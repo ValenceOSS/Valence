@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeSaving } from "./describeSaving";
+import { describeSaving } from "@ValenceScreens/components/AdminArea/components/EncodingPanel/describeSaving";
 
 describe("describeSaving", () => {
   it("says what replacing frees", () => {

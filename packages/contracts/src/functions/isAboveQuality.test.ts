@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAboveQuality } from "./isAboveQuality";
+import { isAboveQuality } from "@ValenceContracts/functions/isAboveQuality";
 
 describe("isAboveQuality", () => {
   it("puts a sharper quality above the ceiling", () => {

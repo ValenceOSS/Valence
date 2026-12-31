@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { listInWords } from "./listInWords";
+import { listInWords } from "@ValenceLanding/content/plugins/listInWords";
 
 describe("listInWords", () => {
   it("says nothing for nothing, and one word alone", () => {

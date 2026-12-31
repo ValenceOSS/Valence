@@ -10,7 +10,7 @@ import { LANGUAGES_IN_USE_KEY } from "@ValenceClient/language/LANGUAGES_IN_USE_K
 import { languageName } from "@ValenceI18n/languageName";
 import type { ProfileChange } from "@ValenceClient/profiles/ProfileChange";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { LanguageRow } from "./LanguageRow";
+import { LanguageRow } from "@ValenceScreens/components/LanguageRow/LanguageRow";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 

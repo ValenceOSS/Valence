@@ -4,7 +4,7 @@ import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
 import { EXAMPLE_FILES_MANIFEST } from "@ValenceSDK/testing/EXAMPLE_FILES_MANIFEST";
 import type { InstalledRecord } from "@ValenceServer/plugins/store/PluginStore";
-import { createContributionCalls } from "./createContributionCalls";
+import { createContributionCalls } from "@ValenceServer/plugins/service/createContributionCalls";
 
 const RECORD: InstalledRecord = {
   id: "example-files",

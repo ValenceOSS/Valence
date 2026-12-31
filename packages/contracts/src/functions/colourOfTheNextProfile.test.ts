@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
-import { colourOfTheNextProfile } from "./colourOfTheNextProfile";
+import { colourOfTheNextProfile } from "@ValenceContracts/functions/colourOfTheNextProfile";
 
 describe("colourOfTheNextProfile", () => {
   it("takes the colours in turn", () => {

@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react-native";
 import { Text } from "react-native";
 import { makeMutable } from "react-native-reanimated";
 import { IS_ON_TOP } from "@ValenceMobile/components/APageStack/IS_ON_TOP";
-import { AStackLayer } from "./AStackLayer";
+import { AStackLayer } from "@ValenceMobile/components/APageStack/components/AStackLayer/AStackLayer";
 
 const SaysWhetherOnTop = () => <Text>{useContext(IS_ON_TOP) ? "on top" : "covered"}</Text>;
 

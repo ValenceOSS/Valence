@@ -1,4 +1,4 @@
-import { GuideOffsetMenu } from "./components/GuideOffsetMenu/GuideOffsetMenu";
+import { GuideOffsetMenu } from "@ValenceScreens/components/LiveTvPage/components/LivePlayer/components/GuideOffsetMenu/GuideOffsetMenu";
 import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { History as HistoryIcon, Star as StarIcon } from "@keyline-icons/react";
@@ -21,7 +21,7 @@ import { seekInARecording } from "@ValenceClient/live/seekInARecording";
 import { LIVE_STALLS_AFTER_MS } from "@ValenceClient/live/LIVE_STALLS_AFTER_MS";
 import type { Recoveries } from "@ValenceClient/playback/recoverOrGiveUp";
 import type { LiveLeaving } from "@ValenceContracts/schemas/LiveTv";
-import type { LivePlayerProps } from "./LivePlayer.types";
+import type { LivePlayerProps } from "@ValenceScreens/components/LiveTvPage/components/LivePlayer/LivePlayer.types";
 
 const GIVES_UP_AFTER_MS = 20_000;
 

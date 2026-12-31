@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { AnimeAnswerSchema, AnimeFactsSchema, CourOrderSchema } from "./Anime";
+import {
+  AnimeAnswerSchema,
+  AnimeFactsSchema,
+  CourOrderSchema,
+} from "@ValenceContracts/schemas/Anime";
 
 describe("Anime", () => {
   it("takes a cour order by name or by an episode group", () => {

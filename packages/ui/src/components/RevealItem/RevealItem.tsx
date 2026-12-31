@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { motion, useReducedMotionConfig } from "motion/react";
 import { revealItemVariants } from "@ValenceUI/animations/reveal";
 import { snapRowContext } from "@ValenceUI/snapRowContext";
-import type { RevealItemProps } from "./RevealItem.types";
+import type { RevealItemProps } from "@ValenceUI/RevealItem.types";
 
 /**
  * Wraps one item of a row so it arrives after the ones before it, giving a row that assembles left

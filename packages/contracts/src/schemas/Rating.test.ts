@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SetRatingSchema, averageStars, starFraction } from "./Rating";
+import { SetRatingSchema, averageStars, starFraction } from "@ValenceContracts/schemas/Rating";
 
 describe("RatingSchema", () => {
   it("refuses a rating outside the scale", () => {

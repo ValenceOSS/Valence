@@ -2,7 +2,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { APlayerPanel } from "@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel";
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
 import { FONTS } from "@ValenceNative/theme/FONTS";
-import type { TheStatsProps } from "./TheStats.types";
+import type { TheStatsProps } from "@ValenceMobile/components/Watching/components/TheStats/TheStats.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

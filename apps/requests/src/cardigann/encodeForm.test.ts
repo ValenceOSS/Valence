@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { encodeForm } from "./encodeForm";
+import { encodeForm } from "@ValenceRequests/cardigann/encodeForm";
 
 describe("encodeForm", () => {
   it("encodes each pair, leaving ones already encoded alone", () => {

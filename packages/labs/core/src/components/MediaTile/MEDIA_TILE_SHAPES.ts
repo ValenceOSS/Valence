@@ -1,4 +1,4 @@
-import type { MediaTileShape } from "./MediaTile.types";
+import type { MediaTileShape } from "@ValenceLabs/core/components/MediaTile/MediaTile.types";
 
 const MEDIA_TILE_SHAPES: Record<MediaTileShape, string> = {
   poster: "aspect-[2/3]",

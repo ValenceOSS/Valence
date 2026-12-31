@@ -3,7 +3,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ADetailRowProps } from "./ADetailRow.types";
+import type { ADetailRowProps } from "@ValenceMobile/components/ADetailRow/ADetailRow.types";
 
 const styles = StyleSheet.create({
   between: { flex: 1 },

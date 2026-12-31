@@ -1,6 +1,10 @@
 import { z } from "zod";
 import type { KeptAnswers } from "@ValenceClient/platform/Platform.types";
-import type { AnswerDatabase, AnswerShelfReach, Asking } from "./AnswerShelfReach";
+import type {
+  AnswerDatabase,
+  AnswerShelfReach,
+  Asking,
+} from "@ValenceScreens/admin/AnswerShelfReach";
 
 const DATABASE = "valence-kept-answers";
 

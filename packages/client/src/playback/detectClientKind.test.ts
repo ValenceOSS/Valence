@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectClientKind } from "./detectClientKind";
+import { detectClientKind } from "@ValenceClient/playback/detectClientKind";
 
 const TELEVISIONS = [
   "Mozilla/5.0 (SMART-TV; LINUX; Tizen 6.0) AppleWebKit/537.36 SamsungBrowser/4.0",

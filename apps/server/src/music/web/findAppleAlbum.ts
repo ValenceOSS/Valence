@@ -1,12 +1,12 @@
 import { z } from "zod";
-import { findAppleArtist } from "./findAppleArtist";
-import { appleEditionRank } from "./appleEditionRank";
+import { findAppleArtist } from "@ValenceServer/music/web/findAppleArtist";
+import { appleEditionRank } from "@ValenceServer/music/web/appleEditionRank";
 import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
-import { webAlbumTitleKey } from "./webAlbumTitleKey";
-import { webNameKey } from "./webNameKey";
+import { webAlbumTitleKey } from "@ValenceServer/music/web/webAlbumTitleKey";
+import { webNameKey } from "@ValenceServer/music/web/webNameKey";
 import { splitArtists } from "@ValenceServer/music/splitArtists";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import type { MusicWeb } from "./createMusicWeb";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const AlbumsSchema = z.object({
   results: z

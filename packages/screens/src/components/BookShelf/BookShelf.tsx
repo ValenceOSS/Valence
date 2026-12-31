@@ -4,7 +4,7 @@ import { BookLibrary } from "@ValenceScreens/components/BookLibrary/BookLibrary"
 import { NotOnAKidsProfile } from "@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile";
 import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
 import { useShelvedBooks } from "@ValenceScreens/books/useShelvedBooks";
-import type { BookShelfProps } from "./BookShelf.types";
+import type { BookShelfProps } from "@ValenceScreens/components/BookShelf/BookShelf.types";
 import { t } from "@ValenceI18n/t";
 
 /**

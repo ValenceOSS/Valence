@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, userEvent } from "@testing-library/react-native";
 import { liveQueries } from "@ValenceClient/query/liveQueries";
-import { TheCatchUp } from "./TheCatchUp";
+import { TheCatchUp } from "@ValenceMobile/components/ALivePlayer/components/TheCatchUp/TheCatchUp";
 import type { LiveRecording } from "@ValenceContracts/schemas/LiveTv";
 
 const CHANNEL_ID = "00000000-0000-4000-8000-00000000c004";

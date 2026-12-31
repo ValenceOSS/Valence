@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Drawer } from "./Drawer";
+import { Drawer } from "@ValenceLabs/core/components/Drawer/Drawer";
 
 describe("Drawer", () => {
   it("slides up its content and closes from its grabber", async () => {

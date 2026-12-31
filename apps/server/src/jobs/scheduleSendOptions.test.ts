@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scheduleSendOptions } from "./scheduleSendOptions";
+import { scheduleSendOptions } from "@ValenceServer/jobs/scheduleSendOptions";
 
 describe("scheduleSendOptions", () => {
   it("registers the cron under the trigger it came from", () => {

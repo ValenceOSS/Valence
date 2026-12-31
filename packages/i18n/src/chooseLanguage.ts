@@ -1,6 +1,6 @@
-import { LANGUAGES } from "./LANGUAGES";
-import type { Language } from "./LANGUAGES";
-import { isLanguage } from "./isLanguage";
+import { LANGUAGES } from "@ValenceI18n/LANGUAGES";
+import type { Language } from "@ValenceI18n/LANGUAGES";
+import { isLanguage } from "@ValenceI18n/isLanguage";
 
 /**
  * Picks the language to speak from somebody's preferences, in order: an exact match first, then a

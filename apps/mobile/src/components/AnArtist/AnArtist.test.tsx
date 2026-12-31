@@ -7,7 +7,7 @@ import { aTrack } from "@ValenceClient/testing/aTrack";
 import { anAlbum } from "@ValenceMobile/testing/anAlbum";
 import { anArtist } from "@ValenceMobile/testing/anArtist";
 import { fetchArtistTopSongs } from "@ValenceClient/music/fetchArtistTopSongs";
-import { AnArtist } from "./AnArtist";
+import { AnArtist } from "@ValenceMobile/components/AnArtist/AnArtist";
 
 jest.mock("@ValenceClient/music/fetchArtistTopSongs", () => ({
   fetchArtistTopSongs: jest.fn(() => Promise.resolve({ songs: [] })),

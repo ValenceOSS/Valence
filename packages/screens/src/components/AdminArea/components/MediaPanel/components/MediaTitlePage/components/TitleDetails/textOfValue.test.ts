@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { textOfValue } from "./textOfValue";
+import { textOfValue } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/textOfValue";
 
 describe("textOfValue", () => {
   it("writes words and numbers out, and nothing for anything else", () => {

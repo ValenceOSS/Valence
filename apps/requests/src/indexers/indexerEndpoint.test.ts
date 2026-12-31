@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { indexerEndpoint } from "./indexerEndpoint";
+import { indexerEndpoint } from "@ValenceRequests/indexers/indexerEndpoint";
 
 describe("indexerEndpoint", () => {
   it("asks a Newznab site at its api", () => {

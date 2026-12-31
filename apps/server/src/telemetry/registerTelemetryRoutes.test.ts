@@ -12,8 +12,8 @@ import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemo
 import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
 import { TelemetryPreviewSchema } from "@ValenceContracts/schemas/TelemetryPreview";
 import type { TelemetryPreview } from "@ValenceContracts/schemas/TelemetryPreview";
-import { NO_TELEMETRY } from "./NO_TELEMETRY";
-import type { TelemetryService } from "./TelemetryService";
+import { NO_TELEMETRY } from "@ValenceServer/telemetry/NO_TELEMETRY";
+import type { TelemetryService } from "@ValenceServer/telemetry/TelemetryService";
 
 const BASE = "http://localhost:8420";
 

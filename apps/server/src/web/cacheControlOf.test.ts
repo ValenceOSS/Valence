@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cacheControlOf } from "./cacheControlOf";
+import { cacheControlOf } from "@ValenceServer/web/cacheControlOf";
 
 describe("cacheControlOf", () => {
   it("keeps the web app’s hashed files for good", () => {

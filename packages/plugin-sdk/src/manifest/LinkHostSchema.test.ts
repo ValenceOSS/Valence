@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LinkHostSchema } from "./LinkHostSchema";
+import { LinkHostSchema } from "@ValenceSDK/manifest/LinkHostSchema";
 
 describe("LinkHostSchema", () => {
   it.each(["files.example.com", "*.files.example.com", "*.example.com"])("accepts %s", (host) => {

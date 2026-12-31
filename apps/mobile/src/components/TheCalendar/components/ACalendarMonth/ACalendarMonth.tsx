@@ -5,7 +5,7 @@ import { nameTheWeekday } from "@ValenceClient/calendar/nameTheWeekday";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ACalendarMonthProps } from "./ACalendarMonth.types";
+import type { ACalendarMonthProps } from "@ValenceMobile/components/TheCalendar/components/ACalendarMonth/ACalendarMonth.types";
 
 const DOTS_A_DAY = 3;
 

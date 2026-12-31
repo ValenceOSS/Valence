@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Monitor } from "@ValenceClient/admin/fetchAdmin";
-import { cacheRows } from "./cacheRows";
+import { cacheRows } from "@ValenceScreens/components/AdminArea/components/CacheBreakdown/cacheRows";
 
 const cache = (overrides: Partial<NonNullable<Monitor["cache"]>> = {}): Monitor["cache"] => ({
   previews: { count: 12, bytes: 3 * 1024 ** 3 },

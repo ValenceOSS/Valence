@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { queryVariables } from "./queryVariables";
+import { queryVariables } from "@ValenceRequests/cardigann/queryVariables";
 
 describe("queryVariables", () => {
   it("describes a plain search", () => {

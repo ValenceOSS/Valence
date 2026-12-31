@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { readRows } from "@ValenceDatabase/readRows";
 import { authSchema, valenceSchema } from "@ValenceServer/db/postgres/Schema";
-import { createMissedMigrationApplier } from "./createMissedMigrationApplier";
+import { createMissedMigrationApplier } from "@ValenceServer/db/postgres/createMissedMigrationApplier";
 
 const STARTING_POSTGRES_MS = 30_000;
 

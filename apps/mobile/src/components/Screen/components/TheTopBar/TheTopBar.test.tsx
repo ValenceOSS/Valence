@@ -1,7 +1,7 @@
 import { Animated } from "react-native";
 import { render } from "@testing-library/react-native";
 import { CLOCK_LINE } from "@ValenceMobile/platform/CLOCK_LINE";
-import { TheTopBar } from "./TheTopBar";
+import { TheTopBar } from "@ValenceMobile/components/Screen/components/TheTopBar/TheTopBar";
 
 const CLOCK_TAKES = 120;
 

@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { StatusRing } from "./StatusRing";
+import { StatusRing } from "@ValenceUI/StatusRing";
 
 const markIn = (container: HTMLElement): HTMLElement | null =>
   container.querySelector("[data-status]");

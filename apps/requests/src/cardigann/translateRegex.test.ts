@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { translateRegex } from "./translateRegex";
+import { translateRegex } from "@ValenceRequests/cardigann/translateRegex";
 
 describe("translateRegex", () => {
   it("turns an inline case-insensitive marker into the flag", () => {

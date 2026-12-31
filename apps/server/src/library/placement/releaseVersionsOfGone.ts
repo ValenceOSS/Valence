@@ -1,8 +1,8 @@
-import { inVersionOrder } from "./inVersionOrder";
-import { labelOfVersion } from "./labelOfVersion";
-import { pathParts } from "./pathParts";
-import { sharedStart } from "./sharedStart";
-import type { Placement } from "./Placement.types";
+import { inVersionOrder } from "@ValenceServer/library/placement/inVersionOrder";
+import { labelOfVersion } from "@ValenceServer/library/placement/labelOfVersion";
+import { pathParts } from "@ValenceServer/library/placement/pathParts";
+import { sharedStart } from "@ValenceServer/library/placement/sharedStart";
+import type { Placement } from "@ValenceServer/library/placement/Placement.types";
 
 /**
  * Takes away the versions whose file they were versions of is gone, so the copy still on disk is

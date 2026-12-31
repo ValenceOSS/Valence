@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { SUBTITLE_DEFAULTS } from "@ValenceContracts/schemas/SubtitleSettings";
-import { createGeneratedSubtitleService } from "./createGeneratedSubtitleService";
-import type { SubtitleTrack } from "./SubtitleService";
+import { createGeneratedSubtitleService } from "@ValenceServer/subtitles/createGeneratedSubtitleService";
+import type { SubtitleTrack } from "@ValenceServer/subtitles/SubtitleService";
 
 const OWN: SubtitleTrack = {
   id: "own",

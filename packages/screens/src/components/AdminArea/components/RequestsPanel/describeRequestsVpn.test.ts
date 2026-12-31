@@ -1,7 +1,7 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
 import { NO_WORK, SOLVER_NOT_USED } from "@ValenceContracts/schemas/Requests";
-import { describeRequestsVpn } from "./describeRequestsVpn";
+import { describeRequestsVpn } from "@ValenceScreens/components/AdminArea/components/RequestsPanel/describeRequestsVpn";
 import type { RequestsOverview, RequestsVpn } from "@ValenceContracts/schemas/Requests";
 
 const A_VPN: RequestsVpn = {

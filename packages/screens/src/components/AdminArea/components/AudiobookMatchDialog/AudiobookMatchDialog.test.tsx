@@ -2,7 +2,7 @@ import { act, screen, waitFor } from "@testing-library/react";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { AudiobookMatchDialog } from "./AudiobookMatchDialog";
+import { AudiobookMatchDialog } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/AudiobookMatchDialog";
 import type { Book } from "@ValenceContracts/schemas/Book";
 import type { AudiobookMatch } from "@ValenceContracts/schemas/AudiobookMatch";
 import type * as Matching from "@ValenceClient/admin/fetchAudiobookMatching";

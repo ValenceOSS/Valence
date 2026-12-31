@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";
 import { DropdownRoot } from "@ValenceLabs/core/components/DropdownRoot/DropdownRoot";
 import { DropdownTrigger } from "@ValenceLabs/core/components/DropdownTrigger/DropdownTrigger";
-import { DropdownSwitchItem } from "./DropdownSwitchItem";
+import { DropdownSwitchItem } from "@ValenceLabs/core/components/DropdownSwitchItem/DropdownSwitchItem";
 
 const Menu = ({ children }: { children: ReactNode }) => (
   <DropdownRoot>

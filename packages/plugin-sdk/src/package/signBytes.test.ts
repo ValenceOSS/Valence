@@ -1,8 +1,8 @@
 import { generateKeyPairSync } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { aKeyPair } from "@ValenceSDK/testing/aKeyPair";
-import { signBytes } from "./signBytes";
-import { verifySignature } from "./verifySignature";
+import { signBytes } from "@ValenceSDK/package/signBytes";
+import { verifySignature } from "@ValenceSDK/package/verifySignature";
 
 describe("signBytes and verifySignature", () => {
   const bytes = new TextEncoder().encode("a plugin");

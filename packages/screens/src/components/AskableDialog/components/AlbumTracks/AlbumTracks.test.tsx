@@ -4,7 +4,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AlbumTracks } from "./AlbumTracks";
+import { AlbumTracks } from "@ValenceScreens/components/AskableDialog/components/AlbumTracks/AlbumTracks";
 
 describe("AlbumTracks", () => {
   it("lists the songs in order with how long each runs, and the label beneath", () => {

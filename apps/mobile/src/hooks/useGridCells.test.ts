@@ -2,7 +2,7 @@ import { Dimensions } from "react-native";
 import { renderHook } from "@testing-library/react-native";
 import { GRID_GAP } from "@ValenceMobile/components/APosterGrid/GRID_GAP";
 import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
-import { useGridCells } from "./useGridCells";
+import { useGridCells } from "@ValenceMobile/hooks/useGridCells";
 
 describe("useGridCells", () => {
   it("draws each poster wide enough for the row to fill the screen between its edges", async () => {

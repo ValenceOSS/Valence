@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { flattenMarks } from "@ValenceCore/functions/flattenMarks";
 import { readMessageLines } from "@ValenceCore/functions/readMessageLines";
 import type { RunLine } from "@ValenceCore/functions/readMarks.types";
-import { writeMessageLines } from "./writeMessageLines";
+import { writeMessageLines } from "@ValenceCore/functions/writeMessageLines";
 
 const line = (kind: RunLine["kind"], text: string): RunLine => ({
   kind,

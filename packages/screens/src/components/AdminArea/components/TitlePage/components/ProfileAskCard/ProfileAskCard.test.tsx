@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ProfileAskCard } from "./ProfileAskCard";
+import { ProfileAskCard } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/ProfileAskCard/ProfileAskCard";
 
 const ASK = {
   asker: { id: "p", name: "Priya" },

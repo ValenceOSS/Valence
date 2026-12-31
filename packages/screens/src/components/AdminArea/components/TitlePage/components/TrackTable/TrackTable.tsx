@@ -8,7 +8,7 @@ import { folderOf } from "@ValenceCore/functions/folderOf";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { TitleFile } from "@ValenceContracts/schemas/AdminCatalogue";
 import type { TitlePart } from "@ValenceClient/requests/TitlePart.types";
-import type { TrackTableProps } from "./TrackTable.types";
+import type { TrackTableProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/TrackTable/TrackTable.types";
 import { t } from "@ValenceI18n/t";
 
 const TRACKS_A_DISC = 1000;

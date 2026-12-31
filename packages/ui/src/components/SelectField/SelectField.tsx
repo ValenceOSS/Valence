@@ -4,7 +4,7 @@ import { useId } from "react";
 import { Icon } from "@ValenceUI/Icon";
 import { OptionMenu } from "@ValenceUI/OptionMenu";
 import { cn } from "@ValenceUI/cn";
-import type { SelectFieldProps } from "./SelectField.types";
+import type { SelectFieldProps } from "@ValenceUI/SelectField.types";
 
 /**
  * One choice in a form, made from a list rather than typed: labelled, described and refused the way

@@ -9,7 +9,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { paintStyleOf } from "@ValenceNative/pictures/paintStyleOf";
-import type { AColourSwatchesProps } from "./AColourSwatches.types";
+import type { AColourSwatchesProps } from "@ValenceMobile/components/AColourSwatches/AColourSwatches.types";
 import { t } from "@ValenceI18n/t";
 
 const CHECKS = 4;

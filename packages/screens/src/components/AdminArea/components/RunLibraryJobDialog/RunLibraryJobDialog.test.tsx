@@ -2,7 +2,7 @@ import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { RunLibraryJobDialog } from "./RunLibraryJobDialog";
+import { RunLibraryJobDialog } from "@ValenceScreens/components/AdminArea/components/RunLibraryJobDialog/RunLibraryJobDialog";
 import type { JobDefinition } from "@ValenceClient/admin/fetchAdmin";
 import type { Library } from "@ValenceContracts/schemas/Library";
 

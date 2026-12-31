@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { curlFoldOf } from "./curlFoldOf";
+import { curlFoldOf } from "@ValenceCore/functions/curlFoldOf";
 
 describe("curlFoldOf", () => {
   it("folds halfway between the corner and the pointer, square to the pull", () => {

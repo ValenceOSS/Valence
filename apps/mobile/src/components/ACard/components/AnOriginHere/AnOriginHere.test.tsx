@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { Text } from "react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { CARD_ORIGINS } from "@ValenceMobile/components/ACardOrigins/CARD_ORIGINS";
-import { AnOriginHere } from "./AnOriginHere";
+import { AnOriginHere } from "@ValenceMobile/components/ACard/components/AnOriginHere/AnOriginHere";
 
 /**
  * Says whether it was told where cards come from.

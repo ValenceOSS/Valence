@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { channelsWithin } from "./channelsWithin";
+import { channelsWithin } from "@ValenceCore/functions/channelsWithin";
 
 describe("channelsWithin", () => {
   it("keeps every channel where there is no limit, or room for each", () => {

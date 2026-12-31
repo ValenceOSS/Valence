@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { webNameKey } from "@ValenceServer/music/web/webNameKey";
 import { isDeezerPreview } from "@ValenceServer/music/web/deezer/isDeezerPreview";
-import { isSoundtrackOf } from "./isSoundtrackOf";
+import { isSoundtrackOf } from "@ValenceServer/onScreen/isSoundtrackOf";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const MOST_ALBUMS = 4;

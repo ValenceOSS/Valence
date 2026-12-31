@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
-import type { AFadingInPictureProps } from "./AFadingInPicture.types";
+import type { AFadingInPictureProps } from "@ValenceMobile/components/TheVideoRemote/components/AFadingInPicture/AFadingInPicture.types";
 
 const STEPS = 24;
 

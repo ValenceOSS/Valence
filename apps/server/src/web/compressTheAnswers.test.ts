@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { gunzipSync } from "node:zlib";
 import { Hono } from "hono";
-import { compressTheAnswers } from "./compressTheAnswers";
+import { compressTheAnswers } from "@ValenceServer/web/compressTheAnswers";
 
 const LARGE = {
   titles: Array.from({ length: 200 }, (_, at) => ({ id: at, title: `Title ${at.toString()}` })),

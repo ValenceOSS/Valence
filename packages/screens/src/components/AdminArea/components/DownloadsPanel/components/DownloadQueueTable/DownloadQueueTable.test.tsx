@@ -3,7 +3,7 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { DownloadQueueTable } from "./DownloadQueueTable";
+import { DownloadQueueTable } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/DownloadQueueTable/DownloadQueueTable";
 import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
 
 /**

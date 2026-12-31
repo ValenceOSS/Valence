@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createMemoryAuth } from "./createMemoryAuth";
+import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
 
 const PASSWORD = "a-long-enough-password";
 

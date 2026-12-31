@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accentStyleOf } from "./accentStyleOf";
+import { accentStyleOf } from "@ValenceScreens/theme/accentStyleOf";
 
 describe("accentStyleOf", () => {
   it("sets the accent, a darker one to point at, and light text on a dark colour", () => {

@@ -4,9 +4,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it, vi } from "vitest";
-import { createImageCache } from "./createImageCache";
+import { createImageCache } from "@ValenceServer/images/createImageCache";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
-import type { ImageFetcher } from "./createImageCache";
+import type { ImageFetcher } from "@ValenceServer/images/createImageCache";
 
 const POSTER = "https://images.test/w500/poster.jpg";
 

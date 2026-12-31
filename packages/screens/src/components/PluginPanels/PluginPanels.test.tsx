@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { PluginPanels } from "./PluginPanels";
+import { PluginPanels } from "@ValenceScreens/components/PluginPanels/PluginPanels";
 
 const fetchPluginContributions = vi.hoisted(() => vi.fn());
 const fetchPluginSurface = vi.hoisted(() => vi.fn());

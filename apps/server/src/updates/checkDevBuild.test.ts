@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { checkDevBuild } from "./checkDevBuild";
+import { checkDevBuild } from "@ValenceServer/updates/checkDevBuild";
 
 const answering = (body: object, status = 200) =>
   vi.fn(() => Promise.resolve(new Response(JSON.stringify(body), { status })));

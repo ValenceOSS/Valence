@@ -3,7 +3,7 @@ import Animated, { Extrapolation, interpolate, useAnimatedStyle } from "react-na
 import { AFace } from "@ValenceMobile/components/AFace/AFace";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AFaceSlotProps } from "./AFaceSlot.types";
+import type { AFaceSlotProps } from "@ValenceMobile/components/TheAccount/components/AFaceChooser/components/AFaceSlot/AFaceSlot.types";
 
 const AWAY_SCALE = 0.42;
 

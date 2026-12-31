@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { xtreamApiAddressOf } from "./xtreamApiAddressOf";
+import { xtreamApiAddressOf } from "@ValenceServer/live/xtreamApiAddressOf";
 
 const LOGIN = { address: "http://line.example.com:8080", username: "some one", password: "p&ss" };
 

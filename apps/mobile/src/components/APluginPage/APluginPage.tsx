@@ -6,7 +6,7 @@ import { ANoticeBlock } from "@ValenceMobile/components/APluginSurface/component
 import { usePluginSurface } from "@ValenceClient/plugins/usePluginSurface";
 import { PHONE_SURFACE_HOST } from "@ValenceMobile/plugins/PHONE_SURFACE_HOST";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { APluginPageProps } from "./APluginPage.types";
+import type { APluginPageProps } from "@ValenceMobile/components/APluginPage/APluginPage.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

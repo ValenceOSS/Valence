@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { favouriteStation } from "@ValenceClient/radio/fetchRadio";
 import { radioQueries } from "@ValenceClient/query/radioQueries";
-import { useFavouriteStation } from "./useFavouriteStation";
+import { useFavouriteStation } from "@ValenceScreens/radio/useFavouriteStation";
 import type { RadioStation } from "@ValenceContracts/schemas/RadioStation";
 import type { ReactNode } from "react";
 

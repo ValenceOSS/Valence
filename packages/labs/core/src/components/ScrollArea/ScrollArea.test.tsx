@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ScrollArea } from "./ScrollArea";
+import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
 
 describe("ScrollArea", () => {
   it("is a named region when it has a label", async () => {

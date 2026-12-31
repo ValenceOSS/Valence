@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSeasonWanted } from "./isSeasonWanted";
+import { isSeasonWanted } from "@ValenceRequests/mediaRequests/isSeasonWanted";
 
 const NAMED = { seasons: [1, 2], followsNewSeasons: false, followsAfter: 4 };
 

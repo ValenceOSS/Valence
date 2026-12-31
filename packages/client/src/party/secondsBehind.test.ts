@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { secondsBehind } from "./secondsBehind";
+import { secondsBehind } from "@ValenceClient/party/secondsBehind";
 import { aPartyMember } from "@ValenceClient/testing/aPartyMember";
 
 describe("secondsBehind", () => {

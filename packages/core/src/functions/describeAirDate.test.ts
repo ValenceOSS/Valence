@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeAirDate } from "./describeAirDate";
+import { describeAirDate } from "@ValenceCore/functions/describeAirDate";
 
 const TODAY = "2026-09-21";
 

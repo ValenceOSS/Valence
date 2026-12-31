@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { renditionFor } from "./renditionFor";
-import type { TrackFile } from "./MusicService";
+import { renditionFor } from "@ValenceServer/music/renditionFor";
+import type { TrackFile } from "@ValenceServer/music/MusicService";
 
 const FLAC: TrackFile = {
   path: "/music/a.flac",

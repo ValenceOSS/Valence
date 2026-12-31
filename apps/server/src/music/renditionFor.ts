@@ -1,7 +1,7 @@
 import { AUDIO_QUALITY_KBPS } from "@ValenceContracts/schemas/Music";
 import { isAlreadyAsSmall } from "@ValenceCore/functions/isAlreadyAsSmall";
 import type { AudioQuality } from "@ValenceContracts/schemas/Music";
-import type { TrackFile } from "./MusicService";
+import type { TrackFile } from "@ValenceServer/music/MusicService";
 
 type Rendition = { kind: "original" } | { kind: "encoded"; kbps: 96 | 160 | 320 };
 

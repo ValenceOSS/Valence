@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCatalogueTitleDetail } from "@ValenceClient/testing/aCatalogueTitleDetail";
-import { askingFor } from "./askingFor";
+import { askingFor } from "@ValenceClient/requests/askingFor";
 
 describe("askingFor", () => {
   it("asks for a film by its TMDB id", () => {

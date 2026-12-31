@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { aServerAnswering } from "@ValenceClient/testing/aServerAnswering";
-import { importPlaylist, listListenBrainzPlaylists } from "./importPlaylist";
+import { importPlaylist, listListenBrainzPlaylists } from "@ValenceClient/music/importPlaylist";
 
 afterEach(() => {
   vi.unstubAllGlobals();

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { aServerAnswering } from "@ValenceClient/testing/aServerAnswering";
-import { fetchMusicPreferences } from "./fetchMusicPreferences";
+import { fetchMusicPreferences } from "@ValenceClient/music/fetchMusicPreferences";
 
 const CHOSEN = {
   country: null,

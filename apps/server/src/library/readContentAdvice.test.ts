@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readContentAdvice } from "./readContentAdvice";
+import { readContentAdvice } from "@ValenceServer/library/readContentAdvice";
 
 describe("readContentAdvice", () => {
   it("reads what a film contains from the descriptors beside each release, per country", () => {

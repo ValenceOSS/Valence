@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSecretSetting } from "./isSecretSetting";
+import { isSecretSetting } from "@ValenceRequests/definitions/isSecretSetting";
 
 describe("isSecretSetting", () => {
   it.each([

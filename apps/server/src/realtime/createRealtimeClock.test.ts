@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createRealtimeClock } from "./createRealtimeClock";
+import { createRealtimeClock } from "@ValenceServer/realtime/createRealtimeClock";
 
 const settle = (afterMs: number) => new Promise((resolve) => setTimeout(resolve, afterMs));
 

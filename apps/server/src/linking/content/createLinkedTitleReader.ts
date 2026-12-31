@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { mediaItem } from "#dialect/Schema";
 import { readLinkedAddress } from "@ValenceServer/linking/catalogue/readLinkedAddress";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { LinkedTitle } from "./createLinkedPlayback";
+import type { LinkedTitle } from "@ValenceServer/linking/content/createLinkedPlayback";
 
 const MOST_REMEMBERED = 5000;
 

@@ -1,15 +1,15 @@
 import { z } from "zod";
-import { DeviceHintsSchema } from "./DeviceHints";
+import { DeviceHintsSchema } from "@ValenceContracts/schemas/DeviceHints";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
-import { ClientKindSchema } from "./ClientKind";
-import { JsonValueSchema } from "./JsonValue";
+import { ClientKindSchema } from "@ValenceContracts/schemas/ClientKind";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import {
   PARTY_CHAT_LIMIT,
   PartyCommandSchema,
   PartyKindSchema,
   PartyRoleSchema,
-} from "./WatchParty";
-import type { GrantedPermission, Permission } from "./Permission";
+} from "@ValenceContracts/schemas/WatchParty";
+import type { GrantedPermission, Permission } from "@ValenceContracts/schemas/Permission";
 
 const VIEWER_TOPICS = [
   "media",

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { describe, expect, it } from "vitest";
-import { serveStrings } from "./serveStrings";
+import { serveStrings } from "@ValenceServer/api/serveStrings";
 
 /**
  * A server with a German strings file to serve.

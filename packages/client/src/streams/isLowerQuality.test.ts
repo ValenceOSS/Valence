@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isLowerQuality } from "./isLowerQuality";
+import { isLowerQuality } from "@ValenceClient/streams/isLowerQuality";
 
 describe("isLowerQuality", () => {
   it("sets apart a copy filmed in a cinema, and nothing else", () => {

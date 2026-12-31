@@ -1,7 +1,7 @@
 import { requireOptionalNativeModule } from "expo";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
 import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
-import type { NativeNotificationService } from "./NativeNotificationService.types";
+import type { NativeNotificationService } from "@ValenceMobile/push/NativeNotificationService.types";
 
 /**
  * Hands the notification service extension the server this phone is signed in to and the session it

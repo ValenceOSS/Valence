@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ADMIN_SECTIONS } from "./adminSections";
-import { ADMIN_COMMANDS } from "./adminCommands";
+import { ADMIN_SECTIONS } from "@ValenceScreens/components/AdminArea/adminSections";
+import { ADMIN_COMMANDS } from "@ValenceScreens/components/AdminArea/adminCommands";
 
 describe("ADMIN_COMMANDS", () => {
   it("names only pages the admin area has, each action once", () => {

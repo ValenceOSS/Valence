@@ -2,7 +2,7 @@ import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONT
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { chooseProfile } from "./chooseProfile";
+import { chooseProfile } from "@ValenceClient/profiles/chooseProfile";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;

@@ -4,7 +4,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
 import { TabNav } from "@ValenceLabs/core/components/TabNav/TabNav";
-import type { ShellBarProps } from "./ShellBar.types";
+import type { ShellBarProps } from "@ValenceScreens/components/AppShell/components/ShellBar/ShellBar.types";
 import { t } from "@ValenceI18n/t";
 
 /**

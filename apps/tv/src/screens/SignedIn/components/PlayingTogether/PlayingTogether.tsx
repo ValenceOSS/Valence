@@ -7,7 +7,7 @@ import { PreRollClip } from "@ValenceTv/components/PreRollClip/PreRollClip";
 import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
 import { Player } from "@ValenceTv/screens/Player/Player";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { PlayingTogetherProps } from "./PlayingTogether.types";
+import type { PlayingTogetherProps } from "@ValenceTv/screens/SignedIn/components/PlayingTogether/PlayingTogether.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

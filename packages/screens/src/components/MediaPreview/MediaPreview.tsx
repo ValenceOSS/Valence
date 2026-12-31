@@ -18,7 +18,10 @@ import { fadeAudioOut } from "@ValenceScreens/playback/fadeAudioOut";
 import { rampVolume } from "@ValenceScreens/playback/rampVolume";
 import { claimSound } from "@ValenceScreens/playback/soundOwner";
 import { useIsMusicOn } from "@ValenceScreens/music/useIsMusicOn";
-import type { MediaPreviewProps, PreviewAbsence } from "./MediaPreview.types";
+import type {
+  MediaPreviewProps,
+  PreviewAbsence,
+} from "@ValenceScreens/components/MediaPreview/MediaPreview.types";
 import { t } from "@ValenceI18n/t";
 import { glassOnArtwork } from "@ValenceScreens/components/PlayWithRestart/glassOnArtwork";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cn } from "./cn";
+import { cn } from "@ValenceUI/cn";
 
 describe("cn", () => {
   it("lets a later conflicting tailwind utility win", () => {

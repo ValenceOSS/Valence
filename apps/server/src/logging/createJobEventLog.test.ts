@@ -1,7 +1,7 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { createJobEventLog } from "./createJobEventLog";
-import type { Logger } from "./Logger";
+import { createJobEventLog } from "@ValenceServer/logging/createJobEventLog";
+import type { Logger } from "@ValenceServer/logging/Logger";
 import type { LogContext, LogSource } from "@ValenceContracts/schemas/Log";
 
 type Said = {

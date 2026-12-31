@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readBookTitleFromPath } from "./readBookTitleFromPath";
+import { readBookTitleFromPath } from "@ValenceServer/books/readBookTitleFromPath";
 
 describe("readBookTitleFromPath", () => {
   it("reads a title out of a real folder, throwing away who scanned it", () => {

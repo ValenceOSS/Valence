@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { StatusMark } from "./StatusMark";
+import { StatusMark } from "@ValenceUI/StatusMark";
 
 describe("StatusMark", () => {
   it("is hidden from assistive technology unless it is given a label", () => {

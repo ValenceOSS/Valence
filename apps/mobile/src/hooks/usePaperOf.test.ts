@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from "@testing-library/react-native";
 import { requireOptionalNativeModule } from "expo";
-import { usePaperOf } from "./usePaperOf";
+import { usePaperOf } from "@ValenceMobile/hooks/usePaperOf";
 
 jest.mock("expo", () => ({ requireOptionalNativeModule: jest.fn(() => null) }));
 

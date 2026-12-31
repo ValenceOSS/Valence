@@ -1,9 +1,9 @@
 import { ArrowUpRight } from "@keyline-icons/react";
-import type { LinkProps } from "./Link.types";
-import { isElsewhere } from "./isElsewhere";
-import { isPlainClick } from "./isPlainClick";
+import type { LinkProps } from "@ValenceLabs/core/components/Link/Link.types";
+import { isElsewhere } from "@ValenceLabs/core/components/Link/isElsewhere";
+import { isPlainClick } from "@ValenceLabs/core/components/Link/isPlainClick";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { linkStyles } from "./linkStyles";
+import { linkStyles } from "@ValenceLabs/core/components/Link/linkStyles";
 
 /** A link to another page or site, opening other sites in a new tab and handing plain clicks to the app's own navigation. */
 const Link = ({

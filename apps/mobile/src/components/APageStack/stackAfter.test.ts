@@ -1,4 +1,4 @@
-import { stackAfter } from "./stackAfter";
+import { stackAfter } from "@ValenceMobile/components/APageStack/stackAfter";
 
 const aPage = (key: string) => ({ key, page: null });
 

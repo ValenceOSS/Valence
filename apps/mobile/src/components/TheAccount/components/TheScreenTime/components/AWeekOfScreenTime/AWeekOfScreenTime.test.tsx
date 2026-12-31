@@ -2,7 +2,7 @@ import { render } from "@testing-library/react-native";
 import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
 import type { ScreenTimeDay } from "@ValenceContracts/schemas/ScreenTime";
 import { t } from "@ValenceI18n/t";
-import { AWeekOfScreenTime } from "./AWeekOfScreenTime";
+import { AWeekOfScreenTime } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AWeekOfScreenTime/AWeekOfScreenTime";
 
 /**
  * One day's screen time, with whatever a test changes.

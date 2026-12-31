@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { unlockHolderOf } from "./unlockHolderOf";
+import { unlockHolderOf } from "@ValenceServer/locks/unlockHolderOf";
 
 describe("unlockHolderOf", () => {
   it("signs an unlocking for one profile on one account", () => {

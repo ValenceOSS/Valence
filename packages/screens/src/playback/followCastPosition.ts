@@ -1,4 +1,4 @@
-import type { CastCarrier } from "./castSender.types";
+import type { CastCarrier } from "@ValenceScreens/playback/castSender.types";
 
 /**
  * Follows where the device being cast to has got to, since the page's own element sits paused

@@ -9,7 +9,7 @@ import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFo
 import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { correctMatch } from "@ValenceClient/library/fetchLibrary";
-import type { MergeTitlesDialogProps } from "./MergeTitlesDialog.types";
+import type { MergeTitlesDialogProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MergeTitlesDialog/MergeTitlesDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

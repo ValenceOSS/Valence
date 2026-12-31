@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { AnOpenedHeadline } from "./AnOpenedHeadline";
+import { AnOpenedHeadline } from "@ValenceMobile/components/AnOpenedHeadline/AnOpenedHeadline";
 
 describe("AnOpenedHeadline", () => {
   it("leaves out what it was not given", async () => {

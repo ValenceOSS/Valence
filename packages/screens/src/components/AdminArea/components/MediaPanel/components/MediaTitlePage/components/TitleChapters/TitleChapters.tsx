@@ -6,7 +6,7 @@ import { useServerHas } from "@ValenceClient/about/useServerHas";
 import { playbackQueries } from "@ValenceClient/query/playbackQueries";
 import { ChapterTitlesDialog } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/ChapterTitlesDialog";
 import { t } from "@ValenceI18n/t";
-import type { TitleChaptersProps } from "./TitleChapters.types";
+import type { TitleChaptersProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleChapters/TitleChapters.types";
 
 /**
  * How many chapters a film or episode is played with, and the way to their titles.

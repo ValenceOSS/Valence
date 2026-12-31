@@ -5,7 +5,7 @@ import { MONOSPACE } from "@ValenceMobile/theme/MONOSPACE";
 import { readMessageLines } from "@ValenceCore/functions/readMessageLines";
 import type { ReactNode } from "react";
 import type { Mark } from "@ValenceCore/functions/readMarks.types";
-import type { MarkedWordsProps } from "./MarkedWords.types";
+import type { MarkedWordsProps } from "@ValenceMobile/components/MarkedWords/MarkedWords.types";
 
 const styles = StyleSheet.create({
   bold: { fontFamily: FONTS.sans.bold },

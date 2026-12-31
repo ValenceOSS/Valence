@@ -5,7 +5,7 @@ import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemote
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useArtworkSize } from "@ValenceMobile/hooks/useArtworkSize";
-import type { ATitleLogoProps } from "./ATitleLogo.types";
+import type { ATitleLogoProps } from "@ValenceMobile/components/ATitleLogo/ATitleLogo.types";
 
 /**
  * A title's name as its own lettering, where it has some, and as words where it has none or the

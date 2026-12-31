@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeInLibrary } from "./placeInLibrary";
+import { placeInLibrary } from "@ValenceServer/library/placement/placeInLibrary";
 
 describe("placeInLibrary", () => {
   it("reads every file of a films library as a film, however it is named", () => {

@@ -46,7 +46,7 @@ import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
 import { t } from "@ValenceI18n/t";
 import { ChoiceRow } from "@ValenceScreens/components/ChoiceRow/ChoiceRow";
 import type { XtreamCategories } from "@ValenceContracts/schemas/LiveTv";
-import type { AddLiveSourceDialogProps } from "./AddLiveSourceDialog.types";
+import type { AddLiveSourceDialogProps } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/AddLiveSourceDialog/AddLiveSourceDialog.types";
 
 type Way = "stream" | "embed" | "playlistUrl" | "playlistFile" | "xtream" | "tuner" | "iptvOrg";
 

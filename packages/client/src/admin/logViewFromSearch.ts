@@ -1,8 +1,8 @@
 import { LOG_LEVELS } from "@ValenceContracts/schemas/Log";
-import { defaultLogView } from "./defaultLogView";
-import { parseLogSearch } from "./parseLogSearch";
-import type { LogView } from "./logView.types";
-import type { ObservabilitySearch } from "./ObservabilitySearchSchema";
+import { defaultLogView } from "@ValenceClient/admin/defaultLogView";
+import { parseLogSearch } from "@ValenceClient/admin/parseLogSearch";
+import type { LogView } from "@ValenceClient/admin/logView.types";
+import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
 
 /**
  * Reads what the log is showing back out of the address: the filters and the words to look for from

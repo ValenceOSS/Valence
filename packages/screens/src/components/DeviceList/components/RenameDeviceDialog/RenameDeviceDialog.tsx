@@ -10,7 +10,7 @@ import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHe
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Form } from "@ValenceLabs/core/components/Form/Form";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
-import type { RenameDeviceDialogProps } from "./RenameDeviceDialog.types";
+import type { RenameDeviceDialogProps } from "@ValenceScreens/components/DeviceList/components/RenameDeviceDialog/RenameDeviceDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const RenameSchema = z.object({ name: z.string().trim().max(DEVICE_WORDS_LONGEST) });

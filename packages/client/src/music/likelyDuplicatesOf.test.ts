@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { likelyDuplicatesOf } from "./likelyDuplicatesOf";
+import { likelyDuplicatesOf } from "@ValenceClient/music/likelyDuplicatesOf";
 
 const named = (names: string[]) => likelyDuplicatesOf("Ossian Grey", names, (name) => name);
 

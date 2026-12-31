@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { probeSnapshotTool } from "./probeSnapshotTool";
+import { probeSnapshotTool } from "@ValenceServer/db/mysql/probeSnapshotTool";
 
 describe("probeSnapshotTool", () => {
   it("finds mariadb-dump where mysqldump is missing", async () => {

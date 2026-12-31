@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ROUTE_LIMITS } from "./ROUTE_LIMITS";
+import { ROUTE_LIMITS } from "@ValenceSDK/routes/ROUTE_LIMITS";
 
 const ROUTE_CONTENT_TYPES = [
   "application/json",

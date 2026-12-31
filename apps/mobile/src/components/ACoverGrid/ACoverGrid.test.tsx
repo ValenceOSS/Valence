@@ -4,7 +4,7 @@ import { forgetPlatform, installPlatform } from "@ValenceClient/platform/install
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { ACoverGrid } from "./ACoverGrid";
+import { ACoverGrid } from "@ValenceMobile/components/ACoverGrid/ACoverGrid";
 
 const thePictures = () => theDrawnRoot().queryAll((node) => node.type === "Image");
 

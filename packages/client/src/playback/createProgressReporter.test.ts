@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createProgressReporter } from "./createProgressReporter";
+import { createProgressReporter } from "@ValenceClient/playback/createProgressReporter";
 
 const { reportWatchProgress } = vi.hoisted(() => ({ reportWatchProgress: vi.fn() }));
 

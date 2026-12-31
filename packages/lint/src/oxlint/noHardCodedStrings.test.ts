@@ -1,5 +1,5 @@
-import { aRuleTester } from "./aRuleTester";
-import { noHardCodedStrings } from "./noHardCodedStrings";
+import { aRuleTester } from "@ValenceLint/oxlint/aRuleTester";
+import { noHardCodedStrings } from "@ValenceLint/oxlint/noHardCodedStrings";
 
 const ruleTester = aRuleTester();
 

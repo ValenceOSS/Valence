@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { RatingPanel } from "./RatingPanel";
+import { RatingPanel } from "@ValenceScreens/components/RatingPanel/RatingPanel";
 import type { HouseholdRating, Rating } from "@ValenceContracts/schemas/Rating";
 
 const fetchHouseholdRating = vi.fn<() => Promise<HouseholdRating>>();

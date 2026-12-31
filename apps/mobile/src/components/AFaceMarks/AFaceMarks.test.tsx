@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { AFaceMarks } from "./AFaceMarks";
+import { AFaceMarks } from "@ValenceMobile/components/AFaceMarks/AFaceMarks";
 
 describe("AFaceMarks", () => {
   it("marks a child profile with a pram in its start corner, over the edge of its picture", async () => {

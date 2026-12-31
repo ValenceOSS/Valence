@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { NOTHING_SHARED } from "@ValenceContracts/constants/NOTHING_SHARED";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library } from "#dialect/Schema";
-import { createDatabaseLinkStore } from "./createDatabaseLinkStore";
-import { createDatabaseLinkSharingStore } from "./createDatabaseLinkSharingStore";
+import { createDatabaseLinkStore } from "@ValenceServer/linking/createDatabaseLinkStore";
+import { createDatabaseLinkSharingStore } from "@ValenceServer/linking/createDatabaseLinkSharingStore";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

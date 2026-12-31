@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isElsewhere } from "./isElsewhere";
+import { isElsewhere } from "@ValenceLabs/core/components/Link/isElsewhere";
 
 describe("isElsewhere", () => {
   it("knows another website", () => {

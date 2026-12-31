@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
-import { audioKbpsOf } from "./audioKbpsOf";
+import { audioKbpsOf } from "@ValenceCore/functions/audioKbpsOf";
 
 const track = (codec: string, channels: number): AudioStream => ({
   index: 1,

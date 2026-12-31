@@ -4,7 +4,7 @@ import { useVideoDevices } from "@ValenceClient/video/useVideoDevices";
 import { APlayOnSheet } from "@ValenceMobile/components/APlayOnSheet/APlayOnSheet";
 import { AWideButton } from "@ValenceMobile/components/AWideButton/AWideButton";
 import { playOnTelevision } from "@ValenceMobile/playback/playOnTelevision";
-import type { APlayOnATelevisionProps } from "./APlayOnATelevision.types";
+import type { APlayOnATelevisionProps } from "@ValenceMobile/components/APlayOnATelevision/APlayOnATelevision.types";
 import { t } from "@ValenceI18n/t";
 
 /**

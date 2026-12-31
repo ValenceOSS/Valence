@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check as CheckIcon, Copy as CopyIcon } from "@keyline-icons/react";
 import { Icon } from "@ValenceUI/Icon";
 import { Button } from "@ValenceUI/Button";
-import type { CopyableCommandsProps } from "./CopyableCommands.types";
+import type { CopyableCommandsProps } from "@ValenceLanding/components/DownloadsPage/components/DownloadSection/components/CopyableCommands/CopyableCommands.types";
 
 const COPIED_FOR_MILLISECONDS = 1600;
 

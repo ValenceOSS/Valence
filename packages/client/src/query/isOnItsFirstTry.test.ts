@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isOnItsFirstTry } from "./isOnItsFirstTry";
+import { isOnItsFirstTry } from "@ValenceClient/query/isOnItsFirstTry";
 
 describe("isOnItsFirstTry", () => {
   it("is worth waiting for while its first try is under way", () => {

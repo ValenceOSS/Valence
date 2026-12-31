@@ -1,7 +1,7 @@
 import { fireEvent, render, userEvent } from "@testing-library/react-native";
 import { Text } from "react-native";
 import { Plus } from "@keyline-icons/react-native";
-import { Button } from "./Button";
+import { Button } from "@ValenceMobile/components/Button/Button";
 
 describe("Button", () => {
   it("draws its icon after what it says, as the web does", async () => {

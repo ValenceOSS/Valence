@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
-import { homeRow } from "./homeRow";
+import { homeRow } from "@ValenceClient/library/homeRow";
 
 /**
  * A film known by a number.

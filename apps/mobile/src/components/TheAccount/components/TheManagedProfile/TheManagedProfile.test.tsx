@@ -15,7 +15,7 @@ import type {
 import { sendAPhoto } from "@ValenceMobile/platform/sendAPhoto";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
 import { typeOnThePad } from "@ValenceMobile/testing/typeOnThePad";
-import { TheManagedProfile } from "./TheManagedProfile";
+import { TheManagedProfile } from "@ValenceMobile/components/TheAccount/components/TheManagedProfile/TheManagedProfile";
 
 const mockChoice: AFaceChoice = {
   avatar: { kind: "photo", isVideo: false, frame: null, hasFramedPicture: false },

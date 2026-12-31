@@ -6,7 +6,7 @@ import { revealTransition, revealVariants, staggerVariants } from "@ValenceUI/an
 import { DitherGradient } from "@ValenceUI/DitherGradient";
 import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
 import { MetricsPlaces } from "@ValenceMetrics/components/MetricsPlaces/MetricsPlaces";
-import type { MetricsHeroProps } from "./MetricsHero.types";
+import type { MetricsHeroProps } from "@ValenceMetrics/components/MetricsHero/MetricsHero.types";
 
 const HERO_STOPS = DITHER_STOPS.toReversed();
 

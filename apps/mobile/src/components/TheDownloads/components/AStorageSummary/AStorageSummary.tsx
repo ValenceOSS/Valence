@@ -6,7 +6,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { thePhonesDiskSpace } from "@ValenceMobile/platform/thePhonesDiskSpace";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AStorageSummaryProps } from "./AStorageSummary.types";
+import type { AStorageSummaryProps } from "@ValenceMobile/components/TheDownloads/components/AStorageSummary/AStorageSummary.types";
 import { t } from "@ValenceI18n/t";
 
 const LEAST_SEEN = 4;

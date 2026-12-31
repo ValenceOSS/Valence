@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { runToolInto } from "./runToolInto";
+import { runToolInto } from "@ValenceServer/db/runToolInto";
 
 const aFile = async (): Promise<string> =>
   join(await mkdtemp(join(tmpdir(), "valence-into-")), "out.gz");

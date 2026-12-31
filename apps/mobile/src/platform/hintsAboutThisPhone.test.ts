@@ -1,4 +1,4 @@
-import { hintsAboutThisPhone } from "./hintsAboutThisPhone";
+import { hintsAboutThisPhone } from "@ValenceMobile/platform/hintsAboutThisPhone";
 
 const AN_IPHONE = {
   system: "ios",

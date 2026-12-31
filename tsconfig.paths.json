@@ -16,19 +16,6 @@
         "./packages/ui/src/components/PictureCanvas/PictureCanvas.types.ts"
       ],
       "@ValenceUI/Orb.types": ["./packages/ui/src/components/Orb/Orb.types.ts"],
-      "@ValenceUI/ReorderGrip": [
-        "./packages/ui/src/components/DataTable/components/ReorderGrip/ReorderGrip.tsx"
-      ],
-      "@ValenceUI/HeightGrip": [
-        "./packages/ui/src/components/RichTextField/components/HeightGrip/HeightGrip.tsx"
-      ],
-      "@ValenceUI/SpanStrip": [
-        "./packages/ui/src/components/SpanPicker/components/SpanStrip/SpanStrip.tsx"
-      ],
-      "@ValenceUI/stubCanvas": ["./packages/ui/src/testing/stubCanvas.ts"],
-      "@ValenceUI/stubChartLayout": ["./packages/ui/src/testing/stubChartLayout.ts"],
-      "@ValenceUI/stubLayout": ["./packages/ui/src/testing/stubLayout.ts"],
-      "@ValenceUI/tidyAfterATest": ["./packages/ui/src/testing/tidyAfterATest.ts"],
       "@ValenceClient/*": ["./packages/client/src/*"],
       "@ValenceNative/*": ["./packages/native/src/*"],
       "@ValenceContracts/*": ["./packages/contracts/src/*"],
@@ -572,6 +559,281 @@
       "@ValenceUI/useElementWidth": ["./packages/ui/src/functions/useElementWidth.ts"],
       "@ValenceUI/useReached": ["./packages/ui/src/functions/useReached.ts"],
       "@ValenceUI/placeFaces": ["./packages/ui/src/functions/placeFaces.ts"],
+      "@ValenceBrand/*": ["./packages/brand/src/*"],
+      "@ValenceLint/*": ["./packages/lint/src/*"],
+      "@ValenceTranscoder/*": ["./apps/transcoder/scripts/*"],
+      "@ValenceLabsScripts/*": ["./apps/labs/scripts/*"],
+      "@ValenceMobilePlugins/*": ["./apps/mobile/plugins/*"],
+      "@ValenceTvPlugins/*": ["./apps/tv/plugins/*"],
+      "@ValenceTvModules/*": ["./apps/tv/modules/*"],
+      "@ValenceUI/MenuTiles": [
+        "./packages/ui/src/components/ActionMenu/components/MenuTiles/MenuTiles.tsx"
+      ],
+      "@ValenceUI/separateDestructive": [
+        "./packages/ui/src/components/ActionMenu/separateDestructive.ts"
+      ],
+      "@ValenceUI/MenuTiles.types": [
+        "./packages/ui/src/components/ActionMenu/components/MenuTiles/MenuTiles.types.ts"
+      ],
+      "@ValenceUI/tileScale": [
+        "./packages/ui/src/components/ActionMenu/components/MenuTiles/tileScale.ts"
+      ],
+      "@ValenceUI/tileColumnsFor": [
+        "./packages/ui/src/components/ActionMenu/components/MenuTiles/tileColumnsFor.ts"
+      ],
+      "@ValenceUI/RATING_PICTURES": ["./packages/ui/src/components/AgeRating/RATING_PICTURES.ts"],
+      "@ValenceUI/AppliedFilters.types": [
+        "./packages/ui/src/components/AppliedFilters/AppliedFilters.types.ts"
+      ],
+      "@ValenceUI/BackdropScrim.types": [
+        "./packages/ui/src/components/BackdropScrim/BackdropScrim.types.ts"
+      ],
+      "@ValenceUI/tintOf": ["./packages/ui/src/components/Badge/tintOf.ts"],
+      "@ValenceUI/Checkbox.types": ["./packages/ui/src/components/Checkbox/Checkbox.types.ts"],
+      "@ValenceUI/ReorderGrip": [
+        "./packages/ui/src/components/DataTable/components/ReorderGrip/ReorderGrip.tsx"
+      ],
+      "@ValenceUI/ReorderRow": [
+        "./packages/ui/src/components/DataTable/components/ReorderRow/ReorderRow.tsx"
+      ],
+      "@ValenceUI/DataTable.DrawnCell": ["./packages/ui/src/components/DataTable/DrawnCell.tsx"],
+      "@ValenceUI/dataTableFeatures": [
+        "./packages/ui/src/components/DataTable/dataTableFeatures.ts"
+      ],
+      "@ValenceUI/RowHighlight": [
+        "./packages/ui/src/components/DataTable/components/RowHighlight/RowHighlight.tsx"
+      ],
+      "@ValenceUI/DrawnCell.types": ["./packages/ui/src/components/DataTable/DrawnCell.types.ts"],
+      "@ValenceUI/ReorderGrip.types": [
+        "./packages/ui/src/components/DataTable/components/ReorderGrip/ReorderGrip.types.ts"
+      ],
+      "@ValenceUI/ReorderRow.types": [
+        "./packages/ui/src/components/DataTable/components/ReorderRow/ReorderRow.types.ts"
+      ],
+      "@ValenceUI/RowHighlight.types": [
+        "./packages/ui/src/components/DataTable/components/RowHighlight/RowHighlight.types.ts"
+      ],
+      "@ValenceUI/Dialog.types": ["./packages/ui/src/components/Dialog/Dialog.types.ts"],
+      "@ValenceUI/useSheetDrag": ["./packages/ui/src/components/Dialog/useSheetDrag.ts"],
+      "@ValenceUI/DialogFootBlur": [
+        "./packages/ui/src/components/Dialog/components/DialogFootBlur/DialogFootBlur.tsx"
+      ],
+      "@ValenceUI/DialogFootBlur.types": [
+        "./packages/ui/src/components/Dialog/components/DialogFootBlur/DialogFootBlur.types.ts"
+      ],
+      "@ValenceUI/visibleShares": ["./packages/ui/src/components/DotBar/visibleShares.ts"],
+      "@ValenceUI/DotField.types": ["./packages/ui/src/components/DotField/DotField.types.ts"],
+      "@ValenceUI/EasedSwap.types": ["./packages/ui/src/components/EasedSwap/EasedSwap.types.ts"],
+      "@ValenceUI/EasedSwapFace": [
+        "./packages/ui/src/components/EasedSwap/components/EasedSwapFace/EasedSwapFace.tsx"
+      ],
+      "@ValenceUI/EasedSwapFace.types": [
+        "./packages/ui/src/components/EasedSwap/components/EasedSwapFace/EasedSwapFace.types.ts"
+      ],
+      "@ValenceUI/FilePicker.types": [
+        "./packages/ui/src/components/FilePicker/FilePicker.types.ts"
+      ],
+      "@ValenceUI/readDroppedFiles": [
+        "./packages/ui/src/components/FilePicker/readDroppedFiles.ts"
+      ],
+      "@ValenceUI/drawGrain": ["./packages/ui/src/components/FilmGrain/drawGrain.ts"],
+      "@ValenceUI/FilterBar.types": ["./packages/ui/src/components/FilterBar/FilterBar.types.ts"],
+      "@ValenceUI/foldGradientShader": [
+        "./packages/ui/src/components/FoldGradient/foldGradientShader.ts"
+      ],
+      "@ValenceUI/useFadingStops": ["./packages/ui/src/components/FoldGradient/useFadingStops.ts"],
+      "@ValenceUI/FormattedNumber.types": [
+        "./packages/ui/src/components/FormattedNumber/FormattedNumber.types.ts"
+      ],
+      "@ValenceUI/FramedPicture.types": [
+        "./packages/ui/src/components/FramedPicture/FramedPicture.types.ts"
+      ],
+      "@ValenceUI/GlassPanel.types": [
+        "./packages/ui/src/components/GlassPanel/GlassPanel.types.ts"
+      ],
+      "@ValenceUI/GradientAscii.types": [
+        "./packages/ui/src/components/GradientAscii/GradientAscii.types.ts"
+      ],
+      "@ValenceUI/startGradientAscii": [
+        "./packages/ui/src/components/GradientAscii/startGradientAscii.ts"
+      ],
+      "@ValenceUI/toOklab": ["./packages/ui/src/components/GradientAscii/toOklab.ts"],
+      "@ValenceUI/gradientAsciiShaders": [
+        "./packages/ui/src/components/GradientAscii/gradientAsciiShaders.ts"
+      ],
+      "@ValenceUI/SIDEWAYS_GLYPHS": ["./packages/ui/src/components/Icon/SIDEWAYS_GLYPHS.ts"],
+      "@ValenceUI/stepLiquid": ["./packages/ui/src/components/LiquidFill/stepLiquid.ts"],
+      "@ValenceUI/drawLiquid": ["./packages/ui/src/components/LiquidFill/drawLiquid.ts"],
+      "@ValenceUI/CardStatus": [
+        "./packages/ui/src/components/MediaCard/components/CardStatus/CardStatus.tsx"
+      ],
+      "@ValenceUI/CardStatus.types": [
+        "./packages/ui/src/components/MediaCard/components/CardStatus/CardStatus.types.ts"
+      ],
+      "@ValenceUI/MenuItemFace.types": [
+        "./packages/ui/src/components/MenuItemFace/MenuItemFace.types.ts"
+      ],
+      "@ValenceUI/MenuPages.types": ["./packages/ui/src/components/MenuPages/MenuPages.types.ts"],
+      "@ValenceUI/MenuPage": [
+        "./packages/ui/src/components/MenuPages/components/MenuPage/MenuPage.tsx"
+      ],
+      "@ValenceUI/MenuPage.types": [
+        "./packages/ui/src/components/MenuPages/components/MenuPage/MenuPage.types.ts"
+      ],
+      "@ValenceUI/MonogramArt.types": [
+        "./packages/ui/src/components/MonogramArt/MonogramArt.types.ts"
+      ],
+      "@ValenceUI/monogramOf": ["./packages/ui/src/components/MonogramArt/monogramOf.ts"],
+      "@ValenceUI/MoodBackground.tintOf": ["./packages/ui/src/components/MoodBackground/tintOf.ts"],
+      "@ValenceUI/moodOrbShader": ["./packages/ui/src/components/MoodBackground/moodOrbShader.ts"],
+      "@ValenceUI/RingSegments": [
+        "./packages/ui/src/components/MorphingRing/components/RingSegments/RingSegments.tsx"
+      ],
+      "@ValenceUI/RingSegments.types": [
+        "./packages/ui/src/components/MorphingRing/components/RingSegments/RingSegments.types.ts"
+      ],
+      "@ValenceUI/useOpenAction": ["./packages/ui/src/components/NavBar/useOpenAction.ts"],
+      "@ValenceUI/PageCurl.types": ["./packages/ui/src/components/PageCurl/PageCurl.types.ts"],
+      "@ValenceUI/PageDots.types": ["./packages/ui/src/components/PageDots/PageDots.types.ts"],
+      "@ValenceUI/PictureFramer.types": [
+        "./packages/ui/src/components/PictureFramer/PictureFramer.types.ts"
+      ],
+      "@ValenceUI/PinField.types": ["./packages/ui/src/components/PinField/PinField.types.ts"],
+      "@ValenceUI/PinPad": ["./packages/ui/src/components/PinField/components/PinPad/PinPad.tsx"],
+      "@ValenceUI/PinPad.types": [
+        "./packages/ui/src/components/PinField/components/PinPad/PinPad.types.ts"
+      ],
+      "@ValenceUI/PopoverPanel.types": [
+        "./packages/ui/src/components/PopoverPanel/PopoverPanel.types.ts"
+      ],
+      "@ValenceUI/QrCode.types": ["./packages/ui/src/components/QrCode/QrCode.types.ts"],
+      "@ValenceUI/Rail.types": ["./packages/ui/src/components/Rail/Rail.types.ts"],
+      "@ValenceUI/rubberBand": ["./packages/ui/src/components/ResizablePanel/rubberBand.ts"],
+      "@ValenceUI/drawStroke": ["./packages/ui/src/components/ResizablePanel/drawStroke.ts"],
+      "@ValenceUI/StrokeShape": ["./packages/ui/src/components/ResizablePanel/StrokeShape.ts"],
+      "@ValenceUI/Reveal.types": ["./packages/ui/src/components/Reveal/Reveal.types.ts"],
+      "@ValenceUI/RevealItem.types": [
+        "./packages/ui/src/components/RevealItem/RevealItem.types.ts"
+      ],
+      "@ValenceUI/RichTextField.types": [
+        "./packages/ui/src/components/RichTextField/RichTextField.types.ts"
+      ],
+      "@ValenceUI/toEditorContent": [
+        "./packages/ui/src/components/RichTextField/toEditorContent.ts"
+      ],
+      "@ValenceUI/messageExtensions": [
+        "./packages/ui/src/components/RichTextField/messageExtensions.ts"
+      ],
+      "@ValenceUI/fromEditorDocument": [
+        "./packages/ui/src/components/RichTextField/fromEditorDocument.ts"
+      ],
+      "@ValenceUI/LinkPanel": [
+        "./packages/ui/src/components/RichTextField/components/LinkPanel/LinkPanel.tsx"
+      ],
+      "@ValenceUI/HeightGrip": [
+        "./packages/ui/src/components/RichTextField/components/HeightGrip/HeightGrip.tsx"
+      ],
+      "@ValenceUI/HeightGrip.types": [
+        "./packages/ui/src/components/RichTextField/components/HeightGrip/HeightGrip.types.ts"
+      ],
+      "@ValenceUI/LinkPanel.types": [
+        "./packages/ui/src/components/RichTextField/components/LinkPanel/LinkPanel.types.ts"
+      ],
+      "@ValenceUI/ScrollRail.types": [
+        "./packages/ui/src/components/ScrollRail/ScrollRail.types.ts"
+      ],
+      "@ValenceUI/ScrollTrack.types": [
+        "./packages/ui/src/components/ScrollTrack/ScrollTrack.types.ts"
+      ],
+      "@ValenceUI/SettingsMenu.types": [
+        "./packages/ui/src/components/SettingsMenu/SettingsMenu.types.ts"
+      ],
+      "@ValenceUI/SharedTimeline.types": [
+        "./packages/ui/src/components/SharedTimeline/SharedTimeline.types.ts"
+      ],
+      "@ValenceUI/scrollDeltaToReveal": [
+        "./packages/ui/src/components/Sidebar/scrollDeltaToReveal.ts"
+      ],
+      "@ValenceUI/SidebarCount": [
+        "./packages/ui/src/components/SidebarGroup/components/SidebarCount/SidebarCount.tsx"
+      ],
+      "@ValenceUI/SidebarCount.types": [
+        "./packages/ui/src/components/SidebarGroup/components/SidebarCount/SidebarCount.types.ts"
+      ],
+      "@ValenceUI/ThemeToggle": [
+        "./packages/ui/src/components/SiteNav/components/ThemeToggle/ThemeToggle.tsx"
+      ],
+      "@ValenceUI/NavEntry.types": [
+        "./packages/ui/src/components/SiteNav/components/NavEntry/NavEntry.types.ts"
+      ],
+      "@ValenceUI/NavLink.types": [
+        "./packages/ui/src/components/SiteNav/components/NavLink/NavLink.types.ts"
+      ],
+      "@ValenceUI/ThemeToggle.types": [
+        "./packages/ui/src/components/SiteNav/components/ThemeToggle/ThemeToggle.types.ts"
+      ],
+      "@ValenceUI/readSiteTheme": [
+        "./packages/ui/src/components/SiteNav/components/ThemeToggle/readSiteTheme.ts"
+      ],
+      "@ValenceUI/keepSiteTheme": [
+        "./packages/ui/src/components/SiteNav/components/ThemeToggle/keepSiteTheme.ts"
+      ],
+      "@ValenceUI/Skeleton.types": ["./packages/ui/src/components/Skeleton/Skeleton.types.ts"],
+      "@ValenceUI/Slider.types": ["./packages/ui/src/components/Slider/Slider.types.ts"],
+      "@ValenceUI/liquidOutline": ["./packages/ui/src/components/Slider/liquidOutline.ts"],
+      "@ValenceUI/SpacedTime.types": [
+        "./packages/ui/src/components/SpacedTime/SpacedTime.types.ts"
+      ],
+      "@ValenceUI/SpanStrip": [
+        "./packages/ui/src/components/SpanPicker/components/SpanStrip/SpanStrip.tsx"
+      ],
+      "@ValenceUI/SpanStrip.types": [
+        "./packages/ui/src/components/SpanPicker/components/SpanStrip/SpanStrip.types.ts"
+      ],
+      "@ValenceUI/Spinner.types": ["./packages/ui/src/components/Spinner/Spinner.types.ts"],
+      "@ValenceUI/StepTrailWords": [
+        "./packages/ui/src/components/StepTrail/components/StepTrailWords/StepTrailWords.tsx"
+      ],
+      "@ValenceUI/StepTrailMark": [
+        "./packages/ui/src/components/StepTrail/components/StepTrailMark/StepTrailMark.tsx"
+      ],
+      "@ValenceUI/StepTrailLines": [
+        "./packages/ui/src/components/StepTrail/components/StepTrailLines/StepTrailLines.tsx"
+      ],
+      "@ValenceUI/StepTrailLines.types": [
+        "./packages/ui/src/components/StepTrail/components/StepTrailLines/StepTrailLines.types.ts"
+      ],
+      "@ValenceUI/StepTrailMark.types": [
+        "./packages/ui/src/components/StepTrail/components/StepTrailMark/StepTrailMark.types.ts"
+      ],
+      "@ValenceUI/StepTrailWords.types": [
+        "./packages/ui/src/components/StepTrail/components/StepTrailWords/StepTrailWords.types.ts"
+      ],
+      "@ValenceUI/SwatchRow.types": ["./packages/ui/src/components/SwatchRow/SwatchRow.types.ts"],
+      "@ValenceUI/sameWord": ["./packages/ui/src/components/TagField/sameWord.ts"],
+      "@ValenceUI/TextField.types": ["./packages/ui/src/components/TextField/TextField.types.ts"],
+      "@ValenceUI/FieldNote": [
+        "./packages/ui/src/components/TextField/components/FieldNote/FieldNote.tsx"
+      ],
+      "@ValenceUI/FieldNote.types": [
+        "./packages/ui/src/components/TextField/components/FieldNote/FieldNote.types.ts"
+      ],
+      "@ValenceUI/TimeField.types": ["./packages/ui/src/components/TimeField/TimeField.types.ts"],
+      "@ValenceUI/Tooltip.types": ["./packages/ui/src/components/Tooltip/Tooltip.types.ts"],
+      "@ValenceUI/TruncatedText.types": [
+        "./packages/ui/src/components/TruncatedText/TruncatedText.types.ts"
+      ],
+      "@ValenceUI/VirtualStrip.types": [
+        "./packages/ui/src/components/VirtualStrip/VirtualStrip.types.ts"
+      ],
+      "@ValenceUI/WatchedBar.types": [
+        "./packages/ui/src/components/WatchedBar/WatchedBar.types.ts"
+      ],
+      "@ValenceUI/useCurlTurn.types": ["./packages/ui/src/functions/useCurlTurn.types.ts"],
+      "@ValenceUI/stubLayout": ["./packages/ui/src/testing/stubLayout.ts"],
+      "@ValenceUI/stubCanvas": ["./packages/ui/src/testing/stubCanvas.ts"],
+      "@ValenceUI/stubChartLayout": ["./packages/ui/src/testing/stubChartLayout.ts"],
+      "@ValenceUI/tidyAfterATest": ["./packages/ui/src/testing/tidyAfterATest.ts"],
       "@ValenceWeb/*": ["./apps/web/src/*"]
     }
   }

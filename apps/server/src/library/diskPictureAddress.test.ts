@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diskPictureAddress } from "./diskPictureAddress";
+import { diskPictureAddress } from "@ValenceServer/library/diskPictureAddress";
 
 describe("diskPictureAddress", () => {
   it("keeps a picture’s path in an address no catalogue would give", () => {

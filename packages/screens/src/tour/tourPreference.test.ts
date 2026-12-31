@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { hasSeenTour, markTourSeen } from "./tourPreference";
+import { hasSeenTour, markTourSeen } from "@ValenceScreens/tour/tourPreference";
 
 afterEach(() => {
   window.localStorage.clear();

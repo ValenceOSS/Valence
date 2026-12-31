@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readNfoIds } from "./readNfoIds";
+import { readNfoIds } from "@ValenceServer/library/naming/readNfoIds";
 
 describe("readNfoIds", () => {
   it("reads the unique identifiers Jellyfin and Kodi write", () => {

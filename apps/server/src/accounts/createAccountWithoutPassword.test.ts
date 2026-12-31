@@ -8,7 +8,7 @@ import { createAuth } from "@ValenceServer/auth/Auth";
 import { readEnv } from "@ValenceServer/env/Env";
 import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
 import { ServerSettingsSchema } from "@ValenceServer/settings/ServerSettings";
-import { createAccountWithoutPassword } from "./createAccountWithoutPassword";
+import { createAccountWithoutPassword } from "@ValenceServer/accounts/createAccountWithoutPassword";
 
 const STARTING_POSTGRES_MS = 60_000;
 

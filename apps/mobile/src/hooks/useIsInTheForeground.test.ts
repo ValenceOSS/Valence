@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react-native";
 import { AppState } from "react-native";
-import { useIsInTheForeground } from "./useIsInTheForeground";
+import { useIsInTheForeground } from "@ValenceMobile/hooks/useIsInTheForeground";
 
 afterEach(() => {
   jest.restoreAllMocks();

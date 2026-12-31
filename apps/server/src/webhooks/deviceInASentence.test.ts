@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deviceInASentence } from "./deviceInASentence";
+import { deviceInASentence } from "@ValenceServer/webhooks/deviceInASentence";
 
 describe("deviceInASentence", () => {
   it("names the device and what it reached Valence through", () => {

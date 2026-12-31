@@ -3,7 +3,7 @@ import { Animated, Easing, StyleSheet, View } from "react-native";
 import { listenToTheSound } from "@ValenceTv/music/listenToTheSound";
 import { soundBands } from "@ValenceTv/music/soundBands";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
-import type { PlayingBarsProps } from "./PlayingBars.types";
+import type { PlayingBarsProps } from "@ValenceTv/components/PlayingBars/PlayingBars.types";
 
 const BARS = [
   { lowest: 0.3, highest: 1, beatMs: 520 },

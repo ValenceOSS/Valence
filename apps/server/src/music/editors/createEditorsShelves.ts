@@ -1,5 +1,5 @@
 import type { EditorsPlaylist, EditorsShelf } from "@ValenceContracts/schemas/MusicEditors";
-import type { EditorsShelvesFile } from "./createEditorsShelvesFile";
+import type { EditorsShelvesFile } from "@ValenceServer/music/editors/createEditorsShelvesFile";
 
 const KEPT_MS = 6 * 60 * 60 * 1000;
 

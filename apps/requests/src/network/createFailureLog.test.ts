@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createFailureLog } from "./createFailureLog";
+import { createFailureLog } from "@ValenceRequests/network/createFailureLog";
 
 /**
  * A failure log that keeps its lines.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDay } from "./formatDay";
+import { formatDay } from "@ValenceMetrics/format/formatDay";
 
 describe("formatDay", () => {
   it("writes a day out", () => {

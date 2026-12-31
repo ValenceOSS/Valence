@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { askOfEntry } from "./askOfEntry";
+import { askOfEntry } from "@ValenceClient/requests/askOfEntry";
 
 const IN = { libraryId: null };
 

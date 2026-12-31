@@ -2,8 +2,8 @@ import { useMemo } from "react";
 import { Combobox } from "@ValenceLabs/core/components/Combobox/Combobox";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { t } from "@ValenceI18n/t";
-import { sameWord } from "./sameWord";
-import type { TagsFieldProps } from "./TagsField.types";
+import { sameWord } from "@ValenceScreens/components/TagsField/sameWord";
+import type { TagsFieldProps } from "@ValenceScreens/components/TagsField/TagsField.types";
 
 /**
  * A list of words, such as tags or genres, typed or picked from what the library already uses,

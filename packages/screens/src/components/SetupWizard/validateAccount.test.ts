@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { validateAccount } from "./validateAccount";
-import type { AccountDraft } from "./SetupWizard.types";
+import { validateAccount } from "@ValenceScreens/components/SetupWizard/validateAccount";
+import type { AccountDraft } from "@ValenceScreens/components/SetupWizard/SetupWizard.types";
 
 const GOOD: AccountDraft = {
   name: "Operator",

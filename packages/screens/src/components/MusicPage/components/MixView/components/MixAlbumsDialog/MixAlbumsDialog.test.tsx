@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
-import { MixAlbumsDialog } from "./MixAlbumsDialog";
+import { MixAlbumsDialog } from "@ValenceScreens/components/MusicPage/components/MixView/components/MixAlbumsDialog/MixAlbumsDialog";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 

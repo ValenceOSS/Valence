@@ -1,8 +1,8 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { CatalogueEntryRow } from "./CatalogueEntryRow";
-import type { CatalogueEntryRowProps } from "./CatalogueEntryRow.types";
+import { CatalogueEntryRow } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/CatalogueEntryRow/CatalogueEntryRow";
+import type { CatalogueEntryRowProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/CatalogueEntryRow/CatalogueEntryRow.types";
 
 const ENTRY: CatalogueEntryRowProps["entry"] = {
   id: "music-import",

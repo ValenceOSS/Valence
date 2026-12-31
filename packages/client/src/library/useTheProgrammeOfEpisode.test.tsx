@@ -2,7 +2,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { MediaDetailSchema } from "@ValenceContracts/schemas/Library";
-import { useTheProgrammeOfEpisode } from "./useTheProgrammeOfEpisode";
+import { useTheProgrammeOfEpisode } from "@ValenceClient/library/useTheProgrammeOfEpisode";
 
 const { detailMock, showsMock } = vi.hoisted(() => ({
   detailMock: vi.fn(),

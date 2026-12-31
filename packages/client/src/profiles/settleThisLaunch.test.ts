@@ -2,10 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { aFakeTabs } from "@ValenceClient/testing/aFakeTabs";
-import { answerOtherTabs, SETTLED_AFTER_MS } from "./answerOtherTabs";
-import { CHOSEN_THIS_LAUNCH } from "./CHOSEN_THIS_LAUNCH";
-import { launchStore } from "./launchStore";
-import { settleThisLaunch } from "./settleThisLaunch";
+import { answerOtherTabs, SETTLED_AFTER_MS } from "@ValenceClient/profiles/answerOtherTabs";
+import { CHOSEN_THIS_LAUNCH } from "@ValenceClient/profiles/CHOSEN_THIS_LAUNCH";
+import { launchStore } from "@ValenceClient/profiles/launchStore";
+import { settleThisLaunch } from "@ValenceClient/profiles/settleThisLaunch";
 
 beforeEach(() => {
   installPlatform(aFakePlatform({ thisLaunch: aFakePlatform().store }));

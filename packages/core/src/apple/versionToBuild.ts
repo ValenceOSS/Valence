@@ -1,9 +1,19 @@
-import { compareVersions } from "./compareVersions";
-import type { HeldVersion } from "./HeldVersion";
+import { coerce, compare } from "semver";
+import type { HeldVersion } from "@ValenceCore/apple/HeldVersion";
 
 const RELEASE = /^(\d+\.\d+\.\d+)-release$/u;
 
 const PLAIN_VERSION = /^\d+(\.\d+){0,2}$/u;
+
+/**
+ * Orders two dotted version numbers Apple holds, such as 1.9 and 1.10.0, counting a missing part as nought.
+ *
+ * @param one - A version.
+ * @param other - Another.
+ * @returns Below nought where the first comes before the other, above where after, nought where equal.
+ */
+const compareHeld = (one: string, other: string): number =>
+  compare(coerce(one) ?? "0.0.0", coerce(other) ?? "0.0.0");
 
 const STILL_TAKING_BUILDS: ReadonlySet<string> = new Set([
   "TESTFLIGHT_TRAIN",
@@ -36,7 +46,7 @@ const versionToBuild = (
 
   if (asked === "") {
     const highest = held.reduce<string | null>(
-      (top, one) => (top === null || compareVersions(one.version, top) > 0 ? one.version : top),
+      (top, one) => (top === null || compareHeld(one.version, top) > 0 ? one.version : top),
       null,
     );
 
@@ -58,7 +68,7 @@ const versionToBuild = (
   }
 
   const closed = held.find((one) => {
-    const order = compareVersions(one.version, version);
+    const order = compareHeld(one.version, version);
 
     return order > 0 || (order === 0 && !STILL_TAKING_BUILDS.has(one.state));
   });

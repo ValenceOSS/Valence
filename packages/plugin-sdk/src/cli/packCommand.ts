@@ -1,8 +1,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { packPlugin } from "@ValenceSDK/package/packPlugin";
-import { packageFileName } from "./packageFileName";
-import { readPluginDirectory } from "./readPluginDirectory";
+import { packageFileName } from "@ValenceSDK/cli/packageFileName";
+import { readPluginDirectory } from "@ValenceSDK/cli/readPluginDirectory";
 
 /**
  * Packs the plugin in a folder into a `.vplugin` file.

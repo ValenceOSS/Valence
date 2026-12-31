@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { launchStore } from "./launchStore";
+import { launchStore } from "@ValenceClient/profiles/launchStore";
 
 describe("launchStore", () => {
   it("keeps what it is given in memory where the platform keeps no session", () => {

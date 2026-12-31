@@ -1,4 +1,4 @@
-import { titleWordsOf } from "./titleWordsOf";
+import { titleWordsOf } from "@ValenceServer/books/matching/titleWordsOf";
 import type { AudiobookMatch } from "@ValenceContracts/schemas/AudiobookMatch";
 
 const CLOSE_LENGTH = 0.03;

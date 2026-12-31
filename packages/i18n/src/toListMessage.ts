@@ -1,6 +1,6 @@
-import type { Message } from "./MessageSchema";
-import { toMessage } from "./toMessage";
-import { verbatimMessage } from "./verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 
 /**
  * Names several things as one message, such as "a, b and c".

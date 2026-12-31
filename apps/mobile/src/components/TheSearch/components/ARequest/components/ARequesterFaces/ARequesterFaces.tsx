@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 import { profileInitial } from "@ValenceContracts/schemas/ViewerProfile";
 import { thePictureFor } from "@ValenceMobile/components/AFace/thePictureFor";
 import { ATabFace } from "@ValenceMobile/components/TheTabs/components/ATabFace/ATabFace";
-import type { ARequesterFacesProps } from "./ARequesterFaces.types";
+import type { ARequesterFacesProps } from "@ValenceMobile/components/TheSearch/components/ARequest/components/ARequesterFaces/ARequesterFaces.types";
 
 const AT_MOST = 3;
 

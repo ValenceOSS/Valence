@@ -8,15 +8,15 @@ import { readExtraKind } from "@ValenceServer/library/naming/readExtraKind";
 import { resolveEpisode } from "@ValenceServer/library/naming/resolveEpisode";
 import { resolveSeriesName } from "@ValenceServer/library/naming/resolveSeriesName";
 import { airDateOf } from "@ValenceServer/library/naming/airDateOf";
-import { NOT_AN_EPISODE } from "./NOT_AN_EPISODE";
-import { NO_IDS } from "./NO_IDS";
-import { inVersionOrder } from "./inVersionOrder";
-import { isOrdinaryPath } from "./isOrdinaryPath";
-import { labelOfVersion } from "./labelOfVersion";
-import { pathParts } from "./pathParts";
-import { sharedStart } from "./sharedStart";
-import { readEpisodeTitle } from "./readEpisodeTitle";
-import type { Placement } from "./Placement.types";
+import { NOT_AN_EPISODE } from "@ValenceServer/library/placement/NOT_AN_EPISODE";
+import { NO_IDS } from "@ValenceServer/library/placement/NO_IDS";
+import { inVersionOrder } from "@ValenceServer/library/placement/inVersionOrder";
+import { isOrdinaryPath } from "@ValenceServer/library/placement/isOrdinaryPath";
+import { labelOfVersion } from "@ValenceServer/library/placement/labelOfVersion";
+import { pathParts } from "@ValenceServer/library/placement/pathParts";
+import { sharedStart } from "@ValenceServer/library/placement/sharedStart";
+import { readEpisodeTitle } from "@ValenceServer/library/placement/readEpisodeTitle";
+import type { Placement } from "@ValenceServer/library/placement/Placement.types";
 
 const ID_TAG = /\s*[[({](?:tmdb|tvdb|imdb)(?:id)?[=-][^\])}]*[\])}]/giu;
 

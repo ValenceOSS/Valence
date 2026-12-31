@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { InfoHashSchema } from "@ValenceSDK/remoteFiles/InfoHashSchema";
-import { StreamTitleSchema } from "./StreamTitleSchema";
+import { StreamTitleSchema } from "@ValenceSDK/sources/StreamTitleSchema";
 
 const MOST_CANDIDATES = 300;
 

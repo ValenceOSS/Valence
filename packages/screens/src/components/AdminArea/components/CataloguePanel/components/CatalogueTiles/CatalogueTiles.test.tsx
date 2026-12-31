@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { CatalogueTiles } from "./CatalogueTiles";
+import { CatalogueTiles } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/components/CatalogueTiles/CatalogueTiles";
 
 const COUNTS = {
   library: 4,

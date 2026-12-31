@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { missingAddressSettings } from "./missingAddressSettings";
+import { missingAddressSettings } from "@ValenceContracts/functions/missingAddressSettings";
 
 describe("missingAddressSettings", () => {
   it("names the chat a Telegram address leaves out", () => {

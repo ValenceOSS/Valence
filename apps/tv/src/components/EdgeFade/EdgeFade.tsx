@@ -1,5 +1,5 @@
 import { requireNativeView } from "expo";
-import type { EdgeFadeProps } from "./EdgeFade.types";
+import type { EdgeFadeProps } from "@ValenceTv/components/EdgeFade/EdgeFade.types";
 
 const NativeFade = requireNativeView<EdgeFadeProps>("ValenceEdgeFade");
 

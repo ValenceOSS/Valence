@@ -1,6 +1,6 @@
 import { createPublicKey } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { OFFICIAL_PLUGIN_KEYS } from "./OFFICIAL_PLUGIN_KEYS";
+import { OFFICIAL_PLUGIN_KEYS } from "@ValenceSDK/package/OFFICIAL_PLUGIN_KEYS";
 
 describe("the keys official plugins are signed with", () => {
   it("holds only Ed25519 public keys", () => {

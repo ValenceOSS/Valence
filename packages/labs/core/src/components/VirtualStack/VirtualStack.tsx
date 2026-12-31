@@ -3,7 +3,7 @@ import { useVirtualizer, useWindowVirtualizer } from "@tanstack/react-virtual";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { scrollMarginIn } from "@ValenceLabs/core/functions/scrollMarginIn";
 import { scrollerAbove } from "@ValenceLabs/core/functions/scrollerAbove";
-import type { VirtualStackProps } from "./VirtualStack.types";
+import type { VirtualStackProps } from "@ValenceLabs/core/components/VirtualStack/VirtualStack.types";
 
 const OVERSCAN = 4;
 

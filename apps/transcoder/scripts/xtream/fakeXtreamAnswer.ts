@@ -1,7 +1,10 @@
-import type { FakeXtream } from "./fakeXtreamArguments";
-import type { FakeXtreamLineup, FakeXtreamStream } from "./fakeXtreamLineup";
-import { fakeXtreamDataTable } from "./fakeXtreamDataTable";
-import { fakeXtreamPlaylist } from "./fakeXtreamPlaylist";
+import type { FakeXtream } from "@ValenceTranscoder/xtream/fakeXtreamArguments";
+import type {
+  FakeXtreamLineup,
+  FakeXtreamStream,
+} from "@ValenceTranscoder/xtream/fakeXtreamLineup";
+import { fakeXtreamDataTable } from "@ValenceTranscoder/xtream/fakeXtreamDataTable";
+import { fakeXtreamPlaylist } from "@ValenceTranscoder/xtream/fakeXtreamPlaylist";
 
 type FakeXtreamAnswer =
   | { kind: "json"; body: string }

@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useAnchoredNow } from "./useAnchoredNow";
+import { useAnchoredNow } from "@ValenceScreens/admin/useAnchoredNow";
 
 beforeEach(() => {
   vi.useFakeTimers();

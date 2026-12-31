@@ -1,4 +1,4 @@
-import type { EngineSupport } from "./EngineSupport";
+import type { EngineSupport } from "@ValenceClient/playback/EngineSupport";
 
 /**
  * How the browser plays a file the media element cannot play from the file by itself: repackaged

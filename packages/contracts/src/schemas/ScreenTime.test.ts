@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { MoreTimeSchema, MoreTimeWithPinSchema, ScreenTimeRulesSchema } from "./ScreenTime";
+import {
+  MoreTimeSchema,
+  MoreTimeWithPinSchema,
+  ScreenTimeRulesSchema,
+} from "@ValenceContracts/schemas/ScreenTime";
 
 const rules = {
   weekdayMinutes: 90,

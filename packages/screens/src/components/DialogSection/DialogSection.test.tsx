@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { DialogSection } from "./DialogSection";
+import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
 
 describe("DialogSection", () => {
   it("names itself by its heading, and draws the heading inside", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { zoomTowards } from "./zoomTowards";
+import { zoomTowards } from "@ValenceLabs/core/components/PhotoViewer/zoomTowards";
 
 describe("zoomTowards", () => {
   it("keeps the point under the pointer still", () => {

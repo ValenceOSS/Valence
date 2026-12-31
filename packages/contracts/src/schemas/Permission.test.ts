@@ -6,7 +6,7 @@ import {
   PermissionOrRetiredSchema,
   RETIRED_PERMISSIONS,
   RETIRED_PERMISSION_NAMES,
-} from "./Permission";
+} from "@ValenceContracts/schemas/Permission";
 
 describe("RETIRED_PERMISSIONS", () => {
   it("hands every retired name to a permission that still exists", () => {

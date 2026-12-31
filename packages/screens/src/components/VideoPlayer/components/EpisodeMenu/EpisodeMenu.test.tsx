@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { EpisodeMenu } from "./EpisodeMenu";
+import { EpisodeMenu } from "@ValenceScreens/components/VideoPlayer/components/EpisodeMenu/EpisodeMenu";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const episodeOf = (

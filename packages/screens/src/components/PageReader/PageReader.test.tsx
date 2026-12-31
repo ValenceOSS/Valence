@@ -3,7 +3,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
-import { PageReader } from "./PageReader";
+import { PageReader } from "@ValenceScreens/components/PageReader/PageReader";
 import type { Book, BookChapter, Bookmark } from "@ValenceContracts/schemas/Book";
 import { aReaderMarks } from "@ValenceScreens/testing/aReaderMarks";
 import { alwaysReachable } from "@ValenceClient/platform/alwaysReachable";

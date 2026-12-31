@@ -19,7 +19,7 @@ import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { useClipPlayer } from "@ValenceMobile/components/APreview/useClipPlayer";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
 import type { VideoPlayer } from "expo-video";
-import type { TheFeaturedProps } from "./TheFeatured.types";
+import type { TheFeaturedProps } from "@ValenceMobile/components/TheLibrary/components/TheFeatured/TheFeatured.types";
 
 const GAP = 12;
 

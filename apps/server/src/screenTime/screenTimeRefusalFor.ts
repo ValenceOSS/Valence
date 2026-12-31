@@ -1,7 +1,7 @@
 import { refuse } from "@ValenceI18n/refuse";
 import type { RefusalBody } from "@ValenceI18n/RefusalBody";
 import type { ScreenTimeKind } from "@ValenceContracts/schemas/ScreenTime";
-import type { ScreenTimeClock } from "./createScreenTimeClock";
+import type { ScreenTimeClock } from "@ValenceServer/screenTime/createScreenTimeClock";
 
 /**
  * The refusal to answer a request to play something with where its profile's screen time is up or

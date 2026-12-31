@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeReadingPlace } from "./describeReadingPlace";
+import { describeReadingPlace } from "@ValenceClient/books/describeReadingPlace";
 import type { BookReading } from "@ValenceContracts/schemas/Book";
 
 const A_READING = {

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
-import { ToggleGroup } from "./ToggleGroup";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
 
 describe("ToggleGroup", () => {
   it("presses one of its toggles at a time", async () => {

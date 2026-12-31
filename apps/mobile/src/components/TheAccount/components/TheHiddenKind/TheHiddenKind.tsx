@@ -12,7 +12,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { t } from "@ValenceI18n/t";
-import type { TheHiddenKindProps } from "./TheHiddenKind.types";
+import type { TheHiddenKindProps } from "@ValenceMobile/components/TheAccount/components/TheHiddenKind/TheHiddenKind.types";
 
 const styles = StyleSheet.create({
   bringBack: { padding: 6 },

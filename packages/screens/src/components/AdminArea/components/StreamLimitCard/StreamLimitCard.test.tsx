@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { StreamLimitCard } from "./StreamLimitCard";
-import type { TypedStreamLimit } from "./StreamLimitCard.types";
+import { StreamLimitCard } from "@ValenceScreens/components/AdminArea/components/StreamLimitCard/StreamLimitCard";
+import type { TypedStreamLimit } from "@ValenceScreens/components/AdminArea/components/StreamLimitCard/StreamLimitCard.types";
 
 const FREE: TypedStreamLimit = { bitrate: "", streams: "", quality: null, limitsDownloads: false };
 

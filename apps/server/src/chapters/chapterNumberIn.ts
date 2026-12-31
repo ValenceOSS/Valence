@@ -1,6 +1,6 @@
 import { plainly } from "@ValenceServer/text/plainly";
-import { CHAPTER_WORDS } from "./CHAPTER_WORDS";
-import { numberAt } from "./numberAt";
+import { CHAPTER_WORDS } from "@ValenceServer/chapters/CHAPTER_WORDS";
+import { numberAt } from "@ValenceServer/chapters/numberAt";
 
 const ENDS_A_NUMBER = /[.:,)–—]|\s-\s/u;
 

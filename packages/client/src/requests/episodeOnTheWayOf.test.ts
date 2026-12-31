@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { episodeOnTheWayOf } from "./episodeOnTheWayOf";
+import { episodeOnTheWayOf } from "@ValenceClient/requests/episodeOnTheWayOf";
 
 const ON_THE_WAY = [
   { season: 1, episode: 1, state: "downloading" as const },

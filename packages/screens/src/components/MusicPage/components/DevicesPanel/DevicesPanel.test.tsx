@@ -10,7 +10,10 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { DevicesPanel, iconFor } from "./DevicesPanel";
+import {
+  DevicesPanel,
+  iconFor,
+} from "@ValenceScreens/components/MusicPage/components/DevicesPanel/DevicesPanel";
 
 vi.mock("@ValenceClient/music/theMusicPlayer", () => ({
   theMusicPlayer: () => fake.player,

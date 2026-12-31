@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { soundtrackAsked } from "./soundtrackAsked";
-import { NOTHING_ASKED } from "./NOTHING_ASKED";
+import { soundtrackAsked } from "@ValenceClient/playback/soundtrackAsked";
+import { NOTHING_ASKED } from "@ValenceClient/playback/NOTHING_ASKED";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
 const ANIME: AudioStream[] = [

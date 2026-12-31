@@ -1,8 +1,8 @@
 import { escapeHtml } from "@ValenceServer/text/escapeHtml";
-import { htmlMarkup } from "./htmlMarkup";
-import { noticeBodyOf } from "./noticeBodyOf";
-import { fitEscaped } from "./fitEscaped";
-import type { WebhookNotice } from "./webhookNoticeFor";
+import { htmlMarkup } from "@ValenceServer/webhooks/htmlMarkup";
+import { noticeBodyOf } from "@ValenceServer/webhooks/noticeBodyOf";
+import { fitEscaped } from "@ValenceServer/webhooks/fitEscaped";
+import type { WebhookNotice } from "@ValenceServer/webhooks/webhookNoticeFor";
 
 const TEXT_LIMIT = 4096;
 

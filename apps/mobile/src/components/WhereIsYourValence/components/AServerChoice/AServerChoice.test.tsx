@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { AServerChoice } from "./AServerChoice";
+import { AServerChoice } from "@ValenceMobile/components/WhereIsYourValence/components/AServerChoice/AServerChoice";
 
 describe("AServerChoice", () => {
   it("shows Valence’s layers for a server with no logo", async () => {

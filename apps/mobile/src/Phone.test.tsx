@@ -1,7 +1,7 @@
 import { render, userEvent, waitFor } from "@testing-library/react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { fetchSession } from "@ValenceClient/session/auth";
-import { Phone } from "./Phone";
+import { Phone } from "@ValenceMobile/Phone";
 
 jest.mock("@ValenceClient/session/auth");
 

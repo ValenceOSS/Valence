@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { artistPictureUrl } from "./artistPictureUrl";
+import { artistPictureUrl } from "@ValenceServer/requests/musicBrainz/artistPictureUrl";
 
 describe("artistPictureUrl", () => {
   it("asks this server for the artist’s picture by name", () => {

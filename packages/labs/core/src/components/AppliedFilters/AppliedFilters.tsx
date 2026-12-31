@@ -1,7 +1,7 @@
 import { X } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
-import { appliedFiltersOf } from "./appliedFiltersOf";
-import type { AppliedFiltersProps } from "./AppliedFilters.types";
+import { appliedFiltersOf } from "@ValenceLabs/core/components/AppliedFilters/appliedFiltersOf";
+import type { AppliedFiltersProps } from "@ValenceLabs/core/components/AppliedFilters/AppliedFilters.types";
 
 /**
  * The filters that are on, each a pill that takes it off when pressed, followed by one that takes

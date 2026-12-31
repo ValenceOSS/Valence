@@ -2,7 +2,7 @@ import { fireEvent, render, userEvent } from "@testing-library/react-native";
 import { chooseFromTheMenu } from "@ValenceMobile/testing/chooseFromTheMenu";
 import { theMenu } from "@ValenceMobile/testing/theMenu";
 import { theMenuChoices } from "@ValenceMobile/testing/theMenuChoices";
-import { TheFilters } from "./TheFilters";
+import { TheFilters } from "@ValenceMobile/components/TheLibrary/components/TheFilters/TheFilters";
 
 const GROUPS = [
   {

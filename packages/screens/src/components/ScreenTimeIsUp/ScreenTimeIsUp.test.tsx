@@ -3,7 +3,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ScreenTimeStanding } from "@ValenceContracts/schemas/ScreenTime";
-import { ScreenTimeIsUp } from "./ScreenTimeIsUp";
+import { ScreenTimeIsUp } from "@ValenceScreens/components/ScreenTimeIsUp/ScreenTimeIsUp";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

@@ -1,5 +1,5 @@
-import { choiceListeners } from "./choiceListeners";
-import type { StoredChoice } from "./StoredChoice";
+import { choiceListeners } from "@ValenceClient/shell/choices/choiceListeners";
+import type { StoredChoice } from "@ValenceClient/shell/choices/StoredChoice";
 
 /**
  * Watches one of this device's choices for a new answer.

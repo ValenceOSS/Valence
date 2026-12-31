@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { MatchReview } from "./MatchReview";
+import { MatchReview } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/QuickMatchDialog/components/MatchReview/MatchReview";
 
 const { searching, correcting } = vi.hoisted(() => ({
   searching: vi.fn((query: string) =>

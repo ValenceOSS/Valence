@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { chooseDeviceNotices } from "@ValenceClient/notifications/deviceNotices";
-import { noticeOnThisDevice } from "./noticeOnThisDevice";
+import { noticeOnThisDevice } from "@ValenceClient/notifications/noticeOnThisDevice";
 
 const NOTICE = { title: "A title", body: "A body" };
 

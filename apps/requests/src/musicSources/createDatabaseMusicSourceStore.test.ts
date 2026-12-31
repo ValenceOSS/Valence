@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MUSIC_SOURCES_DEFAULTS } from "@ValenceContracts/schemas/MusicSources";
 import { aScratchDatabase } from "#dialect/aScratchDatabase";
-import { createDatabaseMusicSourceStore } from "./createDatabaseMusicSourceStore";
+import { createDatabaseMusicSourceStore } from "@ValenceRequests/musicSources/createDatabaseMusicSourceStore";
 
 describe("createDatabaseMusicSourceStore", () => {
   it("reads the defaults until somebody changes them", async () => {

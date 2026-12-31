@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { enrichMusicLibrary } from "./enrichMusicLibrary";
+import { enrichMusicLibrary } from "@ValenceServer/music/web/enrichMusicLibrary";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import type { EnrichingStore } from "./EnrichingStore";
-import type { MusicWeb } from "./createMusicWeb";
+import type { EnrichingStore } from "@ValenceServer/music/web/EnrichingStore";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const COVER = new Uint8Array([1]);
 

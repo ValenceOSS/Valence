@@ -1,7 +1,7 @@
 import { useLikeThis } from "@ValenceClient/library/useLikeThis";
 import { Shelf } from "@ValenceTv/components/Shelf/Shelf";
 import { t } from "@ValenceI18n/t";
-import type { LikeThisShelfProps } from "./LikeThisShelf.types";
+import type { LikeThisShelfProps } from "@ValenceTv/components/LikeThisShelf/LikeThisShelf.types";
 
 /**
  * A shelf of the films and programmes in the libraries most like a title, beneath that title's page,

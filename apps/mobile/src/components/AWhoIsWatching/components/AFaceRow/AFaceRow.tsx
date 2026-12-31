@@ -14,7 +14,7 @@ import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { ARowSlot } from "@ValenceMobile/components/AWhoIsWatching/components/AFaceRow/components/ARowSlot/ARowSlot";
 import { t } from "@ValenceI18n/t";
-import type { AFaceRowProps } from "./AFaceRow.types";
+import type { AFaceRowProps } from "@ValenceMobile/components/AWhoIsWatching/components/AFaceRow/AFaceRow.types";
 import { useNarrowSide } from "@ValenceMobile/components/Screen/useNarrowSide";
 import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 

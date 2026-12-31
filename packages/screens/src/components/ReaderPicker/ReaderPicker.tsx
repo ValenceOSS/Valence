@@ -9,7 +9,7 @@ import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/Dropdo
 import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
 import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
-import type { ReaderPickerProps } from "./ReaderPicker.types";
+import type { ReaderPickerProps } from "@ValenceScreens/components/ReaderPicker/ReaderPicker.types";
 
 /**
  * One place in a book to jump to — a page, a chapter, an entry in the contents — with a step either

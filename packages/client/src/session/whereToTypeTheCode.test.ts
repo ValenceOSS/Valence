@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whereToTypeTheCode } from "./whereToTypeTheCode";
+import { whereToTypeTheCode } from "@ValenceClient/session/whereToTypeTheCode";
 
 describe("what a television puts on screen", () => {
   it("drops the scheme, which nobody types", () => {

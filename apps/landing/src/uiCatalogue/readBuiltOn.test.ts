@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readBuiltOn } from "./readBuiltOn";
+import { readBuiltOn } from "@ValenceLanding/uiCatalogue/readBuiltOn";
 
 describe("readBuiltOn", () => {
   it("names each library a component imports, once, in the order it first appears", () => {

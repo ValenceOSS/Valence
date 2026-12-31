@@ -6,7 +6,7 @@ import { assignRole, fetchAccountPermissions, removeRole } from "@ValenceClient/
 import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
 import type { Refusal } from "@ValenceClient/admin/fetchRoles";
 import type { Role } from "@ValenceContracts/schemas/Permission";
-import { AccountRolesPage } from "./AccountRolesPage";
+import { AccountRolesPage } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountRolesPage/AccountRolesPage";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn(), worked: vi.fn() }));
 

@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { describeTimeLeft } from "./describeTimeLeft";
+import { describeTimeLeft } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft";
 
 describe("describeTimeLeft", () => {
   it.each([

@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { WatchedBarProps } from "./WatchedBar.types";
+import type { WatchedBarProps } from "@ValenceUI/WatchedBar.types";
 import { t } from "@ValenceI18n/t";
 
 /**

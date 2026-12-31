@@ -11,8 +11,8 @@ import { createMemorySegmentService } from "@ValenceServer/segments/createMemory
 import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
 import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
 import { toMessage } from "@ValenceI18n/toMessage";
-import { NO_EMAIL } from "./NO_EMAIL";
-import type { EmailService } from "./EmailService";
+import { NO_EMAIL } from "@ValenceServer/email/NO_EMAIL";
+import type { EmailService } from "@ValenceServer/email/EmailService";
 
 const BASE = "http://localhost:8420";
 

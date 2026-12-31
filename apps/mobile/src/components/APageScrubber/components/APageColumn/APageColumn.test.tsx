@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { APageColumn } from "./APageColumn";
+import { APageColumn } from "@ValenceMobile/components/APageScrubber/components/APageColumn/APageColumn";
 
 jest.mock("@ValenceMobile/components/ARemotePicture/ARemotePicture", () => ({
   ARemotePicture: jest.fn(() => null),

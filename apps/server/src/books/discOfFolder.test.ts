@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { discOfFolder } from "./discOfFolder";
+import { discOfFolder } from "@ValenceServer/books/discOfFolder";
 
 describe("discOfFolder", () => {
   it("reads the disc a folder is named for, however it is written", () => {

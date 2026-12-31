@@ -2,8 +2,8 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { Role } from "@ValenceContracts/schemas/Permission";
-import { RoleList } from "./RoleList";
-import type { RoleListProps } from "./RoleList.types";
+import { RoleList } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleList/RoleList";
+import type { RoleListProps } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleList/RoleList.types";
 
 const OWNER: Role = {
   id: "role_0",

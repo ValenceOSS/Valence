@@ -1,7 +1,7 @@
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
-import { trackMenuItems } from "./trackMenuItems";
-import type { TrackMenu } from "./trackMenuItems.types";
+import { trackMenuItems } from "@ValenceMobile/music/trackMenuItems";
+import type { TrackMenu } from "@ValenceMobile/music/trackMenuItems.types";
 
 /**
  * A track's menu for a test, with nothing told yet.

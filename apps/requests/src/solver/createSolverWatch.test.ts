@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SOLVER_NOT_USED } from "@ValenceContracts/schemas/Requests";
-import { createSolverWatch } from "./createSolverWatch";
+import { createSolverWatch } from "@ValenceRequests/solver/createSolverWatch";
 
 const NOW = Date.parse("2026-09-28T12:00:00.000Z");
 

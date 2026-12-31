@@ -1,4 +1,4 @@
-import { shortenedForAPhone } from "./shortenedForAPhone";
+import { shortenedForAPhone } from "@ValenceMobile/components/TheBadges/shortenedForAPhone";
 
 describe("shortenedForAPhone", () => {
   it("shortens the long names of sound and picture formats", () => {

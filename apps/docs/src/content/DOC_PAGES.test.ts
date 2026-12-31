@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DOC_PAGES } from "./DOC_PAGES";
+import { DOC_PAGES } from "@ValenceDocs/content/DOC_PAGES";
 
 describe("DOC_PAGES", () => {
   it("holds every page, the new ones included, each with a title", () => {

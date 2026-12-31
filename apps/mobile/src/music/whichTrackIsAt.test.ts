@@ -1,4 +1,4 @@
-import { whichTrackIsAt } from "./whichTrackIsAt";
+import { whichTrackIsAt } from "@ValenceMobile/music/whichTrackIsAt";
 
 const SONG = "00000000-0000-4000-8000-00000000c0c0";
 

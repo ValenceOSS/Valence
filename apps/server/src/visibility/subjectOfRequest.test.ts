@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { subjectOfRequest } from "./subjectOfRequest";
+import { subjectOfRequest } from "@ValenceServer/visibility/subjectOfRequest";
 
 const ITEM = "9c858901-8a57-4791-81fe-4c455b099bc9";
 const SERIES = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";

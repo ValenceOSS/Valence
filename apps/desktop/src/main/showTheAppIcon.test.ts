@@ -9,7 +9,7 @@ vi.mock("electron", () => ({
   nativeTheme: theme,
 }));
 
-const { showTheAppIcon } = await import("./showTheAppIcon");
+const { showTheAppIcon } = await import("@ValenceDesktop/main/showTheAppIcon");
 
 const setIcon = vi.fn();
 

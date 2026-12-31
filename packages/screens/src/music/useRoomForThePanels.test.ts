@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useRoomForThePanels } from "./useRoomForThePanels";
+import { useRoomForThePanels } from "@ValenceScreens/music/useRoomForThePanels";
 
 type Listener = () => void;
 

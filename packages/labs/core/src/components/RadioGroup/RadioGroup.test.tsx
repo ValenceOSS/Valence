@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
-import { RadioGroup } from "./RadioGroup";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
 
 describe("RadioGroup", () => {
   it("chooses one of its radios", async () => {

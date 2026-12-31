@@ -8,7 +8,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheCastProps } from "./TheCast.types";
+import type { TheCastProps } from "@ValenceMobile/components/TheCast/TheCast.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

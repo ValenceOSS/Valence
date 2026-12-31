@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { aCatalogueEntry } from "@ValenceLanding/testing/aCatalogueEntry";
-import { PluginDetails } from "./PluginDetails";
+import { PluginDetails } from "@ValenceLanding/components/PluginsPage/components/PluginDetails/PluginDetails";
 
 describe("PluginDetails", () => {
   it("keeps the full permissions and the source folded away until asked for", async () => {

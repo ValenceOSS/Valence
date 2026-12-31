@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { anAdminOverview } from "@ValenceScreens/testing/anAdminOverview";
 import { renderWithAnswers } from "@ValenceScreens/testing/renderWithAnswers";
-import { EncodingSettings } from "./EncodingSettings";
+import { EncodingSettings } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/EncodingSettings";
 
 const saved = vi.hoisted(() => ({
   saveHardwareAccel: vi.fn(() => Promise.resolve(true)),

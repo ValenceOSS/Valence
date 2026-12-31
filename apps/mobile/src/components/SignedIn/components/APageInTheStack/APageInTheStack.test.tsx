@@ -4,8 +4,8 @@ import { act, render, screen, userEvent } from "@testing-library/react-native";
 import { Pressable as mockPressable, Text as mockText } from "react-native";
 import { useIsOnTop as mockUseIsOnTop } from "@ValenceMobile/hooks/useIsOnTop";
 import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWith";
-import { APageInTheStack } from "./APageInTheStack";
-import type { TheWaysOut } from "./APageInTheStack.types";
+import { APageInTheStack } from "@ValenceMobile/components/SignedIn/components/APageInTheStack/APageInTheStack";
+import type { TheWaysOut } from "@ValenceMobile/components/SignedIn/components/APageInTheStack/APageInTheStack.types";
 
 const mockDrawn = jest.fn();
 

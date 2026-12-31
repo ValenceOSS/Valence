@@ -8,7 +8,7 @@ import { say as labsSay } from "@ValenceLabs/core/components/Toast/say";
 import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 import { giveFirstPassword } from "@ValenceClient/setup/giveFirstPassword";
 import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
-import type { FirstPasswordProps } from "./FirstPassword.types";
+import type { FirstPasswordProps } from "@ValenceScreens/components/FirstPassword/FirstPassword.types";
 import { t } from "@ValenceI18n/t";
 
 /**

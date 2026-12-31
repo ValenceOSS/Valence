@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { theSeasonsTicked } from "./theSeasonsTicked";
+import { theSeasonsTicked } from "@ValenceClient/requests/theSeasonsTicked";
 import type { CatalogueSeason } from "@ValenceContracts/schemas/MediaRequest";
 
 const aSeason = (

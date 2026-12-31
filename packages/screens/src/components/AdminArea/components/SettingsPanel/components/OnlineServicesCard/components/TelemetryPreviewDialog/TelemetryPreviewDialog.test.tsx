@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { TelemetryPreview } from "@ValenceContracts/schemas/TelemetryPreview";
-import { TelemetryPreviewDialog } from "./TelemetryPreviewDialog";
+import { TelemetryPreviewDialog } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/OnlineServicesCard/components/TelemetryPreviewDialog/TelemetryPreviewDialog";
 
 const ID = "7c1f6a2e-4b1d-4c39-9a57-0e2f5b8d9c41";
 

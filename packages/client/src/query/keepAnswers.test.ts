@@ -2,7 +2,7 @@ import { QueryClient, hashKey } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { aFakeKeptAnswers } from "@ValenceClient/testing/aFakeKeptAnswers";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
-import { keepAnswers } from "./keepAnswers";
+import { keepAnswers } from "@ValenceClient/query/keepAnswers";
 
 const LIBRARIES = ["library", "all"];
 

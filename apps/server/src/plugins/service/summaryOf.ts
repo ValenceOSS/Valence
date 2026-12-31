@@ -1,4 +1,4 @@
-import { describeManifest } from "./describeManifest";
+import { describeManifest } from "@ValenceServer/plugins/service/describeManifest";
 import type { InstalledPlugin } from "@ValenceContracts/schemas/Plugin";
 import type { InstalledRecord } from "@ValenceServer/plugins/store/PluginStore";
 

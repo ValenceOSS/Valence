@@ -6,7 +6,7 @@ import { fetchBooks, fetchReading } from "@ValenceClient/books/fetchBooks";
 import { fetchListening } from "@ValenceClient/books/fetchListening";
 import { aListening } from "@ValenceClient/testing/aListening";
 import { aBook } from "@ValenceMobile/testing/aBook";
-import { TheBooks } from "./TheBooks";
+import { TheBooks } from "@ValenceMobile/components/TheLibrary/components/TheBooks/TheBooks";
 
 jest.mock("@ValenceClient/books/fetchBooks", () => ({
   ...jest.requireActual<object>("@ValenceClient/books/fetchBooks"),

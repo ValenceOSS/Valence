@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { JobRunMix } from "./JobRunMix";
+import { JobRunMix } from "@ValenceScreens/components/ObservabilityPage/components/JobRunMix/JobRunMix";
 
 describe("JobRunMix", () => {
   it("says how many are running and how the finished ones ended", () => {

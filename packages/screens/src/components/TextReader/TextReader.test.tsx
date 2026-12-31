@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetPlatform } from "@ValenceClient/platform/installPlatform";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { TextReader } from "./TextReader";
+import { TextReader } from "@ValenceScreens/components/TextReader/TextReader";
 import type { Book, Bookmark } from "@ValenceContracts/schemas/Book";
 import { aReaderMarks } from "@ValenceScreens/testing/aReaderMarks";
 

@@ -1,5 +1,5 @@
-import type { IndexedTitle, LikenessIndex } from "./indexLikeness";
-import { titleKey } from "./titleKey";
+import type { IndexedTitle, LikenessIndex } from "@ValenceServer/likeness/indexLikeness";
+import { titleKey } from "@ValenceServer/likeness/titleKey";
 
 type Ranked = { key: string; score: number };
 

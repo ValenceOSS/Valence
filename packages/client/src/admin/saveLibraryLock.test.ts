@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { saveLibraryLock } from "./saveLibraryLock";
+import { saveLibraryLock } from "@ValenceClient/admin/saveLibraryLock";
 
 afterEach(() => {
   vi.unstubAllGlobals();

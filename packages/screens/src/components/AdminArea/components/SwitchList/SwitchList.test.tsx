@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SwitchList } from "./SwitchList";
+import { SwitchList } from "@ValenceScreens/components/AdminArea/components/SwitchList/SwitchList";
 
 const ITEMS = [
   { id: "a", name: "Admins", detail: "2 people", face: <span>A</span> },

@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { actOnPluginSurface } from "./actOnPluginSurface";
-import { changePlugin } from "./changePlugin";
-import { chooseHomeRow } from "./chooseHomeRow";
-import { installPlugin } from "./installPlugin";
-import { makeAppPassword } from "./makeAppPassword";
-import { removeAppPassword } from "./removeAppPassword";
-import { previewCataloguePlugin } from "./previewCataloguePlugin";
-import { removePlugin } from "./removePlugin";
-import { rollbackPlugin } from "./rollbackPlugin";
-import { saveTrustedKeys } from "./saveTrustedKeys";
-import { uploadPluginPackage } from "./uploadPluginPackage";
+import { actOnPluginSurface } from "@ValenceClient/plugins/actOnPluginSurface";
+import { changePlugin } from "@ValenceClient/plugins/changePlugin";
+import { chooseHomeRow } from "@ValenceClient/plugins/chooseHomeRow";
+import { installPlugin } from "@ValenceClient/plugins/installPlugin";
+import { makeAppPassword } from "@ValenceClient/plugins/makeAppPassword";
+import { removeAppPassword } from "@ValenceClient/plugins/removeAppPassword";
+import { previewCataloguePlugin } from "@ValenceClient/plugins/previewCataloguePlugin";
+import { removePlugin } from "@ValenceClient/plugins/removePlugin";
+import { rollbackPlugin } from "@ValenceClient/plugins/rollbackPlugin";
+import { saveTrustedKeys } from "@ValenceClient/plugins/saveTrustedKeys";
+import { uploadPluginPackage } from "@ValenceClient/plugins/uploadPluginPackage";
 import { anInstallPreview } from "@ValenceClient/testing/anInstallPreview";
 import { aPlugin } from "@ValenceClient/testing/aPlugin";
 

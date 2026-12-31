@@ -23,13 +23,13 @@ import { useHeldFiles } from "@ValenceClient/downloads/useHeldFiles";
 import { standingOfKeptListening } from "@ValenceClient/downloads/standingOfKeptListening";
 import { useKeptListening } from "@ValenceClient/downloads/useKeptListening";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
-import { AKeptListeningRow } from "./components/AKeptListeningRow/AKeptListeningRow";
+import { AKeptListeningRow } from "@ValenceMobile/components/TheDownloads/components/AKeptListeningRow/AKeptListeningRow";
 import { downloadQueries } from "@ValenceClient/query/downloadQueries";
 import { ASplitButton } from "@ValenceMobile/components/ASplitButton/ASplitButton";
-import { ADownloadCard } from "./components/ADownloadCard/ADownloadCard";
-import { AShowRow } from "./components/AShowRow/AShowRow";
-import { AStorageSummary } from "./components/AStorageSummary/AStorageSummary";
-import { DOWNLOAD_KIND_COLOURS } from "./DOWNLOAD_KIND_COLOURS";
+import { ADownloadCard } from "@ValenceMobile/components/TheDownloads/components/ADownloadCard/ADownloadCard";
+import { AShowRow } from "@ValenceMobile/components/TheDownloads/components/AShowRow/AShowRow";
+import { AStorageSummary } from "@ValenceMobile/components/TheDownloads/components/AStorageSummary/AStorageSummary";
+import { DOWNLOAD_KIND_COLOURS } from "@ValenceMobile/components/TheDownloads/DOWNLOAD_KIND_COLOURS";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { artworkUrl } from "@ValenceClient/library/artworkUrl";
@@ -46,7 +46,7 @@ import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
 import type { KeptListening } from "@ValenceContracts/schemas/KeptListening";
 import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
 import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
-import type { TheDownloadsProps } from "./TheDownloads.types";
+import type { TheDownloadsProps } from "@ValenceMobile/components/TheDownloads/TheDownloads.types";
 
 type ARow = {
   id: string;

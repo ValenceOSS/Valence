@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAskedByMe } from "./isAskedByMe";
+import { isAskedByMe } from "@ValenceContracts/functions/isAskedByMe";
 
 const REQUEST = {
   requestedBy: { id: "a", name: "Priya", askingProfile: { profileId: "p-kid", name: "Kid" } },

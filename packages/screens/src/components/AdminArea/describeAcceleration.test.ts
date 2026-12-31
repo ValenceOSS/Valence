@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeAcceleration } from "./describeAcceleration";
+import { describeAcceleration } from "@ValenceScreens/components/AdminArea/describeAcceleration";
 
 describe("describeAcceleration", () => {
   it("reports what the machine was found capable of when nobody has insisted", () => {

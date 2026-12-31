@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import type { Message } from "@ValenceI18n/MessageSchema";
-import type { FinishedJob } from "./createJobQueue";
+import type { FinishedJob } from "@ValenceServer/jobs/createJobQueue";
 
 type JobStall = {
   kind: string;

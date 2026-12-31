@@ -1,5 +1,5 @@
-import { i18n } from "./i18n";
-import type { Language } from "./LANGUAGES";
+import { i18n } from "@ValenceI18n/i18n";
+import type { Language } from "@ValenceI18n/LANGUAGES";
 
 /**
  * Puts a language's words in place of the ones it had, so anything translated afterwards uses them.

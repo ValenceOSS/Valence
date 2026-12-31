@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseAssOverrides } from "./parseAssOverrides";
+import { parseAssOverrides } from "@ValenceCore/functions/parseAssOverrides";
 
 const read = (block: string) => parseAssOverrides(block);
 

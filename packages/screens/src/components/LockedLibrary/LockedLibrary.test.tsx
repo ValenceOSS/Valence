@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { unlockLibrary } from "@ValenceClient/library/unlockLibrary";
-import { LockedLibrary } from "./LockedLibrary";
+import { LockedLibrary } from "@ValenceScreens/components/LockedLibrary/LockedLibrary";
 
 vi.mock("@ValenceClient/library/unlockLibrary", () => ({ unlockLibrary: vi.fn() }));
 

@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { MusicBackdrop } from "./MusicBackdrop";
+import { MusicBackdrop } from "@ValenceScreens/components/MusicBackdrop/MusicBackdrop";
 
 const pictureIn = (container: HTMLElement) => container.querySelector("img");
 

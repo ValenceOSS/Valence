@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { MeterTile } from "./MeterTile";
+import { MeterTile } from "@ValenceUI/MeterTile";
 
 describe("MeterTile", () => {
   it("draws no meter without a fraction", () => {

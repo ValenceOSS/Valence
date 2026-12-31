@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isVersionAtLeast } from "./isVersionAtLeast";
+import { isVersionAtLeast } from "@ValenceServer/imports/isVersionAtLeast";
 
 describe("isVersionAtLeast", () => {
   it("compares the major and minor version", () => {

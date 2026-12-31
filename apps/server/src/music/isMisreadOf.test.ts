@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isMisreadOf, REPLACEMENT } from "./isMisreadOf";
+import { isMisreadOf, REPLACEMENT } from "@ValenceServer/music/isMisreadOf";
 
 describe("isMisreadOf", () => {
   it("reads a name whose accented letter was lost as that name", () => {

@@ -14,7 +14,7 @@ import { tracksFor } from "@ValenceClient/music/tracksFor";
 import type { MenuGroup } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
 import type { MusicPlayer } from "@ValenceClient/music/createMusicPlayer";
 import type { MusicView } from "@ValenceClient/music/musicView";
-import { playlistGroupFor } from "./playlistGroupFor";
+import { playlistGroupFor } from "@ValenceScreens/music/playlistGroupFor";
 import type { MyPlaylists } from "@ValenceClient/music/useMyPlaylists.types";
 import { t } from "@ValenceI18n/t";
 

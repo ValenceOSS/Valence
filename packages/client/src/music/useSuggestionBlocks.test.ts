@@ -1,7 +1,7 @@
 import { act, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useSuggestionBlocks } from "./useSuggestionBlocks";
+import { useSuggestionBlocks } from "@ValenceClient/music/useSuggestionBlocks";
 
 const CHOSEN = {
   country: null,

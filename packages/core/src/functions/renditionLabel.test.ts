@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renditionLabel } from "./renditionLabel";
+import { renditionLabel } from "@ValenceCore/functions/renditionLabel";
 
 describe("renditionLabel", () => {
   it("names the rung and the codec, which is what decides whether a device plays it", () => {

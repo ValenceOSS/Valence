@@ -5,7 +5,7 @@ import { aFederationActivity } from "@ValenceClient/testing/aFederationActivity"
 import { aLinkedServer } from "@ValenceClient/testing/aLinkedServer";
 import { aRemotePerson } from "@ValenceClient/testing/aRemotePerson";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { RemotePeopleCard } from "./RemotePeopleCard";
+import { RemotePeopleCard } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/RemotePeopleCard/RemotePeopleCard";
 import type { Sent } from "@ValenceClient/requests/sendToRequests";
 import type { FederationActivity, RemotePerson } from "@ValenceContracts/schemas/LinkSharing";
 

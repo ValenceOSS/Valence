@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { AVolumeSlider } from "./AVolumeSlider";
+import { AVolumeSlider } from "@ValenceMobile/components/AVolumeSlider/AVolumeSlider";
 
 describe("AVolumeSlider", () => {
   it("offers the volume as a slider, loud until the phone says otherwise", async () => {

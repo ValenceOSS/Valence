@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { sha256Of } from "@ValenceSDK/package/sha256Of";
 import { signBytes } from "@ValenceSDK/package/signBytes";
 import { aKeyPair } from "@ValenceSDK/testing/aKeyPair";
-import { createCatalogueClient } from "./createCatalogueClient";
+import { createCatalogueClient } from "@ValenceServer/plugins/catalogue/createCatalogueClient";
 import { readSignatureFile } from "@ValenceSDK/package/readSignatureFile";
 
 const TRUSTED = aKeyPair();

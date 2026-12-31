@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readWholeNumber } from "./readWholeNumber";
+import { readWholeNumber } from "@ValenceServer/library/naming/readWholeNumber";
 
 describe("readWholeNumber", () => {
   it("reads a whole number, with a sign and spaces around it", () => {

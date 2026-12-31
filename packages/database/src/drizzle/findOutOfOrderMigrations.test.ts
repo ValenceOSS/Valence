@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findOutOfOrderMigrations } from "./findOutOfOrderMigrations";
+import { findOutOfOrderMigrations } from "@ValenceDatabase/drizzle/findOutOfOrderMigrations";
 
 describe("findOutOfOrderMigrations", () => {
   it("finds nothing in a journal whose stamps only rise", () => {

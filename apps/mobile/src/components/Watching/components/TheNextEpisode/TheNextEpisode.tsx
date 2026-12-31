@@ -8,7 +8,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { t } from "@ValenceI18n/t";
-import type { TheNextEpisodeProps } from "./TheNextEpisode.types";
+import type { TheNextEpisodeProps } from "@ValenceMobile/components/Watching/components/TheNextEpisode/TheNextEpisode.types";
 
 const OVER_THE_PICTURE = "#ffffff";
 

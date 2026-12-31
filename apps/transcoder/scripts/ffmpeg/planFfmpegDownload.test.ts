@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { planFfmpegDownload, SUITE } from "./planFfmpegDownload";
+import { planFfmpegDownload, SUITE } from "@ValenceTranscoder/ffmpeg/planFfmpegDownload";
 
 const ROOT = join(import.meta.dirname, "..", "..", "..", "..");
 

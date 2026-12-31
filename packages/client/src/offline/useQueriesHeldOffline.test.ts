@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { chooseOffline } from "@ValenceClient/offline/chosenOffline";
-import { useQueriesHeldOffline } from "./useQueriesHeldOffline";
+import { useQueriesHeldOffline } from "@ValenceClient/offline/useQueriesHeldOffline";
 
 afterEach(() => {
   onlineManager.setOnline(true);

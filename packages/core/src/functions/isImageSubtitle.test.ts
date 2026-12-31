@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { IMAGE_SUBTITLE_FORMATS, isImageSubtitle } from "./isImageSubtitle";
+import { IMAGE_SUBTITLE_FORMATS, isImageSubtitle } from "@ValenceCore/functions/isImageSubtitle";
 
 describe("telling pictures of words from the words themselves", () => {
   it("knows the three formats that are pictures", () => {

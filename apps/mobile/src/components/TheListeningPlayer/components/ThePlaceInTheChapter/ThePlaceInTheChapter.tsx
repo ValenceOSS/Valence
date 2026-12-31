@@ -7,7 +7,7 @@ import { asAClock } from "@ValenceMobile/components/Watching/asAClock";
 import { useTheBook } from "@ValenceMobile/hooks/useTheBook";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { ThePlaceInTheChapterProps } from "./ThePlaceInTheChapter.types";
+import type { ThePlaceInTheChapterProps } from "@ValenceMobile/components/TheListeningPlayer/components/ThePlaceInTheChapter/ThePlaceInTheChapter.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

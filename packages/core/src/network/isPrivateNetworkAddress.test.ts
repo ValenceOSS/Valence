@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPrivateNetworkAddress } from "./isPrivateNetworkAddress";
+import { isPrivateNetworkAddress } from "@ValenceCore/network/isPrivateNetworkAddress";
 
 describe("isPrivateNetworkAddress", () => {
   it("accepts the ranges of a home or office network", () => {

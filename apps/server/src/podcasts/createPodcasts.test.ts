@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { createPodcasts } from "./createPodcasts";
+import { createPodcasts } from "@ValenceServer/podcasts/createPodcasts";
 import type { PodcastShow } from "@ValenceContracts/schemas/Podcast";
-import type { KeptProgress, PodcastStore } from "./PodcastStore";
-import type { PodcastFeed } from "./readPodcastFeed";
+import type { KeptProgress, PodcastStore } from "@ValenceServer/podcasts/PodcastStore";
+import type { PodcastFeed } from "@ValenceServer/podcasts/readPodcastFeed";
 
 const aShow = (n: number, overrides: Partial<PodcastShow> = {}): PodcastShow => ({
   key: `itunes:${n.toString()}`,

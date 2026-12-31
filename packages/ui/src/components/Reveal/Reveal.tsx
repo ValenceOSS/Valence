@@ -1,6 +1,6 @@
 import { motion, useReducedMotionConfig } from "motion/react";
 import { revealTransition, revealVariants } from "@ValenceUI/animations/reveal";
-import type { RevealProps } from "./Reveal.types";
+import type { RevealProps } from "@ValenceUI/Reveal.types";
 
 /**
  * Brings one block of a page in on its own, rising into place or fading for somebody who has asked

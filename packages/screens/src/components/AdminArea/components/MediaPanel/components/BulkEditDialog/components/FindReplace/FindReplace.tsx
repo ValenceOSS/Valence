@@ -7,7 +7,7 @@ import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { labelOfField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField";
 import type { BulkReplace } from "@ValenceContracts/schemas/BulkTitleEdit";
-import type { FindReplaceProps } from "./FindReplace.types";
+import type { FindReplaceProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/components/FindReplace/FindReplace.types";
 import { t } from "@ValenceI18n/t";
 
 /**

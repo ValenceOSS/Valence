@@ -7,7 +7,7 @@ import { AWhoAskedMenu } from "@ValenceMobile/components/TheRequests/components/
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useAskedBy } from "@ValenceMobile/hooks/useAskedBy";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ARequestsListProps } from "./ARequestsList.types";
+import type { ARequestsListProps } from "@ValenceMobile/components/TheRequests/components/ARequestsList/ARequestsList.types";
 import { t } from "@ValenceI18n/t";
 
 const A_PAGE = 30;

@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { episodePin, library, mediaItem, series, versionChoice } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createPatternRenames } from "./createPatternRenames";
+import { createPatternRenames } from "@ValenceServer/rename/createPatternRenames";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

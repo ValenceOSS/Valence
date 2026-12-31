@@ -6,7 +6,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { AFeature } from "@ValenceMobile/components/TheLibrary/components/TheFeatured/components/AFeature/AFeature";
 import { aTitle } from "@ValenceMobile/testing/aTitle";
 import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
-import { TheFeatured } from "./TheFeatured";
+import { TheFeatured } from "@ValenceMobile/components/TheLibrary/components/TheFeatured/TheFeatured";
 
 jest.mock(
   "@ValenceMobile/components/TheLibrary/components/TheFeatured/components/AFeature/AFeature",

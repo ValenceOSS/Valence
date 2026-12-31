@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whyRequestsCannotBeMadeNow } from "./whyRequestsCannotBeMadeNow";
+import { whyRequestsCannotBeMadeNow } from "@ValenceServer/requests/whyRequestsCannotBeMadeNow";
 import { refuse } from "@ValenceI18n/refuse";
 import { PluginRefusalError } from "@ValenceServer/plugins/broker/PluginRefusalError";
 

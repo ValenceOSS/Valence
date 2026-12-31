@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { faultOf } from "./faultOf";
+import { faultOf } from "@ValenceScreens/playback/engine/faultOf";
 
 describe("faultOf", () => {
   it("says where the engine failed and what the failure said", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseVideoChapters } from "./chooseVideoChapters";
+import { chooseVideoChapters } from "@ValenceServer/chapters/chooseVideoChapters";
 
 const own = [{ title: "Opening", startSeconds: 0, endSeconds: 1000 }];
 const split = [

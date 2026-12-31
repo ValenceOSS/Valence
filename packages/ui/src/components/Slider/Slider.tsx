@@ -10,8 +10,8 @@ import {
 } from "motion/react";
 import { cn } from "@ValenceUI/cn";
 import { Tooltip } from "@ValenceUI/Tooltip";
-import { liquidOutline } from "./liquidOutline";
-import type { SliderProps, SliderTone } from "./Slider.types";
+import { liquidOutline } from "@ValenceUI/liquidOutline";
+import type { SliderProps, SliderTone } from "@ValenceUI/Slider.types";
 
 const TRACK_CLASSES: Record<SliderTone, string> = {
   default: "bg-surface-raised",

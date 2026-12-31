@@ -1,8 +1,8 @@
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { planFfmpegNotice } from "./planFfmpegNotice";
-import { planTranscoderDev } from "./planTranscoderDev";
+import { planFfmpegNotice } from "@ValenceTranscoder/dev/planFfmpegNotice";
+import { planTranscoderDev } from "@ValenceTranscoder/dev/planTranscoderDev";
 
 const ROOT = join(import.meta.dirname, "..", "..", "..", "..");
 

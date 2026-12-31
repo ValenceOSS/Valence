@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeRunSubject } from "./describeRunSubject";
+import { describeRunSubject } from "@ValenceScreens/components/ObservabilityPage/components/JobHistory/describeRunSubject";
 import type { Library } from "@ValenceContracts/schemas/Library";
 
 const MOVIES: Library = {

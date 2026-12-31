@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { RecentEmails } from "./RecentEmails";
+import { RecentEmails } from "@ValenceScreens/components/AdminArea/components/EmailCard/components/RecentEmails/RecentEmails";
 
 const NOW = Date.parse("2026-10-02T12:00:00Z");
 

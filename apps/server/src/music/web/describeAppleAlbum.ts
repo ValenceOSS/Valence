@@ -1,9 +1,9 @@
-import { appleEditorialNotesIn } from "./appleEditorialNotesIn";
-import { findAppleAlbum } from "./findAppleAlbum";
-import { findAppleAlbumByBarcode } from "./findAppleAlbumByBarcode";
-import type { AppleAlbumDetail } from "./AppleAlbumDetailSchema";
+import { appleEditorialNotesIn } from "@ValenceServer/music/web/appleEditorialNotesIn";
+import { findAppleAlbum } from "@ValenceServer/music/web/findAppleAlbum";
+import { findAppleAlbumByBarcode } from "@ValenceServer/music/web/findAppleAlbumByBarcode";
+import type { AppleAlbumDetail } from "@ValenceServer/music/web/AppleAlbumDetailSchema";
 import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
-import type { MusicWeb } from "./createMusicWeb";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 /**
  * What Apple Music's editors wrote about an album, which no other catalogue says. The album is found in the iTunes catalogue, which needs no

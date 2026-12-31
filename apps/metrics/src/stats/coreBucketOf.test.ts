@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coreBucketOf } from "./coreBucketOf";
+import { coreBucketOf } from "@ValenceMetrics/stats/coreBucketOf";
 
 describe("coreBucketOf", () => {
   it.each([

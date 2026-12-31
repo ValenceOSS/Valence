@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { PictureCanvasProps } from "./PictureCanvas.types";
+import type { PictureCanvasProps } from "@ValenceUI/PictureCanvas.types";
 
 /**
  * The one place a `<canvas>` for a moving picture is written: the surface a player draws decoded

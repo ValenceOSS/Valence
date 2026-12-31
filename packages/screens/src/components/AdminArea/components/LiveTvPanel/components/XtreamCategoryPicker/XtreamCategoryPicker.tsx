@@ -4,7 +4,7 @@ import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { t } from "@ValenceI18n/t";
-import type { XtreamCategoryPickerProps } from "./XtreamCategoryPicker.types";
+import type { XtreamCategoryPickerProps } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoryPicker/XtreamCategoryPicker.types";
 
 /**
  * An Xtream provider's live categories in a framed list, a line each, ticked to bring its channels

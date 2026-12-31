@@ -2,7 +2,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { keepPodcastProgress } from "@ValenceClient/podcasts/fetchPodcasts";
-import { useKeepEpisodeProgress } from "./useKeepEpisodeProgress";
+import { useKeepEpisodeProgress } from "@ValenceClient/podcasts/useKeepEpisodeProgress";
 import type { MusicPlayerState } from "@ValenceClient/music/createMusicPlayer";
 import { aFakeMusicPlayerWith } from "@ValenceClient/testing/aFakeMusicPlayerWith";
 

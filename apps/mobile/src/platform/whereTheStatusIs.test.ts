@@ -1,5 +1,5 @@
 import { requireOptionalNativeModule } from "expo";
-import { whereTheStatusIs } from "./whereTheStatusIs";
+import { whereTheStatusIs } from "@ValenceMobile/platform/whereTheStatusIs";
 
 jest.mock("expo", () => ({
   ...jest.requireActual<object>("expo"),

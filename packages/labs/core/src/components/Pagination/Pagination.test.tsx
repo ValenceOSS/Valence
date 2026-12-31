@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Pagination } from "./Pagination";
+import { Pagination } from "@ValenceLabs/core/components/Pagination/Pagination";
 
 describe("Pagination", () => {
   it("moves page by page with its arrows", async () => {

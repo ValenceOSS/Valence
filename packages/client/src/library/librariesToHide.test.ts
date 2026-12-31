@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { librariesToHide } from "./librariesToHide";
+import { librariesToHide } from "@ValenceClient/library/librariesToHide";
 import type { Hidden } from "@ValenceContracts/schemas/Hidden";
 
 const hidden = (overrides: Partial<Hidden> = {}): Hidden => ({

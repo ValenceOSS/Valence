@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 import { setNotificationChannelAsync } from "expo-notifications";
-import { makeTheNotificationChannel } from "./makeTheNotificationChannel";
+import { makeTheNotificationChannel } from "@ValenceMobile/push/makeTheNotificationChannel";
 
 describe("makeTheNotificationChannel", () => {
   const was = Platform.OS;

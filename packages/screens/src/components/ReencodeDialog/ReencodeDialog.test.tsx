@@ -2,7 +2,7 @@ import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ReencodeDialog } from "./ReencodeDialog";
+import { ReencodeDialog } from "@ValenceScreens/components/ReencodeDialog/ReencodeDialog";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { ReencodeCandidate, ReencodeEstimate } from "@ValenceContracts/schemas/Reencode";
 

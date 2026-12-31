@@ -9,7 +9,7 @@ import { GROUND } from "@ValenceMobile/theme/GROUND";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 import { t } from "@ValenceI18n/t";
 import { theColours } from "@ValenceMobile/theme/theColours";
-import type { ABadgeProps } from "./ABadge.types";
+import type { ABadgeProps } from "@ValenceMobile/components/ABadge/ABadge.types";
 
 const SUCCESS = "#3f9a4f";
 

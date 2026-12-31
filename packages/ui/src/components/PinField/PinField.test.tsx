@@ -2,7 +2,7 @@ import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { PinField } from "./PinField";
+import { PinField } from "@ValenceUI/PinField";
 
 const boxes = (container: HTMLElement) => container.querySelectorAll('[data-slot="pin-box"]');
 

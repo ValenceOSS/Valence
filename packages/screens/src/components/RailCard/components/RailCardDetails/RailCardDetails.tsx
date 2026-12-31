@@ -14,7 +14,7 @@ import { MediaFacts } from "@ValenceScreens/components/MediaFacts/MediaFacts";
 import { PlayWithRestart } from "@ValenceScreens/components/PlayWithRestart/PlayWithRestart";
 import { TitleBadges } from "@ValenceScreens/components/TitleBadges/TitleBadges";
 import { t } from "@ValenceI18n/t";
-import type { RailCardDetailsProps } from "./RailCardDetails.types";
+import type { RailCardDetailsProps } from "@ValenceScreens/components/RailCard/components/RailCardDetails/RailCardDetails.types";
 
 const GENRE_LIMIT = 3;
 

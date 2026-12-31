@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { ArrAppChangeSchema, ArrAppDraftSchema, FulfilmentSchema } from "./ArrApp";
+import {
+  ArrAppChangeSchema,
+  ArrAppDraftSchema,
+  FulfilmentSchema,
+} from "@ValenceContracts/schemas/ArrApp";
 
 describe("ArrAppDraftSchema", () => {
   it("fills in what somebody connecting an app need not decide, and tidies its paths", () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { SurfaceBlock } from "./SurfaceBlockSchema";
-import { SURFACE_LIMITS } from "./SURFACE_LIMITS";
-import { SurfaceSchema } from "./SurfaceSchema";
+import type { SurfaceBlock } from "@ValenceSDK/surface/SurfaceBlockSchema";
+import { SURFACE_LIMITS } from "@ValenceSDK/surface/SURFACE_LIMITS";
+import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
 
 const nested = (depth: number): SurfaceBlock =>
   depth === 0 ? { type: "divider" } : { type: "section", children: [nested(depth - 1)] };

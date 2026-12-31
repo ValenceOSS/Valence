@@ -3,7 +3,7 @@ import { mkdir, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { forgetUnpacked } from "./forgetUnpacked";
+import { forgetUnpacked } from "@ValenceRequests/mediaRequests/forgetUnpacked";
 
 describe("forgetUnpacked", () => {
   it("takes the folders away, and minds none that are already gone", async () => {

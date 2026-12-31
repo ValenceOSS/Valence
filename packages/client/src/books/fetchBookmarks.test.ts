@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchBookmarks, forgetBookmark, saveBookmark } from "./fetchBookmarks";
+import { fetchBookmarks, forgetBookmark, saveBookmark } from "@ValenceClient/books/fetchBookmarks";
 import type { Bookmark } from "@ValenceContracts/schemas/Book";
 
 const fetchMock = vi.fn<(input: string, options?: RequestInit) => Promise<Response>>();

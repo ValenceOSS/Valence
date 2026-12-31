@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { CoverCarousel } from "./CoverCarousel";
+import { CoverCarousel } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/CoverCarousel/CoverCarousel";
 
 const CHOICES = ["own", "this", "other"].map((key) => ({
   key,

@@ -1,4 +1,4 @@
-import { resolveHex } from "./resolveHex";
+import { resolveHex } from "@ValenceLabsSite/lab/resolveHex";
 
 const LIGHT = ["mist", "white", "fog", "stone", "ink", "blurple-ink"] as const;
 const STATUS = ["mint", "lemon", "peach", "coral", "periwinkle", "mint"] as const;

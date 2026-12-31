@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { TickRail } from "./TickRail";
+import { TickRail } from "@ValenceLabs/core/components/TickRail/TickRail";
 
 const sections = [
   { id: "general", title: "General" },

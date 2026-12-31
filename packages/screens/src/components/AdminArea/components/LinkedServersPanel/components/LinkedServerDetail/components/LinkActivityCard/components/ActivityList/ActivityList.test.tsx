@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { aFederationActivity } from "@ValenceClient/testing/aFederationActivity";
-import { ActivityList } from "./ActivityList";
+import { ActivityList } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/LinkActivityCard/components/ActivityList/ActivityList";
 
 describe("ActivityList", () => {
   it("says who asked, what for, about which title and how it was answered", () => {

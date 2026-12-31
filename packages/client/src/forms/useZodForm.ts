@@ -1,7 +1,11 @@
 import { useCallback, useState } from "react";
 import type { FormEvent } from "react";
 import type { z } from "zod";
-import type { TextFieldBinding, ZodForm, ZodFormHelpers } from "./useZodForm.types";
+import type {
+  TextFieldBinding,
+  ZodForm,
+  ZodFormHelpers,
+} from "@ValenceClient/forms/useZodForm.types";
 import { t } from "@ValenceI18n/t";
 
 /**

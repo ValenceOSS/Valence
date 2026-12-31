@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { reduceTitle } from "./reduceTitle";
+import { reduceTitle } from "@ValenceCore/releases/reduceTitle";
 
 describe("reduceTitle", () => {
   it("keeps only what two spellings of a title share", () => {

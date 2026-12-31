@@ -9,11 +9,11 @@ import { AuditActionSchema } from "@ValenceContracts/schemas/Audit";
 import type { AuditQuery } from "@ValenceContracts/schemas/Audit";
 import { auditEntry } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import { readAuditCursor, writeAuditCursor } from "./auditCursor";
-import { auditExpiry } from "./auditExpiry";
-import { mergeAuditDetail } from "./mergeAuditDetail";
-import { SIGN_IN_AUDIT_ACTIONS } from "./SIGN_IN_AUDIT_ACTIONS";
-import type { AuditService } from "./AuditService";
+import { readAuditCursor, writeAuditCursor } from "@ValenceServer/audit/auditCursor";
+import { auditExpiry } from "@ValenceServer/audit/auditExpiry";
+import { mergeAuditDetail } from "@ValenceServer/audit/mergeAuditDetail";
+import { SIGN_IN_AUDIT_ACTIONS } from "@ValenceServer/audit/SIGN_IN_AUDIT_ACTIONS";
+import type { AuditService } from "@ValenceServer/audit/AuditService";
 
 /**
  * The conditions a page of the log is narrowed by: what kind of change, whose, when, and words

@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { GradientAscii } from "./GradientAscii";
+import { GradientAscii } from "@ValenceUI/GradientAscii";
 
 afterEach(() => {
   vi.restoreAllMocks();

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { twoLinkingServers } from "@ValenceServer/testing/twoLinkingServers";
-import { createMemoryLinkSharingStore } from "./createMemoryLinkSharingStore";
-import { signAsPerson } from "./signAsPerson";
+import { createMemoryLinkSharingStore } from "@ValenceServer/linking/createMemoryLinkSharingStore";
+import { signAsPerson } from "@ValenceServer/linking/signAsPerson";
 
 const SAM = { profileId: "sam", name: "Sam" };
 

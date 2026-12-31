@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { aSessionPlayback } from "@ValenceScreens/testing/aSessionPlayback";
-import { useRunningPosition } from "./useRunningPosition";
+import { useRunningPosition } from "@ValenceScreens/admin/useRunningPosition";
 
 const HEARD_AT = 100_000;
 

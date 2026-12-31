@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TranscodeDevice } from "@ValenceContracts/schemas/TranscodeDevice";
-import { buildPlacement } from "./buildPlacement";
+import { buildPlacement } from "@ValenceServer/transcoder/buildPlacement";
 
 const device = (id: string): TranscodeDevice => ({
   id,

@@ -7,7 +7,7 @@ import {
   resumeQueuedDownload,
   sendRelease,
   watchDownloadQueue,
-} from "./fetchDownloadQueue";
+} from "@ValenceClient/requests/fetchDownloadQueue";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { RealtimeEvent, RealtimeTopic } from "@ValenceContracts/schemas/Realtime";
 

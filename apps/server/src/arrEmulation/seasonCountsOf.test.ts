@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seasonCountsOf } from "./seasonCountsOf";
+import { seasonCountsOf } from "@ValenceServer/arrEmulation/seasonCountsOf";
 
 describe("seasonCountsOf", () => {
   it("counts the episodes of each season", () => {

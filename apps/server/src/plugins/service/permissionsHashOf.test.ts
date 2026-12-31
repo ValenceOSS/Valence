@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { permissionsHashOf } from "./permissionsHashOf";
+import { permissionsHashOf } from "@ValenceServer/plugins/service/permissionsHashOf";
 
 describe("permissionsHashOf", () => {
   it("is the same for the same permissions, and different for any change", () => {

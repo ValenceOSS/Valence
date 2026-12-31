@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ADMINISTRATOR_ROLE_NAME } from "@ValenceCore/functions/defaultRoles";
 import { user } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { createAdministratorGrant } from "./createAdministratorGrant";
+import { createAdministratorGrant } from "@ValenceServer/imports/createAdministratorGrant";
 
 /**
  * Roles as the permission service lists them.

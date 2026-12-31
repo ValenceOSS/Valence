@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it, vi } from "vitest";
-import { createJobHealthWatch } from "./createJobHealthWatch";
+import { createJobHealthWatch } from "@ValenceServer/jobs/createJobHealthWatch";
 
 const finished = (kind: string, reason: string | null) => ({
   kind,

@@ -1,10 +1,10 @@
 import { audibleMarketOf } from "@ValenceServer/books/discover/audibleMarketOf";
-import { readAudibleMatches } from "./readAudibleMatches";
-import { readAudnexusChapters } from "./readAudnexusChapters";
-import { readHardcoverMatches } from "./readHardcoverMatches";
+import { readAudibleMatches } from "@ValenceServer/books/matching/readAudibleMatches";
+import { readAudnexusChapters } from "@ValenceServer/books/matching/readAudnexusChapters";
+import { readHardcoverMatches } from "@ValenceServer/books/matching/readHardcoverMatches";
 import type { AudiobookSource } from "@ValenceContracts/schemas/AudiobookMatch";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
-import type { AudiobookCatalogue } from "./AudiobookCatalogue";
+import type { AudiobookCatalogue } from "@ValenceServer/books/matching/AudiobookCatalogue";
 
 /**
  * The catalogues an audiobook can be matched against: Audible, in the household's own store, which

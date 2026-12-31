@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readServerVersion } from "./readServerVersion";
+import { readServerVersion } from "@ValenceServer/env/readServerVersion";
 
 const MANIFEST = () => '{".":"1.7.0"}';
 

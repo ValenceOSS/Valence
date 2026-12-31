@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readSignatureFile } from "./readSignatureFile";
+import { readSignatureFile } from "@ValenceSDK/package/readSignatureFile";
 
 describe("readSignatureFile", () => {
   it("reads a signature file that names its key", () => {

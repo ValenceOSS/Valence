@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { defaultLogView } from "./defaultLogView";
-import { logSearchFromView } from "./logSearchFromView";
-import { logViewFromSearch } from "./logViewFromSearch";
+import { defaultLogView } from "@ValenceClient/admin/defaultLogView";
+import { logSearchFromView } from "@ValenceClient/admin/logSearchFromView";
+import { logViewFromSearch } from "@ValenceClient/admin/logViewFromSearch";
 
 describe("logViewFromSearch", () => {
   it("is the log as it opens where the address says nothing", () => {

@@ -5,7 +5,7 @@ import { faceMarkOf } from "@ValenceNative/pictures/faceMarkOf";
 import { CARRIED_SCALE } from "@ValenceMobile/carrying/CARRIED_SCALE";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AFaceMarkProps } from "./AFaceMark.types";
+import type { AFaceMarkProps } from "@ValenceMobile/components/AFaceMarks/components/AFaceMark/AFaceMark.types";
 
 const styles = StyleSheet.create({
   chip: {

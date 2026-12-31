@@ -1,7 +1,7 @@
 import { cn } from "@ValenceUI/cn";
 import { PanelCard } from "@ValenceUI/PanelCard";
 import { TickMeter } from "@ValenceUI/TickMeter";
-import type { MeterTileProps } from "./MeterTile.types";
+import type { MeterTileProps } from "@ValenceUI/MeterTile.types";
 
 const WARNS_FROM = 0.75;
 

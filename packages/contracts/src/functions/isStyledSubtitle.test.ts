@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isStyledSubtitle } from "./isStyledSubtitle";
+import { isStyledSubtitle } from "@ValenceContracts/functions/isStyledSubtitle";
 
 describe("isStyledSubtitle", () => {
   it("knows both kinds of script, however the format is spelt", () => {

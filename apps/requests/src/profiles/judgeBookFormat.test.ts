@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { judgeBookFormat } from "./judgeBookFormat";
+import { judgeBookFormat } from "@ValenceRequests/profiles/judgeBookFormat";
 
 const judged = (title: string, categories: number[] = []) => judgeBookFormat({ title, categories });
 

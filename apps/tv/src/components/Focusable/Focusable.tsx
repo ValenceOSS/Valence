@@ -5,7 +5,7 @@ import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { LiftOnFocus } from "@ValenceTv/components/LiftOnFocus/LiftOnFocus";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { useFocusHints } from "@ValenceTv/components/Focusable/hooks/useFocusHints/useFocusHints";
-import type { FocusableProps } from "./Focusable.types";
+import type { FocusableProps } from "@ValenceTv/components/Focusable/Focusable.types";
 
 const FADES_OVER_MS = 180;
 

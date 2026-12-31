@@ -8,7 +8,7 @@ import { TitleBadges } from "@ValenceLabs/screens/media/TitleBadges";
 import { TitleGenres } from "@ValenceLabs/screens/media/TitleGenres";
 import { TitleMenu } from "@ValenceLabs/screens/media/TitleMenu";
 import { TitleMeta } from "@ValenceLabs/screens/media/TitleMeta";
-import "./media.css";
+import "@ValenceLabs/screens/media/media.css";
 
 const TitleDetails = ({ film }: { film: Film }) => (
   <div className="mx-preview">

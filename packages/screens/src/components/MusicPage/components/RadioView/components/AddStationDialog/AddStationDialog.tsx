@@ -13,7 +13,7 @@ import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { say as toast } from "@ValenceLabs/core/components/Toast/say";
 import { radioQueries } from "@ValenceClient/query/radioQueries";
 import { addOwnStation, importStations } from "@ValenceClient/radio/fetchRadio";
-import type { AddStationDialogProps } from "./AddStationDialog.types";
+import type { AddStationDialogProps } from "@ValenceScreens/components/MusicPage/components/RadioView/components/AddStationDialog/AddStationDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const MOST_FILE_BYTES = 512 * 1024;

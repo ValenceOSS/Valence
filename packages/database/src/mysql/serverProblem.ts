@@ -1,6 +1,6 @@
 import { t } from "@ValenceI18n/t";
-import { COLLATIONS } from "./COLLATIONS";
-import { flavourOfVersion } from "./flavourOfVersion";
+import { COLLATIONS } from "@ValenceDatabase/mysql/COLLATIONS";
+import { flavourOfVersion } from "@ValenceDatabase/mysql/flavourOfVersion";
 
 const LOWEST = { mysql: [8, 0, 21], mariadb: [10, 6, 0] } as const;
 

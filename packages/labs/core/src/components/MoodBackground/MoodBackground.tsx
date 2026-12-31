@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import type { MoodBackgroundProps, Orbs } from "./MoodBackground.types";
+import type {
+  MoodBackgroundProps,
+  Orbs,
+} from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { orbsOf } from "./orbsOf";
-import { paintOrbs } from "./paintOrbs";
+import { orbsOf } from "@ValenceLabs/core/components/MoodBackground/orbsOf";
+import { paintOrbs } from "@ValenceLabs/core/components/MoodBackground/paintOrbs";
 
 /** Soft coloured light behind a page, read from the artwork it shows, glowing in twenty-four orbs that drift a little and ease over to new colours when the artwork changes, fading into the page below. */
 const MoodBackground = ({ lights = [], drifting = false, className }: MoodBackgroundProps) => {

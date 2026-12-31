@@ -3,7 +3,7 @@ import { OpenAPIHono } from "@hono/zod-openapi";
 import { SeerrLinkSchema } from "@ValenceContracts/schemas/SeerrLink";
 import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
 import { ServerSettingsSchema } from "@ValenceServer/settings/ServerSettings";
-import { registerSeerrLinkRoutes } from "./registerSeerrLinkRoutes";
+import { registerSeerrLinkRoutes } from "@ValenceServer/arrEmulation/registerSeerrLinkRoutes";
 
 /**
  * The endpoints on an application of their own, for somebody who may manage requesting or not.

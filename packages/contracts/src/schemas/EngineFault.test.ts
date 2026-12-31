@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EngineFaultSchema } from "./EngineFault";
+import { EngineFaultSchema } from "@ValenceContracts/schemas/EngineFault";
 
 describe("EngineFaultSchema", () => {
   it("refuses a detail longer than a log line should carry", () => {

@@ -1,7 +1,7 @@
 import { setPriority } from "node:os";
 import { parentPort } from "node:worker_threads";
 import { z } from "zod";
-import { matchSeason, SeasonToMatchSchema } from "./matchSeason";
+import { matchSeason, SeasonToMatchSchema } from "@ValenceServer/segments/matchSeason";
 
 const AskedSchema = z.object({ id: z.number(), season: SeasonToMatchSchema });
 

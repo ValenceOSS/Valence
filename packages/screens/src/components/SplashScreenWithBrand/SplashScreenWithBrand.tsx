@@ -3,7 +3,7 @@ import { SplashScreen } from "@ValenceScreens/components/SplashScreen/SplashScre
 import { BrandLogo } from "@ValenceScreens/components/BrandLogo/BrandLogo";
 import { SplashMark } from "@ValenceScreens/components/SplashMark/SplashMark";
 import { appearanceQueries } from "@ValenceClient/query/appearanceQueries";
-import type { SplashScreenWithBrandProps } from "./SplashScreenWithBrand.types";
+import type { SplashScreenWithBrandProps } from "@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand.types";
 import { t } from "@ValenceI18n/t";
 
 const MARK_SIZE = 56;

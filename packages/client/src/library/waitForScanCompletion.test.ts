@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { waitForScanCompletion } from "./waitForScanCompletion";
+import { waitForScanCompletion } from "@ValenceClient/library/waitForScanCompletion";
 
 const readScanStateMock = vi.hoisted(() => vi.fn());
 
-vi.mock("./fetchLibrary", () => ({
+vi.mock("@ValenceClient/library/fetchLibrary", () => ({
   readScanState: readScanStateMock,
 }));
 

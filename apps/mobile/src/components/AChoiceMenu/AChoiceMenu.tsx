@@ -13,7 +13,7 @@ import {
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
-import type { AChoiceMenuProps } from "./AChoiceMenu.types";
+import type { AChoiceMenuProps } from "@ValenceMobile/components/AChoiceMenu/AChoiceMenu.types";
 
 const CORNER = 12;
 

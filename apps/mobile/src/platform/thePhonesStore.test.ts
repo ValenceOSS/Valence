@@ -1,5 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { thePhonesStore } from "./thePhonesStore";
+import { thePhonesStore } from "@ValenceMobile/platform/thePhonesStore";
 
 beforeEach(async () => {
   await AsyncStorage.clear();

@@ -5,7 +5,7 @@ import { cn } from "@ValenceUI/cn";
 import { t } from "@ValenceI18n/t";
 import { ACTING } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/ACTING";
 import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
-import type { SetupPictureProps } from "./SetupPicture.types";
+import type { SetupPictureProps } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SetupVignette/components/SetupPicture/SetupPicture.types";
 
 const STEPS = [
   { id: "account", label: t("screens.accountDialog.yourAccount") },

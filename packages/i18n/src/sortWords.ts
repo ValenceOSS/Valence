@@ -1,4 +1,4 @@
-import type { Words } from "./Words";
+import type { Words } from "@ValenceI18n/Words";
 
 /**
  * Puts a language's words in key order, so the files read and change the same way every time.

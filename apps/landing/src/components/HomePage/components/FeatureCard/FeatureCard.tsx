@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { RevealItem } from "@ValenceUI/RevealItem";
 import { cn } from "@ValenceUI/cn";
 import { FeatureVisual } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/FeatureVisual";
-import type { FeatureCardProps } from "./FeatureCard.types";
+import type { FeatureCardProps } from "@ValenceLanding/components/HomePage/components/FeatureCard/FeatureCard.types";
 
 /**
  * One feature in a ruled grid of them, its cell sharing its edges with its neighbours: a working

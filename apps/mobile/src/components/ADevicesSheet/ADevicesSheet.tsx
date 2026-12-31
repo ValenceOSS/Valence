@@ -27,7 +27,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
 import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
-import type { ADevicesSheetProps } from "./ADevicesSheet.types";
+import type { ADevicesSheetProps } from "@ValenceMobile/components/ADevicesSheet/ADevicesSheet.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

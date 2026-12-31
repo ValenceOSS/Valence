@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LIBRARY_KINDS } from "@ValenceContracts/schemas/Library";
-import { LIBRARY_PRESETS } from "./LIBRARY_PRESETS";
+import { LIBRARY_PRESETS } from "@ValenceScreens/components/AddLibraryDialog/LIBRARY_PRESETS";
 
 describe("LIBRARY_PRESETS", () => {
   it("offers every kind of library as it is, so nothing has to be called something else", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { artworkNameIn } from "./artworkNameIn";
+import { artworkNameIn } from "@ValenceServer/jellyfin/artworkNameIn";
 
 describe("artworkNameIn", () => {
   it("reads the name from the end of a picture’s address", () => {

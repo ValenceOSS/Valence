@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { audibleMarketOf } from "./audibleMarketOf";
+import { audibleMarketOf } from "@ValenceServer/books/discover/audibleMarketOf";
 
 describe("audibleMarketOf", () => {
   it("reads the store of the server’s country, in its language", () => {

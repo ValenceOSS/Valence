@@ -39,7 +39,7 @@ import { useMayStream } from "@ValenceClient/streams/useMayStream";
 import { usePlayFromSource } from "@ValenceClient/streams/usePlayFromSource";
 import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
 import { theTvsProfile } from "@ValenceTv/playback/theTvsProfile";
-import type { AskPageProps } from "./AskPage.types";
+import type { AskPageProps } from "@ValenceTv/screens/AskPage/AskPage.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { AddressScope } from "@ValenceScreens/testing/AddressScope";
-import { useMusicNavigation } from "./useMusicNavigation";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
 
 describe("useMusicNavigation", () => {
   it("opens a view and leaves the title being asked about", async () => {

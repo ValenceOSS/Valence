@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchOfTitleList } from "./searchOfTitleList";
+import { searchOfTitleList } from "@ValenceClient/admin/searchOfTitleList";
 
 describe("searchOfTitleList", () => {
   it("writes the library, order, search, quick filter, every chip and where to start", () => {

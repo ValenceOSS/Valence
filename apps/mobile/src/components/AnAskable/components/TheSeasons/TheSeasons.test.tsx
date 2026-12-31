@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { TheSeasons } from "./TheSeasons";
+import { TheSeasons } from "@ValenceMobile/components/AnAskable/components/TheSeasons/TheSeasons";
 import type { ReactNode } from "react";
 
 const around = (children: ReactNode) => (

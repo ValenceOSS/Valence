@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { discordMarkup } from "./discordMarkup";
+import { discordMarkup } from "@ValenceServer/webhooks/discordMarkup";
 
 describe("discordMarkup", () => {
   it("keeps text from elsewhere from being read as formatting", () => {

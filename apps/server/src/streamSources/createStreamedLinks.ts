@@ -2,10 +2,10 @@ import type { StreamTitle } from "@ValenceSDK/sources/StreamTitleSchema";
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { PluginSource } from "@ValenceServer/plugins/service/createContributionCalls";
 import type { RemoteFile } from "@ValenceServer/transcoder/TranscoderClient";
-import type { StreamedChoice } from "./createDatabaseStreamedFilms";
-import { refusalOf } from "./refusalOf";
-import { remoteKeyOf } from "./remoteKeyOf";
-import { StreamRefusal } from "./StreamRefusal";
+import type { StreamedChoice } from "@ValenceServer/streamSources/createDatabaseStreamedFilms";
+import { refusalOf } from "@ValenceServer/streamSources/refusalOf";
+import { remoteKeyOf } from "@ValenceServer/streamSources/remoteKeyOf";
+import { StreamRefusal } from "@ValenceServer/streamSources/StreamRefusal";
 
 type Link = RemoteFile & {
   key: string;

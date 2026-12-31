@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveEpisode } from "./resolveEpisode";
+import { resolveEpisode } from "@ValenceServer/library/naming/resolveEpisode";
 
 const ABSOLUTE: [string, number][] = [
   ["The Simpsons/12.avi", 12],

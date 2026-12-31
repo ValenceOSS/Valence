@@ -1,4 +1,4 @@
-import type { FileManagerLabels } from "./FileManager.types";
+import type { FileManagerLabels } from "@ValenceLabs/core/components/FileManager/FileManager.types";
 
 const FILE_MANAGER_LABELS: FileManagerLabels = {
   back: "Back",

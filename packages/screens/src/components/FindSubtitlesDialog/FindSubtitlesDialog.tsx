@@ -28,7 +28,7 @@ import { SUBTITLE_LANGUAGES } from "@ValenceContracts/constants/SUBTITLE_LANGUAG
 import { SUBTITLE_CRITERIA } from "@ValenceContracts/schemas/SubtitleFinding";
 import type { FoundSubtitle, SubtitleFinding } from "@ValenceContracts/schemas/SubtitleFinding";
 import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
-import type { FindSubtitlesDialogProps } from "./FindSubtitlesDialog.types";
+import type { FindSubtitlesDialogProps } from "@ValenceScreens/components/FindSubtitlesDialog/FindSubtitlesDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const WAITING_ROWS = 4;

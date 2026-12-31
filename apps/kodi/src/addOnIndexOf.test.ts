@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addOnIndexOf } from "./addOnIndexOf";
+import { addOnIndexOf } from "@ValenceKodi/addOnIndexOf";
 
 describe("addOnIndexOf", () => {
   it("lists each add-on under one declaration", () => {

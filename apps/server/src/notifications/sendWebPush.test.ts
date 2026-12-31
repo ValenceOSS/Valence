@@ -1,8 +1,8 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it, vi } from "vitest";
-import { sendWebPush } from "./sendWebPush";
-import type { PushEndpoint } from "./NotificationStore";
-import type { WebPushSender } from "./sendWebPush";
+import { sendWebPush } from "@ValenceServer/notifications/sendWebPush";
+import type { PushEndpoint } from "@ValenceServer/notifications/NotificationStore";
+import type { WebPushSender } from "@ValenceServer/notifications/sendWebPush";
 
 const aBrowser: PushEndpoint = {
   endpoint: "https://push.example.com/abc",

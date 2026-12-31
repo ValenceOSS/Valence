@@ -1,4 +1,4 @@
-import { cuesOfScript } from "./cuesOfScript";
+import { cuesOfScript } from "@ValenceServer/subtitles/cuesOfScript";
 import { isStyledSubtitle } from "@ValenceContracts/functions/isStyledSubtitle";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import type { Message } from "@ValenceI18n/MessageSchema";
@@ -6,21 +6,21 @@ import { toMessage } from "@ValenceI18n/toMessage";
 import { readdir, readFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { toWebVtt } from "@ValenceCore/functions/toWebVtt";
-import { decodeSubtitle } from "./decodeSubtitle";
-import { describeSubtitleCharset } from "./describeSubtitleCharset";
+import { decodeSubtitle } from "@ValenceServer/subtitles/decodeSubtitle";
+import { describeSubtitleCharset } from "@ValenceServer/subtitles/describeSubtitleCharset";
 import {
   findSidecarSubtitles,
   isBitmapSubtitle,
   splitName,
   SUBTITLE_DIRECTORIES,
-} from "./findSidecarSubtitles";
-import { trackId } from "./SubtitleService";
-import type { SubtitleService, SubtitleTrack } from "./SubtitleService";
-import type { SidecarFile, SidecarSubtitle } from "./findSidecarSubtitles";
+} from "@ValenceServer/subtitles/findSidecarSubtitles";
+import { trackId } from "@ValenceServer/subtitles/SubtitleService";
+import type { SubtitleService, SubtitleTrack } from "@ValenceServer/subtitles/SubtitleService";
+import type { SidecarFile, SidecarSubtitle } from "@ValenceServer/subtitles/findSidecarSubtitles";
 import { readStackPart } from "@ValenceServer/library/naming/readStackPart";
 import type { MediaPart } from "@ValenceServer/transcoder/TranscoderClient";
-import { joinAdvancedSubStation } from "./joinAdvancedSubStation";
-import { joinWebVtt } from "./joinWebVtt";
+import { joinAdvancedSubStation } from "@ValenceServer/subtitles/joinAdvancedSubStation";
+import { joinWebVtt } from "@ValenceServer/subtitles/joinWebVtt";
 import { describeFailure } from "@ValenceServer/logging/describeFailure";
 
 type MediaPathLookup = {

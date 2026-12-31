@@ -12,7 +12,7 @@ import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
-import type { TheFloatingPlayerProps } from "./TheFloatingPlayer.types";
+import type { TheFloatingPlayerProps } from "@ValenceMobile/components/TheFloatingPlayer/TheFloatingPlayer.types";
 
 const ABOVE_THE_EDGE = 8;
 

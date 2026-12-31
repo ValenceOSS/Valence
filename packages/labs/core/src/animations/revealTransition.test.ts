@@ -3,7 +3,7 @@ import { bounceSpring } from "@ValenceLabs/core/animations/bounceSpring";
 import { heavySpring } from "@ValenceLabs/core/animations/heavySpring";
 import { spring } from "@ValenceLabs/core/animations/spring";
 import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
-import { revealTransition } from "./revealTransition";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
 
 describe("revealTransition", () => {
   it("springs at the weight asked for", () => {

@@ -1,4 +1,4 @@
-import { howBigToDrawIt } from "./howBigToDrawIt";
+import { howBigToDrawIt } from "@ValenceMobile/components/Watching/howBigToDrawIt";
 
 const SCREEN = { width: 956, height: 440 };
 

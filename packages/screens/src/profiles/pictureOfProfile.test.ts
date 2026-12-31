@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AvatarSchema } from "@ValenceContracts/schemas/ViewerProfile";
-import { pictureOfProfile } from "./pictureOfProfile";
+import { pictureOfProfile } from "@ValenceScreens/profiles/pictureOfProfile";
 
 describe("pictureOfProfile", () => {
   it("finds the picture of a profile with a face of its own", () => {

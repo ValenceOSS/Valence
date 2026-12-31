@@ -5,7 +5,7 @@ import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { aRelease } from "@ValenceClient/testing/aRelease";
 import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { RequestReleasesTab } from "./RequestReleasesTab";
+import { RequestReleasesTab } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestReleasesTab/RequestReleasesTab";
 import type { Release } from "@ValenceContracts/schemas/Indexer";
 
 const HARUHI = aRelease("[Victor1139] The Melancholy of Haruhi Suzumiya (2006) [576p]");

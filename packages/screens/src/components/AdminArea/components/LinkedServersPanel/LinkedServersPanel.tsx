@@ -3,11 +3,11 @@ import { useQuery } from "@tanstack/react-query";
 import { CouldNotRead } from "@ValenceUI/CouldNotRead";
 import { Spinner } from "@ValenceUI/Spinner";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
-import { ThisServerCard } from "./components/ThisServerCard/ThisServerCard";
-import { LinkedServerList } from "./components/LinkedServerList/LinkedServerList";
-import { LinkedServerPage } from "./components/LinkedServerPage/LinkedServerPage";
+import { ThisServerCard } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/ThisServerCard/ThisServerCard";
+import { LinkedServerList } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerList/LinkedServerList";
+import { LinkedServerPage } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerPage/LinkedServerPage";
 import { t } from "@ValenceI18n/t";
-import type { LinkedServersPanelProps } from "./LinkedServersPanel.types";
+import type { LinkedServersPanelProps } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/LinkedServersPanel.types";
 
 const ASKS_AGAIN_MS = 15_000;
 

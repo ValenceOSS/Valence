@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { remoteImagesOf } from "./remoteImagesOf";
+import { remoteImagesOf } from "@ValenceServer/plugins/surfaces/remoteImagesOf";
 
 describe("remoteImagesOf", () => {
   it("finds the remote pictures in blocks, sections and rows, once each", () => {

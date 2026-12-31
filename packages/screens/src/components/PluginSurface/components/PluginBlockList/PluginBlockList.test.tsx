@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { PluginBlockList } from "./PluginBlockList";
+import { PluginBlockList } from "@ValenceScreens/components/PluginSurface/components/PluginBlockList/PluginBlockList";
 import type { SurfaceBlock } from "@ValenceSDK/surface/SurfaceBlockSchema";
 
 const BLOCKS: SurfaceBlock[] = [

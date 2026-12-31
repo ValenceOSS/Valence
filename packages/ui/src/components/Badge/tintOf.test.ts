@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tintOf } from "./tintOf";
+import { tintOf } from "@ValenceUI/tintOf";
 
 describe("tintOf", () => {
   it("washes a hex colour out to the opacity asked for", () => {

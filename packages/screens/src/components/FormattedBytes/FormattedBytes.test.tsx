@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { FormattedBytes } from "./FormattedBytes";
+import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
 
 describe("FormattedBytes", () => {
   it("writes a size the way every other size is written", () => {

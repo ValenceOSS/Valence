@@ -37,7 +37,7 @@ vi.mock("@ValenceDesktop/main/theServerAddress", () => ({
   theServerAddress: () => "https://valence.example",
 }));
 
-const { answerAboutPasskeys } = await import("./answerAboutPasskeys");
+const { answerAboutPasskeys } = await import("@ValenceDesktop/main/answerAboutPasskeys");
 
 const HANDLE = Buffer.alloc(8);
 

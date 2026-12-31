@@ -1,5 +1,5 @@
 import { createRoute, z } from "@hono/zod-openapi";
-import { SOURCE_TROUBLE_RESPONSE } from "./SOURCE_TROUBLE_RESPONSE";
+import { SOURCE_TROUBLE_RESPONSE } from "@ValenceServer/routes/SOURCE_TROUBLE_RESPONSE";
 import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
 import {
   FetchedSubtitleSchema,

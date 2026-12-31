@@ -5,8 +5,8 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchNotificationSettings } from "@ValenceClient/notifications/fetchNotifications";
 import { registerThisPhone } from "@ValenceClient/notifications/registerThisPhone";
-import { useWakingThisPhone } from "./useWakingThisPhone";
-import { WAKES_THIS_PHONE } from "./WAKES_THIS_PHONE";
+import { useWakingThisPhone } from "@ValenceMobile/push/useWakingThisPhone";
+import { WAKES_THIS_PHONE } from "@ValenceMobile/push/WAKES_THIS_PHONE";
 import { NOTIFICATIONS_ALLOWED } from "@ValenceMobile/testing/NOTIFICATIONS_ALLOWED";
 
 jest.mock("@ValenceClient/notifications/fetchNotifications", () => ({
@@ -17,9 +17,11 @@ jest.mock("@ValenceClient/notifications/registerThisPhone", () => ({
   registerThisPhone: jest.fn(() => Promise.resolve(true)),
 }));
 
-jest.mock("./shareTheSignIn", () => ({ shareTheSignIn: jest.fn(() => Promise.resolve(true)) }));
+jest.mock("@ValenceMobile/push/shareTheSignIn", () => ({
+  shareTheSignIn: jest.fn(() => Promise.resolve(true)),
+}));
 
-jest.mock("./stopWakingThisPhone", () => ({
+jest.mock("@ValenceMobile/push/stopWakingThisPhone", () => ({
   stopWakingThisPhone: jest.fn(() => Promise.resolve()),
 }));
 

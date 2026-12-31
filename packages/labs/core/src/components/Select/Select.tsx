@@ -8,8 +8,11 @@ import { overlaps } from "@ValenceLabs/core/animations/overlaps";
 import { steadyAnchor } from "@ValenceLabs/core/components/Dropdown/steadyAnchor";
 import { useHighlightPill } from "@ValenceLabs/core/components/Dropdown/useHighlightPill";
 import { useInputGroup } from "@ValenceLabs/core/components/InputGroup/useInputGroup";
-import { optionsOf, type Option } from "./optionsOf";
-import type { MultiSelectProps, SelectProps } from "./Select.types";
+import { optionsOf, type Option } from "@ValenceLabs/core/components/Select/optionsOf";
+import type {
+  MultiSelectProps,
+  SelectProps,
+} from "@ValenceLabs/core/components/Select/Select.types";
 import "@ValenceLabs/core/components/Input/input.css";
 import "@ValenceLabs/core/components/Dropdown/dropdown.css";
 import { cn } from "@ValenceLabs/core/functions/cn";
@@ -18,9 +21,9 @@ import { dropdownPopupStyles } from "@ValenceLabs/core/components/Dropdown/dropd
 import { dropdownPositionerStyles } from "@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles";
 import { inputStyles } from "@ValenceLabs/core/components/Input/inputStyles";
 import { inputIconStyles } from "@ValenceLabs/core/components/Input/inputIconStyles";
-import { selectChevStyles } from "./selectChevStyles";
-import { selectPopupStyles } from "./selectPopupStyles";
-import { selectTriggerStyles } from "./selectTriggerStyles";
+import { selectChevStyles } from "@ValenceLabs/core/components/Select/selectChevStyles";
+import { selectPopupStyles } from "@ValenceLabs/core/components/Select/selectPopupStyles";
+import { selectTriggerStyles } from "@ValenceLabs/core/components/Select/selectTriggerStyles";
 import { usePortalContainer } from "@ValenceLabs/core/functions/usePortalContainer";
 
 const face = (option: Option | undefined, showDetail: boolean) =>

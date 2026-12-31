@@ -1,10 +1,13 @@
 import type { ChapterSettings } from "@ValenceContracts/schemas/ChapterSettings";
 import type { CreditFrame } from "@ValenceServer/transcoder/TranscoderClient";
-import type { ChapterFindingStore, VideoToSplit } from "./ChapterFindingStore";
-import { findAudiobookChapters } from "./findAudiobookChapters";
-import type { AudiobookChapterMeans } from "./findAudiobookChapters";
-import { lastsAsLong } from "./lastsAsLong";
-import { splitAtScenes } from "./splitAtScenes";
+import type {
+  ChapterFindingStore,
+  VideoToSplit,
+} from "@ValenceServer/chapters/ChapterFindingStore";
+import { findAudiobookChapters } from "@ValenceServer/chapters/findAudiobookChapters";
+import type { AudiobookChapterMeans } from "@ValenceServer/chapters/findAudiobookChapters";
+import { lastsAsLong } from "@ValenceServer/chapters/lastsAsLong";
+import { splitAtScenes } from "@ValenceServer/chapters/splitAtScenes";
 
 const SHORTEST_SPLIT_SECONDS = 15 * 60;
 

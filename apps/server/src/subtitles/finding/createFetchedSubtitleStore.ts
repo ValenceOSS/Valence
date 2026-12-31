@@ -1,8 +1,8 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { z } from "zod";
-import { FetchedSubtitleEntrySchema } from "./FetchedSubtitle";
-import type { FetchedSubtitleEntry } from "./FetchedSubtitle";
+import { FetchedSubtitleEntrySchema } from "@ValenceServer/subtitles/finding/FetchedSubtitle";
+import type { FetchedSubtitleEntry } from "@ValenceServer/subtitles/finding/FetchedSubtitle";
 
 const INDEX = "index.json";
 

@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useElementWidth } from "./useElementWidth";
+import { useElementWidth } from "@ValenceLabs/core/functions/useElementWidth";
 
 type Callback = (entries: { contentRect: { width: number } }[]) => void;
 

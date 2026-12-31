@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { originElsewhere } from "./originElsewhere";
+import { originElsewhere } from "@ValenceClient/playback/originElsewhere";
 
 const HERE = "https://valence.example";
 

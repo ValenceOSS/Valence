@@ -4,7 +4,7 @@ import { arrangeCollection } from "@ValenceClient/collections/arrangeCollection"
 import { collectionQueries } from "@ValenceClient/query/collectionQueries";
 import { collectionsHolding } from "@ValenceClient/collections/collectionsHolding";
 import { Shelf } from "@ValenceTv/components/Shelf/Shelf";
-import type { CollectionShelvesProps } from "./CollectionShelves.types";
+import type { CollectionShelvesProps } from "@ValenceTv/components/CollectionShelves/CollectionShelves.types";
 
 /**
  * A shelf for each collection of films, or of programmes, that holds something this viewer may

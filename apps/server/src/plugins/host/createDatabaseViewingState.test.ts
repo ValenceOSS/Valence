@@ -15,7 +15,7 @@ import {
   viewerProfile,
   watchHistory,
 } from "#dialect/Schema";
-import { createDatabaseViewingState } from "./createDatabaseViewingState";
+import { createDatabaseViewingState } from "@ValenceServer/plugins/host/createDatabaseViewingState";
 
 const FILM_KEPT_AT = "2026-09-30T08:00:00.000Z";
 

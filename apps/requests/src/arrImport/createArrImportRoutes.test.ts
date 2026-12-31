@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { ArrImportApplied, ArrImportPlan } from "@ValenceContracts/schemas/ArrImport";
-import { createArrImportRoutes } from "./createArrImportRoutes";
+import { createArrImportRoutes } from "@ValenceRequests/arrImport/createArrImportRoutes";
 
 const A_PLAN: ArrImportPlan = {
   sources: [],

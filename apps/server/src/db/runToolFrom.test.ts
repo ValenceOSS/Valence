@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { runToolFrom } from "./runToolFrom";
+import { runToolFrom } from "@ValenceServer/db/runToolFrom";
 
 const aFolder = (): Promise<string> => mkdtemp(join(tmpdir(), "valence-from-"));
 

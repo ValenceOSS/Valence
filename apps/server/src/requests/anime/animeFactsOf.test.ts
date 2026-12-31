@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { animeFactsOf } from "./animeFactsOf";
+import { animeFactsOf } from "@ValenceServer/requests/anime/animeFactsOf";
 import type { AniListEntry } from "@ValenceServer/requests/anilist/AniListEntry";
 import type { EpisodeGroup } from "@ValenceServer/requests/anime/EpisodeGroup";
 import type { CatalogueEpisode } from "@ValenceContracts/schemas/MediaRequest";

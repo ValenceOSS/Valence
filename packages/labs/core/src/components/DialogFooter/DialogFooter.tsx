@@ -1,4 +1,4 @@
-import { dialogFootStyles } from "./dialogFootStyles";
+import { dialogFootStyles } from "@ValenceLabs/core/components/DialogFooter/dialogFootStyles";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import type { DialogFooterProps } from "@ValenceLabs/core/components/Dialog/Dialog.types";
 

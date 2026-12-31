@@ -1,7 +1,10 @@
 import { requireNativeView } from "expo";
 import { APageTurner } from "@ValenceMobile/components/APageTurner/APageTurner";
 import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
-import type { APageCurlProps, NativePageCurlProps } from "./APageCurl.types";
+import type {
+  APageCurlProps,
+  NativePageCurlProps,
+} from "@ValenceMobile/components/APageCurl/APageCurl.types";
 
 const TheBook = requireNativeView<NativePageCurlProps>("ValencePageCurl");
 

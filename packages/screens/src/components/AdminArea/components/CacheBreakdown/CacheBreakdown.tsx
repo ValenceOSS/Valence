@@ -2,8 +2,8 @@ import { ShareBar } from "@ValenceLabs/core/components/ShareBar/ShareBar";
 import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
 
-import { cacheRows } from "./cacheRows";
-import type { CacheBreakdownProps } from "./CacheBreakdown.types";
+import { cacheRows } from "@ValenceScreens/components/AdminArea/components/CacheBreakdown/cacheRows";
+import type { CacheBreakdownProps } from "@ValenceScreens/components/AdminArea/components/CacheBreakdown/CacheBreakdown.types";
 import { t } from "@ValenceI18n/t";
 
 const COLOURS = [

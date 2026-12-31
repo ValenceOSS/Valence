@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarDayArrival } from "./calendarDayArrival";
+import { calendarDayArrival } from "@ValenceScreens/calendar/calendarDayArrival";
 
 describe("calendarDayArrival", () => {
   it("simply shows the day for somebody who asked for less motion", () => {

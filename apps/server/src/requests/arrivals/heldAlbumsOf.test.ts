@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { heldAlbumsOf } from "./heldAlbumsOf";
+import { heldAlbumsOf } from "@ValenceServer/requests/arrivals/heldAlbumsOf";
 import type { MusicQuality } from "@ValenceContracts/schemas/ParsedRelease";
 
 describe("heldAlbumsOf", () => {

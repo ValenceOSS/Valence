@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Monitor } from "@ValenceClient/admin/fetchAdmin";
-import { valenceCpuShare } from "./valenceCpuShare";
+import { valenceCpuShare } from "@ValenceScreens/components/AdminArea/valenceCpuShare";
 
 const resources = (overrides: Partial<Monitor["resources"]> = {}): Monitor["resources"] => ({
   atMs: 0,

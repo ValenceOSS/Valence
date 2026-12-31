@@ -1,4 +1,4 @@
-import type { CastableAudio } from "./castableAudio.types";
+import type { CastableAudio } from "@ValenceMobile/music/castableAudio.types";
 
 type CastableMusic = CastableAudio & {
   castTheMusic: () => void;

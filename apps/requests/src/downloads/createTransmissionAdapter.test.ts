@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import { aFakeClient } from "@ValenceRequests/testing/aFakeClient";
-import { createTransmissionAdapter } from "./createTransmissionAdapter";
+import { createTransmissionAdapter } from "@ValenceRequests/downloads/createTransmissionAdapter";
 import type { FakeRequest } from "@ValenceRequests/testing/aFakeClient";
-import type { ClientSettings } from "./DownloadClientAdapter";
+import type { ClientSettings } from "@ValenceRequests/downloads/DownloadClientAdapter";
 
 const SETTINGS: ClientSettings = {
   name: "Transmission",

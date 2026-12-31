@@ -1,6 +1,6 @@
 import { VIDEO_FILE_EXTENSIONS } from "@ValenceContracts/constants/VIDEO_FILE_EXTENSIONS";
-import { isInRenditionDirectory } from "./isInRenditionDirectory";
-import { isKeptCopy } from "./isKeptCopy";
+import { isInRenditionDirectory } from "@ValenceServer/library/isInRenditionDirectory";
+import { isKeptCopy } from "@ValenceServer/library/isKeptCopy";
 
 /**
  * Decides whether a file is worth probing, from its path alone. A library holds artwork, subtitles,

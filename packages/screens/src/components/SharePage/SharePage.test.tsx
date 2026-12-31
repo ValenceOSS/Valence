@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { shareEndingFor } from "@ValenceClient/sharing/shareEndingFor";
-import { SharePage } from "./SharePage";
+import { SharePage } from "@ValenceScreens/components/SharePage/SharePage";
 import type { ShareAreaProps } from "@ValenceScreens/components/ShareArea/ShareArea.types";
 import type { VideoPlayerProps } from "@ValenceScreens/components/VideoPlayer/VideoPlayer.types";
 

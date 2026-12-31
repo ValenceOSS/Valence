@@ -5,7 +5,7 @@ import { shortenedForAPhone } from "@ValenceMobile/components/TheBadges/shortene
 import { AnAgeRating } from "@ValenceMobile/components/TheBadges/components/AnAgeRating/AnAgeRating";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheBadgesProps } from "./TheBadges.types";
+import type { TheBadgesProps } from "@ValenceMobile/components/TheBadges/TheBadges.types";
 
 const ON_ARTWORK = "rgba(255,255,255,0.7)";
 

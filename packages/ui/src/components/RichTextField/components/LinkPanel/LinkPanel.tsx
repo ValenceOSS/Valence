@@ -6,7 +6,7 @@ import { PopoverPanel } from "@ValenceUI/PopoverPanel";
 import { TextField } from "@ValenceUI/TextField";
 import { isWebAddress } from "@ValenceCore/functions/isWebAddress";
 import { t } from "@ValenceI18n/t";
-import type { LinkPanelProps } from "./LinkPanel.types";
+import type { LinkPanelProps } from "@ValenceUI/LinkPanel.types";
 
 const SCHEME = /^[a-z][a-z\d+.-]*:/iu;
 

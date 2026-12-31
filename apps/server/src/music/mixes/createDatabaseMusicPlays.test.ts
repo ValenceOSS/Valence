@@ -4,7 +4,7 @@ import { mediaItem } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
 import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
-import { createDatabaseMusicPlays } from "./createDatabaseMusicPlays";
+import { createDatabaseMusicPlays } from "@ValenceServer/music/mixes/createDatabaseMusicPlays";
 
 const STARTING_POSTGRES_MS = 60_000;
 

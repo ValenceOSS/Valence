@@ -65,7 +65,7 @@ import { tokens } from "@ValenceTv/theme/tokens";
 import { UNDER_THE_BAR } from "@ValenceTv/theme/UNDER_THE_BAR";
 import { layOutFor } from "@ValenceNative/language/layOutFor";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
-import type { AccountProps } from "./Account.types";
+import type { AccountProps } from "@ValenceTv/screens/Account/Account.types";
 import { t } from "@ValenceI18n/t";
 
 const FACE = 200;

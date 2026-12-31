@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { StatsSeconds } from "./StatsSeconds";
+import { StatsSeconds } from "@ValenceScreens/components/StatsSeconds/StatsSeconds";
 
 describe("StatsSeconds", () => {
   it("writes seconds to one decimal place", () => {

@@ -4,13 +4,13 @@ import {
   NOTIFICATION_EVENTS,
 } from "@ValenceContracts/schemas/Notification";
 import type { Notification } from "@ValenceContracts/schemas/Notification";
-import { keptSince } from "./keptSince";
+import { keptSince } from "@ValenceServer/notifications/keptSince";
 import type {
   NotificationRecipient,
   NotificationStore,
   Phone,
   PushEndpoint,
-} from "./NotificationStore";
+} from "@ValenceServer/notifications/NotificationStore";
 
 type CreateMemoryNotificationStoreOptions = {
   listAccountIds?: () => Promise<string[]>;

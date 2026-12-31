@@ -5,7 +5,7 @@ import { PanelCard } from "@ValenceUI/PanelCard";
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
 import { SettingList } from "@ValenceUI/SettingList";
 import { SettingRow } from "@ValenceUI/SettingRow";
-import type { StreamLimitCardProps } from "./StreamLimitCard.types";
+import type { StreamLimitCardProps } from "@ValenceScreens/components/AdminArea/components/StreamLimitCard/StreamLimitCard.types";
 import { t } from "@ValenceI18n/t";
 
 const NO_LIMIT = "none";

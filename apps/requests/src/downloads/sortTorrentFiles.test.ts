@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sortTorrentFiles } from "./sortTorrentFiles";
+import { sortTorrentFiles } from "@ValenceRequests/downloads/sortTorrentFiles";
 
 /**
  * A torrent's files, numbered in the order given.

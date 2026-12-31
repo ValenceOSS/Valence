@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AppearanceSchema } from "./Roundness";
+import { AppearanceSchema } from "@ValenceContracts/schemas/Roundness";
 
 describe("Roundness", () => {
   it("opens with the default level where the server says nothing", () => {

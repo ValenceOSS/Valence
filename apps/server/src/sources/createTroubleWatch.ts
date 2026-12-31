@@ -1,5 +1,5 @@
 import { AsyncLocalStorage } from "node:async_hooks";
-import type { SourceTrouble } from "./SourceTrouble";
+import type { SourceTrouble } from "@ValenceServer/sources/SourceTrouble";
 
 type Watcher = { trouble: SourceTrouble | null; outer: Watcher | undefined };
 

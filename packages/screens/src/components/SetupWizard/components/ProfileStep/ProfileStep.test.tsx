@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
-import { ProfileStep } from "./ProfileStep";
+import { ProfileStep } from "@ValenceScreens/components/SetupWizard/components/ProfileStep/ProfileStep";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 type ProfileList = { profiles: ViewerProfile[]; chosenProfileId: string | null };
@@ -56,6 +56,14 @@ describe("ProfileStep", () => {
     expect(screen.getByRole("button", { name: "Continue" })).toBeEnabled();
   });
 
+  it("draws the same rows the account offers: name and face, language, and how this device looks", async () => {
+    renderStep();
+
+    expect(await screen.findByText("The name and the face")).toBeInTheDocument();
+    expect(screen.getByText("The language")).toBeInTheDocument();
+    expect(screen.getByText("How this device looks")).toBeInTheDocument();
+  });
+
   it("goes on without saving anything, since every row keeps its own change", async () => {
     const onContinue = vi.fn();
 
@@ -80,5 +88,9 @@ describe("ProfileStep", () => {
     await userEvent.click(screen.getByRole("button", { name: "Continue" }));
 
     expect(onContinue).toHaveBeenCalledOnce();
+  });
+
+  it("sets a display name so devtools can identify it", () => {
+    expect(ProfileStep.displayName).toBe("ProfileStep");
   });
 });

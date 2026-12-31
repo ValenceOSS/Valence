@@ -42,7 +42,7 @@ import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
 import { whereFrom } from "@ValenceClient/linking/whereFrom";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { ShowDetail } from "@ValenceContracts/schemas/Show";
-import type { ShowPageProps } from "./ShowPage.types";
+import type { ShowPageProps } from "@ValenceTv/screens/ShowPage/ShowPage.types";
 import { placeOfEpisode } from "@ValenceTv/library/placeOfEpisode";
 import { t } from "@ValenceI18n/t";
 import { LikeThisShelf } from "@ValenceTv/components/LikeThisShelf/LikeThisShelf";

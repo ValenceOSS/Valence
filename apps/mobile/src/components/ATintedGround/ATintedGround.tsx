@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ATintedGroundProps } from "./ATintedGround.types";
+import type { ATintedGroundProps } from "@ValenceMobile/components/ATintedGround/ATintedGround.types";
 
 const HELD_TO = 75;
 

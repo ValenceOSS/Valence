@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { StepTrailMark } from "./StepTrailMark";
+import { StepTrailMark } from "@ValenceUI/StepTrailMark";
 
 /**
  * The status the mark draws its ring with.

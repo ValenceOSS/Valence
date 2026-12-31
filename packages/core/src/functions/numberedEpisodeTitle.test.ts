@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { numberedEpisodeTitle } from "./numberedEpisodeTitle";
+import { numberedEpisodeTitle } from "@ValenceCore/functions/numberedEpisodeTitle";
 
 describe("numberedEpisodeTitle", () => {
   it("puts the number before the name", () => {

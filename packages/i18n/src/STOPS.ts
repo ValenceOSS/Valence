@@ -1,5 +1,5 @@
 import type { PostProcessorModule } from "i18next";
-import { STOP_MARK } from "./STOP_MARK";
+import { STOP_MARK } from "@ValenceI18n/STOP_MARK";
 
 const MARKED_STOP = new RegExp(`${STOP_MARK}\\.?`, "gu");
 

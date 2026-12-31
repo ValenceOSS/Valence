@@ -7,7 +7,7 @@ import { RoundCard } from "@ValenceTv/components/RoundCard/RoundCard";
 import { ROUND_CARD_SIZE } from "@ValenceTv/components/RoundCard/ROUND_CARD_SIZE";
 import { cardSizes } from "@ValenceTv/components/MediaCard/cardSizes";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { ShelfProps } from "./Shelf.types";
+import type { ShelfProps } from "@ValenceTv/components/Shelf/Shelf.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { FocusedOnTop } from "@ValenceTv/components/FocusedOnTop/FocusedOnTop";
 import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";

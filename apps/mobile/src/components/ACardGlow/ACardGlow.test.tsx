@@ -9,7 +9,7 @@ import { fetchProfileList } from "@ValenceClient/profiles/fetchProfileList";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
 import { theColours } from "@ValenceMobile/theme/theColours";
-import { ACardGlow } from "./ACardGlow";
+import { ACardGlow } from "@ValenceMobile/components/ACardGlow/ACardGlow";
 
 jest.mock("@ValenceClient/profiles/fetchProfileList", () => ({ fetchProfileList: jest.fn() }));
 

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { restoreSnapshot } from "./restoreSnapshot";
+import { restoreSnapshot } from "@ValenceServer/db/mysql/restoreSnapshot";
 
 describe("restoreSnapshot", () => {
   it.each([

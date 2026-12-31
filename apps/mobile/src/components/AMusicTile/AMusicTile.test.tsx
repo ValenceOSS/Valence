@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { AMusicTile } from "./AMusicTile";
+import { AMusicTile } from "@ValenceMobile/components/AMusicTile/AMusicTile";
 
 describe("AMusicTile", () => {
   it("wears a short word over the corner of a square cover, and none over a round one", async () => {

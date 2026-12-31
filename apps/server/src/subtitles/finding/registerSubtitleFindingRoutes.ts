@@ -12,7 +12,7 @@ import {
 import { refuse } from "@ValenceI18n/refuse";
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
-import type { SubtitleFinder } from "./SubtitleFinder";
+import type { SubtitleFinder } from "@ValenceServer/subtitles/finding/SubtitleFinder";
 
 const MAY_NOT = refuse("common.thatIsForAdministrators");
 

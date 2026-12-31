@@ -14,7 +14,7 @@ import {
   MEDIA_SETTLES_AFTER_MS,
   MEDIA_WAITS_AT_MOST_MS,
   useFreshFromTheSocket,
-} from "./useFreshFromTheSocket";
+} from "@ValenceClient/query/useFreshFromTheSocket";
 import type { RealtimeEvent } from "@ValenceContracts/schemas/Realtime";
 import type { ReactNode } from "react";
 

@@ -2,8 +2,8 @@ import { RotateCcw as RotateCcwIcon, Shuffle as ShuffleIcon } from "@keyline-ico
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { t } from "@ValenceI18n/t";
-import { glassOnArtwork } from "./glassOnArtwork";
-import type { PlayWithRestartProps } from "./PlayWithRestart.types";
+import { glassOnArtwork } from "@ValenceScreens/components/PlayWithRestart/glassOnArtwork";
+import type { PlayWithRestartProps } from "@ValenceScreens/components/PlayWithRestart/PlayWithRestart.types";
 
 /**
  * A title's play button with, where somebody is part way through, a square beside it that starts it

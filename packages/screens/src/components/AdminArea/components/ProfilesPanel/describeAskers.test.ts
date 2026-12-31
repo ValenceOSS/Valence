@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aQualityProfile } from "@ValenceScreens/testing/aQualityProfile";
-import { describeAskers } from "./describeAskers";
+import { describeAskers } from "@ValenceScreens/components/AdminArea/components/ProfilesPanel/describeAskers";
 
 describe("describeAskers", () => {
   it("says a profile naming nobody is anybody’s", () => {

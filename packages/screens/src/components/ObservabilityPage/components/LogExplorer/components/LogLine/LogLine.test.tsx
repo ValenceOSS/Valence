@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { LogLine } from "./LogLine";
-import type { LogLineProps } from "./LogLine.types";
+import { LogLine } from "@ValenceScreens/components/ObservabilityPage/components/LogExplorer/components/LogLine/LogLine";
+import type { LogLineProps } from "@ValenceScreens/components/ObservabilityPage/components/LogExplorer/components/LogLine/LogLine.types";
 import type { LogRecord } from "@ValenceContracts/schemas/Log";
 
 const RECORD: LogRecord = {

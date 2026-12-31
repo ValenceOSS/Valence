@@ -1,6 +1,6 @@
 import { Logo } from "@ValenceUI/Logo";
 import { cn } from "@ValenceUI/cn";
-import type { MarkLayersProps } from "./MarkLayers.types";
+import type { MarkLayersProps } from "@ValenceLanding/components/BrandPage/components/MarkLayers/MarkLayers.types";
 
 const LAYERS = ["top", "middle", "base"] as const;
 

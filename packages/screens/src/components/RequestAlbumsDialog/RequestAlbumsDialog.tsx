@@ -21,8 +21,8 @@ import { useMayRequestSongs } from "@ValenceClient/requests/useMayRequestSongs";
 import { useRereadAfterSongRequest } from "@ValenceClient/requests/useRereadAfterSongRequest";
 import { describeStanding } from "@ValenceClient/requests/describeStanding";
 import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
-import { MissingSongList } from "./components/MissingSongList/MissingSongList";
-import type { RequestAlbumsDialogProps } from "./RequestAlbumsDialog.types";
+import { MissingSongList } from "@ValenceScreens/components/RequestAlbumsDialog/components/MissingSongList/MissingSongList";
+import type { RequestAlbumsDialogProps } from "@ValenceScreens/components/RequestAlbumsDialog/RequestAlbumsDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

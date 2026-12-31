@@ -4,7 +4,7 @@ import { createMemorySettingsStore } from "@ValenceServer/settings/createMemoryS
 import { ServerSettingsSchema } from "@ValenceServer/settings/ServerSettings";
 import { createMemoryProfileService } from "@ValenceServer/profiles/createMemoryProfileService";
 import type { Acting } from "@ValenceServer/profiles/acting/Acting";
-import { serveLanguage } from "./serveLanguage";
+import { serveLanguage } from "@ValenceServer/api/serveLanguage";
 
 /**
  * A server whose administrator chose a language, with one account whose profile chose another.

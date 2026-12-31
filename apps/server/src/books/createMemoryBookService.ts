@@ -12,7 +12,7 @@ import type {
   ListeningProgress,
   ReadingProgress,
 } from "@ValenceContracts/schemas/Book";
-import type { BookService } from "./createDatabaseBookService";
+import type { BookService } from "@ValenceServer/books/createDatabaseBookService";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 import { booksAnsweringSearch } from "@ValenceServer/books/booksAnsweringSearch";
 

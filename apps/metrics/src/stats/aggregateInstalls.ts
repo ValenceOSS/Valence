@@ -3,15 +3,20 @@ import {
   TELEMETRY_MEMORY_BUCKETS,
 } from "@ValenceContracts/schemas/TelemetryReport";
 import { CLIENT_KINDS } from "@ValenceContracts/schemas/ClientKind";
-import { A_DAY } from "./A_DAY";
-import { CORE_BUCKETS, coreBucketOf } from "./coreBucketOf";
-import { countsOf } from "./countsOf";
-import { cpuVendorOf } from "./cpuVendorOf";
-import { labelOf } from "./labelOf";
-import { FEWEST_SERVERS_SHOWN, shareOf } from "./shareOf";
-import type { InstallSummary } from "./InstallSummary";
-import type { DayCount, LibraryKind, MetricsStats, ShareRow } from "./MetricsStats";
-import type { LabelKind } from "./labelOf";
+import { A_DAY } from "@ValenceMetrics/stats/A_DAY";
+import { CORE_BUCKETS, coreBucketOf } from "@ValenceMetrics/stats/coreBucketOf";
+import { countsOf } from "@ValenceMetrics/stats/countsOf";
+import { cpuVendorOf } from "@ValenceMetrics/stats/cpuVendorOf";
+import { labelOf } from "@ValenceMetrics/stats/labelOf";
+import { FEWEST_SERVERS_SHOWN, shareOf } from "@ValenceMetrics/stats/shareOf";
+import type { InstallSummary } from "@ValenceMetrics/stats/InstallSummary";
+import type {
+  DayCount,
+  LibraryKind,
+  MetricsStats,
+  ShareRow,
+} from "@ValenceMetrics/stats/MetricsStats";
+import type { LabelKind } from "@ValenceMetrics/stats/labelOf";
 
 const TOP_GPU_MODELS = 10;
 

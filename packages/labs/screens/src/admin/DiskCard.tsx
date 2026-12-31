@@ -5,7 +5,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { ShareBar } from "@ValenceLabs/core/components/ShareBar/ShareBar";
 import type { AdminScreenProps } from "@ValenceLabs/screens/admin/AdminScreen.types";
-import "./admin.css";
+import "@ValenceLabs/screens/admin/admin.css";
 
 const DiskCard = ({ disk }: Pick<AdminScreenProps, "disk">) => {
   const { films, shows, music, valence } = disk.parts;

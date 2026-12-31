@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
 import { aFakeArr } from "@ValenceRequests/arrApps/testing/aFakeArr";
 import { arrFixture } from "@ValenceRequests/arrImport/testing/arrFixture";
-import { readSeerrSetup } from "./readSeerrSetup";
+import { readSeerrSetup } from "@ValenceRequests/arrImport/readSeerrSetup";
 
 const SOURCE = {
   kind: "overseerr" as const,

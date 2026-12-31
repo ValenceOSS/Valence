@@ -1,4 +1,4 @@
-import type { MediaTitle } from "./MediaTitle.types";
+import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
 
 /**
  * How long a row runs: every episode of a series or season together, or for anything else its main

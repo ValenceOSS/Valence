@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { layTitleEdits } from "./layTitleEdits";
-import type { EditableColumns } from "./EditableColumns";
-import type { StoredTitleEdit } from "./createTitleEditStore";
+import { layTitleEdits } from "@ValenceServer/metadata/layTitleEdits";
+import type { EditableColumns } from "@ValenceServer/metadata/EditableColumns";
+import type { StoredTitleEdit } from "@ValenceServer/metadata/createTitleEditStore";
 import type { TitleField, TitleValue } from "@ValenceContracts/schemas/TitleEdit";
 
 type Noted = { subjectKey: string; field: TitleField; value: TitleValue };

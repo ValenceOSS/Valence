@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { aFakeLan } from "@ValenceRequests/arrImport/testing/aFakeLan";
 import { LIBRARIES } from "@ValenceRequests/arrImport/testing/LIBRARIES";
 import { anArrApp } from "@ValenceRequests/arrApps/testing/anArrApp";
-import { readArrImport } from "./readArrImport";
-import { planArrImport } from "./planArrImport";
+import { readArrImport } from "@ValenceRequests/arrImport/readArrImport";
+import { planArrImport } from "@ValenceRequests/arrImport/planArrImport";
 
 const LAN = {
   "http://overseerr:5055": "overseerr",

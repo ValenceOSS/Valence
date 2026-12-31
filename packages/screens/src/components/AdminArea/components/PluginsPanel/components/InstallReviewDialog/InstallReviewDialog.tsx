@@ -4,7 +4,7 @@ import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { worked } from "@ValenceLabs/core/components/Toast/worked";
 import { installPlugin } from "@ValenceClient/plugins/installPlugin";
 import { InstallReview } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/InstallReview/InstallReview";
-import type { InstallReviewDialogProps } from "./InstallReviewDialog.types";
+import type { InstallReviewDialogProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/InstallReviewDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

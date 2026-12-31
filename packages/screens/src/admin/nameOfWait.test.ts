@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameOfWait } from "./nameOfWait";
+import { nameOfWait } from "@ValenceScreens/admin/nameOfWait";
 
 const CHOICES = [
   { id: "1440", label: "A day" },

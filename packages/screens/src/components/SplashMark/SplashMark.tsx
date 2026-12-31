@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { StackingMark } from "@ValenceLabs/core/components/StackingMark/StackingMark";
-import { splashMarkTurn } from "./splashMarkTurn";
-import type { SplashMarkProps } from "./SplashMark.types";
+import { splashMarkTurn } from "@ValenceScreens/components/SplashMark/splashMarkTurn";
+import type { SplashMarkProps } from "@ValenceScreens/components/SplashMark/SplashMark.types";
 
 const HANDED_OVER_WITHIN_MS = 250;
 

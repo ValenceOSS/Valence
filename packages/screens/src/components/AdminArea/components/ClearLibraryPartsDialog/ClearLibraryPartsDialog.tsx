@@ -13,7 +13,7 @@ import { readsAgainAfterClearing } from "@ValenceCore/functions/readsAgainAfterC
 import { LibraryPicker } from "@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker";
 import { describeLibraryPart } from "@ValenceScreens/components/AdminArea/describeLibraryPart";
 import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
-import type { ClearLibraryPartsDialogProps } from "./ClearLibraryPartsDialog.types";
+import type { ClearLibraryPartsDialogProps } from "@ValenceScreens/components/AdminArea/components/ClearLibraryPartsDialog/ClearLibraryPartsDialog.types";
 
 const GROUPS: { name: string; parts: LibraryPart[] }[] = [
   {

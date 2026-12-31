@@ -1,8 +1,8 @@
 /* oxlint-disable valence/no-hard-coded-strings -- the source's own item types, fields, modes and element names, sent and matched rather than shown */
-import { findXmlElements } from "./findXmlElements";
-import { readXmlElements } from "./readXmlElements";
-import type { XmlElement } from "./readXmlElements";
-import type { SourceCaller } from "./createSourceCaller";
+import { findXmlElements } from "@ValenceServer/imports/findXmlElements";
+import { readXmlElements } from "@ValenceServer/imports/readXmlElements";
+import type { XmlElement } from "@ValenceServer/imports/readXmlElements";
+import type { SourceCaller } from "@ValenceServer/imports/createSourceCaller";
 
 type PlexPerson = {
   id: string;

@@ -10,7 +10,7 @@ import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { BANNER_CARD } from "@ValenceTv/theme/BANNER_CARD";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { HWEvent } from "react-native";
-import type { ArrivalBannerProps } from "./ArrivalBanner.types";
+import type { ArrivalBannerProps } from "@ValenceTv/components/ArrivalBanner/ArrivalBanner.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const STAYS_MS = 10_000;

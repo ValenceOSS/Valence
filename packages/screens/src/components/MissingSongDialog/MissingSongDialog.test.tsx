@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { MissingSongDialog } from "./MissingSongDialog";
+import { MissingSongDialog } from "@ValenceScreens/components/MissingSongDialog/MissingSongDialog";
 
 const go = vi.hoisted(() => vi.fn());
 const maySongs = vi.hoisted(() => ({ is: false }));

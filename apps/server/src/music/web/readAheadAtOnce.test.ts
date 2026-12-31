@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readAheadAtOnce } from "./readAheadAtOnce";
+import { readAheadAtOnce } from "@ValenceServer/music/web/readAheadAtOnce";
 
 describe("readAheadAtOnce", () => {
   it("reads every item, no more than so many at once, starting with the first", async () => {

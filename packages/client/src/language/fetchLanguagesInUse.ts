@@ -2,8 +2,8 @@ import { LanguagesInUseSchema } from "@ValenceContracts/schemas/SpokenLanguage";
 import type { LanguagesInUse } from "@ValenceContracts/schemas/SpokenLanguage";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
 import { readFromServer } from "@ValenceClient/query/readFromServer";
-import { LANGUAGES_IN_USE_KEY } from "./LANGUAGES_IN_USE_KEY";
-import { readLanguagesInUse } from "./readLanguagesInUse";
+import { LANGUAGES_IN_USE_KEY } from "@ValenceClient/language/LANGUAGES_IN_USE_KEY";
+import { readLanguagesInUse } from "@ValenceClient/language/readLanguagesInUse";
 
 /**
  * Asks the server which language it speaks and which the profile watching chose, and keeps the

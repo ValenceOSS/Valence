@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { DownloadOffer } from "@ValenceClient/downloads/fetchDownloads";
-import { DownloadOptions } from "./DownloadOptions";
+import { DownloadOptions } from "@ValenceScreens/components/DownloadDialog/components/DownloadOptions/DownloadOptions";
 
 const OPTIONS: DownloadOffer["options"] = [
   {

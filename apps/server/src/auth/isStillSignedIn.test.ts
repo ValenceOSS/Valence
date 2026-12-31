@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { isStillSignedIn } from "./isStillSignedIn";
+import { isStillSignedIn } from "@ValenceServer/auth/isStillSignedIn";
 
 const signedInAs = (userId: string) => ({
   user: { id: userId },

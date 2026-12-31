@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Skeleton } from "./Skeleton";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
 
 describe("Skeleton", () => {
   it("says what is loading when it has a label", () => {

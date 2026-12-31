@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { FILMS } from "./FILMS";
-import { filmOf } from "./filmOf";
+import { FILMS } from "@ValenceLabsSite/pages/media/FILMS";
+import { filmOf } from "@ValenceLabsSite/pages/media/filmOf";
 
 describe("filmOf", () => {
   it("finds a film by its id", () => {

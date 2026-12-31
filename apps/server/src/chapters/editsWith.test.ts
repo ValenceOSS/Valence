@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { editsWith } from "./editsWith";
+import { editsWith } from "@ValenceServer/chapters/editsWith";
 
 const beneath = [
   { title: "Chapter 1", startSeconds: 0, endSeconds: 10 },

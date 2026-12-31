@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { PlainTextSchema } from "./PlainTextSchema";
-import { SURFACE_LIMITS } from "./SURFACE_LIMITS";
+import { PlainTextSchema } from "@ValenceSDK/surface/PlainTextSchema";
+import { SURFACE_LIMITS } from "@ValenceSDK/surface/SURFACE_LIMITS";
 
 const SurfaceActionSchema = z.object({
   id: z.string().regex(/^[a-z][a-z0-9._-]{0,63}$/),

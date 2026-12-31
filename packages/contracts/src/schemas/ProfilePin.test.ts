@@ -4,7 +4,7 @@ import {
   PinSchema,
   ProfileChoiceRefusalSchema,
   ProfilePinChangeSchema,
-} from "./ProfilePin";
+} from "@ValenceContracts/schemas/ProfilePin";
 
 describe("PinSchema", () => {
   it("refuses fewer than four digits or more than four", () => {

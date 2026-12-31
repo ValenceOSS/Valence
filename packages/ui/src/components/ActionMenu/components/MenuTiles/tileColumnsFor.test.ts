@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tileColumnsFor } from "./tileColumnsFor";
+import { tileColumnsFor } from "@ValenceUI/tileColumnsFor";
 
 describe("tileColumnsFor", () => {
   it("shows up to four side by side", () => {

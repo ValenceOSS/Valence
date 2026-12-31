@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { TitlePeople } from "./TitlePeople";
+import { TitlePeople } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePeople/TitlePeople";
 import type { TitleEditRequest } from "@ValenceContracts/schemas/TitleEdit";
 
 const { read, edit, people } = vi.hoisted(() => ({

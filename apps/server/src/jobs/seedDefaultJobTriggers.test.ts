@@ -7,10 +7,10 @@ import { LINK_SETTINGS_DEFAULTS } from "@ValenceServer/linking/LinkSettings";
 import { CHAPTER_SETTINGS_DEFAULTS } from "@ValenceContracts/schemas/ChapterSettings";
 import { PRE_ROLL_DEFAULTS } from "@ValenceContracts/schemas/PreRollSettings";
 import { describe, expect, it } from "vitest";
-import { createMemoryJobScheduleService } from "./createMemoryJobScheduleService";
+import { createMemoryJobScheduleService } from "@ValenceServer/jobs/createMemoryJobScheduleService";
 import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
-import { DEFAULT_JOB_TRIGGERS, jobDefinitionsFor } from "./jobDefinitions";
-import { seedDefaultJobTriggers } from "./seedDefaultJobTriggers";
+import { DEFAULT_JOB_TRIGGERS, jobDefinitionsFor } from "@ValenceServer/jobs/jobDefinitions";
+import { seedDefaultJobTriggers } from "@ValenceServer/jobs/seedDefaultJobTriggers";
 import { EVERY_APP_ALLOWED } from "@ValenceContracts/schemas/AllowedApps";
 import type { ServerSettings } from "@ValenceServer/settings/ServerSettings";
 

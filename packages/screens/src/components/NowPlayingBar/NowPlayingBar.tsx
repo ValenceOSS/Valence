@@ -55,7 +55,7 @@ import { levellingChoices } from "@ValenceClient/music/levellingChoices";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
 import type { MusicPanel } from "@ValenceScreens/music/musicPanel";
 import type { Variants } from "motion/react";
-import type { NowPlayingBarProps } from "./NowPlayingBar.types";
+import type { NowPlayingBarProps } from "@ValenceScreens/components/NowPlayingBar/NowPlayingBar.types";
 import { BarButton } from "@ValenceScreens/components/BarButton/BarButton";
 import { MusicTransport } from "@ValenceScreens/components/MusicTransport/MusicTransport";
 import { t } from "@ValenceI18n/t";

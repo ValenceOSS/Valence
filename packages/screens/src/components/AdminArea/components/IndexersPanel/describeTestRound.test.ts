@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTestRound } from "./describeTestRound";
+import { describeTestRound } from "@ValenceScreens/components/AdminArea/components/IndexersPanel/describeTestRound";
 
 describe("describeTestRound", () => {
   it("says all answered where none failed", () => {

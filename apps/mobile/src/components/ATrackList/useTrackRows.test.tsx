@@ -3,8 +3,8 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { useTrackRows } from "./useTrackRows";
-import type { ATrackListMissingSong } from "./ATrackList.types";
+import { useTrackRows } from "@ValenceMobile/components/ATrackList/useTrackRows";
+import type { ATrackListMissingSong } from "@ValenceMobile/components/ATrackList/ATrackList.types";
 
 const SOURCE = { kind: "playlist" as const, id: "mine", name: "Mine" };
 

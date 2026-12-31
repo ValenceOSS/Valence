@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fuzzyScore } from "./fuzzyScore";
+import { fuzzyScore } from "@ValenceCore/functions/fuzzyScore";
 
 const NAME = "Add a download client Downloads";
 

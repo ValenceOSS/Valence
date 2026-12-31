@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tracksBesideSong } from "./tracksBesideSong";
+import { tracksBesideSong } from "@ValenceRequests/mediaRequests/tracksBesideSong";
 
 const WALL = [
   "Pink Floyd - The Wall/CD1/01 - In the Flesh.flac",

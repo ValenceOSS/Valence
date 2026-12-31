@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { joinWebVtt } from "./joinWebVtt";
+import { joinWebVtt } from "@ValenceServer/subtitles/joinWebVtt";
 
 describe("joinWebVtt", () => {
   it("moves each later part’s cues on by where that part starts, keeping one header", () => {

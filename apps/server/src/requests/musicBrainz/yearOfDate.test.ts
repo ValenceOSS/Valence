@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { yearOfDate } from "./yearOfDate";
+import { yearOfDate } from "@ValenceServer/requests/musicBrainz/yearOfDate";
 
 describe("yearOfDate", () => {
   it("reads the year from however much of a date MusicBrainz gives", () => {

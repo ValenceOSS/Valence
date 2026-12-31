@@ -5,8 +5,8 @@ import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { SidebarToggle } from "@ValenceLabs/core/components/SidebarToggle/SidebarToggle";
 import { NotificationBell } from "@ValenceScreens/components/NotificationBell/NotificationBell";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { WindowControls } from "./components/WindowControls/WindowControls";
-import type { WindowBarProps } from "./WindowBar.types";
+import { WindowControls } from "@ValenceScreens/components/WindowBar/components/WindowControls/WindowControls";
+import type { WindowBarProps } from "@ValenceScreens/components/WindowBar/WindowBar.types";
 import { t } from "@ValenceI18n/t";
 
 /**

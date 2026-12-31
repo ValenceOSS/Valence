@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contentTypeOfMedia } from "./contentTypeOfMedia";
+import { contentTypeOfMedia } from "@ValenceServer/playback/contentTypeOfMedia";
 
 describe("contentTypeOfMedia", () => {
   it("names the type of a file the media service names", () => {

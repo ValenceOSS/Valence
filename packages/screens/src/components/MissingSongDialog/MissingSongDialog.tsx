@@ -21,7 +21,7 @@ import { useMayRequestSongs } from "@ValenceClient/requests/useMayRequestSongs";
 import { useRereadAfterSongRequest } from "@ValenceClient/requests/useRereadAfterSongRequest";
 import { AskableMusicTile } from "@ValenceScreens/components/RequestsPage/components/AskableMusicTile/AskableMusicTile";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
-import type { MissingSongDialogProps } from "./MissingSongDialog.types";
+import type { MissingSongDialogProps } from "@ValenceScreens/components/MissingSongDialog/MissingSongDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

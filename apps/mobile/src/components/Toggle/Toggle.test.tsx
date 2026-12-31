@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { Toggle } from "./Toggle";
+import { Toggle } from "@ValenceMobile/components/Toggle/Toggle";
 
 describe("Toggle", () => {
   it("shows whether it is on", async () => {

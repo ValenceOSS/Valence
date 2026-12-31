@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { applyFilters } from "./applyFilters";
-import type { CardigannFilter } from "./CardigannDefinitionSchema";
+import { applyFilters } from "@ValenceRequests/cardigann/applyFilters";
+import type { CardigannFilter } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
 
 const CONTEXT = {
   variables: { ".Config.sitelink": "https://tracker.example/", ".Result._id": "42" },

@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { CustomFormats } from "./CustomFormats";
-import type { FormatDraft } from "./CustomFormats.types";
+import { CustomFormats } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/components/CustomFormats/CustomFormats";
+import type { FormatDraft } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/components/CustomFormats/CustomFormats.types";
 
 const HDR: FormatDraft = {
   name: "HDR",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readBookFormat } from "./readBookFormat";
+import { readBookFormat } from "@ValenceCore/releases/readBookFormat";
 
 describe("readBookFormat", () => {
   it("goes by the category the indexer filed it under first", () => {

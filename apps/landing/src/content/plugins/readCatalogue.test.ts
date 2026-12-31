@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCatalogueEntry } from "@ValenceLanding/testing/aCatalogueEntry";
-import { readCatalogue } from "./readCatalogue";
+import { readCatalogue } from "@ValenceLanding/content/plugins/readCatalogue";
 
 describe("readCatalogue", () => {
   it("lists the plugins by name", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { noticesOfNewMedia } from "./noticesOfNewMedia";
-import type { AddedItem } from "./summariseNewMedia";
+import { noticesOfNewMedia } from "@ValenceServer/notifications/noticesOfNewMedia";
+import type { AddedItem } from "@ValenceServer/notifications/summariseNewMedia";
 
 const NOW = new Date("2026-10-15T12:00:00Z");
 

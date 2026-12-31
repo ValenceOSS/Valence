@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchTelemetryPreview } from "./fetchTelemetryPreview";
+import { fetchTelemetryPreview } from "@ValenceClient/admin/fetchTelemetryPreview";
 
 const PREVIEW = {
   isSending: false,

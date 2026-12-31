@@ -20,7 +20,7 @@ import { removeAppPassword } from "@ValenceClient/plugins/removeAppPassword";
 import { describeKeyLastUsed } from "@ValenceClient/account/describeKeyLastUsed";
 import type { AppPassword, MadeAppPassword } from "@ValenceContracts/schemas/Plugin";
 import { t } from "@ValenceI18n/t";
-import type { AppPasswordSectionProps } from "./AppPasswordSection.types";
+import type { AppPasswordSectionProps } from "@ValenceScreens/components/AppPasswordsPanel/components/AppPasswordSection/AppPasswordSection.types";
 
 const MOST_LABEL_CHARACTERS = 60;
 

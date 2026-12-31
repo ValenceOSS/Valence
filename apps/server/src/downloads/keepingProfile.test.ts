@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { chooseSource } from "@ValenceCore/functions/chooseSource";
 import { sourcesOf } from "@ValenceCore/functions/sourcesOf";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
-import { keepingProfile } from "./keepingProfile";
+import { keepingProfile } from "@ValenceServer/downloads/keepingProfile";
 
 const remux: MediaItem = {
   id: "9c858901-8a57-4791-81fe-4c455b099bc9",

@@ -1,4 +1,4 @@
-import { cuesOfScript } from "./cuesOfScript";
+import { cuesOfScript } from "@ValenceServer/subtitles/cuesOfScript";
 import { isStyledSubtitle } from "@ValenceContracts/functions/isStyledSubtitle";
 import { fromAdvancedSubStation } from "@ValenceCore/functions/toWebVtt";
 import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
@@ -6,8 +6,8 @@ import { t } from "@ValenceI18n/t";
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { describeLanguage, readLanguage } from "@ValenceCore/functions/describeTrack";
 import { isImageSubtitle } from "@ValenceCore/functions/isImageSubtitle";
-import { trackId } from "./SubtitleService";
-import type { SubtitleService, SubtitleTrack } from "./SubtitleService";
+import { trackId } from "@ValenceServer/subtitles/SubtitleService";
+import type { SubtitleService, SubtitleTrack } from "@ValenceServer/subtitles/SubtitleService";
 import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- words matched in a track's title

@@ -2,8 +2,8 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_PRE_TRANSCODE_TARGET } from "@ValenceContracts/schemas/PreTranscoding";
-import { LadderTable } from "./LadderTable";
-import type { DraftRung } from "./LadderTable.types";
+import { LadderTable } from "@ValenceScreens/components/AdminArea/components/PreTranscodingCard/components/LadderTable/LadderTable";
+import type { DraftRung } from "@ValenceScreens/components/AdminArea/components/PreTranscodingCard/components/LadderTable/LadderTable.types";
 
 const rung = (id: string, extra: Partial<DraftRung> = {}): DraftRung => ({
   id,

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createMusicDevices } from "./createMusicDevices";
+import { createMusicDevices } from "@ValenceServer/music/createMusicDevices";
 import type { MusicNowPlaying } from "@ValenceContracts/schemas/MusicRemote";
 import type { PresenceEntry } from "@ValenceServer/presence/PresenceService";
 

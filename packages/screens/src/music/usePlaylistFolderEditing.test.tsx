@@ -2,7 +2,7 @@ import { act, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHookInAnAddress } from "@ValenceScreens/testing/renderHookInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { usePlaylistFolderEditing } from "./usePlaylistFolderEditing";
+import { usePlaylistFolderEditing } from "@ValenceScreens/music/usePlaylistFolderEditing";
 
 const MOVING = { id: "00000000-0000-4000-8000-0000000000f1", parentId: null, name: "Moving" };
 const CARDIO = {

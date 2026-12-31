@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readMostStreams } from "./readMostStreams";
+import { readMostStreams } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/components/DevicePlacement/components/DeviceRow/readMostStreams";
 
 describe("readMostStreams", () => {
   it("reads an empty field as no limit of its own", () => {

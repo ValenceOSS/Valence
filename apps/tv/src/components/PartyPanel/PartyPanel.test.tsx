@@ -4,7 +4,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { aPartyMember } from "@ValenceClient/testing/aPartyMember";
 import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
 import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWith";
-import { PartyPanel } from "./PartyPanel";
+import { PartyPanel } from "@ValenceTv/components/PartyPanel/PartyPanel";
 
 const HOSTING = aWatchParty({
   isHeld: true,

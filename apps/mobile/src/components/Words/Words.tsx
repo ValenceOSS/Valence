@@ -2,7 +2,7 @@ import { StyleSheet, Text } from "react-native";
 import { LOCKUP } from "@ValenceMobile/theme/LOCKUP";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { WordsProps } from "./Words.types";
+import type { WordsProps } from "@ValenceMobile/components/Words/Words.types";
 
 const ON_ARTWORK = "#ffffff";
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MUSIC_SOURCES_DEFAULTS } from "@ValenceContracts/schemas/MusicSources";
 import type { MusicSourceKind, MusicSources } from "@ValenceContracts/schemas/MusicSources";
-import { createMusicSourceRoutes } from "./createMusicSourceRoutes";
+import { createMusicSourceRoutes } from "@ValenceRequests/musicSources/createMusicSourceRoutes";
 
 /**
  * A store kept in memory.

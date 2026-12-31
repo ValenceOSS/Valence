@@ -1,6 +1,6 @@
 import { ChevronDown } from "@keyline-icons/react";
 import { Fragment, useRef, useState, type ReactNode } from "react";
-import { groupsOf } from "./groupsOf";
+import { groupsOf } from "@ValenceLabs/core/components/TabNav/groupsOf";
 import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
 import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";
@@ -98,7 +98,7 @@ const TabNav = ({
       aria-label={label}
       className={cn(
         toggleGroupStyles(),
-        "v-tab-nav [&&[data-shape=pill]]:rounded-full [&&[data-shape=pill]]:[corner-shape:round] [backdrop-filter:blur(24px)_saturate(1.5)] [&:has([data-anchor])]:z-60 [&&[data-nav-look=bar]]:gap-0.5 [&&[data-nav-look=bar]]:overflow-visible [&&[data-nav-look=bar]]:rounded-none [&&[data-nav-look=bar]]:p-0 [&&[data-nav-look=bar]]:[background:none] [&&[data-nav-look=bar]]:[backdrop-filter:none] [&&[data-nav-look=bar]]:[box-shadow:none] [&&[data-nav-look=bar]]:[--h:36px] [&&[data-nav-look=bar]]:[--px:14px] [&&[data-nav-look=bar]]:[--fs:14px] [&&[data-nav-look=bar]]:[--pad:0px]",
+        "v-tab-nav [&&[data-shape=pill]]:rounded-full [&&[data-shape=pill]]:[corner-shape:round] [&&[data-shape=pill][data-nav-look=capsule]]:[--h:36px] [&&[data-shape=pill][data-nav-look=capsule]]:[--px:14px] [&&[data-shape=pill][data-nav-look=capsule]]:[--fs:15px] [&&[data-shape=pill][data-nav-look=capsule]]:[--pad:4px] [backdrop-filter:blur(24px)_saturate(1.5)] [&:has([data-anchor])]:z-60 [&&[data-nav-look=bar]]:gap-0.5 [&&[data-nav-look=bar]]:overflow-visible [&&[data-nav-look=bar]]:rounded-none [&&[data-nav-look=bar]]:p-0 [&&[data-nav-look=bar]]:[background:none] [&&[data-nav-look=bar]]:[backdrop-filter:none] [&&[data-nav-look=bar]]:[box-shadow:none] [&&[data-nav-look=bar]]:[--h:36px] [&&[data-nav-look=bar]]:[--px:14px] [&&[data-nav-look=bar]]:[--fs:14px] [&&[data-nav-look=bar]]:[--pad:0px]",
         className,
       )}
       data-look="segmented"

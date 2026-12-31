@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AnimatedIcon } from "./AnimatedIcon";
+import { AnimatedIcon } from "@ValenceUI/AnimatedIcon";
 import type * as MotionReact from "motion/react";
 
 const wants = { lessMovement: false };

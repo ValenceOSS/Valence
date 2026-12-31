@@ -4,10 +4,10 @@ import { Moon as MoonIcon, Sun as SunIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceUI/Button";
 import { Icon } from "@ValenceUI/Icon";
 import { t } from "@ValenceI18n/t";
-import { keepSiteTheme } from "./keepSiteTheme";
-import { readSiteTheme } from "./readSiteTheme";
-import { useSiteTheme } from "./useSiteTheme";
-import type { ThemeToggleProps } from "./ThemeToggle.types";
+import { keepSiteTheme } from "@ValenceUI/keepSiteTheme";
+import { readSiteTheme } from "@ValenceUI/readSiteTheme";
+import { useSiteTheme } from "@ValenceUI/SiteNav/useSiteTheme";
+import type { ThemeToggleProps } from "@ValenceUI/ThemeToggle.types";
 
 /**
  * Switches the whole site between light and dark from the bar: a sun while it is dark, to go light,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { upstreamOf } from "./upstreamOf";
+import { upstreamOf } from "@ValenceLanding/uiCatalogue/upstreamOf";
 
 describe("upstreamOf", () => {
   it("finds a Radix primitive’s page from the package name", () => {

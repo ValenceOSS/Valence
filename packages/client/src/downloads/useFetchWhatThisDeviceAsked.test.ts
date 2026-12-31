@@ -12,7 +12,7 @@ import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
 import type { Download } from "@ValenceContracts/schemas/Download";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
 import type { LocalNotice } from "@ValenceClient/platform/Platform.types";
-import { useFetchWhatThisDeviceAsked } from "./useFetchWhatThisDeviceAsked";
+import { useFetchWhatThisDeviceAsked } from "@ValenceClient/downloads/useFetchWhatThisDeviceAsked";
 
 const fetchDownloads = vi.fn<() => Promise<Download[]>>();
 const fetchProfileList = vi.fn(() =>

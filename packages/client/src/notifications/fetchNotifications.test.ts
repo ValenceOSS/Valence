@@ -4,7 +4,7 @@ import {
   fetchNotifications,
   fetchNotificationSettings,
   markNotificationsRead,
-} from "./fetchNotifications";
+} from "@ValenceClient/notifications/fetchNotifications";
 
 const fetchMock = vi.fn();
 

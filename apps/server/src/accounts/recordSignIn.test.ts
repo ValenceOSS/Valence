@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { recordSignIn, SAME_VISIT_MILLISECONDS } from "./recordSignIn";
+import { recordSignIn, SAME_VISIT_MILLISECONDS } from "@ValenceServer/accounts/recordSignIn";
 
 const storeThatCounts = () => {
   const record = vi.fn(() => Promise.resolve(1));

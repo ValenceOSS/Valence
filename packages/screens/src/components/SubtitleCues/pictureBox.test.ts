@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pictureBox } from "./pictureBox";
+import { pictureBox } from "@ValenceScreens/components/SubtitleCues/pictureBox";
 
 describe("where the picture sits in the player", () => {
   it("centres the picture at its own shape, as large as the player allows", () => {

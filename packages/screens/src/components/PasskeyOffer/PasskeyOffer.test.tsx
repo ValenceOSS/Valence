@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { PasskeyOffer } from "./PasskeyOffer";
+import { PasskeyOffer } from "@ValenceScreens/components/PasskeyOffer/PasskeyOffer";
 
 type Outcome =
   | { kind: "registered" }

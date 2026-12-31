@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { albumsOfMissingSongs } from "./albumsOfMissingSongs";
+import { albumsOfMissingSongs } from "@ValenceServer/requests/missingAlbums/albumsOfMissingSongs";
 
 const song = (title: string, album: string | null, releaseId: string | null = null) => ({
   title,

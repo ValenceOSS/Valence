@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeItemCount } from "./describeItemCount";
+import { describeItemCount } from "@ValenceScreens/components/AdminArea/components/LibrariesPanel/describeItemCount";
 
 describe("describeItemCount", () => {
   it("counts each kind of library in its own words", () => {

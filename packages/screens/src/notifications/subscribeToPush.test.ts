@@ -5,7 +5,7 @@ import {
   isThisBrowserSubscribed,
   subscribeToPush,
   unsubscribeFromPush,
-} from "./subscribeToPush";
+} from "@ValenceScreens/notifications/subscribeToPush";
 
 const fetchMock = vi.fn();
 const requestPermission = vi.fn();

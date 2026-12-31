@@ -8,7 +8,7 @@ import {
 } from "@ValenceContracts/schemas/MusicPreferences";
 import type { MusicHomeSection } from "@ValenceContracts/schemas/MusicPreferences";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { MusicPreferenceStore } from "./MusicPreferenceStore";
+import type { MusicPreferenceStore } from "@ValenceServer/music/preferences/MusicPreferenceStore";
 
 /**
  * The sections of a stored list that are still sections of the music home, so one a later version

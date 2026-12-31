@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
 import { describeDownload } from "@ValenceTv/requests/describeDownload";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { DownloadReadoutProps } from "./DownloadReadout.types";
+import type { DownloadReadoutProps } from "@ValenceTv/components/DownloadReadout/DownloadReadout.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**

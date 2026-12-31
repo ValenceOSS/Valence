@@ -21,7 +21,7 @@ import type {
   SettingsMenuProps,
   SettingsPanelRow,
   SettingsRow,
-} from "./SettingsMenu.types";
+} from "@ValenceUI/SettingsMenu.types";
 
 const ROW =
   "relative z-10 flex min-h-9 w-full items-center gap-3 rounded-[0.625rem] px-3 py-2 text-start text-sm";

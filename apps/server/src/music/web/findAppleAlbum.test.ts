@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { findAppleAlbum } from "./findAppleAlbum";
+import { findAppleAlbum } from "@ValenceServer/music/web/findAppleAlbum";
 
 const ARTIST = {
   "itunes.apple.com/search": { results: [{ artistId: 7, artistName: "Bloc Party" }] },

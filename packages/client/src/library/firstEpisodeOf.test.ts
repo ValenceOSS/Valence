@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { firstEpisodeOf } from "./firstEpisodeOf";
+import { firstEpisodeOf } from "@ValenceClient/library/firstEpisodeOf";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { ShowDetail } from "@ValenceContracts/schemas/Show";
 

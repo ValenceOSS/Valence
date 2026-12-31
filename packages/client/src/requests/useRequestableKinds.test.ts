@@ -1,7 +1,7 @@
 import { waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useRequestableKinds } from "./useRequestableKinds";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
 import type { RequestsAvailability } from "@ValenceContracts/schemas/Requests";
 
 const fetchRequestsAvailability = vi.fn<() => Promise<RequestsAvailability>>();

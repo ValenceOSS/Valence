@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PROBLEM_DOCS } from "@ValenceContracts/constants/PROBLEM_DOCS";
 import { PROBLEM_CODES } from "@ValenceContracts/schemas/ProblemCode";
-import { docsFor } from "./docsFor";
+import { docsFor } from "@ValenceCore/functions/docsFor";
 
 describe("docsFor", () => {
   it("points a problem at the steps that put it right", () => {

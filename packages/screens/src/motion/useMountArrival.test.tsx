@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { useMountArrival } from "./useMountArrival";
+import { useMountArrival } from "@ValenceScreens/motion/useMountArrival";
 
 describe("useMountArrival", () => {
   it("puts blocks mounted together one behind another", () => {

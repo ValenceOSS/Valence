@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { MusicMiniPlayer } from "./MusicMiniPlayer";
+import { MusicMiniPlayer } from "@ValenceScreens/components/MusicMiniPlayer/MusicMiniPlayer";
 import type { WhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
 
 const A_TRACK: WhatIsPlaying = {

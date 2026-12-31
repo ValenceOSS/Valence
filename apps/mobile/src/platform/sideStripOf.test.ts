@@ -1,4 +1,4 @@
-import { sideStripOf } from "./sideStripOf";
+import { sideStripOf } from "@ValenceMobile/platform/sideStripOf";
 
 describe("sideStripOf", () => {
   it("finds a strip down the right of a folding phone", () => {

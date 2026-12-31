@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react-native";
 import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AirPlayButton } from "./AirPlayButton";
+import { AirPlayButton } from "@ValenceMobile/components/AirPlayButton/AirPlayButton";
 
 jest.mock("@ValenceMobile/platform/hasLiquidGlass", () => ({
   hasLiquidGlass: jest.fn(() => false),

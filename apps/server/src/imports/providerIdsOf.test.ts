@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { providerIdsOf } from "./providerIdsOf";
+import { providerIdsOf } from "@ValenceServer/imports/providerIdsOf";
 
 describe("providerIdsOf", () => {
   it("reads the ids Valence matches on, whatever case their names are in", () => {

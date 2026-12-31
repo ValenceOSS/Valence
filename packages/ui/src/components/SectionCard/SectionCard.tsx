@@ -1,4 +1,4 @@
-import type { SectionCardProps } from "./SectionCard.types";
+import type { SectionCardProps } from "@ValenceUI/SectionCard.types";
 
 /**
  * A rounded card a little in from the window's edges that one part of a page sits on, so the page

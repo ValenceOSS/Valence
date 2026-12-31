@@ -1,6 +1,6 @@
 import { cn } from "@ValenceUI/cn";
-import { visibleShares } from "./visibleShares";
-import type { DotBarProps } from "./DotBar.types";
+import { visibleShares } from "@ValenceUI/visibleShares";
+import type { DotBarProps } from "@ValenceUI/DotBar.types";
 
 const LEAST_SHARE = 0.05;
 

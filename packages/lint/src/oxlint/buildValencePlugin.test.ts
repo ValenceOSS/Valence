@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { buildValencePlugin } from "./buildValencePlugin";
+import { buildValencePlugin } from "@ValenceLint/oxlint/buildValencePlugin";
 
 const BundleSchema = z.object({
   default: z.object({
@@ -32,6 +32,7 @@ describe("buildValencePlugin", () => {
         "no-comments",
         "no-hard-coded-strings",
         "no-raw-colours",
+        "no-relative-imports",
       ]);
     } finally {
       await rm(folder, { recursive: true, force: true });

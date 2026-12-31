@@ -5,7 +5,7 @@ import { Animated } from "react-native";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
-import type { AWavingStarProps } from "./AWavingStar.types";
+import type { AWavingStarProps } from "@ValenceMobile/components/TheStars/components/AWavingStar/AWavingStar.types";
 
 const WAVE_MILLISECONDS = 420;
 

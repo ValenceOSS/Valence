@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupIntoRails, inBroadcastOrder } from "./groupIntoRails";
+import { groupIntoRails, inBroadcastOrder } from "@ValenceClient/library/groupIntoRails";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { retiredSuccessorOf } from "./retiredSuccessorOf";
+import { retiredSuccessorOf } from "@ValenceServer/auth/retiredSuccessorOf";
 
 describe("retiredSuccessorOf", () => {
   it("names the permission a retired one became, carried over or not", () => {

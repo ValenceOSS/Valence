@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { typedStreamLimitOf } from "./typedStreamLimitOf";
+import { typedStreamLimitOf } from "@ValenceScreens/admin/typedStreamLimitOf";
 
 describe("typedStreamLimitOf", () => {
   it("leaves every field empty before the limit has been read", () => {

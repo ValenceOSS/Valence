@@ -10,11 +10,11 @@ import {
   TITLE_FIELD_SCHEMAS,
   TitleFieldSchema,
 } from "@ValenceContracts/schemas/TitleEdit";
-import { columnOfField } from "./columnOfField";
-import { addedAtOfDay } from "./addedAtOfDay";
-import { subjectKeysOf } from "./subjectKeysOf";
-import { valuesOfCandidate } from "./valuesOfCandidate";
-import { retryingDeadlocks } from "./retryingDeadlocks";
+import { columnOfField } from "@ValenceServer/metadata/columnOfField";
+import { addedAtOfDay } from "@ValenceServer/metadata/addedAtOfDay";
+import { subjectKeysOf } from "@ValenceServer/metadata/subjectKeysOf";
+import { valuesOfCandidate } from "@ValenceServer/metadata/valuesOfCandidate";
+import { retryingDeadlocks } from "@ValenceServer/metadata/retryingDeadlocks";
 import { z } from "zod";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { CatalogueDescription, SeriesShape } from "@ValenceServer/library/MetadataProvider";
@@ -28,8 +28,13 @@ import type {
   TitleSubjectKind,
   TitleValue,
 } from "@ValenceContracts/schemas/TitleEdit";
-import type { Actor, FieldChange, Subject, TitleEditStore } from "./createTitleEditStore";
-import type { EditableColumns, EditScope } from "./EditableColumns";
+import type {
+  Actor,
+  FieldChange,
+  Subject,
+  TitleEditStore,
+} from "@ValenceServer/metadata/createTitleEditStore";
+import type { EditableColumns, EditScope } from "@ValenceServer/metadata/EditableColumns";
 
 type TitleScope = "title" | "season" | "episode";
 

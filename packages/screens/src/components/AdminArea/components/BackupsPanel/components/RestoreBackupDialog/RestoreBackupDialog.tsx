@@ -5,7 +5,7 @@ import { DialogTitle } from "@ValenceUI/DialogTitle";
 import { CopyableAddress } from "@ValenceScreens/components/CopyableAddress/CopyableAddress";
 import { DOCKER_COMMANDS } from "@ValenceScreens/admin/DOCKER_COMMANDS";
 import { t } from "@ValenceI18n/t";
-import type { RestoreBackupDialogProps } from "./RestoreBackupDialog.types";
+import type { RestoreBackupDialogProps } from "@ValenceScreens/components/AdminArea/components/BackupsPanel/components/RestoreBackupDialog/RestoreBackupDialog.types";
 
 /**
  * How to put one copy of the database back. It cannot be done from here: restoring replaces the

@@ -11,7 +11,7 @@ import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { describeKeyLastUsed } from "@ValenceClient/account/describeKeyLastUsed";
-import type { ApiKeyListProps } from "./ApiKeyList.types";
+import type { ApiKeyListProps } from "@ValenceScreens/components/ApiKeyPanel/components/ApiKeyList/ApiKeyList.types";
 import { t } from "@ValenceI18n/t";
 
 const MASK = "••••••";

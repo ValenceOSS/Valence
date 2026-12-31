@@ -1,15 +1,18 @@
 import { randomUUID } from "node:crypto";
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { t } from "@ValenceI18n/t";
-import { sendWebPush } from "./sendWebPush";
+import { sendWebPush } from "@ValenceServer/notifications/sendWebPush";
 import type {
   NotificationEvent,
   NotificationPicture,
 } from "@ValenceContracts/schemas/Notification";
-import type { NotificationRecipient, NotificationStore } from "./NotificationStore";
-import type { VapidKeys, WebPushSender } from "./sendWebPush";
-import type { PushDeliveries } from "./createPushDeliveries";
-import type { PushRelay } from "./createPushRelay";
+import type {
+  NotificationRecipient,
+  NotificationStore,
+} from "@ValenceServer/notifications/NotificationStore";
+import type { VapidKeys, WebPushSender } from "@ValenceServer/notifications/sendWebPush";
+import type { PushDeliveries } from "@ValenceServer/notifications/createPushDeliveries";
+import type { PushRelay } from "@ValenceServer/notifications/createPushRelay";
 import { isPublicWebAddress } from "@ValenceServer/live/isPublicWebAddress";
 import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
 

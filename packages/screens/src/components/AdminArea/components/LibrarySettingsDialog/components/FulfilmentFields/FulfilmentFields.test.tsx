@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { FulfilmentFields } from "./FulfilmentFields";
+import { FulfilmentFields } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/components/FulfilmentFields/FulfilmentFields";
 
 const fetchArrAppChoicesMock = vi.hoisted(() => vi.fn());
 

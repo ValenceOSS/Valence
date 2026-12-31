@@ -3,7 +3,7 @@ import { StyleSheet, Text } from "react-native";
 import { titleLogoUrl } from "@ValenceClient/library/titleLogoUrl";
 import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { TitleLockupProps } from "./TitleLockup.types";
+import type { TitleLockupProps } from "@ValenceTv/components/TitleLockup/TitleLockup.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const LOGO = { width: 640, height: 200 };

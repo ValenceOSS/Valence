@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { theServerReach } from "./theServerReach";
-import type { ServerReach } from "./theServerReach";
+import { theServerReach } from "@ValenceDesktop/main/theServerReach";
+import type { ServerReach } from "@ValenceDesktop/main/theServerReach";
 
 const WHERE = "https://valence.test";
 

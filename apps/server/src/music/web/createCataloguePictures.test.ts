@@ -6,17 +6,25 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { createCataloguePictures } from "./createCataloguePictures";
-import { findAppleAlbumCoverUrl } from "./findAppleAlbumCoverUrl";
-import { findReleaseCoversByBarcode } from "./findReleaseCoversByBarcode";
-import { findAppleArtistPictureUrl } from "./findAppleArtistPictureUrl";
-import { findDeezerArtistPictureUrl } from "./findDeezerArtistPictureUrl";
-import type { CataloguePicture } from "./createCataloguePictures";
+import { createCataloguePictures } from "@ValenceServer/music/web/createCataloguePictures";
+import { findAppleAlbumCoverUrl } from "@ValenceServer/music/web/findAppleAlbumCoverUrl";
+import { findReleaseCoversByBarcode } from "@ValenceServer/music/web/findReleaseCoversByBarcode";
+import { findAppleArtistPictureUrl } from "@ValenceServer/music/web/findAppleArtistPictureUrl";
+import { findDeezerArtistPictureUrl } from "@ValenceServer/music/web/findDeezerArtistPictureUrl";
+import type { CataloguePicture } from "@ValenceServer/music/web/createCataloguePictures";
 
-vi.mock("./findAppleAlbumCoverUrl", () => ({ findAppleAlbumCoverUrl: vi.fn() }));
-vi.mock("./findReleaseCoversByBarcode", () => ({ findReleaseCoversByBarcode: vi.fn() }));
-vi.mock("./findAppleArtistPictureUrl", () => ({ findAppleArtistPictureUrl: vi.fn() }));
-vi.mock("./findDeezerArtistPictureUrl", () => ({ findDeezerArtistPictureUrl: vi.fn() }));
+vi.mock("@ValenceServer/music/web/findAppleAlbumCoverUrl", () => ({
+  findAppleAlbumCoverUrl: vi.fn(),
+}));
+vi.mock("@ValenceServer/music/web/findReleaseCoversByBarcode", () => ({
+  findReleaseCoversByBarcode: vi.fn(),
+}));
+vi.mock("@ValenceServer/music/web/findAppleArtistPictureUrl", () => ({
+  findAppleArtistPictureUrl: vi.fn(),
+}));
+vi.mock("@ValenceServer/music/web/findDeezerArtistPictureUrl", () => ({
+  findDeezerArtistPictureUrl: vi.fn(),
+}));
 
 const ARCHIVED = "https://coverartarchive.org/release-group/rg-1/front-500";
 

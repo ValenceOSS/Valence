@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readSoundPreference, saveSoundPreference } from "@ValenceClient/playback/soundPreference";
 import { forgetSoundClaims } from "@ValenceScreens/playback/soundOwner";
 import { MotionConfig } from "motion/react";
-import { MediaPreview } from "./MediaPreview";
+import { MediaPreview } from "@ValenceScreens/components/MediaPreview/MediaPreview";
 
 const MEDIA_ID = "9c858901-8a57-4791-81fe-4c455b099bc9";
 

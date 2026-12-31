@@ -1,7 +1,7 @@
 import { act, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useSubtitleSearch } from "./useSubtitleSearch";
+import { useSubtitleSearch } from "@ValenceClient/library/useSubtitleSearch";
 import type { Kept } from "@ValenceClient/library/keepFoundSubtitle";
 import type { FoundSubtitle } from "@ValenceContracts/schemas/SubtitleFinding";
 

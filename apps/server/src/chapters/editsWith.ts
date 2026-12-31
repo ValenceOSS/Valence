@@ -1,6 +1,6 @@
 import type { SaveChapterTitles } from "@ValenceContracts/schemas/ChapterTitles";
 import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
-import type { ChapterEdits } from "./KeptEditsSchema";
+import type { ChapterEdits } from "@ValenceServer/chapters/KeptEditsSchema";
 
 const SAME_START_SECONDS = 0.05;
 

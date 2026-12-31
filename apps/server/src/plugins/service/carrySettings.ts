@@ -1,6 +1,6 @@
 import type { PluginManifest } from "@ValenceSDK/manifest/PluginManifestSchema";
 import type { PluginSettingValues } from "@ValenceServer/plugins/store/PluginStore";
-import { problemWith } from "./problemWith";
+import { problemWith } from "@ValenceServer/plugins/service/problemWith";
 
 /**
  * The settings a new version of a plugin keeps from the version it replaces: each one the new

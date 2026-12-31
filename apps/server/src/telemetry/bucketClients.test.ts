@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bucketClients } from "./bucketClients";
+import { bucketClients } from "@ValenceServer/telemetry/bucketClients";
 
 describe("bucketClients", () => {
   it("bands each kind of app that was used and leaves out the rest", () => {

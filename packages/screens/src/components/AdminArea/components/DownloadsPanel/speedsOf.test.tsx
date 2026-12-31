@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { speedsOf } from "./speedsOf";
+import { speedsOf } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf";
 
 const said = (down: number | null, up: number | null): string[] =>
   speedsOf(down, up).map((line) => render(<>{line}</>).container.textContent ?? "");

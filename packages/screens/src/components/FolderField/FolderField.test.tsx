@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { FolderField } from "./FolderField";
+import { FolderField } from "@ValenceScreens/components/FolderField/FolderField";
 
 vi.mock("@ValenceScreens/components/AdminArea/components/FolderBrowser/FolderBrowser", () => ({
   FolderBrowser: ({ onChoose }: { onChoose: (folder: string) => void }) => (

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asAnAttachment } from "./asAnAttachment";
+import { asAnAttachment } from "@ValenceServer/downloads/asAnAttachment";
 
 describe("asAnAttachment", () => {
   it("saves the file under its title", () => {

@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { motionValue } from "motion/react";
 import { describe, expect, it } from "vitest";
-import { PageCurl } from "./PageCurl";
+import { PageCurl } from "@ValenceScreens/components/SpreadStage/components/PageCurl/PageCurl";
 
 const leaf = { x: 0, y: 0, width: 100, height: 160, spine: "left" as const };
 

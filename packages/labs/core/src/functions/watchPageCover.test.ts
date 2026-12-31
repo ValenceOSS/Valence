@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { coverPage } from "./coverPage";
-import { forgetPageCovers } from "./forgetPageCovers";
-import { watchPageCover } from "./watchPageCover";
+import { coverPage } from "@ValenceLabs/core/functions/coverPage";
+import { forgetPageCovers } from "@ValenceLabs/core/functions/forgetPageCovers";
+import { watchPageCover } from "@ValenceLabs/core/functions/watchPageCover";
 
 afterEach(forgetPageCovers);
 

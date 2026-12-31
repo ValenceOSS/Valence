@@ -1,11 +1,11 @@
-import { clipText } from "./clipText";
-import { discordMarkup } from "./discordMarkup";
-import { noticeBodyOf } from "./noticeBodyOf";
-import { webhookNoticeFor } from "./webhookNoticeFor";
-import type { WebhookTone } from "./webhookNoticeFor";
+import { clipText } from "@ValenceServer/webhooks/clipText";
+import { discordMarkup } from "@ValenceServer/webhooks/discordMarkup";
+import { noticeBodyOf } from "@ValenceServer/webhooks/noticeBodyOf";
+import { webhookNoticeFor } from "@ValenceServer/webhooks/webhookNoticeFor";
+import type { WebhookTone } from "@ValenceServer/webhooks/webhookNoticeFor";
 import type { WebhookPayload } from "@ValenceContracts/schemas/Webhook";
-import { VALENCE_BRAND } from "./VALENCE_BRAND";
-import type { WebhookBrand } from "./WebhookBrand";
+import { VALENCE_BRAND } from "@ValenceServer/webhooks/VALENCE_BRAND";
+import type { WebhookBrand } from "@ValenceServer/webhooks/WebhookBrand";
 
 const COLOURS: Record<WebhookTone, number> = {
   failure: 0xe8503a,

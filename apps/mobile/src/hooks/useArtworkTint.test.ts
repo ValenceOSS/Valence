@@ -2,7 +2,7 @@ import { renderHook } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { usePictureTint } from "@ValenceMobile/hooks/usePictureTint";
-import { useArtworkTint } from "./useArtworkTint";
+import { useArtworkTint } from "@ValenceMobile/hooks/useArtworkTint";
 
 jest.mock("@ValenceMobile/hooks/usePictureTint", () => ({ usePictureTint: jest.fn() }));
 

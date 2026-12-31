@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Film, Tv } from "@keyline-icons/react";
 import { describe, expect, it, vi } from "vitest";
-import { Sidebar } from "./Sidebar";
+import { Sidebar } from "@ValenceLabs/core/components/Sidebar/Sidebar";
 
 const groups = [
   {

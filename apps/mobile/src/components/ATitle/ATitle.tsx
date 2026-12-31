@@ -69,7 +69,7 @@ import { whereFrom } from "@ValenceClient/linking/whereFrom";
 import { usePreferredCopy } from "@ValenceClient/linking/usePreferredCopy";
 import { whichCopyToPlay } from "@ValenceClient/linking/whichCopyToPlay";
 import type { ShareSubject } from "@ValenceClient/sharing/newShareFor.types";
-import type { ATitleProps } from "./ATitle.types";
+import type { ATitleProps } from "@ValenceMobile/components/ATitle/ATitle.types";
 import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
 import { t } from "@ValenceI18n/t";
 import { ALikeThisShelf } from "@ValenceMobile/components/ALikeThisShelf/ALikeThisShelf";

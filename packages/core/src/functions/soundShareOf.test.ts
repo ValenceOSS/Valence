@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { soundShareOf } from "./soundShareOf";
+import { soundShareOf } from "@ValenceCore/functions/soundShareOf";
 
 describe("soundShareOf", () => {
   it("is a quarter of the limit", () => {

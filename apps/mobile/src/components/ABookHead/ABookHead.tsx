@@ -3,7 +3,7 @@ import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemote
 import { ATitleHead } from "@ValenceMobile/components/ATitleHead/ATitleHead";
 import { ABookCover } from "@ValenceMobile/components/ABookCover/ABookCover";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ABookHeadProps } from "./ABookHead.types";
+import type { ABookHeadProps } from "@ValenceMobile/components/ABookHead/ABookHead.types";
 
 const COVER_WIDTH = 0.46;
 

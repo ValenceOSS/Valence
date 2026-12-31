@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { startQueue } from "@ValenceClient/music/playQueue";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { QueuePanel } from "./QueuePanel";
+import { QueuePanel } from "@ValenceScreens/components/MusicPage/components/QueuePanel/QueuePanel";
 
 vi.mock("@ValenceClient/music/theMusicPlayer", () => ({
   theMusicPlayer: () => fake.player,

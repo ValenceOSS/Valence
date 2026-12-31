@@ -13,7 +13,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Screen } from "@ValenceMobile/components/Screen/Screen";
 import { APinEntry } from "@ValenceMobile/components/APinEntry/APinEntry";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import type { ScreenTimeIsUpProps } from "./ScreenTimeIsUp.types";
+import type { ScreenTimeIsUpProps } from "@ValenceMobile/components/ScreenTimeIsUp/ScreenTimeIsUp.types";
 import { t } from "@ValenceI18n/t";
 
 const FACE = 112;

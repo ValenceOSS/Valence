@@ -1,7 +1,7 @@
 import { IssuedSetupLinkSchema } from "@ValenceContracts/schemas/SetupLink";
 import type { IssuedSetupLink, SetupLinkLifetime } from "@ValenceContracts/schemas/SetupLink";
-import { sendToServer } from "./sendToServer";
-import type { Answer } from "./sendToServer";
+import { sendToServer } from "@ValenceClient/admin/sendToServer";
+import type { Answer } from "@ValenceClient/admin/sendToServer";
 
 /**
  * Makes a new setup link for an account, which stops any earlier one working. For an account

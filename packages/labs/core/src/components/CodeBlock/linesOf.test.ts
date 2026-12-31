@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { linesOf } from "./linesOf";
+import { linesOf } from "@ValenceLabs/core/components/CodeBlock/linesOf";
 
 describe("linesOf", () => {
   it("splits a piece that runs over a line end", () => {

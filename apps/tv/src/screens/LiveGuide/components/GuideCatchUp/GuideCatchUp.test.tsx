@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, render } from "@testing-library/react-native";
 import { liveQueries } from "@ValenceClient/query/liveQueries";
 import { aLiveChannel } from "@ValenceClient/testing/aLiveChannel";
-import { GuideCatchUp } from "./GuideCatchUp";
+import { GuideCatchUp } from "@ValenceTv/screens/LiveGuide/components/GuideCatchUp/GuideCatchUp";
 
 const mockMenu: { back: (() => void) | null } = { back: null };
 

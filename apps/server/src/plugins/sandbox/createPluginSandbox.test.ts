@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { PluginRefusalError } from "@ValenceServer/plugins/broker/PluginRefusalError";
-import { createPluginSandbox } from "./createPluginSandbox";
+import { createPluginSandbox } from "@ValenceServer/plugins/sandbox/createPluginSandbox";
 
 const PLUGIN = { id: "sandbox-test", version: "1.0.0" };
 

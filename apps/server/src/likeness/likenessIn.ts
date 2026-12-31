@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import type { Likeness } from "./Likeness";
+import type { Likeness } from "@ValenceServer/likeness/Likeness";
 
 const CAST_COMPARED = 15;
 

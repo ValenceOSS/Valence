@@ -4,7 +4,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { createPlaylist, updatePlaylist } from "@ValenceClient/music/fetchPlaylists";
 import { aPlaylist } from "@ValenceMobile/testing/aPlaylist";
-import { APlaylistDetails } from "./APlaylistDetails";
+import { APlaylistDetails } from "@ValenceMobile/components/APlaylistDetails/APlaylistDetails";
 
 jest.mock("@ValenceClient/music/fetchPlaylists");
 

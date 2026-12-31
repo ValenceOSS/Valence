@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readClock } from "./readClock";
+import { readClock } from "@ValenceScreens/components/AdminArea/components/AddTriggerDialog/readClock";
 
 describe("readClock", () => {
   it("reads a time of day typed as hours and minutes", () => {

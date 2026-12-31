@@ -10,7 +10,10 @@ import { CatalogueTile } from "@ValenceScreens/components/RequestsPage/component
 import { SeeAllButton } from "@ValenceScreens/components/RequestsPage/components/SeeAllButton/SeeAllButton";
 import { askingOf } from "@ValenceScreens/requests/askingOf";
 import type { CatalogueSearch, CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
-import type { DiscoverKind, DiscoverResultsProps } from "./DiscoverResults.types";
+import type {
+  DiscoverKind,
+  DiscoverResultsProps,
+} from "@ValenceScreens/components/RequestsPage/components/DiscoverResults/DiscoverResults.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { createSessionWatch } from "./createSessionWatch";
+import { createSessionWatch } from "@ValenceServer/presence/createSessionWatch";
 import type { Schedule } from "@ValenceServer/realtime/createCoalescer";
-import type { PresenceSession } from "./PresenceService";
+import type { PresenceSession } from "@ValenceServer/presence/PresenceService";
 
 const LINGER_MS = 60_000;
 

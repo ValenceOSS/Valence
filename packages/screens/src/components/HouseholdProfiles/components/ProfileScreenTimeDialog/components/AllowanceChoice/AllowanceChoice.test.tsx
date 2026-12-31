@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AllowanceChoice } from "./AllowanceChoice";
+import { AllowanceChoice } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileScreenTimeDialog/components/AllowanceChoice/AllowanceChoice";
 
 const draw = (value: number | null = 60) => {
   const onChange = vi.fn();

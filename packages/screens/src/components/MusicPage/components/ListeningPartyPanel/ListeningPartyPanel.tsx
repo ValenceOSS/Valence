@@ -7,7 +7,7 @@ import { useListeningParty } from "@ValenceClient/party/listeningParty";
 import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
 import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
-import type { ListeningPartyPanelProps } from "./ListeningPartyPanel.types";
+import type { ListeningPartyPanelProps } from "@ValenceScreens/components/MusicPage/components/ListeningPartyPanel/ListeningPartyPanel.types";
 import { t } from "@ValenceI18n/t";
 
 /**

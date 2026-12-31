@@ -22,7 +22,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
-import type { ACalendarSubscribeSheetProps } from "./ACalendarSubscribeSheet.types";
+import type { ACalendarSubscribeSheetProps } from "@ValenceMobile/components/ACalendarSubscribeSheet/ACalendarSubscribeSheet.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

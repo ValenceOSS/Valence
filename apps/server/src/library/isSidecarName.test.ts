@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSidecarName } from "./isSidecarName";
+import { isSidecarName } from "@ValenceServer/library/isSidecarName";
 
 describe("isSidecarName", () => {
   it("knows subtitles, NFOs and pictures, and nothing else", () => {

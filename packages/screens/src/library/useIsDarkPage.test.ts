@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { chooseTheme } from "@ValenceClient/shell/theme";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { useIsDarkPage } from "./useIsDarkPage";
+import { useIsDarkPage } from "@ValenceScreens/library/useIsDarkPage";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

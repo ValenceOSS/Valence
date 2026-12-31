@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { StorageInfo } from "./StorageInfo";
+import { StorageInfo } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/StorageInfo/StorageInfo";
 
 const CACHE = {
   previews: { count: 1, bytes: 5 * 1024 ** 2 },

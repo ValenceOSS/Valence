@@ -3,7 +3,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchPluginSurface } from "@ValenceClient/plugins/fetchPluginSurface";
-import { APluginPanel } from "./APluginPanel";
+import { APluginPanel } from "@ValenceMobile/components/APluginPanels/components/APluginPanel/APluginPanel";
 
 jest.mock("@ValenceClient/plugins/fetchPluginSurface", () => ({ fetchPluginSurface: jest.fn() }));
 

@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { describeSessionDelivery } from "./describeSessionDelivery";
+import { describeSessionDelivery } from "@ValenceScreens/admin/describeSessionDelivery";
 import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
 import type { PlaybackPlan, Reason } from "@ValenceContracts/schemas/PlaybackPlan";
 

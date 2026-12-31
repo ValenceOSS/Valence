@@ -1,4 +1,4 @@
-import { ageOfRating } from "./ageOfRating";
+import { ageOfRating } from "@ValenceServer/imports/ageOfRating";
 
 /**
  * The oldest age among the ratings somebody may watch, which is the age ceiling that lets through

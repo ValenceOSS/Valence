@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
-import { screenOfProfile } from "./screenOfProfile";
+import { screenOfProfile } from "@ValenceClient/streams/screenOfProfile";
 
 const PROFILE: DeviceProfile = {
   schemaVersion: 1,

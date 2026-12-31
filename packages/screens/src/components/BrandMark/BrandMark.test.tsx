@@ -6,7 +6,7 @@ import type * as MotionReact from "motion/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { appearanceQueries } from "@ValenceClient/query/appearanceQueries";
-import { BrandMark } from "./BrandMark";
+import { BrandMark } from "@ValenceScreens/components/BrandMark/BrandMark";
 
 const flight = vi.hoisted(() => ({ stalls: false }));
 

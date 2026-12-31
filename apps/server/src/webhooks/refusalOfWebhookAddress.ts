@@ -1,4 +1,4 @@
-import { isWebhookAddressAllowed } from "./isWebhookAddressAllowed";
+import { isWebhookAddressAllowed } from "@ValenceServer/webhooks/isWebhookAddressAllowed";
 import type { StringKey } from "@ValenceI18n/StringKey";
 
 /**

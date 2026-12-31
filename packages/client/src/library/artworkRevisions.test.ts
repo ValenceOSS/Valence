@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { artworkRevisions } from "./artworkRevisions";
+import { artworkRevisions } from "@ValenceClient/library/artworkRevisions";
 
 describe("artworkRevisions", () => {
   it("has nothing for an item whose artwork never changed", () => {

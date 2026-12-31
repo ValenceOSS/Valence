@@ -2,7 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
-import { DecideForSomebody } from "./DecideForSomebody";
+import { DecideForSomebody } from "@ValenceScreens/components/DecideForSomebody/DecideForSomebody";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { Account } from "@ValenceClient/admin/fetchAccounts";
 

@@ -5,7 +5,7 @@ import { aFakeAudiobookPlayer } from "@ValenceClient/testing/aFakeAudiobookPlaye
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { useAudiobookInFront } from "./useAudiobookInFront";
+import { useAudiobookInFront } from "@ValenceScreens/listening/useAudiobookInFront";
 
 const theMusicPlayer = vi.hoisted(() => vi.fn());
 

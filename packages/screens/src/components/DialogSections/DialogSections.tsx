@@ -1,8 +1,8 @@
 import { motion } from "motion/react";
 import type { Variants } from "motion/react";
-import { IsInDialogSections } from "./IsInDialogSections";
-import { AreSectionsOpen } from "./AreSectionsOpen";
-import type { DialogSectionsProps } from "./DialogSections.types";
+import { IsInDialogSections } from "@ValenceScreens/components/DialogSections/IsInDialogSections";
+import { AreSectionsOpen } from "@ValenceScreens/components/DialogSections/AreSectionsOpen";
+import type { DialogSectionsProps } from "@ValenceScreens/components/DialogSections/DialogSections.types";
 
 const SECTIONS_ARRIVE: Variants = {
   hidden: {},

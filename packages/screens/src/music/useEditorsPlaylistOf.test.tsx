@@ -3,7 +3,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { useEditorsPlaylistOf } from "./useEditorsPlaylistOf";
+import { useEditorsPlaylistOf } from "@ValenceScreens/music/useEditorsPlaylistOf";
 
 const PLAYLIST = {
   id: "apple:pl.1",

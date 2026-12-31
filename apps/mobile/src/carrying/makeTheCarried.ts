@@ -2,7 +2,12 @@ import { howItIsCarried } from "@ValenceMobile/carrying/howItIsCarried";
 import { whereIs } from "@ValenceMobile/carrying/whereIs";
 import type { ReactNode } from "react";
 import type { AnimatedRef } from "react-native-reanimated";
-import type { ACarriedPlace, AFlight, TheCarried, TheCarriedNow } from "./makeTheCarried.types";
+import type {
+  ACarriedPlace,
+  AFlight,
+  TheCarried,
+  TheCarriedNow,
+} from "@ValenceMobile/carrying/makeTheCarried.types";
 
 const LANDS_WITHIN = 1000;
 

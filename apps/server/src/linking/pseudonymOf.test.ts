@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pseudonymOf } from "./pseudonymOf";
+import { pseudonymOf } from "@ValenceServer/linking/pseudonymOf";
 
 describe("pseudonymOf", () => {
   it("names a person the same way to one server every time", () => {

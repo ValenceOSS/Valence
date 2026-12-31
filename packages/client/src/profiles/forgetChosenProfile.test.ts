@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { forgetChosenProfile } from "./forgetChosenProfile";
+import { forgetChosenProfile } from "@ValenceClient/profiles/forgetChosenProfile";
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 

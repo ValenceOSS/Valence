@@ -1,4 +1,4 @@
-import type { ExternalIds } from "./ExternalIds.types";
+import type { ExternalIds } from "@ValenceServer/library/naming/ExternalIds.types";
 
 const LONGEST_NFO = 64 * 1024;
 

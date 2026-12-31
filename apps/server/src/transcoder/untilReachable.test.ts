@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { untilReachable } from "./untilReachable";
+import { untilReachable } from "@ValenceServer/transcoder/untilReachable";
 
 describe("untilReachable", () => {
   it("waits until the media service answers", async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeInBook } from "./placeInBook";
+import { placeInBook } from "@ValenceClient/books/placeInBook";
 
 describe("placeInBook", () => {
   it("finds the start of a book", () => {

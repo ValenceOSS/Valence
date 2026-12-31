@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { EmailSend } from "@ValenceContracts/schemas/EmailSend";
-import type { EmailSendStore } from "./EmailSendStore";
+import type { EmailSendStore } from "@ValenceServer/email/EmailSendStore";
 
 /**
  * Every email tried, held in memory by its idempotency key, for a server built without a database.

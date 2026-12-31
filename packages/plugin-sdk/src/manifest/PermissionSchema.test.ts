@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PermissionSchema } from "./PermissionSchema";
+import { PermissionSchema } from "@ValenceSDK/manifest/PermissionSchema";
 
 describe("PermissionSchema", () => {
   it("refuses write access to the library, and storage over 50 MB", () => {

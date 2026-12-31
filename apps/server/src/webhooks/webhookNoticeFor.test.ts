@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { webhookNoticeFor } from "./webhookNoticeFor";
-import type { WebhookNotice } from "./webhookNoticeFor";
+import { webhookNoticeFor } from "@ValenceServer/webhooks/webhookNoticeFor";
+import type { WebhookNotice } from "@ValenceServer/webhooks/webhookNoticeFor";
 import type { WebhookRequest } from "@ValenceContracts/schemas/Webhook";
 
 const anEnvelope = {

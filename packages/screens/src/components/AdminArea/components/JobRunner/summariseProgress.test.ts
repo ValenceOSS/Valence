@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { summariseProgress } from "./summariseProgress";
+import { summariseProgress } from "@ValenceScreens/components/AdminArea/components/JobRunner/summariseProgress";
 import type { ScanEntry } from "@ValenceScreens/components/AdminArea/scanCoordinator";
 
 const entry = (

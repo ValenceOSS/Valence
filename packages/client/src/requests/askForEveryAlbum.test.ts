@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { askForEveryAlbum } from "./askForEveryAlbum";
+import { askForEveryAlbum } from "@ValenceClient/requests/askForEveryAlbum";
 import type { MediaRequestAsk } from "@ValenceContracts/schemas/MediaRequest";
 
 const askForMedia = vi.hoisted(() =>

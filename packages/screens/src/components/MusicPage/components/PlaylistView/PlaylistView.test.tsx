@@ -5,7 +5,7 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { PlaylistView } from "./PlaylistView";
+import { PlaylistView } from "@ValenceScreens/components/MusicPage/components/PlaylistView/PlaylistView";
 import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
 
 vi.mock("@ValenceClient/music/theMusicPlayer", () => ({

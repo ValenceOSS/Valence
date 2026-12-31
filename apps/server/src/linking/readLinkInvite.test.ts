@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readLinkInvite } from "./readLinkInvite";
+import { readLinkInvite } from "@ValenceServer/linking/readLinkInvite";
 
 describe("readLinkInvite", () => {
   it("reads nothing from what is not an invite", () => {

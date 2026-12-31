@@ -4,7 +4,7 @@ import { useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceUI/cn";
 import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
 import { paintDither } from "@ValenceUI/DitherGradient/paintDither";
-import type { DitherGradientProps } from "./DitherGradient.types";
+import type { DitherGradientProps } from "@ValenceUI/DitherGradient.types";
 
 const SQUARE_PX = 4;
 

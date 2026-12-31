@@ -4,7 +4,7 @@ import { translateMessage } from "@ValenceI18n/translateMessage";
 import { t } from "@ValenceI18n/t";
 import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
 import type { EmailKind } from "@ValenceContracts/schemas/EmailSend";
-import type { RecentEmailsProps } from "./RecentEmails.types";
+import type { RecentEmailsProps } from "@ValenceScreens/components/AdminArea/components/EmailCard/components/RecentEmails/RecentEmails.types";
 
 const KIND_WORDS: Record<EmailKind, string> = {
   setupLink: t("screens.adminArea.emailCard.recentEmails.setupLink"),

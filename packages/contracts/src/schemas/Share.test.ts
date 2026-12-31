@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { NewShareSchema, howShareEnded, isShareLive, shareReaches, whyShareEnded } from "./Share";
-import type { ShareStanding } from "./Share";
+import {
+  NewShareSchema,
+  howShareEnded,
+  isShareLive,
+  shareReaches,
+  whyShareEnded,
+} from "@ValenceContracts/schemas/Share";
+import type { ShareStanding } from "@ValenceContracts/schemas/Share";
 
 const NOW = new Date("2026-08-16T12:00:00.000Z");
 

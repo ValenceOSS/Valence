@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { accountStreamLimit } from "./accountStreamLimit";
+import { accountStreamLimit } from "@ValenceClient/admin/accountStreamLimit";
 
 afterEach(() => {
   vi.unstubAllGlobals();

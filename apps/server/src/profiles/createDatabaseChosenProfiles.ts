@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { upsert } from "@ValenceDatabase/upsert";
 import { apiKeyProfile, sessionProfile } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { ChosenProfiles } from "./ChosenProfiles";
+import type { ChosenProfiles } from "@ValenceServer/profiles/ChosenProfiles";
 
 /**
  * Which profile each signed-in session and each API key acts as, kept in the database beside the

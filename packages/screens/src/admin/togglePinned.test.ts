@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { togglePinned } from "./togglePinned";
+import { togglePinned } from "@ValenceScreens/admin/togglePinned";
 
 describe("togglePinned", () => {
   it("pins at the end", () => {

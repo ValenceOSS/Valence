@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { findAppleAlbumByBarcode } from "./findAppleAlbumByBarcode";
+import { findAppleAlbumByBarcode } from "@ValenceServer/music/web/findAppleAlbumByBarcode";
 
 const EDITION = {
   wrapperType: "collection",

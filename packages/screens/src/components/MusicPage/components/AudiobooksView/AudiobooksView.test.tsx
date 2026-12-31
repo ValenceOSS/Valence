@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { AudiobooksView } from "./AudiobooksView";
+import { AudiobooksView } from "@ValenceScreens/components/MusicPage/components/AudiobooksView/AudiobooksView";
 import type { BookSectionProps } from "@ValenceScreens/components/BookSection/BookSection.types";
 import type { AudiobookDiscoverRowsProps } from "@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows.types";
 

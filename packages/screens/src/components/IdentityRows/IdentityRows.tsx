@@ -15,7 +15,7 @@ import { ColourRail } from "@ValenceScreens/components/ColourRail/ColourRail";
 import { isColouredByItsPicture } from "@ValenceContracts/functions/isColouredByItsPicture";
 import { useSettlingColour } from "@ValenceScreens/profiles/useSettlingColour";
 import { t } from "@ValenceI18n/t";
-import type { IdentityRowsProps } from "./IdentityRows.types";
+import type { IdentityRowsProps } from "@ValenceScreens/components/IdentityRows/IdentityRows.types";
 
 /**
  * Who the profile watching is to everybody else: its face, its name and the colour behind it, side
@@ -61,7 +61,6 @@ const IdentityRows = ({ onKept, onCustomise }: IdentityRowsProps) => {
         media={
           <Button
             variant="plain"
-            shape="pill"
             morph={false}
             label={t(
               onCustomise === undefined ? "common.changePicture" : "phone.theAccount.editProfile",

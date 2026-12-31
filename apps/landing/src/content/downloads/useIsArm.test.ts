@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useIsArm } from "./useIsArm";
+import { useIsArm } from "@ValenceLanding/content/downloads/useIsArm";
 
 afterEach(() => {
   vi.unstubAllGlobals();

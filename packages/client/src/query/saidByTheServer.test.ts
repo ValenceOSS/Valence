@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { RequestFailed } from "./RequestFailed";
-import { saidByTheServer } from "./saidByTheServer";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
+import { saidByTheServer } from "@ValenceClient/query/saidByTheServer";
 
 describe("saidByTheServer", () => {
   it("reads what the server said when it refused", () => {

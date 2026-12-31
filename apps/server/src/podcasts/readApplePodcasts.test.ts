@@ -4,7 +4,7 @@ import {
   lookupApplePodcast,
   readApplePodcastChart,
   searchApplePodcasts,
-} from "./readApplePodcasts";
+} from "@ValenceServer/podcasts/readApplePodcasts";
 
 const FOUND = {
   results: [

@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { DaySchema, FIELDS_OF_KIND, TITLE_FIELD_SCHEMAS } from "./TitleEdit";
+import {
+  DaySchema,
+  FIELDS_OF_KIND,
+  TITLE_FIELD_SCHEMAS,
+} from "@ValenceContracts/schemas/TitleEdit";
 
 describe("TitleEdit", () => {
   it("takes a real date, in the years a title’s year may be", () => {

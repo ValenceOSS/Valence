@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { pluginQueries } from "@ValenceClient/query/pluginQueries";
 import { PluginPanel } from "@ValenceTv/components/PluginPanels/components/PluginPanel/PluginPanel";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { PluginPanelsProps } from "./PluginPanels.types";
+import type { PluginPanelsProps } from "@ValenceTv/components/PluginPanels/PluginPanels.types";
 
 const styles = StyleSheet.create({
   panels: {

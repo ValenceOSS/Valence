@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { noListeningFilesAreKept } from "./noListeningFilesAreKept";
+import { noListeningFilesAreKept } from "@ValenceClient/platform/noListeningFilesAreKept";
 
 describe("noListeningFilesAreKept", () => {
   it("fetches nothing, holds nothing and has nowhere to play a song from", async () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
-import { stopPlayingOn } from "./stopPlayingOn";
+import { stopPlayingOn } from "@ValenceServer/presence/stopPlayingOn";
 
 describe("stopPlayingOn", () => {
   it("ends the stream being converted for a tab playing video", async () => {

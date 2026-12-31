@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { RoleFace } from "./RoleFace";
+import { RoleFace } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleList/components/RoleFace/RoleFace";
 
 describe("RoleFace", () => {
   it('counts one holder without saying "1 members"', () => {

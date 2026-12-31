@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarEvents } from "./calendarEvents";
+import { calendarEvents } from "@ValenceServer/calendar/calendarEvents";
 import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 const EPISODE: CalendarEntry = {

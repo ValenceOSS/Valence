@@ -14,7 +14,7 @@ import type { KeylineIcon } from "@ValenceTv/components/Icon/Icon.types";
 import { Shade } from "@ValenceTv/components/Shade/Shade";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { PlaybackProblemGroup } from "@ValenceContracts/schemas/PlaybackProblem";
-import type { PlaybackProblemProps } from "./PlaybackProblem.types";
+import type { PlaybackProblemProps } from "@ValenceTv/screens/Player/components/PlaybackProblem/PlaybackProblem.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

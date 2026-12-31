@@ -15,7 +15,10 @@ import {
   viewerProfile,
 } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { columnsFor, createDatabaseShareService } from "./createDatabaseShareService";
+import {
+  columnsFor,
+  createDatabaseShareService,
+} from "@ValenceServer/sharing/createDatabaseShareService";
 
 const STARTING_POSTGRES_MS = 60_000;
 

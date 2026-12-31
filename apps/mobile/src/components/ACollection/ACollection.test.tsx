@@ -4,7 +4,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchCollection } from "@ValenceClient/collections/fetchCollections";
 import { aTitle } from "@ValenceMobile/testing/aTitle";
-import { ACollection } from "./ACollection";
+import { ACollection } from "@ValenceMobile/components/ACollection/ACollection";
 import type { Collection } from "@ValenceContracts/schemas/Collection";
 
 jest.mock("@ValenceClient/collections/fetchCollections", () => ({

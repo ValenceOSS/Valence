@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { StepSlider } from "./StepSlider";
+import { StepSlider } from "@ValenceLabs/core/components/StepSlider/StepSlider";
 
 const steps = [
   { value: "low", label: "Low", detail: "Saves data" },

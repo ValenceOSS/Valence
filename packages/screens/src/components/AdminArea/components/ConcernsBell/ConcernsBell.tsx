@@ -6,7 +6,7 @@ import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
 import { ADMIN_NOTICES } from "@ValenceScreens/components/AdminPage/ADMIN_NOTICES";
 import { useBarSlot } from "@ValenceScreens/components/AdminPage/useBarSlot";
 import { ConcernList } from "@ValenceScreens/components/AdminArea/components/ConcernList/ConcernList";
-import type { ConcernsBellProps } from "./ConcernsBell.types";
+import type { ConcernsBellProps } from "@ValenceScreens/components/AdminArea/components/ConcernsBell/ConcernsBell.types";
 import { t } from "@ValenceI18n/t";
 
 const COUNTED_UP_TO = 9;

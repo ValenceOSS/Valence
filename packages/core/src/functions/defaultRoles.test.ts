@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PERMISSIONS } from "@ValenceContracts/schemas/Permission";
-import { resolvePermissions } from "./resolvePermissions";
-import { DEFAULT_ROLES } from "./defaultRoles";
+import { resolvePermissions } from "@ValenceCore/functions/resolvePermissions";
+import { DEFAULT_ROLES } from "@ValenceCore/functions/defaultRoles";
 
 const roleNamed = (name: string) => {
   const found = DEFAULT_ROLES.find((role) => role.name === name);

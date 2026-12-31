@@ -1,5 +1,5 @@
 import { Toaster as SonnerToaster } from "sonner";
-import type { ToasterProps } from "./Toaster.types";
+import type { ToasterProps } from "@ValenceUI/Toaster.types";
 
 /**
  * Where everything the application has to say arrives. Mounted once, near the root; a second one

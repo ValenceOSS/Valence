@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { unlockLibrary } from "./unlockLibrary";
+import { unlockLibrary } from "@ValenceClient/library/unlockLibrary";
 
 const answering = (status: number, body: object) =>
   vi.fn(() => Promise.resolve(new Response(JSON.stringify(body), { status })));

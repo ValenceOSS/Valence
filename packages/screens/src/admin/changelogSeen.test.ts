@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { readChangelogSeen, saveChangelogSeen } from "./changelogSeen";
+import { readChangelogSeen, saveChangelogSeen } from "@ValenceScreens/admin/changelogSeen";
 
 describe("changelogSeen", () => {
   afterEach(() => {

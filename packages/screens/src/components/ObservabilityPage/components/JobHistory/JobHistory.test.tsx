@@ -4,7 +4,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { ObservabilitySearchHost } from "@ValenceScreens/testing/ObservabilitySearchHost";
-import { JobHistory } from "./JobHistory";
+import { JobHistory } from "@ValenceScreens/components/ObservabilityPage/components/JobHistory/JobHistory";
 import { fetchJobHistory, fetchJobHistoryIssues, watchJobs } from "@ValenceClient/admin/fetchAdmin";
 import type { ReactElement } from "react";
 import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";

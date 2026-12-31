@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { glowOfLights } from "./glowOfLights";
+import { glowOfLights } from "@ValenceCore/functions/glowOfLights";
 
 describe("glowOfLights", () => {
   it("glows nothing where there are no lights", () => {

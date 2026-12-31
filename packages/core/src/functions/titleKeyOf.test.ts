@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { titleKeyOf } from "./titleKeyOf";
+import { titleKeyOf } from "@ValenceCore/functions/titleKeyOf";
 
 describe("titleKeyOf", () => {
   it("knows an episode by its series, whichever episode it is", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "./aMigratedDatabase";
-import { openLockSession } from "./openLockSession";
+import { aMigratedDatabase } from "@ValenceServer/db/mysql/aMigratedDatabase";
+import { openLockSession } from "@ValenceServer/db/mysql/openLockSession";
 
 const MIGRATING_MS = 60_000;
 

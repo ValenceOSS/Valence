@@ -21,7 +21,7 @@ import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/Dropdo
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
 import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
 import { t } from "@ValenceI18n/t";
-import type { CalendarSubscribeProps } from "./CalendarSubscribe.types";
+import type { CalendarSubscribeProps } from "@ValenceScreens/components/CalendarSubscribe/CalendarSubscribe.types";
 
 const GOOGLE_CALENDAR = "https://calendar.google.com/calendar/render";
 

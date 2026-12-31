@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
-import { keepLastGood } from "./keepLastGood";
+import { keepLastGood } from "@ValenceServer/sources/keepLastGood";
 
 const failing = (answer: string) => () => {
   troubleWatch.report({ source: "Open Library", reason: "unreachable" });

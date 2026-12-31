@@ -1,7 +1,7 @@
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
-import type { TooltipProps } from "./Tooltip.types";
+import type { TooltipProps } from "@ValenceLabs/core/components/Tooltip/Tooltip.types";
 import { TooltipFace } from "@ValenceLabs/core/components/Tooltip/components/TooltipFace/TooltipFace";
-import { useTooltipGroup } from "./useTooltipGroup";
+import { useTooltipGroup } from "@ValenceLabs/core/components/Tooltip/useTooltipGroup";
 import { tooltipArrowStyles } from "@ValenceLabs/core/components/Tooltip/tooltipArrowStyles";
 import { tooltipPositionerStyles } from "@ValenceLabs/core/components/Tooltip/tooltipPositionerStyles";
 import { tooltipStyles } from "@ValenceLabs/core/components/Tooltip/tooltipStyles";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EmailSettingsSchema } from "./EmailSettings";
+import { EmailSettingsSchema } from "@ValenceContracts/schemas/EmailSettings";
 
 describe("EmailSettingsSchema", () => {
   it("refuses a port no server listens on", () => {

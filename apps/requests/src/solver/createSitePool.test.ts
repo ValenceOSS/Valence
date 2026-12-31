@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createSitePool } from "./createSitePool";
+import { createSitePool } from "@ValenceRequests/solver/createSitePool";
 
 /**
  * An agent that can be kept busy and closed.

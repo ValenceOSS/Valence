@@ -1,4 +1,4 @@
-import { dialogHeadStyles } from "./dialogHeadStyles";
+import { dialogHeadStyles } from "@ValenceLabs/core/components/DialogHeader/dialogHeadStyles";
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { X } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";

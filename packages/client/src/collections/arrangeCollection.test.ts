@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arrangeCollection } from "./arrangeCollection";
+import { arrangeCollection } from "@ValenceClient/collections/arrangeCollection";
 import type { CollectionEntry } from "@ValenceContracts/schemas/Collection";
 
 /**

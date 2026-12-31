@@ -6,7 +6,7 @@ import type {
   SequencedCommand,
   WatchParty,
 } from "@ValenceContracts/schemas/WatchParty";
-import type { PartyRegistry } from "./createPartyRegistry";
+import type { PartyRegistry } from "@ValenceServer/parties/createPartyRegistry";
 import { toMessage } from "@ValenceI18n/toMessage";
 
 type PartySpeaker = {

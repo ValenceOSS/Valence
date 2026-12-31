@@ -1,5 +1,5 @@
 import { render, userEvent } from "@testing-library/react-native";
-import { TheNotice } from "./TheNotice";
+import { TheNotice } from "@ValenceMobile/components/TheNotice/TheNotice";
 
 describe("TheNotice", () => {
   it("offers something to do about it, beside the dismissal", async () => {

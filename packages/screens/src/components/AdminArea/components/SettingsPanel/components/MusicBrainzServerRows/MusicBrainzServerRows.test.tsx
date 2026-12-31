@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { MusicBrainzServerRows } from "./MusicBrainzServerRows";
+import { MusicBrainzServerRows } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/MusicBrainzServerRows/MusicBrainzServerRows";
 
 const notified = vi.hoisted(() => ({ worked: vi.fn(), failed: vi.fn() }));
 

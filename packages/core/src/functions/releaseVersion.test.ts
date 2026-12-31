@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { releaseVersion } from "./releaseVersion";
+import { releaseVersion } from "@ValenceCore/functions/releaseVersion";
 
 describe("releaseVersion", () => {
   it("reads the version release-please last set", () => {

@@ -1,7 +1,7 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { CROPS } from "./CROPS";
-import { cropPicture } from "./cropPicture";
+import { CROPS } from "@ValenceServer/pictures/CROPS";
+import { cropPicture } from "@ValenceServer/pictures/cropPicture";
 
 const TWO_FRAMES =
   "R0lGODlhAQABAIAAAP8AAAAA/yH/C05FVFNDQVBFMi4wAwEAAAAh+QQACgAAACwAAAAAAQABAAACAkQBACH5BAAKAAAALAAAAAABAAEAAAICTAEAOw==";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseTrack } from "./chooseTrack";
+import { chooseTrack } from "@ValenceServer/playlists/import/chooseTrack";
 
 const FOUND = [
   { id: "live", title: "Hey Jude (Live)", artist: "The Beatles", album: "Live at the BBC" },

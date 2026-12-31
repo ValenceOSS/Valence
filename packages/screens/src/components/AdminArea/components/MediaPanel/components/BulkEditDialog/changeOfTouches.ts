@@ -1,7 +1,7 @@
 import { LIST_FIELDS } from "@ValenceContracts/schemas/BulkTitleEdit";
 import type { BulkTitleChange, ListField } from "@ValenceContracts/schemas/BulkTitleEdit";
 import type { TitleField, TitleValue } from "@ValenceContracts/schemas/TitleEdit";
-import type { BulkTouch } from "./BulkTouch.types";
+import type { BulkTouch } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/BulkTouch.types";
 
 /**
  * Whether a field is one of the lists of words, which are added to and taken from.

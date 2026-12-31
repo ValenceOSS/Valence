@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { tieRequestedAlbum } from "./tieRequestedAlbum";
-import type { RequestedAlbumStore } from "./RequestedAlbumStore";
+import { tieRequestedAlbum } from "@ValenceServer/requests/albums/tieRequestedAlbum";
+import type { RequestedAlbumStore } from "@ValenceServer/requests/albums/RequestedAlbumStore";
 
 /**
  * Albums found as they are told to be.

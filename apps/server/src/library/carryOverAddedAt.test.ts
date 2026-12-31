@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { carryOverAddedAt } from "./carryOverAddedAt";
+import { carryOverAddedAt } from "@ValenceServer/library/carryOverAddedAt";
 
 const STARTING_DATABASE_MS = 60_000;
 

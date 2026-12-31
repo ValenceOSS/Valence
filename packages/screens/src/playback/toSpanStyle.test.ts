@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LARGEST, SMALLEST, toSpanStyle } from "./toSpanStyle";
+import { LARGEST, SMALLEST, toSpanStyle } from "@ValenceScreens/playback/toSpanStyle";
 import type { SubtitleSpan } from "@ValenceClient/playback/fetchSubtitleCues";
 
 const spanOf = (over: Partial<SubtitleSpan> = {}): SubtitleSpan => ({

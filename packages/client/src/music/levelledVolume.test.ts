@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { levelledVolume } from "./levelledVolume";
+import { levelledVolume } from "@ValenceClient/music/levelledVolume";
 
 const LOUD = { trackGainDb: -6, trackPeak: 1, albumGainDb: -3, albumPeak: 1 };
 

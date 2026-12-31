@@ -3,7 +3,7 @@ import { HoverHighlight } from "@ValenceUI/HoverHighlight";
 import { TextField } from "@ValenceUI/TextField";
 import { cn } from "@ValenceUI/cn";
 import { useSlidingHighlight } from "@ValenceUI/useSlidingHighlight";
-import type { UiLibrarySidebarProps } from "./UiLibrarySidebar.types";
+import type { UiLibrarySidebarProps } from "@ValenceLanding/components/UiLibraryPage/components/UiLibrarySidebar/UiLibrarySidebar.types";
 
 /**
  * The list down the side of the UI library: a search field like the app's own, which stays at

@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { createMemoryHistory } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
-import { useHistoryWays } from "./useHistoryWays";
+import { useHistoryWays } from "@ValenceScreens/desktop/useHistoryWays";
 
 describe("useHistoryWays", () => {
   it("goes nowhere from the first page of a window", () => {

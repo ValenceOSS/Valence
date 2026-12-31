@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { AccountSchema } from "@ValenceContracts/schemas/Account";
-import { AccountStanding } from "./AccountStanding";
+import { AccountStanding } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountStanding/AccountStanding";
 
 const NOW = Date.UTC(2026, 9, 2);
 

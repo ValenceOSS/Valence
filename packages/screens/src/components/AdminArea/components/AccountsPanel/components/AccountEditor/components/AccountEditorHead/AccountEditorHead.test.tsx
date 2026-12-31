@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { Account } from "@ValenceContracts/schemas/Account";
-import { AccountEditorHead } from "./AccountEditorHead";
+import { AccountEditorHead } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountEditorHead/AccountEditorHead";
 
 const NOW = Date.UTC(2026, 9, 2);
 

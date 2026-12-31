@@ -24,9 +24,9 @@ import { yourStars } from "@ValenceServer/library/yourStars";
 import { isNotATrack } from "@ValenceServer/music/isNotATrack";
 import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";
 import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
-import { daysBefore } from "./daysBefore";
-import { hasAnyGenre } from "./hasAnyGenre";
-import { shuffledBy } from "./shuffledBy";
+import { daysBefore } from "@ValenceServer/smart/daysBefore";
+import { hasAnyGenre } from "@ValenceServer/smart/hasAnyGenre";
+import { shuffledBy } from "@ValenceServer/smart/shuffledBy";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type {
   TitleOrder,

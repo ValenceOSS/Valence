@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { templateProblemKey } from "./templateProblemKey";
+import { templateProblemKey } from "@ValenceServer/webhooks/templateProblemKey";
 
 describe("templateProblemKey", () => {
   it("names the string for each problem", () => {

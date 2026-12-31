@@ -2,7 +2,7 @@ import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
 import { describeShowStatus } from "@ValenceClient/library/describeShowStatus";
 import type { ShowStatusTone } from "@ValenceClient/library/describeShowStatus";
-import type { ShowStatusBadgeProps } from "./ShowStatusBadge.types";
+import type { ShowStatusBadgeProps } from "@ValenceScreens/components/ShowStatusBadge/ShowStatusBadge.types";
 
 const TONES: Readonly<Record<ShowStatusTone, BadgeTone>> = {
   success: "success",

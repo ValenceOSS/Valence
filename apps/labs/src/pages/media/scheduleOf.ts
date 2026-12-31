@@ -1,4 +1,4 @@
-import { CHANNELS } from "./CHANNELS";
+import { CHANNELS } from "@ValenceLabsSite/pages/media/CHANNELS";
 
 const MINUTE_MS = 60_000;
 

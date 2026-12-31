@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { arrangeSubtitleLines } from "./arrangeSubtitleLines";
-import type { SubtitleCue } from "./fetchSubtitleCues";
+import { arrangeSubtitleLines } from "@ValenceClient/playback/arrangeSubtitleLines";
+import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
 
 const aCue = (text: string, change: Partial<SubtitleCue> = {}): SubtitleCue => ({
   from: 1,

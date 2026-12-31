@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accountHandleOf } from "./accountHandleOf";
+import { accountHandleOf } from "@ValenceClient/accounts/accountHandleOf";
 
 describe("accountHandleOf", () => {
   it("names an account by its username", () => {

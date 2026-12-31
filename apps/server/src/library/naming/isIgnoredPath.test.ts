@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isIgnoredPath } from "./isIgnoredPath";
+import { isIgnoredPath } from "@ValenceServer/library/naming/isIgnoredPath";
 
 const CASES: [string, boolean][] = [
   ["/media/movie.sample.mp4", true],

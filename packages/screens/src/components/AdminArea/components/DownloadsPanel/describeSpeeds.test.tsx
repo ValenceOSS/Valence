@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { describeSpeeds } from "./describeSpeeds";
+import { describeSpeeds } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeSpeeds";
 
 const said = (down: number | null, up: number | null): string =>
   render(<>{describeSpeeds(down, up)}</>).container.textContent ?? "";

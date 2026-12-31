@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { describe, expect, it } from "vitest";
 import { DEMO_BLOCKS } from "@ValenceServer/demo/DEMO_BLOCKS";
-import { blockOnTheDemo } from "./blockOnTheDemo";
+import { blockOnTheDemo } from "@ValenceServer/demo/blockOnTheDemo";
 
 const anApp = (isDemo: boolean) => {
   const app = new Hono();

@@ -3,7 +3,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { emitPresenceEvent } from "@ValenceClient/presence/presenceEvents";
 import { thePhonesAudiobookPlayer } from "@ValenceMobile/books/thePhonesAudiobookPlayer";
-import { TheAudiobookRemote } from "./TheAudiobookRemote";
+import { TheAudiobookRemote } from "@ValenceMobile/components/TheAudiobookRemote/TheAudiobookRemote";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

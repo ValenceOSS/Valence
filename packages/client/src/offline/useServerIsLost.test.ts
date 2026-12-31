@@ -5,7 +5,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
 import type { Reachability } from "@ValenceClient/platform/Platform.types";
-import { useServerIsLost } from "./useServerIsLost";
+import { useServerIsLost } from "@ValenceClient/offline/useServerIsLost";
 
 const aFilm = (): HeldFile => ({
   downloadId: "2b2b7f7e-2f0e-4a5e-9c2f-2b9b1e1f0a11",

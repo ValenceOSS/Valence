@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seasonsChosen } from "./seasonsChosen";
+import { seasonsChosen } from "@ValenceRequests/mediaRequests/seasonsChosen";
 
 const EPISODES = [{ season: 2 }, { season: 0 }, { season: 1 }, { season: 2 }];
 

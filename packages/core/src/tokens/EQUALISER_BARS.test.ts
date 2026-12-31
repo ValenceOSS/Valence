@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EQUALISER_BARS } from "./EQUALISER_BARS";
+import { EQUALISER_BARS } from "@ValenceCore/tokens/EQUALISER_BARS";
 
 describe("EQUALISER_BARS", () => {
   it("moves each bar within its own height, and back to where it began so the loop is seamless", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bitrateOf } from "./bitrateOf";
+import { bitrateOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/bitrateOf";
 
 describe("bitrateOf", () => {
   it("says a fast stream in megabits, to a tenth", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameOfSource } from "./nameOfSource";
+import { nameOfSource } from "@ValenceServer/sources/nameOfSource";
 
 describe("nameOfSource", () => {
   it("names a site Valence knows", () => {

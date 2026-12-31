@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { monotoneLine } from "./monotoneLine";
+import { monotoneLine } from "@ValenceLabs/graphs/components/Chart/monotoneLine";
 
 describe("monotoneLine", () => {
   it("starts a new stroke after a gap", () => {

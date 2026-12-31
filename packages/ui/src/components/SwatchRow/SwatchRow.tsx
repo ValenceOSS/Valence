@@ -1,6 +1,6 @@
 import { cn } from "@ValenceUI/cn";
 import { Button } from "@ValenceUI/Button";
-import type { SwatchRowProps } from "./SwatchRow.types";
+import type { SwatchRowProps } from "@ValenceUI/SwatchRow.types";
 
 /**
  * A choice of colour drawn as the colours themselves, one dot each, with the chosen one ringed. A

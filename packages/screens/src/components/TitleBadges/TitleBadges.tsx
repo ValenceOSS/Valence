@@ -3,7 +3,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { TitleRating } from "@ValenceScreens/components/TitleRating/TitleRating";
 import { qualityBadges } from "@ValenceClient/library/qualityBadges";
 import { sayContains } from "@ValenceClient/library/sayContains";
-import type { TitleBadgesProps } from "./TitleBadges.types";
+import type { TitleBadgesProps } from "@ValenceScreens/components/TitleBadges/TitleBadges.types";
 
 /**
  * What a title is certified as and how it looks and sounds, in one row beneath its facts — its

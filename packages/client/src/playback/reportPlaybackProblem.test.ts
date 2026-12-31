@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { reportPlaybackProblem } from "./reportPlaybackProblem";
+import { reportPlaybackProblem } from "@ValenceClient/playback/reportPlaybackProblem";
 
 const report = {
   problem: "damaged" as const,

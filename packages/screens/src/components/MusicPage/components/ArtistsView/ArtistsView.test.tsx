@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { ArtistsView } from "./ArtistsView";
+import { ArtistsView } from "@ValenceScreens/components/MusicPage/components/ArtistsView/ArtistsView";
 
 const ARTIST = {
   id: "00000000-0000-4000-8000-00000000a7a7",

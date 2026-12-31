@@ -1,7 +1,7 @@
 import { Bookmark as BookmarkIcon, X as XIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
-import type { ReaderBookmarksProps } from "./ReaderBookmarks.types";
+import type { ReaderBookmarksProps } from "@ValenceScreens/components/ReaderBookmarks/ReaderBookmarks.types";
 import { t } from "@ValenceI18n/t";
 
 /**

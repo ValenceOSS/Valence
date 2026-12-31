@@ -13,7 +13,7 @@ import { Glass } from "@ValenceTv/components/Glass/Glass";
 import { MusicCover } from "@ValenceTv/components/MusicCover/MusicCover";
 import { PlayingBars } from "@ValenceTv/components/PlayingBars/PlayingBars";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { NowPlayingChipProps } from "./NowPlayingChip.types";
+import type { NowPlayingChipProps } from "@ValenceTv/components/NowPlayingChip/NowPlayingChip.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

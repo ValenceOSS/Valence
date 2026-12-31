@@ -17,7 +17,7 @@ import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
 import { useChoosingAPin } from "@ValenceClient/profiles/useChoosingAPin";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import type { SwitchProfileDialogProps } from "./SwitchProfileDialog.types";
+import type { SwitchProfileDialogProps } from "@ValenceScreens/components/SwitchProfileDialog/SwitchProfileDialog.types";
 import { t } from "@ValenceI18n/t";
 
 type Asking = { kind: "pin" } | { kind: "newPin" | "password"; why: string | null };

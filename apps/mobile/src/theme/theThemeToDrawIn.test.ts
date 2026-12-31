@@ -1,4 +1,4 @@
-import { theThemeToDrawIn } from "./theThemeToDrawIn";
+import { theThemeToDrawIn } from "@ValenceMobile/theme/theThemeToDrawIn";
 
 describe("theThemeToDrawIn", () => {
   it("gives somebody the theme they asked for, whatever the phone is in", () => {

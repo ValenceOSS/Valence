@@ -1,6 +1,6 @@
 import { Field as BaseField } from "@base-ui/react/field";
 import type { SchemaOutcome } from "@ValenceLabs/core/components/Form/StandardSchema";
-import type { FieldProps, ValidityKey } from "./Field.types";
+import type { FieldProps, ValidityKey } from "@ValenceLabs/core/components/Field/Field.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { fieldLabelStyles } from "@ValenceLabs/core/components/Field/fieldLabelStyles";
 import { fieldNoteStyles } from "@ValenceLabs/core/components/Field/fieldNoteStyles";

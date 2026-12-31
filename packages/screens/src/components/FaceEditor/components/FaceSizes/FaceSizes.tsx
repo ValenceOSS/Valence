@@ -1,6 +1,6 @@
 import { Section } from "@ValenceLabs/core/components/Section/Section";
 import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
-import type { FaceSizesProps } from "./FaceSizes.types";
+import type { FaceSizesProps } from "@ValenceScreens/components/FaceEditor/components/FaceSizes/FaceSizes.types";
 import { t } from "@ValenceI18n/t";
 
 /**

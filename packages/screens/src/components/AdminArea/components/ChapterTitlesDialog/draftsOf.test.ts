@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { draftsOf } from "./draftsOf";
+import { draftsOf } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/draftsOf";
 
 describe("draftsOf", () => {
   it("lays each chapter out with its time as a clock, the first at the start", () => {

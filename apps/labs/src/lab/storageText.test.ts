@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { storageText } from "./storageText";
+import { storageText } from "@ValenceLabsSite/lab/storageText";
 
 describe("storageText", () => {
   it("says gigabytes below a thousand and terabytes from there", () => {

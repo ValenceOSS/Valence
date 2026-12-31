@@ -1,7 +1,7 @@
 import { ARing } from "@ValenceMobile/components/ASpinner/components/ARing/ARing";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
-import type { ASpinnerProps } from "./ASpinner.types";
+import type { ASpinnerProps } from "@ValenceMobile/components/ASpinner/ASpinner.types";
 
 const SIZE = 24;
 

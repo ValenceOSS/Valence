@@ -1,7 +1,7 @@
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { partsOfDownload } from "@ValenceTv/requests/partsOfDownload";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { DownloadPanelProps } from "./DownloadPanel.types";
+import type { DownloadPanelProps } from "@ValenceTv/components/DownloadPanel/DownloadPanel.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

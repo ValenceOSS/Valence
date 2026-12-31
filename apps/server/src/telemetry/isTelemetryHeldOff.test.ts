@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isTelemetryHeldOff } from "./isTelemetryHeldOff";
+import { isTelemetryHeldOff } from "@ValenceServer/telemetry/isTelemetryHeldOff";
 
 describe("isTelemetryHeldOff", () => {
   it("leaves sending to the settings when neither variable is set", () => {

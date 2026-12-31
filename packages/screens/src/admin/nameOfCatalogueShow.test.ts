@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameOfCatalogueShow } from "./nameOfCatalogueShow";
+import { nameOfCatalogueShow } from "@ValenceScreens/admin/nameOfCatalogueShow";
 
 describe("nameOfCatalogueShow", () => {
   it("names a show with the year it began, which tells a revival from the show it carries on", () => {

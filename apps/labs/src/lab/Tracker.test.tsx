@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Tracker } from "./Tracker";
+import { Tracker } from "@ValenceLabsSite/lab/Tracker";
 
 const items = [
   { group: "Inputs", name: "Button", slug: "button", replaces: "Button", status: "complete" },

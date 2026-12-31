@@ -8,7 +8,7 @@ import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { PinField } from "@ValenceLabs/core/components/PinField/PinField";
-import type { ProfilePinDialogProps } from "./ProfilePinDialog.types";
+import type { ProfilePinDialogProps } from "@ValenceScreens/components/ProfilePinDialog/ProfilePinDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

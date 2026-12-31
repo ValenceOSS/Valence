@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { LogLevel } from "@ValenceContracts/schemas/Log";
-import type { Logger } from "./Logger";
+import type { Logger } from "@ValenceServer/logging/Logger";
 
 const TRANSCODER_LEVELS = ["trace", "debug", "info", "warn", "error"] as const;
 

@@ -1,7 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { useTurnKeys } from "./useTurnKeys";
+import { useTurnKeys } from "@ValenceScreens/reading/useTurnKeys";
 
 /**
  * Listens for turning keys the way a reader does.

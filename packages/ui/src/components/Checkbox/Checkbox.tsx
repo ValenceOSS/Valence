@@ -3,7 +3,7 @@ import { Check as CheckIcon, Minus as MinusIcon } from "@keyline-icons/react";
 import { useId } from "react";
 import * as RadixCheckbox from "@radix-ui/react-checkbox";
 import { cn } from "@ValenceUI/cn";
-import type { CheckboxProps } from "./Checkbox.types";
+import type { CheckboxProps } from "@ValenceUI/Checkbox.types";
 
 /**
  * A labelled checkbox, for a choice that is part of a form rather than one that takes effect at

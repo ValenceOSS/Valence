@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ALitCircleProps } from "./ALitCircle.types";
+import type { ALitCircleProps } from "@ValenceMobile/components/ALitCircle/ALitCircle.types";
 
 const ROOM = 18;
 

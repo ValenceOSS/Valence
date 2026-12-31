@@ -12,7 +12,10 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { AccountGlow } from "@ValenceScreens/components/AccountWindow/components/AccountGlow/AccountGlow";
 import { AccountPageHead } from "@ValenceScreens/components/AccountWindow/components/AccountPageHead/AccountPageHead";
 import { t } from "@ValenceI18n/t";
-import type { AccountWindowAction, AccountWindowProps } from "./AccountWindow.types";
+import type {
+  AccountWindowAction,
+  AccountWindowProps,
+} from "@ValenceScreens/components/AccountWindow/AccountWindow.types";
 
 const ROOM_FOR_TWO = "(min-width: 48rem)";
 

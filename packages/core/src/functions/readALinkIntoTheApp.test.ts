@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readALinkIntoTheApp } from "./readALinkIntoTheApp";
+import { readALinkIntoTheApp } from "@ValenceCore/functions/readALinkIntoTheApp";
 
 describe("readALinkIntoTheApp", () => {
   it("leaves any other link alone, such as a sign-in coming back from the browser", () => {

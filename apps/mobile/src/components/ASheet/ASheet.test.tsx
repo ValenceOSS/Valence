@@ -1,8 +1,8 @@
 import { Text } from "react-native";
 import { useContext } from "react";
 import { fireEvent, render } from "@testing-library/react-native";
-import { SHEET_HOLD } from "./SHEET_HOLD";
-import { ASheet } from "./ASheet";
+import { SHEET_HOLD } from "@ValenceMobile/components/ASheet/SHEET_HOLD";
+import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
 
 describe("ASheet", () => {
   it("stops scrolling while something in it holds it, and scrolls again once let go", async () => {

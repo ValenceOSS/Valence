@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { releaseFactsAddress } from "./releaseFactsAddress";
+import { releaseFactsAddress } from "@ValenceServer/requests/musicBrainz/releaseFactsAddress";
 
 describe("releaseFactsAddress", () => {
   it("lists a release group’s official releases with labels and formats but not songs", () => {

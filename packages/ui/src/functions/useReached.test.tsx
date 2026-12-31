@@ -2,7 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import { useRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type * as Motion from "motion/react";
-import { useReached } from "./useReached";
+import { useReached } from "@ValenceUI/useReached";
 
 const inView = vi.hoisted(() => ({ isInView: false }));
 

@@ -4,8 +4,8 @@ import type { BrokerScope } from "@ValenceServer/plugins/broker/BrokerScope";
 import { createMemoryPluginStore } from "@ValenceServer/plugins/store/createMemoryPluginStore";
 import type { InstalledRecord } from "@ValenceServer/plugins/store/PluginStore";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import { createPluginRoutes } from "./createPluginRoutes";
-import type { RouteAsk } from "./createPluginRoutes";
+import { createPluginRoutes } from "@ValenceServer/plugins/routes/createPluginRoutes";
+import type { RouteAsk } from "@ValenceServer/plugins/routes/createPluginRoutes";
 
 const MANIFEST = PluginManifestSchema.parse({
   manifestVersion: 2,

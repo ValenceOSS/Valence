@@ -15,7 +15,7 @@ import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
-import type { VideoRemoteProps } from "./VideoRemote.types";
+import type { VideoRemoteProps } from "@ValenceScreens/components/VideoRemote/VideoRemote.types";
 import { t } from "@ValenceI18n/t";
 
 const A_STEP = 10;

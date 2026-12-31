@@ -7,11 +7,11 @@ import {
   FederationActivityListSchema,
   SharedLibrariesSchema,
 } from "@ValenceContracts/schemas/LinkSharing";
-import { FEDERATION_PATH } from "./FEDERATION_PATH";
+import { FEDERATION_PATH } from "@ValenceServer/linking/FEDERATION_PATH";
 import type { FederationActivity, SharedLibrary } from "@ValenceContracts/schemas/LinkSharing";
-import { CataloguePageSchema } from "./catalogue/CataloguePageSchema";
-import type { ServerPicture } from "./createServerPictures";
-import type { CataloguePage } from "./catalogue/CataloguePageSchema";
+import { CataloguePageSchema } from "@ValenceServer/linking/catalogue/CataloguePageSchema";
+import type { ServerPicture } from "@ValenceServer/linking/createServerPictures";
+import type { CataloguePage } from "@ValenceServer/linking/catalogue/CataloguePageSchema";
 import type {
   PairAnswer,
   PairRequest,

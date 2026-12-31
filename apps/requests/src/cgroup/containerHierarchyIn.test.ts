@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aFolderOf } from "@ValenceRequests/testing/aFolderOf";
-import { containerHierarchyIn } from "./containerHierarchyIn";
+import { containerHierarchyIn } from "@ValenceRequests/cgroup/containerHierarchyIn";
 
 describe("containerHierarchyIn", () => {
   it("takes version two wherever the container’s memory is counted", async () => {

@@ -6,7 +6,7 @@ import {
   leaveCover,
   readCoverFlight,
   takeOffCover,
-} from "./coverFlight";
+} from "@ValenceScreens/music/coverFlight";
 
 const placed = (x: number, y: number, size: number): HTMLElement => {
   const element = document.createElement("span");

@@ -4,7 +4,10 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it, vi } from "vitest";
 import { profileColourOf } from "@ValenceCore/functions/profileColourOf";
-import { FACES_COLOURED_AT_ONCE, colourFromThePicture } from "./colourFromThePicture";
+import {
+  FACES_COLOURED_AT_ONCE,
+  colourFromThePicture,
+} from "@ValenceServer/pictures/colourFromThePicture";
 
 const PHOTO = { kind: "photo", isVideo: false, frame: null, hasFramedPicture: true } as const;
 

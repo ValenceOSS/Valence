@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LibrarySchema } from "@ValenceContracts/schemas/Library";
-import { jellyfinViewOf } from "./jellyfinViewOf";
+import { jellyfinViewOf } from "@ValenceServer/jellyfin/jellyfinViewOf";
 
 const library = (kind: "movies" | "anime") =>
   LibrarySchema.parse({

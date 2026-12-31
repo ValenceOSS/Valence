@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
-import type { APlayerActionProps } from "./APlayerAction.types";
+import type { APlayerActionProps } from "@ValenceMobile/components/Watching/components/APlayerAction/APlayerAction.types";
 
 const styles = StyleSheet.create({
   row: {

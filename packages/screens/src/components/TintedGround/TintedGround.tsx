@@ -1,4 +1,4 @@
-import type { TintedGroundProps } from "./TintedGround.types";
+import type { TintedGroundProps } from "@ValenceScreens/components/TintedGround/TintedGround.types";
 
 /**
  * The ground of a title's dialog, tinted with the colour of its artwork as the phone tints a title's

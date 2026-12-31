@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { WellProps } from "./Well.types";
+import type { WellProps } from "@ValenceUI/Well.types";
 
 /**
  * A rounded container set into whatever it sits on, for a chart, a list or a table that should read

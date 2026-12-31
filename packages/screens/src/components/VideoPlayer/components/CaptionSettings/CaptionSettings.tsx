@@ -14,9 +14,9 @@ import { CAPTION_SIZES } from "@ValenceClient/playback/CAPTION_SIZES";
 import { nameCaptionFont } from "@ValenceClient/playback/nameCaptionFont";
 import { nameCaptionWeight } from "@ValenceClient/playback/nameCaptionWeight";
 import { CAPTION_COLOURS } from "@ValenceCore/tokens/CAPTION_COLOURS";
-import { CaptionField } from "./components/CaptionField/CaptionField";
+import { CaptionField } from "@ValenceScreens/components/VideoPlayer/components/CaptionSettings/components/CaptionField/CaptionField";
 import { toCueDeclarations } from "@ValenceScreens/playback/captionStyle";
-import type { CaptionSettingsProps } from "./CaptionSettings.types";
+import type { CaptionSettingsProps } from "@ValenceScreens/components/VideoPlayer/components/CaptionSettings/CaptionSettings.types";
 import { t } from "@ValenceI18n/t";
 
 const FONTS = CAPTION_FONTS.map((font) => ({ id: font, label: nameCaptionFont(font) }));

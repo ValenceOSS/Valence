@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sharpestStepOf } from "./sharpestStepOf";
+import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
 
 describe("sharpestStepOf", () => {
   it("counts a widescreen film as wide as 4K as 4K", () => {

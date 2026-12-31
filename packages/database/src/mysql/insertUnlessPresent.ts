@@ -1,8 +1,8 @@
 import { getTableColumns, sql } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import type { IndexColumn, MySqlInsertValue, MySqlTable } from "drizzle-orm/mysql-core";
-import type { AnyDatabase } from "./AnyDatabase";
-import { upsert } from "./upsert";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
+import { upsert } from "@ValenceDatabase/mysql/upsert";
 
 /**
  * Writes a row unless one already holds its unique key, leaving that one as it was by setting a

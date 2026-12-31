@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeReadingTime } from "./describeReadingTime";
+import { describeReadingTime } from "@ValenceClient/admin/describeReadingTime";
 
 const AT = Date.UTC(2026, 9, 3, 14, 5, 9);
 

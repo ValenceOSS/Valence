@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { federationReachOf } from "./federationReachOf";
+import { federationReachOf } from "@ValenceServer/linking/federationReachOf";
 
 const A_TITLE = "00000000-0000-4000-8000-000000000001";
 

@@ -8,11 +8,11 @@ import { ResolveAnswerSchema } from "@ValenceSDK/sources/ResolveAnswerSchema";
 import { StatusAnswerSchema } from "@ValenceSDK/downloadClients/StatusAnswerSchema";
 import { StreamsAnswerSchema } from "@ValenceSDK/sources/StreamsAnswerSchema";
 import type { HandlerContext } from "@ValenceSDK/host/PluginDefinition";
-import { aValenceHost } from "./aValenceHost";
-import { EXAMPLE_FILES_MANIFEST } from "./EXAMPLE_FILES_MANIFEST";
-import { exampleFilesPlugin } from "./exampleFilesPlugin";
-import { startExampleFileService } from "./startExampleFileService";
-import type { ExampleFileService } from "./startExampleFileService";
+import { aValenceHost } from "@ValenceSDK/testing/aValenceHost";
+import { EXAMPLE_FILES_MANIFEST } from "@ValenceSDK/testing/EXAMPLE_FILES_MANIFEST";
+import { exampleFilesPlugin } from "@ValenceSDK/testing/exampleFilesPlugin";
+import { startExampleFileService } from "@ValenceSDK/testing/startExampleFileService";
+import type { ExampleFileService } from "@ValenceSDK/testing/startExampleFileService";
 
 const READY = "a".repeat(40);
 

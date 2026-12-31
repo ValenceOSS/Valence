@@ -1,7 +1,7 @@
 import { lstat, readdir, readFile, realpath, stat } from "node:fs/promises";
 import { dirname, extname, join } from "node:path";
 import { isUnderAny } from "@ValenceServer/library/isUnderAny";
-import type { BookPageBytes } from "./BookFile";
+import type { BookPageBytes } from "@ValenceServer/books/BookFile";
 
 const FOLDER_ART = /^(cover|folder|front|poster)\.(jpe?g|png|webp)$/i;
 

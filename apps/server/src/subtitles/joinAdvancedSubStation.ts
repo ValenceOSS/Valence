@@ -1,5 +1,5 @@
 import { readAssTimestamp } from "@ValenceCore/functions/readAssTimestamp";
-import type { TimedPart } from "./joinWebVtt";
+import type { TimedPart } from "@ValenceServer/subtitles/joinWebVtt";
 
 const A_SECTION = /^\[(?<name>.+)\]\s*$/;
 

@@ -7,14 +7,14 @@ import { usePortalContainer } from "@ValenceUI/usePortalContainer";
 import { useRoomBeside } from "@ValenceUI/useRoomBeside";
 import { coverPage } from "@ValenceUI/pageCover";
 import { isOverDialogs } from "@ValenceUI/isOverDialogs";
-import { companionContext } from "./companionContext";
-import type { CompanionSlot } from "./companionContext";
-import { DialogFootBlur } from "./components/DialogFootBlur/DialogFootBlur";
-import { useHeldWhileClosing } from "./useHeldWhileClosing";
-import { useSheetDrag } from "./useSheetDrag";
+import { companionContext } from "@ValenceUI/Dialog.companionContext";
+import type { CompanionSlot } from "@ValenceUI/Dialog.companionContext";
+import { DialogFootBlur } from "@ValenceUI/DialogFootBlur";
+import { useHeldWhileClosing } from "@ValenceUI/Dialog.useHeldWhileClosing";
+import { useSheetDrag } from "@ValenceUI/useSheetDrag";
 import { Button } from "@ValenceUI/Button";
 import { t } from "@ValenceI18n/t";
-import type { DialogProps, DialogSize } from "./Dialog.types";
+import type { DialogProps, DialogSize } from "@ValenceUI/Dialog.types";
 
 const OVERLAY_MOTION = [
   "data-[state=open]:animate-in data-[state=open]:fade-in-0",

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { ChangePlaylistFolderSchema, CreatePlaylistFolderSchema } from "./PlaylistFolder";
+import {
+  ChangePlaylistFolderSchema,
+  CreatePlaylistFolderSchema,
+} from "@ValenceContracts/schemas/PlaylistFolder";
 
 describe("PlaylistFolder", () => {
   it("makes a folder at the top where no parent is named, trimming its name", () => {

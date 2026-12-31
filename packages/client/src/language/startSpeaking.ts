@@ -1,6 +1,6 @@
 import type { Language } from "@ValenceI18n/LANGUAGES";
 import { switchLanguage } from "@ValenceI18n/switchLanguage";
-import { languageToSpeak } from "./languageToSpeak";
+import { languageToSpeak } from "@ValenceClient/language/languageToSpeak";
 
 /**
  * Gets this device speaking its language before anything is drawn: picks the language, fetches its

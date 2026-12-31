@@ -1,4 +1,4 @@
-import type { Size, Zoom } from "./PhotoViewer.types";
+import type { Size, Zoom } from "@ValenceLabs/core/components/PhotoViewer/PhotoViewer.types";
 
 /** Keeps a zoomed photo from being dragged further than its own edges, and centred along any side it doesn't fill. */
 const clampPan = ({ scale, x, y }: Zoom, picture: Size, stage: Size): Zoom => {

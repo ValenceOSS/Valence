@@ -26,11 +26,11 @@ import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
 import { useSavedSetting } from "@ValenceScreens/admin/useSavedSetting";
 import { ColourChoice } from "@ValenceScreens/components/ColourChoice/ColourChoice";
 import { readOrigin } from "@ValenceCore/network/readOrigin";
-import { TrustedOriginsDialog } from "./components/TrustedOriginsDialog/TrustedOriginsDialog";
+import { TrustedOriginsDialog } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/SignInCard/components/TrustedOriginsDialog/TrustedOriginsDialog";
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
 import { t } from "@ValenceI18n/t";
 import type { AllowedApps } from "@ValenceContracts/schemas/AllowedApps";
-import type { SignInCardProps } from "./SignInCard.types";
+import type { SignInCardProps } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/SignInCard/SignInCard.types";
 
 const SPLASHSCREEN_TYPES = "image/jpeg,image/png,image/webp,image/avif,image/gif";
 

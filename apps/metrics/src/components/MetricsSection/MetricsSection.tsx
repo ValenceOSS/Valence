@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { MetricsSectionProps } from "./MetricsSection.types";
+import type { MetricsSectionProps } from "@ValenceMetrics/components/MetricsSection/MetricsSection.types";
 
 /**
  * A full-width band of a statistics page, set like a section of getvalence.app's home page: the

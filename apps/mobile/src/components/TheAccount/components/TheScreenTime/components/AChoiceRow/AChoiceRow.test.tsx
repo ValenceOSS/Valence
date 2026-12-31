@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react-native";
 import { Platform } from "react-native";
 import { t } from "@ValenceI18n/t";
-import { AChoiceRow } from "./AChoiceRow";
+import { AChoiceRow } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AChoiceRow/AChoiceRow";
 
 const TITLE = t("screens.householdProfiles.whatCounts");
 

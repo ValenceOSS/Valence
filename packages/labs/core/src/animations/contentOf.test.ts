@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contentOf } from "./contentOf";
+import { contentOf } from "@ValenceLabs/core/animations/contentOf";
 
 describe("contentOf", () => {
   it("leaves out the highlight pill", () => {

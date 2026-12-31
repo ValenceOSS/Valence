@@ -1,7 +1,7 @@
 import { withFrameQuery } from "@ValenceContracts/functions/withFrameQuery";
 import { readFromServer } from "@ValenceClient/query/readFromServer";
-import { readRefusal } from "./readRefusal";
-import type { Refusal } from "./readRefusal";
+import { readRefusal } from "@ValenceClient/admin/readRefusal";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
 import { AccountListSchema, AccountSchema } from "@ValenceContracts/schemas/Account";
 import type { Account } from "@ValenceContracts/schemas/Account";
 import type { Avatar, PhotoFrame, ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { playableQuality, typeOfCodec } from "./playableQuality";
+import { playableQuality, typeOfCodec } from "@ValenceClient/music/playableQuality";
 
 const playsEverything = () => true;
 

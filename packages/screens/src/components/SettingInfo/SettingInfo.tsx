@@ -1,5 +1,5 @@
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
-import type { SettingInfoProps } from "./SettingInfo.types";
+import type { SettingInfoProps } from "@ValenceScreens/components/SettingInfo/SettingInfo.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sourceOfMix } from "./sourceOfMix";
+import { sourceOfMix } from "@ValenceScreens/music/sourceOfMix";
 
 describe("sourceOfMix", () => {
   it("plays a station or a radio mix as radio, and any other mix as its songs, each marked as a mix", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAppleMusicLookup } from "./isAppleMusicLookup";
+import { isAppleMusicLookup } from "@ValenceServer/music/web/isAppleMusicLookup";
 
 describe("isAppleMusicLookup", () => {
   it("knows Apple finding an artist and listing their records and songs", () => {

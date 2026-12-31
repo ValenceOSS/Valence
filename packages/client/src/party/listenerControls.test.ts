@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { listenerControls } from "./listenerControls";
+import { listenerControls } from "@ValenceClient/party/listenerControls";
 import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
-import type { ListeningParty } from "./listeningParty";
+import type { ListeningParty } from "@ValenceClient/party/listeningParty";
 
 const player = () => ({ pause: vi.fn(), resume: vi.fn(), seek: vi.fn() });
 

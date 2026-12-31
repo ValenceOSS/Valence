@@ -1,5 +1,5 @@
-import { lerp } from "./lerp";
-import { cornerOf } from "./cornerOf";
+import { lerp } from "@ValenceLabs/core/animations/lerp";
+import { cornerOf } from "@ValenceLabs/core/animations/cornerOf";
 
 /** The frames a popup grows by when it opens over its own trigger rather than beside it. */
 const overFrames = (el: HTMLElement, m: DOMRect, r: DOMRect, rad: number): Keyframe[] => {

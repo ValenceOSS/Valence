@@ -15,7 +15,7 @@ import {
   toggleShuffle,
   upcomingIn,
   weavePicks,
-} from "./playQueue";
+} from "@ValenceClient/music/playQueue";
 import type { MusicTrack } from "@ValenceContracts/schemas/Music";
 
 const track = (n: number): MusicTrack => ({

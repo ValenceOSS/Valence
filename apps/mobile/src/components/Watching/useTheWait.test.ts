@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react-native";
-import { useTheWait } from "./useTheWait";
+import { useTheWait } from "@ValenceMobile/components/Watching/useTheWait";
 
 describe("useTheWait", () => {
   it("shows the ring while waiting, and does not finish it yet", async () => {

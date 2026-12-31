@@ -1,4 +1,4 @@
-import type { CommandPaletteItem } from "./CommandPalette.types";
+import type { CommandPaletteItem } from "@ValenceLabs/core/components/CommandPalette/CommandPalette.types";
 
 /** Whether an item's name or detail holds every word typed, in any order and either case. */
 const matches = (item: CommandPaletteItem, query: string) => {

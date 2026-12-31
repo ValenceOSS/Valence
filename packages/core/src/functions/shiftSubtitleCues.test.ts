@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shiftSubtitleCues } from "./shiftSubtitleCues";
+import { shiftSubtitleCues } from "@ValenceCore/functions/shiftSubtitleCues";
 
 const CUES = [
   { from: 1, to: 3, text: "first" },

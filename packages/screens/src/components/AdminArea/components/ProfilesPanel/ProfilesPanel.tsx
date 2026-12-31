@@ -29,9 +29,9 @@ import { removeProfile, reorderProfiles } from "@ValenceClient/requests/fetchPro
 import { TableSection } from "@ValenceScreens/components/AdminArea/components/TableSection/TableSection";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { ProfileEditor } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/ProfileEditor";
-import { describeAskers } from "./describeAskers";
-import { describeProfile } from "./describeProfile";
-import { moveProfile } from "./moveProfile";
+import { describeAskers } from "@ValenceScreens/components/AdminArea/components/ProfilesPanel/describeAskers";
+import { describeProfile } from "@ValenceScreens/components/AdminArea/components/ProfilesPanel/describeProfile";
+import { moveProfile } from "@ValenceScreens/components/AdminArea/components/ProfilesPanel/moveProfile";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { ProfileKind, QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { signOut } from "@ValenceClient/session/auth";
 import { AddressScope } from "@ValenceScreens/testing/AddressScope";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
-import { useSignOut } from "./useSignOut";
+import { useSignOut } from "@ValenceScreens/session/useSignOut";
 import type { ReactNode } from "react";
 import type * as Auth from "@ValenceClient/session/auth";
 

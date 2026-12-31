@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readJson } from "./readJson";
+import { readJson } from "@ValenceCore/functions/readJson";
 
 describe("readJson", () => {
   it("reads what JSON says", () => {

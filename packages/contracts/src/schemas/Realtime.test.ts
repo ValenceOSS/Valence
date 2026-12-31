@@ -7,8 +7,8 @@ import {
   mayHearTopic,
   permissionForTopic,
   splitByEntitlement,
-} from "./Realtime";
-import type { Permission } from "./Permission";
+} from "@ValenceContracts/schemas/Realtime";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
 
 const held = (...permissions: Permission[]): ReadonlySet<Permission> => new Set(permissions);
 

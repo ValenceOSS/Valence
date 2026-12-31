@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { LiveTvPage } from "./LiveTvPage";
+import { LiveTvPage } from "@ValenceScreens/components/LiveTvPage/LiveTvPage";
 
 vi.mock("@ValenceClient/profiles/useIsWatchingKids", () => ({
   useIsWatchingKids: () => true,

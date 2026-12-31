@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BookContentsSchema } from "./Book";
+import { BookContentsSchema } from "@ValenceContracts/schemas/Book";
 
 const TYPESET_KINDS = [
   "title",

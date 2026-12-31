@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { measureArtwork } from "./measureArtwork";
+import { measureArtwork } from "@ValenceServer/images/measureArtwork";
 
 const withArtwork = async (files: Record<string, number>): Promise<string> => {
   const directory = await mkdtemp(join(tmpdir(), "valence-artwork-"));

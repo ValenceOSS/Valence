@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accountPageDetail } from "./accountPageDetail";
+import { accountPageDetail } from "@ValenceClient/accounts/accountPageDetail";
 
 describe("accountPageDetail", () => {
   it("knows the pages the phone and the web name differently", () => {

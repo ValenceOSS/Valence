@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ariaShortcut } from "./ariaShortcut";
+import { ariaShortcut } from "@ValenceLabs/core/components/DropdownItem/ariaShortcut";
 
 afterEach(() => {
   vi.unstubAllGlobals();

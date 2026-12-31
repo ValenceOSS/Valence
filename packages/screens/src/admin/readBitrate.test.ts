@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readBitrate } from "./readBitrate";
+import { readBitrate } from "@ValenceScreens/admin/readBitrate";
 
 describe("readBitrate", () => {
   it("reads nothing typed as no ceiling", () => {

@@ -1,5 +1,5 @@
 import { requestPermissionsAsync } from "expo-notifications";
-import { askToNotifyThisPhone } from "./askToNotifyThisPhone";
+import { askToNotifyThisPhone } from "@ValenceMobile/push/askToNotifyThisPhone";
 import { NOTIFICATIONS_ALLOWED } from "@ValenceMobile/testing/NOTIFICATIONS_ALLOWED";
 
 describe("askToNotifyThisPhone", () => {

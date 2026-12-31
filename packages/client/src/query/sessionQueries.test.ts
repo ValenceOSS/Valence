@@ -1,6 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { sessionQueries } from "./sessionQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 
 const fetchSession = vi.hoisted(() => vi.fn());
 const readVersion = vi.hoisted(() => vi.fn());

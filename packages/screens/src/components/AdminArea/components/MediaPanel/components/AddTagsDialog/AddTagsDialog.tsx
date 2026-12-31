@@ -9,7 +9,7 @@ import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFo
 import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { TagsField } from "@ValenceScreens/components/TagsField/TagsField";
-import type { AddTagsDialogProps } from "./AddTagsDialog.types";
+import type { AddTagsDialogProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/AddTagsDialog/AddTagsDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

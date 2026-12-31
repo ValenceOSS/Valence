@@ -1,4 +1,4 @@
-import type { WallLens } from "./PosterWall.types";
+import type { WallLens } from "@ValenceScreens/components/PosterWall/PosterWall.types";
 
 /**
  * How strongly the wall is drawn smaller towards its edges on a screen of a given size: how large

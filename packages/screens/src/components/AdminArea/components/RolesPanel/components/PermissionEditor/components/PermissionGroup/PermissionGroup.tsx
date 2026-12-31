@@ -1,4 +1,4 @@
-import type { PermissionGroupProps } from "./PermissionGroup.types";
+import type { PermissionGroupProps } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/PermissionEditor/components/PermissionGroup/PermissionGroup.types";
 import { t } from "@ValenceI18n/t";
 
 /**

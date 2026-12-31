@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readDefinition } from "./readDefinition";
+import { readDefinition } from "@ValenceRequests/cardigann/readDefinition";
 
 const YAML = `---
 id: example

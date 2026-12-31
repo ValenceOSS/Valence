@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { answersUnder } from "./answersUnder";
+import { answersUnder } from "@ValenceServer/sources/answersUnder";
 
 describe("answersUnder", () => {
   it("keeps answers of one kind apart from another kind given the same key", async () => {

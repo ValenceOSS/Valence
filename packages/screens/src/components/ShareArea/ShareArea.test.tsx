@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ShareArea } from "./ShareArea";
+import { ShareArea } from "@ValenceScreens/components/ShareArea/ShareArea";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { ShareOutcome } from "@ValenceClient/sharing/fetchShares";
 import type { Book } from "@ValenceContracts/schemas/Book";

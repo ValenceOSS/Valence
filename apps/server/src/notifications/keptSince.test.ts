@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keptSince } from "./keptSince";
+import { keptSince } from "@ValenceServer/notifications/keptSince";
 
 describe("keptSince", () => {
   it("keeps notifications for ninety days", () => {

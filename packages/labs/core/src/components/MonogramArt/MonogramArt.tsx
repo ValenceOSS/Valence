@@ -1,6 +1,6 @@
 import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
 import { monogramOf } from "@ValenceLabs/core/components/MonogramArt/monogramOf";
-import type { MonogramArtProps } from "./MonogramArt.types";
+import type { MonogramArtProps } from "@ValenceLabs/core/components/MonogramArt/MonogramArt.types";
 
 /**
  * What stands in for a picture nothing was found for: a field of dots fading from one corner, the

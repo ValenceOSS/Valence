@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { NO_EMAIL } from "./NO_EMAIL";
-import { emailPasswordReset } from "./emailPasswordReset";
-import type { EmailService } from "./EmailService";
+import { NO_EMAIL } from "@ValenceServer/email/NO_EMAIL";
+import { emailPasswordReset } from "@ValenceServer/email/emailPasswordReset";
+import type { EmailService } from "@ValenceServer/email/EmailService";
 
 describe("emailPasswordReset", () => {
   it("sends the link once per link, saying it lasts an hour", async () => {

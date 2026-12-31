@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { MostWatchedList } from "./MostWatchedList";
+import { MostWatchedList } from "@ValenceScreens/components/AdminArea/components/MostWatchedList/MostWatchedList";
 
 describe("MostWatchedList", () => {
   it("says when nothing was watched", () => {

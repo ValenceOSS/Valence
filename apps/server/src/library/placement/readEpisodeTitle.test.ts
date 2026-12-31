@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readEpisodeTitle } from "./readEpisodeTitle";
+import { readEpisodeTitle } from "@ValenceServer/library/placement/readEpisodeTitle";
 
 describe("readEpisodeTitle", () => {
   it("reads the title after the episode number, without the release noise", () => {

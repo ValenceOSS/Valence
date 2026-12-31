@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { CacheBreakdown } from "./CacheBreakdown";
+import { CacheBreakdown } from "@ValenceScreens/components/AdminArea/components/CacheBreakdown/CacheBreakdown";
 
 const CACHE = {
   previews: { count: 12, bytes: 3 * 1024 ** 3 },

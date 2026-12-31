@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { TextFieldProps } from "./TextField.types";
+import type { TextFieldProps } from "@ValenceTv/components/TextField/TextField.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const HIDDEN_AS = "•";

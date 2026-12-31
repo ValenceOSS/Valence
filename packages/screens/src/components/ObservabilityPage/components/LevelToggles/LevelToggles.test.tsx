@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { LevelToggles } from "./LevelToggles";
-import type { LevelTogglesProps } from "./LevelToggles.types";
+import { LevelToggles } from "@ValenceScreens/components/ObservabilityPage/components/LevelToggles/LevelToggles";
+import type { LevelTogglesProps } from "@ValenceScreens/components/ObservabilityPage/components/LevelToggles/LevelToggles.types";
 
 const HISTOGRAM = {
   fromMs: 0,

@@ -1,7 +1,7 @@
 import { Accordion as BaseAccordion } from "@base-ui/react/accordion";
 import { ChevronDown } from "@keyline-icons/react";
 import { useLayoutEffect, useRef, useState } from "react";
-import type { AccordionProps } from "./Accordion.types";
+import type { AccordionProps } from "@ValenceLabs/core/components/Accordion/Accordion.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 
 type Box = { top: number; height: number };

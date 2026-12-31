@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createEntitlements } from "./createEntitlements";
+import { createEntitlements } from "@ValenceServer/realtime/createEntitlements";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
 
 const createReader = (permissions: Permission[]) => {

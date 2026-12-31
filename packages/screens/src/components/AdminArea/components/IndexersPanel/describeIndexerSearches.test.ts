@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeIndexerSearches } from "./describeIndexerSearches";
+import { describeIndexerSearches } from "@ValenceScreens/components/AdminArea/components/IndexersPanel/describeIndexerSearches";
 import type { Indexer } from "@ValenceContracts/schemas/Indexer";
 
 const AN_INDEXER: Indexer = {

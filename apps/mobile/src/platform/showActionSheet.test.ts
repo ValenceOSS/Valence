@@ -1,5 +1,5 @@
-import { showActionSheet } from "./showActionSheet";
-import { theSheetsAsked } from "./theSheetsAsked";
+import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
+import { theSheetsAsked } from "@ValenceMobile/platform/theSheetsAsked";
 
 describe("showActionSheet", () => {
   it("asks in Valence’s own sheet, and tells whoever asked what was picked", () => {

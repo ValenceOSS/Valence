@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import type { ALinedParagraphProps } from "./ALinedParagraph.types";
+import type { ALinedParagraphProps } from "@ValenceMobile/components/AReader/components/ATextReader/components/TheBookText/components/ALinedParagraph/ALinedParagraph.types";
 
 /**
  * Holds a paragraph to a whole number of lines. The system rounds a paragraph's height up to the

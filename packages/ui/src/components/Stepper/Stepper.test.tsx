@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { Stepper } from "./Stepper";
+import { Stepper } from "@ValenceUI/Stepper";
 import type * as MotionModule from "motion/react";
 
 const { reducedMotion } = vi.hoisted(() => ({ reducedMotion: { current: false } }));

@@ -1,5 +1,5 @@
 import { requestPermissionsAsync } from "expo-notifications";
-import { makeTheNotificationChannel } from "./makeTheNotificationChannel";
+import { makeTheNotificationChannel } from "@ValenceMobile/push/makeTheNotificationChannel";
 
 /**
  * Asks the system whether Valence may show notifications, which it asks the person only the first

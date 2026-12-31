@@ -4,7 +4,7 @@ import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemote
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
-import type { AStudiosRailProps } from "./AStudiosRail.types";
+import type { AStudiosRailProps } from "@ValenceMobile/components/TheSearch/components/AStudiosRail/AStudiosRail.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

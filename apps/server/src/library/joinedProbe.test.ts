@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { joinedProbe } from "./joinedProbe";
+import { joinedProbe } from "@ValenceServer/library/joinedProbe";
 import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
 
 const aPart = (durationSeconds: number, change: Partial<MediaProbe> = {}): MediaProbe => ({

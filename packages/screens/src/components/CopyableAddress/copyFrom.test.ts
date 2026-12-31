@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { copyFrom } from "./copyFrom";
+import { copyFrom } from "@ValenceScreens/components/CopyableAddress/copyFrom";
 
 /**
  * A field on the page showing some text.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitElapsed } from "./splitElapsed";
+import { splitElapsed } from "@ValenceClient/admin/splitElapsed";
 
 describe("splitElapsed", () => {
   it("says a moment in milliseconds", () => {

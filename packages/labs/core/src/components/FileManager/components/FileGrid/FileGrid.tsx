@@ -2,7 +2,7 @@ import { MoreHorizontal } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
 import { FileGlyph } from "@ValenceLabs/core/components/FileManager/components/FileGlyph/FileGlyph";
-import type { FileGridProps } from "./FileGrid.types";
+import type { FileGridProps } from "@ValenceLabs/core/components/FileManager/components/FileGrid/FileGrid.types";
 
 /** A folder as tiles, each a large picture of the entry — its thumbnail or its kind — over its name and size. */
 const FileGrid = ({ entries, labels, entryProps, menuOf }: FileGridProps) => (

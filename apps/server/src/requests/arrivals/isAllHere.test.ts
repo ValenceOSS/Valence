@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { toMessage } from "@ValenceI18n/toMessage";
-import { isAllHere } from "./isAllHere";
+import { isAllHere } from "@ValenceServer/requests/arrivals/isAllHere";
 import type { RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 type Episode = Pick<RequestItem, "state" | "isFollowed" | "season" | "problem">;

@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { AServerHeading } from "./AServerHeading";
+import { AServerHeading } from "@ValenceMobile/components/AServerHeading/AServerHeading";
 
 describe("AServerHeading", () => {
   it("is marked as the start of what follows", async () => {

@@ -30,7 +30,7 @@ import { DiskCard } from "@ValenceLabs/screens/admin/DiskCard";
 import { LoadCard } from "@ValenceLabs/screens/admin/LoadCard";
 import { ReadingCards } from "@ValenceLabs/screens/admin/ReadingCards";
 import { SetupCard } from "@ValenceLabs/screens/admin/SetupCard";
-import "./admin.css";
+import "@ValenceLabs/screens/admin/admin.css";
 
 const AdminScreen = ({
   name,

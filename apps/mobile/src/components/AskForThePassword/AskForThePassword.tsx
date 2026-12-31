@@ -19,7 +19,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
 import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
 import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
-import type { AskForThePasswordProps } from "./AskForThePassword.types";
+import type { AskForThePasswordProps } from "@ValenceMobile/components/AskForThePassword/AskForThePassword.types";
 import { useIsDemoServer } from "@ValenceClient/about/useIsDemoServer";
 import { t } from "@ValenceI18n/t";
 

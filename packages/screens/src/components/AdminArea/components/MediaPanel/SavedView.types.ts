@@ -1,4 +1,4 @@
-import type { ListPlace } from "./MediaPanel.types";
+import type { ListPlace } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel.types";
 
 type SavedView = { name: string; place: ListPlace };
 

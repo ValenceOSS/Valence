@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toOklab } from "./toOklab";
+import { toOklab } from "@ValenceUI/toOklab";
 
 describe("toOklab", () => {
   it("puts white at full lightness with no colour", () => {

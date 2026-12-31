@@ -1,6 +1,6 @@
 import { IS_ON_TOP } from "@ValenceMobile/components/APageStack/IS_ON_TOP";
 import { useIsOnTop } from "@ValenceMobile/hooks/useIsOnTop";
-import type { UnderThePlayerProps } from "./UnderThePlayer.types";
+import type { UnderThePlayerProps } from "@ValenceMobile/components/SignedIn/components/UnderThePlayer/UnderThePlayer.types";
 
 /**
  * A page kept drawn beneath the player, which stops counting as on top while the player covers it,

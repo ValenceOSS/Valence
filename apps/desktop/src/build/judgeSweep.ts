@@ -1,4 +1,4 @@
-import type { SweepSample } from "./SweepSample";
+import type { SweepSample } from "@ValenceDesktop/build/SweepSample";
 
 type SweepLimits = { heapMb: number; nodes: number; listeners: number };
 

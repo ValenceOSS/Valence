@@ -9,7 +9,7 @@ import type {
   FaceChoice,
   FaceEditorProps,
 } from "@ValenceScreens/components/FaceEditor/FaceEditor.types";
-import { KeptFaceEditor } from "./KeptFaceEditor";
+import { KeptFaceEditor } from "@ValenceScreens/components/KeptFaceEditor/KeptFaceEditor";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 

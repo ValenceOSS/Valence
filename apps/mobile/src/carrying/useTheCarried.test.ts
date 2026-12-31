@@ -2,7 +2,7 @@ import { act, renderHook } from "@testing-library/react-native";
 import { useAnimatedRef } from "react-native-reanimated";
 import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
 import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
-import { useTheCarried } from "./useTheCarried";
+import { useTheCarried } from "@ValenceMobile/carrying/useTheCarried";
 
 describe("useTheCarried", () => {
   it("follows which place shows each thing as places come and go", async () => {

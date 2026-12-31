@@ -7,7 +7,7 @@ import type {
   MySqlTable,
   MySqlUpdateSetSource,
 } from "drizzle-orm/mysql-core";
-import type { AnyDatabase } from "./AnyDatabase";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
 
 type KeyField = { column: string; field: string; hasDefault: boolean };
 

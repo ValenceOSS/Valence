@@ -1,7 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { fetchWatchProgress, reportWatchProgress, byMediaId } from "./watchProgress";
+import {
+  fetchWatchProgress,
+  reportWatchProgress,
+  byMediaId,
+} from "@ValenceClient/playback/watchProgress";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";

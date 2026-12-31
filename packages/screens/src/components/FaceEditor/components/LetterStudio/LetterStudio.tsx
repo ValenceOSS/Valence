@@ -9,7 +9,7 @@ import { facePaint } from "@ValenceClient/profiles/facePaint";
 import { PROFILE_GRADIENTS } from "@ValenceClient/profiles/PROFILE_GRADIENTS";
 import { LETTER_FONT_LOOKS } from "@ValenceScreens/library/LETTER_FONT_LOOKS";
 import { FaceLetter } from "@ValenceScreens/components/FaceLetter/FaceLetter";
-import type { LetterStudioProps } from "./LetterStudio.types";
+import type { LetterStudioProps } from "@ValenceScreens/components/FaceEditor/components/LetterStudio/LetterStudio.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -9,7 +9,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { ADiscoverHero } from "@ValenceMobile/components/TheSearch/components/ADiscoverHero/ADiscoverHero";
 import { AStudiosRail } from "@ValenceMobile/components/TheSearch/components/AStudiosRail/AStudiosRail";
 import { discoverHeroTitles } from "@ValenceClient/requests/discoverHeroTitles";
-import type { DiscoveredProps } from "./Discovered.types";
+import type { DiscoveredProps } from "@ValenceMobile/components/TheSearch/components/Discovered/Discovered.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

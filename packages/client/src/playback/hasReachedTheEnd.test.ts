@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasReachedTheEnd } from "./hasReachedTheEnd";
+import { hasReachedTheEnd } from "@ValenceClient/playback/hasReachedTheEnd";
 
 describe("whether playback has reached the end", () => {
   it("has, at the length the film was catalogued at", () => {

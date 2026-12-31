@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { editionOptionsOf } from "./editionOptionsOf";
+import { editionOptionsOf } from "@ValenceClient/library/editionOptionsOf";
 
 const file = (id: string, width: number, height: number, versionLabel: string | null = null) => ({
   id,

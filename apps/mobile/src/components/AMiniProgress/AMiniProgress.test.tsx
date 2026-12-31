@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AMiniProgress } from "./AMiniProgress";
+import { AMiniProgress } from "@ValenceMobile/components/AMiniProgress/AMiniProgress";
 
 const thePlayedPart = () => {
   const [played] = theDrawnRoot().children;

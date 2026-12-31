@@ -7,8 +7,8 @@ import {
   ownerOfTable,
   WHAT_A_RULE_INSISTS_ON,
   WHAT_DELETION_REMOVES,
-} from "./whatDeletionRemoves";
-import type { Owner } from "./whatDeletionRemoves";
+} from "@ValenceServer/db/whatDeletionRemoves";
+import type { Owner } from "@ValenceServer/db/whatDeletionRemoves";
 
 type Pointer = {
   table: string;

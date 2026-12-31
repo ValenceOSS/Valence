@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { moveProfile } from "./moveProfile";
+import { moveProfile } from "@ValenceScreens/components/AdminArea/components/ProfilesPanel/moveProfile";
 
 const PROFILES = [
   { id: "uhd", kind: "video" as const },

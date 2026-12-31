@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { StageCue } from "./StageCue";
+import { StageCue } from "@ValenceScreens/components/VideoPlayer/components/StageCue/StageCue";
 
 describe("StageCue", () => {
   it("draws nothing until something is pressed", () => {

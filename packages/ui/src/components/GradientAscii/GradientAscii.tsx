@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 import { useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceUI/cn";
 import { AURORA } from "@ValenceUI/tokens/AURORA";
-import { startGradientAscii } from "./startGradientAscii";
-import type { GradientAsciiLook, GradientAsciiProps } from "./GradientAscii.types";
+import { startGradientAscii } from "@ValenceUI/startGradientAscii";
+import type { GradientAsciiLook, GradientAsciiProps } from "@ValenceUI/GradientAscii.types";
 
 const MONOSPACE = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 

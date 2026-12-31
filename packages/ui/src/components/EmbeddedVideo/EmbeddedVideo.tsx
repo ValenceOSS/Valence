@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { EmbeddedVideoProps } from "./EmbeddedVideo.types";
+import type { EmbeddedVideoProps } from "@ValenceUI/EmbeddedVideo.types";
 
 /**
  * The one place an `<iframe>` is written: a picture Valence does not hold, played by somebody else's

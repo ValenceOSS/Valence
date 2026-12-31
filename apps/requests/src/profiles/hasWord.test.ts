@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasWord } from "./hasWord";
+import { hasWord } from "@ValenceRequests/profiles/hasWord";
 
 describe("hasWord", () => {
   it("finds a whole word, whatever its case", () => {

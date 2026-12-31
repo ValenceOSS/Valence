@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { TitleLogoProps } from "./TitleLogo.types";
+import type { TitleLogoProps } from "@ValenceScreens/components/TitleLogo/TitleLogo.types";
 
 /**
  * A title as its designer lettered it, drawn over artwork exactly as the catalogue gives it, as the

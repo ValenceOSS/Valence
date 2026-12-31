@@ -2,14 +2,11 @@ import { isVideoKind } from "@ValenceContracts/functions/isVideoKind";
 import { useCallback, useState } from "react";
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Logo } from "@ValenceUI/Logo";
-import { SegmentedRow } from "@ValenceUI/SegmentedRow";
-import { Stepper } from "@ValenceUI/Stepper";
-import { revealTransition } from "@ValenceUI/animations/reveal";
-import { stepSlide } from "@ValenceUI/animations/stepSlide";
-import { useTravelDirection } from "@ValenceUI/useTravelDirection";
-import { readTheme } from "@ValenceClient/shell/theme";
-import { useTheme } from "@ValenceClient/shell/useTheme";
+import { Stepper } from "@ValenceLabs/core/components/Stepper/Stepper";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { stepSlide } from "@ValenceLabs/core/animations/stepSlide";
+import { thePageScroller } from "@ValenceLabs/core/functions/thePageScroller";
+import { useTravelDirection } from "@ValenceLabs/core/functions/useTravelDirection";
 import { signInWithUsernameOrEmail } from "@ValenceClient/session/auth";
 import { completeSetup } from "@ValenceClient/setup/completeSetup";
 import { finishSetupFlow } from "@ValenceClient/setup/finishSetupFlow";
@@ -23,23 +20,26 @@ import { chooseLanguageHere } from "@ValenceClient/language/chooseLanguageHere";
 import { chosenLanguageHere } from "@ValenceClient/language/chosenLanguageHere";
 import { SAME_AS_THE_DEVICE } from "@ValenceClient/language/SAME_AS_THE_DEVICE";
 import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
-import { THEME_CHOICES } from "@ValenceScreens/theme/themeChoices";
-import { AccessStep } from "./components/AccessStep/AccessStep";
-import { AccountStep } from "./components/AccountStep/AccountStep";
-import { AddLibrariesStep } from "./components/AddLibrariesStep/AddLibrariesStep";
-import { ImportFromStep } from "./components/ImportFromStep/ImportFromStep";
-import { CatalogueStep } from "./components/CatalogueStep/CatalogueStep";
-import { DoneStep } from "./components/DoneStep/DoneStep";
-import { HouseholdStep } from "./components/HouseholdStep/HouseholdStep";
-import { ProfileStep } from "./components/ProfileStep/ProfileStep";
-import { WelcomeStep } from "./components/WelcomeStep/WelcomeStep";
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
+import { AnimatedHeight } from "@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight";
+import { OnColour } from "@ValenceLabs/core/components/OnColour/OnColour";
+import { WayInFooter } from "@ValenceScreens/components/WayInFooter/WayInFooter";
+import { WayInThemeButton } from "@ValenceScreens/components/WayInThemeButton/WayInThemeButton";
+import { AccessStep } from "@ValenceScreens/components/SetupWizard/components/AccessStep/AccessStep";
+import { AccountStep } from "@ValenceScreens/components/SetupWizard/components/AccountStep/AccountStep";
+import { AddLibrariesStep } from "@ValenceScreens/components/SetupWizard/components/AddLibrariesStep/AddLibrariesStep";
+import { ImportFromStep } from "@ValenceScreens/components/SetupWizard/components/ImportFromStep/ImportFromStep";
+import { CatalogueStep } from "@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep";
+import { DoneStep } from "@ValenceScreens/components/SetupWizard/components/DoneStep/DoneStep";
+import { HouseholdStep } from "@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep";
+import { ProfileStep } from "@ValenceScreens/components/SetupWizard/components/ProfileStep/ProfileStep";
+import { WelcomeStep } from "@ValenceScreens/components/SetupWizard/components/WelcomeStep/WelcomeStep";
 import type {
   AccountDraft,
   ImportedFrom,
   SetupStepId,
   SetupWizardProps,
-} from "./SetupWizard.types";
-import { thePageScroller } from "@ValenceUI/thePageScroller";
+} from "@ValenceScreens/components/SetupWizard/SetupWizard.types";
 
 const WRONG_SETUP_CODE = "error.setup.thatSetupCodeIsNotRight";
 
@@ -57,47 +57,47 @@ const ORDER: readonly SetupStepId[] = [
 
 const STEPS = [
   {
-    id: "welcome",
+    value: "welcome",
     label: t("screens.setupWizard.steps.welcome"),
     detail: t("screens.setupWizard.steps.whatSetupDoes"),
   },
   {
-    id: "account",
+    value: "account",
     label: t("screens.accountDialog.yourAccount"),
     detail: t("screens.setupWizard.steps.theAdministrator"),
   },
   {
-    id: "access",
+    value: "access",
     label: t("common.access"),
     detail: t("screens.setupWizard.steps.addressesAndHttps"),
   },
   {
-    id: "profile",
+    value: "profile",
     label: t("screens.setupWizard.profileStep.yourProfile"),
     detail: t("screens.setupWizard.steps.howYouAppear"),
   },
   {
-    id: "household",
+    value: "household",
     label: t("screens.setupWizard.steps.yourHousehold"),
     detail: t("screens.setupWizard.steps.whoWatchesHere"),
   },
   {
-    id: "libraries",
+    value: "libraries",
     label: t("common.libraries"),
     detail: t("screens.setupWizard.steps.whereYourMediaIs"),
   },
   {
-    id: "catalogue",
+    value: "catalogue",
     label: t("screens.setupWizard.catalogueStep.titlesAndArtwork"),
     detail: t("screens.setupWizard.steps.aFreeCatalogueKey"),
   },
   {
-    id: "import",
+    value: "import",
     label: t("screens.setupWizard.steps.importFromAnotherServer"),
     detail: t("screens.setupWizard.steps.ifYouAreMovingIn"),
   },
   {
-    id: "done",
+    value: "done",
     label: t("common.done"),
     detail: t("screens.setupWizard.steps.intoValence"),
   },
@@ -118,7 +118,6 @@ const STEPS = [
 const SetupWizard = ({ status, onComplete, startsAt = "welcome" }: SetupWizardProps) => {
   const cache = useQueryClient();
   const prefersReducedMotion = useReducedMotionConfig();
-  const { theme, choose } = useTheme();
   const [step, setStep] = useState<SetupStepId>(startsAt);
   const direction = useTravelDirection(ORDER, step);
   const [draft, setDraft] = useState<AccountDraft>({
@@ -139,7 +138,7 @@ const SetupWizard = ({ status, onComplete, startsAt = "welcome" }: SetupWizardPr
   const [hasCatalogueKey, setHasCatalogueKey] = useState<boolean | null>(null);
   const [libraries, setLibraries] = useState<Library[] | null>(null);
   const needsCatalogue = (libraries ?? []).some((library) => isVideoKind(library.kind));
-  const shownSteps = needsCatalogue ? STEPS : STEPS.filter((one) => one.id !== "catalogue");
+  const shownSteps = needsCatalogue ? STEPS : STEPS.filter((one) => one.value !== "catalogue");
   const [scans, setScans] = useState<ReadonlyMap<string, string>>(new Map());
   const [imported, setImported] = useState<ImportedFrom | null>(null);
 
@@ -327,66 +326,48 @@ const SetupWizard = ({ status, onComplete, startsAt = "welcome" }: SetupWizardPr
           />
         );
       case "done":
-        return null;
+        return (
+          <DoneStep
+            username={isMade && draft.username !== "" ? draft.username.trim() : null}
+            origins={startsAt === "welcome" ? origins : []}
+            hasCatalogueKey={hasCatalogueKey}
+            libraryCount={libraries?.length ?? 0}
+            imported={imported}
+            restartRequired={restartRequired}
+            onFinish={() => {
+              void finish();
+            }}
+          />
+        );
     }
   })();
 
-  if (step === "done") {
-    return (
-      <main className="relative min-h-svh overflow-x-clip">
-        <WayInBackground />
-
-        <DoneStep
-          username={isMade && draft.username !== "" ? draft.username.trim() : null}
-          origins={startsAt === "welcome" ? origins : []}
-          hasCatalogueKey={hasCatalogueKey}
-          libraryCount={libraries?.length ?? 0}
-          imported={imported}
-          restartRequired={restartRequired}
-          onFinish={() => {
-            void finish();
-          }}
-        />
-      </main>
-    );
-  }
-
   return (
-    <main className="relative min-h-svh overflow-x-clip">
-      <WayInBackground />
+    <main className="relative isolate flex min-h-svh flex-col overflow-x-clip px-6 pt-[calc(1.5rem+var(--valence-window-bar))] pb-16 sm:px-10">
+      <WayInBackground isAlwaysDark />
 
-      <div className="relative mx-auto flex min-h-svh w-full max-w-6xl flex-col px-4 pb-12 pt-[calc(1.25rem+var(--valence-window-bar))] sm:px-8">
-        <motion.header
-          initial={{ opacity: 0, y: prefersReducedMotion === true ? 0 : -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={revealTransition(prefersReducedMotion)}
-          className="flex items-center justify-between gap-4"
-        >
-          <Logo size={30} isSolid label={t("common.valence")} />
+      <OnColour className="contents">
+        <div className="mx-auto my-auto flex w-full max-w-xl flex-col gap-10">
+          <motion.div
+            initial={{ opacity: 0, y: prefersReducedMotion === true ? 0 : -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={revealTransition(prefersReducedMotion)}
+            className="flex justify-center"
+          >
+            <Logo size={32} isSolid label={t("common.valence")} />
+          </motion.div>
 
-          <SegmentedRow
-            size="sm"
-            tone="accent"
-            label={t("common.theme")}
-            value={theme}
-            items={THEME_CHOICES}
-            onSelect={(picked) => {
-              choose(readTheme(picked));
-            }}
+          <Stepper
+            label={t("screens.setupWizard.setUpValence")}
+            steps={shownSteps}
+            current={step}
+            shape="bar"
+            stepText={(number, total) => t("common.stepNumberOfTotal", { number, total })}
+            doneText={t("common.done")}
           />
-        </motion.header>
 
-        <div className="mt-8 grid flex-1 items-start gap-10 lg:mt-20 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20">
-          <aside className="lg:sticky lg:top-20">
-            <Stepper
-              label={t("screens.setupWizard.setUpValence")}
-              steps={shownSteps}
-              current={step}
-            />
-          </aside>
-
-          <div className="min-w-0">
-            <AnimatePresence mode="wait" custom={direction}>
+          <AnimatedHeight>
+            <AnimatePresence mode="popLayout" custom={direction} initial={false}>
               <motion.div
                 key={step}
                 custom={direction}
@@ -399,9 +380,17 @@ const SetupWizard = ({ status, onComplete, startsAt = "welcome" }: SetupWizardPr
                 {content}
               </motion.div>
             </AnimatePresence>
-          </div>
+          </AnimatedHeight>
         </div>
-      </div>
+
+        <div className="mx-auto mt-12 w-full max-w-xl">
+          <WayInFooter />
+        </div>
+
+        <div className="fixed end-6 bottom-6 sm:end-10 sm:bottom-10">
+          <WayInThemeButton />
+        </div>
+      </OnColour>
     </main>
   );
 };

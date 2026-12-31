@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useTrackpadPages } from "./useTrackpadPages";
+import { useTrackpadPages } from "@ValenceUI/useTrackpadPages";
 
 const INSTANT = { duration: 0 };
 

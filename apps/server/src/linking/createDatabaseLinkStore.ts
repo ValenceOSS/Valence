@@ -5,7 +5,7 @@ import { toIso } from "@ValenceCore/functions/toIso";
 import { linkDecline, linkInvite, linkedServer } from "#dialect/Schema";
 import { LinkStateSchema, PublicServerKeySchema } from "@ValenceContracts/schemas/LinkedServer";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { LinkStore, StoredLinkedServer } from "./LinkStore";
+import type { LinkStore, StoredLinkedServer } from "@ValenceServer/linking/LinkStore";
 
 /**
  * A stored server as the rest of the server reads it, or nothing where the row has been tampered

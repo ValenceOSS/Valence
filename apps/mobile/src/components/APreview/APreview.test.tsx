@@ -7,8 +7,8 @@ import { readClipFraming } from "@ValenceClient/playback/readClipFraming";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { useArtworkSize } from "@ValenceMobile/hooks/useArtworkSize";
 import { theFakePlayer } from "@ValenceMobile/testing/theFakePlayer";
-import { APreview } from "./APreview";
-import type { AClipPlayer, APreviewProps } from "./APreview.types";
+import { APreview } from "@ValenceMobile/components/APreview/APreview";
+import type { AClipPlayer, APreviewProps } from "@ValenceMobile/components/APreview/APreview.types";
 
 const mockKeepsUp = { isTrue: true };
 

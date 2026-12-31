@@ -4,8 +4,8 @@ import { riseDelay } from "@ValenceUI/animations/riseDelay";
 import { SidebarToggle } from "@ValenceUI/SidebarToggle";
 import { SidebarGroup } from "@ValenceUI/SidebarGroup";
 import { cn } from "@ValenceUI/cn";
-import { scrollDeltaToReveal } from "./scrollDeltaToReveal";
-import type { SidebarProps } from "./Sidebar.types";
+import { scrollDeltaToReveal } from "@ValenceUI/scrollDeltaToReveal";
+import type { SidebarProps } from "@ValenceUI/Sidebar.types";
 import { t } from "@ValenceI18n/t";
 
 const REVEAL_MARGIN = 56;

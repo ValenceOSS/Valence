@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { SidebarCount } from "./SidebarCount";
+import { SidebarCount } from "@ValenceUI/SidebarCount";
 
 describe("SidebarCount", () => {
   it("caps a large count", () => {

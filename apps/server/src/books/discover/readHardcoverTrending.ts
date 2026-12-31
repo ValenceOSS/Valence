@@ -1,6 +1,6 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Hardcover's own query language, read by Hardcover rather than by people */
 import { z } from "zod";
-import { askHardcover } from "./askHardcover";
+import { askHardcover } from "@ValenceServer/books/discover/askHardcover";
 
 const TRENDING = 40;
 

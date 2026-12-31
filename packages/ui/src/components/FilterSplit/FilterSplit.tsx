@@ -5,7 +5,7 @@ import { OptionMenu } from "@ValenceUI/OptionMenu";
 import { cn } from "@ValenceUI/cn";
 import { JOINED_LOOKS } from "@ValenceUI/tokens/joinedLooks";
 import { filterMenuGroupOf } from "@ValenceUI/filterMenuGroupOf";
-import type { FilterSplitProps } from "./FilterSplit.types";
+import type { FilterSplitProps } from "@ValenceUI/FilterSplit.types";
 
 /**
  * Filters as one row of joined choices, one to a kind of filter — genre, rating, decade — each

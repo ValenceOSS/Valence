@@ -8,7 +8,7 @@ import { GRID_GAP } from "@ValenceMobile/components/APosterGrid/GRID_GAP";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useGridCells } from "@ValenceMobile/hooks/useGridCells";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheResultsProps } from "./TheResults.types";
+import type { TheResultsProps } from "@ValenceMobile/components/TheSearch/components/TheResults/TheResults.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

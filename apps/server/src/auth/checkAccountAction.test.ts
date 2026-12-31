@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkAccountAction } from "./checkAccountAction";
+import { checkAccountAction } from "@ValenceServer/auth/checkAccountAction";
 
 const check = (options: {
   actorId?: string;

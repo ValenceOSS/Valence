@@ -1,5 +1,5 @@
 import { Skia } from "@shopify/react-native-skia";
-import { readSkiaPicture } from "./readSkiaPicture";
+import { readSkiaPicture } from "@ValenceMobile/pictures/readSkiaPicture";
 
 describe("readSkiaPicture", () => {
   it("reads a picture once however many places ask for it", async () => {

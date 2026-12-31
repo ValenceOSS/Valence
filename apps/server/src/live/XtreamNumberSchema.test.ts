@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { XtreamNumberSchema } from "./XtreamNumberSchema";
+import { XtreamNumberSchema } from "@ValenceServer/live/XtreamNumberSchema";
 
 describe("XtreamNumberSchema", () => {
   it("reads a number sent as a number or as a string, as panels send both", () => {

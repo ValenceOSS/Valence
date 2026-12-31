@@ -1,5 +1,5 @@
-import type { StoredGuideOffset } from "./LiveTvStore";
-import { guideOffsetKeyOf } from "./guideOffsetKeyOf";
+import type { StoredGuideOffset } from "@ValenceServer/live/LiveTvStore";
+import { guideOffsetKeyOf } from "@ValenceServer/live/guideOffsetKeyOf";
 
 /**
  * How many minutes a channel's guide is moved by to line up with what is on: its own correction

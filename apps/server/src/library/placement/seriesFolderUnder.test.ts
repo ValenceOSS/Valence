@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seriesFolderUnder } from "./seriesFolderUnder";
+import { seriesFolderUnder } from "@ValenceServer/library/placement/seriesFolderUnder";
 
 describe("seriesFolderUnder", () => {
   it("finds the programme folder of a season folder", () => {

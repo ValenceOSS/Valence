@@ -4,8 +4,8 @@ import { PanResponder, StyleSheet, View } from "react-native";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
 import type { LayoutChangeEvent } from "react-native";
 import * as Haptics from "expo-haptics";
-import { whereAlongTheLine } from "./whereAlongTheLine";
-import type { SliderProps } from "./Slider.types";
+import { whereAlongTheLine } from "@ValenceMobile/components/Slider/whereAlongTheLine";
+import type { SliderProps } from "@ValenceMobile/components/Slider/Slider.types";
 
 const THUMB = 14;
 

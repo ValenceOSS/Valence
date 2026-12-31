@@ -19,7 +19,7 @@ vi.mock("electron", () => ({
   },
 }));
 
-const { theDockIcon } = await import("./theDockIcon");
+const { theDockIcon } = await import("@ValenceDesktop/main/theDockIcon");
 
 beforeEach(() => {
   setIcon.mockClear();

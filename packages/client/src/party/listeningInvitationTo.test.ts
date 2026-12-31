@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readLocation } from "@ValenceClient/navigation/readLocation";
-import { listeningInvitationTo } from "./listeningInvitationTo";
+import { listeningInvitationTo } from "@ValenceClient/party/listeningInvitationTo";
 
 describe("listeningInvitationTo", () => {
   it("opens the music section in the party, read back by the application itself", () => {

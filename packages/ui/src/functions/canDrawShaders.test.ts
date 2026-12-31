@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { canDrawShaders } from "./canDrawShaders";
+import { canDrawShaders } from "@ValenceUI/canDrawShaders";
 
 describe("canDrawShaders", () => {
   it("declines where the browser gives no WebGL 2", () => {

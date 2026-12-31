@@ -15,7 +15,7 @@ import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { STAR_LIT } from "@ValenceMobile/theme/STAR_LIT";
 import { t } from "@ValenceI18n/t";
-import type { ABookAboutProps } from "./ABookAbout.types";
+import type { ABookAboutProps } from "@ValenceMobile/components/ABookAbout/ABookAbout.types";
 
 const MOST_SUBJECTS = 6;
 

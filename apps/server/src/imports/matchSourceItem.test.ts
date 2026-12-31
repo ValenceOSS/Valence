@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { aSourceItem } from "./aSourceToImport";
-import { matchSourceItem } from "./matchSourceItem";
-import { NO_IDS } from "./NO_IDS";
-import type { ValenceIndex } from "./readValenceIndex";
-import type { SourceItem } from "./SourceReader";
+import { aSourceItem } from "@ValenceServer/imports/aSourceToImport";
+import { matchSourceItem } from "@ValenceServer/imports/matchSourceItem";
+import { NO_IDS } from "@ValenceServer/imports/NO_IDS";
+import type { ValenceIndex } from "@ValenceServer/imports/readValenceIndex";
+import type { SourceItem } from "@ValenceServer/imports/SourceReader";
 
 /**
  * An index holding only what a test gives it.

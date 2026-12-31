@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ChangelogPictureProps } from "./ChangelogPicture.types";
+import type { ChangelogPictureProps } from "@ValenceLanding/components/ChangelogPage/components/ChangelogPicture/ChangelogPicture.types";
 
 /**
  * A picture of what changed, on a soft rounded surface without a frame, and left

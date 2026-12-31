@@ -1,5 +1,5 @@
-import { slopesOf } from "./slopesOf";
-import type { Point } from "./Chart.types";
+import { slopesOf } from "@ValenceLabs/graphs/components/Chart/slopesOf";
+import type { Point } from "@ValenceLabs/graphs/components/Chart/Chart.types";
 
 /** Draws a run as a smooth path through every point, monotone between them as recharts' and d3's monotone curves are. */
 const curveThrough = (run: readonly Point[]): string => {

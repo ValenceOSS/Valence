@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { ReleaseTypeSchema } from "@ValenceContracts/schemas/MediaRequest";
 import { nameKey } from "@ValenceServer/music/nameKey";
-import { webAlbumTitleKey } from "./webAlbumTitleKey";
-import { appleArtworkAt } from "./appleArtworkAt";
-import { appleEditionRank } from "./appleEditionRank";
-import type { MusicWeb } from "./createMusicWeb";
+import { webAlbumTitleKey } from "@ValenceServer/music/web/webAlbumTitleKey";
+import { appleArtworkAt } from "@ValenceServer/music/web/appleArtworkAt";
+import { appleEditionRank } from "@ValenceServer/music/web/appleEditionRank";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const RELEASES_AT_ONCE = 40;
 

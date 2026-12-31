@@ -6,7 +6,7 @@ import {
   removeDownloadClient,
   testDownloadClient,
   tryDownloadClient,
-} from "./fetchDownloadClients";
+} from "@ValenceClient/requests/fetchDownloadClients";
 
 const A_CLIENT = {
   id: "0f8fad5b-d9cb-469f-a165-70867728950e",

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { readGluetun } from "./readGluetun";
+import { readGluetun } from "@ValenceRequests/vpn/readGluetun";
 
 const NOW = new Date("2026-09-19T12:00:00.000Z");
 

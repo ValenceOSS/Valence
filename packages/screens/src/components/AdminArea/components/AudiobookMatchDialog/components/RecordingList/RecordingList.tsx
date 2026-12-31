@@ -10,7 +10,7 @@ import { describeLength } from "@ValenceClient/books/describeLength";
 import { whereFilesAre } from "@ValenceClient/books/whereFilesAre";
 import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
 import { AUDIOBOOK_SOURCE_NAMES } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/AUDIOBOOK_SOURCE_NAMES";
-import type { RecordingListProps } from "./RecordingList.types";
+import type { RecordingListProps } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/RecordingList/RecordingList.types";
 import { t } from "@ValenceI18n/t";
 
 const CLOSE_LENGTH = 0.03;

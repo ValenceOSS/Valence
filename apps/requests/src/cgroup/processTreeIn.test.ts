@@ -2,7 +2,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
 import { aFolderOf } from "@ValenceRequests/testing/aFolderOf";
-import { processTreeIn } from "./processTreeIn";
+import { processTreeIn } from "@ValenceRequests/cgroup/processTreeIn";
 
 const aProcess = (pid: number, parent: number, name = "node") => ({
   [`${pid.toString()}/stat`]: `${pid.toString()} (${name}) S ${parent.toString()} 1 1 0 -1`,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapWithLimit } from "./mapWithLimit";
+import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
 
 /**
  * A promise somebody else decides when to finish.

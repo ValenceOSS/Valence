@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import type { ArrImportApplied, ArrWanted } from "@ValenceContracts/schemas/ArrImport";
-import { ArrImportOutcome } from "./ArrImportOutcome";
+import { ArrImportOutcome } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportOutcome/ArrImportOutcome";
 
 const A_WANTED: ArrWanted = {
   key: "film:603",

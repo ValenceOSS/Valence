@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LeaveOutRequestSchema, MOST_NOTE_CHARACTERS } from "./LeftOut";
+import { LeaveOutRequestSchema, MOST_NOTE_CHARACTERS } from "@ValenceContracts/schemas/LeftOut";
 
 describe("LeftOut", () => {
   it("asks for a path, and takes a note only where one was written", () => {

@@ -4,7 +4,7 @@ import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
 import { secondsOfClock } from "@ValenceCore/functions/secondsOfClock";
 import { t } from "@ValenceI18n/t";
-import type { ChapterRowProps } from "./ChapterRow.types";
+import type { ChapterRowProps } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/components/ChapterRow/ChapterRow.types";
 
 /**
  * One chapter being edited: when it starts, what it is called, a way to hear how it starts, and a

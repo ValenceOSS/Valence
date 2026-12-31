@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetPlatform } from "@ValenceClient/platform/installPlatform";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { ScrollingText } from "./ScrollingText";
+import { ScrollingText } from "@ValenceScreens/components/TextReader/components/ScrollingText/ScrollingText";
 
 class NothingComesIntoView implements IntersectionObserver {
   public readonly root = null;

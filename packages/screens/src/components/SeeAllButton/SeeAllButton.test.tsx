@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { SeeAllButton } from "./SeeAllButton";
+import { SeeAllButton } from "@ValenceScreens/components/SeeAllButton/SeeAllButton";
 
 const { opened } = vi.hoisted(() => ({ opened: vi.fn() }));
 

@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { LibraryKindSchema } from "./Library";
-import { QualityStepIdSchema } from "./QualityStep";
+import { LibraryKindSchema } from "@ValenceContracts/schemas/Library";
+import { QualityStepIdSchema } from "@ValenceContracts/schemas/QualityStep";
 
 const FEDERATION_ACTIONS = [
   "libraries",

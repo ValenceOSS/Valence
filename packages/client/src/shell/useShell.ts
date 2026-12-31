@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { shellContext } from "@ValenceClient/shell/shellContext";
-import type { Shell } from "./shell.types";
+import type { Shell } from "@ValenceClient/shell/shell.types";
 
 /**
  * What the page it is called from shares with every other page.

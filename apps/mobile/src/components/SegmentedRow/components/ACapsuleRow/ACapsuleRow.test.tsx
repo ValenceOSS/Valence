@@ -1,6 +1,6 @@
 import { LayoutAnimation } from "react-native";
 import { render, userEvent } from "@testing-library/react-native";
-import { ACapsuleRow } from "./ACapsuleRow";
+import { ACapsuleRow } from "@ValenceMobile/components/SegmentedRow/components/ACapsuleRow/ACapsuleRow";
 
 const PARTS = [
   { id: "home", label: "Home" },

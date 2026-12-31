@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { toMessage } from "./toMessage";
-import { wordsFor } from "./wordsFor";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { wordsFor } from "@ValenceI18n/wordsFor";
 
 describe("wordsFor", () => {
   it("keeps words and numbers, and writes any message inside it as words", () => {

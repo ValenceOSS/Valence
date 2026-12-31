@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { WhatsNewCard } from "./WhatsNewCard";
+import { WhatsNewCard } from "@ValenceScreens/components/AdminArea/components/WhatsNewCard/WhatsNewCard";
 
 afterEach(() => {
   vi.unstubAllGlobals();

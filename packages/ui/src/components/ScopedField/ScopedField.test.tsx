@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ScopedField } from "./ScopedField";
+import { ScopedField } from "@ValenceUI/ScopedField";
 
 const KINDS = [
   { id: "film", label: "Films" },

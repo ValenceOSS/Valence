@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchFormsOf } from "./searchFormsOf";
+import { searchFormsOf } from "@ValenceCore/functions/searchFormsOf";
 
 describe("searchFormsOf", () => {
   it("reads each mark as a space, and as nothing", () => {

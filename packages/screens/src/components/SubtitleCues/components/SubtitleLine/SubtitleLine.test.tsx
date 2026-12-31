@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { SubtitleLine } from "./SubtitleLine";
+import { SubtitleLine } from "@ValenceScreens/components/SubtitleCues/components/SubtitleLine/SubtitleLine";
 import { DEFAULT_CAPTION_STYLE } from "@ValenceClient/playback/captionStyle";
 import { toCueDeclarations } from "@ValenceScreens/playback/captionStyle";
 import type { CaptionStyle } from "@ValenceClient/playback/captionStyle";

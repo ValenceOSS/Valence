@@ -2,7 +2,7 @@ import { render } from "@testing-library/react-native";
 import { createElement as mockCreateElement, useEffect as mockUseEffect } from "react";
 import { Text, View as mockView } from "react-native";
 import type { ReactNode } from "react";
-import { AShelfRow } from "./AShelfRow";
+import { AShelfRow } from "@ValenceMobile/components/AShelf/components/AShelfRow/AShelfRow";
 
 const mockArriving = jest.fn<undefined, [{ at: number; isArrived: boolean }]>();
 

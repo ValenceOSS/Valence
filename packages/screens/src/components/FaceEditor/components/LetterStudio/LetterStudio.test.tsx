@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { LetterStudio } from "./LetterStudio";
+import { LetterStudio } from "@ValenceScreens/components/FaceEditor/components/LetterStudio/LetterStudio";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 describe("LetterStudio", () => {

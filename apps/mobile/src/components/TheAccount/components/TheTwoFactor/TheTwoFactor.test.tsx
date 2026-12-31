@@ -10,7 +10,7 @@ import {
 } from "@ValenceClient/session/auth";
 import { aSessionUser } from "@ValenceMobile/testing/aSessionUser";
 import { t } from "@ValenceI18n/t";
-import { TheTwoFactor } from "./TheTwoFactor";
+import { TheTwoFactor } from "@ValenceMobile/components/TheAccount/components/TheTwoFactor/TheTwoFactor";
 
 jest.mock("expo-clipboard", () => ({
   setStringAsync: jest.fn(() => Promise.resolve(true)),

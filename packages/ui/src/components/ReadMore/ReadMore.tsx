@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@ValenceUI/cn";
 import { Button } from "@ValenceUI/Button";
-import type { ReadMoreProps } from "./ReadMore.types";
+import type { ReadMoreProps } from "@ValenceUI/ReadMore.types";
 import { t } from "@ValenceI18n/t";
 
 const CLAMP_CLASSES: Record<number, string> = {

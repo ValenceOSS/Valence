@@ -6,7 +6,7 @@ import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
-import type { NotInYourLibraryProps } from "./NotInYourLibrary.types";
+import type { NotInYourLibraryProps } from "@ValenceScreens/components/MusicPage/components/MusicSearchView/components/NotInYourLibrary/NotInYourLibrary.types";
 import { t } from "@ValenceI18n/t";
 
 /**

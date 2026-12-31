@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetPlatform } from "@ValenceClient/platform/installPlatform";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { ContinueReading } from "./ContinueReading";
+import { ContinueReading } from "@ValenceScreens/components/ContinueReading/ContinueReading";
 import type { BookReading } from "@ValenceContracts/schemas/Book";
 
 const IDS: Record<string, string> = {

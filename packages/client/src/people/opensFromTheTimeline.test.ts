@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
-import { opensFromTheTimeline } from "./opensFromTheTimeline";
+import { opensFromTheTimeline } from "@ValenceClient/people/opensFromTheTimeline";
 
 const A_CREDIT = { ...aCatalogueTitle({ kind: "series" }), role: null, episodeCount: null };
 

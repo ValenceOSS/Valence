@@ -1,8 +1,8 @@
-import { parseAssColour } from "./parseAssColour";
-import { parseAssOverrides } from "./parseAssOverrides";
-import { BOTTOM_CENTRE, readAssAlignment } from "./readAssAlignment";
-import { readAssTimestamp } from "./readAssTimestamp";
-import type { AssTextStyle } from "./parseAssOverrides";
+import { parseAssColour } from "@ValenceCore/functions/parseAssColour";
+import { parseAssOverrides } from "@ValenceCore/functions/parseAssOverrides";
+import { BOTTOM_CENTRE, readAssAlignment } from "@ValenceCore/functions/readAssAlignment";
+import { readAssTimestamp } from "@ValenceCore/functions/readAssTimestamp";
+import type { AssTextStyle } from "@ValenceCore/functions/parseAssOverrides";
 
 type AssSpan = Omit<AssTextStyle, "fontSize"> & {
   text: string;

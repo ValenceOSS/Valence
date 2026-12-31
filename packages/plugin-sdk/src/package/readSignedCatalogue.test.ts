@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aKeyPair } from "@ValenceSDK/testing/aKeyPair";
-import { readSignedCatalogue } from "./readSignedCatalogue";
-import { signBytes } from "./signBytes";
+import { readSignedCatalogue } from "@ValenceSDK/package/readSignedCatalogue";
+import { signBytes } from "@ValenceSDK/package/signBytes";
 
 const TRUSTED = aKeyPair();
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fakeProgrammeAt } from "./fakeProgrammeAt";
+import { fakeProgrammeAt } from "@ValenceTranscoder/xtream/fakeProgrammeAt";
 
 describe("fakeProgrammeAt", () => {
   it("takes a programme from the schedule for the channel’s kind, turning over each hour", () => {

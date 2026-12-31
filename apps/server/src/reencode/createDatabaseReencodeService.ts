@@ -19,17 +19,17 @@ import {
   ReencodeSchema,
   ReencodeSettingsSchema,
 } from "@ValenceContracts/schemas/Reencode";
-import { MediaFactsSchema } from "./MediaFacts";
-import { canWriteInto } from "./canWriteInto";
-import { factsFromProbe } from "./factsFromProbe";
-import { freeBytesOn } from "./freeBytesOn";
-import { keptCopyPathFor } from "./keptCopyPathFor";
-import { reencodePathsFor } from "./reencodePathsFor";
-import { refuseReencode } from "./refuseReencode";
-import { restoreOriginal } from "./restoreOriginal";
-import { swapIntoPlace } from "./swapIntoPlace";
-import type { MediaFacts } from "./MediaFacts";
-import type { ReencodeService } from "./ReencodeService";
+import { MediaFactsSchema } from "@ValenceServer/reencode/MediaFacts";
+import { canWriteInto } from "@ValenceServer/reencode/canWriteInto";
+import { factsFromProbe } from "@ValenceServer/reencode/factsFromProbe";
+import { freeBytesOn } from "@ValenceServer/reencode/freeBytesOn";
+import { keptCopyPathFor } from "@ValenceServer/reencode/keptCopyPathFor";
+import { reencodePathsFor } from "@ValenceServer/reencode/reencodePathsFor";
+import { refuseReencode } from "@ValenceServer/reencode/refuseReencode";
+import { restoreOriginal } from "@ValenceServer/reencode/restoreOriginal";
+import { swapIntoPlace } from "@ValenceServer/reencode/swapIntoPlace";
+import type { MediaFacts } from "@ValenceServer/reencode/MediaFacts";
+import type { ReencodeService } from "@ValenceServer/reencode/ReencodeService";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type {

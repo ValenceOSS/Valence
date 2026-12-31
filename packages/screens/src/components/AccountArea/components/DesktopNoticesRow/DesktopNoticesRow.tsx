@@ -1,6 +1,6 @@
 import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
-import type { DesktopNoticesRowProps } from "./DesktopNoticesRow.types";
+import type { DesktopNoticesRowProps } from "@ValenceScreens/components/AccountArea/components/DesktopNoticesRow/DesktopNoticesRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

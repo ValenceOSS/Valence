@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { EpisodeTable } from "./EpisodeTable";
+import { EpisodeTable } from "@ValenceScreens/components/AdminArea/components/EpisodeTable/EpisodeTable";
 
 describe("EpisodeTable", () => {
   it("lists each episode with when it aired, where it stands and its file", () => {

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { DataTable } from "./DataTable";
-import { rowActionsColumn } from "./rowActionsColumn";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { rowActionsColumn } from "@ValenceLabs/core/components/DataTable/rowActionsColumn";
 
 describe("rowActionsColumn", () => {
   it("names its button by the row, or as it is told", () => {

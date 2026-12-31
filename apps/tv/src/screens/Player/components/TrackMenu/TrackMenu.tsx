@@ -1,7 +1,7 @@
 import { Check } from "@keyline-icons/react-native";
 import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
 import { SidePanel } from "@ValenceTv/components/SidePanel/SidePanel";
-import type { TrackMenuProps } from "./TrackMenu.types";
+import type { TrackMenuProps } from "@ValenceTv/screens/Player/components/TrackMenu/TrackMenu.types";
 
 /**
  * A panel down the right of the picture listing the subtitles, or the sound tracks, there are to

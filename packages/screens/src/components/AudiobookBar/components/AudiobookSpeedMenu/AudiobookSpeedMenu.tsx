@@ -4,7 +4,7 @@ import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/Dropdo
 import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
 import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
 import { LISTENING_CHOICES } from "@ValenceClient/books/LISTENING_CHOICES";
-import type { AudiobookSpeedMenuProps } from "./AudiobookSpeedMenu.types";
+import type { AudiobookSpeedMenuProps } from "@ValenceScreens/components/AudiobookBar/components/AudiobookSpeedMenu/AudiobookSpeedMenu.types";
 import { t } from "@ValenceI18n/t";
 
 /**

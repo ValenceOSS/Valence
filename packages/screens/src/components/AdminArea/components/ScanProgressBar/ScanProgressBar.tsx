@@ -1,6 +1,6 @@
 import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { ScanProgressBarProps } from "./ScanProgressBar.types";
+import type { ScanProgressBarProps } from "@ValenceScreens/components/AdminArea/components/ScanProgressBar/ScanProgressBar.types";
 import { describeScanPhase } from "@ValenceScreens/components/AdminArea/describeScanPhase";
 import { t } from "@ValenceI18n/t";
 

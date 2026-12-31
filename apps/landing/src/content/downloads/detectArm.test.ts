@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectArm } from "./detectArm";
+import { detectArm } from "@ValenceLanding/content/downloads/detectArm";
 
 const WINDOWS = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36";
 

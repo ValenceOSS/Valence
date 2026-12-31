@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { parseFile } from "music-metadata";
 import { describe, expect, it } from "vitest";
 import { aFlacFile } from "@ValenceCore/testing/aFlacFile";
-import { tagAsAsked } from "./tagAsAsked";
+import { tagAsAsked } from "@ValenceRequests/mediaRequests/tagAsAsked";
 import type { AskedTags } from "@ValenceRequests/mediaRequests/AskedTags";
 
 const HOMEWORK: AskedTags = {

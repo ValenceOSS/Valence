@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ElapsedTime } from "./ElapsedTime";
+import { ElapsedTime } from "@ValenceScreens/components/ElapsedTime/ElapsedTime";
 
 describe("ElapsedTime", () => {
   it("says how long it was, in plain text for anybody who reads the page as text", () => {

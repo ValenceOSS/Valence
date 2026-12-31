@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GIVE_UP_DEFAULTS } from "@ValenceContracts/schemas/GiveUpRules";
-import { changeGiveUpRules, fetchGiveUpRules } from "./fetchGiveUpRules";
+import { changeGiveUpRules, fetchGiveUpRules } from "@ValenceClient/requests/fetchGiveUpRules";
 
 /**
  * The server, answering every question with the one body.

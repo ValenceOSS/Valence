@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { dailyInstalls, installs } from "@ValenceMetrics/db/Schema";
 import { aMigratedDatabase } from "@ValenceMetrics/testing/aMigratedDatabase";
-import { seedInstalls } from "./seedInstalls";
-import { seededRandom } from "./seededRandom";
+import { seedInstalls } from "@ValenceMetrics/seed/seedInstalls";
+import { seededRandom } from "@ValenceMetrics/seed/seededRandom";
 
 const NOW = new Date("2026-10-29T12:00:00Z");
 

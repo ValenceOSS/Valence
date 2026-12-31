@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { createTrailerAddresses } from "./createTrailerAddresses";
-import type { TrailerAnswer } from "./TrailerAnswer";
+import { createTrailerAddresses } from "@ValenceServer/requests/trailers/createTrailerAddresses";
+import type { TrailerAnswer } from "@ValenceServer/requests/trailers/TrailerAnswer";
 
 const FOUND = "https://manifest.googlevideo.com/api/manifest/hls_variant/expire/2000/id/1";
 

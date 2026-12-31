@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { signBytes } from "@ValenceSDK/package/signBytes";
 import { verifySignature } from "@ValenceSDK/package/verifySignature";
-import { keygenCommand } from "./keygenCommand";
+import { keygenCommand } from "@ValenceSDK/cli/keygenCommand";
 
 describe("keygenCommand", () => {
   it("writes a matching pair, with the private key readable by its owner alone", () => {

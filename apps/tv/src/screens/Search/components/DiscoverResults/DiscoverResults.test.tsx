@@ -1,7 +1,7 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
-import { DiscoverResults } from "./DiscoverResults";
+import { DiscoverResults } from "@ValenceTv/screens/Search/components/DiscoverResults/DiscoverResults";
 import type { ReactNode } from "react";
 
 const around = (children: ReactNode) => (

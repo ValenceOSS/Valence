@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { castFromTheCatalogue } from "./castFromTheCatalogue";
+import { castFromTheCatalogue } from "@ValenceServer/linking/catalogue/castFromTheCatalogue";
 
 describe("castFromTheCatalogue", () => {
   it("keeps a picture from the catalogue", () => {

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { findUnwrittenStretch } from "./findUnwrittenStretch";
+import { findUnwrittenStretch } from "@ValenceRequests/mediaRequests/findUnwrittenStretch";
 
 const KIBIBYTE = 1024;
 

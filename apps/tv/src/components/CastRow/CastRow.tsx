@@ -3,7 +3,7 @@ import { canOpenPerson } from "@ValenceContracts/schemas/Person";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { CastPortrait } from "@ValenceTv/components/CastRow/components/CastPortrait/CastPortrait";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { CastRowProps } from "./CastRow.types";
+import type { CastRowProps } from "@ValenceTv/components/CastRow/CastRow.types";
 import { t } from "@ValenceI18n/t";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";

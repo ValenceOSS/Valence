@@ -12,11 +12,11 @@ import { fetchJobRun } from "@ValenceClient/admin/fetchJobRun";
 import { fetchLogFacets } from "@ValenceClient/admin/fetchLogFacets";
 import { fetchLogHistogram } from "@ValenceClient/admin/fetchLogHistogram";
 import { fetchLogs } from "@ValenceClient/admin/fetchLogs";
-import { ObservabilityPage } from "./ObservabilityPage";
+import { ObservabilityPage } from "@ValenceScreens/components/ObservabilityPage/ObservabilityPage";
 import type { ReactElement } from "react";
 import type * as FetchAdmin from "@ValenceClient/admin/fetchAdmin";
 import type { Job, JobDefinition, Monitor } from "@ValenceClient/admin/fetchAdmin";
-import type { ObservabilityPageProps } from "./ObservabilityPage.types";
+import type { ObservabilityPageProps } from "@ValenceScreens/components/ObservabilityPage/ObservabilityPage.types";
 
 vi.mock("@ValenceClient/admin/fetchAdmin", async (importOriginal) => ({
   ...(await importOriginal<typeof FetchAdmin>()),

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aFederationActivity } from "@ValenceClient/testing/aFederationActivity";
 import { aLinkedServer } from "@ValenceClient/testing/aLinkedServer";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { LinkActivityCard } from "./LinkActivityCard";
+import { LinkActivityCard } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/LinkActivityCard/LinkActivityCard";
 import type { FederationActivity, TheirActivity } from "@ValenceContracts/schemas/LinkSharing";
 
 const fetchLinkActivity = vi.fn<() => Promise<FederationActivity[]>>();

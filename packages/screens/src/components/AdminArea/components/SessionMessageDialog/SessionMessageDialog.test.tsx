@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { SESSION_MESSAGE_MAX_LENGTH } from "@ValenceContracts/schemas/SessionMessage";
-import { SessionMessageDialog } from "./SessionMessageDialog";
+import { SessionMessageDialog } from "@ValenceScreens/components/AdminArea/components/SessionMessageDialog/SessionMessageDialog";
 
 const props = {
   watcher: "Dan",

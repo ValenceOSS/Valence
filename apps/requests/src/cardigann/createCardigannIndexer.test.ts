@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { createCardigannIndexer } from "./createCardigannIndexer";
-import { createSiteClient } from "./createSiteClient";
-import { readDefinition } from "./readDefinition";
-import type { SiteFetch } from "./createSiteClient";
-import type { IndexerSettings } from "./IndexerSettings";
-import type { SiteSession } from "./SiteSession";
+import { createCardigannIndexer } from "@ValenceRequests/cardigann/createCardigannIndexer";
+import { createSiteClient } from "@ValenceRequests/cardigann/createSiteClient";
+import { readDefinition } from "@ValenceRequests/cardigann/readDefinition";
+import type { SiteFetch } from "@ValenceRequests/cardigann/createSiteClient";
+import type { IndexerSettings } from "@ValenceRequests/cardigann/IndexerSettings";
+import type { SiteSession } from "@ValenceRequests/cardigann/SiteSession";
 
 type Page = { status?: number; body?: string | Uint8Array; headers?: [string, string][] };
 

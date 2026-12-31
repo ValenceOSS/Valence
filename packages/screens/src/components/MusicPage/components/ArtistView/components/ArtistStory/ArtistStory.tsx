@@ -3,7 +3,7 @@ import { Link } from "@ValenceLabs/core/components/Link/Link";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
-import type { ArtistStoryProps } from "./ArtistStory.types";
+import type { ArtistStoryProps } from "@ValenceScreens/components/MusicPage/components/ArtistView/components/ArtistStory/ArtistStory.types";
 import { t } from "@ValenceI18n/t";
 
 /**

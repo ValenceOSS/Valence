@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { audioTracksWanted } from "./audioTracksWanted";
+import { audioTracksWanted } from "@ValenceServer/library/audioTracksWanted";
 
 describe("audioTracksWanted", () => {
   it("wants nothing where nothing was chosen", () => {

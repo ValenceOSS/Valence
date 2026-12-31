@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Animated, StyleSheet, View } from "react-native";
-import type { ASwipedTitleProps } from "./ASwipedTitle.types";
+import type { ASwipedTitleProps } from "@ValenceMobile/components/TheNowPlayingBar/components/ASwipedTitle/ASwipedTitle.types";
 
 const styles = StyleSheet.create({
   beside: { position: "absolute", top: 0 },

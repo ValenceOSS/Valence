@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { ATomatoMark } from "./ATomatoMark";
+import { ATomatoMark } from "@ValenceMobile/components/ATomatoMark/ATomatoMark";
 
 describe("ATomatoMark", () => {
   it("draws the fresh tomato from 60% up", async () => {

@@ -1,7 +1,7 @@
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it, vi } from "vitest";
-import { relayDownloads } from "./relayDownloads";
+import { relayDownloads } from "@ValenceServer/requests/relayDownloads";
 import type {
   ServiceEvent,
   DownloadQueue,

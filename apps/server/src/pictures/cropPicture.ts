@@ -1,8 +1,8 @@
 import sharp from "sharp";
-import { frameRegion } from "./frameRegion";
-import { tonedPicture } from "./tonedPicture";
+import { frameRegion } from "@ValenceServer/pictures/frameRegion";
+import { tonedPicture } from "@ValenceServer/pictures/tonedPicture";
 import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
-import type { Crop } from "./Crop";
+import type { Crop } from "@ValenceServer/pictures/Crop";
 import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**

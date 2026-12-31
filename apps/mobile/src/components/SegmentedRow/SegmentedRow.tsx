@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { AFadedEdge } from "@ValenceMobile/components/AFadedEdge/AFadedEdge";
 import { ACapsuleRow } from "@ValenceMobile/components/SegmentedRow/components/ACapsuleRow/ACapsuleRow";
-import type { SegmentedRowProps } from "./SegmentedRow.types";
+import type { SegmentedRowProps } from "@ValenceMobile/components/SegmentedRow/SegmentedRow.types";
 
 const FADE = 24;
 

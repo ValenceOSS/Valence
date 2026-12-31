@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { valenceOwnBytes } from "./valenceOwnBytes";
+import { valenceOwnBytes } from "@ValenceScreens/components/AdminArea/valenceOwnBytes";
 
 const CACHE = {
   previews: { count: 1, bytes: 100 },

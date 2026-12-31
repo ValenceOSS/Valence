@@ -1,5 +1,5 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
-import type { PanelCardActionProps } from "./PanelCardAction.types";
+import type { PanelCardActionProps } from "@ValenceScreens/components/PanelCardAction/PanelCardAction.types";
 
 /**
  * A small control in the corner of a card, so no card draws its own.

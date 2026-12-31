@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { DEFAULT_CAPTION_STYLE, readCaptionStyle } from "@ValenceClient/playback/captionStyle";
-import { useCaptionStyle } from "./useCaptionStyle";
+import { useCaptionStyle } from "@ValenceClient/playback/useCaptionStyle";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

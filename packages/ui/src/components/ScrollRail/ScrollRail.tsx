@@ -3,7 +3,7 @@ import { cn } from "@ValenceUI/cn";
 import { isMouseWheel } from "@ValenceUI/isMouseWheel";
 import { ScrollTrack } from "@ValenceUI/ScrollTrack";
 import { useScrollEdges } from "@ValenceUI/useScrollEdges";
-import type { ScrollRailProps } from "./ScrollRail.types";
+import type { ScrollRailProps } from "@ValenceUI/ScrollRail.types";
 
 const EDGE_FADE = 32;
 

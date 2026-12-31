@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
-import { countStillWanted } from "./countStillWanted";
+import { countStillWanted } from "@ValenceClient/requests/countStillWanted";
 
 describe("countStillWanted", () => {
   it("counts the films, episodes and albums not in the library yet", () => {

@@ -1,4 +1,4 @@
-import { tidyPath } from "./tidyPath";
+import { tidyPath } from "@ValenceServer/imports/tidyPath";
 import type { PathMapping } from "@ValenceContracts/schemas/MediaImport";
 
 /**

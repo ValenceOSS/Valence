@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { readJsonSelector } from "./readJsonSelector";
-import { SelectorMiss } from "./SelectorMiss";
-import type { CardigannSelector } from "./CardigannDefinitionSchema";
+import { readJsonSelector } from "@ValenceRequests/cardigann/readJsonSelector";
+import { SelectorMiss } from "@ValenceRequests/cardigann/SelectorMiss";
+import type { CardigannSelector } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
 
 const ROW = {
   id: 7,

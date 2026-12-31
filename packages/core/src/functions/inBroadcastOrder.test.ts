@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inBroadcastOrder } from "./inBroadcastOrder";
+import { inBroadcastOrder } from "@ValenceCore/functions/inBroadcastOrder";
 
 const episode = (seasonNumber: number, episodeNumber: number, title = "Untitled") => ({
   title,

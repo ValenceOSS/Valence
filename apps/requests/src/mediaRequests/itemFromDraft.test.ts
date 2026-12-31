@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { itemFromDraft } from "./itemFromDraft";
+import { itemFromDraft } from "@ValenceRequests/mediaRequests/itemFromDraft";
 
 describe("itemFromDraft", () => {
   it("waits for a film or episode, nothing searched for yet", () => {

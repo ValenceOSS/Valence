@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { readsWhole } from "./readsWhole";
+import { readsWhole } from "@ValenceScreens/testing/readsWhole";
 
 describe("readsWhole", () => {
   it("finds the element whose parts read the words together", () => {

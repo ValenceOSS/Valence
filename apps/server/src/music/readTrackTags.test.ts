@@ -2,7 +2,7 @@ import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { readTrackTags } from "./readTrackTags";
+import { readTrackTags } from "@ValenceServer/music/readTrackTags";
 
 /**
  * Writes a second of silence as a WAV, which is the one audio file simple enough to build by hand.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPlaybackSessions } from "./createPlaybackSessions";
+import { createPlaybackSessions } from "@ValenceServer/playback/createPlaybackSessions";
 
 describe("createPlaybackSessions", () => {
   it("answers for the viewer who started a session", () => {

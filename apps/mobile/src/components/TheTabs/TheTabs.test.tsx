@@ -2,7 +2,7 @@ import { Film, Inbox } from "@keyline-icons/react-native";
 import { useContext } from "react";
 import { act, render } from "@testing-library/react-native";
 import { SafeAreaInsetsContext } from "react-native-safe-area-context";
-import { TheTabs } from "./TheTabs";
+import { TheTabs } from "@ValenceMobile/components/TheTabs/TheTabs";
 
 const TABS = [
   { id: "library", label: "Library", icon: Film, symbol: "film.stack" },

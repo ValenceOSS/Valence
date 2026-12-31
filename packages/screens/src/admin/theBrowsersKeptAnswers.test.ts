@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { theBrowsersKeptAnswers } from "./theBrowsersKeptAnswers";
+import { theBrowsersKeptAnswers } from "@ValenceScreens/admin/theBrowsersKeptAnswers";
 import type {
   AnswerDatabase,
   AnswerShelf,
@@ -7,7 +7,7 @@ import type {
   Asking,
   KeptRecord,
   OpeningAnswers,
-} from "./AnswerShelfReach";
+} from "@ValenceScreens/admin/AnswerShelfReach";
 
 /**
  * A request to the fake database that answers on the next turn, as a browser's does.

@@ -5,7 +5,7 @@ import {
   Monitor2Hd as MonitorHdIcon,
   Monitor2Sd as MonitorSdIcon,
 } from "@keyline-icons/react/fill";
-import { resolutionIconOf } from "./resolutionIconOf";
+import { resolutionIconOf } from "@ValenceScreens/components/VideoPlayer/components/PlayerControls/resolutionIconOf";
 
 describe("resolutionIconOf", () => {
   it("marks 4K and 1440p as their own tiers", () => {

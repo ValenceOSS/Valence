@@ -5,7 +5,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AManyChoicesProps } from "./AManyChoices.types";
+import type { AManyChoicesProps } from "@ValenceMobile/components/AManyChoices/AManyChoices.types";
 
 const styles = StyleSheet.create({
   chip: {

@@ -1,6 +1,6 @@
 import { fireEvent, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { useHistoryKeys } from "./useHistoryKeys";
+import { useHistoryKeys } from "@ValenceScreens/desktop/useHistoryKeys";
 
 const waysWith = (canGoBack: boolean, canGoForward: boolean) => ({
   canGoBack,

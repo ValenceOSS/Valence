@@ -1,4 +1,4 @@
-import { pluginPageOf } from "./pluginPageOf";
+import { pluginPageOf } from "@ValenceMobile/plugins/pluginPageOf";
 
 describe("pluginPageOf", () => {
   it("reads the plugin and the page from a plugin tab", () => {

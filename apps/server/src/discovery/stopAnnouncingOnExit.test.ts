@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { GOODBYE_WITHIN_MS, stopAnnouncingOnExit } from "./stopAnnouncingOnExit";
-import type { Leaving } from "./stopAnnouncingOnExit";
+import {
+  GOODBYE_WITHIN_MS,
+  stopAnnouncingOnExit,
+} from "@ValenceServer/discovery/stopAnnouncingOnExit";
+import type { Leaving } from "@ValenceServer/discovery/stopAnnouncingOnExit";
 
 /**
  * A process that can be sent a signal, and remembers the one it raised again on the way out.

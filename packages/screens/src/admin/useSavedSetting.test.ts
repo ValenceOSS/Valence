@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useSavedSetting } from "./useSavedSetting";
+import { useSavedSetting } from "@ValenceScreens/admin/useSavedSetting";
 
 const notified = vi.hoisted(() => ({ worked: vi.fn(), failed: vi.fn() }));
 

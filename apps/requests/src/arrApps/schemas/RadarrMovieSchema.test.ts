@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RadarrMovieSchema } from "./RadarrMovieSchema";
+import { RadarrMovieSchema } from "@ValenceRequests/arrApps/schemas/RadarrMovieSchema";
 
 describe("RadarrMovieSchema", () => {
   it("reads a film still missing, which has no file", () => {

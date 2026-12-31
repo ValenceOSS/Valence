@@ -4,8 +4,8 @@ import { PlaylistCover } from "@ValenceScreens/components/PlaylistCover/Playlist
 import { coverAlbumsOf } from "@ValenceClient/music/coverAlbumsOf";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
-import { musicMenuFor } from "./musicMenuFor";
-import { useMusicNavigation } from "./useMusicNavigation";
+import { musicMenuFor } from "@ValenceScreens/music/musicMenuFor";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
 import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
 import type { MusicTileProps } from "@ValenceScreens/components/MusicTile/MusicTile.types";
 import { t } from "@ValenceI18n/t";

@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { ArrImportAskSchema, ArrWantedBatchSchema, ArrWantedSchema } from "./ArrImport";
+import {
+  ArrImportAskSchema,
+  ArrWantedBatchSchema,
+  ArrWantedSchema,
+} from "@ValenceContracts/schemas/ArrImport";
 
 const A_WANTED = {
   key: "radarr:603",

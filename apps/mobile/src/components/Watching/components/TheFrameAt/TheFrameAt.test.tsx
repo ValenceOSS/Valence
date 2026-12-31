@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { TheFrameAt } from "./TheFrameAt";
+import { TheFrameAt } from "@ValenceMobile/components/Watching/components/TheFrameAt/TheFrameAt";
 
 const SHEET = "/api/media/arrival/trickplay/0.jpg";
 

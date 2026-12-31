@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TitleRowSchema } from "@ValenceContracts/schemas/TitleList";
-import { changesOfSheet } from "./changesOfSheet";
+import { changesOfSheet } from "@ValenceScreens/components/AdminArea/components/MediaPanel/changesOfSheet";
 
 const LOOKS = {
   step: null,

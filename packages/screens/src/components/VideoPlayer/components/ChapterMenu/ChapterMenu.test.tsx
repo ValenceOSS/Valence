@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ChapterMenu } from "./ChapterMenu";
+import { ChapterMenu } from "@ValenceScreens/components/VideoPlayer/components/ChapterMenu/ChapterMenu";
 
 const CHAPTERS = [
   { title: "Opening", startSeconds: 0, endSeconds: 300 },

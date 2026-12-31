@@ -1,9 +1,9 @@
-import type { CountedKey } from "./CountedKey";
-import { i18n } from "./i18n";
-import type { Message } from "./MessageSchema";
-import type { StringKey } from "./StringKey";
-import { t } from "./t";
-import { wordsFor } from "./wordsFor";
+import type { CountedKey } from "@ValenceI18n/CountedKey";
+import { i18n } from "@ValenceI18n/i18n";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { StringKey } from "@ValenceI18n/StringKey";
+import { t } from "@ValenceI18n/t";
+import { wordsFor } from "@ValenceI18n/wordsFor";
 
 /**
  * Whether this app's own strings hold a key a server sent.

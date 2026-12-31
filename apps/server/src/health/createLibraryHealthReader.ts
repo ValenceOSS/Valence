@@ -5,11 +5,11 @@ import { and, eq, inArray, isNotNull, isNull, lte, or, sql } from "drizzle-orm";
 import type { HealthItem, HealthList } from "@ValenceContracts/schemas/LibraryHealth";
 import { library, mediaItem, series } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import { findDuplicates } from "./findDuplicates";
-import { countProblemTitles } from "./countProblemTitles";
-import { firstWholeGroups } from "./firstWholeGroups";
-import type { LibraryHealthReader } from "./LibraryHealthReader";
-import { readUnreadableFiles } from "./readUnreadableFiles";
+import { findDuplicates } from "@ValenceServer/health/findDuplicates";
+import { countProblemTitles } from "@ValenceServer/health/countProblemTitles";
+import { firstWholeGroups } from "@ValenceServer/health/firstWholeGroups";
+import type { LibraryHealthReader } from "@ValenceServer/health/LibraryHealthReader";
+import { readUnreadableFiles } from "@ValenceServer/health/readUnreadableFiles";
 
 const SHOWN = 100;
 

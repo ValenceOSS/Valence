@@ -5,8 +5,8 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
 import { BreadcrumbsItem } from "@ValenceLabs/core/components/Breadcrumbs/components/BreadcrumbsItem/BreadcrumbsItem";
-import { foldCrumbs } from "./foldCrumbs";
-import type { BreadcrumbsProps } from "./Breadcrumbs.types";
+import { foldCrumbs } from "@ValenceLabs/core/components/Breadcrumbs/foldCrumbs";
+import type { BreadcrumbsProps } from "@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 
 /** The trail from the top of a place down to where you are, folding its middle into a menu when it runs long and scrolling to keep the end in view. */

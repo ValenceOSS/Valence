@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { describe, expect, it } from "vitest";
-import { CALLER_HEADER } from "./CALLER_HEADER";
-import { settleTheCaller } from "./settleTheCaller";
+import { CALLER_HEADER } from "@ValenceServer/web/CALLER_HEADER";
+import { settleTheCaller } from "@ValenceServer/web/settleTheCaller";
 
 /**
  * An application that answers with the caller's address as every later handler would read it.

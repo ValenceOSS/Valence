@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cityCoverUrl } from "./cityCoverUrl";
+import { cityCoverUrl } from "@ValenceClient/music/cityCoverUrl";
 
 describe("cityCoverUrl", () => {
   it("reads a city’s photograph by its name", () => {

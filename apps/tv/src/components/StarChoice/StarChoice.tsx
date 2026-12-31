@@ -1,5 +1,5 @@
 import { ChoicePanel } from "@ValenceTv/components/ChoicePanel/ChoicePanel";
-import type { StarChoiceProps } from "./StarChoice.types";
+import type { StarChoiceProps } from "@ValenceTv/components/StarChoice/StarChoice.types";
 import { t } from "@ValenceI18n/t";
 
 const OUT_OF = [5, 4, 3, 2, 1] as const;

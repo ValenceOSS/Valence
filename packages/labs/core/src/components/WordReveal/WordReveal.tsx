@@ -1,6 +1,6 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { WordRevealProps } from "./WordReveal.types";
-import "./wordReveal.css";
+import type { WordRevealProps } from "@ValenceLabs/core/components/WordReveal/WordReveal.types";
+import "@ValenceLabs/core/components/WordReveal/wordReveal.css";
 
 const LETTER_STEP = 0.035;
 

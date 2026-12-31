@@ -3,7 +3,7 @@ import { Icon } from "@ValenceUI/Icon";
 import { cn } from "@ValenceUI/cn";
 import { NavLink } from "@ValenceUI/SiteNav/NavLink";
 import { t } from "@ValenceI18n/t";
-import type { NavEntryProps } from "./NavEntry.types";
+import type { NavEntryProps } from "@ValenceUI/NavEntry.types";
 
 const ENTRY_CLASS =
   "group relative z-10 grid w-full grid-cols-[1.5rem_minmax(0,1fr)_auto] items-start gap-3 no-underline outline-none focus-visible:focus-ring";

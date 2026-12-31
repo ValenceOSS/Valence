@@ -1,7 +1,7 @@
 import { LANGUAGES } from "@ValenceI18n/LANGUAGES";
 import { languageName } from "@ValenceI18n/languageName";
 import { t } from "@ValenceI18n/t";
-import { SAME_AS_THE_DEVICE } from "./SAME_AS_THE_DEVICE";
+import { SAME_AS_THE_DEVICE } from "@ValenceClient/language/SAME_AS_THE_DEVICE";
 
 /**
  * The languages somebody can choose, each named in itself, after the choice to choose none and

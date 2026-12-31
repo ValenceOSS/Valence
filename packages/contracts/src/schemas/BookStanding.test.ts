@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SaveBookStandingSchema } from "./BookStanding";
+import { SaveBookStandingSchema } from "@ValenceContracts/schemas/BookStanding";
 
 describe("BookStanding", () => {
   it("reads a book put aside for later, with why and how far in", () => {

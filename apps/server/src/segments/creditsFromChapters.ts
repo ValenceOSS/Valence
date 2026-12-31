@@ -1,6 +1,6 @@
 import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
-import { CREDITS_BOUNDS } from "./SegmentProvider";
-import { kindOfChapter } from "./kindOfChapter";
+import { CREDITS_BOUNDS } from "@ValenceServer/segments/SegmentProvider";
+import { kindOfChapter } from "@ValenceServer/segments/kindOfChapter";
 
 type ChapterCredits = { startSeconds: number; endSeconds: number; isSettled: boolean };
 

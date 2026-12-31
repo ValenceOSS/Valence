@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { titlesOnOwnChapters } from "./titlesOnOwnChapters";
+import { titlesOnOwnChapters } from "@ValenceServer/books/matching/titlesOnOwnChapters";
 
 const chapter = (title: string, startSeconds: number, endSeconds: number) => ({
   title,

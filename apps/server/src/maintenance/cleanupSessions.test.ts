@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanupSessions } from "./cleanupSessions";
+import { cleanupSessions } from "@ValenceServer/maintenance/cleanupSessions";
 describe("cleanupSessions", () => {
   it("reports how many rows it removed in total", async () => {
     const total = await cleanupSessions({

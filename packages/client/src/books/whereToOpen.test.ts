@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whereToOpen } from "./whereToOpen";
+import { whereToOpen } from "@ValenceClient/books/whereToOpen";
 
 const BOOK = "00000000-0000-4000-8000-000000000001";
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { aListedFile } from "@ValenceServer/testing/aListedFile";
-import { listedTitlesOf } from "./listedTitlesOf";
+import { listedTitlesOf } from "@ValenceServer/metadata/listedTitlesOf";
 import type { TitleListQuery } from "@ValenceContracts/schemas/TitleList";
-import { titlesAsked } from "./titlesAsked";
+import { titlesAsked } from "@ValenceServer/metadata/titlesAsked";
 
 const NOW = Date.parse("2026-02-01T00:00:00.000Z");
 

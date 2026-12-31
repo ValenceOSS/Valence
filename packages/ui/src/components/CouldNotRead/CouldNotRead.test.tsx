@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { CouldNotRead } from "./CouldNotRead";
+import { CouldNotRead } from "@ValenceUI/CouldNotRead";
 
 describe("CouldNotRead", () => {
   it("says why where it was told, in place of guessing the server is unreachable", () => {

@@ -1,7 +1,7 @@
 import type { MusicAlbum, MusicTrack } from "@ValenceContracts/schemas/Music";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { t } from "@ValenceI18n/t";
-import type { ShelfItem } from "./ShelfItem.types";
+import type { ShelfItem } from "@ValenceScreens/components/AdminArea/components/MediaPanel/ShelfItem.types";
 
 /**
  * An album's tracks as the rows it opens to on the media shelf, as a series opens to its episodes:

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aSitePage } from "@ValenceRequests/testing/aSitePage";
 import { anAnswer } from "@ValenceRequests/testing/anAnswer";
-import { askThrough } from "./askThrough";
+import { askThrough } from "@ValenceRequests/solver/askThrough";
 
 const A_GET = {
   url: "https://example.org/search?q=a",

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aRequestItem } from "@ValenceRequests/testing/aRequestItem";
 import { anAnimeShow } from "@ValenceRequests/testing/anAnimeShow";
-import { episodesOfVideo } from "./episodesOfVideo";
+import { episodesOfVideo } from "@ValenceRequests/mediaRequests/episodesOfVideo";
 
 const SHOW = { title: "Example Show", aliases: [], anime: null, numberingByGroup: null };
 

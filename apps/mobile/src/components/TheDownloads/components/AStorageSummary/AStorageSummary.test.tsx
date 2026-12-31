@@ -2,7 +2,7 @@ import { act, render, waitFor } from "@testing-library/react-native";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import { thePhonesDiskSpace } from "@ValenceMobile/platform/thePhonesDiskSpace";
 import { t } from "@ValenceI18n/t";
-import { AStorageSummary } from "./AStorageSummary";
+import { AStorageSummary } from "@ValenceMobile/components/TheDownloads/components/AStorageSummary/AStorageSummary";
 
 jest.mock("@ValenceMobile/platform/thePhonesDiskSpace", () => ({ thePhonesDiskSpace: jest.fn() }));
 

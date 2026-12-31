@@ -2,7 +2,7 @@ import { render } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { ABookHead } from "./ABookHead";
+import { ABookHead } from "@ValenceMobile/components/ABookHead/ABookHead";
 
 const COVER = "http://one.local/cover.jpg";
 

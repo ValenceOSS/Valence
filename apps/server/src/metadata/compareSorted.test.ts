@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareSorted } from "./compareSorted";
+import { compareSorted } from "@ValenceServer/metadata/compareSorted";
 
 describe("compareSorted", () => {
   it("compares numbers as numbers and words as words", () => {

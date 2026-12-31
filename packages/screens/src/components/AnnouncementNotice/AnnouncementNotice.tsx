@@ -5,7 +5,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { MarkedText } from "@ValenceScreens/components/MarkedText/MarkedText";
 import type { AlertTone } from "@ValenceLabs/core/components/Alert/Alert.types";
 import type { AnnouncementSeverity } from "@ValenceContracts/schemas/Announcement";
-import type { AnnouncementNoticeProps } from "./AnnouncementNotice.types";
+import type { AnnouncementNoticeProps } from "@ValenceScreens/components/AnnouncementNotice/AnnouncementNotice.types";
 import { t } from "@ValenceI18n/t";
 
 const CLAMP_REMS = 5.5;

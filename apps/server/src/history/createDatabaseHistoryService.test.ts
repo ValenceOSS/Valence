@@ -9,7 +9,7 @@ import {
 } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { createDatabaseHistoryService } from "./createDatabaseHistoryService";
+import { createDatabaseHistoryService } from "@ValenceServer/history/createDatabaseHistoryService";
 
 const STARTING_POSTGRES_MS = 60_000;
 

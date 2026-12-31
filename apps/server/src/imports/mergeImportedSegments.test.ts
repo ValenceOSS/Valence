@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeImportedSegments } from "./mergeImportedSegments";
+import { mergeImportedSegments } from "@ValenceServer/imports/mergeImportedSegments";
 
 describe("mergeImportedSegments", () => {
   it("keeps what Valence found and what somebody set by hand beside what is imported", () => {
