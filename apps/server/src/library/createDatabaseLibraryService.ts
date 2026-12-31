@@ -9,7 +9,7 @@ import { mayBecomeKind } from "@ValenceContracts/functions/mayBecomeKind";
 import { coverEpisodesOf } from "@ValenceServer/library/coverEpisodesOf";
 import { dirname, isAbsolute, relative } from "node:path";
 import { firstAnswerOf } from "@ValenceServer/library/firstAnswerOf";
-import { createVersionChoices } from "./createVersionChoices";
+import { createVersionChoices } from "@ValenceServer/library/createVersionChoices";
 import { createPatternRenames } from "@ValenceServer/rename/createPatternRenames";
 import { underAnyOf } from "@ValenceServer/library/underAnyOf";
 import { hasSomethingStillThere } from "@ValenceServer/visibility/hasSomethingStillThere";
@@ -32,9 +32,9 @@ import { jobBehindTheKey } from "@ValenceServer/library/jobBehindTheKey";
 import { keepKidsFromLibrary } from "@ValenceServer/profiles/limits/keepKidsFromLibrary";
 import { randomUUID } from "node:crypto";
 import { rm, stat } from "node:fs/promises";
-import { stacksIn } from "./placement/stacksIn";
-import { isMediaFile } from "./isMediaFile";
-import { isUnderAny } from "./isUnderAny";
+import { stacksIn } from "@ValenceServer/library/placement/stacksIn";
+import { isMediaFile } from "@ValenceServer/library/isMediaFile";
+import { isUnderAny } from "@ValenceServer/library/isUnderAny";
 import { z } from "zod";
 import {
   and,
@@ -104,10 +104,10 @@ import {
   markJobComplete,
   clearJobCompletion,
   clearJobCompletions,
-} from "./createMediaStore";
-import { previewRequestFor } from "./previewRequestFor";
-import { fetchLogos } from "./fetchLogos";
-import { scanLibrary } from "./scanLibrary";
+} from "@ValenceServer/library/createMediaStore";
+import { previewRequestFor } from "@ValenceServer/library/previewRequestFor";
+import { fetchLogos } from "@ValenceServer/library/fetchLogos";
+import { scanLibrary } from "@ValenceServer/library/scanLibrary";
 import { marksFromProbe } from "@ValenceServer/books/marksFromProbe";
 import { scanBookLibrary } from "@ValenceServer/books/scanBookLibrary";
 import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";
@@ -121,25 +121,31 @@ import type {
   MusicStore,
 } from "@ValenceServer/music/scanMusicLibrary";
 import { readEveryEpisode } from "@ValenceServer/library/readEveryEpisode";
-import { groupIntoShows, buildShowDetail } from "./groupIntoShows";
+import { groupIntoShows, buildShowDetail } from "@ValenceServer/library/groupIntoShows";
 import { episodeEntryId } from "@ValenceServer/calendar/episodeEntryId";
 import { catalogueTitleKey } from "@ValenceServer/calendar/catalogueTitleKey";
 import { createAnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
-import { resolveAiringSeason, resolveNextEpisode, resolveSeriesShape } from "./MetadataProvider";
-import { isSeasonHeld } from "./isSeasonHeld";
-import { seasonSourcesOfFile } from "./seasonSourcesOfFile";
-import { folderOfSeriesKey } from "./folderOfSeriesKey";
+import {
+  resolveAiringSeason,
+  resolveNextEpisode,
+  resolveSeriesShape,
+} from "@ValenceServer/library/MetadataProvider";
+import { isSeasonHeld } from "@ValenceServer/library/isSeasonHeld";
+import { seasonSourcesOfFile } from "@ValenceServer/library/seasonSourcesOfFile";
+import { folderOfSeriesKey } from "@ValenceServer/library/folderOfSeriesKey";
 import { nextEpisodeOf } from "@ValenceServer/library/nextEpisodeOf";
-import { regeneratePreviews } from "./regeneratePreviews";
-import { generateTrickplay } from "./generateTrickplay";
-import { rebuildItemArtefacts } from "./rebuildItemArtefacts";
+import { regeneratePreviews } from "@ValenceServer/library/regeneratePreviews";
+import { forgetWhatTheKindDecided } from "@ValenceServer/library/forgetWhatTheKindDecided";
+import { arrKindOf } from "@ValenceContracts/functions/arrKindOf";
+import { generateTrickplay } from "@ValenceServer/library/generateTrickplay";
+import { rebuildItemArtefacts } from "@ValenceServer/library/rebuildItemArtefacts";
 import { moveMediaFile } from "@ValenceServer/library/moveMediaFile";
 import { deleteMediaFile } from "@ValenceServer/library/deleteMediaFile";
 import { keptCopiesOf } from "@ValenceServer/library/keptCopiesOf";
 import type { MediaFileDeletion } from "@ValenceServer/library/deleteMediaFile";
-import { clearLibraryParts } from "./clearLibraryParts";
-import { createClearableLibrary } from "./createClearableLibrary";
+import { clearLibraryParts } from "@ValenceServer/library/clearLibraryParts";
+import { createClearableLibrary } from "@ValenceServer/library/createClearableLibrary";
 import { readsAgainAfterClearing } from "@ValenceCore/functions/readsAgainAfterClearing";
 import { LIBRARY_PARTS_BY_KIND } from "@ValenceContracts/schemas/LibraryPart";
 import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
@@ -159,13 +165,13 @@ import type {
   ScanResult,
 } from "@ValenceContracts/schemas/Library";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
-import type { MediaFileSystem, ScanPhase, ScannedItem } from "./scanLibrary";
+import type { MediaFileSystem, ScanPhase, ScannedItem } from "@ValenceServer/library/scanLibrary";
 import type {
   AiringSeason,
   CatalogueDescription,
   MetadataProvider,
   SeriesShape,
-} from "./MetadataProvider";
+} from "@ValenceServer/library/MetadataProvider";
 import { LINKED_SCHEME } from "@ValenceServer/linking/catalogue/LINKED_SCHEME";
 import type { CatalogueArtwork } from "@ValenceServer/calendar/CatalogueArtwork";
 import type { CatalogueTitleRef } from "@ValenceServer/calendar/CatalogueTitleRef";
@@ -187,7 +193,7 @@ import type {
   LibraryService,
   ListItemsOptions,
   SeriesDeletion,
-} from "./LibraryService";
+} from "@ValenceServer/library/LibraryService";
 import {
   SCAN_LIBRARY_JOB,
   READ_AGAIN_JOB,
@@ -2039,21 +2045,32 @@ const createDatabaseLibraryService = ({
         return null;
       }
 
+      const held = LibraryKindSchema.catch("movies").parse(before.kind);
       const becomes =
         input.kind === undefined ||
-        !mayBecomeKind(LibraryKindSchema.catch("movies").parse(before.kind), input.kind)
+        input.kind === held ||
+        before.linkedServerId !== null ||
+        !mayBecomeKind(held, input.kind)
           ? null
           : input.kind;
+
+      if (becomes !== null) {
+        await jobs.cancelFor(libraryId);
+      }
 
       await db
         .update(library)
         .set({
           ...(becomes === null
-            ? {}
+            ? input.flavour === undefined
+              ? {}
+              : { flavour: input.flavour }
             : {
                 kind: becomes,
-                flavour: null,
-                ...(becomes === "anime" ? { requestFulfilment: null } : {}),
+                flavour: input.flavour ?? null,
+                ...(becomes === "anime" || arrKindOf(becomes) !== arrKindOf(held)
+                  ? { requestFulfilment: null }
+                  : {}),
               }),
           defaultAudioLanguage: input.defaultAudioLanguage,
           ...(input.filesAtOnce === undefined ? {} : { filesAtOnce: input.filesAtOnce }),
@@ -2087,8 +2104,17 @@ const createDatabaseLibraryService = ({
         })
         .where(eq(library.id, libraryId));
 
-      if (becomes !== null && becomes !== before.kind) {
+      if (becomes !== null) {
         await keepKidsFromLibrary(db, libraryId);
+
+        for (const picture of await forgetWhatTheKindDecided(db, libraryId, becomes)) {
+          await images?.forget(picture).catch((error: Error) => {
+            onProblem?.(picture, verbatimMessage(describeFailure(error)));
+          });
+        }
+
+        shapes.clear();
+        await jobs.enqueue(SCAN_LIBRARY_JOB, { libraryId, force: true }, libraryId);
       }
 
       if (!before.looksUpArtwork && input.looksUpArtwork === true) {
