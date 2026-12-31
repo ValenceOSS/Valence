@@ -12,7 +12,7 @@ import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { DeviceGrant } from "@ValenceClient/session/auth";
-import type { PhoneSignInProps } from "./PhoneSignIn.types";
+import type { PhoneSignInProps } from "@ValenceTv/components/PhoneSignIn/PhoneSignIn.types";
 import { t } from "@ValenceI18n/t";
 import { tParts } from "@ValenceI18n/tParts";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";

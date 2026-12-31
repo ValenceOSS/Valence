@@ -29,7 +29,7 @@ import {
 import { StyleSheet } from "react-native";
 import { readableTitle } from "@ValenceCore/books/readableTitle";
 import { ABookmarksPage } from "@ValenceMobile/components/AReader/components/AReaderSheet/components/ABookmarksPage/ABookmarksPage";
-import type { AReaderSheetProps } from "./AReaderSheet.types";
+import type { AReaderSheetProps } from "@ValenceMobile/components/AReader/components/AReaderSheet/AReaderSheet.types";
 import { t } from "@ValenceI18n/t";
 
 const INDENT = 16;

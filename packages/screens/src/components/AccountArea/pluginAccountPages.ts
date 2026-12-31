@@ -1,5 +1,5 @@
 import type { PluginContributions } from "@ValenceContracts/schemas/Plugin";
-import type { PluginAccountPage } from "./AccountArea.types";
+import type { PluginAccountPage } from "@ValenceScreens/components/AccountArea/AccountArea.types";
 
 /**
  * The account pages plugins add, each named the way it is addressed in the account dialog: the

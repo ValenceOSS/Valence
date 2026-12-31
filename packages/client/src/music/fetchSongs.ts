@@ -1,7 +1,7 @@
 import { readFromServer } from "@ValenceClient/query/readFromServer";
 import { MusicSongPageSchema } from "@ValenceContracts/schemas/MusicSongs";
 import type { MusicSongPage } from "@ValenceContracts/schemas/MusicSongs";
-import type { SongsWanted } from "./SongsWanted";
+import type { SongsWanted } from "@ValenceClient/music/SongsWanted";
 
 /**
  * Reads a page of every song this profile may hear, in the order and narrowed the way asked.

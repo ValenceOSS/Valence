@@ -2,10 +2,10 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { SchemaOutcome } from "@ValenceLabs/core/components/Form/StandardSchema";
-import type { FieldValue } from "./Field.types";
+import type { FieldValue } from "@ValenceLabs/core/components/Field/Field.types";
 import { Form } from "@ValenceLabs/core/components/Form/Form";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
-import { Field } from "./Field";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
 
 describe("Field", () => {
   it("labels and describes what it holds", () => {

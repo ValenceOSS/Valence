@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { aCalendarEntry } from "@ValenceClient/testing/aCalendarEntry";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { CalendarPage } from "./CalendarPage";
+import { CalendarPage } from "@ValenceScreens/components/CalendarPage/CalendarPage";
 import type * as Calendar from "@ValenceClient/calendar/fetchReleaseCalendar";
 
 const fetchReleaseCalendar = vi.fn<typeof Calendar.fetchReleaseCalendar>();

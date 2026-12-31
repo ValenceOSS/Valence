@@ -1,7 +1,7 @@
 import { View } from "react-native";
 import { requireNativeView } from "expo";
 import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
-import type { ABlurProps, NativeBlurProps } from "./ABlur.types";
+import type { ABlurProps, NativeBlurProps } from "@ValenceMobile/components/ABlur/ABlur.types";
 
 const TheBlur = requireNativeView<NativeBlurProps>("ValenceBlur");
 

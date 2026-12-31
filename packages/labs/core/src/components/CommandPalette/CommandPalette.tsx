@@ -8,8 +8,8 @@ import type {
   CommandPaletteGroup,
   CommandPaletteItem,
   CommandPaletteProps,
-} from "./CommandPalette.types";
-import { matches } from "./matches";
+} from "@ValenceLabs/core/components/CommandPalette/CommandPalette.types";
+import { matches } from "@ValenceLabs/core/components/CommandPalette/matches";
 import "@ValenceLabs/core/components/Dropdown/dropdown.css";
 import { dialogFootStyles } from "@ValenceLabs/core/components/DialogFooter/dialogFootStyles";
 import { dialogHeadStyles } from "@ValenceLabs/core/components/DialogHeader/dialogHeadStyles";

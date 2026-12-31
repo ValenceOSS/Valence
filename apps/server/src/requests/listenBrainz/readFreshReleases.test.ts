@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFreshReleases } from "./readFreshReleases";
+import { readFreshReleases } from "@ValenceServer/requests/listenBrainz/readFreshReleases";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 

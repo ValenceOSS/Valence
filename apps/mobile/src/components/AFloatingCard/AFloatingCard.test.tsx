@@ -1,6 +1,6 @@
 import { Text } from "react-native";
 import { render } from "@testing-library/react-native";
-import { AFloatingCard } from "./AFloatingCard";
+import { AFloatingCard } from "@ValenceMobile/components/AFloatingCard/AFloatingCard";
 
 describe("AFloatingCard", () => {
   it("draws nothing until it is out", async () => {

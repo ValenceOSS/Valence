@@ -1,8 +1,8 @@
 import i18next from "i18next";
 import type { i18n as I18n } from "i18next";
-import English from "./locales/en.json";
-import { GAP_FILLER } from "./GAP_FILLER";
-import { STOPS } from "./STOPS";
+import English from "@ValenceI18n/locales/en.json";
+import { GAP_FILLER } from "@ValenceI18n/GAP_FILLER";
+import { STOPS } from "@ValenceI18n/STOPS";
 
 const i18n: I18n = i18next.createInstance();
 

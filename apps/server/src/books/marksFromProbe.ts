@@ -1,4 +1,4 @@
-import { chapterTitleOf } from "./chapterTitleOf";
+import { chapterTitleOf } from "@ValenceServer/books/chapterTitleOf";
 import type { ChapterMark } from "@ValenceContracts/schemas/Book";
 
 type ProbedChapter = { title: string | null; startSeconds: number; endSeconds: number };

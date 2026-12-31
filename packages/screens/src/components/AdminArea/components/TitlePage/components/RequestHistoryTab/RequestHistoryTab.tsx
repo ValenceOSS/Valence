@@ -25,7 +25,7 @@ import type { RequestStage } from "@ValenceClient/requests/RequestStage";
 import type { RequestStep, RequestStepOutcome } from "@ValenceClient/requests/RequestStep";
 import type { RequestNow } from "@ValenceContracts/schemas/RequestNow";
 import { useTakingTurns } from "@ValenceScreens/requests/useTakingTurns";
-import type { RequestHistoryTabProps } from "./RequestHistoryTab.types";
+import type { RequestHistoryTabProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestHistoryTab/RequestHistoryTab.types";
 
 const WHEN = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",

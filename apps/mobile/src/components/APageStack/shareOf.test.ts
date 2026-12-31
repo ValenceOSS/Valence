@@ -1,4 +1,4 @@
-import { shareOf } from "./shareOf";
+import { shareOf } from "@ValenceMobile/components/APageStack/shareOf";
 
 describe("shareOf", () => {
   it("says how much of the way across a finger has moved", () => {

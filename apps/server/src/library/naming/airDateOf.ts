@@ -1,4 +1,4 @@
-import type { EpisodePath } from "./EpisodePath.types";
+import type { EpisodePath } from "@ValenceServer/library/naming/EpisodePath.types";
 
 /**
  * The day an episode named by its air date aired, written as the catalogue writes it.

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { A_MUSIC_TRACK_FOR_TEST } from "@ValenceServer/music/A_MUSIC_TRACK_FOR_TEST";
-import { createAppListening } from "./createAppListening";
+import { createAppListening } from "@ValenceServer/music/apps/createAppListening";
 
 const APP = {
   appPasswordId: "pw1",

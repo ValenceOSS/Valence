@@ -1,5 +1,5 @@
-import { refuseForTrouble } from "./refuseForTrouble";
-import { troubleWatch } from "./troubleWatch";
+import { refuseForTrouble } from "@ValenceServer/sources/refuseForTrouble";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
 
 /**
  * Runs a search, and where it found nothing because a site it asked was failing, says so — so a

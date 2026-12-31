@@ -47,7 +47,7 @@ import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 import type { MusicItem } from "@ValenceTv/music/MusicItem";
 import type { SongsWanted } from "@ValenceClient/music/SongsWanted";
 import type { MusicTrack } from "@ValenceContracts/schemas/Music";
-import type { MusicProps } from "./Music.types";
+import type { MusicProps } from "@ValenceTv/screens/Music/Music.types";
 import { t } from "@ValenceI18n/t";
 
 const ACROSS = 4;

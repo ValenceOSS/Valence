@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalogueTitleOfRequest } from "./catalogueTitleOfRequest";
+import { catalogueTitleOfRequest } from "@ValenceClient/requests/catalogueTitleOfRequest";
 
 const NO_IDS = { tmdbId: null, musicBrainzId: null, openLibraryId: null, seriesAsin: null };
 

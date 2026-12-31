@@ -10,7 +10,7 @@ import type {
   ArrWantedOutcome,
 } from "@ValenceContracts/schemas/ArrImport";
 import type { Sent } from "@ValenceClient/requests/sendToRequests";
-import { ArrImportStep } from "./ArrImportStep";
+import { ArrImportStep } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep";
 import type { RequestsAvailability } from "@ValenceContracts/schemas/Requests";
 
 const fetchRequestsAvailability = vi.fn<() => Promise<RequestsAvailability>>();
@@ -120,10 +120,9 @@ describe("ArrImportStep", () => {
     renderInAnAddress(<ArrImportStep onSkip={onSkip} />);
 
     expect(await screen.findByText("Requests aren’t enabled")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "How to enable requests" })).toHaveAttribute(
-      "href",
-      "https://docs.getvalence.app/install/requesting#switching-it-on",
-    );
+    expect(
+      screen.getByRole("link", { name: "How to enable requests(opens in a new tab)" }),
+    ).toHaveAttribute("href", "https://docs.getvalence.app/install/requesting#switching-it-on");
 
     await userEvent.click(screen.getByRole("button", { name: "Skip this" }));
 

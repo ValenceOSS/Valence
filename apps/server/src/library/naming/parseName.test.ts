@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseName } from "./parseName";
+import { parseName } from "@ValenceServer/library/naming/parseName";
 
 describe("parseName", () => {
   it("takes the year off and cuts the release noise after it", () => {

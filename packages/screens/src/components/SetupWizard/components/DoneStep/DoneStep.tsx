@@ -1,17 +1,35 @@
-import { motion, useReducedMotionConfig } from "motion/react";
-import { Alert as AlertIcon, Check as CheckIcon, Minus as MinusIcon } from "@keyline-icons/react";
-import { Callout } from "@ValenceUI/Callout";
-import { Icon } from "@ValenceUI/Icon";
-import { revealItemVariants, staggerVariants } from "@ValenceUI/animations/reveal";
-import { cn } from "@ValenceUI/cn";
+import { Check as CheckIcon, X as CrossIcon } from "@keyline-icons/react";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 import { t } from "@ValenceI18n/t";
-import { WelcomeToValence } from "@ValenceScreens/components/WelcomeToValence/WelcomeToValence";
-import type { DoneStepProps } from "./DoneStep.types";
+import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
+import type { DoneStepProps } from "@ValenceScreens/components/SetupWizard/components/DoneStep/DoneStep.types";
+
+const ROW_ARRIVES = [
+  "[animation-delay:0.3s]",
+  "[animation-delay:0.65s]",
+  "[animation-delay:1s]",
+  "[animation-delay:1.35s]",
+  "[animation-delay:1.7s]",
+] as const;
+
+const MARK_ARRIVES = [
+  "[animation-delay:0.5s]",
+  "[animation-delay:0.85s]",
+  "[animation-delay:1.2s]",
+  "[animation-delay:1.55s]",
+  "[animation-delay:1.9s]",
+] as const;
 
 /**
- * The end of setting up, drawn as every first sign-in ends, with the household's name back at them,
- * and under it what came of setting up: the account, the addresses trusted, the catalogue key, the libraries and
- * anything imported, each said as done or as left for later, and the way into Valence. Where
+ * The last step of setting up, welcoming them to Valence, and under it what came of setting up: the account, the addresses trusted, the catalogue key, the libraries and
+ * anything imported, each said as done or as left for later, arriving one row after another with a
+ * tick or a cross, and the way into Valence. Where
  * the HTTPS choice needs the server started again, it says so before anybody finds out the hard way.
  *
  * @param username - The administrator's username, where this visit made it.
@@ -31,8 +49,6 @@ const DoneStep = ({
   restartRequired,
   onFinish,
 }: DoneStepProps) => {
-  const prefersReducedMotion = useReducedMotionConfig();
-
   const lines: { id: string; isDone: boolean; text: string }[] = [
     ...(username === null
       ? []
@@ -90,45 +106,47 @@ const DoneStep = ({
   ];
 
   return (
-    <WelcomeToValence name={t("common.valence")} onFinished={onFinish}>
-      <div className="flex flex-col gap-5">
-        <motion.ul
-          variants={staggerVariants}
-          initial="hidden"
-          animate="shown"
-          className="flex flex-col"
-        >
-          {lines.map((line, index) => (
-            <motion.li
+    <SetupStepFrame
+      title={t("common.welcomeToName", { name: t("common.valence") })}
+      lead={t("screens.welcomeToValence.youAreAllSetYouCanChange")}
+      actions={
+        <Button variant="primary" morph={false} onClick={onFinish}>
+          {t("screens.welcomeToValence.startWatching")}
+        </Button>
+      }
+    >
+      <Card padding="none">
+        <List inset>
+          {lines.map((line, at) => (
+            <ListRow
               key={line.id}
-              custom={index}
-              variants={revealItemVariants(prefersReducedMotion)}
-              className="flex items-center gap-3 border-b border-[var(--surface-line)] py-2.5 last:border-b-0"
-            >
-              <Icon
-                of={line.isDone ? CheckIcon : MinusIcon}
-                size={16}
-                {...(line.isDone ? {} : { tone: "muted" as const })}
-              />
-
-              <span className={cn("text-sm", line.isDone ? "text-text" : "text-text-muted")}>
-                {line.text}
-              </span>
-            </motion.li>
+              title={line.text}
+              className={cn(
+                "animate-[v-letter-fade_0.4s_ease-out_both]",
+                ROW_ARRIVES[at] ?? ROW_ARRIVES[4],
+              )}
+              media={
+                <span
+                  className={cn(
+                    "flex origin-center animate-[v-letter-bubble_0.5s_var(--ease-bounce)_both] motion-reduce:animate-[v-letter-fade_0.2s_ease-out_both]",
+                    line.isDone ? "text-text" : "text-muted",
+                    MARK_ARRIVES[at] ?? MARK_ARRIVES[4],
+                  )}
+                >
+                  <Icon of={line.isDone ? CheckIcon : CrossIcon} />
+                </span>
+              }
+            />
           ))}
-        </motion.ul>
+        </List>
+      </Card>
 
-        {restartRequired ? (
-          <Callout
-            tone="warning"
-            icon={AlertIcon}
-            title={t("screens.setupWizard.doneStep.startValenceAgain")}
-          >
-            {t("screens.setupWizard.doneStep.theHttpsChoiceHoldsOnceItStartsAgain")}
-          </Callout>
-        ) : null}
-      </div>
-    </WelcomeToValence>
+      {restartRequired ? (
+        <Alert tone="warning" title={t("screens.setupWizard.doneStep.startValenceAgain")}>
+          {t("screens.setupWizard.doneStep.theHttpsChoiceHoldsOnceItStartsAgain")}
+        </Alert>
+      ) : null}
+    </SetupStepFrame>
   );
 };
 

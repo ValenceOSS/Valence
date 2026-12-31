@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSameTitle } from "./isSameTitle";
+import { isSameTitle } from "@ValenceRequests/mediaRequests/isSameTitle";
 
 describe("isSameTitle", () => {
   it("sees past punctuation, case, accents and ampersands", () => {

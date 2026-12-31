@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HomeFeatures } from "./HomeFeatures";
+import { HomeFeatures } from "@ValenceLanding/components/HomePage/components/HomeFeatures/HomeFeatures";
 import type * as Motion from "motion/react";
 import type { FeatureStageProps } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/FeatureStage.types";
 

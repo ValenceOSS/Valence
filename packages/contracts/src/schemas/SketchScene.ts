@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { LetterFontSchema } from "./LetterFont";
+import { LetterFontSchema } from "@ValenceContracts/schemas/LetterFont";
 
 const SKETCH_SPACE = 1000;
 

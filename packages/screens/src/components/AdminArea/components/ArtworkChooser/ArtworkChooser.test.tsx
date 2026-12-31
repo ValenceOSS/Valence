@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ArtworkChooser } from "./ArtworkChooser";
+import { ArtworkChooser } from "@ValenceScreens/components/AdminArea/components/ArtworkChooser/ArtworkChooser";
 import type { ReactNode } from "react";
 
 Object.defineProperty(URL, "createObjectURL", {

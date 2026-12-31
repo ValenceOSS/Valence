@@ -1,5 +1,5 @@
 import { render, userEvent } from "@testing-library/react-native";
-import { APinPad } from "./APinPad";
+import { APinPad } from "@ValenceMobile/components/APinEntry/components/APinPad/APinPad";
 
 describe("APinPad", () => {
   it("takes no digits while it is disabled", async () => {

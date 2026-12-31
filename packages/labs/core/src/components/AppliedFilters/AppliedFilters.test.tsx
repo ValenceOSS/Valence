@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AppliedFilters } from "./AppliedFilters";
+import { AppliedFilters } from "@ValenceLabs/core/components/AppliedFilters/AppliedFilters";
 
 const GROUPS = [{ name: "Genre", options: [{ id: "drama", label: "Drama" }] }];
 

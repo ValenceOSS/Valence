@@ -23,9 +23,9 @@ import { describeCodecTrade } from "@ValenceCore/functions/describeCodecTrade";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import { judgeFreeSpace } from "@ValenceCore/functions/judgeFreeSpace";
 import { Choice } from "@ValenceScreens/components/Choice/Choice";
-import { FileGroup } from "./components/FileGroup/FileGroup";
-import { groupIntoThings } from "./groupIntoThings";
-import { useWeighing } from "./useWeighing";
+import { FileGroup } from "@ValenceScreens/components/ReencodeDialog/components/FileGroup/FileGroup";
+import { groupIntoThings } from "@ValenceScreens/components/ReencodeDialog/groupIntoThings";
+import { useWeighing } from "@ValenceScreens/components/ReencodeDialog/useWeighing";
 import { describeSaving } from "@ValenceScreens/components/AdminArea/components/EncodingPanel/describeSaving";
 import { isLargerThan } from "@ValenceScreens/components/AdminArea/components/EncodingPanel/isLargerThan";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
@@ -37,7 +37,7 @@ import type {
   ReencodeSettings,
 } from "@ValenceContracts/schemas/Reencode";
 import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
-import type { ReencodeDialogProps } from "./ReencodeDialog.types";
+import type { ReencodeDialogProps } from "@ValenceScreens/components/ReencodeDialog/ReencodeDialog.types";
 
 const NOTHING_CHOSEN: readonly MediaSummary[] = [];
 

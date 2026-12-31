@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { drawnAvatarUrl } from "./drawnAvatarUrl";
+import { drawnAvatarUrl } from "@ValenceContracts/functions/drawnAvatarUrl";
 
 describe("drawnAvatarUrl", () => {
   it("names the style and the seed, and the colour behind the face where there is one", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readerFrameOf } from "./readerFrameOf";
+import { readerFrameOf } from "@ValenceServer/library/unreadable/readerFrameOf";
 
 /**
  * An error with the stack a reader's failure has.

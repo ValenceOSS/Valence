@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { STARTED_AFTER_SECONDS } from "@ValenceContracts/schemas/WatchProgress";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
-import { hasWatchedAnything } from "./hasWatchedAnything";
+import { hasWatchedAnything } from "@ValenceClient/playback/hasWatchedAnything";
 
 const progressOf = (change: Partial<WatchProgress> = {}): WatchProgress => ({
   mediaId: "00000000-0000-4000-8000-000000000001",

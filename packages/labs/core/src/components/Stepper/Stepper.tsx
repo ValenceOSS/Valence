@@ -1,8 +1,8 @@
 import { StepperBar } from "@ValenceLabs/core/components/Stepper/components/StepperBar/StepperBar";
 import { StepperList } from "@ValenceLabs/core/components/Stepper/components/StepperList/StepperList";
-import type { StepperProps } from "./Stepper.types";
+import type { StepperProps } from "@ValenceLabs/core/components/Stepper/Stepper.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import "./stepper.css";
+import "@ValenceLabs/core/components/Stepper/stepper.css";
 
 const stepOf = (n: number, total: number) => `Step ${n} of ${total}`;
 

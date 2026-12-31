@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { RenameDeviceDialog } from "./RenameDeviceDialog";
+import { RenameDeviceDialog } from "@ValenceScreens/components/DeviceList/components/RenameDeviceDialog/RenameDeviceDialog";
 
 const draw = (
   renamed: string | null = "Kitchen iPad",

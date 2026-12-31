@@ -1,4 +1,4 @@
-import { sendToLiveTv } from "./sendToLiveTv";
+import { sendToLiveTv } from "@ValenceClient/live/sendToLiveTv";
 import { LiveStreamSchema } from "@ValenceContracts/schemas/LiveTv";
 import type { Sent } from "@ValenceClient/requests/sendToRequests";
 import type { LiveLeaving, LiveStream } from "@ValenceContracts/schemas/LiveTv";

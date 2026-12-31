@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { findArtistOnMusicBrainz } from "./findArtistOnMusicBrainz";
+import { findArtistOnMusicBrainz } from "@ValenceServer/music/web/findArtistOnMusicBrainz";
 
 const PINK_FLOYD = "83d91898-7763-47d7-b03b-b92132375c47";
 

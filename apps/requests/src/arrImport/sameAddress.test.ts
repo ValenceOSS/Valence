@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sameAddress } from "./sameAddress";
+import { sameAddress } from "@ValenceRequests/arrImport/sameAddress";
 
 describe("sameAddress", () => {
   it("ignores the case of the host and a trailing slash", () => {

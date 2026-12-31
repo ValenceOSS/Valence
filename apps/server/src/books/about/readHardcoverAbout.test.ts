@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { readHardcoverAbout } from "./readHardcoverAbout";
+import { readHardcoverAbout } from "@ValenceServer/books/about/readHardcoverAbout";
 
 const BOOK = {
   id: 7,

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { StopDownloadDialog } from "./StopDownloadDialog";
+import { StopDownloadDialog } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/StopDownloadDialog/StopDownloadDialog";
 
 const DOWNLOAD = { downloadId: "d1", releaseTitle: "Film.2021.720p", items: [], queued: null };
 

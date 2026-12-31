@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { personJellyfinId } from "./personJellyfinId";
-import { personOfJellyfinId } from "./personOfJellyfinId";
-import { uuidOfJellyfinId } from "./uuidOfJellyfinId";
+import { personJellyfinId } from "@ValenceServer/jellyfin/personJellyfinId";
+import { personOfJellyfinId } from "@ValenceServer/jellyfin/personOfJellyfinId";
+import { uuidOfJellyfinId } from "@ValenceServer/jellyfin/uuidOfJellyfinId";
 
 describe("personJellyfinId", () => {
   it("is thirty-two digits that turn back into the person", () => {

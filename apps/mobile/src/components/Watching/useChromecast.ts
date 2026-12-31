@@ -17,7 +17,10 @@ import {
 } from "@ValenceClient/playback/startPlaybackSession";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { thePhonesProfile } from "@ValenceMobile/playback/thePhonesProfile";
-import type { AChromecast, AChromecastAsk } from "./useChromecast.types";
+import type {
+  AChromecast,
+  AChromecastAsk,
+} from "@ValenceMobile/components/Watching/useChromecast.types";
 
 const STREAM = "application/x-mpegurl";
 

@@ -6,7 +6,7 @@ import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { APreviewButtonProps } from "./APreviewButton.types";
+import type { APreviewButtonProps } from "@ValenceMobile/components/APreviewButton/APreviewButton.types";
 import { t } from "@ValenceI18n/t";
 
 const NUMBER_EDGE = 30;

@@ -5,7 +5,7 @@ import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
 import { useStars } from "@ValenceClient/library/useStars";
 import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
 import type { HouseholdRating } from "@ValenceContracts/schemas/Rating";
-import type { RatingPanelProps } from "./RatingPanel.types";
+import type { RatingPanelProps } from "@ValenceScreens/components/RatingPanel/RatingPanel.types";
 import { t } from "@ValenceI18n/t";
 
 const NOTHING: HouseholdRating = { average: null, count: 0 };

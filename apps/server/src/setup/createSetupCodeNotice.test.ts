@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createSetupCodeNotice } from "./createSetupCodeNotice";
+import { createSetupCodeNotice } from "@ValenceServer/setup/createSetupCodeNotice";
 
 const CODE = "K7QD-3MXP-9RTA-WZ4H";
 

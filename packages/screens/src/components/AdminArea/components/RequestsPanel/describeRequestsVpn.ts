@@ -2,7 +2,7 @@ import { translateMessageIfAny } from "@ValenceI18n/translateMessageIfAny";
 import { t } from "@ValenceI18n/t";
 import { docsFor } from "@ValenceCore/functions/docsFor";
 import type { RequestsOverview } from "@ValenceContracts/schemas/Requests";
-import type { RequestsHealth } from "./RequestsHealth.types";
+import type { RequestsHealth } from "@ValenceScreens/components/AdminArea/components/RequestsPanel/RequestsHealth.types";
 
 /**
  * Says how the VPN the requests service downloads through is, as a badge and the line beneath it.

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { TitlePartPage } from "./TitlePartPage";
+import { TitlePartPage } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePartPage/TitlePartPage";
 import type { ComponentProps } from "react";
 
 const drawn = (change: Partial<ComponentProps<typeof TitlePartPage>> = {}) => {

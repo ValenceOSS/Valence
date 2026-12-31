@@ -24,7 +24,7 @@ import type { Spot } from "@ValenceTv/components/Flight/Flight.types";
 import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
 import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import type { ChooseProfileProps } from "./ChooseProfile.types";
+import type { ChooseProfileProps } from "@ValenceTv/screens/ChooseProfile/ChooseProfile.types";
 import { t } from "@ValenceI18n/t";
 import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";

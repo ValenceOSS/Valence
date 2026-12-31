@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- why a trailer could not be found, written to the server's log, which stays English */
 import { execFile } from "node:child_process";
-import type { TrailerAnswer } from "./TrailerAnswer";
-import type { YtDlpSetup } from "./YtDlpSetup";
+import type { TrailerAnswer } from "@ValenceServer/requests/trailers/TrailerAnswer";
+import type { YtDlpSetup } from "@ValenceServer/requests/trailers/YtDlpSetup";
 
 type Ran = {
   failure: { code: string | null; message: string } | null;

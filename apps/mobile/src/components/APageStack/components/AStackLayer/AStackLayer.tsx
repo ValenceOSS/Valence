@@ -4,7 +4,7 @@ import { Screen } from "react-native-screens";
 import { AGrabber } from "@ValenceMobile/components/APageStack/components/AGrabber/AGrabber";
 import { IS_ON_TOP } from "@ValenceMobile/components/APageStack/IS_ON_TOP";
 import { PLACE } from "@ValenceMobile/components/APageStack/PLACE";
-import type { AStackLayerProps } from "./AStackLayer.types";
+import type { AStackLayerProps } from "@ValenceMobile/components/APageStack/components/AStackLayer/AStackLayer.types";
 
 const UNDER_SHIFT = 0.3;
 

@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { PasskeyStep } from "./PasskeyStep";
+import { PasskeyStep } from "@ValenceScreens/components/HouseholdOnboarding/components/PasskeyStep/PasskeyStep";
 
 const hasAPassword = vi.hoisted(() => vi.fn<() => Promise<boolean>>());
 const listPasskeys = vi.hoisted(() => vi.fn<() => Promise<{ id: string }[]>>());

@@ -26,11 +26,11 @@ import { AUDIOBOOK_SOURCE_NAMES } from "@ValenceScreens/components/AdminArea/com
 import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
 import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES";
 import { SwitchList } from "@ValenceScreens/components/AdminArea/components/SwitchList/SwitchList";
-import { ReviewOne } from "./components/ReviewOne/ReviewOne";
+import { ReviewOne } from "@ValenceScreens/components/AdminArea/components/AudiobookAutoMatchDialog/components/ReviewOne/ReviewOne";
 import { AUDIOBOOK_FIELDS } from "@ValenceContracts/schemas/AudiobookMatch";
 import type { AudiobookMatch } from "@ValenceContracts/schemas/AudiobookMatch";
 import type { Book } from "@ValenceContracts/schemas/Book";
-import type { AudiobookAutoMatchDialogProps } from "./AudiobookAutoMatchDialog.types";
+import type { AudiobookAutoMatchDialogProps } from "@ValenceScreens/components/AdminArea/components/AudiobookAutoMatchDialog/AudiobookAutoMatchDialog.types";
 import { t } from "@ValenceI18n/t";
 
 type Outcome =

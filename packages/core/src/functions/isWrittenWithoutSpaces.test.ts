@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isWrittenWithoutSpaces } from "./isWrittenWithoutSpaces";
+import { isWrittenWithoutSpaces } from "@ValenceCore/functions/isWrittenWithoutSpaces";
 
 describe("isWrittenWithoutSpaces", () => {
   it("knows the scripts that put no spaces between words", () => {

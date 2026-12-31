@@ -20,12 +20,12 @@ import { FIELD_SURFACE } from "@ValenceUI/tokens/FIELD_SURFACE";
 import { FIELD_TEXT } from "@ValenceUI/tokens/FIELD_TEXT";
 import type { IconGlyph } from "@ValenceUI/Icon.types";
 import { t } from "@ValenceI18n/t";
-import { HeightGrip } from "./components/HeightGrip/HeightGrip";
-import { LinkPanel } from "./components/LinkPanel/LinkPanel";
-import { fromEditorDocument } from "./fromEditorDocument";
-import { messageExtensions } from "./messageExtensions";
-import { toEditorContent } from "./toEditorContent";
-import type { RichTextFieldProps } from "./RichTextField.types";
+import { HeightGrip } from "@ValenceUI/HeightGrip";
+import { LinkPanel } from "@ValenceUI/LinkPanel";
+import { fromEditorDocument } from "@ValenceUI/fromEditorDocument";
+import { messageExtensions } from "@ValenceUI/messageExtensions";
+import { toEditorContent } from "@ValenceUI/toEditorContent";
+import type { RichTextFieldProps } from "@ValenceUI/RichTextField.types";
 
 const MIN_HEIGHT = 128;
 

@@ -7,7 +7,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { findMissingAlbums } from "@ValenceClient/requests/fetchAskable";
 import { askForMedia } from "@ValenceClient/requests/fetchMediaRequests";
 import { fetchProfilesOnOffer } from "@ValenceClient/requests/fetchProfiles";
-import { ARequestMissingSongs } from "./ARequestMissingSongs";
+import { ARequestMissingSongs } from "@ValenceMobile/components/ARequestMissingSongs/ARequestMissingSongs";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 import type { MissingAlbum } from "@ValenceContracts/schemas/MissingAlbums";
 

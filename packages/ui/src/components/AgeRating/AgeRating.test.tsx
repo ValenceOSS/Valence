@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { AgeRating } from "./AgeRating";
+import { AgeRating } from "@ValenceUI/AgeRating";
 
 describe("AgeRating", () => {
   it("shows a certificate as its board's own mark, said aloud with the board's name", () => {

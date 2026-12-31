@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { verbatimMessage } from "./verbatimMessage";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 
 describe("verbatimMessage", () => {
   it("holds text from elsewhere with no key", () => {

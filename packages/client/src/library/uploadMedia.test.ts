@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { UPLOAD_PIECE_BYTES } from "@ValenceContracts/schemas/UploadPieces";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { readUnfinishedUploads } from "./unfinishedUploads";
-import { uploadMedia } from "./uploadMedia";
+import { readUnfinishedUploads } from "@ValenceClient/library/unfinishedUploads";
+import { uploadMedia } from "@ValenceClient/library/uploadMedia";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Answer = { ok: boolean; status: number; json: () => Promise<JsonValue> };

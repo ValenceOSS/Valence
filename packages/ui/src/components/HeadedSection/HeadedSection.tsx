@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { Well } from "@ValenceUI/Well";
 import { cn } from "@ValenceUI/cn";
-import type { HeadedSectionProps } from "./HeadedSection.types";
+import type { HeadedSectionProps } from "@ValenceUI/HeadedSection.types";
 
 /**
  * A part of a page with a heading, laid flat on the page: a small title over a thin line, with

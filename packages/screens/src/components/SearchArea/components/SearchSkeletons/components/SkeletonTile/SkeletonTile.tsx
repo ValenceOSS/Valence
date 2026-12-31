@@ -1,6 +1,6 @@
 import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { SkeletonTileProps } from "./SkeletonTile.types";
+import type { SkeletonTileProps } from "@ValenceScreens/components/SearchArea/components/SearchSkeletons/components/SkeletonTile/SkeletonTile.types";
 
 /**
  * One result still on its way: its cover, and the two lines of caption beneath it.

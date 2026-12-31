@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { anArrApp } from "@ValenceRequests/arrApps/testing/anArrApp";
 import { aFakeArr } from "@ValenceRequests/arrApps/testing/aFakeArr";
-import { createArrCaller } from "./createArrCaller";
-import { readArrChoices } from "./readArrChoices";
+import { createArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import { readArrChoices } from "@ValenceRequests/arrApps/readArrChoices";
 
 describe("readArrChoices", () => {
   it("reads Radarr’s root folders and quality profiles", async () => {

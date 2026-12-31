@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { twoLinkingServers } from "@ValenceServer/testing/twoLinkingServers";
 import { createMemoryLinkSharingStore } from "@ValenceServer/linking/createMemoryLinkSharingStore";
-import { createLinkedAsker } from "./createLinkedAsker";
-import { createPersonScope } from "./createPersonScope";
+import { createLinkedAsker } from "@ValenceServer/linking/content/createLinkedAsker";
+import { createPersonScope } from "@ValenceServer/linking/content/createPersonScope";
 import type { PeerClient } from "@ValenceServer/linking/createPeerClient";
 
 /**

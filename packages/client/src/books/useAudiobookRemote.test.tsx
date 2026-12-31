@@ -2,7 +2,7 @@ import { renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { emitPresenceEvent } from "@ValenceClient/presence/presenceEvents";
 import { aFakeAudiobookPlayerWith } from "@ValenceClient/testing/aFakeAudiobookPlayerWith";
-import { useAudiobookRemote } from "./useAudiobookRemote";
+import { useAudiobookRemote } from "@ValenceClient/books/useAudiobookRemote";
 
 describe("useAudiobookRemote", () => {
   it("pauses, resumes and stops the audiobook as an administrator says", () => {

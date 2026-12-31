@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 import { z } from "zod";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
-import { useDiscordMusicPresence } from "./useDiscordMusicPresence";
-import type { DiscordMusicPresence } from "./useDiscordMusicPresence";
+import { useDiscordMusicPresence } from "@ValenceScreens/playback/useDiscordMusicPresence";
+import type { DiscordMusicPresence } from "@ValenceScreens/playback/useDiscordMusicPresence";
 import type { WhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
 
 const ListenedSchema = z.object({

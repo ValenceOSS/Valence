@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createPersonScope } from "./createPersonScope";
+import { createPersonScope } from "@ValenceServer/linking/content/createPersonScope";
 
 const SAM = { profileId: "sam", name: "Sam" };
 

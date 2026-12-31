@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { seasonsOf } from "./seasonsOf";
-import type { Asked } from "./seasonsOf";
+import { seasonsOf } from "@ValenceContracts/functions/seasonsOf";
+import type { Asked } from "@ValenceContracts/functions/seasonsOf";
 
 const EPISODES = [
   { season: 1, episode: 2, title: "", airDate: "2016-04-11" },

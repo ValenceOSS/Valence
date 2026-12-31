@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { reduceMotion } from "@ValenceLabs/core/testing/reduceMotion";
-import { Slider } from "./Slider";
+import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
 
 const trackAt = (left: number, width: number) =>
   vi

@@ -5,7 +5,7 @@ import { Switch } from "@ValenceUI/Switch";
 import { CUSTOM_WEBHOOK_FORMATS, CUSTOM_WEBHOOK_METHODS } from "@ValenceContracts/schemas/Webhook";
 import { DEFAULT_CUSTOM_TEMPLATES } from "@ValenceContracts/constants/DEFAULT_CUSTOM_TEMPLATES";
 import type { CustomWebhookFormat } from "@ValenceContracts/schemas/Webhook";
-import type { CustomRequestRowsProps } from "./CustomRequestRows.types";
+import type { CustomRequestRowsProps } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomRequestRows/CustomRequestRows.types";
 import { t } from "@ValenceI18n/t";
 
 const FORMAT_NAMES: Readonly<Record<CustomWebhookFormat, string>> = {

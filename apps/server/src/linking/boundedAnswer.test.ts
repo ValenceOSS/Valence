@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boundedAnswer } from "./boundedAnswer";
+import { boundedAnswer } from "@ValenceServer/linking/boundedAnswer";
 
 const endless = () =>
   new Response(

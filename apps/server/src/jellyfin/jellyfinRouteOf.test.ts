@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jellyfinRouteOf } from "./jellyfinRouteOf";
+import { jellyfinRouteOf } from "@ValenceServer/jellyfin/jellyfinRouteOf";
 
 describe("jellyfinRouteOf", () => {
   it("drops the base and lowers the case", () => {

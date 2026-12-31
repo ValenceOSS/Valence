@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { holdsEveryWord } from "./holdsEveryWord";
+import { holdsEveryWord } from "@ValenceCore/functions/holdsEveryWord";
 
 describe("holdsEveryWord", () => {
   it("finds the words in any order, with others between", () => {

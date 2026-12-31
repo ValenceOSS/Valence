@@ -1,6 +1,6 @@
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
-import { askUntilReady } from "./askUntilReady";
+import { askUntilReady } from "@ValenceServer/library/askUntilReady";
 import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
 import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 

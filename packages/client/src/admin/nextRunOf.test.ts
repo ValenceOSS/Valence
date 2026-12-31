@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextRunOf } from "./nextRunOf";
+import { nextRunOf } from "@ValenceClient/admin/nextRunOf";
 
 const NOW = new Date("2026-09-28T14:07:30Z");
 

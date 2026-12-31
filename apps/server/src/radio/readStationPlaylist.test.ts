@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readStationPlaylist } from "./readStationPlaylist";
+import { readStationPlaylist } from "@ValenceServer/radio/readStationPlaylist";
 
 describe("readStationPlaylist", () => {
   it("reads the streams of a PLS playlist, named by their titles", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appleImageAt } from "./appleImageAt";
+import { appleImageAt } from "@ValenceServer/music/web/apple/appleImageAt";
 
 describe("appleImageAt", () => {
   it("fills in the size and format", () => {

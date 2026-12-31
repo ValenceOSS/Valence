@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createSignedInSockets } from "./createSignedInSockets";
+import { createSignedInSockets } from "@ValenceServer/realtime/createSignedInSockets";
 
 describe("createSignedInSockets", () => {
   it("closes the sockets of the sign-ins that were ended, and only those", () => {

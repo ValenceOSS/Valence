@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAppClient } from "./isAppClient";
+import { isAppClient } from "@ValenceServer/music/apps/isAppClient";
 
 describe("isAppClient", () => {
   it("knows an app outside Valence from a Valence client", () => {

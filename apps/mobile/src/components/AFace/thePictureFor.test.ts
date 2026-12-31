@@ -1,7 +1,7 @@
 import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { thePictureFor } from "./thePictureFor";
+import { thePictureFor } from "@ValenceMobile/components/AFace/thePictureFor";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 

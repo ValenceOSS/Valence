@@ -4,8 +4,8 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Home as HomeIcon, LogOut as LogOutIcon } from "@keyline-icons/react";
 import type { SidebarGroupData } from "@ValenceLabs/core/components/Sidebar/Sidebar.types";
-import type { AccountWindowAction } from "./AccountWindow.types";
-import { AccountWindow } from "./AccountWindow";
+import type { AccountWindowAction } from "@ValenceScreens/components/AccountWindow/AccountWindow.types";
+import { AccountWindow } from "@ValenceScreens/components/AccountWindow/AccountWindow";
 
 const hasRoomForTwo = vi.hoisted(() => vi.fn<(query: string) => boolean>());
 

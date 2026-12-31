@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readLocation, writeLocation, placeIn, HOME } from "./readLocation";
+import { readLocation, writeLocation, placeIn, HOME } from "@ValenceClient/navigation/readLocation";
 
 const at = (path: string) => readLocation(`http://valence.local${path}`);
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { webNameKey } from "./webNameKey";
+import { webNameKey } from "@ValenceServer/music/web/webNameKey";
 
 describe("webNameKey", () => {
   it("reads every kind of dash as a hyphen", () => {

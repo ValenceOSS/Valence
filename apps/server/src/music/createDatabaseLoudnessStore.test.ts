@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { library, mediaItem, musicTrack } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
-import { createDatabaseLoudnessStore } from "./createDatabaseLoudnessStore";
-import { createDatabaseMusicStore } from "./createDatabaseMusicStore";
+import { createDatabaseLoudnessStore } from "@ValenceServer/music/createDatabaseLoudnessStore";
+import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 

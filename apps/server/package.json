@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "imports": {
+    "#sandbox/*": "./src/plugins/sandbox/*.ts",
     "#dialect/*": {
       "mysql": "./src/db/mysql/*.ts",
       "default": "./src/db/postgres/*.ts"
@@ -65,6 +66,7 @@
     "pg": "8.23.0",
     "quickjs-emscripten": "0.32.0",
     "sanitize-html": "2.18.2",
+    "semver": "7.8.6",
     "sharp": "0.35.5",
     "undici": "8.12.4",
     "web-push": "3.6.7",
@@ -76,6 +78,7 @@
     "@types/nodemailer": "8.0.2",
     "@types/pg": "8.23.1",
     "@types/sanitize-html": "2.16.1",
+    "@types/semver": "7.8.0",
     "@types/web-push": "3.6.4",
     "@vitest/coverage-v8": "5.1.2",
     "drizzle-kit": "0.31.10",

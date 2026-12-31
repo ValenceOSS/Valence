@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { saveImportMappings } from "./saveImportMappings";
+import { saveImportMappings } from "@ValenceClient/imports/saveImportMappings";
 
 afterEach(() => {
   vi.unstubAllGlobals();

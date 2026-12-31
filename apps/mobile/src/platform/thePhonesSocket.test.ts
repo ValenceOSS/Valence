@@ -1,5 +1,5 @@
-import { thePhonesSocket } from "./thePhonesSocket";
-import { THE_SERVER_ADDRESS } from "./THE_SERVER_ADDRESS";
+import { thePhonesSocket } from "@ValenceMobile/platform/thePhonesSocket";
+import { THE_SERVER_ADDRESS } from "@ValenceMobile/platform/THE_SERVER_ADDRESS";
 import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 const aStore = (address: string): DeviceStore => {

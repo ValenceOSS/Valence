@@ -6,7 +6,7 @@ import {
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { PAUSABLE_STATES } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/PAUSABLE_STATES";
-import type { ChosenDownloadsBarProps } from "./ChosenDownloadsBar.types";
+import type { ChosenDownloadsBarProps } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/ChosenDownloadsBar/ChosenDownloadsBar.types";
 import { t } from "@ValenceI18n/t";
 
 /**

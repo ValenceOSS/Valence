@@ -3,7 +3,7 @@ import { APoster } from "@ValenceMobile/components/APoster/APoster";
 import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
-import type { ACollectionShelfProps } from "./ACollectionShelf.types";
+import type { ACollectionShelfProps } from "@ValenceMobile/components/ACollectionShelf/ACollectionShelf.types";
 import { t } from "@ValenceI18n/t";
 
 /**

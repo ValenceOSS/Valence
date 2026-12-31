@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PlanAxis } from "./PlanAxis";
+import { PlanAxis } from "@ValenceScreens/components/PlanAxis/PlanAxis";
 
 const draw = (axis: Parameters<typeof PlanAxis>[0]) =>
   render(

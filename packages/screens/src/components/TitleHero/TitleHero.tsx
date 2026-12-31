@@ -1,4 +1,4 @@
-import type { TitleHeroProps } from "./TitleHero.types";
+import type { TitleHeroProps } from "@ValenceScreens/components/TitleHero/TitleHero.types";
 
 const FADES_OUT = "valence-fades-in-the-dark";
 

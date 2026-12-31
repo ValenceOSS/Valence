@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { runScanPhases } from "./runScanPhases";
+import { runScanPhases } from "@ValenceServer/library/runScanPhases";
 import type { Mock } from "vitest";
 import type { ScanResult } from "@ValenceContracts/schemas/Library";
 

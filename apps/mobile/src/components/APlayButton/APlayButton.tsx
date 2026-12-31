@@ -9,7 +9,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
 import { WIDEST_BUTTON } from "@ValenceMobile/theme/WIDEST_BUTTON";
-import type { APlayButtonProps } from "./APlayButton.types";
+import type { APlayButtonProps } from "@ValenceMobile/components/APlayButton/APlayButton.types";
 import { t } from "@ValenceI18n/t";
 
 const TALL = 52;

@@ -3,7 +3,7 @@ import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem, series } from "#dialect/Schema";
 import { asTheServer } from "@ValenceServer/visibility/asTheServer";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import { readSummaries } from "./readSummaries";
+import { readSummaries } from "@ValenceServer/library/readSummaries";
 
 const STARTING_POSTGRES_MS = 60_000;
 

@@ -2,7 +2,12 @@ import { defineConfig } from "electron-vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { commitBuiltFrom } from "@valence/core/src/functions/commitBuiltFrom.ts";
-import { NOT_BUNDLED } from "./src/build/NOT_BUNDLED.ts";
+import { tsImport } from "tsx/esm/api";
+import { z } from "zod";
+
+const { NOT_BUNDLED } = z
+  .object({ NOT_BUNDLED: z.array(z.string()) })
+  .parse(await tsImport("@ValenceDesktop/build/NOT_BUNDLED.ts", import.meta.url));
 
 const FROM_THE_ROOT = { name: "valence:from-the-root", config: () => ({ base: "/" }) };
 

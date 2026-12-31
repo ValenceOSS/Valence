@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { ALyricLine } from "./ALyricLine";
+import { ALyricLine } from "@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/components/ALyricLine/ALyricLine";
 
 describe("ALyricLine", () => {
   it("keeps every line sharp for somebody who has asked for less movement", async () => {

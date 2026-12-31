@@ -7,9 +7,13 @@ import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { PluginCallMethod } from "@ValenceContracts/schemas/PluginCall";
 import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
 import { aDownloadClient } from "@ValenceRequests/testing/aDownloadClient";
-import { createPluginAdapter } from "./createPluginAdapter";
-import type { SentToPlugin } from "./createPluginAdapter";
-import type { FetchJob, FetchState, LinkFetcher } from "./createLinkFetcher";
+import { createPluginAdapter } from "@ValenceRequests/downloads/createPluginAdapter";
+import type { SentToPlugin } from "@ValenceRequests/downloads/createPluginAdapter";
+import type {
+  FetchJob,
+  FetchState,
+  LinkFetcher,
+} from "@ValenceRequests/downloads/createLinkFetcher";
 
 type Answer = (method: PluginCallMethod, ask: JsonValue) => JsonValue;
 

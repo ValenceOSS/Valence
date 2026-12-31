@@ -1,6 +1,6 @@
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
-import { encodeBitrateFor } from "./encodeBitrateFor";
-import type { QualityClamp } from "./resolveQualityStep";
+import { encodeBitrateFor } from "@ValenceCore/functions/encodeBitrateFor";
+import type { QualityClamp } from "@ValenceCore/functions/resolveQualityStep";
 
 type FallbackSource = {
   bitrateKbps: number;

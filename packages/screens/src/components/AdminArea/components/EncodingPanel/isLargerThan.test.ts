@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { BYTES_IN_A_GIGABYTE, isLargerThan } from "./isLargerThan";
+import {
+  BYTES_IN_A_GIGABYTE,
+  isLargerThan,
+} from "@ValenceScreens/components/AdminArea/components/EncodingPanel/isLargerThan";
 
 describe("isLargerThan", () => {
   it("does not match one below it", () => {

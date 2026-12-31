@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { StepTrail } from "./StepTrail";
-import type { StepTrailStep } from "./StepTrail.types";
+import { StepTrail } from "@ValenceScreens/components/StepTrail/StepTrail";
+import type { StepTrailStep } from "@ValenceScreens/components/StepTrail/StepTrail.types";
 import type * as MotionModule from "motion/react";
 
 const { reducedMotion } = vi.hoisted(() => ({ reducedMotion: { current: true } }));

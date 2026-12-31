@@ -1,4 +1,4 @@
-import { tidyName } from "./naming/tidyName";
+import { tidyName } from "@ValenceServer/library/naming/tidyName";
 
 /**
  * Names one file the way somebody watching a scan would recognise it — the file's own name, without

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { clearSegmentMarker } from "./clearSegmentMarker";
+import { clearSegmentMarker } from "@ValenceClient/admin/clearSegmentMarker";
 
 afterEach(() => {
   vi.unstubAllGlobals();

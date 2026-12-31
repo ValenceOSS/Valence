@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { TruncatedText } from "@ValenceLabs/core/components/TruncatedText/TruncatedText";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { useRunningPosition } from "@ValenceScreens/admin/useRunningPosition";
-import type { SessionTimeProps } from "./SessionTime.types";
+import type { SessionTimeProps } from "@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionTime/SessionTime.types";
 import { t } from "@ValenceI18n/t";
 
 const TICK_MS = 1000;

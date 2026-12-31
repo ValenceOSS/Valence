@@ -1,9 +1,9 @@
 import { useLayoutEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { dialogStackSlice } from "./dialogStackSlice";
-import { nextDialogTrail } from "./nextDialogTrail";
-import type { createDialogStore } from "./createDialogStore";
-import type { DialogStep } from "./DialogStep";
+import { dialogStackSlice } from "@ValenceClient/dialogs/dialogStackSlice";
+import { nextDialogTrail } from "@ValenceClient/dialogs/nextDialogTrail";
+import type { createDialogStore } from "@ValenceClient/dialogs/createDialogStore";
+import type { DialogStep } from "@ValenceClient/dialogs/DialogStep";
 
 type DialogStackState = ReturnType<ReturnType<typeof createDialogStore>["getState"]>;
 

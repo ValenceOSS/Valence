@@ -8,7 +8,10 @@ import { tokens } from "@ValenceTv/theme/tokens";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { glowOf } from "@ValenceNative/pictures/glowOf";
 import { HOUSE_BLOOMS } from "@ValenceNative/pictures/HOUSE_BLOOMS";
-import type { GlowLayer, WayInBackdropProps } from "./WayInBackdrop.types";
+import type {
+  GlowLayer,
+  WayInBackdropProps,
+} from "@ValenceTv/components/WayInBackdrop/WayInBackdrop.types";
 
 const CHANGES_OVER_MS = 1200;
 

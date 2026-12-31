@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PreviewCard } from "./PreviewCard";
+import { PreviewCard } from "@ValenceLabs/core/components/PreviewCard/PreviewCard";
 
 describe("PreviewCard", () => {
   it("shows more about what it is over", async () => {

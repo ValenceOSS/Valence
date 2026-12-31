@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
-import { chooseSource } from "./chooseSource";
-import type { PlayableSource } from "./chooseSource";
-import { sdrRungFor } from "./sdrRungFor";
+import { chooseSource } from "@ValenceCore/functions/chooseSource";
+import type { PlayableSource } from "@ValenceCore/functions/chooseSource";
+import { sdrRungFor } from "@ValenceCore/functions/sdrRungFor";
 
 const film: MediaItem = {
   id: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",

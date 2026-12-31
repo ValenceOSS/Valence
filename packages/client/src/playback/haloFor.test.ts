@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { haloFor } from "./haloFor";
+import { haloFor } from "@ValenceClient/playback/haloFor";
 
 describe("haloFor", () => {
   it("edges light lettering in dark", () => {

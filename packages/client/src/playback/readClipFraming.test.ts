@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readClipFraming } from "./readClipFraming";
+import { readClipFraming } from "@ValenceClient/playback/readClipFraming";
 
 /**
  * Answers the next request as the server would.

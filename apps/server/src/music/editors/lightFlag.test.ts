@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lightAt, lightFlag } from "./lightFlag";
+import { lightAt, lightFlag } from "@ValenceServer/music/editors/lightFlag";
 
 describe("lightAt", () => {
   it("stays between dark and full light, and is the same for the same seed", () => {

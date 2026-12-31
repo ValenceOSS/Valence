@@ -9,7 +9,7 @@ import { ATabFace } from "@ValenceMobile/components/TheTabs/components/ATabFace/
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheTabsProps } from "./TheTabs.types";
+import type { TheTabsProps } from "@ValenceMobile/components/TheTabs/TheTabs.types";
 
 const A_GUESS_AT_THE_BAR = 62;
 

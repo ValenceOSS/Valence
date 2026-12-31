@@ -1,6 +1,6 @@
-import { EVENT_PERMISSIONS } from "./EVENT_PERMISSIONS";
-import type { EVENT_TOPICS } from "./EVENT_TOPICS";
-import type { Permission } from "./PermissionSchema";
+import { EVENT_PERMISSIONS } from "@ValenceSDK/manifest/EVENT_PERMISSIONS";
+import type { EVENT_TOPICS } from "@ValenceSDK/manifest/EVENT_TOPICS";
+import type { Permission } from "@ValenceSDK/manifest/PermissionSchema";
 
 /**
  * Whether a plugin may be told about an event: someone watching something needs its viewing

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchChapterSetup } from "./fetchChapterSetup";
+import { fetchChapterSetup } from "@ValenceClient/admin/fetchChapterSetup";
 
 const SETUP = {
   prefersFound: false,

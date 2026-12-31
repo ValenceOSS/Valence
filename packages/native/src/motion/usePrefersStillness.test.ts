@@ -1,6 +1,6 @@
 import { AccessibilityInfo } from "react-native";
 import { renderHook, waitFor } from "@testing-library/react-native";
-import { usePrefersStillness } from "./usePrefersStillness";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 
 describe("usePrefersStillness", () => {
   it("moves things until the device says somebody has asked for less motion", async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whereAnEntryLands } from "./whereAnEntryLands";
+import { whereAnEntryLands } from "@ValenceClient/music/whereAnEntryLands";
 
 const ENTRIES = ["a", "b", "c", "d"];
 

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ToneMark } from "./ToneMark";
+import { ToneMark } from "@ValenceUI/ToneMark";
 
 describe("ToneMark", () => {
   it("is read out as what it stands for", () => {

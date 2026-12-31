@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TranscodeDeviceSchema } from "@ValenceContracts/schemas/TranscodeDevice";
-import { readTelemetryGraphics } from "./readTelemetryGraphics";
+import { readTelemetryGraphics } from "@ValenceServer/telemetry/readTelemetryGraphics";
 
 /**
  * A graphics device as the media service lists one.

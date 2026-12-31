@@ -1,5 +1,5 @@
-import type { KnownLikeness } from "./createDatabaseLikenessStore";
-import { titleKey } from "./titleKey";
+import type { KnownLikeness } from "@ValenceServer/likeness/createDatabaseLikenessStore";
+import { titleKey } from "@ValenceServer/likeness/titleKey";
 
 type IndexedTitle = KnownLikeness & {
   key: string;

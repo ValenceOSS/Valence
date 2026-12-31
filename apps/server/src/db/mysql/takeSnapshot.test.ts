@@ -1,6 +1,6 @@
 import type { ToolRun } from "@ValenceServer/db/ToolRun";
 import { describe, expect, it, vi } from "vitest";
-import { takeSnapshot } from "./takeSnapshot";
+import { takeSnapshot } from "@ValenceServer/db/mysql/takeSnapshot";
 
 const ARGS = [
   "--host=db",

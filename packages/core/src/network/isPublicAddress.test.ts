@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPublicAddress } from "./isPublicAddress";
+import { isPublicAddress } from "@ValenceCore/network/isPublicAddress";
 
 describe("whether a plugin may reach an address", () => {
   it.each(["93.184.216.34", "1.1.1.1", "2606:4700:4700::1111"])("allows %s", (address) => {

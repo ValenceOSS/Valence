@@ -3,7 +3,7 @@ import type { KeyboardEvent, MouseEvent } from "react";
 import { cn } from "@ValenceUI/cn";
 import { TextField } from "@ValenceUI/TextField";
 import { FIELD_SURFACE } from "@ValenceUI/tokens/FIELD_SURFACE";
-import type { PartsFieldProps } from "./PartsField.types";
+import type { PartsFieldProps } from "@ValenceUI/PartsField.types";
 
 const NUMBER =
   "shrink-0 [&_input]:h-6 [&_input]:w-auto [&_input]:min-w-[1ch] [&_input]:px-0 [&_input]:field-sizing-content [&_input]:tabular-nums";

@@ -3,8 +3,8 @@ import { useReducedMotionConfig } from "motion/react";
 import { revealItemVariants } from "@ValenceUI/animations/reveal";
 import type { MotionProps } from "motion/react";
 
-import { takeArrivalPlace } from "./takeArrivalPlace";
-import type { ArrivalBatch } from "./ArrivalBatch";
+import { takeArrivalPlace } from "@ValenceScreens/motion/takeArrivalPlace";
+import type { ArrivalBatch } from "@ValenceScreens/motion/ArrivalBatch";
 
 /**
  * Lets a long grid bring its cards in one after another the first time each is drawn, and never

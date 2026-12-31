@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { reportStatus } from "./reportStatus";
-import { troubleWatch } from "./troubleWatch";
+import { reportStatus } from "@ValenceServer/sources/reportStatus";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
 
 describe("reportStatus", () => {
   it("reports a status that means trouble, naming the site", async () => {

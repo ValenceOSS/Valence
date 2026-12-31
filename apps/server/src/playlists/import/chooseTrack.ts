@@ -1,6 +1,6 @@
-import { leadArtist } from "./leadArtist";
-import { normaliseSongName } from "./normaliseSongName";
-import type { ImportedSong } from "./ImportedSong";
+import { leadArtist } from "@ValenceServer/playlists/import/leadArtist";
+import { normaliseSongName } from "@ValenceServer/playlists/import/normaliseSongName";
+import type { ImportedSong } from "@ValenceServer/playlists/import/ImportedSong";
 
 type TrackFound = {
   id: string;

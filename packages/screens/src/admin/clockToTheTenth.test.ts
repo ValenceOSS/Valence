@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clockToTheTenth } from "./clockToTheTenth";
+import { clockToTheTenth } from "@ValenceScreens/admin/clockToTheTenth";
 
 describe("clockToTheTenth", () => {
   it("writes whole seconds as a clock", () => {

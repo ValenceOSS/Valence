@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { posterOfCalendarEntry } from "./posterOfCalendarEntry";
+import { posterOfCalendarEntry } from "@ValenceClient/calendar/posterOfCalendarEntry";
 import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 const ENTRY: CalendarEntry = {

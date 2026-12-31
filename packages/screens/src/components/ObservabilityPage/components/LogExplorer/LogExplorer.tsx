@@ -56,13 +56,13 @@ import { downloadText } from "@ValenceScreens/admin/downloadText";
 import { applyTypedSearch } from "@ValenceScreens/admin/applyTypedSearch";
 import { describeLogLevel } from "@ValenceScreens/admin/describeLogLevel";
 import { LogDetailDialog } from "@ValenceScreens/components/ObservabilityPage/components/LogDetailDialog/LogDetailDialog";
-import { LogLine } from "./components/LogLine/LogLine";
+import { LogLine } from "@ValenceScreens/components/ObservabilityPage/components/LogExplorer/components/LogLine/LogLine";
 import { timeRangeChoice } from "@ValenceScreens/components/ObservabilityPage/components/TimeRangeMenu/timeRangeChoice";
 import { LevelToggles } from "@ValenceScreens/components/ObservabilityPage/components/LevelToggles/LevelToggles";
 import type { FilterGroup } from "@ValenceLabs/core/components/FilterMenu/FilterMenu.types";
 import type { LogView } from "@ValenceClient/admin/logView.types";
 import type { LogLevel, LogRecord, LogSort } from "@ValenceContracts/schemas/Log";
-import type { LogExplorerProps } from "./LogExplorer.types";
+import type { LogExplorerProps } from "@ValenceScreens/components/ObservabilityPage/components/LogExplorer/LogExplorer.types";
 import { PanelCardMenu } from "@ValenceScreens/components/PanelCardMenu/PanelCardMenu";
 import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 

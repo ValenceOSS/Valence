@@ -5,7 +5,7 @@ import { asAClock } from "@ValenceMobile/components/Watching/asAClock";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AChapterLineProps } from "./AChapterLine.types";
+import type { AChapterLineProps } from "@ValenceMobile/components/AChapterLine/AChapterLine.types";
 
 const HEARD_DIMS_TO = 0.45;
 

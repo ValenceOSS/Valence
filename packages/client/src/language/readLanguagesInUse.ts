@@ -1,7 +1,7 @@
 import { LanguagesInUseSchema } from "@ValenceContracts/schemas/SpokenLanguage";
 import type { LanguagesInUse } from "@ValenceContracts/schemas/SpokenLanguage";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
-import { LANGUAGES_IN_USE_KEY } from "./LANGUAGES_IN_USE_KEY";
+import { LANGUAGES_IN_USE_KEY } from "@ValenceClient/language/LANGUAGES_IN_USE_KEY";
 
 const NONE_CHOSEN: LanguagesInUse = { server: null, profile: null };
 

@@ -6,7 +6,7 @@ import { chooseFromTheMenu } from "@ValenceMobile/testing/chooseFromTheMenu";
 import { theMenu } from "@ValenceMobile/testing/theMenu";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { t } from "@ValenceI18n/t";
-import { ATodaysScreenTime } from "./ATodaysScreenTime";
+import { ATodaysScreenTime } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/ATodaysScreenTime/ATodaysScreenTime";
 
 const ADD_TIME = t("phone.theScreenTime.addTime");
 

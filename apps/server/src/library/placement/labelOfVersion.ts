@@ -1,4 +1,4 @@
-import { pathParts } from "./pathParts";
+import { pathParts } from "@ValenceServer/library/placement/pathParts";
 
 const EDGES = /^[\s._\-–—[\]()]+|[\s._\-–—[\]()]+$/gu;
 

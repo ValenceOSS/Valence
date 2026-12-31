@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { RailCardRest } from "./RailCardRest";
+import { RailCardRest } from "@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest";
 
 const MARK = (label: string) => ({
   initial: label.slice(0, 1),

@@ -1,5 +1,5 @@
 import { I18nManager } from "react-native";
-import { layOutFor } from "./layOutFor";
+import { layOutFor } from "@ValenceNative/language/layOutFor";
 
 afterEach(() => {
   jest.restoreAllMocks();

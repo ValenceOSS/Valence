@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keepingSharedFiles } from "./keepingSharedFiles";
+import { keepingSharedFiles } from "@ValenceRequests/mediaRequests/keepingSharedFiles";
 
 const DOUBLE = "/shows/Show/Season 01/Show - S01E01-E02.mkv";
 

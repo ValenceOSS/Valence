@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countCarriedOn } from "./countCarriedOn";
+import { countCarriedOn } from "@ValenceClient/playback/countCarriedOn";
 
 describe("countCarriedOn", () => {
   it("carries the run on when the player started the episode itself", () => {

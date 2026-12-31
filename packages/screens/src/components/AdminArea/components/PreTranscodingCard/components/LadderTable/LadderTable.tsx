@@ -13,7 +13,10 @@ import { REENCODE_CODECS, REENCODE_CONTAINERS } from "@ValenceContracts/schemas/
 import { readBitrate } from "@ValenceScreens/admin/readBitrate";
 import { t } from "@ValenceI18n/t";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
-import type { DraftRung, LadderTableProps } from "./LadderTable.types";
+import type {
+  DraftRung,
+  LadderTableProps,
+} from "@ValenceScreens/components/AdminArea/components/PreTranscodingCard/components/LadderTable/LadderTable.types";
 
 const QUALITY_CHOICES = PRE_TRANSCODE_QUALITIES.map((id) => ({
   id,

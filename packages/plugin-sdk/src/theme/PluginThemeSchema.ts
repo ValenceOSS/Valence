@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { readabilityProblemsOf } from "./readabilityProblemsOf";
-import { ThemeTokensSchema } from "./ThemeTokensSchema";
+import { readabilityProblemsOf } from "@ValenceSDK/theme/readabilityProblemsOf";
+import { ThemeTokensSchema } from "@ValenceSDK/theme/ThemeTokensSchema";
 
 const PluginThemeSchema = z
   .object({

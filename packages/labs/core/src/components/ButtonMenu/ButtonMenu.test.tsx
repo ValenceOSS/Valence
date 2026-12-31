@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
 import { describe, expect, it } from "vitest";
-import { ButtonMenu } from "./ButtonMenu";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
 
 describe("ButtonMenu", () => {
   it("keeps its menu within the room beside the button, and within the height asked", async () => {

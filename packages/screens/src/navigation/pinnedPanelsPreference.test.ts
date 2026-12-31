@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { readPinnedPanels, savePinnedPanels, STORAGE_KEY } from "./pinnedPanelsPreference";
+import {
+  readPinnedPanels,
+  savePinnedPanels,
+  STORAGE_KEY,
+} from "@ValenceScreens/navigation/pinnedPanelsPreference";
 
 afterEach(() => {
   window.localStorage.clear();

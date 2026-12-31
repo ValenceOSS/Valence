@@ -9,7 +9,7 @@ import { SessionCard } from "@ValenceScreens/components/AdminArea/components/Ses
 import { SessionLane } from "@ValenceScreens/components/AdminArea/components/SessionCards/components/SessionLane/SessionLane";
 import { groupSessionsByViewer } from "@ValenceScreens/components/AdminArea/groupSessionsByViewer";
 import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
-import type { SessionCardsProps } from "./SessionCards.types";
+import type { SessionCardsProps } from "@ValenceScreens/components/AdminArea/components/SessionCards/SessionCards.types";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { t } from "@ValenceI18n/t";
 

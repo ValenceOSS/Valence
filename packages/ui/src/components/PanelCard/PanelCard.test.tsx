@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PanelCard } from "./PanelCard";
+import { PanelCard } from "@ValenceUI/PanelCard";
 
 describe("PanelCard", () => {
   it("draws no heading where the page above already names the block", () => {

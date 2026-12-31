@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tokensOf } from "./tokensOf";
+import { tokensOf } from "@ValenceLabs/core/components/CodeBlock/tokensOf";
 
 describe("tokensOf", () => {
   it("names each piece of a line of TSX", () => {

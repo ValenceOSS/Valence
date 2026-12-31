@@ -69,7 +69,7 @@ import { CLOCK_ROW_HIGH } from "@ValenceMobile/platform/CLOCK_ROW_HIGH";
 import { BESIDE_THE_ARROW } from "@ValenceMobile/audio/BESIDE_THE_ARROW";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
-import type { TheMusicPlayerProps } from "./TheMusicPlayer.types";
+import type { TheMusicPlayerProps } from "@ValenceMobile/components/TheMusicPlayer/TheMusicPlayer.types";
 import { t } from "@ValenceI18n/t";
 
 const SHUFFLE_LABELS = {

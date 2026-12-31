@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aStreamOffer } from "@ValenceClient/testing/aStreamOffer";
-import { groupStreamOffers } from "./groupStreamOffers";
+import { groupStreamOffers } from "@ValenceClient/streams/groupStreamOffers";
 
 const UHD = aStreamOffer({ id: "uhd", resolution: "2160p" });
 const HD = aStreamOffer({ id: "hd" });

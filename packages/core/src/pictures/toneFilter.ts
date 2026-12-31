@@ -1,4 +1,4 @@
-import type { PictureTone } from "./PictureTone";
+import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
 
 /**
  * The CSS filter that draws a tone's adjustments, in the order every place that draws one applies

@@ -28,7 +28,7 @@ vi.mock("undici", async () => {
   };
 });
 
-const { createTranscoderClient } = await import("./TranscoderClient");
+const { createTranscoderClient } = await import("@ValenceServer/transcoder/TranscoderClient");
 
 const AGENTS_PER_CLIENT = 4;
 

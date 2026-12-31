@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useSectionInView } from "./useSectionInView";
+import { useSectionInView } from "@ValenceLabs/core/functions/useSectionInView";
 
 type Seen = (entries: { isIntersecting: boolean; target: Element }[]) => void;
 

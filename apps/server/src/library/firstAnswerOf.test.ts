@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { firstAnswerOf } from "./firstAnswerOf";
+import { firstAnswerOf } from "@ValenceServer/library/firstAnswerOf";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
 
 type Provider = { name: string; find?: () => Promise<string | null> };

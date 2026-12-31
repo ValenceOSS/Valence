@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { windowBarHeight } from "./windowBarHeight";
+import { windowBarHeight } from "@ValenceUI/windowBarHeight";
 
 describe("windowBarHeight", () => {
   afterEach(() => {

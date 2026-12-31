@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { libraryKindsFor } from "./libraryKindsFor";
+import { libraryKindsFor } from "@ValenceContracts/functions/libraryKindsFor";
 
 describe("libraryKindsFor", () => {
   it("files anime into an anime library first, then among the shows or films", () => {

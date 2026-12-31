@@ -9,8 +9,11 @@ import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
 import { randomUUID } from "node:crypto";
 import { extname } from "node:path";
 import { and, asc, desc, eq, lt } from "drizzle-orm";
-import { drawAvatar, isAvatarStyle } from "./drawAvatar";
-import { extensionFor, whatIsWrongWithThePicture } from "./whatIsWrongWithThePicture";
+import { drawAvatar, isAvatarStyle } from "@ValenceServer/profiles/drawAvatar";
+import {
+  extensionFor,
+  whatIsWrongWithThePicture,
+} from "@ValenceServer/profiles/whatIsWrongWithThePicture";
 import { keepFace } from "@ValenceServer/pictures/keepFace";
 import { readFace } from "@ValenceServer/pictures/readFace";
 import { reframeFace } from "@ValenceServer/pictures/reframeFace";
@@ -20,7 +23,7 @@ import {
 } from "@ValenceServer/pictures/colourFromThePicture";
 import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
 import { MOVING_FACE_TYPES } from "@ValenceServer/pictures/MOVING_FACE_TYPES";
-import { pickOneFaceEach } from "./pickOneFaceEach";
+import { pickOneFaceEach } from "@ValenceServer/profiles/pickOneFaceEach";
 import { profileScreenTime, viewerProfile, user } from "#dialect/Schema";
 import { dropPrivatePlaylistsOf } from "@ValenceServer/playlists/dropPrivatePlaylistsOf";
 import {
@@ -33,7 +36,7 @@ import {
   PROFILE_COLOURS,
 } from "@ValenceContracts/schemas/ViewerProfile";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { ProfileService } from "./ProfileService";
+import type { ProfileService } from "@ValenceServer/profiles/ProfileService";
 import type { ProfileColour, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import {
   DEFAULT_DISCORD_PRESENCE,

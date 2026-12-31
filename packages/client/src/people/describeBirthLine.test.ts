@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeBirthLine } from "./describeBirthLine";
+import { describeBirthLine } from "@ValenceClient/people/describeBirthLine";
 
 describe("describeBirthLine", () => {
   it("says when and where somebody was born", () => {

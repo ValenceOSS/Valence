@@ -7,7 +7,7 @@ import {
 import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { CoverCarouselProps } from "./CoverCarousel.types";
+import type { CoverCarouselProps } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/CoverCarousel/CoverCarousel.types";
 import { t } from "@ValenceI18n/t";
 
 const RING_ROOM = 4;

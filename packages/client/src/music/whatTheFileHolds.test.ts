@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whatTheFileHolds } from "./whatTheFileHolds";
+import { whatTheFileHolds } from "@ValenceClient/music/whatTheFileHolds";
 
 describe("whatTheFileHolds", () => {
   it("says the format, the depth and rate, and the bitrate", () => {

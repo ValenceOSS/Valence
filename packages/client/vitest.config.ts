@@ -7,7 +7,7 @@ export default defineConfig({
   test: {
     vmMemoryLimit: "512MB",
     environment: "jsdom",
-    setupFiles: ["./vitest.setup.ts"],
+    setupFiles: ["./src/vitest.setup.ts"],
     sequence: { hooks: "list" },
     testTimeout: 20_000,
     projects: [

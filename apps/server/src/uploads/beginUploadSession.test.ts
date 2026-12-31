@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { beginUploadSession } from "./beginUploadSession";
+import { beginUploadSession } from "@ValenceServer/uploads/beginUploadSession";
 
 const UPLOAD = {
   libraryId: "films",

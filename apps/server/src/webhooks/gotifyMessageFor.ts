@@ -1,6 +1,6 @@
-import { markdownMarkup } from "./markdownMarkup";
-import { noticeBodyOf } from "./noticeBodyOf";
-import type { WebhookNotice } from "./webhookNoticeFor";
+import { markdownMarkup } from "@ValenceServer/webhooks/markdownMarkup";
+import { noticeBodyOf } from "@ValenceServer/webhooks/noticeBodyOf";
+import type { WebhookNotice } from "@ValenceServer/webhooks/webhookNoticeFor";
 
 const URGENT_PRIORITY = 8;
 

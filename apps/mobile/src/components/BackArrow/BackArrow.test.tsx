@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { BackArrow } from "./BackArrow";
+import { BackArrow } from "@ValenceMobile/components/BackArrow/BackArrow";
 
 describe("BackArrow", () => {
   it("says close, pointing down, on a page that rose from below", async () => {

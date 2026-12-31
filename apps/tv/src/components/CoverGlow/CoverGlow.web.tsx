@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { StyleSheet, View } from "react-native";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { CoverGlowProps } from "./CoverGlow.types";
+import type { CoverGlowProps } from "@ValenceTv/components/CoverGlow/CoverGlow.types";
 
 /**
  * The ground behind what is playing in a television's browser: the plain canvas, where a television

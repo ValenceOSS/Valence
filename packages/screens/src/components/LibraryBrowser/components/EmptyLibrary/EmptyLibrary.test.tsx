@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { EmptyLibrary } from "./EmptyLibrary";
+import { EmptyLibrary } from "@ValenceScreens/components/LibraryBrowser/components/EmptyLibrary/EmptyLibrary";
 
 describe("EmptyLibrary", () => {
   it("does not tell somebody who mistyped a title to scan anything", () => {

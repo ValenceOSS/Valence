@@ -8,7 +8,7 @@ import { trackRowColumns } from "@ValenceScreens/components/TrackList/trackRowCo
 import { useStopsPreviewsOnLeaving } from "@ValenceClient/music/useStopsPreviewsOnLeaving";
 import { MissingSongRow } from "@ValenceScreens/components/TrackList/components/MissingSongRow/MissingSongRow";
 import { TRACK_HEADING } from "@ValenceScreens/components/TrackList/TRACK_HEADING";
-import type { AlbumTracksProps } from "./AlbumTracks.types";
+import type { AlbumTracksProps } from "@ValenceScreens/components/AskableDialog/components/AlbumTracks/AlbumTracks.types";
 
 /**
  * The songs on an album somebody might ask for, laid out as an album of the library's own lays out

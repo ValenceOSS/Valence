@@ -1,4 +1,4 @@
-import type { FakeXtreamLineup } from "./fakeXtreamLineup";
+import type { FakeXtreamLineup } from "@ValenceTranscoder/xtream/fakeXtreamLineup";
 
 /**
  * Writes text for inside a quoted M3U attribute.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { UPLOAD_ADDRESS } from "./UPLOAD_ADDRESS";
+import { UPLOAD_ADDRESS } from "@ValenceServer/library/UPLOAD_ADDRESS";
 
 const ID = "00000000-0000-4000-8000-000000000001";
 

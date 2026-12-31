@@ -15,7 +15,7 @@ import { BookArrangeBar } from "@ValenceScreens/components/BookSection/component
 import { useShelvedBooks } from "@ValenceScreens/books/useShelvedBooks";
 import { readGridSize } from "@ValenceScreens/library/gridSizePreference";
 import type { BookArrangement } from "@ValenceScreens/books/BookArrangement";
-import type { BookSectionProps } from "./BookSection.types";
+import type { BookSectionProps } from "@ValenceScreens/components/BookSection/BookSection.types";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
 import type { Book } from "@ValenceContracts/schemas/Book";
 import { t } from "@ValenceI18n/t";

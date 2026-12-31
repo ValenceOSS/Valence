@@ -3,12 +3,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Alert } from "react-native";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 import { aViewing } from "@ValenceClient/testing/aViewing";
-import { HistoryChoices } from "./HistoryChoices";
+import { HistoryChoices } from "@ValenceTv/screens/WatchHistory/components/HistoryChoices/HistoryChoices";
 import type { WatchedTitle } from "@ValenceClient/history/groupHistory";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { Viewing } from "@ValenceContracts/schemas/Viewing";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
-import type { HistoryChoicesProps } from "./HistoryChoices.types";
+import type { HistoryChoicesProps } from "@ValenceTv/screens/WatchHistory/components/HistoryChoices/HistoryChoices.types";
 import { layOutTheRoom } from "@ValenceTv/testing/layOutTheRoom";
 
 const mockMenu: { back: (() => void) | null } = { back: null };

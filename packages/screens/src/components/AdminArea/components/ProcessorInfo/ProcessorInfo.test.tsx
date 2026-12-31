@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { Hardware } from "@ValenceContracts/schemas/Hardware";
-import { ProcessorInfo } from "./ProcessorInfo";
+import { ProcessorInfo } from "@ValenceScreens/components/AdminArea/components/ProcessorInfo/ProcessorInfo";
 
 const machine = (change: Partial<Hardware> = {}): Hardware => ({
   surroundings: "host",

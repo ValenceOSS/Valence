@@ -6,7 +6,7 @@ import { movedFrame } from "@ValenceCore/pictures/movedFrame";
 import { zoomedFrame } from "@ValenceCore/pictures/zoomedFrame";
 import type { KeyboardEvent, PointerEvent } from "react";
 import type { PictureFrame } from "@ValenceCore/pictures/PictureFrame";
-import type { PictureFramerProps } from "./PictureFramer.types";
+import type { PictureFramerProps } from "@ValenceUI/PictureFramer.types";
 
 const WHEEL_ZOOM_PER_PIXEL = 0.002;
 

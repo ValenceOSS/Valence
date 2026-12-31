@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aClientData } from "./aClientData";
+import { aClientData } from "@ValenceDesktop/main/aClientData";
 
 describe("aClientData", () => {
   it("says the server’s own origin, as a page on the server would", () => {

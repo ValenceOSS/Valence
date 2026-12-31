@@ -8,9 +8,9 @@ import type {
   TheirActivity,
   TheirLibraries,
 } from "@ValenceContracts/schemas/LinkSharing";
-import type { ClaimedTitle } from "./createPeerClaims";
-import type { LinkPerson } from "./LinkPerson";
-import type { PeerItem } from "./PeerItem";
+import type { ClaimedTitle } from "@ValenceServer/linking/createPeerClaims";
+import type { LinkPerson } from "@ValenceServer/linking/LinkPerson";
+import type { PeerItem } from "@ValenceServer/linking/PeerItem";
 
 type FederationRequest = {
   method: string;

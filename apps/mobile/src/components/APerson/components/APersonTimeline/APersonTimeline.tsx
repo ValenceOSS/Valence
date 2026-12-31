@@ -11,7 +11,7 @@ import { GROUND } from "@ValenceMobile/theme/GROUND";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { APersonTimelineProps } from "./APersonTimeline.types";
+import type { APersonTimelineProps } from "@ValenceMobile/components/APerson/components/APersonTimeline/APersonTimeline.types";
 import { t } from "@ValenceI18n/t";
 
 const SHOWN_AT_FIRST = 6;

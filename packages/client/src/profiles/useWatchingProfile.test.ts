@@ -3,7 +3,7 @@ import { waitFor } from "@testing-library/react";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { useWatchingProfile } from "./useWatchingProfile";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 

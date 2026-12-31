@@ -3,7 +3,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { isAudiobookFormat } from "@ValenceContracts/schemas/Book";
 import { useQuery } from "@tanstack/react-query";
 import { chapterProgress } from "@ValenceClient/books/chapterProgress";
-import { ChapterList } from "./components/ChapterList/ChapterList";
+import { ChapterList } from "@ValenceScreens/components/BookDialog/components/ChapterList/ChapterList";
 import { BookAboutSections } from "@ValenceScreens/components/BookAboutSections/BookAboutSections";
 import {
   BookOpen as BookOpenIcon,
@@ -49,13 +49,13 @@ import { useAudiobookDownloadAction } from "@ValenceScreens/downloads/useAudiobo
 import { PluginPanels } from "@ValenceScreens/components/PluginPanels/PluginPanels";
 import { describeLength } from "@ValenceClient/books/describeLength";
 import { audiobookChaptersOf } from "@ValenceClient/books/audiobookChaptersOf";
-import { AudiobookChapterList } from "./components/AudiobookChapterList/AudiobookChapterList";
-import { PutAsideDialog } from "./components/PutAsideDialog/PutAsideDialog";
+import { AudiobookChapterList } from "@ValenceScreens/components/BookDialog/components/AudiobookChapterList/AudiobookChapterList";
+import { PutAsideDialog } from "@ValenceScreens/components/BookDialog/components/PutAsideDialog/PutAsideDialog";
 import { useBookStandings } from "@ValenceClient/books/useBookStandings";
 import { useAudiobookCoverShape } from "@ValenceClient/books/useAudiobookCoverShape";
 import type { Book } from "@ValenceContracts/schemas/Book";
 import type { RoundAction } from "@ValenceScreens/components/RoundActions/RoundActions.types";
-import type { BookDialogProps } from "./BookDialog.types";
+import type { BookDialogProps } from "@ValenceScreens/components/BookDialog/BookDialog.types";
 import { plainTextOf } from "@ValenceCore/functions/plainTextOf";
 import { fullerOverview } from "@ValenceClient/books/fullerOverview";
 import { t } from "@ValenceI18n/t";

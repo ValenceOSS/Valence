@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { CommandPalette } from "./CommandPalette";
+import { CommandPalette } from "@ValenceLabs/core/components/CommandPalette/CommandPalette";
 
 const groups = [
   {

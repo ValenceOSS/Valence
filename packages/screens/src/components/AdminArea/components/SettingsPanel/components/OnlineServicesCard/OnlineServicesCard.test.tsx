@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { anAdminOverview } from "@ValenceScreens/testing/anAdminOverview";
 import { renderWithAnswers } from "@ValenceScreens/testing/renderWithAnswers";
-import { OnlineServicesCard } from "./OnlineServicesCard";
+import { OnlineServicesCard } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/OnlineServicesCard/OnlineServicesCard";
 
 const saved = vi.hoisted(() => ({
   saveCatalogueKey: vi.fn(() => Promise.resolve(true)),

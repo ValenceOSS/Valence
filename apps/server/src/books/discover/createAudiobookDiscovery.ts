@@ -6,9 +6,9 @@ import type {
 import type { AudiobookPreferences } from "@ValenceContracts/schemas/AudiobookPreferences";
 import type { Book, BookListening } from "@ValenceContracts/schemas/Book";
 import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
-import type { AudibleBook } from "./AudibleBook";
-import { bookKeyOf } from "./bookKeyOf";
-import { createBookMatcher } from "./createBookMatcher";
+import type { AudibleBook } from "@ValenceServer/books/discover/AudibleBook";
+import { bookKeyOf } from "@ValenceServer/books/discover/bookKeyOf";
+import { createBookMatcher } from "@ValenceServer/books/discover/createBookMatcher";
 
 type AudiobookDiscoveryOptions = {
   owned: () => Promise<Book[]>;

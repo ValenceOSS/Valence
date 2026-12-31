@@ -2,7 +2,7 @@ import { sql } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
 import { PLAYGROUND } from "#dialect/PLAYGROUND";
 import { aPlayground } from "#dialect/aPlayground";
-import { truth } from "./truth";
+import { truth } from "@ValenceDatabase/truth";
 import type { AnyDatabase } from "#dialect/AnyDatabase";
 
 let db: AnyDatabase;

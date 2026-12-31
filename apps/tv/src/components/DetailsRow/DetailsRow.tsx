@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { TomatoMark } from "@ValenceTv/components/TomatoMark/TomatoMark";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { DetailsRowProps } from "./DetailsRow.types";
+import type { DetailsRowProps } from "@ValenceTv/components/DetailsRow/DetailsRow.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

@@ -1,4 +1,4 @@
-import { CLEAN_DATE_TIMES } from "./CLEAN_DATE_TIMES";
+import { CLEAN_DATE_TIMES } from "@ValenceServer/library/naming/CLEAN_DATE_TIMES";
 
 /**
  * Splits a release year off the end of a name — `Arrival (2016)`, `curse.of.chucky.2013.unrated` —

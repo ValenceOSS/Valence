@@ -7,7 +7,7 @@ import type {
   FaceChoice,
   FaceEditorProps,
 } from "@ValenceScreens/components/FaceEditor/FaceEditor.types";
-import { KeptAccountFaceEditor } from "./KeptAccountFaceEditor";
+import { KeptAccountFaceEditor } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/KeptAccountFaceEditor/KeptAccountFaceEditor";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 

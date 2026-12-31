@@ -1,7 +1,7 @@
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { t } from "@ValenceI18n/t";
 import type { BrowserPlayerGap } from "@ValenceClient/playback/BrowserPlayerGap";
-import type { BrowserPlayerStatusProps } from "./BrowserPlayerStatus.types";
+import type { BrowserPlayerStatusProps } from "@ValenceScreens/components/AccountArea/components/DevicePlaybackRows/components/BrowserPlayerStatus/BrowserPlayerStatus.types";
 
 const GAPS: Record<BrowserPlayerGap, string> = {
   address: t("screens.accountArea.browserPlayer.needsASecureAddress"),

@@ -1,4 +1,4 @@
-import type { MaintenanceService } from "./MaintenanceService";
+import type { MaintenanceService } from "@ValenceServer/maintenance/MaintenanceService";
 
 /**
  * Server-wide upkeep that answers as if the work were queued, without a queue behind it. For testing

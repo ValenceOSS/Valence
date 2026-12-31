@@ -11,7 +11,7 @@ import {
   removeRole,
   setOverride,
   clearOverride,
-} from "./fetchRoles";
+} from "@ValenceClient/admin/fetchRoles";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Answer = { ok: boolean; status: number; json: () => Promise<JsonValue> };

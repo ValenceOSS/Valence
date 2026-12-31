@@ -1,7 +1,7 @@
 import { gte } from "drizzle-orm";
 import type { MetricsDatabase } from "@ValenceMetrics/db/MetricsDatabase";
 import { installs } from "@ValenceMetrics/db/Schema";
-import type { InstallSummary } from "./InstallSummary";
+import type { InstallSummary } from "@ValenceMetrics/stats/InstallSummary";
 
 /**
  * Reads what every install that has reported since a given moment last said about itself, in the

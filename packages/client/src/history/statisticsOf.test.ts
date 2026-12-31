@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { HistorySummary } from "@ValenceContracts/schemas/HistorySummary";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
-import { statisticsOf } from "./statisticsOf";
+import { statisticsOf } from "@ValenceClient/history/statisticsOf";
 
 const NOTHING: HistorySummary = {
   watching: { secondsWatched: 0, filmsFinished: 0, episodesFinished: 0, showsWatched: 0 },

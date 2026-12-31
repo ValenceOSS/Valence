@@ -1,7 +1,7 @@
 import { SongRulesSchema } from "@ValenceContracts/schemas/SmartRules";
-import { songRuleOf } from "./songRuleOf";
+import { songRuleOf } from "@ValenceClient/smart/songRuleOf";
 import type { SongRules } from "@ValenceContracts/schemas/SmartRules";
-import type { SmartDraft } from "./SmartDraft";
+import type { SmartDraft } from "@ValenceClient/smart/SmartDraft";
 
 /**
  * The rules a smart playlist being edited says, where every one of them is complete.

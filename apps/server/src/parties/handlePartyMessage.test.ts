@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createPartyRegistry } from "./createPartyRegistry";
-import { handlePartyMessage } from "./handlePartyMessage";
+import { createPartyRegistry } from "@ValenceServer/parties/createPartyRegistry";
+import { handlePartyMessage } from "@ValenceServer/parties/handlePartyMessage";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { FromClient, FromServer } from "@ValenceContracts/schemas/Realtime";
 

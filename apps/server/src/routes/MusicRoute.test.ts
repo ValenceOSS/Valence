@@ -30,7 +30,7 @@ import {
   streamTrackRoute,
   unfollowArtistRoute,
   updatePlaylistRoute,
-} from "./MusicRoute";
+} from "@ValenceServer/routes/MusicRoute";
 
 const MUSIC_ROUTES = [
   addPlaylistEntriesRoute,

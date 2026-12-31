@@ -13,7 +13,7 @@ import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { draftOfSongRules } from "@ValenceClient/smart/draftOfSongRules";
 import { songRulesOf } from "@ValenceClient/smart/songRulesOf";
 import { SmartRulesEditor } from "@ValenceScreens/components/SmartRulesEditor/SmartRulesEditor";
-import type { PlaylistDialogProps } from "./PlaylistDialog.types";
+import type { PlaylistDialogProps } from "@ValenceScreens/components/PlaylistDialog/PlaylistDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -2,8 +2,8 @@ import { toMessage } from "@ValenceI18n/toMessage";
 import { soundOf } from "@ValenceServer/library/unreadable/soundOf";
 import { SoundlessFileError } from "@ValenceServer/library/unreadable/SoundlessFileError";
 import { parseAudioFile } from "@ValenceServer/music/parseAudioFile";
-import { audiobookFromMetadata } from "./audiobookFromMetadata";
-import type { ListenBook } from "./BookFile";
+import { audiobookFromMetadata } from "@ValenceServer/books/audiobookFromMetadata";
+import type { ListenBook } from "@ValenceServer/books/BookFile";
 
 /**
  * Opens an audiobook's file — an m4b holding a whole book, or one track of many — for its length,

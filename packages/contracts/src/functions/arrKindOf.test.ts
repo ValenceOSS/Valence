@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arrKindOf } from "./arrKindOf";
+import { arrKindOf } from "@ValenceContracts/functions/arrKindOf";
 
 describe("arrKindOf", () => {
   it("hands films to Radarr, series to Sonarr and music to Lidarr", () => {

@@ -2,7 +2,7 @@ import { Share } from "react-native";
 import { render, userEvent } from "@testing-library/react-native";
 import { describePlaybackProblem } from "@ValenceClient/playback/describePlaybackProblem";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { ThePlaybackProblem } from "./ThePlaybackProblem";
+import { ThePlaybackProblem } from "@ValenceMobile/components/Watching/components/ThePlaybackProblem/ThePlaybackProblem";
 
 describe("ThePlaybackProblem", () => {
   it("says what is wrong in a few words, who to tell, and the code", async () => {

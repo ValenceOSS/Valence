@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { fakeXtreamDataTable } from "./fakeXtreamDataTable";
-import { fakeXtreamLineup } from "./fakeXtreamLineup";
-import { fakeProgrammeAt } from "./fakeProgrammeAt";
+import { fakeXtreamDataTable } from "@ValenceTranscoder/xtream/fakeXtreamDataTable";
+import { fakeXtreamLineup } from "@ValenceTranscoder/xtream/fakeXtreamLineup";
+import { fakeProgrammeAt } from "@ValenceTranscoder/xtream/fakeProgrammeAt";
 
 const NOW = new Date("2026-12-04T10:20:00Z");
 

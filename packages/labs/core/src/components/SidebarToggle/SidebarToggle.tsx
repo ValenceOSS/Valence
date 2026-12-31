@@ -8,7 +8,7 @@ import {
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { SidebarToggleProps } from "./SidebarToggle.types";
+import type { SidebarToggleProps } from "@ValenceLabs/core/components/SidebarToggle/SidebarToggle.types";
 
 const FADES =
   "absolute inset-0 m-auto transition-[opacity,scale] duration-150 ease-(--ease-out) motion-reduce:transition-none";

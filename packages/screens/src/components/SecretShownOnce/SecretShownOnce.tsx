@@ -2,7 +2,7 @@ import { Copy as CopyIcon, TriangleAlert as TriangleAlertIcon } from "@keyline-i
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { t } from "@ValenceI18n/t";
-import type { SecretShownOnceProps } from "./SecretShownOnce.types";
+import type { SecretShownOnceProps } from "@ValenceScreens/components/SecretShownOnce/SecretShownOnce.types";
 
 /**
  * A secret the server shows only once, such as a new key or app password, with a warning to copy it

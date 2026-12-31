@@ -7,7 +7,7 @@ import {
   fetchLibraries,
   fetchLibraryItems,
 } from "@ValenceClient/library/fetchLibrary";
-import { useStockedKinds } from "./useStockedKinds";
+import { useStockedKinds } from "@ValenceClient/library/useStockedKinds";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 
 vi.mock("@ValenceClient/library/fetchLibrary", () => ({

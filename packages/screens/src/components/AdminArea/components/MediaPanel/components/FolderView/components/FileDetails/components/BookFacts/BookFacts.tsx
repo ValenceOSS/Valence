@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ListHeading } from "@ValenceLabs/core/components/ListHeading/ListHeading";
 import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
 import { bookQueries } from "@ValenceClient/query/bookQueries";
-import type { BookFactsProps } from "./BookFacts.types";
+import type { BookFactsProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/components/BookFacts/BookFacts.types";
 import { t } from "@ValenceI18n/t";
 
 /**

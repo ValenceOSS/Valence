@@ -9,7 +9,7 @@ import { fetchPluginSurface } from "@ValenceClient/plugins/fetchPluginSurface";
 import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
 import { fetchPluginContributions } from "@ValenceClient/plugins/fetchPluginContributions";
 import { somePluginContributions } from "@ValenceClient/testing/somePluginContributions";
-import { TheAccountPage } from "./TheAccountPage";
+import { TheAccountPage } from "@ValenceMobile/components/TheAccountPage/TheAccountPage";
 
 jest.mock("@ValenceClient/session/auth", () => ({
   ...jest.requireActual<object>("@ValenceClient/session/auth"),

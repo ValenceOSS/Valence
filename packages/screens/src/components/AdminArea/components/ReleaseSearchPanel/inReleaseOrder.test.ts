@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inReleaseOrder } from "./inReleaseOrder";
+import { inReleaseOrder } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/inReleaseOrder";
 import type { Release } from "@ValenceContracts/schemas/Indexer";
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gapsIn } from "./gapsIn";
+import { gapsIn } from "@ValenceI18n/gapsIn";
 
 describe("gapsIn", () => {
   it("names each gap once, in the order they first appear", () => {

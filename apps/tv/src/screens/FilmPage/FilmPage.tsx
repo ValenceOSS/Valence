@@ -44,7 +44,7 @@ import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
 import { whereFrom } from "@ValenceClient/linking/whereFrom";
 import { usePreferredCopy } from "@ValenceClient/linking/usePreferredCopy";
 import { whichCopyToPlay } from "@ValenceClient/linking/whichCopyToPlay";
-import type { FilmPageProps } from "./FilmPage.types";
+import type { FilmPageProps } from "@ValenceTv/screens/FilmPage/FilmPage.types";
 import { t } from "@ValenceI18n/t";
 import { LikeThisShelf } from "@ValenceTv/components/LikeThisShelf/LikeThisShelf";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { ScheduleTrigger } from "@ValenceClient/admin/fetchAdmin";
-import { readClock } from "./readClock";
+import { readClock } from "@ValenceScreens/components/AdminArea/components/AddTriggerDialog/readClock";
 import { t } from "@ValenceI18n/t";
 
 const MOST = { minutes: 59, hours: 23 } as const;

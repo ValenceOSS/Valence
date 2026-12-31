@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
-import { useRate } from "./useRate";
+import { useRate } from "@ValenceClient/library/useRate";
 import type { Rating } from "@ValenceContracts/schemas/Rating";
 
 const setRating = vi.fn<() => Promise<boolean>>();

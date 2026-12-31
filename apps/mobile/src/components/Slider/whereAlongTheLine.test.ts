@@ -1,4 +1,4 @@
-import { whereAlongTheLine } from "./whereAlongTheLine";
+import { whereAlongTheLine } from "@ValenceMobile/components/Slider/whereAlongTheLine";
 
 describe("whereAlongTheLine", () => {
   it("reads a touch halfway along as halfway through", () => {

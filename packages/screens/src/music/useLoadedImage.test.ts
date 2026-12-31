@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useLoadedImage } from "./useLoadedImage";
+import { useLoadedImage } from "@ValenceScreens/music/useLoadedImage";
 
 const made: { onload: (() => void) | null; src: string }[] = [];
 

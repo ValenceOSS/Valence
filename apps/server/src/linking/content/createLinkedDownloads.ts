@@ -1,5 +1,5 @@
 import type { DownloadOffer, DownloadService } from "@ValenceServer/downloads/DownloadService";
-import type { LinkedTitle } from "./createLinkedPlayback";
+import type { LinkedTitle } from "@ValenceServer/linking/content/createLinkedPlayback";
 
 type MayKeep = "here" | "original" | "not";
 

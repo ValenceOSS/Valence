@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCatalogueTitleDetail } from "@ValenceClient/testing/aCatalogueTitleDetail";
-import { askableReadAgainIn } from "./askableReadAgainIn";
+import { askableReadAgainIn } from "@ValenceClient/requests/askableReadAgainIn";
 
 describe("askableReadAgainIn", () => {
   it("asks again as often as asked while a request for it is moving", () => {

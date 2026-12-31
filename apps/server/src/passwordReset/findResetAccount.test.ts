@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { user, viewerProfile } from "#dialect/Schema";
-import { findResetAccount } from "./findResetAccount";
+import { findResetAccount } from "@ValenceServer/passwordReset/findResetAccount";
 
 const STARTING_DATABASE_MS = 60_000;
 

@@ -8,7 +8,7 @@ import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
 import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 import type { LogLevel } from "@ValenceContracts/schemas/Log";
-import type { LogLevelBadgeProps } from "./LogLevelBadge.types";
+import type { LogLevelBadgeProps } from "@ValenceScreens/components/LogLevelBadge/LogLevelBadge.types";
 import { t } from "@ValenceI18n/t";
 
 const LOOKS: Record<LogLevel, { label: string; tone: BadgeTone; icon: Glyph }> = {

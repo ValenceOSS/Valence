@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeScanResult } from "./describeScanResult";
+import { describeScanResult } from "@ValenceClient/admin/describeScanResult";
 
 const aScan = (overrides: Partial<Parameters<typeof describeScanResult>[0]> = {}) => ({
   added: 0,

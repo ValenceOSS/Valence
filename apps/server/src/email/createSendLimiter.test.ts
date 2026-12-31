@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSendLimiter } from "./createSendLimiter";
+import { createSendLimiter } from "@ValenceServer/email/createSendLimiter";
 
 describe("createSendLimiter", () => {
   it("lets as many through a second as allowed, and holds the next until the window moves", async () => {

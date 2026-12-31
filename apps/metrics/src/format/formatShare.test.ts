@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatShare } from "./formatShare";
+import { formatShare } from "@ValenceMetrics/format/formatShare";
 
 describe("formatShare", () => {
   it("writes a share as a percentage to one place", () => {

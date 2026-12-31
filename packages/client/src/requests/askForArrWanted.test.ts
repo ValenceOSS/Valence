@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { askForArrWanted } from "./askForArrWanted";
+import { askForArrWanted } from "@ValenceClient/requests/askForArrWanted";
 
 const A_WANTED = {
   key: "film:603",

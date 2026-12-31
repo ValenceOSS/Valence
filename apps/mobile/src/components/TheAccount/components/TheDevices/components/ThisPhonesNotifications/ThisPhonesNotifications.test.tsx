@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react-native";
 import { useWakingThisPhone } from "@ValenceMobile/push/useWakingThisPhone";
-import { ThisPhonesNotifications } from "./ThisPhonesNotifications";
+import { ThisPhonesNotifications } from "@ValenceMobile/components/TheAccount/components/TheDevices/components/ThisPhonesNotifications/ThisPhonesNotifications";
 
 jest.mock("@ValenceMobile/push/useWakingThisPhone", () => ({ useWakingThisPhone: jest.fn() }));
 

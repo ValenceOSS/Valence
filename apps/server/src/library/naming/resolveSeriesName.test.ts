@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveSeriesName } from "./resolveSeriesName";
+import { resolveSeriesName } from "@ValenceServer/library/naming/resolveSeriesName";
 
 const NAMES: [string, string][] = [
   ["The.Show.S01", "The Show"],

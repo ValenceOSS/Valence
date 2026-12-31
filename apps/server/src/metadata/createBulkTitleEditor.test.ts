@@ -2,9 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem, series } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createBulkTitleEditor } from "./createBulkTitleEditor";
+import { createBulkTitleEditor } from "@ValenceServer/metadata/createBulkTitleEditor";
 import type { TitleEditRequest, TitleMetadata } from "@ValenceContracts/schemas/TitleEdit";
-import type { Actor } from "./createTitleEditStore";
+import type { Actor } from "@ValenceServer/metadata/createTitleEditStore";
 
 const STARTING_DATABASE_MS = 60_000;
 

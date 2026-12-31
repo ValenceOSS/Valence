@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createFilenameMetadataProvider } from "./createFilenameMetadataProvider";
+import { createFilenameMetadataProvider } from "@ValenceServer/library/createFilenameMetadataProvider";
 import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
 
 const probe: MediaProbe = {

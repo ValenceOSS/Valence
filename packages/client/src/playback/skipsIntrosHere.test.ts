@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { skipsIntrosHere } from "./skipsIntrosHere";
+import { skipsIntrosHere } from "@ValenceClient/playback/skipsIntrosHere";
 
 describe("skipsIntrosHere", () => {
   it("skips where the profile chose to, watching alone", () => {

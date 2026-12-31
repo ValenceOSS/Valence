@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { TimelineShowCell } from "./TimelineShowCell";
+import { TimelineShowCell } from "@ValenceLabs/core/components/ReleaseTimeline/components/TimelineShowCell/TimelineShowCell";
 
 const ROW = {
   id: "severance",

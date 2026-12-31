@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { PLAYGROUND } from "./PLAYGROUND";
-import { aPlayground } from "./aPlayground";
-import { epochMilliseconds } from "./epochMilliseconds";
-import type { AnyDatabase } from "./AnyDatabase";
+import { PLAYGROUND } from "@ValenceDatabase/mysql/PLAYGROUND";
+import { aPlayground } from "@ValenceDatabase/mysql/aPlayground";
+import { epochMilliseconds } from "@ValenceDatabase/mysql/epochMilliseconds";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
 
 const MOMENT = new Date("2026-09-30T12:34:56.789Z");
 

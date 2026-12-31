@@ -2,12 +2,12 @@ import { QueryClient } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { ASKING_FOR } from "./ASKING_FOR";
-import { hasChosenThisLaunch } from "./hasChosenThisLaunch";
-import { launchStore } from "./launchStore";
-import { noteChosenThisLaunch } from "./noteChosenThisLaunch";
-import { profileLetGo } from "./profileLetGo";
-import { switchProfile } from "./switchProfile";
+import { ASKING_FOR } from "@ValenceClient/profiles/ASKING_FOR";
+import { hasChosenThisLaunch } from "@ValenceClient/profiles/hasChosenThisLaunch";
+import { launchStore } from "@ValenceClient/profiles/launchStore";
+import { noteChosenThisLaunch } from "@ValenceClient/profiles/noteChosenThisLaunch";
+import { profileLetGo } from "@ValenceClient/profiles/profileLetGo";
+import { switchProfile } from "@ValenceClient/profiles/switchProfile";
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 

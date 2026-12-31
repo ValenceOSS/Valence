@@ -4,7 +4,7 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { useSongLyrics } from "./useSongLyrics";
+import { useSongLyrics } from "@ValenceScreens/music/useSongLyrics";
 import type { MusicPlayer } from "@ValenceClient/music/createMusicPlayer";
 
 const TRACK = aTrack(1, { hasLyrics: true });

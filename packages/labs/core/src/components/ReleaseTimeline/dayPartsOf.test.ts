@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { dayPartsOf } from "./dayPartsOf";
+import { dayPartsOf } from "@ValenceLabs/core/components/ReleaseTimeline/dayPartsOf";
 
 afterEach(() => {
   vi.restoreAllMocks();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { subtitleVideoOf } from "./subtitleVideoOf";
+import { subtitleVideoOf } from "@ValenceServer/subtitles/finding/subtitleVideoOf";
 
 const FILE = {
   path: "/films/A Film (2020)/A Film (2020) WEBDL-1080p.mkv",

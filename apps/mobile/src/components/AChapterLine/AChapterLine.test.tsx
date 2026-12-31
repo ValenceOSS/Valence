@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { AChapterLine } from "./AChapterLine";
+import { AChapterLine } from "@ValenceMobile/components/AChapterLine/AChapterLine";
 
 describe("AChapterLine", () => {
   it("lights the one being heard, with how long is left of it and a bar of how far in it is", async () => {

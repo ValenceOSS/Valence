@@ -7,7 +7,7 @@ import { revealTransition } from "@ValenceLabs/core/animations/revealTransition"
 import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
 import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
 import { PlayingBars } from "@ValenceScreens/components/PlayingBars/PlayingBars";
-import type { MusicMiniPlayerProps } from "./MusicMiniPlayer.types";
+import type { MusicMiniPlayerProps } from "@ValenceScreens/components/MusicMiniPlayer/MusicMiniPlayer.types";
 import { t } from "@ValenceI18n/t";
 
 const ARRIVING = {

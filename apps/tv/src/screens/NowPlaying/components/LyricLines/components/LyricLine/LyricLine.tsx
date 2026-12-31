@@ -3,7 +3,7 @@ import { Animated, StyleSheet, View } from "react-native";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
-import type { LyricLineProps } from "./LyricLine.types";
+import type { LyricLineProps } from "@ValenceTv/screens/NowPlaying/components/LyricLines/components/LyricLine/LyricLine.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const SETTLES_MS = 420;

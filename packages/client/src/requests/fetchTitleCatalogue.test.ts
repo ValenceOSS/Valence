@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchTitleCatalogue, fetchTitleFiles } from "./fetchTitleCatalogue";
+import { fetchTitleCatalogue, fetchTitleFiles } from "@ValenceClient/requests/fetchTitleCatalogue";
 
 const ENTRY = {
   key: "film:1",

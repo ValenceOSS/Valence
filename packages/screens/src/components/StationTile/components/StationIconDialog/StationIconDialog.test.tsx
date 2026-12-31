@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aRadioStation } from "@ValenceScreens/testing/aRadioStation";
-import { StationIconDialog } from "./StationIconDialog";
+import { StationIconDialog } from "@ValenceScreens/components/StationTile/components/StationIconDialog/StationIconDialog";
 
 const giveStationIconAddress = vi.hoisted(() => vi.fn(() => Promise.resolve(true)));
 const resetStationIcon = vi.hoisted(() => vi.fn(() => Promise.resolve(true)));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPeerClaims } from "./createPeerClaims";
+import { createPeerClaims } from "@ValenceServer/linking/createPeerClaims";
 
 const ARRIVAL = { mediaId: "arrival", title: "Arrival" };
 

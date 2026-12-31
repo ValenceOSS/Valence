@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { saidWhenWithdrawn } from "./saidWhenWithdrawn";
+import { saidWhenWithdrawn } from "@ValenceClient/plugins/saidWhenWithdrawn";
 
 describe("saidWhenWithdrawn", () => {
   it("says whether the plugin was turned off or removed", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { pushoverMessageFor } from "./pushoverMessageFor";
-import type { WebhookNotice } from "./webhookNoticeFor";
+import { pushoverMessageFor } from "@ValenceServer/webhooks/pushoverMessageFor";
+import type { WebhookNotice } from "@ValenceServer/webhooks/webhookNoticeFor";
 
 const aNotice: WebhookNotice = {
   title: "Download VPN is down",

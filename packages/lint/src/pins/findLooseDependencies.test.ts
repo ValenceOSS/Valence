@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { findLooseDependencies } from "./findLooseDependencies";
+import { findLooseDependencies } from "@ValenceLint/pins/findLooseDependencies";
 
 const ROOT = join(import.meta.dirname, "..", "..", "..", "..");
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { selectJson } from "./selectJson";
+import { selectJson } from "@ValenceRequests/cardigann/selectJson";
 
 const ROW = {
   name: "Dune.2021.1080p.DTS",

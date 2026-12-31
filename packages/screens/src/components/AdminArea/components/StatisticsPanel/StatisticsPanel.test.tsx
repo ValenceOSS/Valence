@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Statistics } from "@ValenceContracts/schemas/Statistics";
-import { StatisticsPanel } from "./StatisticsPanel";
+import { StatisticsPanel } from "@ValenceScreens/components/AdminArea/components/StatisticsPanel/StatisticsPanel";
 
 const quiet = () => Array.from({ length: 7 }, () => Array.from({ length: 24 }, () => 0));
 

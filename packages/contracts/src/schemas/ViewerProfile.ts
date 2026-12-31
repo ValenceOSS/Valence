@@ -1,12 +1,18 @@
-import { ProfileLookSchema } from "./ProfileLook";
-import { WayInMessageSchema } from "./WayInMessage";
+import { ProfileLookSchema } from "@ValenceContracts/schemas/ProfileLook";
+import { WayInMessageSchema } from "@ValenceContracts/schemas/WayInMessage";
 import { z } from "zod";
-import { LetterFontSchema, PLUS_JAKARTA_SANS_AS_STORED } from "./LetterFont";
-import { SketchSceneSchema } from "./SketchScene";
-import { HowOftenToAskSchema, StillWatchingSchema } from "./StillWatching";
-import { DEFAULT_DISCORD_PRESENCE, DiscordPresenceSchema } from "./DiscordPresence";
+import {
+  LetterFontSchema,
+  PLUS_JAKARTA_SANS_AS_STORED,
+} from "@ValenceContracts/schemas/LetterFont";
+import { SketchSceneSchema } from "@ValenceContracts/schemas/SketchScene";
+import { HowOftenToAskSchema, StillWatchingSchema } from "@ValenceContracts/schemas/StillWatching";
+import {
+  DEFAULT_DISCORD_PRESENCE,
+  DiscordPresenceSchema,
+} from "@ValenceContracts/schemas/DiscordPresence";
 import { MOST_FRAME_ZOOM } from "@ValenceContracts/constants/MOST_FRAME_ZOOM";
-import { SpokenLanguageSchema } from "./SpokenLanguage";
+import { SpokenLanguageSchema } from "@ValenceContracts/schemas/SpokenLanguage";
 
 const PROFILE_COLOURS = [
   "#e8503a",

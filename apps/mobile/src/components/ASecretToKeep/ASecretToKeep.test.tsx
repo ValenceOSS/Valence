@@ -1,6 +1,6 @@
 import { render, userEvent, waitFor } from "@testing-library/react-native";
 import { setStringAsync } from "expo-clipboard";
-import { ASecretToKeep } from "./ASecretToKeep";
+import { ASecretToKeep } from "@ValenceMobile/components/ASecretToKeep/ASecretToKeep";
 
 beforeEach(() => {
   jest.mocked(setStringAsync).mockClear();

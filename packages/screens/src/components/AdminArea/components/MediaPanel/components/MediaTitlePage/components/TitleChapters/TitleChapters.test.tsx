@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { TitleChapters } from "./TitleChapters";
+import { TitleChapters } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleChapters/TitleChapters";
 
 const held = vi.hoisted(() => ({ isThere: true }));
 

@@ -4,7 +4,7 @@ import { Animated, StyleSheet } from "react-native";
 import { VideoView } from "expo-video";
 import { hushThePlayer } from "@ValenceMobile/playback/hushThePlayer";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
-import type { AClipProps } from "./AClip.types";
+import type { AClipProps } from "@ValenceMobile/components/APreview/components/AClip/AClip.types";
 
 const FADES_IN_OVER = 700;
 

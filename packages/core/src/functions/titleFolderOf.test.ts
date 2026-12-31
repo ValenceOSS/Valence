@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { titleFolderOf } from "./titleFolderOf";
+import { titleFolderOf } from "@ValenceCore/functions/titleFolderOf";
 
 describe("titleFolderOf", () => {
   it("finds the folder every season sits in", () => {

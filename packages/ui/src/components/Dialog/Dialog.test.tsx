@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent, { PointerEventsCheckLevel } from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { forgetPageCovers, isPageCovered } from "@ValenceUI/pageCover";
-import { Dialog } from "./Dialog";
+import { Dialog } from "@ValenceUI/Dialog";
 
 afterEach(() => {
   forgetPageCovers();

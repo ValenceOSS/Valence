@@ -1,4 +1,4 @@
-import type { Place } from "./Place";
+import type { Place } from "@ValenceTv/navigation/Place";
 
 /**
  * Opens a page from the film playing, over it, so going back returns to the film where it was left

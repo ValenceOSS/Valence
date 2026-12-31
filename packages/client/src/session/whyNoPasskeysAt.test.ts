@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whyNoPasskeysAt } from "./whyNoPasskeysAt";
+import { whyNoPasskeysAt } from "@ValenceClient/session/whyNoPasskeysAt";
 
 describe("whyNoPasskeysAt", () => {
   it("lets a named server reached over HTTPS use passkeys", () => {

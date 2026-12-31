@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { applyMatrix } from "./applyMatrix";
-import { reflectAcrossFold } from "./reflectAcrossFold";
+import { applyMatrix } from "@ValenceCore/functions/applyMatrix";
+import { reflectAcrossFold } from "@ValenceCore/functions/reflectAcrossFold";
 
 describe("reflectAcrossFold", () => {
   it("lays a point over to the other side of a straight crease", () => {

@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { PluginHomeRowsPanel } from "./PluginHomeRowsPanel";
+import { PluginHomeRowsPanel } from "@ValenceScreens/components/AccountArea/components/PluginHomeRowsPanel/PluginHomeRowsPanel";
 
 const fetchPluginHomeRowChoices = vi.hoisted(() => vi.fn());
 const chooseHomeRow = vi.hoisted(() => vi.fn());

@@ -36,11 +36,11 @@ import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
 import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
 import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES";
 import { TryItButton } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton";
-import { downloadClientFormSchema } from "./downloadClientFormSchema";
-import { CLIENT_KIND_ABOUT } from "./CLIENT_KIND_ABOUT";
+import { downloadClientFormSchema } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/downloadClientFormSchema";
+import { CLIENT_KIND_ABOUT } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/CLIENT_KIND_ABOUT";
 import { DOWNLOAD_CLIENT_LOOKS } from "@ValenceScreens/components/AdminArea/DOWNLOAD_CLIENT_LOOKS";
-import { DOWNLOAD_CLIENT_TABS } from "./DOWNLOAD_CLIENT_TABS";
-import { tabWithProblem } from "./tabWithProblem";
+import { DOWNLOAD_CLIENT_TABS } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/DOWNLOAD_CLIENT_TABS";
+import { tabWithProblem } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/tabWithProblem";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingChoice";
 import { metadataWaitChoices } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/metadataWaitChoices";
@@ -48,22 +48,25 @@ import { slowWaitChoices } from "@ValenceScreens/components/AdminArea/components
 import { stalledWaitChoices } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/stalledWaitChoices";
 import { WaitChoice } from "@ValenceScreens/components/AdminArea/components/WaitChoice/WaitChoice";
 import { nameOfWait } from "@ValenceScreens/admin/nameOfWait";
-import { giveUpRulesOf } from "./giveUpRulesOf";
-import { withOwnRule } from "./withOwnRule";
+import { giveUpRulesOf } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/giveUpRulesOf";
+import { withOwnRule } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/withOwnRule";
 import {
   CLIENT_KINDS,
   choosingKind,
   choosingPluginClient,
   formFor,
   keyOfPluginClient,
-} from "./readDownloadClientForm";
+} from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/readDownloadClientForm";
 import type { ReactNode } from "react";
 import type { BrandMarkName } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph.types";
 import type { IconGlyph } from "@ValenceLabs/core/components/Icon/Icon.types";
 import type { TryVerdict } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types";
-import type { DownloadClientForm, OfferedClient } from "./readDownloadClientForm";
-import type { DownloadClientTab } from "./DOWNLOAD_CLIENT_TABS";
-import type { DownloadClientDialogProps } from "./DownloadClientDialog.types";
+import type {
+  DownloadClientForm,
+  OfferedClient,
+} from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/readDownloadClientForm";
+import type { DownloadClientTab } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/DOWNLOAD_CLIENT_TABS";
+import type { DownloadClientDialogProps } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/DownloadClientDialog.types";
 
 const WAIT_RULES = {
   metadataMinutes: {

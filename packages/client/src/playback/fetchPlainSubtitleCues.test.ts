@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RequestFailed } from "@ValenceClient/query/RequestFailed";
-import { fetchPlainSubtitleCues } from "./fetchPlainSubtitleCues";
+import { fetchPlainSubtitleCues } from "@ValenceClient/playback/fetchPlainSubtitleCues";
 
 const TRACK = "WEBVTT\n\n00:00:01.000 --> 00:00:02.000\nHello there\n";
 

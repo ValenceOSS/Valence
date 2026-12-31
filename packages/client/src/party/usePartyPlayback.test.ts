@@ -1,10 +1,10 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { usePartyPlayback } from "./usePartyPlayback";
+import { usePartyPlayback } from "@ValenceClient/party/usePartyPlayback";
 import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
 import { aWatchPartyState } from "@ValenceClient/testing/aWatchPartyState";
 import { aPartyMember } from "@ValenceClient/testing/aPartyMember";
-import type { WatchPartyState } from "./useWatchParty";
+import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
 import type { WatchParty } from "@ValenceContracts/schemas/WatchParty";
 
 /**

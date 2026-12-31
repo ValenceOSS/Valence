@@ -1,7 +1,7 @@
 import { Info as InfoIcon } from "@keyline-icons/react/fill";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { PreviewCard } from "@ValenceLabs/core/components/PreviewCard/PreviewCard";
-import type { PanelCardInfoProps } from "./PanelCardInfo.types";
+import type { PanelCardInfoProps } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo.types";
 
 /**
  * The small "i" that says what something is when pointed at or focused — in a card's corner, beside a

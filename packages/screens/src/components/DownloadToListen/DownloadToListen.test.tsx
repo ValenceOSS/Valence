@@ -14,7 +14,7 @@ import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import type { AudioQuality } from "@ValenceContracts/schemas/Music";
-import { DownloadToListen } from "./DownloadToListen";
+import { DownloadToListen } from "@ValenceScreens/components/DownloadToListen/DownloadToListen";
 
 const TRACKS = [aTrack(1), aTrack(2)];
 

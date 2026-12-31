@@ -20,7 +20,7 @@ import type {
   GetStartedSection,
   GetStartedStepStatus,
 } from "@ValenceScreens/components/GetStarted/GetStarted.types";
-import type { GetStartedHostProps } from "./GetStartedHost.types";
+import type { GetStartedHostProps } from "@ValenceScreens/components/GetStartedHost/GetStartedHost.types";
 import { t } from "@ValenceI18n/t";
 
 /**

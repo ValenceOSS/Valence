@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { checkCatalogueConnectivity } from "./checkCatalogueConnectivity";
+import { checkCatalogueConnectivity } from "@ValenceServer/maintenance/checkCatalogueConnectivity";
 describe("checkCatalogueConnectivity", () => {
   it("is unreachable when no key is configured", async () => {
     const reachable = await checkCatalogueConnectivity({

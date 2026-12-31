@@ -4,7 +4,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { profileColourOf } from "@ValenceCore/functions/profileColourOf";
-import { colourOfAKeptFace } from "./colourOfAKeptFace";
+import { colourOfAKeptFace } from "@ValenceServer/pictures/colourOfAKeptFace";
 
 const aPicture = (background: string) =>
   sharp({ create: { width: 40, height: 40, channels: 3, background } })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { xtreamChannelsOf } from "./xtreamChannelsOf";
+import { xtreamChannelsOf } from "@ValenceServer/live/xtreamChannelsOf";
 
 const LOGIN = { address: "http://line.example.com", username: "u", password: "p" };
 

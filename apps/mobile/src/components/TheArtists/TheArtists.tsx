@@ -11,7 +11,7 @@ import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRo
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheArtistsProps } from "./TheArtists.types";
+import type { TheArtistsProps } from "@ValenceMobile/components/TheArtists/TheArtists.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

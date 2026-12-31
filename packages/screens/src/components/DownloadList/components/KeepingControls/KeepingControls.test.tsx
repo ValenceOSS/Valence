@@ -7,7 +7,7 @@ import type { FakeHeldFiles } from "@ValenceClient/testing/aFakeHeldFiles";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import type { Download } from "@ValenceContracts/schemas/Download";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
-import { KeepingControls } from "./KeepingControls";
+import { KeepingControls } from "@ValenceScreens/components/DownloadList/components/KeepingControls/KeepingControls";
 
 const go = vi.hoisted(() => vi.fn());
 

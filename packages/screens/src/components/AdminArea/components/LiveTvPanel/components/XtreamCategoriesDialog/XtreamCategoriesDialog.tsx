@@ -17,7 +17,7 @@ import { XtreamCategoryPicker } from "@ValenceScreens/components/AdminArea/compo
 import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
 import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
 import { t } from "@ValenceI18n/t";
-import type { XtreamCategoriesDialogProps } from "./XtreamCategoriesDialog.types";
+import type { XtreamCategoriesDialogProps } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoriesDialog/XtreamCategoriesDialog.types";
 
 /**
  * Changes which of an Xtream provider's categories a source brings in, from the provider's list as

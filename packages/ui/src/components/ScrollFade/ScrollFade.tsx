@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { cn } from "@ValenceUI/cn";
 import { useScrollEdges } from "@ValenceUI/useScrollEdges";
-import type { ScrollFadeProps } from "./ScrollFade.types";
+import type { ScrollFadeProps } from "@ValenceUI/ScrollFade.types";
 
 /**
  * A box that scrolls up and down and fades its top and bottom edges into nothing only where there is

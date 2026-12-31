@@ -2,7 +2,7 @@ import { readSessionOnce } from "@ValenceServer/auth/readSessionOnce";
 import type { ResolvesSessions } from "@ValenceServer/auth/readSessionOnce";
 import type { ChosenProfiles } from "@ValenceServer/profiles/ChosenProfiles";
 import type { ProfileService } from "@ValenceServer/profiles/ProfileService";
-import type { Acting, ActingProfile } from "./Acting";
+import type { Acting, ActingProfile } from "@ValenceServer/profiles/acting/Acting";
 
 type ReadsActing = {
   auth: ResolvesSessions;

@@ -13,8 +13,8 @@ import { createMemoryProfileService } from "@ValenceServer/profiles/createMemory
 import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
 import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
 import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
-import { jellyfinBackendOf } from "./jellyfinBackendOf";
-import { aJellyfinOrigin } from "./testing/aJellyfinOrigin";
+import { jellyfinBackendOf } from "@ValenceServer/jellyfin/jellyfinBackendOf";
+import { aJellyfinOrigin } from "@ValenceServer/jellyfin/testing/aJellyfinOrigin";
 
 const CREDENTIALS = {
   name: "Marnie",

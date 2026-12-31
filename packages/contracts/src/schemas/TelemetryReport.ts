@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CLIENT_KINDS } from "./ClientKind";
+import { CLIENT_KINDS } from "@ValenceContracts/schemas/ClientKind";
 
 const TELEMETRY_COUNT_BUCKETS = ["0", "1-9", "10-99", "100-999", "1000-9999", "10000+"] as const;
 

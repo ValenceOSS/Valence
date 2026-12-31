@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isOverDialogs, OVER_DIALOGS } from "./isOverDialogs";
+import { isOverDialogs, OVER_DIALOGS } from "@ValenceUI/isOverDialogs";
 
 describe("isOverDialogs", () => {
   it("says so for anything inside chrome marked as staying over dialogs", () => {

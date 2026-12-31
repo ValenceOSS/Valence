@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPlaceholderChapterTitle } from "./isPlaceholderChapterTitle";
+import { isPlaceholderChapterTitle } from "@ValenceServer/books/isPlaceholderChapterTitle";
 
 describe("isPlaceholderChapterTitle", () => {
   it("counts a title with nothing but its number as a placeholder", () => {

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { DialogFooter } from "./DialogFooter";
+import { DialogFooter } from "@ValenceUI/DialogFooter";
 
 describe("DialogFooter", () => {
   it("says Cancel for the way out when there is an answer to cancel", () => {

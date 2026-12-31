@@ -3,7 +3,7 @@ import { MessageError } from "@ValenceI18n/MessageError";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import type { Release } from "@ValenceContracts/schemas/Indexer";
 import type { StreamsAsk } from "@ValenceSDK/sources/StreamsAskSchema";
-import { createStreamOffers } from "./createStreamOffers";
+import { createStreamOffers } from "@ValenceServer/streamSources/createStreamOffers";
 
 const TITLE = {
   kind: "film",

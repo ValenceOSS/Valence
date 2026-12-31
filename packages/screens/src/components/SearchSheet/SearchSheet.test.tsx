@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
-import { SearchSheet } from "./SearchSheet";
+import { SearchSheet } from "@ValenceScreens/components/SearchSheet/SearchSheet";
 import type { SearchAreaProps } from "@ValenceScreens/components/SearchArea/SearchArea.types";
 
 const drawn = vi.hoisted((): { props: SearchAreaProps | null } => ({ props: null }));

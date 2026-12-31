@@ -1,5 +1,5 @@
 import { requireOptionalNativeModule } from "expo";
-import { theTopRow } from "./theTopRow";
+import { theTopRow } from "@ValenceMobile/platform/theTopRow";
 
 jest.mock("expo", () => ({
   ...jest.requireActual<object>("expo"),

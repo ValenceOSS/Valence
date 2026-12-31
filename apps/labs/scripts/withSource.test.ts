@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withSource } from "./withSource";
+import { withSource } from "@ValenceLabsScripts/withSource";
 
 describe("withSource", () => {
   it("hands a Demo the source it holds", () => {

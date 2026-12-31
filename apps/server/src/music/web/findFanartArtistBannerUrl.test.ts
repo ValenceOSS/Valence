@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { findFanartArtistBannerUrl } from "./findFanartArtistBannerUrl";
-import type { MusicWeb } from "./createMusicWeb";
+import { findFanartArtistBannerUrl } from "@ValenceServer/music/web/findFanartArtistBannerUrl";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const aWeb = (answer: JsonValue) => {
   const web = {

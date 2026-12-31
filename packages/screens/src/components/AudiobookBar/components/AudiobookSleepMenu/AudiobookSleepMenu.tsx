@@ -8,7 +8,7 @@ import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioIte
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { LISTENING_CHOICES } from "@ValenceClient/books/LISTENING_CHOICES";
-import type { AudiobookSleepMenuProps } from "./AudiobookSleepMenu.types";
+import type { AudiobookSleepMenuProps } from "@ValenceScreens/components/AudiobookBar/components/AudiobookSleepMenu/AudiobookSleepMenu.types";
 import { t } from "@ValenceI18n/t";
 
 /**

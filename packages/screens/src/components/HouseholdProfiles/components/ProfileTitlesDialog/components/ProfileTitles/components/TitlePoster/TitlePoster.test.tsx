@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { artworkUrl } from "@ValenceClient/library/artworkUrl";
-import { TitlePoster } from "./TitlePoster";
+import { TitlePoster } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileTitlesDialog/components/ProfileTitles/components/TitlePoster/TitlePoster";
 
 const FILM_ID = "00000000-0000-4000-8000-0000000000f1";
 

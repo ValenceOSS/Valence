@@ -1,5 +1,5 @@
 import { Link } from "@ValenceLabs/core/components/Link/Link";
-import type { HowToFixProps } from "./HowToFix.types";
+import type { HowToFixProps } from "@ValenceScreens/components/HowToFix/HowToFix.types";
 import { t } from "@ValenceI18n/t";
 
 /**

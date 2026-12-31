@@ -6,7 +6,7 @@ import {
   STORAGE_KEY,
   readMusicPreferences,
   saveMusicPreferences,
-} from "./musicPreferences";
+} from "@ValenceClient/music/musicPreferences";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

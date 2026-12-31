@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rememberGuestFor } from "./rememberGuestFor";
+import { rememberGuestFor } from "@ValenceServer/sharing/rememberGuestFor";
 
 const NOW = new Date("2026-08-18T12:00:00.000Z");
 const FALLBACK = 30 * 86_400;

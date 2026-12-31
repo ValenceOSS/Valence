@@ -11,7 +11,7 @@ import { notificationQueries } from "@ValenceClient/query/notificationQueries";
 import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { useMayRequest } from "@ValenceClient/requests/useMayRequest";
 import type { NotificationEvent } from "@ValenceContracts/schemas/Notification";
-import type { NotificationKindsProps } from "./NotificationKinds.types";
+import type { NotificationKindsProps } from "@ValenceScreens/components/AccountArea/components/NotificationKinds/NotificationKinds.types";
 import { t } from "@ValenceI18n/t";
 
 const KINDS: readonly {

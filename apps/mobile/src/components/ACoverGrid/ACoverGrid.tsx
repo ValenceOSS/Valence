@@ -5,7 +5,7 @@ import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ACoverGridProps } from "./ACoverGrid.types";
+import type { ACoverGridProps } from "@ValenceMobile/components/ACoverGrid/ACoverGrid.types";
 
 const styles = StyleSheet.create({
   fills: { height: "100%", width: "100%" },

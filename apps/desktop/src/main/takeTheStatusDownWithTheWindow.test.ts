@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { takeTheStatusDownWithTheWindow } from "./takeTheStatusDownWithTheWindow";
+import { takeTheStatusDownWithTheWindow } from "@ValenceDesktop/main/takeTheStatusDownWithTheWindow";
 
 describe("takeTheStatusDownWithTheWindow", () => {
   it("clears the status once the window is closed, and not before", () => {

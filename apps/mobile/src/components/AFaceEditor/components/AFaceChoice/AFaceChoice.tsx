@@ -3,7 +3,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AFaceChoiceProps } from "./AFaceChoice.types";
+import type { AFaceChoiceProps } from "@ValenceMobile/components/AFaceEditor/components/AFaceChoice/AFaceChoice.types";
 
 const SIDE = 64;
 

@@ -14,7 +14,7 @@ import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
 import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
 import { GuideSuggestions } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/GuideSuggestions/GuideSuggestions";
 import { t } from "@ValenceI18n/t";
-import type { LiveGuideDialogProps } from "./LiveGuideDialog.types";
+import type { LiveGuideDialogProps } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/LiveGuideDialog/LiveGuideDialog.types";
 
 /**
  * Changes the programme guides a live TV source reads what is on from — one address or several,

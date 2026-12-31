@@ -3,7 +3,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
 import { describeLogLevel } from "@ValenceScreens/admin/describeLogLevel";
 import { LOG_LEVELS } from "@ValenceContracts/schemas/Log";
-import type { LevelTogglesProps } from "./LevelToggles.types";
+import type { LevelTogglesProps } from "@ValenceScreens/components/ObservabilityPage/components/LevelToggles/LevelToggles.types";
 import { t } from "@ValenceI18n/t";
 import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 

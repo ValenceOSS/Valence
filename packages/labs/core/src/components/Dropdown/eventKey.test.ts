@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { eventKey } from "./eventKey";
+import { eventKey } from "@ValenceLabs/core/components/Dropdown/eventKey";
 
 const press = (
   key: string,

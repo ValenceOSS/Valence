@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { changeSeerrLink } from "./changeSeerrLink";
+import { changeSeerrLink } from "@ValenceClient/requests/changeSeerrLink";
 
 const LINK = {
   isEnabled: true,

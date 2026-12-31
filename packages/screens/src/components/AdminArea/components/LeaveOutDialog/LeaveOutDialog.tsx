@@ -15,8 +15,8 @@ import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { failureOfThrown } from "@ValenceScreens/admin/failureOf";
 import { pathInLibrary } from "@ValenceScreens/components/AdminArea/pathInLibrary";
-import { LeaveOutFormSchema } from "./LeaveOutFormSchema";
-import type { LeaveOutDialogProps } from "./LeaveOutDialog.types";
+import { LeaveOutFormSchema } from "@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutFormSchema";
+import type { LeaveOutDialogProps } from "@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

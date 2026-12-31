@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aRelease } from "@ValenceRequests/testing/aRelease";
-import { askWhichEpisode } from "./askWhichEpisode";
+import { askWhichEpisode } from "@ValenceRequests/mediaRequests/askWhichEpisode";
 
 const unsettled = {
   readings: [

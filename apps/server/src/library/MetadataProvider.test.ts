@@ -4,9 +4,9 @@ import {
   resolveMetadata,
   resolveNextEpisode,
   resolveSeriesShape,
-} from "./MetadataProvider";
-import { createFilenameMetadataProvider } from "./createFilenameMetadataProvider";
-import type { MediaFacts, MetadataProvider } from "./MetadataProvider";
+} from "@ValenceServer/library/MetadataProvider";
+import { createFilenameMetadataProvider } from "@ValenceServer/library/createFilenameMetadataProvider";
+import type { MediaFacts, MetadataProvider } from "@ValenceServer/library/MetadataProvider";
 import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
 
 const probe: MediaProbe = {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { namesHearingImpaired } from "./namesHearingImpaired";
+import { namesHearingImpaired } from "@ValenceServer/subtitles/finding/namesHearingImpaired";
 
 describe("namesHearingImpaired", () => {
   it("reads HI, SDH and CC where uploaders put them", () => {

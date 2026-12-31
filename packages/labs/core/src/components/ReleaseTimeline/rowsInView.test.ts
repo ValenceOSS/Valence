@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { TIMELINE_SIZES } from "./TIMELINE_SIZES";
-import { rowsInView } from "./rowsInView";
+import { TIMELINE_SIZES } from "@ValenceLabs/core/components/ReleaseTimeline/TIMELINE_SIZES";
+import { rowsInView } from "@ValenceLabs/core/components/ReleaseTimeline/rowsInView";
 
 describe("rowsInView", () => {
   it("draws the rows in view and a few beyond, never past the last", () => {

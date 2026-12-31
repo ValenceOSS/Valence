@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { AreaChart } from "./AreaChart";
+import { AreaChart } from "@ValenceLabs/graphs/components/AreaChart/AreaChart";
 
 const data = [
   { label: "Mon", value: 3 },

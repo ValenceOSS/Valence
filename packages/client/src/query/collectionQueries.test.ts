@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { collectionQueries } from "./collectionQueries";
+import { collectionQueries } from "@ValenceClient/query/collectionQueries";
 
 describe("collectionQueries", () => {
   it("keeps every collection query under one key, so one change refreshes them all", () => {

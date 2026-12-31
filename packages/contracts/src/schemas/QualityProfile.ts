@@ -1,13 +1,13 @@
 import { z } from "zod";
-import { AnimeAudioPolicySchema } from "./AnimeAudioPolicy";
+import { AnimeAudioPolicySchema } from "@ValenceContracts/schemas/AnimeAudioPolicy";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
 import {
   MusicQualitySchema,
   ParsedReleaseSchema,
   ReleaseSourceSchema,
   ResolutionSchema,
-} from "./ParsedRelease";
-import type { ReleaseSource, Resolution } from "./ParsedRelease";
+} from "@ValenceContracts/schemas/ParsedRelease";
+import type { ReleaseSource, Resolution } from "@ValenceContracts/schemas/ParsedRelease";
 
 const PROFILE_KINDS = ["video", "music"] as const;
 

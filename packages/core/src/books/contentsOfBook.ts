@@ -1,4 +1,4 @@
-import { readableTitle } from "./readableTitle";
+import { readableTitle } from "@ValenceCore/books/readableTitle";
 import type { BookContents } from "@ValenceContracts/schemas/Book";
 import type { TypesetBlock } from "@ValenceContracts/schemas/BookText";
 

@@ -14,9 +14,9 @@ import { asTheServer } from "@ValenceServer/visibility/asTheServer";
 import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";
 import { reachableByViewer } from "@ValenceServer/visibility/reachableByViewer";
 import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
-import { createDatabaseStreamedFilms } from "./createDatabaseStreamedFilms";
-import { foldStreamedFilms } from "./foldStreamedFilms";
-import { streamedPathOf } from "./streamedPathOf";
+import { createDatabaseStreamedFilms } from "@ValenceServer/streamSources/createDatabaseStreamedFilms";
+import { foldStreamedFilms } from "@ValenceServer/streamSources/foldStreamedFilms";
+import { streamedPathOf } from "@ValenceServer/streamSources/streamedPathOf";
 
 const CHOICE = {
   mediaItemId: "streamed-1",

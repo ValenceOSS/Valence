@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { book, bookChapter, library, mediaItem, series } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createCatalogueReader } from "./createCatalogueReader";
-import { SHARED_ELSEWHERE } from "./SHARED_ELSEWHERE";
+import { createCatalogueReader } from "@ValenceServer/linking/catalogue/createCatalogueReader";
+import { SHARED_ELSEWHERE } from "@ValenceServer/linking/catalogue/SHARED_ELSEWHERE";
 import type { LinkSharing } from "@ValenceContracts/schemas/LinkSharing";
 
 const UP_TO_TWELVE: LinkSharing = {

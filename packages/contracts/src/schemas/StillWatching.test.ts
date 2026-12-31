@@ -6,7 +6,7 @@ import {
   StillWatchingSchema,
   neverAsks,
   shouldAskStillWatching,
-} from "./StillWatching";
+} from "@ValenceContracts/schemas/StillWatching";
 
 describe("shouldAskStillWatching", () => {
   it("says nothing before the allowance is used up", () => {

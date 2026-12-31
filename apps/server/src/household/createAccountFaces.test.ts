@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import sharp from "sharp";
 import { createMemoryProfileService } from "@ValenceServer/profiles/createMemoryProfileService";
-import { createAccountFaces } from "./createAccountFaces";
-import { createMemoryHouseholdService } from "./createMemoryHouseholdService";
+import { createAccountFaces } from "@ValenceServer/household/createAccountFaces";
+import { createMemoryHouseholdService } from "@ValenceServer/household/createMemoryHouseholdService";
 
 const ACCOUNT = "usr_dan";
 

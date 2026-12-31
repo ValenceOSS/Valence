@@ -1,6 +1,6 @@
-import { prepareHdrDecoding } from "./prepareHdrDecoding";
+import { prepareHdrDecoding } from "@ValenceScreens/playback/engine/prepareHdrDecoding";
 import type { EncodedPacketSink, InputVideoTrack } from "mediabunny";
-import type { HdrSignal } from "./HdrSignal";
+import type { HdrSignal } from "@ValenceScreens/playback/engine/HdrSignal";
 
 const DECODES_AHEAD = 2;
 

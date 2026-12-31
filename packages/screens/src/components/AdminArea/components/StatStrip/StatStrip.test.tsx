@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { StatStrip } from "./StatStrip";
+import { StatStrip } from "@ValenceScreens/components/AdminArea/components/StatStrip/StatStrip";
 
 describe("StatStrip", () => {
   it("draws a meter for a figure that is part of something larger", () => {

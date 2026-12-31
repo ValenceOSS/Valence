@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { overlayTitleEdits } from "./overlayTitleEdits";
-import type { EditableColumns } from "./EditableColumns";
+import { overlayTitleEdits } from "@ValenceServer/metadata/overlayTitleEdits";
+import type { EditableColumns } from "@ValenceServer/metadata/EditableColumns";
 
 const SCANNED: EditableColumns = {
   title: "A film",

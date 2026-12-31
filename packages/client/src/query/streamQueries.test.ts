@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { streamQueries } from "./streamQueries";
+import { streamQueries } from "@ValenceClient/query/streamQueries";
 
 describe("streamQueries", () => {
   it("asks for a film’s offers only once somebody has asked to play it", () => {

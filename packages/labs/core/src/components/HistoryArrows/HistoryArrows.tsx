@@ -1,7 +1,7 @@
 import { MoveLeft, MoveRight } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { HistoryArrowsProps } from "./HistoryArrows.types";
+import type { HistoryArrowsProps } from "@ValenceLabs/core/components/HistoryArrows/HistoryArrows.types";
 
 /**
  * A pair of arrows for going back and forward through the pages already seen, drawn as the two

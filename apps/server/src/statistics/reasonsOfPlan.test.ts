@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
-import { reasonsOfPlan } from "./reasonsOfPlan";
+import { reasonsOfPlan } from "@ValenceServer/statistics/reasonsOfPlan";
 
 const fine = {
   code: "ClientSupportsSource",

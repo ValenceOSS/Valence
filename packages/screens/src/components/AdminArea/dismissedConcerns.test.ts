@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { readDismissedConcerns, saveDismissedConcerns } from "./dismissedConcerns";
+import {
+  readDismissedConcerns,
+  saveDismissedConcerns,
+} from "@ValenceScreens/components/AdminArea/dismissedConcerns";
 
 afterEach(() => {
   window.localStorage.clear();

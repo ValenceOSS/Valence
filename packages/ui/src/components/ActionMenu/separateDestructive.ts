@@ -1,4 +1,4 @@
-import type { ActionMenuGroup } from "./ActionMenu.types";
+import type { ActionMenuGroup } from "@ValenceUI/ActionMenu.types";
 
 /**
  * Moves every destructive item out of where it was written and into a group of its own at the

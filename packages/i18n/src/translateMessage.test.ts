@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { toMessage } from "./toMessage";
-import { translateMessage } from "./translateMessage";
-import { verbatimMessage } from "./verbatimMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 
 describe("translateMessage", () => {
   it("translates a known key in this app’s own words", () => {

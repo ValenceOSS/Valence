@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalogueTitleKey } from "./catalogueTitleKey";
+import { catalogueTitleKey } from "@ValenceServer/calendar/catalogueTitleKey";
 
 describe("catalogueTitleKey", () => {
   it("tells a film from a series with the same number", () => {

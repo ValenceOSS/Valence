@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
-import { Radio } from "./Radio";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
 
 describe("Radio", () => {
   it("draws its choice as a row, a tile or a swatch", () => {

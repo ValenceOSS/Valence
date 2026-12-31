@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { readArrBody } from "./readArrBody";
+import { readArrBody } from "@ValenceServer/arrEmulation/readArrBody";
 
 const Schema = z.object({ label: z.string() });
 

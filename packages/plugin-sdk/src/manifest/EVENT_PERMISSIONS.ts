@@ -1,5 +1,5 @@
-import type { EVENT_TOPICS } from "./EVENT_TOPICS";
-import type { PermissionKind } from "./PermissionSchema";
+import type { EVENT_TOPICS } from "@ValenceSDK/manifest/EVENT_TOPICS";
+import type { PermissionKind } from "@ValenceSDK/manifest/PermissionSchema";
 
 const EVENT_PERMISSIONS = {
   "playback.started": "viewing",

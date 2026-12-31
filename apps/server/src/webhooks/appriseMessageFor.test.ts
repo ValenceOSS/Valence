@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { appriseMessageFor } from "./appriseMessageFor";
-import type { WebhookNotice } from "./webhookNoticeFor";
+import { appriseMessageFor } from "@ValenceServer/webhooks/appriseMessageFor";
+import type { WebhookNotice } from "@ValenceServer/webhooks/webhookNoticeFor";
 
 const aNotice: WebhookNotice = {
   title: "The Long Night (2021)",

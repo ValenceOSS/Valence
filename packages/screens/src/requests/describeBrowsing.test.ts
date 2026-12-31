@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeBrowsing } from "./describeBrowsing";
+import { describeBrowsing } from "@ValenceScreens/requests/describeBrowsing";
 
 describe("describeBrowsing", () => {
   it("names the list, and the studio where one was chosen", () => {

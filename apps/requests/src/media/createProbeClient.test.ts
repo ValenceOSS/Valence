@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createProbeClient } from "./createProbeClient";
+import { createProbeClient } from "@ValenceRequests/media/createProbeClient";
 
 const FOUND = {
   video: { codec: "hevc", width: 3840, height: 2160 },

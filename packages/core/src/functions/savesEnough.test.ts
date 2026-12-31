@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { savesEnough } from "./savesEnough";
+import { savesEnough } from "@ValenceCore/functions/savesEnough";
 
 describe("savesEnough", () => {
   it("is worth making where it comes in well under the original", () => {

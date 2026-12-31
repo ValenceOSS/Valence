@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
-import type { TheUnlockProps } from "./TheUnlock.types";
+import type { TheUnlockProps } from "@ValenceMobile/components/Watching/components/TheUnlock/TheUnlock.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

@@ -4,7 +4,7 @@ import { render, userEvent } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Linking } from "react-native";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { ARequest } from "./ARequest";
+import { ARequest } from "@ValenceMobile/components/TheSearch/components/ARequest/ARequest";
 
 const cache = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 

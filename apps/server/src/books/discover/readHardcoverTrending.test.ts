@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { readHardcoverTrending } from "./readHardcoverTrending";
+import { readHardcoverTrending } from "@ValenceServer/books/discover/readHardcoverTrending";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const NOW = Date.parse("2026-12-04T12:00:00.000Z");

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { KeepTheLayout } from "./KeepTheLayout";
+import { KeepTheLayout } from "@ValenceScreens/components/KeepTheLayout/KeepTheLayout";
 
 /**
  * Puts the page on trial, as the server does for a television that chose the web app.

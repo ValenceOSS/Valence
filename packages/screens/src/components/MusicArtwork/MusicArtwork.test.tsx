@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { MusicArtwork } from "./MusicArtwork";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
 
 describe("MusicArtwork", () => {
   it("spins until the picture has loaded, then shows only the picture", () => {

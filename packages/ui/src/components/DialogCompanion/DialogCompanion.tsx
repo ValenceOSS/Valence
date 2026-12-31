@@ -4,7 +4,7 @@ import { Dialog } from "@ValenceUI/Dialog";
 import { companionContext } from "@ValenceUI/Dialog.companionContext";
 import { useHeldWhileClosing } from "@ValenceUI/Dialog.useHeldWhileClosing";
 import { useRoomBeside } from "@ValenceUI/useRoomBeside";
-import type { DialogCompanionProps } from "./DialogCompanion.types";
+import type { DialogCompanionProps } from "@ValenceUI/DialogCompanion.types";
 
 /**
  * A panel that stands beside the dialog it was opened from rather than over it. Written where the

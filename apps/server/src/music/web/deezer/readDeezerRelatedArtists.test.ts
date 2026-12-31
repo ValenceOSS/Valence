@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readDeezerRelatedArtists } from "./readDeezerRelatedArtists";
+import { readDeezerRelatedArtists } from "@ValenceServer/music/web/deezer/readDeezerRelatedArtists";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 

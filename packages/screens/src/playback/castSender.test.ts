@@ -1,5 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { loadCastSender, castStateOf, castStream, SENDER_URL, RECEIVER } from "./castSender";
+import {
+  loadCastSender,
+  castStateOf,
+  castStream,
+  SENDER_URL,
+  RECEIVER,
+} from "@ValenceScreens/playback/castSender";
 import type {
   CastCarrier,
   CastConnectionState,
@@ -8,7 +14,7 @@ import type {
   CastMediaInfo,
   CastSession,
   ScriptHost,
-} from "./castSender.types";
+} from "@ValenceScreens/playback/castSender.types";
 
 /**
  * The library as it presents itself once it has loaded: a global it installs, and a callback it

@@ -1,6 +1,6 @@
-import { nameOfSource } from "./nameOfSource";
-import { reportStatus } from "./reportStatus";
-import { troubleWatch } from "./troubleWatch";
+import { nameOfSource } from "@ValenceServer/sources/nameOfSource";
+import { reportStatus } from "@ValenceServer/sources/reportStatus";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
 
 type Ask = (url: string, init?: RequestInit) => Promise<Response>;
 

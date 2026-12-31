@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { luminanceOf } from "./luminanceOf";
+import { luminanceOf } from "@ValenceCore/functions/luminanceOf";
 
 describe("luminanceOf", () => {
   it("runs from black to white", () => {

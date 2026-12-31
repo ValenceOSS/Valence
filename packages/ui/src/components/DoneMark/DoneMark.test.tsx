@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { MotionConfig } from "motion/react";
 import { describe, expect, it } from "vitest";
-import { DoneMark } from "./DoneMark";
+import { DoneMark } from "@ValenceUI/DoneMark";
 
 describe("DoneMark", () => {
   it("turns the spinner before drawing the tick, hidden from anybody reading the toast", () => {

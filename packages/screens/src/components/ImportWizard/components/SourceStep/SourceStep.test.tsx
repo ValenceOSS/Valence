@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { waitForArrivals } from "@ValenceScreens/testing/waitForArrivals";
 import type { Answer } from "@ValenceClient/admin/sendToServer";
 import type { ConnectMediaImport, MediaImportSource } from "@ValenceContracts/schemas/MediaImport";
-import { SourceStep } from "./SourceStep";
+import { SourceStep } from "@ValenceScreens/components/ImportWizard/components/SourceStep/SourceStep";
 
 const connectImportSource =
   vi.fn<(asked: ConnectMediaImport) => Promise<Answer<MediaImportSource>>>();

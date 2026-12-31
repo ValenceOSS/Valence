@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isDeezerPreview } from "./isDeezerPreview";
+import { isDeezerPreview } from "@ValenceServer/music/web/deezer/isDeezerPreview";
 
 describe("isDeezerPreview", () => {
   it("takes one of Deezer’s previews", () => {

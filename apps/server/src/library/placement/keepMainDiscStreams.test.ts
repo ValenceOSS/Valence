@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keepMainDiscStreams } from "./keepMainDiscStreams";
+import { keepMainDiscStreams } from "@ValenceServer/library/placement/keepMainDiscStreams";
 
 const DISC = "/movies/A Film (2010)/BDMV/STREAM";
 

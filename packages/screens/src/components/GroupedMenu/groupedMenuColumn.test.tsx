@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
-import { groupedMenuColumn } from "./groupedMenuColumn";
+import { groupedMenuColumn } from "@ValenceScreens/components/GroupedMenu/groupedMenuColumn";
 
 type Film = { id: string; title: string };
 

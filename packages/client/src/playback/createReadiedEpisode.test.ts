@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { aStartedSession } from "@ValenceClient/testing/aStartedSession";
-import { createReadiedEpisode } from "./createReadiedEpisode";
-import type { ReadiedChoices, ReadiedStart } from "./createReadiedEpisode";
+import { createReadiedEpisode } from "@ValenceClient/playback/createReadiedEpisode";
+import type { ReadiedChoices, ReadiedStart } from "@ValenceClient/playback/createReadiedEpisode";
 
 const NEXT: ReadiedChoices = {
   mediaId: "episode-2",

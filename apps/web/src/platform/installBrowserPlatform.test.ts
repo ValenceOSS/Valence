@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEVICE_HEADER } from "@ValenceContracts/constants/DEVICE_HEADER";
 import { readDeviceHints } from "@ValenceContracts/functions/readDeviceHints";
 import { forgetPlatform, platformInUse } from "@ValenceClient/platform/installPlatform";
-import { installBrowserPlatform } from "./installBrowserPlatform";
+import { installBrowserPlatform } from "@ValenceWeb/platform/installBrowserPlatform";
 
 beforeEach(() => {
   forgetPlatform();

@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { ARoundArt } from "./ARoundArt";
+import { ARoundArt } from "@ValenceMobile/components/ARoundArt/ARoundArt";
 
 const thePictures = () => theDrawnRoot().queryAll((node) => node.type === "Image");
 

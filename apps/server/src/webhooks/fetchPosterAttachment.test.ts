@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { fetchPosterAttachment } from "./fetchPosterAttachment";
-import type { PosterRequest } from "./fetchPosterAttachment";
+import { fetchPosterAttachment } from "@ValenceServer/webhooks/fetchPosterAttachment";
+import type { PosterRequest } from "@ValenceServer/webhooks/fetchPosterAttachment";
 
 const POSTER = "https://93.184.215.14/poster.jpg";
 

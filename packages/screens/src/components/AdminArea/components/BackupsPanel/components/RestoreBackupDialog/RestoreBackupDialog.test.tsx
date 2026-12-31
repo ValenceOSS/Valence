@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { RestoreBackupDialog } from "./RestoreBackupDialog";
+import { RestoreBackupDialog } from "@ValenceScreens/components/AdminArea/components/BackupsPanel/components/RestoreBackupDialog/RestoreBackupDialog";
 
 describe("RestoreBackupDialog", () => {
   it("gives the command to put the copy back, with its name", () => {

@@ -1,4 +1,4 @@
-import type { StoredChoice } from "./StoredChoice";
+import type { StoredChoice } from "@ValenceClient/shell/choices/StoredChoice";
 
 const ACCENT = {
   key: "valence.accent",

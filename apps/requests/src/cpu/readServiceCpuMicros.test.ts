@@ -2,7 +2,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
 import { aFolderOf } from "@ValenceRequests/testing/aFolderOf";
-import { readServiceCpuMicros } from "./readServiceCpuMicros";
+import { readServiceCpuMicros } from "@ValenceRequests/cpu/readServiceCpuMicros";
 
 const NO_PROC = join(tmpdir(), "no-such-proc-for-this-test");
 

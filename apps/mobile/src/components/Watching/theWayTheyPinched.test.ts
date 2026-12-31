@@ -1,4 +1,4 @@
-import { theWayTheyPinched } from "./theWayTheyPinched";
+import { theWayTheyPinched } from "@ValenceMobile/components/Watching/theWayTheyPinched";
 
 describe("theWayTheyPinched", () => {
   it("reads fingers pushed well apart as pushed apart", () => {

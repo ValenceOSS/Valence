@@ -10,7 +10,7 @@ import { zoomedFrame } from "@ValenceCore/pictures/zoomedFrame";
 import { MOST_FRAME_ZOOM } from "@ValenceContracts/constants/MOST_FRAME_ZOOM";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
-import type { AFramerProps } from "./AFramer.types";
+import type { AFramerProps } from "@ValenceMobile/components/AFramer/AFramer.types";
 import { t } from "@ValenceI18n/t";
 
 const ZOOM_STEP = 1.25;

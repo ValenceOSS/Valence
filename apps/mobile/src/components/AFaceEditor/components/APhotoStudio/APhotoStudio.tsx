@@ -12,7 +12,7 @@ import { APhotoFilters } from "@ValenceMobile/components/AFaceEditor/components/
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { isUnframed } from "@ValenceCore/pictures/isUnframed";
-import type { APhotoStudioProps } from "./APhotoStudio.types";
+import type { APhotoStudioProps } from "@ValenceMobile/components/AFaceEditor/components/APhotoStudio/APhotoStudio.types";
 import { t } from "@ValenceI18n/t";
 import { MOST_FRAME_ZOOM } from "@ValenceContracts/constants/MOST_FRAME_ZOOM";
 

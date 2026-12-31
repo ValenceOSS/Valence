@@ -1,7 +1,7 @@
 import { NAME_MAX } from "@ValenceContracts/schemas/ViewerProfile";
-import { faceOfAccount } from "./faceOfAccount";
-import type { AccountFaces } from "./AccountFaces";
-import type { HouseholdService } from "./HouseholdService";
+import { faceOfAccount } from "@ValenceServer/household/faceOfAccount";
+import type { AccountFaces } from "@ValenceServer/household/AccountFaces";
+import type { HouseholdService } from "@ValenceServer/household/HouseholdService";
 import type { ProfileService } from "@ValenceServer/profiles/ProfileService";
 
 const NO_PROFILES: Pick<ProfileService, "list" | "rename" | "readAvatar" | "savePhoto"> = {

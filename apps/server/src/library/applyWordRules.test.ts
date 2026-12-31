@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyWordRules } from "./applyWordRules";
+import { applyWordRules } from "@ValenceServer/library/applyWordRules";
 
 describe("applyWordRules", () => {
   it("renames and takes out the words the rules find, merging any left twice", () => {

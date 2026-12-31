@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { NEW_WORDS } from "./NEW_WORDS";
+import { NEW_WORDS } from "@ValenceClient/language/NEW_WORDS";
 
 /**
  * Counts the times the app has started speaking new words, for the root of an app to key what it

@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SplashProblem } from "./SplashProblem";
+import { SplashProblem } from "@ValenceScreens/components/SplashProblem/SplashProblem";
 
 const render = (ui: ReactNode) =>
   draw(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>);

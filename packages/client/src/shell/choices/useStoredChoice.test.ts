@@ -2,9 +2,9 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
-import { chooseFor } from "./chooseFor";
-import { useStoredChoice } from "./useStoredChoice";
-import { TEXT_SIZE } from "./TEXT_SIZE";
+import { chooseFor } from "@ValenceClient/shell/choices/chooseFor";
+import { useStoredChoice } from "@ValenceClient/shell/choices/useStoredChoice";
+import { TEXT_SIZE } from "@ValenceClient/shell/choices/TEXT_SIZE";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

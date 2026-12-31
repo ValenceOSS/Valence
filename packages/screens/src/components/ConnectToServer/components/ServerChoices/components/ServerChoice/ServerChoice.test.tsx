@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ServerChoice } from "./ServerChoice";
+import { ServerChoice } from "@ValenceScreens/components/ConnectToServer/components/ServerChoices/components/ServerChoice/ServerChoice";
 
 describe("ServerChoice", () => {
   it("shows Valence’s mark for a server with no logo, and is pressed for its address", async () => {

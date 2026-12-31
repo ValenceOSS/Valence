@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Reencode } from "@ValenceContracts/schemas/Reencode";
-import { describeEncodeProgress } from "./describeEncodeProgress";
+import { describeEncodeProgress } from "@ValenceClient/admin/describeEncodeProgress";
 
 const STARTED = "2026-09-19T19:00:00.000Z";
 

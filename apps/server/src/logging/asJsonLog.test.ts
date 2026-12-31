@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asJsonLog } from "./asJsonLog";
+import { asJsonLog } from "@ValenceServer/logging/asJsonLog";
 import { LogRecordSchema } from "@ValenceContracts/schemas/Log";
 import type { LogRecord } from "@ValenceContracts/schemas/Log";
 

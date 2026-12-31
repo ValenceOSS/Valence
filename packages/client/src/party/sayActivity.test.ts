@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sayActivity } from "./sayActivity";
+import { sayActivity } from "@ValenceClient/party/sayActivity";
 
 const words = { isDoing: "Watching", isPaused: "Paused", notDoing: "Not watching" };
 

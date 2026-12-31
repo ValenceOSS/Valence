@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { describe, expect, it } from "vitest";
-import { createApiKeyAuthBlock } from "./createApiKeyAuthBlock";
+import { createApiKeyAuthBlock } from "@ValenceServer/auth/createApiKeyAuthBlock";
 
 const anApp = () => {
   const app = new Hono();

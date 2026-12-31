@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { frameUrl, FRAME_WIDTH } from "./frameUrl";
+import { frameUrl, FRAME_WIDTH } from "@ValenceClient/playback/frameUrl";
 
 describe("frameUrl", () => {
   it("asks the playback service for a frame of an item", () => {

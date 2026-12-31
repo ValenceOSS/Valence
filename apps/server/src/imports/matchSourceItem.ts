@@ -1,10 +1,10 @@
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { PathMapping } from "@ValenceContracts/schemas/MediaImport";
-import { mapSourcePath } from "./mapSourcePath";
-import { titleKey } from "./titleKey";
-import type { SourceItem } from "./SourceReader";
-import type { ValenceIndex } from "./readValenceIndex";
+import { mapSourcePath } from "@ValenceServer/imports/mapSourcePath";
+import { titleKey } from "@ValenceServer/imports/titleKey";
+import type { SourceItem } from "@ValenceServer/imports/SourceReader";
+import type { ValenceIndex } from "@ValenceServer/imports/readValenceIndex";
 
 type ItemMatch =
   | { kind: "item"; mediaItemId: string; by: "id" | "path" | "title" }

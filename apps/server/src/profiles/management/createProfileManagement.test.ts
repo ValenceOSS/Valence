@@ -13,9 +13,9 @@ import type { ProfileService } from "@ValenceServer/profiles/ProfileService";
 import { createMemoryScreenTimeStore } from "@ValenceServer/screenTime/createMemoryScreenTimeStore";
 import { createScreenTimeClock } from "@ValenceServer/screenTime/createScreenTimeClock";
 import { hashSecret } from "@ValenceServer/locks/hashSecret";
-import { createProfileManagement } from "./createProfileManagement";
-import type { ChoosingDevice } from "./createProfileManagement";
-import type { ProfileManager } from "./ProfileManager";
+import { createProfileManagement } from "@ValenceServer/profiles/management/createProfileManagement";
+import type { ChoosingDevice } from "@ValenceServer/profiles/management/createProfileManagement";
+import type { ProfileManager } from "@ValenceServer/profiles/management/ProfileManager";
 
 const OWN_SCREEN_TIME = {
   weekdayMinutes: 30,

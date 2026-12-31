@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AddLibraryFormSchema } from "./AddLibraryFormSchema";
+import { AddLibraryFormSchema } from "@ValenceScreens/components/AddLibraryDialog/AddLibraryFormSchema";
 
 const FILLED = {
   name: "Films",

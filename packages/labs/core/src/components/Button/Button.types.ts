@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
-import type { Hold } from "./useHoldToConfirm";
+import type { Hold } from "@ValenceLabs/core/components/Button/useHoldToConfirm";
 
 type ButtonVariant =
   | "primary"

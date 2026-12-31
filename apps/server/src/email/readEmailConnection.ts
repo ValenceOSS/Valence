@@ -1,7 +1,7 @@
-import { parseSmtpFrom } from "./parseSmtpFrom";
-import { parseSmtpUrl } from "./parseSmtpUrl";
+import { parseSmtpFrom } from "@ValenceServer/email/parseSmtpFrom";
+import { parseSmtpUrl } from "@ValenceServer/email/parseSmtpUrl";
 import type { EmailSettings } from "@ValenceContracts/schemas/EmailSettings";
-import type { EmailConnection, EmailEnvironment } from "./EmailConnection";
+import type { EmailConnection, EmailEnvironment } from "@ValenceServer/email/EmailConnection";
 
 /**
  * The mail server and sender email goes out through: the environment's `SMTP_URL` and `SMTP_FROM`

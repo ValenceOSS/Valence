@@ -10,7 +10,7 @@ import { settleTheOrientation } from "@ValenceMobile/platform/settleTheOrientati
 import { rememberLiveLeft } from "@ValenceClient/live/rememberLiveLeft";
 import { isTheServerUp } from "@ValenceClient/session/isTheServerUp";
 import { theFakePlayer } from "@ValenceMobile/testing/theFakePlayer";
-import { ALivePlayer } from "./ALivePlayer";
+import { ALivePlayer } from "@ValenceMobile/components/ALivePlayer/ALivePlayer";
 
 jest.mock("@ValenceClient/live/watchLiveChannel", () => ({ watchLiveChannel: jest.fn() }));
 

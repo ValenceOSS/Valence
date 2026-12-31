@@ -1,6 +1,6 @@
 import { describeChannels } from "@ValenceCore/functions/describeTrack";
 import { describeAudioCodec } from "@ValenceClient/library/describeAudioCodec";
-import type { AudioStreamFacts, Sound } from "./soundOf.types";
+import type { AudioStreamFacts, Sound } from "@ValenceClient/library/soundOf.types";
 
 const NAMED_SOUNDS: ReadonlySet<string> = new Set(["truehd", "eac3", "ac3"]);
 

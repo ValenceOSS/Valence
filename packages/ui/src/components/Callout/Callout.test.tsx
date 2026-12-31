@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Callout } from "./Callout";
+import { Callout } from "@ValenceUI/Callout";
 
 describe("Callout", () => {
   it("announces a warning, because somebody has to hear about it now", () => {

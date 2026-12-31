@@ -3,7 +3,7 @@ import { revealTransition, revealVariants, staggerVariants } from "@ValenceUI/an
 import { cn } from "@ValenceUI/cn";
 import { FilmGrain } from "@ValenceUI/FilmGrain";
 import { TideGround } from "@ValenceUI/TideGround";
-import type { PageHeroProps } from "./PageHero.types";
+import type { PageHeroProps } from "@ValenceUI/PageHero.types";
 
 /**
  * The card every page but the home page opens on: the same slow folding blue light as the home

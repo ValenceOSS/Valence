@@ -10,17 +10,17 @@ import type {
   SubtitleDecision,
   VideoDecision,
 } from "@ValenceContracts/schemas/PlaybackPlan";
-import type { QualityClamp } from "./resolveQualityStep";
-import { aacKbpsFor } from "./aacKbpsFor";
-import { channelsWithin } from "./channelsWithin";
-import { soundShareOf } from "./soundShareOf";
-import { soundToPlay } from "./soundToPlay";
-import { whySoundIsRefused } from "./whySoundIsRefused";
-import { isImageSubtitle } from "./isImageSubtitle";
-import { selectForcedSubtitle } from "./selectForcedSubtitle";
-import { encodeBitrateFor } from "./encodeBitrateFor";
-import { ladderBitrateFor } from "./ladderBitrateFor";
-import { surroundCodecFor } from "./surroundCodecFor";
+import type { QualityClamp } from "@ValenceCore/functions/resolveQualityStep";
+import { aacKbpsFor } from "@ValenceCore/functions/aacKbpsFor";
+import { channelsWithin } from "@ValenceCore/functions/channelsWithin";
+import { soundShareOf } from "@ValenceCore/functions/soundShareOf";
+import { soundToPlay } from "@ValenceCore/functions/soundToPlay";
+import { whySoundIsRefused } from "@ValenceCore/functions/whySoundIsRefused";
+import { isImageSubtitle } from "@ValenceCore/functions/isImageSubtitle";
+import { selectForcedSubtitle } from "@ValenceCore/functions/selectForcedSubtitle";
+import { encodeBitrateFor } from "@ValenceCore/functions/encodeBitrateFor";
+import { ladderBitrateFor } from "@ValenceCore/functions/ladderBitrateFor";
+import { surroundCodecFor } from "@ValenceCore/functions/surroundCodecFor";
 
 type SubtitleBurnIn = "chosen" | "file";
 /**

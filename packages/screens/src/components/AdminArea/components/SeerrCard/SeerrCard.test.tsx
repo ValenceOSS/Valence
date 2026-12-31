@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { SeerrCard } from "./SeerrCard";
+import { SeerrCard } from "@ValenceScreens/components/AdminArea/components/SeerrCard/SeerrCard";
 import type { Sent } from "@ValenceClient/requests/sendToRequests";
 import type { SeerrLink, SeerrLinkChange } from "@ValenceContracts/schemas/SeerrLink";
 

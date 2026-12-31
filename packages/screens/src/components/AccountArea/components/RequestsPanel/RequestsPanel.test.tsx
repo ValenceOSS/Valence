@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
 import type * as Requests from "@ValenceClient/requests/fetchMediaRequests";
-import { RequestsPanel } from "./RequestsPanel";
+import { RequestsPanel } from "@ValenceScreens/components/AccountArea/components/RequestsPanel/RequestsPanel";
 
 const { fetchMediaRequestsMock } = vi.hoisted(() => ({ fetchMediaRequestsMock: vi.fn() }));
 

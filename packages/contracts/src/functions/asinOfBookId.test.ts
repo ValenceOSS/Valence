@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asinOfBookId } from "./asinOfBookId";
+import { asinOfBookId } from "@ValenceContracts/functions/asinOfBookId";
 
 describe("asinOfBookId", () => {
   it("reads the Audible id of a book listed from Audible", () => {

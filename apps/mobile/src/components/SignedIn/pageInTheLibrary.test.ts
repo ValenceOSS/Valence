@@ -1,4 +1,4 @@
-import { pageInTheLibrary } from "./pageInTheLibrary";
+import { pageInTheLibrary } from "@ValenceMobile/components/SignedIn/pageInTheLibrary";
 
 describe("pageInTheLibrary", () => {
   it("opens a film as its title and a series as the programme it became", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { localHourOf } from "./localHourOf";
+import { localHourOf } from "@ValenceServer/preTranscoding/localHourOf";
 
 describe("localHourOf", () => {
   it("reads the hour on the clock of the zone asked about", () => {

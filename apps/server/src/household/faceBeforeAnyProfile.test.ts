@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { faceBeforeAnyProfile } from "./faceBeforeAnyProfile";
+import { faceBeforeAnyProfile } from "@ValenceServer/household/faceBeforeAnyProfile";
 import { ViewerProfileSchema } from "@ValenceContracts/schemas/ViewerProfile";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 import type { Household } from "@ValenceContracts/schemas/Household";

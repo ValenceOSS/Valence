@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { aListedFile } from "@ValenceServer/testing/aListedFile";
-import { listedTitlesOf } from "./listedTitlesOf";
+import { listedTitlesOf } from "@ValenceServer/metadata/listedTitlesOf";
 import type { TitleListQuery } from "@ValenceContracts/schemas/TitleList";
-import { pageOfTitles } from "./pageOfTitles";
+import { pageOfTitles } from "@ValenceServer/metadata/pageOfTitles";
 
 const titles = listedTitlesOf(
   ["a", "b", "c", "d", "e"].map((id) => aListedFile(id, { summary: { title: id } })),

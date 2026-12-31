@@ -1,4 +1,4 @@
-import { formatCalendarDate } from "./formatCalendarDate";
+import { formatCalendarDate } from "@ValenceCore/functions/formatCalendarDate";
 import { t } from "@ValenceI18n/t";
 
 const DAY_MS = 24 * 60 * 60 * 1000;

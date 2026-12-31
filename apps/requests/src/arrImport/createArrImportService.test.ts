@@ -13,7 +13,7 @@ import { QualityProfileDraftSchema } from "@ValenceContracts/schemas/QualityProf
 import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 import { aFakeLan } from "@ValenceRequests/arrImport/testing/aFakeLan";
 import { LIBRARIES } from "@ValenceRequests/arrImport/testing/LIBRARIES";
-import { createArrImportService } from "./createArrImportService";
+import { createArrImportService } from "@ValenceRequests/arrImport/createArrImportService";
 
 const [FILMS, SERIES, MUSIC] = LIBRARIES;
 

@@ -1,5 +1,5 @@
 import { makeMutable } from "react-native-reanimated";
-import { arrivesInPlace } from "./arrivesInPlace";
+import { arrivesInPlace } from "@ValenceMobile/components/TheAccount/arrivesInPlace";
 
 describe("arrivesInPlace", () => {
   it("puts the part where it stands at once", () => {

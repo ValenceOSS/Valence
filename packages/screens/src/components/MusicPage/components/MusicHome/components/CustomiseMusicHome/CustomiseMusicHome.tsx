@@ -17,8 +17,11 @@ import { useMusicPreferences } from "@ValenceClient/music/useMusicPreferences";
 import { MUSIC_HEROES } from "@ValenceContracts/schemas/MusicPreferences";
 import type { MusicHero, MusicHomeSection } from "@ValenceContracts/schemas/MusicPreferences";
 import { describeMusicHomeSection } from "@ValenceScreens/music/describeMusicHomeSection";
-import { NeverSuggested } from "./components/NeverSuggested/NeverSuggested";
-import type { CustomiseMusicHomeProps, SectionRow } from "./CustomiseMusicHome.types";
+import { NeverSuggested } from "@ValenceScreens/components/MusicPage/components/MusicHome/components/CustomiseMusicHome/components/NeverSuggested/NeverSuggested";
+import type {
+  CustomiseMusicHomeProps,
+  SectionRow,
+} from "@ValenceScreens/components/MusicPage/components/MusicHome/components/CustomiseMusicHome/CustomiseMusicHome.types";
 import { t } from "@ValenceI18n/t";
 
 const HERO_NAMES: Record<MusicHero, () => string> = {

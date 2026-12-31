@@ -1,13 +1,13 @@
-import { openComicRar } from "./openComicRar";
-import { openEpub } from "./openEpub";
-import { openComicZip } from "./openComicZip";
-import { openPortableDocument } from "./openPortableDocument";
-import { openAudiobook } from "./openAudiobook";
+import { openComicRar } from "@ValenceServer/books/openComicRar";
+import { openEpub } from "@ValenceServer/books/openEpub";
+import { openComicZip } from "@ValenceServer/books/openComicZip";
+import { openPortableDocument } from "@ValenceServer/books/openPortableDocument";
+import { openAudiobook } from "@ValenceServer/books/openAudiobook";
 import { isAudiobookFormat } from "@ValenceContracts/schemas/Book";
 import { BOOK_FILE_FORMATS } from "@ValenceContracts/constants/BOOK_FILE_FORMATS";
 import type { BookFormat } from "@ValenceContracts/schemas/Book";
 import type { Message } from "@ValenceI18n/MessageSchema";
-import type { OpenedBook } from "./BookFile";
+import type { OpenedBook } from "@ValenceServer/books/BookFile";
 
 /**
  * What kind of book a file is, judged by its name.

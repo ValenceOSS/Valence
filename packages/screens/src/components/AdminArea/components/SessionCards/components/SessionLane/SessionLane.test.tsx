@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SessionLane } from "./SessionLane";
+import { SessionLane } from "@ValenceScreens/components/AdminArea/components/SessionCards/components/SessionLane/SessionLane";
 
 const drawLane = () =>
   render(

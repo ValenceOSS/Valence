@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appearancesOf } from "./appearancesOf";
+import { appearancesOf } from "@ValenceServer/onScreen/appearancesOf";
 
 const seen = (personId: string, seconds: number, likeness: number) => ({
   personId,

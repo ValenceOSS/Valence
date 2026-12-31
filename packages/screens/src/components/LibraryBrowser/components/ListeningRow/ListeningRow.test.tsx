@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { ListeningRow } from "./ListeningRow";
+import { ListeningRow } from "@ValenceScreens/components/LibraryBrowser/components/ListeningRow/ListeningRow";
 import type { RecentlyPlayedShelfProps } from "@ValenceScreens/components/RecentlyPlayedShelf/RecentlyPlayedShelf.types";
 import type { AudiobookDiscoverRowsProps } from "@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows.types";
 import type { ContinueListeningProps } from "@ValenceScreens/components/ContinueListening/ContinueListening.types";

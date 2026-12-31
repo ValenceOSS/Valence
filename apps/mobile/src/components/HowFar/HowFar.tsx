@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { HowFarProps } from "./HowFar.types";
+import type { HowFarProps } from "@ValenceMobile/components/HowFar/HowFar.types";
 
 const styles = StyleSheet.create({
   bar: { borderRadius: 2, flexDirection: "row", overflow: "hidden", width: "100%" },

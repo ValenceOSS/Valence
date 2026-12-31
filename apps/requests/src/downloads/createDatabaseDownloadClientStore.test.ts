@@ -1,8 +1,8 @@
 import { DEFAULT_DOWNLOAD_CATEGORIES } from "@ValenceContracts/schemas/DownloadClient";
 import { describe, expect, it } from "vitest";
 import { aScratchDatabase } from "#dialect/aScratchDatabase";
-import { createDatabaseDownloadClientStore } from "./createDatabaseDownloadClientStore";
-import type { DownloadClientRecord } from "./DownloadClientRecord";
+import { createDatabaseDownloadClientStore } from "@ValenceRequests/downloads/createDatabaseDownloadClientStore";
+import type { DownloadClientRecord } from "@ValenceRequests/downloads/DownloadClientRecord";
 
 const QBITTORRENT: DownloadClientRecord = {
   id: "0f8fad5b-d9cb-469f-a165-70867728950e",

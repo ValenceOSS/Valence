@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { PodcastEpisodeShelf } from "./PodcastEpisodeShelf";
+import { PodcastEpisodeShelf } from "@ValenceScreens/components/PodcastEpisodeShelf/PodcastEpisodeShelf";
 import type { PodcastEpisode } from "@ValenceContracts/schemas/Podcast";
 
 const play = vi.hoisted(() => vi.fn());

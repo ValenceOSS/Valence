@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { readKlipy } from "./readKlipy";
+import { readKlipy } from "@ValenceServer/gifs/readKlipy";
 
 const SIZE = {
   gif: { url: "https://static.klipy.com/a.gif", width: 640, height: 480 },

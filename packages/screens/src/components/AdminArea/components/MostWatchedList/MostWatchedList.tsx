@@ -1,7 +1,7 @@
 import { BarList } from "@ValenceScreens/components/BarList/BarList";
 import { t } from "@ValenceI18n/t";
 import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
-import type { MostWatchedListProps } from "./MostWatchedList.types";
+import type { MostWatchedListProps } from "@ValenceScreens/components/AdminArea/components/MostWatchedList/MostWatchedList.types";
 
 /**
  * The titles watched most over a range, a series counted once for all its episodes, each with a bar

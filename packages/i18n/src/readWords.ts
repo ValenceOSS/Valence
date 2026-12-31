@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
-import type { Words } from "./Words";
-import { WordsSchema } from "./WordsSchema";
+import type { Words } from "@ValenceI18n/Words";
+import { WordsSchema } from "@ValenceI18n/WordsSchema";
 
 /**
  * Reads one file of words, or nothing for a language that has none yet.

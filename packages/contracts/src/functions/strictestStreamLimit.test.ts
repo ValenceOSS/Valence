@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { strictestStreamLimit } from "./strictestStreamLimit";
+import { strictestStreamLimit } from "@ValenceContracts/functions/strictestStreamLimit";
 
 describe("strictestStreamLimit", () => {
   it("takes the lowest ceiling set on each side", () => {

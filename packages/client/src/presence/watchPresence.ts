@@ -2,7 +2,7 @@ import { platformInUse } from "@ValenceClient/platform/installPlatform";
 import { theDeviceHints } from "@ValenceClient/platform/theDeviceHints";
 import { getRealtimeClient } from "@ValenceClient/realtime/getRealtimeClient";
 import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
-import { emitPresenceEvent } from "./presenceEvents";
+import { emitPresenceEvent } from "@ValenceClient/presence/presenceEvents";
 import { PresenceEventSchema } from "@ValenceClient/presence/PresenceEventSchema";
 
 /**

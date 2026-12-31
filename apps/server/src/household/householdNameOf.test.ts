@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { householdNameOf } from "./householdNameOf";
+import { householdNameOf } from "@ValenceServer/household/householdNameOf";
 
 const DAN = { name: "Dan", isOwner: true };
 const DAD = { name: "Dad", isOwner: false };

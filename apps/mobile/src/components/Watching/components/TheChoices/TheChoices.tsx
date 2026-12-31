@@ -7,7 +7,10 @@ import { SIDE_PANEL } from "@ValenceMobile/components/ASidePanel/SIDE_PANEL";
 import { ASidePanel } from "@ValenceMobile/components/ASidePanel/ASidePanel";
 import { APlayerPanel } from "@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel";
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
-import type { ASetOfChoices, TheChoicesProps } from "./TheChoices.types";
+import type {
+  ASetOfChoices,
+  TheChoicesProps,
+} from "@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

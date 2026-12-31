@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fetchJobStats } from "@ValenceClient/admin/fetchJobStats";
 import { ObservabilitySearchHost } from "@ValenceScreens/testing/ObservabilitySearchHost";
-import { JobHealth } from "./JobHealth";
+import { JobHealth } from "@ValenceScreens/components/ObservabilityPage/components/JobHealth/JobHealth";
 import type { JobDefinition } from "@ValenceClient/admin/fetchAdmin";
 
 vi.mock("@ValenceClient/admin/fetchJobStats", () => ({ fetchJobStats: vi.fn() }));

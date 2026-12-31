@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { List } from "@ValenceLabs/core/components/List/List";
-import { CategoryPicker } from "./CategoryPicker";
+import { CategoryPicker } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/CategoryPicker/CategoryPicker";
 
 const CATEGORIES = [
   { id: 2000, name: "Movies", subcategories: [] },

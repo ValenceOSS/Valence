@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { xtreamRecordingAddressOf } from "./xtreamRecordingAddressOf";
+import { xtreamRecordingAddressOf } from "@ValenceServer/live/xtreamRecordingAddressOf";
 
 describe("xtreamRecordingAddressOf", () => {
   it("asks for so many minutes of a channel from a start by the provider’s clock", () => {

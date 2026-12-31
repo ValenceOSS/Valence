@@ -5,7 +5,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { keptFraction } from "@ValenceCore/functions/describeKeeping";
 import { keepAFile, pauseAFile } from "@ValenceClient/downloads/keepingFiles";
-import type { KeepingControlsProps } from "./KeepingControls.types";
+import type { KeepingControlsProps } from "@ValenceScreens/components/DownloadList/components/KeepingControls/KeepingControls.types";
 import { t } from "@ValenceI18n/t";
 
 /**

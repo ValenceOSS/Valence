@@ -1,7 +1,7 @@
-import { WHERE_CHOICE } from "./WHERE_CHOICE";
+import { WHERE_CHOICE } from "@ValenceClient/library/WHERE_CHOICE";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { LinkedServerFace } from "@ValenceContracts/schemas/LinkSharing";
-import type { LibraryOption } from "./LibraryOption";
+import type { LibraryOption } from "@ValenceClient/library/LibraryOption";
 import { t } from "@ValenceI18n/t";
 
 /**

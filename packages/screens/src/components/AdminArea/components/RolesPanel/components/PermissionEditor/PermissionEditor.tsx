@@ -10,13 +10,13 @@ import { TextField } from "@ValenceUI/TextField";
 import { describePermission } from "@ValenceClient/admin/describePermission";
 import { describePermissionDetail } from "@ValenceClient/admin/describePermissionDetail";
 import { groupPermissions } from "@ValenceClient/admin/groupPermissions";
-import { PermissionRow } from "./components/PermissionRow/PermissionRow";
-import { PermissionGroup } from "./components/PermissionGroup/PermissionGroup";
+import { PermissionRow } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/PermissionEditor/components/PermissionRow/PermissionRow";
+import { PermissionGroup } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/PermissionEditor/components/PermissionGroup/PermissionGroup";
 import { Icon } from "@ValenceUI/Icon";
 import { cn } from "@ValenceUI/cn";
 import { ShieldUser as ShieldUserFilledIcon } from "@keyline-icons/react/fill";
 import type { PluginContributions } from "@ValenceContracts/schemas/Plugin";
-import type { PermissionEditorProps } from "./PermissionEditor.types";
+import type { PermissionEditorProps } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/PermissionEditor/PermissionEditor.types";
 import { t } from "@ValenceI18n/t";
 
 const NO_NODES: PluginContributions["nodes"] = [];

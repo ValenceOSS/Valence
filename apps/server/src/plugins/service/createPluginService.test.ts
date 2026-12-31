@@ -9,11 +9,11 @@ import { EXAMPLE_FILES_MANIFEST } from "@ValenceSDK/testing/EXAMPLE_FILES_MANIFE
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
 import { createMemoryPluginStore } from "@ValenceServer/plugins/store/createMemoryPluginStore";
 import { sealSecret } from "@ValenceServer/plugins/sealSecret";
-import { createPluginService } from "./createPluginService";
+import { createPluginService } from "@ValenceServer/plugins/service/createPluginService";
 import type { CatalogueClient } from "@ValenceServer/plugins/catalogue/createCatalogueClient";
 import { A_PLUGIN_MEDIA_FOR_TEST } from "@ValenceServer/plugins/broker/A_PLUGIN_MEDIA_FOR_TEST";
 import { aPluginHostForTest } from "@ValenceServer/plugins/broker/aPluginHostForTest";
-import type { PluginViewer } from "./PluginViewer";
+import type { PluginViewer } from "@ValenceServer/plugins/service/PluginViewer";
 import type { PluginChange } from "@ValenceContracts/schemas/Plugin";
 import type { CatalogueEntry } from "@ValenceSDK/package/CatalogueSchema";
 import type { PluginStore } from "@ValenceServer/plugins/store/PluginStore";

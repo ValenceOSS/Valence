@@ -1,7 +1,7 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import { Animated, Text } from "react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AMarquee } from "./AMarquee";
+import { AMarquee } from "@ValenceMobile/components/AMarquee/AMarquee";
 
 describe("AMarquee", () => {
   it("slides along only where what it holds is wider than the room it has", async () => {

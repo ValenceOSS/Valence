@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readEnv } from "./Env";
+import { readEnv } from "@ValenceRequests/env/Env";
 
 const A_SECRET = "a-secret-long-enough-to-be-worth-keeping";
 

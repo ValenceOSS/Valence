@@ -4,7 +4,7 @@ import { useFitWidth } from "@ValenceLabs/core/functions/useFitWidth";
 import { letterArrival } from "@ValenceScreens/motion/letterArrival";
 import { openSpring } from "@ValenceScreens/motion/openSpring";
 import { popSpring } from "@ValenceScreens/motion/popSpring";
-import type { AccountFaceProps } from "./AccountFace.types";
+import type { AccountFaceProps } from "@ValenceScreens/components/AppShell/components/AccountFace/AccountFace.types";
 
 const OPENS_AFTER = 0.3;
 
@@ -28,7 +28,7 @@ const AccountFace = ({ avatar, name }: AccountFaceProps) => {
     <span className="flex items-center">
       <motion.span
         data-face-lands
-        className="flex [html[data-face-arriving]_&]:opacity-0"
+        className="flex [html[data-face-arriving]_&]:invisible"
         initial={isStill ? false : { scale: 0.4, rotate: -25, opacity: 0 }}
         animate={{ scale: 1, rotate: 0, opacity: 1 }}
         transition={popSpring}

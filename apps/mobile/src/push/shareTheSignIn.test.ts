@@ -1,6 +1,6 @@
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { shareTheSignIn } from "./shareTheSignIn";
+import { shareTheSignIn } from "@ValenceMobile/push/shareTheSignIn";
 
 const mockShareSignIn = jest.fn((_address: string, _cookie: string) => true);
 

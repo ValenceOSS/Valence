@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
-import { TooltipGroup } from "./TooltipGroup";
+import { TooltipGroup } from "@ValenceLabs/core/components/TooltipGroup/TooltipGroup";
 
 describe("TooltipGroup", () => {
   it("shares one tooltip between its members", async () => {

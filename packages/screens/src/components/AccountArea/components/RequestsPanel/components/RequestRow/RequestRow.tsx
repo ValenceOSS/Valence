@@ -16,7 +16,7 @@ import { costOfRequest } from "@ValenceScreens/requests/costOfRequest";
 import { describeDownloadCost } from "@ValenceScreens/requests/describeDownloadCost";
 import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
-import type { RequestRowProps } from "./RequestRow.types";
+import type { RequestRowProps } from "@ValenceScreens/components/AccountArea/components/RequestsPanel/components/RequestRow/RequestRow.types";
 
 const POSTER_ASPECT = 2 / 3;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aJellyfinServer } from "./testing/aJellyfinServer";
+import { aJellyfinServer } from "@ValenceServer/jellyfin/testing/aJellyfinServer";
 
 describe("createJellyfinApp", () => {
   it("answers each request for the app that sent it, as the session its token stands for", async () => {

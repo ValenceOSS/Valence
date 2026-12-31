@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { xtreamServerOf } from "./xtreamServerOf";
+import { xtreamServerOf } from "@ValenceServer/live/xtreamServerOf";
 
 describe("xtreamServerOf", () => {
   it("keeps the server as given, without a trailing slash", () => {

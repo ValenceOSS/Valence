@@ -1,4 +1,4 @@
-import type { CodeToken } from "./CodeBlock.types";
+import type { CodeToken } from "@ValenceLabs/core/components/CodeBlock/CodeBlock.types";
 
 /** Breaks coloured pieces of code into lines, splitting any piece, such as a long string, that runs over a line's end. */
 const linesOf = (tokens: readonly CodeToken[]): CodeToken[][] => {

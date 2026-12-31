@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { describeIndexerState } from "./describeIndexerState";
+import { describeIndexerState } from "@ValenceScreens/components/AdminArea/components/IndexersPanel/describeIndexerState";
 import type { Indexer } from "@ValenceContracts/schemas/Indexer";
 
 const AN_INDEXER: Indexer = {

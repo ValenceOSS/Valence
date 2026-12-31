@@ -11,7 +11,7 @@ import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
-import type { FindInLibraryDialogProps } from "./FindInLibraryDialog.types";
+import type { FindInLibraryDialogProps } from "@ValenceScreens/components/MusicPage/components/PlaylistView/components/FindInLibraryDialog/FindInLibraryDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const SHORTEST_SEARCH = 2;

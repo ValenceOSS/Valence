@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { narrowToKey } from "./narrowToKey";
+import { narrowToKey } from "@ValenceServer/auth/narrowToKey";
 import type { GrantedPermission, Permission } from "@ValenceContracts/schemas/Permission";
 
 const held = (...permissions: Permission[]): ReadonlySet<Permission> => new Set(permissions);

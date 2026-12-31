@@ -33,7 +33,7 @@ import { RemovePluginDialog } from "@ValenceScreens/components/AdminArea/compone
 import { TrustedKeysCard } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/TrustedKeysCard/TrustedKeysCard";
 import { PluginSettingsDialog } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginSettingsDialog/PluginSettingsDialog";
 import type { InstallPreview, InstalledPlugin } from "@ValenceContracts/schemas/Plugin";
-import type { PluginsPanelProps } from "./PluginsPanel.types";
+import type { PluginsPanelProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/PluginsPanel.types";
 
 const PANEL = "flex flex-col justify-center [grid-area:1/1]";
 

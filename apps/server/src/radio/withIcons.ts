@@ -1,5 +1,5 @@
 import type { RadioStation } from "@ValenceContracts/schemas/RadioStation";
-import type { RadioIcon } from "./RadioStore";
+import type { RadioIcon } from "@ValenceServer/radio/RadioStore";
 
 /**
  * Where an icon chosen for a station is drawn from: the address pasted for it, or the picture

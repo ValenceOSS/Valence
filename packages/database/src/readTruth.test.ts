@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readTruth } from "./readTruth";
+import { readTruth } from "@ValenceDatabase/readTruth";
 
 describe("readTruth", () => {
   it("reads every way a database writes yes", () => {

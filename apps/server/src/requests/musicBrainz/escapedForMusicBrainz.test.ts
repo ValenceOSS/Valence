@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { escapedForMusicBrainz } from "./escapedForMusicBrainz";
+import { escapedForMusicBrainz } from "@ValenceServer/requests/musicBrainz/escapedForMusicBrainz";
 
 describe("escapedForMusicBrainz", () => {
   it("escapes what the search would read as its own", () => {

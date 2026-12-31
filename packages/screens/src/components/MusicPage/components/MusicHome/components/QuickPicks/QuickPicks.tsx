@@ -8,7 +8,10 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
 import { MusicBackdrop } from "@ValenceScreens/components/MusicBackdrop/MusicBackdrop";
 import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
-import type { QuickPick, QuickPicksProps } from "./QuickPicks.types";
+import type {
+  QuickPick,
+  QuickPicksProps,
+} from "@ValenceScreens/components/MusicPage/components/MusicHome/components/QuickPicks/QuickPicks.types";
 import { t } from "@ValenceI18n/t";
 
 /**

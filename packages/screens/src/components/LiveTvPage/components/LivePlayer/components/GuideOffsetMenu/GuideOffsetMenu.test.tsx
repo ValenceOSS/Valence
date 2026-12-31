@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { GuideOffsetMenu } from "./GuideOffsetMenu";
+import { GuideOffsetMenu } from "@ValenceScreens/components/LiveTvPage/components/LivePlayer/components/GuideOffsetMenu/GuideOffsetMenu";
 
 const CHANNEL = {
   id: "00000000-0000-4000-8000-00000000c0c0",

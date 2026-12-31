@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { onScreenAt } from "./onScreenAt";
+import { onScreenAt } from "@ValenceClient/playback/onScreenAt";
 
 const person = (personId: number, startSeconds: number, endSeconds: number) => ({
   personId,

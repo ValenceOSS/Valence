@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { aSourceItem } from "./aSourceToImport";
-import type { ItemMatch } from "./matchSourceItem";
-import { viewingOf } from "./viewingOf";
-import type { SourceUserState } from "./SourceReader";
+import { aSourceItem } from "@ValenceServer/imports/aSourceToImport";
+import type { ItemMatch } from "@ValenceServer/imports/matchSourceItem";
+import { viewingOf } from "@ValenceServer/imports/viewingOf";
+import type { SourceUserState } from "@ValenceServer/imports/SourceReader";
 
 const NOW = new Date("2026-10-02T12:00:00Z");
 

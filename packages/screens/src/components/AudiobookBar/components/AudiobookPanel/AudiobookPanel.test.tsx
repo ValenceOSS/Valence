@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { tracksOf } from "@ValenceClient/books/tracksOf";
 import { aFakeAudiobookPlayer } from "@ValenceClient/testing/aFakeAudiobookPlayer";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
-import { AudiobookPanel } from "./AudiobookPanel";
+import { AudiobookPanel } from "@ValenceScreens/components/AudiobookBar/components/AudiobookPanel/AudiobookPanel";
 
 /**
  * Draws the panel over a player that has the book open, drawing again as the player changes.

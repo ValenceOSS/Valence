@@ -3,7 +3,7 @@ import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { OpenOnSite } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/OpenOnSite/OpenOnSite";
 import { addressOfId } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/addressOfId";
-import type { CatalogueIdRowProps } from "./CatalogueIdRow.types";
+import type { CatalogueIdRowProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/CatalogueIdRow/CatalogueIdRow.types";
 import { t } from "@ValenceI18n/t";
 
 const MATCHED = /^(?:movie|tv):(\d+)$/u;

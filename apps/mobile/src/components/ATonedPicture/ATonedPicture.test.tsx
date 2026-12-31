@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { toneMatrix } from "@ValenceCore/pictures/toneMatrix";
-import { ATonedPicture } from "./ATonedPicture";
+import { ATonedPicture } from "@ValenceMobile/components/ATonedPicture/ATonedPicture";
 
 const AS_IT_IS = { saturate: 1, hueRotate: 0, contrast: 1, brightness: 1, layer: null };
 

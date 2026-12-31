@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { riseDelay } from "./riseDelay";
+import { riseDelay } from "@ValenceUI/animations/riseDelay";
 
 describe("riseDelay", () => {
   it("holds the first back not at all, and each after it a step more", () => {

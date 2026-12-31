@@ -35,7 +35,7 @@ import { FONTS } from "@ValenceNative/theme/FONTS";
 import { APlayerCircle } from "@ValenceMobile/components/Watching/components/APlayerCircle/APlayerCircle";
 import { APlayerCapsule } from "@ValenceMobile/components/Watching/components/APlayerCapsule/APlayerCapsule";
 import { TheBadges } from "@ValenceMobile/components/TheBadges/TheBadges";
-import type { TheControlsProps } from "./TheControls.types";
+import type { TheControlsProps } from "@ValenceMobile/components/Watching/components/TheControls/TheControls.types";
 import { t } from "@ValenceI18n/t";
 
 const A_STEP = 10;

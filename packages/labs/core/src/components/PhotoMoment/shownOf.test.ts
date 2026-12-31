@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shownOf } from "./shownOf";
+import { shownOf } from "@ValenceLabs/core/components/PhotoMoment/shownOf";
 
 describe("shownOf", () => {
   it("fills three rows around the lead photo and counts the rest on the last tile", () => {

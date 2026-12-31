@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hdr10PlusMetadata } from "./synthesisedMetadata";
+import { hdr10PlusMetadata } from "@ValenceTranscoder/fixtures/synthesisedMetadata";
 
 describe("hdr10PlusMetadata", () => {
   it("numbers the frames in order from nought", () => {

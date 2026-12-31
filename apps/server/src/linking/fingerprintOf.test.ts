@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fingerprintOf } from "./fingerprintOf";
+import { fingerprintOf } from "@ValenceServer/linking/fingerprintOf";
 
 describe("fingerprintOf", () => {
   it("names a key by a short hash of it, the same every time", () => {

@@ -1,6 +1,6 @@
 import { ColourInput } from "@ValenceLabs/core/components/ColourInput/ColourInput";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { GradientTileProps } from "./GradientTile.types";
+import type { GradientTileProps } from "@ValenceLabs/core/components/GradientTile/GradientTile.types";
 
 /**
  * Two colours chosen as one gradient: a tile painted from the first at its top to the second at

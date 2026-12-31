@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Breadcrumbs } from "./Breadcrumbs";
+import { Breadcrumbs } from "@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs";
 
 const crumbs = ["Home", "Films", "Drama", "1990s", "Heat"].map((label) => ({
   value: label.toLowerCase(),

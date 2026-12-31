@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
-import { mayShowOnDiscord } from "./mayShowOnDiscord";
+import { mayShowOnDiscord } from "@ValenceScreens/playback/mayShowOnDiscord";
 
 const PRIVATE = "00000000-0000-4000-8000-0000000000b1";
 

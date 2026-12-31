@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
-import { createDatabaseEmailSendStore } from "./createDatabaseEmailSendStore";
+import { createDatabaseEmailSendStore } from "@ValenceServer/email/createDatabaseEmailSendStore";
 
 const STARTING_DATABASE_MS = 60_000;
 

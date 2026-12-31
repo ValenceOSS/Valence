@@ -4,9 +4,9 @@ import { lyricLineAt } from "@ValenceClient/music/lyricLineAt";
 import { EdgeFade } from "@ValenceTv/components/EdgeFade/EdgeFade";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { tokens } from "@ValenceTv/theme/tokens";
-import { GapDots } from "./components/GapDots/GapDots";
-import { LyricLine } from "./components/LyricLine/LyricLine";
-import type { LyricLinesProps } from "./LyricLines.types";
+import { GapDots } from "@ValenceTv/screens/NowPlaying/components/LyricLines/components/GapDots/GapDots";
+import { LyricLine } from "@ValenceTv/screens/NowPlaying/components/LyricLines/components/LyricLine/LyricLine";
+import type { LyricLinesProps } from "@ValenceTv/screens/NowPlaying/components/LyricLines/LyricLines.types";
 
 const GAP_FROM_MS = 4000;
 

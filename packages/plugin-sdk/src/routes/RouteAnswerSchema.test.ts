@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RouteAnswerSchema } from "./RouteAnswerSchema";
+import { RouteAnswerSchema } from "@ValenceSDK/routes/RouteAnswerSchema";
 
 describe("RouteAnswerSchema", () => {
   it("reads an answer with a body, and one asking Valence to serve something", () => {

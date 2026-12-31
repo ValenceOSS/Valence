@@ -2,7 +2,7 @@ import { FormattedNumber } from "@ValenceUI/FormattedNumber";
 import { Button } from "@ValenceUI/Button";
 import { cn } from "@ValenceUI/cn";
 import { ScrollFade } from "@ValenceUI/ScrollFade";
-import type { BarListProps } from "./BarList.types";
+import type { BarListProps } from "@ValenceUI/BarList.types";
 
 /**
  * A ranked list where each row has a slim bar under it, as long as its share of the biggest, and the

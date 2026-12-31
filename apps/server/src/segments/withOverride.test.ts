@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { withOverride } from "./withOverride";
-import type { HeldSegment } from "./HeldSegment";
+import { withOverride } from "@ValenceServer/segments/withOverride";
+import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
 
 const FOUND: HeldSegment = { kind: "intro", startSeconds: 30, endSeconds: 120, source: "chapter" };
 

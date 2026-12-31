@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scoreOf } from "./scoreOf";
+import { scoreOf } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/scoreOf";
 
 describe("scoreOf", () => {
   it("reads a whole number either side of nought", () => {

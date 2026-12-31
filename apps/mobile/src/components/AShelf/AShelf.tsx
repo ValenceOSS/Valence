@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { AShelfRow } from "@ValenceMobile/components/AShelf/components/AShelfRow/AShelfRow";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { Button } from "@ValenceMobile/components/Button/Button";
-import type { AShelfProps } from "./AShelf.types";
+import type { AShelfProps } from "@ValenceMobile/components/AShelf/AShelf.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aShownRequest } from "@ValenceServer/testing/aShownRequest";
-import { withLibraryGone } from "./withLibraryGone";
+import { withLibraryGone } from "@ValenceServer/requests/withLibraryGone";
 
 describe("withLibraryGone", () => {
   it("marks an open request whose library is gone failed, saying so", () => {

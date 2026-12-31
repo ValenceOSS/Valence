@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { areChaptersNamed } from "./areChaptersNamed";
+import { areChaptersNamed } from "@ValenceServer/chapters/areChaptersNamed";
 
 const of = (...titles: string[]) => titles.map((title) => ({ title }));
 

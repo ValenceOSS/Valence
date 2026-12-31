@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stacksIn } from "./stacksIn";
+import { stacksIn } from "@ValenceServer/library/placement/stacksIn";
 
 const FOLDER = "/movies/Film (1999)";
 

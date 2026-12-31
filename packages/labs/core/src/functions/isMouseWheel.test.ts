@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isMouseWheel } from "./isMouseWheel";
+import { isMouseWheel } from "@ValenceLabs/core/functions/isMouseWheel";
 
 describe("isMouseWheel", () => {
   it("knows a wheel turning in lines, or in whole steps straight down", () => {

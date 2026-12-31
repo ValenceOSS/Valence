@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { usePageIsShown } from "./usePageIsShown";
+import { usePageIsShown } from "@ValenceScreens/visibility/usePageIsShown";
 
 /**
  * Makes the page report a visibility, and tells it that it changed.

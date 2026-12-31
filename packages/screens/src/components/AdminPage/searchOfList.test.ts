@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchOfList } from "./searchOfList";
+import { searchOfList } from "@ValenceScreens/components/AdminPage/searchOfList";
 
 describe("searchOfList", () => {
   it("names only what somebody changed", () => {

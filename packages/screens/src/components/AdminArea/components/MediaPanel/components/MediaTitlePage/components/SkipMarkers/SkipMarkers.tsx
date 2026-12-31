@@ -10,8 +10,8 @@ import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { playbackQueries } from "@ValenceClient/query/playbackQueries";
 import type { SegmentKind } from "@ValenceContracts/schemas/MediaSegment";
 import type { SegmentMarkerList } from "@ValenceContracts/schemas/SegmentMarker";
-import { SkipMarkerRow } from "./components/SkipMarkerRow/SkipMarkerRow";
-import type { SkipMarkersProps } from "./SkipMarkers.types";
+import { SkipMarkerRow } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/SkipMarkers/components/SkipMarkerRow/SkipMarkerRow";
+import type { SkipMarkersProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/SkipMarkers/SkipMarkers.types";
 import { t } from "@ValenceI18n/t";
 
 const SHOWN: readonly SegmentKind[] = ["intro", "credits", "recap", "preview"];

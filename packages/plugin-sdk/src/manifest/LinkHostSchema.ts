@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { HostnameSchema } from "./HostnameSchema";
+import { HostnameSchema } from "@ValenceSDK/manifest/HostnameSchema";
 
 const LinkHostSchema = z.union([
   HostnameSchema,

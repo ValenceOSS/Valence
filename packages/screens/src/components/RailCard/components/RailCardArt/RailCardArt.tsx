@@ -2,7 +2,7 @@ import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { RailCardPress } from "@ValenceScreens/components/RailCard/components/RailCardPress/RailCardPress";
 import { t } from "@ValenceI18n/t";
 import { useState } from "react";
-import type { RailCardArtProps } from "./RailCardArt.types";
+import type { RailCardArtProps } from "@ValenceScreens/components/RailCard/components/RailCardArt/RailCardArt.types";
 
 /**
  * A title resting as its picture alone, the way a home page lays one out: its backdrop lying flat

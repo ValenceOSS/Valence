@@ -1,6 +1,6 @@
 import { Picker, Section, Text, Toggle } from "@expo/ui/swift-ui";
 import { pickerStyle, tag } from "@expo/ui/swift-ui/modifiers";
-import type { APageSettingsProps } from "./APageSettings.types";
+import type { APageSettingsProps } from "@ValenceMobile/components/AReader/components/APageReader/components/APageSettings/APageSettings.types";
 import { t } from "@ValenceI18n/t";
 
 const SURROUNDS = ["edge", "black", "grey", "white"] as const;

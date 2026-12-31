@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createTurns } from "./createTurns";
+import { createTurns } from "@ValenceRequests/timing/createTurns";
 
 /**
  * A piece of work that is done only when told to be.

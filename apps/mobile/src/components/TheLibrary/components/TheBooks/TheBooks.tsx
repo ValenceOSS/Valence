@@ -23,7 +23,7 @@ import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import type { Book } from "@ValenceContracts/schemas/Book";
 import type { BookSeries } from "@ValenceClient/books/gatherSeries";
-import type { TheBooksProps } from "./TheBooks.types";
+import type { TheBooksProps } from "@ValenceMobile/components/TheLibrary/components/TheBooks/TheBooks.types";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const styles = StyleSheet.create({

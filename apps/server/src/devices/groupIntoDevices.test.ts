@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { identifyDevice } from "@ValenceCore/functions/identifyDevice";
 import type { HeldSession } from "@ValenceServer/devices/DeviceNotes";
-import { groupIntoDevices } from "./groupIntoDevices";
+import { groupIntoDevices } from "@ValenceServer/devices/groupIntoDevices";
 
 const FIREFOX_ON_A_MAC =
   "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:131.0) Gecko/20100101 Firefox/131.0";

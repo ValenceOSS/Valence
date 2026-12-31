@@ -7,7 +7,7 @@ import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaReq
 import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRecordStore";
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceRequests/testing/aRequestItem";
-import { createHandOffControl } from "./createHandOffControl";
+import { createHandOffControl } from "@ValenceRequests/arrApps/handOff/createHandOffControl";
 
 const RADARR = anArrApp();
 

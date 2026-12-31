@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createUpdateChecker } from "./createUpdateChecker";
+import { createUpdateChecker } from "@ValenceServer/updates/createUpdateChecker";
 
 const RELEASE = {
   tag_name: "v1.7.0",

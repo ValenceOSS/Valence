@@ -1,4 +1,4 @@
-import { paletteWithTheme } from "./paletteWithTheme";
+import { paletteWithTheme } from "@ValenceTv/plugins/paletteWithTheme";
 
 const own = {
   surface: "rgba(13, 13, 13, 1)",

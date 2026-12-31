@@ -1,4 +1,4 @@
-import type { LiquidState } from "./LiquidFill.types";
+import type { LiquidState } from "@ValenceScreens/components/LiquidFill/LiquidFill.types";
 
 const LEVEL_PULL = 0.018;
 

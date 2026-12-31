@@ -1,8 +1,8 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { OptionMenu } from "./OptionMenu";
-import type { MenuGroup } from "./OptionMenu.types";
+import { OptionMenu } from "@ValenceUI/OptionMenu";
+import type { MenuGroup } from "@ValenceUI/OptionMenu.types";
 
 const speed = (onSelect = vi.fn()): MenuGroup => ({
   name: "Playback Speed",

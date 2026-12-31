@@ -16,7 +16,7 @@ import { lineFor } from "@ValenceTv/theme/lineFor";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
 import { PhoneSignIn } from "@ValenceTv/components/PhoneSignIn/PhoneSignIn";
-import type { WhoIsWatchingProps } from "./WhoIsWatching.types";
+import type { WhoIsWatchingProps } from "@ValenceTv/screens/WhoIsWatching/WhoIsWatching.types";
 import { useIsDemoServer } from "@ValenceClient/about/useIsDemoServer";
 import { t } from "@ValenceI18n/t";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";

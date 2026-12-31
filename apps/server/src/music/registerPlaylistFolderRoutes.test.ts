@@ -1,6 +1,6 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { describe, expect, it, vi } from "vitest";
-import { registerPlaylistFolderRoutes } from "./registerPlaylistFolderRoutes";
+import { registerPlaylistFolderRoutes } from "@ValenceServer/music/registerPlaylistFolderRoutes";
 import type { PlaylistFolderStore } from "@ValenceServer/playlists/folders/PlaylistFolderStore";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 

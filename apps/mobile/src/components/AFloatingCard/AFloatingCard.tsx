@@ -16,7 +16,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
-import type { AFloatingCardProps } from "./AFloatingCard.types";
+import type { AFloatingCardProps } from "@ValenceMobile/components/AFloatingCard/AFloatingCard.types";
 import { t } from "@ValenceI18n/t";
 
 const CARD_MARGIN = 10;

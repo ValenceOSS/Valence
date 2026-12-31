@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Animated, Easing, StyleSheet } from "react-native";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
-import type { FlightProps } from "./Flight.types";
+import type { FlightProps } from "@ValenceTv/components/Flight/Flight.types";
 
 const FLIES_MS = 450;
 

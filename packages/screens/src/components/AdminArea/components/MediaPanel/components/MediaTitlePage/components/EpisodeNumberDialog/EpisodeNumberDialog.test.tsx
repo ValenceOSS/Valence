@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { EpisodeNumberDialog } from "./EpisodeNumberDialog";
+import { EpisodeNumberDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/EpisodeNumberDialog/EpisodeNumberDialog";
 
 const { pinning } = vi.hoisted(() => ({
   pinning: vi.fn(() => Promise.resolve({ kind: "reached", count: 1, jobId: "job" })),

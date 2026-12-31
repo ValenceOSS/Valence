@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ImageRefSchema } from "./ImageRefSchema";
+import { ImageRefSchema } from "@ValenceSDK/surface/ImageRefSchema";
 
 describe("ImageRefSchema", () => {
   it("accepts a packed picture, an https picture and a library picture", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasEpisodesToAskFor } from "./hasEpisodesToAskFor";
+import { hasEpisodesToAskFor } from "@ValenceClient/library/hasEpisodesToAskFor";
 
 const missing = (at: number) => ({ at, episode: null });
 

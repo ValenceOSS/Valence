@@ -21,7 +21,7 @@ import { ToneMark } from "@ValenceUI/ToneMark";
 import { WatchedBar } from "@ValenceUI/WatchedBar";
 import { ROLE_COLOURS } from "@ValenceUI/tokens/roleColours";
 import { ToasterDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/ToasterDemo";
-import type { UiExample } from "./UiExample.types";
+import type { UiExample } from "@ValenceLanding/components/UiLibraryPage/examples/UiExample.types";
 
 const TONES = [
   "quiet",

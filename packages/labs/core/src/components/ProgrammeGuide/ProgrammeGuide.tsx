@@ -4,10 +4,13 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { GuideChannelCell } from "@ValenceLabs/core/components/ProgrammeGuide/components/GuideChannelCell/GuideChannelCell";
 import { GuideProgrammeBlock } from "@ValenceLabs/core/components/ProgrammeGuide/components/GuideProgrammeBlock/GuideProgrammeBlock";
-import { alongTheGuide } from "./alongTheGuide";
-import { GUIDE_SIZES } from "./GUIDE_SIZES";
-import { minutesLeft } from "./minutesLeft";
-import type { GuideProgramme, ProgrammeGuideProps } from "./ProgrammeGuide.types";
+import { alongTheGuide } from "@ValenceLabs/core/components/ProgrammeGuide/alongTheGuide";
+import { GUIDE_SIZES } from "@ValenceLabs/core/components/ProgrammeGuide/GUIDE_SIZES";
+import { minutesLeft } from "@ValenceLabs/core/components/ProgrammeGuide/minutesLeft";
+import type {
+  GuideProgramme,
+  ProgrammeGuideProps,
+} from "@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide.types";
 
 /**
  * A clock time the reader's own way, such as 19:30.

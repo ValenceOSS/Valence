@@ -1,12 +1,12 @@
 import { isLanguage } from "@ValenceI18n/isLanguage";
 import type { Language } from "@ValenceI18n/LANGUAGES";
 import { switchLanguage } from "@ValenceI18n/switchLanguage";
-import { chooseLanguageHere } from "./chooseLanguageHere";
-import { fetchTheWords } from "./fetchTheWords";
-import { languageToSpeak } from "./languageToSpeak";
-import { readKeptWords } from "./readKeptWords";
-import { tellOfNewWords } from "./tellOfNewWords";
-import { thisDevicesLanguages } from "./thisDevicesLanguages";
+import { chooseLanguageHere } from "@ValenceClient/language/chooseLanguageHere";
+import { fetchTheWords } from "@ValenceClient/language/fetchTheWords";
+import { languageToSpeak } from "@ValenceClient/language/languageToSpeak";
+import { readKeptWords } from "@ValenceClient/language/readKeptWords";
+import { tellOfNewWords } from "@ValenceClient/language/tellOfNewWords";
+import { thisDevicesLanguages } from "@ValenceClient/language/thisDevicesLanguages";
 
 /**
  * Changes the language an app that fetches its words from its server speaks, at once: keeps the

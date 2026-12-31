@@ -1,4 +1,4 @@
-import type { Spring, SpringRun } from "./Resizable.types";
+import type { Spring, SpringRun } from "@ValenceLabs/core/components/Resizable/Resizable.types";
 
 /** Moves a number to a target on a spring, frame by frame, carrying any velocity it already had, and says when it has come to rest. */
 const runSpring = (

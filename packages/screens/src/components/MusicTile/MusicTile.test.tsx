@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { MusicTile } from "./MusicTile";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
 
 describe("MusicTile", () => {
   it("says when the pointer or focus reaches it and leaves it, but not when focus moves within it", async () => {

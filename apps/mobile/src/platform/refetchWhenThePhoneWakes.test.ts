@@ -1,6 +1,6 @@
 import { AppState } from "react-native";
 import { focusManager } from "@tanstack/react-query";
-import { refetchWhenThePhoneWakes } from "./refetchWhenThePhoneWakes";
+import { refetchWhenThePhoneWakes } from "@ValenceMobile/platform/refetchWhenThePhoneWakes";
 
 describe("refetchWhenThePhoneWakes", () => {
   it("counts the app coming back to the front as the page being looked at again", () => {

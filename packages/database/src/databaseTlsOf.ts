@@ -1,4 +1,4 @@
-import type { DatabaseTls } from "./DatabaseTls";
+import type { DatabaseTls } from "@ValenceDatabase/DatabaseTls";
 
 /**
  * Reads how the connection to the database is to be encrypted from the settings it was started

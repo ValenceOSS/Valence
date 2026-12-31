@@ -9,7 +9,7 @@ import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
 import { partsOfDownload } from "@ValenceTv/requests/partsOfDownload";
 import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { RequestCardProps } from "./RequestCard.types";
+import type { RequestCardProps } from "@ValenceTv/components/RequestCard/RequestCard.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

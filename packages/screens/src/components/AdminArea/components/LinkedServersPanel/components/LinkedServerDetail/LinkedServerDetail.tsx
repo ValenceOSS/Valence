@@ -1,8 +1,8 @@
-import { SharingCard } from "./components/SharingCard/SharingCard";
-import { TheirLibrariesCard } from "./components/TheirLibrariesCard/TheirLibrariesCard";
-import { RemotePeopleCard } from "./components/RemotePeopleCard/RemotePeopleCard";
-import { LinkActivityCard } from "./components/LinkActivityCard/LinkActivityCard";
-import type { LinkedServerDetailProps } from "./LinkedServerDetail.types";
+import { SharingCard } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/SharingCard/SharingCard";
+import { TheirLibrariesCard } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/TheirLibrariesCard/TheirLibrariesCard";
+import { RemotePeopleCard } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/RemotePeopleCard/RemotePeopleCard";
+import { LinkActivityCard } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/LinkActivityCard/LinkActivityCard";
+import type { LinkedServerDetailProps } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/LinkedServerDetail.types";
 
 /**
  * Everything between this server and one it is linked with: what each shares with the other, the

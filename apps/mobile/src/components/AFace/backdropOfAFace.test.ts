@@ -1,5 +1,5 @@
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import { backdropOfAFace } from "./backdropOfAFace";
+import { backdropOfAFace } from "@ValenceMobile/components/AFace/backdropOfAFace";
 
 describe("backdropOfAFace", () => {
   it("draws the profile’s colour behind an initial", () => {

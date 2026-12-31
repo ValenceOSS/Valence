@@ -7,12 +7,15 @@ import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { CornerPill } from "@ValenceTv/components/CornerPill/CornerPill";
-import { cardSizes } from "./cardSizes";
+import { cardSizes } from "@ValenceTv/components/MediaCard/cardSizes";
 import { inkFor } from "@ValenceClient/library/inkFor";
 import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
 import { LETTER_INKS } from "@ValenceNative/library/LETTER_INKS";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import type { MediaCardProps, MediaCardShape } from "./MediaCard.types";
+import type {
+  MediaCardProps,
+  MediaCardShape,
+} from "@ValenceTv/components/MediaCard/MediaCard.types";
 import { t } from "@ValenceI18n/t";
 import { Shade } from "@ValenceTv/components/Shade/Shade";
 import { GrowsWhenLeftAlone } from "@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/GrowsWhenLeftAlone";

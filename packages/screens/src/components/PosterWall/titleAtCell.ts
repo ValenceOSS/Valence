@@ -1,4 +1,4 @@
-import type { WallCell, WallGrid } from "./PosterWall.types";
+import type { WallCell, WallGrid } from "@ValenceScreens/components/PosterWall/PosterWall.types";
 
 /**
  * Which title stands at a place on the wall. The titles repeat across and down, so the wall never

@@ -7,7 +7,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheBellProps } from "./TheBell.types";
+import type { TheBellProps } from "@ValenceMobile/components/TheBell/TheBell.types";
 import { t } from "@ValenceI18n/t";
 
 const ROUND = 40;

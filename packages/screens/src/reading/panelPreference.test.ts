@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { forgetPlatform } from "@ValenceClient/platform/installPlatform";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
-import { readPanelPinned, writePanelPinned } from "./panelPreference";
+import { readPanelPinned, writePanelPinned } from "@ValenceScreens/reading/panelPreference";
 
 const held = new Map<string, string>();
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { saveChapterSetup } from "./saveChapterSetup";
+import { saveChapterSetup } from "@ValenceClient/admin/saveChapterSetup";
 
 const CHANGE = { prefersFound: true, looksOnline: true, listens: false, splitsAtScenes: false };
 

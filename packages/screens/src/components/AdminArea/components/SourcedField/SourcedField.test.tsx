@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SourcedField } from "./SourcedField";
+import { SourcedField } from "@ValenceScreens/components/AdminArea/components/SourcedField/SourcedField";
 import type { TitleFieldState } from "@ValenceContracts/schemas/TitleEdit";
 
 const FROM_TMDB: TitleFieldState = { value: "A film", source: "catalogue", catalogue: "A film" };

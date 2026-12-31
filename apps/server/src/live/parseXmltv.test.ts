@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseXmltv } from "./parseXmltv";
+import { parseXmltv } from "@ValenceServer/live/parseXmltv";
 
 const WINDOW = { from: new Date("2026-10-28T00:00:00Z"), until: new Date("2026-10-29T00:00:00Z") };
 

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { MarkedText } from "./MarkedText";
+import { MarkedText } from "@ValenceScreens/components/MarkedText/MarkedText";
 
 describe("MarkedText", () => {
   it("draws bold, italic, underlined, struck-through words and code", () => {

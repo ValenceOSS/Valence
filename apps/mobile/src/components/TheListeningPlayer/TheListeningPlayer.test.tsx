@@ -6,7 +6,7 @@ import { aFakeAudiobookPlayer } from "@ValenceMobile/testing/aFakeAudiobookPlaye
 import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
 import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
 import { t } from "@ValenceI18n/t";
-import { TheListeningPlayer } from "./TheListeningPlayer";
+import { TheListeningPlayer } from "@ValenceMobile/components/TheListeningPlayer/TheListeningPlayer";
 
 jest.mock("@ValenceMobile/hooks/usePictureLights", () => {
   const { usePictureLights: actual } = jest.requireActual<{

@@ -7,7 +7,7 @@ import { pictureSource } from "@ValenceTv/platform/pictureSource";
 import { useLookedUpPicture } from "@ValenceClient/music/useLookedUpPicture";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { isPictureHeld } from "@ValenceTv/platform/isPictureHeld";
-import type { ArtworkProps } from "./Artwork.types";
+import type { ArtworkProps } from "@ValenceTv/components/Artwork/Artwork.types";
 
 /**
  * A picture the server keeps — a poster, a backdrop, a logo — asked for as whoever is signed in.

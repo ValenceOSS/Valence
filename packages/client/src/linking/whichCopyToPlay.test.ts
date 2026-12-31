@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whichCopyToPlay } from "./whichCopyToPlay";
+import { whichCopyToPlay } from "@ValenceClient/linking/whichCopyToPlay";
 
 const COPIES = [{ id: "linked-4k" }, { id: "directors-cut" }];
 

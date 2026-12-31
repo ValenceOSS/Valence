@@ -1,7 +1,7 @@
 import { AndroidImportance, setNotificationChannelAsync } from "expo-notifications";
 import { Platform } from "react-native";
 import { t } from "@ValenceI18n/t";
-import { NOTIFICATION_CHANNEL } from "./NOTIFICATION_CHANNEL";
+import { NOTIFICATION_CHANNEL } from "@ValenceMobile/push/NOTIFICATION_CHANNEL";
 
 /**
  * Makes, or names again in the language now in use, the channel Android shows Valence's

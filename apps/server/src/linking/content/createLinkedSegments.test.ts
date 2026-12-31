@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { aLinkedAskerAnswering } from "@ValenceServer/testing/aLinkedAskerAnswering";
-import { createLinkedSegments } from "./createLinkedSegments";
+import { createLinkedSegments } from "@ValenceServer/linking/content/createLinkedSegments";
 import type { SegmentService } from "@ValenceServer/segments/SegmentService";
 
 const INTRO = {

@@ -4,7 +4,7 @@ import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { FromClient, FromServer } from "@ValenceContracts/schemas/Realtime";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import { handlePartyMessage, tellEveryone } from "@ValenceServer/parties/handlePartyMessage";
-import type { RealtimeRegistry } from "./createRealtimeRegistry";
+import type { RealtimeRegistry } from "@ValenceServer/realtime/createRealtimeRegistry";
 import type { PartyBinding } from "@ValenceServer/parties/handlePartyMessage";
 import type { PresenceControlEvent } from "@ValenceServer/presence/PresenceService";
 import type { LinkPerson } from "@ValenceServer/linking/LinkPerson";

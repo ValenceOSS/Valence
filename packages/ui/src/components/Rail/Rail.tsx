@@ -19,7 +19,7 @@ import { FormattedNumber } from "@ValenceUI/FormattedNumber";
 import { Button } from "@ValenceUI/Button";
 import { Icon } from "@ValenceUI/Icon";
 import { Link } from "@ValenceUI/Link";
-import type { RailProps } from "./Rail.types";
+import type { RailProps } from "@ValenceUI/Rail.types";
 import { t } from "@ValenceI18n/t";
 
 const TOKENS = ["[--rail-gap:1rem] [--rail-peek:0rem]", RAIL.lane].join(" ");

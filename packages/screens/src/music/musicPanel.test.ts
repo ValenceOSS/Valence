@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { setMusicPanel, useMusicPanel } from "./musicPanel";
+import { setMusicPanel, useMusicPanel } from "@ValenceScreens/music/musicPanel";
 
 afterEach(() => {
   setMusicPanel(null);

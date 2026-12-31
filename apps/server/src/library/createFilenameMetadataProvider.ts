@@ -1,6 +1,6 @@
-import { parseName } from "./naming/parseName";
-import { nameOfFile } from "./nameOfFile";
-import type { MetadataProvider } from "./MetadataProvider";
+import { parseName } from "@ValenceServer/library/naming/parseName";
+import { nameOfFile } from "@ValenceServer/library/nameOfFile";
+import type { MetadataProvider } from "@ValenceServer/library/MetadataProvider";
 
 /**
  * The provider Valence ships with, which names a file from what the scan read out of its path — its

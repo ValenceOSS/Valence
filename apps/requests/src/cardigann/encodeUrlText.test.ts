@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { encodeUrlText } from "./encodeUrlText";
+import { encodeUrlText } from "@ValenceRequests/cardigann/encodeUrlText";
 
 describe("encodeUrlText", () => {
   it("encodes as a form would, keeping what needs no escaping", () => {

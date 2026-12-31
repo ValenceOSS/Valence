@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { unitOfWait } from "./unitOfWait";
+import { unitOfWait } from "@ValenceScreens/admin/unitOfWait";
 
 describe("unitOfWait", () => {
   it("says a wait in the largest unit it is a whole number of", () => {

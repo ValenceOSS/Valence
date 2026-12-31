@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ReviewOne } from "./ReviewOne";
+import { ReviewOne } from "@ValenceScreens/components/AdminArea/components/AudiobookAutoMatchDialog/components/ReviewOne/ReviewOne";
 import type { Book } from "@ValenceContracts/schemas/Book";
 
 const BOOK: Book = {

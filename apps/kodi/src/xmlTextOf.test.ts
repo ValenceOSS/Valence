@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { xmlTextOf } from "./xmlTextOf";
+import { xmlTextOf } from "@ValenceKodi/xmlTextOf";
 
 describe("xmlTextOf", () => {
   it("escapes what would end or open an element", () => {

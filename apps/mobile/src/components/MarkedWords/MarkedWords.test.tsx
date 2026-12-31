@@ -1,6 +1,6 @@
 import { Linking } from "react-native";
 import { render, userEvent } from "@testing-library/react-native";
-import { MarkedWords } from "./MarkedWords";
+import { MarkedWords } from "@ValenceMobile/components/MarkedWords/MarkedWords";
 
 describe("MarkedWords", () => {
   it("draws bold words bold and code in a fixed width", async () => {

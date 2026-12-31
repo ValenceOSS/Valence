@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { durationWheels } from "./durationWheels";
+import { durationWheels } from "@ValenceClient/screenTime/durationWheels";
 
 describe("durationWheels", () => {
   it("splits a length into hours and the minutes past them", () => {

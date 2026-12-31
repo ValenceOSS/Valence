@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react-native";
 import { aPersonOnScreen } from "@ValenceClient/testing/aPersonOnScreen";
 import { aSongOnScreen } from "@ValenceClient/testing/aSongOnScreen";
-import { OnScreenStrip } from "./OnScreenStrip";
+import { OnScreenStrip } from "@ValenceTv/screens/Player/components/OnScreenStrip/OnScreenStrip";
 
 describe("OnScreenStrip", () => {
   it("shows the song and as many people as fit", async () => {

@@ -1,14 +1,15 @@
+import "tsx/cjs";
 import type { ExpoConfig } from "expo/config";
-import { withTheSceneLifecycle } from "./plugins/withTheSceneLifecycle.ts";
-import { readValencePalette } from "./plugins/readValencePalette.ts";
-import { readTheBuild } from "./plugins/readTheBuild.ts";
-import { withTopShelf } from "./plugins/withTopShelf.ts";
-import { withLaunchScreen } from "./plugins/withLaunchScreen.ts";
-import { withPlainHttpToServers } from "./plugins/withPlainHttpToServers.ts";
-import { withTelevisionSizedScreen } from "./plugins/withTelevisionSizedScreen.ts";
-import { withoutTheSystemFocusHighlight } from "./plugins/withoutTheSystemFocusHighlight.ts";
-import { withoutRequiringWifi } from "./plugins/withoutRequiringWifi.ts";
-import { withPrimaryColourAsTint } from "./plugins/withPrimaryColourAsTint.ts";
+import { withTheSceneLifecycle } from "@ValenceTvPlugins/withTheSceneLifecycle.ts";
+import { readValencePalette } from "@ValenceTvPlugins/readValencePalette.ts";
+import { readTheBuild } from "@ValenceTvPlugins/readTheBuild.ts";
+import { withTopShelf } from "@ValenceTvPlugins/withTopShelf.ts";
+import { withLaunchScreen } from "@ValenceTvPlugins/withLaunchScreen.ts";
+import { withPlainHttpToServers } from "@ValenceTvPlugins/withPlainHttpToServers.ts";
+import { withTelevisionSizedScreen } from "@ValenceTvPlugins/withTelevisionSizedScreen.ts";
+import { withoutTheSystemFocusHighlight } from "@ValenceTvPlugins/withoutTheSystemFocusHighlight.ts";
+import { withoutRequiringWifi } from "@ValenceTvPlugins/withoutRequiringWifi.ts";
+import { withPrimaryColourAsTint } from "@ValenceTvPlugins/withPrimaryColourAsTint.ts";
 
 const build = readTheBuild();
 

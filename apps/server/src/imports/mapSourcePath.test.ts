@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapSourcePath } from "./mapSourcePath";
+import { mapSourcePath } from "@ValenceServer/imports/mapSourcePath";
 
 describe("mapSourcePath", () => {
   it("moves a path by the longest mapping that holds it", () => {

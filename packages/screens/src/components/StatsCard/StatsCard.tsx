@@ -1,6 +1,6 @@
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { StatsCardProps } from "./StatsCard.types";
+import type { StatsCardProps } from "@ValenceScreens/components/StatsCard/StatsCard.types";
 
 /**
  * A titled group of facts in the statistics panel, drawn as a card like any other: the name on the

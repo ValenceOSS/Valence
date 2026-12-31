@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { someStats } from "@ValenceMetrics/testing/someStats";
-import { StatsDashboard } from "./StatsDashboard";
+import { StatsDashboard } from "@ValenceMetrics/components/StatsDashboard/StatsDashboard";
 
 const DOWNLOADS = {
   isKnown: true,

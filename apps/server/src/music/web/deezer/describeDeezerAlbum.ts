@@ -2,7 +2,7 @@ import { z } from "zod";
 import { webAlbumTitleKey } from "@ValenceServer/music/web/webAlbumTitleKey";
 import { webNameKey } from "@ValenceServer/music/web/webNameKey";
 import { splitArtists } from "@ValenceServer/music/splitArtists";
-import { deezerPreviewUrl } from "./deezerPreviewUrl";
+import { deezerPreviewUrl } from "@ValenceServer/music/web/deezer/deezerPreviewUrl";
 import type { CatalogueTrack } from "@ValenceContracts/schemas/CatalogueTitle";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 

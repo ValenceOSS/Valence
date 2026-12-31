@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { TelemetryReportSchema } from "@ValenceContracts/schemas/TelemetryReport";
 import { openDatabase } from "@ValenceMetrics/db/openDatabase";
-import { readCappedBody } from "./readCappedBody";
-import { recordReport } from "./recordReport";
+import { readCappedBody } from "@ValenceMetrics/reports/readCappedBody";
+import { recordReport } from "@ValenceMetrics/reports/recordReport";
 
 const BODY_LIMIT = 16 * 1024;
 

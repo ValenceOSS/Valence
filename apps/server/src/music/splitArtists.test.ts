@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitArtists } from "./splitArtists";
+import { splitArtists } from "@ValenceServer/music/splitArtists";
 
 describe("splitArtists", () => {
   it("credits a guest named after feat.", () => {

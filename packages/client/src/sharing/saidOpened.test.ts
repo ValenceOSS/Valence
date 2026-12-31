@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { saidOpened } from "./saidOpened";
+import { saidOpened } from "@ValenceClient/sharing/saidOpened";
 import type { Share } from "@ValenceContracts/schemas/Share";
 
 const share = (overrides: Partial<Share> = {}): Share => ({

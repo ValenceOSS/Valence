@@ -4,7 +4,7 @@ import { APicture } from "@ValenceMobile/components/APicture/APicture";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
-import type { ATabFaceProps } from "./ATabFace.types";
+import type { ATabFaceProps } from "@ValenceMobile/components/TheTabs/components/ATabFace/ATabFace.types";
 import { backdropOfAFace } from "@ValenceMobile/components/AFace/backdropOfAFace";
 import { ACarried } from "@ValenceMobile/components/ACarried/ACarried";
 import { faceTag } from "@ValenceMobile/carrying/faceTag";

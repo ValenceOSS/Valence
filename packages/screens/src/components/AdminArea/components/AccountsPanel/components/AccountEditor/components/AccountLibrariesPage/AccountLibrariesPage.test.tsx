@@ -9,7 +9,7 @@ import {
 } from "@ValenceClient/admin/fetchLibraryAccess";
 import type { Refusal } from "@ValenceClient/admin/readRefusal";
 import type { LibraryReach } from "@ValenceContracts/schemas/LibraryAccess";
-import { AccountLibrariesPage } from "./AccountLibrariesPage";
+import { AccountLibrariesPage } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountLibrariesPage/AccountLibrariesPage";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn(), worked: vi.fn() }));
 

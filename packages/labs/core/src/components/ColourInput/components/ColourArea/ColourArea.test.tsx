@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { Hsv } from "@ValenceLabs/core/components/ColourInput/ColourInput.types";
-import { ColourArea } from "./ColourArea";
+import { ColourArea } from "@ValenceLabs/core/components/ColourInput/components/ColourArea/ColourArea";
 
 describe("ColourArea", () => {
   it("moves through shades with the arrow keys", async () => {

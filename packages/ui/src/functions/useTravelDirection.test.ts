@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { useTravelDirection } from "./useTravelDirection";
+import { useTravelDirection } from "@ValenceUI/useTravelDirection";
 
 const ORDER = ["one", "two", "three"] as const;
 

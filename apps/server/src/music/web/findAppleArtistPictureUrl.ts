@@ -1,6 +1,6 @@
-import { appleArtworkAt } from "./appleArtworkAt";
-import { findAppleArtist } from "./findAppleArtist";
-import type { MusicWeb } from "./createMusicWeb";
+import { appleArtworkAt } from "@ValenceServer/music/web/appleArtworkAt";
+import { findAppleArtist } from "@ValenceServer/music/web/findAppleArtist";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const PICTURE_EDGE = 1200;
 

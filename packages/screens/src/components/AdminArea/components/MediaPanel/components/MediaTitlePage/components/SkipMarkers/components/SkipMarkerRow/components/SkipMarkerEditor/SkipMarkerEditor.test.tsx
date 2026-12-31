@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SkipMarkerEditor } from "./SkipMarkerEditor";
-import type { SkipMarkerEditorProps } from "./SkipMarkerEditor.types";
+import { SkipMarkerEditor } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/SkipMarkers/components/SkipMarkerRow/components/SkipMarkerEditor/SkipMarkerEditor";
+import type { SkipMarkerEditorProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/SkipMarkers/components/SkipMarkerRow/components/SkipMarkerEditor/SkipMarkerEditor.types";
 
 const anEditor = (props: Partial<SkipMarkerEditorProps> = {}) => {
   const handlers = { onSave: vi.fn(), onClear: vi.fn(), onCancel: vi.fn() };

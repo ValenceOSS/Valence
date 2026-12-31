@@ -3,7 +3,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { recentServerNames } from "@ValenceClient/session/recentServerNames";
 import { rememberServerAddress } from "@ValenceClient/session/serverAddress";
-import { nameTheChosenServer } from "./nameTheChosenServer";
+import { nameTheChosenServer } from "@ValenceClient/session/nameTheChosenServer";
 
 const NEARBY = [{ name: "Valence on studio (8431)", address: "http://192.168.1.36:8431" }];
 

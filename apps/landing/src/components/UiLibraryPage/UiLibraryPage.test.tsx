@@ -2,7 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { renderWithRoutes } from "@ValenceLanding/testing/renderWithRoutes";
-import { UiLibraryPage } from "./UiLibraryPage";
+import { UiLibraryPage } from "@ValenceLanding/components/UiLibraryPage/UiLibraryPage";
 
 describe("UiLibraryPage", () => {
   it("introduces itself and lists the groups when no component is chosen", async () => {

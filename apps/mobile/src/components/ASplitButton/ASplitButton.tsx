@@ -4,7 +4,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { ASplitButtonProps } from "./ASplitButton.types";
+import type { ASplitButtonProps } from "@ValenceMobile/components/ASplitButton/ASplitButton.types";
 
 const OUTSIDE = 12;
 

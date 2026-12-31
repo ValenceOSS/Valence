@@ -4,7 +4,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { sendVideoCommand } from "@ValenceClient/video/videoDevices";
 import { useVideoDevices } from "@ValenceClient/video/useVideoDevices";
-import { APlayOnATelevision } from "./APlayOnATelevision";
+import { APlayOnATelevision } from "@ValenceMobile/components/APlayOnATelevision/APlayOnATelevision";
 
 jest.mock("@ValenceClient/video/useVideoDevices", () => ({ useVideoDevices: jest.fn() }));
 jest.mock("@ValenceClient/video/videoDevices", () => ({

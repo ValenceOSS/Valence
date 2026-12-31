@@ -2,7 +2,7 @@ import { renderHook } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
-import { useArtworkLights } from "./useArtworkLights";
+import { useArtworkLights } from "@ValenceMobile/hooks/useArtworkLights";
 
 jest.mock("@ValenceMobile/hooks/usePictureLights", () => ({ usePictureLights: jest.fn(() => []) }));
 

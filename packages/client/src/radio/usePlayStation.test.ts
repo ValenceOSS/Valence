@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { aFakeMusicPlayerWith } from "@ValenceClient/testing/aFakeMusicPlayerWith";
 import { notePlayedStation } from "@ValenceClient/radio/fetchRadio";
 import { radioQueries } from "@ValenceClient/query/radioQueries";
-import { usePlayStation } from "./usePlayStation";
+import { usePlayStation } from "@ValenceClient/radio/usePlayStation";
 import type { RadioStation } from "@ValenceContracts/schemas/RadioStation";
 import type { ReactNode } from "react";
 

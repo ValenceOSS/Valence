@@ -10,7 +10,7 @@ import { BackArrow } from "@ValenceMobile/components/BackArrow/BackArrow";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
 import type { ListRenderItemInfo, NativeScrollEvent, NativeSyntheticEvent } from "react-native";
-import type { APosterGridProps } from "./APosterGrid.types";
+import type { APosterGridProps } from "@ValenceMobile/components/APosterGrid/APosterGrid.types";
 
 const SCROLLED = 4;
 

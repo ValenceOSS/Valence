@@ -8,8 +8,8 @@ import {
   isAtLeast,
   keptForDays,
   sameEventKey,
-} from "./Log";
-import type { LogContext } from "./Log";
+} from "@ValenceContracts/schemas/Log";
+import type { LogContext } from "@ValenceContracts/schemas/Log";
 
 const noContext: LogContext = {
   jobId: null,

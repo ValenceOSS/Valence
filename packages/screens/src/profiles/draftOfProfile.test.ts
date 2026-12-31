@@ -2,7 +2,7 @@ import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONT
 import { describe, expect, it } from "vitest";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { chooseDeviceNotices } from "@ValenceClient/notifications/deviceNotices";
-import { draftOfProfile } from "./draftOfProfile";
+import { draftOfProfile } from "@ValenceScreens/profiles/draftOfProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 

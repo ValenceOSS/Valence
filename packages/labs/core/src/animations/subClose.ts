@@ -1,6 +1,6 @@
-import { reduced } from "./reduced";
-import { contentOf } from "./contentOf";
-import { recent } from "./recent";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
+import { contentOf } from "@ValenceLabs/core/animations/contentOf";
+import { recent } from "@ValenceLabs/core/animations/recent";
 
 /** Closes a submenu, remembering where it was for a moment so a sibling opening next can grow out of it. */
 const subClose = (el: HTMLElement, parent: string) => {

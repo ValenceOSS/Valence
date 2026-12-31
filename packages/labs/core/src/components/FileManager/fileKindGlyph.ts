@@ -10,7 +10,7 @@ import {
   MusicNote,
 } from "@keyline-icons/react/fill";
 import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
-import type { FileKind } from "./FileManager.types";
+import type { FileKind } from "@ValenceLabs/core/components/FileManager/FileManager.types";
 
 const GLYPHS: Readonly<Record<FileKind, Glyph>> = {
   folder: Folder,

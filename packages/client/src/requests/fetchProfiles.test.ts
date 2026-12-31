@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { addProfile, changeProfile, fetchProfiles, removeProfile } from "./fetchProfiles";
+import {
+  addProfile,
+  changeProfile,
+  fetchProfiles,
+  removeProfile,
+} from "@ValenceClient/requests/fetchProfiles";
 
 const PROFILE = {
   id: "6ba7b810-9dad-11d1-80b4-00c04fd430c8",

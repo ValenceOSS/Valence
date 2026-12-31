@@ -1,4 +1,4 @@
-import { zoomedBy } from "./zoomedBy";
+import { zoomedBy } from "@ValenceMobile/components/Watching/zoomedBy";
 
 const SCREEN = { width: 800, height: 400 };
 

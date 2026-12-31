@@ -7,9 +7,9 @@ import { TextField } from "@ValenceUI/TextField";
 import { MENU } from "@ValenceUI/tokens/menu";
 import { FIELD_TEXT } from "@ValenceUI/tokens/FIELD_TEXT";
 import { cn } from "@ValenceUI/cn";
-import { sameWord } from "./sameWord";
+import { sameWord } from "@ValenceUI/sameWord";
 import type { KeyboardEvent } from "react";
-import type { TagFieldProps } from "./TagField.types";
+import type { TagFieldProps } from "@ValenceUI/TagField.types";
 import { t } from "@ValenceI18n/t";
 
 const MOST_SUGGESTED = 8;

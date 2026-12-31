@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whatAccountsAreDoing } from "./whatAccountsAreDoing";
+import { whatAccountsAreDoing } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/whatAccountsAreDoing";
 
 const open = (accountId: string | null, changes: Record<string, object | boolean> = {}) => ({
   accountId,

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { pinEpisode } from "./pinEpisode";
+import { pinEpisode } from "@ValenceClient/admin/pinEpisode";
 
 const answering = (body: object) => {
   const fetching = vi.fn((_url: string, _init?: RequestInit) =>

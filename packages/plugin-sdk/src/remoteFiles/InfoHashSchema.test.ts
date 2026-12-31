@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { InfoHashSchema } from "./InfoHashSchema";
+import { InfoHashSchema } from "@ValenceSDK/remoteFiles/InfoHashSchema";
 
 describe("InfoHashSchema", () => {
   it("accepts 40 lower-case hex characters", () => {

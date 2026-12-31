@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BrandSchema, BrandSettingsSchema, NO_BRAND } from "./Brand";
+import { BrandSchema, BrandSettingsSchema, NO_BRAND } from "@ValenceContracts/schemas/Brand";
 
 describe("BrandSettingsSchema", () => {
   it("reads a name, an accent and a description, any of them left as Valence’s own", () => {

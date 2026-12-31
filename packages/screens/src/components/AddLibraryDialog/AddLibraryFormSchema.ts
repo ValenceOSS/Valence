@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { LibraryKindSchema } from "@ValenceContracts/schemas/Library";
-import { CUSTOM_PRESET } from "./CUSTOM_PRESET";
+import { CUSTOM_PRESET } from "@ValenceScreens/components/AddLibraryDialog/CUSTOM_PRESET";
 import { t } from "@ValenceI18n/t";
 
 const AddLibraryFormSchema = z

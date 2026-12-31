@@ -1,6 +1,6 @@
 import { Toggle as BaseToggle } from "@base-ui/react/toggle";
 import { useToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/useToggleGroup";
-import type { ToggleProps } from "./Toggle.types";
+import type { ToggleProps } from "@ValenceLabs/core/components/Toggle/Toggle.types";
 import { buttonStyles } from "@ValenceLabs/core/components/Button/buttonStyles";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { segmentStyles } from "@ValenceLabs/core/components/ToggleGroup/segmentStyles";

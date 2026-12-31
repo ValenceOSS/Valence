@@ -3,7 +3,7 @@ import { useReducedMotionConfig } from "motion/react";
 import { Button } from "@ValenceUI/Button";
 import { cn } from "@ValenceUI/cn";
 import { useSectionInView } from "@ValenceUI/useSectionInView";
-import type { SectionIndexProps } from "./SectionIndex.types";
+import type { SectionIndexProps } from "@ValenceUI/SectionIndex.types";
 
 /**
  * The sections of a long page listed down its side, the one being read marked as the page scrolls,

@@ -18,7 +18,7 @@ import {
   watchProgress,
 } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createDatabaseCollectionService } from "./createDatabaseCollectionService";
+import { createDatabaseCollectionService } from "@ValenceServer/collections/createDatabaseCollectionService";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { TitleRules } from "@ValenceContracts/schemas/SmartRules";
 import type { LibraryService } from "@ValenceServer/library/LibraryService";

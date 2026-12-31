@@ -1,6 +1,6 @@
 import { cn } from "@ValenceUI/cn";
 import { Logo } from "@ValenceUI/Logo";
-import type { LockupProps } from "./Lockup.types";
+import type { LockupProps } from "@ValenceLanding/components/BrandPage/components/Lockup/Lockup.types";
 
 /**
  * The mark and the name set together by the brand's one rule: the mark stands on the baseline and

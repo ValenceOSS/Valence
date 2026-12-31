@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { reconnectOrGiveUp } from "./reconnectOrGiveUp";
+import { reconnectOrGiveUp } from "@ValenceClient/playback/reconnectOrGiveUp";
 
 describe("reconnectOrGiveUp", () => {
   it("asks again the first time the server comes back", () => {

@@ -7,7 +7,7 @@ import { fetchPluginSurface } from "@ValenceClient/plugins/fetchPluginSurface";
 import { actOnPluginSurface } from "@ValenceClient/plugins/actOnPluginSurface";
 import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
 import { openOnThePhone } from "@ValenceMobile/plugins/openOnThePhone";
-import { APluginPage } from "./APluginPage";
+import { APluginPage } from "@ValenceMobile/components/APluginPage/APluginPage";
 
 jest.mock("@ValenceClient/plugins/fetchPluginSurface", () => ({ fetchPluginSurface: jest.fn() }));
 jest.mock("@ValenceClient/plugins/actOnPluginSurface", () => ({ actOnPluginSurface: jest.fn() }));

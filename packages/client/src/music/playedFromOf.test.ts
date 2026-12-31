@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { playedFromOf } from "./playedFromOf";
+import { playedFromOf } from "@ValenceClient/music/playedFromOf";
 
 const SONG = {
   album: { id: "album-1", title: "Pure Heroine", hasArtwork: true, releaseGroupId: null },

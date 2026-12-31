@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { useSignInStanding } from "./useSignInStanding";
+import { useSignInStanding } from "@ValenceScreens/passkeys/useSignInStanding";
 
 const hasAPassword = vi.hoisted(() => vi.fn<() => Promise<boolean>>());
 const listPasskeys = vi.hoisted(() => vi.fn<() => Promise<{ id: string }[]>>());

@@ -3,7 +3,7 @@ import { StyleSheet, View } from "react-native";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { APinKeyProps } from "./APinKey.types";
+import type { APinKeyProps } from "@ValenceMobile/components/APinEntry/components/APinPad/components/APinKey/APinKey.types";
 
 const LIT_BY = 0.1;
 

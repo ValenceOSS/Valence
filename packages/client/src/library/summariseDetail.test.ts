@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { summariseDetail } from "./summariseDetail";
+import { summariseDetail } from "@ValenceClient/library/summariseDetail";
 import type { MediaDetail } from "@ValenceContracts/schemas/Library";
 
 const detail = (overrides: Partial<MediaDetail> = {}): MediaDetail => ({

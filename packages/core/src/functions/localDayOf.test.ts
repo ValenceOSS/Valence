@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { localDayOf } from "./localDayOf";
+import { localDayOf } from "@ValenceCore/functions/localDayOf";
 
 describe("localDayOf", () => {
   it("reads the day on the local clock, padded", () => {

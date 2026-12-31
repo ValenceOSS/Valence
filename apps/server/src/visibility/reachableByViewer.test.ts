@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { profileAgeCeiling, profileLibraryBlock, viewerProfile } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import { reachableByViewer } from "./reachableByViewer";
+import { reachableByViewer } from "@ValenceServer/visibility/reachableByViewer";
 import { aVisibilityPlayground } from "@ValenceServer/visibility/aVisibilityPlayground";
 
 const STARTING_POSTGRES_MS = 60_000;

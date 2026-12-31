@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { HowFar } from "./HowFar";
+import { HowFar } from "@ValenceMobile/components/HowFar/HowFar";
 
 describe("HowFar", () => {
   it("says how far, out of a hundred", async () => {

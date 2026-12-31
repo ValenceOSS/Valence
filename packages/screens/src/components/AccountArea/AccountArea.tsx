@@ -30,7 +30,10 @@ import { FirstPassword } from "@ValenceScreens/components/FirstPassword/FirstPas
 import { DeviceList } from "@ValenceScreens/components/DeviceList/DeviceList";
 import { SharePanel } from "@ValenceScreens/components/AccountArea/components/SharePanel/SharePanel";
 import { PluginSurfaceView } from "@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView";
-import type { AccountAreaProps, PluginAccountPage } from "./AccountArea.types";
+import type {
+  AccountAreaProps,
+  PluginAccountPage,
+} from "@ValenceScreens/components/AccountArea/AccountArea.types";
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
 import { t } from "@ValenceI18n/t";
 import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";

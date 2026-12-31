@@ -3,7 +3,7 @@ import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/Fo
 import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { BarListProps } from "./BarList.types";
+import type { BarListProps } from "@ValenceScreens/components/BarList/BarList.types";
 
 /**
  * A ranked list where each row has a slim bar under it, as long as its share of the biggest, and

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { EmojiPicker } from "frimousse";
 import { describe, expect, it } from "vitest";
 import { iconData } from "@ValenceLabs/core/components/IconPicker/components/PickerGrid/iconData";
-import { SkinToneButton } from "./SkinToneButton";
+import { SkinToneButton } from "@ValenceLabs/core/components/IconPicker/components/SkinToneButton/SkinToneButton";
 
 describe("SkinToneButton", () => {
   it("moves on to the next skin tone each press", async () => {

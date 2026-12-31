@@ -5,7 +5,7 @@ import sharp from "sharp";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ServerSettingsSchema } from "@ValenceServer/settings/ServerSettings";
 import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
-import { createFileSplashscreenStore } from "./createFileSplashscreenStore";
+import { createFileSplashscreenStore } from "@ValenceServer/splashscreen/createFileSplashscreenStore";
 import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
 
 const aPicture = async (width = 16, height = 9): Promise<Uint8Array> =>

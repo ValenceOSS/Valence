@@ -2,7 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { ProfilesPanel } from "./ProfilesPanel";
+import { ProfilesPanel } from "@ValenceScreens/components/AdminArea/components/ProfilesPanel/ProfilesPanel";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 import type * as Profiles from "@ValenceClient/requests/fetchProfiles";

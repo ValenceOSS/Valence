@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { blankRule } from "@ValenceClient/smart/blankRule";
-import { SmartRuleRow } from "./SmartRuleRow";
-import type { SmartRuleRowProps } from "./SmartRuleRow.types";
+import { SmartRuleRow } from "@ValenceScreens/components/SmartRulesEditor/components/SmartRuleRow/SmartRuleRow";
+import type { SmartRuleRowProps } from "@ValenceScreens/components/SmartRulesEditor/components/SmartRuleRow/SmartRuleRow.types";
 
 /**
  * A rule row with nothing to say, holding the rule given.

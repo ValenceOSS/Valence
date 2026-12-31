@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { MusicAlbumSchema, MusicArtistSchema } from "./Music";
-import { MusicMixSummarySchema } from "./MusicMix";
-import { PlaylistSummarySchema } from "./Playlist";
+import { MusicAlbumSchema, MusicArtistSchema } from "@ValenceContracts/schemas/Music";
+import { MusicMixSummarySchema } from "@ValenceContracts/schemas/MusicMix";
+import { PlaylistSummarySchema } from "@ValenceContracts/schemas/Playlist";
 
 const MusicRecentlyPlayedItemSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("album"), album: MusicAlbumSchema }),

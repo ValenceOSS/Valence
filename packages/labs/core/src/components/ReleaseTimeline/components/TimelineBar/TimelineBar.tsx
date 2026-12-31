@@ -1,6 +1,9 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { BAR_LOOKS, QUIET_BAR } from "./BAR_LOOKS";
+import {
+  BAR_LOOKS,
+  QUIET_BAR,
+} from "@ValenceLabs/core/components/ReleaseTimeline/components/TimelineBar/BAR_LOOKS";
 import type { TimelineBarProps } from "@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline.types";
 
 /**

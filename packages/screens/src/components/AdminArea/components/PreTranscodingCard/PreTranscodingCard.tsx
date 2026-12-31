@@ -37,16 +37,16 @@ import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/Pane
 import { LibraryPicker } from "@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker";
 import { StatStrip } from "@ValenceScreens/components/AdminArea/components/StatStrip/StatStrip";
 import { t } from "@ValenceI18n/t";
-import { describeHour } from "./describeHour";
-import { LadderTable } from "./components/LadderTable/LadderTable";
+import { describeHour } from "@ValenceScreens/components/AdminArea/components/PreTranscodingCard/describeHour";
+import { LadderTable } from "@ValenceScreens/components/AdminArea/components/PreTranscodingCard/components/LadderTable/LadderTable";
 import type {
   PreTranscodeTarget,
   PreTranscodeTargetProgress,
   PreTranscodingSettings,
 } from "@ValenceContracts/schemas/PreTranscoding";
-import type { DraftRung } from "./components/LadderTable/LadderTable.types";
+import type { DraftRung } from "@ValenceScreens/components/AdminArea/components/PreTranscodingCard/components/LadderTable/LadderTable.types";
 import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";
-import type { PreTranscodingCardProps } from "./PreTranscodingCard.types";
+import type { PreTranscodingCardProps } from "@ValenceScreens/components/AdminArea/components/PreTranscodingCard/PreTranscodingCard.types";
 import { randomId } from "@ValenceClient/platform/randomId";
 
 const HOUR_CHOICES = Array.from({ length: 24 }, (_, hour) => ({

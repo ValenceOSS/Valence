@@ -1,5 +1,5 @@
-import { MediaFactsSchema } from "./MediaFacts";
-import type { MediaFacts } from "./MediaFacts";
+import { MediaFactsSchema } from "@ValenceServer/reencode/MediaFacts";
+import type { MediaFacts } from "@ValenceServer/reencode/MediaFacts";
 import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
 
 type FactsFromProbeOptions = {

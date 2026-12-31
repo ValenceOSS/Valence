@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { Viewing } from "./Viewing";
-import { weightOfHistory } from "./weightOfHistory";
+import type { Viewing } from "@ValenceServer/taste/Viewing";
+import { weightOfHistory } from "@ValenceServer/taste/weightOfHistory";
 
 const A_FILM = { isSeries: false, stars: null, isFavourite: false };
 

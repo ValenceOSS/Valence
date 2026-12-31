@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { scrollKeysByVisit } from "./scrollKeysByVisit";
+import { scrollKeysByVisit } from "@ValenceScreens/routes/scrollKeysByVisit";
 
 /**
  * A history entry at an address, as much of one as the key reads.

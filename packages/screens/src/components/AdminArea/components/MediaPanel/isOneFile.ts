@@ -1,4 +1,4 @@
-import type { MediaTitle } from "./MediaTitle.types";
+import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
 
 /**
  * Whether a row stands for a single file: a film, an episode or one version of either, with no

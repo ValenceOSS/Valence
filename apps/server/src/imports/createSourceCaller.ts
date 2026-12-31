@@ -1,8 +1,8 @@
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import { toMessage } from "@ValenceI18n/toMessage";
-import { SourceFailure } from "./SourceFailure";
-import type { SourcePicture } from "./SourceReader";
+import { SourceFailure } from "@ValenceServer/imports/SourceFailure";
+import type { SourcePicture } from "@ValenceServer/imports/SourceReader";
 
 type SourceFetch = (
   url: string,

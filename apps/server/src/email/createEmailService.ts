@@ -2,23 +2,27 @@ import { createHash, randomUUID } from "node:crypto";
 import { BrandSettingsSchema, NO_BRAND } from "@ValenceContracts/schemas/Brand";
 import { toMessage } from "@ValenceI18n/toMessage";
 import { NO_EMAIL_DOMAIN } from "@ValenceContracts/constants/NO_EMAIL_DOMAIN";
-import { composeLinkEmail } from "./composeLinkEmail";
-import { composeTestEmail } from "./composeTestEmail";
-import { applyEmailChange } from "./applyEmailChange";
-import { describeEmailSetup } from "./describeEmailSetup";
-import { createSendLimiter } from "./createSendLimiter";
-import { describeSendFailure } from "./describeSendFailure";
-import { openSmtpTransport } from "./openSmtpTransport";
-import { readEmailConnection } from "./readEmailConnection";
-import { renderEmail } from "./renderEmail";
+import { composeLinkEmail } from "@ValenceServer/email/composeLinkEmail";
+import { composeTestEmail } from "@ValenceServer/email/composeTestEmail";
+import { applyEmailChange } from "@ValenceServer/email/applyEmailChange";
+import { describeEmailSetup } from "@ValenceServer/email/describeEmailSetup";
+import { createSendLimiter } from "@ValenceServer/email/createSendLimiter";
+import { describeSendFailure } from "@ValenceServer/email/describeSendFailure";
+import { openSmtpTransport } from "@ValenceServer/email/openSmtpTransport";
+import { readEmailConnection } from "@ValenceServer/email/readEmailConnection";
+import { renderEmail } from "@ValenceServer/email/renderEmail";
 import type { EmailKind } from "@ValenceContracts/schemas/EmailSend";
 import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
 import type { Logger } from "@ValenceServer/logging/Logger";
-import type { EmailConnection, EmailEnvironment, SmtpServer } from "./EmailConnection";
-import type { EmailContent } from "./EmailContent";
-import type { EmailSendStore } from "./EmailSendStore";
-import type { EmailOutcome, EmailService, LinkEmail } from "./EmailService";
-import type { MailTransport } from "./MailTransport";
+import type {
+  EmailConnection,
+  EmailEnvironment,
+  SmtpServer,
+} from "@ValenceServer/email/EmailConnection";
+import type { EmailContent } from "@ValenceServer/email/EmailContent";
+import type { EmailSendStore } from "@ValenceServer/email/EmailSendStore";
+import type { EmailOutcome, EmailService, LinkEmail } from "@ValenceServer/email/EmailService";
+import type { MailTransport } from "@ValenceServer/email/MailTransport";
 
 const SENDS_PER_SECOND = 10;
 

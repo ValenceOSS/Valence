@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { decodeJwt } from "jose";
-import { signLinkToken } from "./signLinkToken";
-import { makeServerKey } from "./makeServerKey";
+import { signLinkToken } from "@ValenceServer/linking/signLinkToken";
+import { makeServerKey } from "@ValenceServer/linking/makeServerKey";
 
 describe("signLinkToken", () => {
   it("says who it is from and for, and is good for a minute", async () => {

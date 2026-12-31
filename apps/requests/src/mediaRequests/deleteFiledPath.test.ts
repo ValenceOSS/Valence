@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { deleteFiledPath } from "./deleteFiledPath";
+import { deleteFiledPath } from "@ValenceRequests/mediaRequests/deleteFiledPath";
 
 const aShelf = () => mkdtemp(join(tmpdir(), "valence-delete-filed-"));
 

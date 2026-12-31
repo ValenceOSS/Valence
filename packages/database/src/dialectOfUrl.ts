@@ -1,5 +1,5 @@
 import { t } from "@ValenceI18n/t";
-import type { Dialect } from "./Dialect";
+import type { Dialect } from "@ValenceDatabase/Dialect";
 
 const DIALECTS: Readonly<Record<string, Dialect>> = {
   "postgres:": "postgres",

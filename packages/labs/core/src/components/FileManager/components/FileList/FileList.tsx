@@ -7,7 +7,7 @@ import { TruncatedText } from "@ValenceLabs/core/components/TruncatedText/Trunca
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import { FileGlyph } from "@ValenceLabs/core/components/FileManager/components/FileGlyph/FileGlyph";
 import type { FileEntry } from "@ValenceLabs/core/components/FileManager/FileManager.types";
-import type { FileListProps } from "./FileList.types";
+import type { FileListProps } from "@ValenceLabs/core/components/FileManager/components/FileList/FileList.types";
 
 /** A folder as a table, a row an entry, under headings that sort by name, size or when it changed, with each entry's menu at the end of its row. */
 const FileList = ({

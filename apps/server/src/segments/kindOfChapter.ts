@@ -1,5 +1,5 @@
 import type { SegmentKind } from "@ValenceContracts/schemas/MediaSegment";
-import { CREDITS_BOUNDS, INTRO_BOUNDS } from "./SegmentProvider";
+import { CREDITS_BOUNDS, INTRO_BOUNDS } from "@ValenceServer/segments/SegmentProvider";
 
 const SEPARATORS = /\s*[:|/–—]\s*|\s+-\s+/u;
 

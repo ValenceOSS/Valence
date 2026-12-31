@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RefuseFormSchema } from "./RefuseFormSchema";
+import { RefuseFormSchema } from "@ValenceScreens/components/AdminArea/components/RefuseRequestDialog/RefuseFormSchema";
 
 describe("RefuseFormSchema", () => {
   it("takes a reason, trimmed, or none at all", () => {

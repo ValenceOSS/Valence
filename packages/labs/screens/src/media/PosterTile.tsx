@@ -2,7 +2,7 @@ import { t } from "@ValenceI18n/t";
 import { Link } from "@ValenceLabs/core/components/Link/Link";
 import type { Film } from "@ValenceLabs/screens/media/Film.types";
 import { opener } from "@ValenceLabs/screens/media/opener";
-import "./media.css";
+import "@ValenceLabs/screens/media/media.css";
 
 type PosterTileProps = {
   film: Film;

@@ -5,7 +5,7 @@ import { aCatalogueEntry } from "@ValenceClient/testing/aCatalogueEntry";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { TitlePage } from "./TitlePage";
+import { TitlePage } from "@ValenceScreens/components/AdminArea/components/TitlePage/TitlePage";
 import type { CatalogueEntry } from "@ValenceContracts/schemas/AdminCatalogue";
 import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 import type * as Requests from "@ValenceClient/requests/fetchMediaRequests";

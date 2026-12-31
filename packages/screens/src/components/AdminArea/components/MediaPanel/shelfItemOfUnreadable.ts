@@ -2,9 +2,9 @@ import type { UnreadableFile } from "@ValenceContracts/schemas/LibraryHealth";
 import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
 import { pathInLibrary } from "@ValenceScreens/components/AdminArea/pathInLibrary";
-import { folderOfUnreadable } from "./folderOfUnreadable";
-import { nameOfUnreadable } from "./nameOfUnreadable";
-import type { ShelfItem } from "./ShelfItem.types";
+import { folderOfUnreadable } from "@ValenceScreens/components/AdminArea/components/MediaPanel/folderOfUnreadable";
+import { nameOfUnreadable } from "@ValenceScreens/components/AdminArea/components/MediaPanel/nameOfUnreadable";
+import type { ShelfItem } from "@ValenceScreens/components/AdminArea/components/MediaPanel/ShelfItem.types";
 
 /**
  * A file a scan could not add to a shelf of books or albums, or a folder it could not open, as a row

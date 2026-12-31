@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeRemoval } from "./describeRemoval";
+import { describeRemoval } from "@ValenceClient/plugins/describeRemoval";
 
 const NOTHING = {
   bytesKept: 0,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import type { HeldDevice } from "@ValenceServer/devices/groupIntoDevices";
-import { shownDevice } from "./shownDevice";
+import { shownDevice } from "@ValenceServer/devices/shownDevice";
 
 const A_DEVICE: HeldDevice = {
   key: "phone-device",

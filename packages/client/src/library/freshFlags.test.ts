@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { freshFlags } from "./freshFlags";
+import { freshFlags } from "@ValenceClient/library/freshFlags";
 
 const NOW = Date.parse("2026-09-28T12:00:00.000Z");
 

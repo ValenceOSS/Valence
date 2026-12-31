@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isItemInScope } from "./isItemInScope";
+import { isItemInScope } from "@ValenceRequests/mediaRequests/isItemInScope";
 
 const item = { season: 1, episode: 13, cour: 2, absolute: 13 };
 

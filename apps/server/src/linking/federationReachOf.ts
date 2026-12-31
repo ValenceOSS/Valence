@@ -1,5 +1,9 @@
-import { FEDERATION_PATH } from "./FEDERATION_PATH";
-import type { FederationReach, PeerClaimKind, PeerSubject } from "./FederationReach";
+import { FEDERATION_PATH } from "@ValenceServer/linking/FEDERATION_PATH";
+import type {
+  FederationReach,
+  PeerClaimKind,
+  PeerSubject,
+} from "@ValenceServer/linking/FederationReach";
 import type { FederationAction } from "@ValenceContracts/schemas/LinkSharing";
 
 const ID = "[0-9a-fA-F-]{36}";

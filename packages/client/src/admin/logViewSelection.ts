@@ -1,4 +1,4 @@
-import type { LogView } from "./logView.types";
+import type { LogView } from "@ValenceClient/admin/logView.types";
 
 const quoted = (value: string): string => (/\s/.test(value) ? `"${value}"` : value);
 

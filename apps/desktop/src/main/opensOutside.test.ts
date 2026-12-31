@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { opensOutside } from "./opensOutside";
+import { opensOutside } from "@ValenceDesktop/main/opensOutside";
 
 describe("opensOutside", () => {
   it("hands web pages and calendar subscriptions to the system", () => {

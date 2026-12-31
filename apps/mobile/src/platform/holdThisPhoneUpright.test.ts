@@ -1,6 +1,6 @@
 import { lockAsync, OrientationLock } from "expo-screen-orientation";
-import { holdThisPhoneUpright } from "./holdThisPhoneUpright";
-import { turnThisPhoneSideways } from "./turnThisPhoneSideways";
+import { holdThisPhoneUpright } from "@ValenceMobile/platform/holdThisPhoneUpright";
+import { turnThisPhoneSideways } from "@ValenceMobile/platform/turnThisPhoneSideways";
 import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
 
 beforeEach(() => {

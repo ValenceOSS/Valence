@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { cn } from "@ValenceUI/cn";
-import { drawGrain } from "./drawGrain";
-import type { FilmGrainProps } from "./FilmGrain.types";
+import { drawGrain } from "@ValenceUI/drawGrain";
+import type { FilmGrainProps } from "@ValenceUI/FilmGrain.types";
 
 /**
  * Film grain laid over whatever sits beneath it: one tile of noise, drawn once and repeated, mixed

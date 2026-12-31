@@ -8,7 +8,7 @@ import { dropFromCollection } from "@ValenceClient/collections/fetchCollections"
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { AddToCollectionDialog } from "@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog";
-import type { TitleCollectionsProps } from "./TitleCollections.types";
+import type { TitleCollectionsProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleCollections/TitleCollections.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -4,7 +4,7 @@ import { tracksOf } from "@ValenceClient/books/tracksOf";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { aFakeAudiobookPlayer } from "@ValenceMobile/testing/aFakeAudiobookPlayer";
 import { t } from "@ValenceI18n/t";
-import { TheChoices } from "./TheChoices";
+import { TheChoices } from "@ValenceMobile/components/TheListeningPlayer/components/TheChoices/TheChoices";
 
 let mockFake = aFakeAudiobookPlayer();
 

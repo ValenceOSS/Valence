@@ -1,8 +1,8 @@
-import { appearancesOf } from "./appearancesOf";
-import { facesWorthLookingFor } from "./facesWorthLookingFor";
+import { appearancesOf } from "@ValenceServer/onScreen/appearancesOf";
+import { facesWorthLookingFor } from "@ValenceServer/onScreen/facesWorthLookingFor";
 import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
-import type { HeldAppearances } from "./HeldOnScreen";
-import type { TitleToLookThrough } from "./createOnScreenStore";
+import type { HeldAppearances } from "@ValenceServer/onScreen/HeldOnScreen";
+import type { TitleToLookThrough } from "@ValenceServer/onScreen/createOnScreenStore";
 
 const EVERY_SECONDS = 4;
 

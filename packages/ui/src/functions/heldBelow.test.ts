@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { heldBelow } from "./heldBelow";
+import { heldBelow } from "@ValenceUI/heldBelow";
 
 /**
  * An element laid out between two heights, with no edge of its own, as jsdom never lays anything

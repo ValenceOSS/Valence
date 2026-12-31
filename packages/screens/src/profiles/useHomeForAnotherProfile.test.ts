@@ -1,7 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { HOME } from "@ValenceClient/navigation/readLocation";
-import { useHomeForAnotherProfile } from "./useHomeForAnotherProfile";
+import { useHomeForAnotherProfile } from "@ValenceScreens/profiles/useHomeForAnotherProfile";
 
 const AS_DAN: { watcher: string | null } = { watcher: "dan" };
 

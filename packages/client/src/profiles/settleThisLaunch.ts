@@ -1,8 +1,8 @@
-import { CHOSEN_THIS_LAUNCH } from "./CHOSEN_THIS_LAUNCH";
-import { forgetChosenThisLaunch } from "./forgetChosenThisLaunch";
-import { launchStore } from "./launchStore";
-import { TABS_SAY } from "./TABS_SAY";
-import type { TabsChannel } from "./TabsChannel";
+import { CHOSEN_THIS_LAUNCH } from "@ValenceClient/profiles/CHOSEN_THIS_LAUNCH";
+import { forgetChosenThisLaunch } from "@ValenceClient/profiles/forgetChosenThisLaunch";
+import { launchStore } from "@ValenceClient/profiles/launchStore";
+import { TABS_SAY } from "@ValenceClient/profiles/TABS_SAY";
+import type { TabsChannel } from "@ValenceClient/profiles/TabsChannel";
 
 const WAITS_FOR_AN_ANSWER_MS = 300;
 

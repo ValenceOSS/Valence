@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ScrollFade } from "./ScrollFade";
+import { ScrollFade } from "@ValenceUI/ScrollFade";
 
 describe("ScrollFade", () => {
   afterEach(() => {

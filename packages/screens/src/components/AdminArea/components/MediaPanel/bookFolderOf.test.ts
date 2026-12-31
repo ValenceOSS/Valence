@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookFolderOf } from "./bookFolderOf";
+import { bookFolderOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/bookFolderOf";
 
 describe("bookFolderOf", () => {
   it("opens the folder a loose book file sits in", () => {

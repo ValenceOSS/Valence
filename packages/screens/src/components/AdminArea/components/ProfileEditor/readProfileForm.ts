@@ -7,7 +7,7 @@ import type {
   ReleaseWait,
   VideoQualityId,
 } from "@ValenceContracts/schemas/QualityProfile";
-import type { FormatDraft } from "./components/CustomFormats/CustomFormats.types";
+import type { FormatDraft } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/components/CustomFormats/CustomFormats.types";
 import { t } from "@ValenceI18n/t";
 import type { AnimeAudioPolicy } from "@ValenceContracts/schemas/AnimeAudioPolicy";
 

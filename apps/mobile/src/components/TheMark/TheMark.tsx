@@ -4,7 +4,7 @@ import { ALayersMark } from "@ValenceMobile/components/ALayersMark/ALayersMark";
 import { useTheBrand } from "@ValenceMobile/hooks/useTheBrand";
 import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheMarkProps } from "./TheMark.types";
+import type { TheMarkProps } from "@ValenceMobile/components/TheMark/TheMark.types";
 import { t } from "@ValenceI18n/t";
 
 const WIDER_BY = 140 / 132;

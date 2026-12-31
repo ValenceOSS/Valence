@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { ShaderMountProps } from "@paper-design/shaders-react";
-import { FoldGradient } from "./FoldGradient";
+import { FoldGradient } from "@ValenceUI/FoldGradient";
 
 const graphics = vi.hoisted(() => ({ canDraw: true }));
 

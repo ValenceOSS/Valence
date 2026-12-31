@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { BulkField } from "./BulkField";
+import { BulkField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/components/BulkField/BulkField";
 
 describe("BulkField", () => {
   it("adds words to a list, or takes them away, as chosen", async () => {

@@ -6,7 +6,7 @@ import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { useProfileChange } from "./useProfileChange";
+import { useProfileChange } from "@ValenceClient/profiles/useProfileChange";
 
 const PROFILE = aViewerProfile({ id: "pat", name: "Pat", skipsIntros: false });
 

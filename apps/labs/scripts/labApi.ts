@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { FAMILIES } from "./FAMILIES";
-import type { Attr, Base, Part, Prop } from "./apiData.types";
+import { FAMILIES } from "@ValenceLabsScripts/FAMILIES";
+import type { Attr, Base, Part, Prop } from "@ValenceLabsScripts/apiData.types";
 
 const LABS = join(process.cwd(), "../../packages/labs");
 const BASE = join(process.cwd(), "node_modules/@base-ui/react");

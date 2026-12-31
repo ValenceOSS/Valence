@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { createLinkTokenReader } from "./createLinkTokenReader";
-import { makeServerKey } from "./makeServerKey";
-import { signLinkToken } from "./signLinkToken";
+import { createLinkTokenReader } from "@ValenceServer/linking/createLinkTokenReader";
+import { makeServerKey } from "@ValenceServer/linking/makeServerKey";
+import { signLinkToken } from "@ValenceServer/linking/signLinkToken";
 import { PublicServerKeySchema } from "@ValenceContracts/schemas/LinkedServer";
 
 const ANIME = makeServerKey();

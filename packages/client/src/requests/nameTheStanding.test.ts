@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameTheStanding } from "./nameTheStanding";
+import { nameTheStanding } from "@ValenceClient/requests/nameTheStanding";
 import type { CatalogueStanding } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const standing = (change: Partial<CatalogueStanding>): CatalogueStanding => ({

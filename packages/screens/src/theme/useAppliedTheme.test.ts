@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { chooseTheme } from "@ValenceClient/shell/theme";
-import { useAppliedTheme } from "./useAppliedTheme";
+import { useAppliedTheme } from "@ValenceScreens/theme/useAppliedTheme";
 
 const { revealMock } = vi.hoisted(() => ({
   revealMock: vi.fn((apply: () => void) => {

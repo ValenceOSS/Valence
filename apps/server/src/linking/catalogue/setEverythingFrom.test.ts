@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getTableColumns, SQL } from "drizzle-orm";
 import { series } from "#dialect/Schema";
-import { setEverythingFrom } from "./setEverythingFrom";
+import { setEverythingFrom } from "@ValenceServer/linking/catalogue/setEverythingFrom";
 
 describe("setEverythingFrom", () => {
   it("changes every column but the key, and any the database works out, to what was just written", () => {

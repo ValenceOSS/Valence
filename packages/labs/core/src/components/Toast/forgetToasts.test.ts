@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { forgetToasts } from "./forgetToasts";
-import { live } from "./live";
+import { forgetToasts } from "@ValenceLabs/core/components/Toast/forgetToasts";
+import { live } from "@ValenceLabs/core/components/Toast/live";
 
 afterEach(() => {
   live.clear();

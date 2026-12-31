@@ -12,7 +12,7 @@ import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
 import { askWhichPlaylist } from "@ValenceMobile/music/askWhichPlaylist";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { FONTS } from "@ValenceNative/theme/FONTS";
-import type { TheOnScreenProps } from "./TheOnScreen.types";
+import type { TheOnScreenProps } from "@ValenceMobile/components/Watching/components/TheOnScreen/TheOnScreen.types";
 import { t } from "@ValenceI18n/t";
 
 const PORTRAIT_WIDE = 92;

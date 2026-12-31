@@ -4,7 +4,7 @@ import { useEventListener } from "expo";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
 import type { VideoSource } from "expo-video";
-import type { AMovingFaceProps } from "./AMovingFace.types";
+import type { AMovingFaceProps } from "@ValenceMobile/components/AMovingFace/AMovingFace.types";
 
 const styles = StyleSheet.create({
   fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shareStatusTone } from "./shareStatusTone";
+import { shareStatusTone } from "@ValenceScreens/components/AdminArea/components/SharesPanel/shareStatusTone";
 import type { AdminShare } from "@ValenceContracts/schemas/Share";
 
 const NOW = Date.parse("2026-12-06T12:00:00.000Z");

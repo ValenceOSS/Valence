@@ -1,6 +1,6 @@
 import { cn } from "@ValenceUI/cn";
 import { webpSourcesOf } from "@ValenceLanding/webpSourcesOf";
-import type { DesktopShotProps } from "./DesktopShot.types";
+import type { DesktopShotProps } from "@ValenceLanding/components/HomePage/components/DesktopShot/DesktopShot.types";
 
 const SRC = "/desktop/home.png";
 

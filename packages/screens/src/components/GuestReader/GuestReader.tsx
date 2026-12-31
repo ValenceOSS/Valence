@@ -6,7 +6,7 @@ import { bookQueries } from "@ValenceClient/query/bookQueries";
 import { PageReader } from "@ValenceScreens/components/PageReader/PageReader";
 import { TextReader } from "@ValenceScreens/components/TextReader/TextReader";
 import { readGuestPlace, writeGuestPlace } from "@ValenceScreens/reading/guestPlace";
-import type { GuestReaderProps } from "./GuestReader.types";
+import type { GuestReaderProps } from "@ValenceScreens/components/GuestReader/GuestReader.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
-import { isLosslessAudio } from "./isLosslessAudio";
+import { isLosslessAudio } from "@ValenceCore/functions/isLosslessAudio";
 
 const track = (codec: string): AudioStream => ({
   index: 1,

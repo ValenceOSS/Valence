@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { needsPreTranscode } from "./needsPreTranscode";
-import type { PreTranscodeTarget } from "./needsPreTranscode";
+import { needsPreTranscode } from "@ValenceCore/functions/needsPreTranscode";
+import type { PreTranscodeTarget } from "@ValenceCore/functions/needsPreTranscode";
 
 const target: PreTranscodeTarget = { quality: "1080p", videoCodec: "h264", maxBitrateKbps: null };
 

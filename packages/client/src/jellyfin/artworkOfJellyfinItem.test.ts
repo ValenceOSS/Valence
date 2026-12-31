@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { artworkOfJellyfinItem } from "./artworkOfJellyfinItem";
-import { aJellyfinEpisode } from "./testing/aJellyfinEpisode";
-import { aJellyfinFilm } from "./testing/aJellyfinFilm";
+import { artworkOfJellyfinItem } from "@ValenceClient/jellyfin/artworkOfJellyfinItem";
+import { aJellyfinEpisode } from "@ValenceClient/jellyfin/testing/aJellyfinEpisode";
+import { aJellyfinFilm } from "@ValenceClient/jellyfin/testing/aJellyfinFilm";
 
 describe("artworkOfJellyfinItem", () => {
   it("gives a film its own poster, backdrop and logo", () => {

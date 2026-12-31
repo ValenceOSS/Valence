@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { MissingSongRow } from "./MissingSongRow";
+import { MissingSongRow } from "@ValenceScreens/components/TrackList/components/MissingSongRow/MissingSongRow";
 
 const draw = (changes: Partial<Parameters<typeof MissingSongRow>[0]> = {}) =>
   render(

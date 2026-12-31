@@ -10,9 +10,9 @@ import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { changeMusicSources } from "@ValenceClient/requests/fetchMusicSources";
 import type { MusicSourceOrder } from "@ValenceContracts/schemas/MusicSources";
 import { useSavesInTurn } from "@ValenceScreens/admin/useSavesInTurn";
-import { MUSIC_SOURCE_NAMES } from "./MUSIC_SOURCE_NAMES";
-import { inSourceOrder } from "./inSourceOrder";
-import type { MusicSourceRow } from "./MusicSourcesList.types";
+import { MUSIC_SOURCE_NAMES } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/MusicSourcesList/MUSIC_SOURCE_NAMES";
+import { inSourceOrder } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/MusicSourcesList/inSourceOrder";
+import type { MusicSourceRow } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/MusicSourcesList/MusicSourcesList.types";
 import { t } from "@ValenceI18n/t";
 
 /**

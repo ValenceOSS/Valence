@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DRAWINGS } from "./DRAWINGS";
-import { useDrawing } from "./useDrawing";
+import { DRAWINGS } from "@ValenceClient/profiles/DRAWINGS";
+import { useDrawing } from "@ValenceClient/profiles/useDrawing";
 
 const SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1"/></svg>';

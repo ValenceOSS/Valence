@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { anActiveSession } from "@ValenceScreens/testing/anActiveSession";
 import { aSessionPlayback } from "@ValenceScreens/testing/aSessionPlayback";
-import { SessionCard } from "./SessionCard";
+import { SessionCard } from "@ValenceScreens/components/AdminArea/components/SessionCard/SessionCard";
 import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
 
 const LISTENING: ActiveSession["listening"] = {

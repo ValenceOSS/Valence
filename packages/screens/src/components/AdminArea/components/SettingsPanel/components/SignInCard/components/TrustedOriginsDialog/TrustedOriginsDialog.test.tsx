@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { TrustedOriginsDialog } from "./TrustedOriginsDialog";
+import { TrustedOriginsDialog } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/SignInCard/components/TrustedOriginsDialog/TrustedOriginsDialog";
 
 const saved = vi.hoisted(() => ({
   saveTrustedOrigins: vi.fn(() => Promise.resolve(true)),
@@ -33,9 +33,12 @@ describe("TrustedOriginsDialog", () => {
 
     render(<TrustedOriginsDialog {...props} onSaved={onSaved} onClose={onClose} />);
 
-    await userEvent.type(screen.getByLabelText("Add another address"), `${PUBLIC}{Enter}`, {
-      delay: null,
-    });
+    await userEvent.click(screen.getByRole("button", { name: "Add another address" }));
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Add another address" }),
+      `${PUBLIC}{Enter}`,
+      { delay: null },
+    );
     await userEvent.click(screen.getByRole("button", { name: "Save" }));
 
     expect(saved.saveTrustedOrigins).toHaveBeenCalledWith([HERE, PUBLIC]);
@@ -66,8 +69,9 @@ describe("TrustedOriginsDialog", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "Save" }));
 
-    expect(screen.getByRole("button", { name: `Remove ${HERE}` })).toBeDisabled();
-    expect(screen.getByLabelText("Add another address")).toBeDisabled();
+    expect(
+      screen.getByRole("group", { name: "Trusted origins" }).closest("[inert]"),
+    ).not.toBeNull();
   });
 
   it("warns before the address this browser is on stops being trusted", async () => {
@@ -79,7 +83,9 @@ describe("TrustedOriginsDialog", () => {
 
     await userEvent.click(screen.getByRole("button", { name: `Remove ${HERE}` }));
 
-    expect(screen.getByText("Signing in from this browser will be refused")).toBeInTheDocument();
+    expect(
+      await screen.findByText("Signing in from this browser will be refused"),
+    ).toBeInTheDocument();
   });
 
   it("does not warn where the environment still trusts this browser", async () => {
@@ -103,7 +109,9 @@ describe("TrustedOriginsDialog", () => {
 
     await userEvent.click(screen.getByRole("button", { name: `Remove ${HERE}` }));
 
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    });
   });
 
   it("starts again from what is saved each time it opens", async () => {

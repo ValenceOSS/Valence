@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { cleanupImageCache } from "./cleanupImageCache";
-import type { CacheFileSystem } from "./cleanupImageCache";
+import { cleanupImageCache } from "@ValenceServer/maintenance/cleanupImageCache";
+import type { CacheFileSystem } from "@ValenceServer/maintenance/cleanupImageCache";
 
 const nameFor = (url: string): string => `hash-${url}`;
 

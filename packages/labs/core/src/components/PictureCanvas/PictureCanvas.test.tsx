@@ -1,7 +1,7 @@
 import { createRef } from "react";
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
-import { PictureCanvas } from "./PictureCanvas";
+import { PictureCanvas } from "@ValenceLabs/core/components/PictureCanvas/PictureCanvas";
 
 describe("PictureCanvas", () => {
   it("stays out of sight while nothing is being drawn on it", () => {

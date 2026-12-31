@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { StatStripProps } from "./StatStrip.types";
+import type { StatStripProps } from "@ValenceUI/StatStrip.types";
 
 /**
  * A row of figures read at a glance: what each is, its number in large type and a line qualifying

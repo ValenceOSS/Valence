@@ -1,6 +1,6 @@
 import { MySqlDialect } from "drizzle-orm/mysql-core";
 import { describe, expect, it } from "vitest";
-import { jsonDefault } from "./jsonDefault";
+import { jsonDefault } from "@ValenceDatabase/mysql/columns/jsonDefault";
 
 describe("jsonDefault", () => {
   it("writes the default as a bracketed expression, which both engines take for a JSON column", () => {

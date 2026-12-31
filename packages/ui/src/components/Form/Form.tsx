@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { FormProps } from "./Form.types";
+import type { FormProps } from "@ValenceUI/Form.types";
 
 /**
  * Something a person fills in and sends, as one thing: pressing Enter in any of its fields sends it,

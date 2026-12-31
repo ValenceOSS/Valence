@@ -2,7 +2,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aStartedSession } from "@ValenceClient/testing/aStartedSession";
-import { forgetTheReadiedEpisode, theReadiedEpisode } from "./theReadiedEpisode";
+import {
+  forgetTheReadiedEpisode,
+  theReadiedEpisode,
+} from "@ValenceClient/playback/theReadiedEpisode";
 
 const NEXT = {
   mediaId: "episode-2",

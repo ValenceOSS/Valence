@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isShortLookup } from "./isShortLookup";
+import { isShortLookup } from "@ValenceServer/music/isShortLookup";
 
 describe("isShortLookup", () => {
   it("accepts ordinary names and absent ones", () => {

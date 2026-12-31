@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { measurePictureFraming } from "./measurePictureFraming";
+import { measurePictureFraming } from "@ValenceServer/requests/trailers/measurePictureFraming";
 
 const MASTER = `#EXTM3U
 #EXT-X-STREAM-INF:BANDWIDTH=198356,CODECS="avc1.4D4015,mp4a.40.5",RESOLUTION=426x240,AUDIO="233"

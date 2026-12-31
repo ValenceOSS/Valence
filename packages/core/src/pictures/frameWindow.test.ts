@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { frameWindow } from "./frameWindow";
+import { frameWindow } from "@ValenceCore/pictures/frameWindow";
 
 describe("frameWindow", () => {
   it("shows the middle of a picture left alone, as large as the shape allows", () => {

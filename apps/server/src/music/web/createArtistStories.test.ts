@@ -2,12 +2,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RequestCatalogueSchema } from "@ValenceContracts/schemas/MediaRequest";
 import { describeArtistForRequest } from "@ValenceServer/requests/musicBrainz/describeArtistForRequest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { createArtistStories } from "./createArtistStories";
-import { findArtistBio } from "./findArtistBio";
-import { findArtistOnMusicBrainz } from "./findArtistOnMusicBrainz";
+import { createArtistStories } from "@ValenceServer/music/web/createArtistStories";
+import { findArtistBio } from "@ValenceServer/music/web/findArtistBio";
+import { findArtistOnMusicBrainz } from "@ValenceServer/music/web/findArtistOnMusicBrainz";
 
-vi.mock("./findArtistOnMusicBrainz", () => ({ findArtistOnMusicBrainz: vi.fn() }));
-vi.mock("./findArtistBio", () => ({ findArtistBio: vi.fn() }));
+vi.mock("@ValenceServer/music/web/findArtistOnMusicBrainz", () => ({
+  findArtistOnMusicBrainz: vi.fn(),
+}));
+vi.mock("@ValenceServer/music/web/findArtistBio", () => ({ findArtistBio: vi.fn() }));
 vi.mock("@ValenceServer/requests/musicBrainz/describeArtistForRequest", () => ({
   describeArtistForRequest: vi.fn(),
 }));

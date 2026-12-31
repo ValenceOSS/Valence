@@ -1,8 +1,11 @@
 import { requireNativeView } from "expo";
 import { Platform } from "react-native";
 import { z } from "zod";
-import { TypedSearch } from "./components/TypedSearch/TypedSearch";
-import type { NativeSearchProps, SystemSearchProps } from "./SystemSearch.types";
+import { TypedSearch } from "@ValenceTv/components/SystemSearch/components/TypedSearch/TypedSearch";
+import type {
+  NativeSearchProps,
+  SystemSearchProps,
+} from "@ValenceTv/components/SystemSearch/SystemSearch.types";
 
 const NativeSearch = requireNativeView<NativeSearchProps>("ValenceSearch");
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scoreAudiobookMatch } from "./scoreAudiobookMatch";
+import { scoreAudiobookMatch } from "@ValenceServer/books/matching/scoreAudiobookMatch";
 import type { AudiobookMatch } from "@ValenceContracts/schemas/AudiobookMatch";
 
 const MATCH: AudiobookMatch = {

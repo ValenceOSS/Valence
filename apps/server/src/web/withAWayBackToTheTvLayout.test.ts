@@ -1,6 +1,6 @@
 import { runInNewContext } from "node:vm";
 import { describe, expect, it, vi } from "vitest";
-import { withAWayBackToTheTvLayout } from "./withAWayBackToTheTvLayout";
+import { withAWayBackToTheTvLayout } from "@ValenceServer/web/withAWayBackToTheTvLayout";
 
 const PAGE =
   '<html><body><div id="root"></div><script type="module" src="/a.js"></script></body></html>';

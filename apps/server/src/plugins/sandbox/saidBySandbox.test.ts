@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { saidBySandbox } from "./saidBySandbox";
+import { saidBySandbox } from "@ValenceServer/plugins/sandbox/saidBySandbox";
 
 describe("saidBySandbox", () => {
   it("passes on what a plugin threw as it threw it", () => {

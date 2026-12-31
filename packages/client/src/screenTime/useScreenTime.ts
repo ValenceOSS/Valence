@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { screenTimeQueries } from "@ValenceClient/query/screenTimeQueries";
 import type { ScreenTimeStanding } from "@ValenceContracts/schemas/ScreenTime";
-import { isLockedOut } from "./isLockedOut";
+import { isLockedOut } from "@ValenceClient/screenTime/isLockedOut";
 
 const RUNS_LOW_AT_SECONDS = 300;
 

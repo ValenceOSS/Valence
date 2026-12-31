@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { EditorsPlaylistView } from "./EditorsPlaylistView";
+import { EditorsPlaylistView } from "@ValenceScreens/components/MusicPage/components/EditorsPlaylistView/EditorsPlaylistView";
 
 const PLAYLIST = {
   id: "apple:pl.1",

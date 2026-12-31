@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { musicQualityOf } from "./musicQualityOf";
+import { musicQualityOf } from "@ValenceRequests/arrImport/musicQualityOf";
 
 describe("musicQualityOf", () => {
   it("reads Lidarr’s quality names as Valence’s", () => {

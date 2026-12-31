@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { useRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { useWheelInto } from "./useWheelInto";
+import { useWheelInto } from "@ValenceScreens/navigation/useWheelInto";
 
 const Page = () => {
   const holder = useRef<HTMLDivElement>(null);

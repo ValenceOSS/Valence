@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { nameKey } from "@ValenceServer/music/nameKey";
-import type { MusicWeb } from "./createMusicWeb";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const ArtistsSchema = z.object({
   data: z

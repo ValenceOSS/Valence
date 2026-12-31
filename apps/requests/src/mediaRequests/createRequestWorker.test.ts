@@ -15,11 +15,11 @@ import { anIndexer } from "@ValenceRequests/testing/anIndexer";
 import { aRelease } from "@ValenceRequests/testing/aRelease";
 import { aRequestItem } from "@ValenceRequests/testing/aRequestItem";
 import { aSentDownload } from "@ValenceRequests/testing/aSentDownload";
-import { createMemoryRequestLogStore } from "./createMemoryRequestLogStore";
+import { createMemoryRequestLogStore } from "@ValenceRequests/mediaRequests/createMemoryRequestLogStore";
 import { NotAllowedThere } from "@ValenceRequests/mediaRequests/NotAllowedThere";
-import { createRequestWorker } from "./createRequestWorker";
+import { createRequestWorker } from "@ValenceRequests/mediaRequests/createRequestWorker";
 import { createFilingBoard } from "@ValenceRequests/downloads/createFilingBoard";
-import { placing } from "./placing";
+import { placing } from "@ValenceRequests/mediaRequests/placing";
 import { GIVE_UP_DEFAULTS } from "@ValenceContracts/schemas/GiveUpRules";
 import type { ClientGiveUpRules, GiveUpRules } from "@ValenceContracts/schemas/GiveUpRules";
 import type { ProblemCode } from "@ValenceContracts/schemas/ProblemCode";
@@ -40,9 +40,9 @@ import type { SentDownloadRecord } from "@ValenceRequests/downloads/SentDownload
 import type { BlockedReleaseRecord } from "@ValenceRequests/mediaRequests/BlockedReleaseRecord";
 import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
-import type { fileAlbum } from "./fileAlbum";
-import type { fileBook } from "./fileBook";
-import type { fileDownload } from "./fileDownload";
+import type { fileAlbum } from "@ValenceRequests/mediaRequests/fileAlbum";
+import type { fileBook } from "@ValenceRequests/mediaRequests/fileBook";
+import type { fileDownload } from "@ValenceRequests/mediaRequests/fileDownload";
 import type { TorrentLayout } from "@ValenceRequests/downloads/TorrentLayout";
 
 const AT = new Date("2026-09-19T00:00:00.000Z");

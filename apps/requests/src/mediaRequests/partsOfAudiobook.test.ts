@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { partsOfAudiobook } from "./partsOfAudiobook";
+import { partsOfAudiobook } from "@ValenceRequests/mediaRequests/partsOfAudiobook";
 
 describe("partsOfAudiobook", () => {
   it("counts the parts and finds none missing where every number is there", () => {

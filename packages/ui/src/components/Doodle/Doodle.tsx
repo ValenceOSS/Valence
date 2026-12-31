@@ -8,7 +8,7 @@ import sparks from "@ValenceDoodles/sparks.svg";
 import underline from "@ValenceDoodles/underline.svg";
 import { cn } from "@ValenceUI/cn";
 import { useReached } from "@ValenceUI/useReached";
-import type { DoodleName, DoodleProps } from "./Doodle.types";
+import type { DoodleName, DoodleProps } from "@ValenceUI/Doodle.types";
 
 const MARKS: Readonly<Record<DoodleName, { file: string; sweep: string }>> = {
   arrowCurl: {

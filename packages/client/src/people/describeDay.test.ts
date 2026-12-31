@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeDay } from "./describeDay";
+import { describeDay } from "@ValenceClient/people/describeDay";
 
 describe("describeDay", () => {
   it("writes a date the way somebody says it", () => {

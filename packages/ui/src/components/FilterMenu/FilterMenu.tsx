@@ -9,7 +9,7 @@ import { cn } from "@ValenceUI/cn";
 import { MENU } from "@ValenceUI/tokens/menu";
 import { POPUP_MOTION } from "@ValenceUI/animations/motion";
 import { usePortalContainer } from "@ValenceUI/usePortalContainer";
-import type { FilterMenuProps } from "./FilterMenu.types";
+import type { FilterMenuProps } from "@ValenceUI/FilterMenu.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { requestedSongsOf } from "./requestedSongsOf";
+import { requestedSongsOf } from "@ValenceServer/playlists/requestedSongsOf";
 import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 /**

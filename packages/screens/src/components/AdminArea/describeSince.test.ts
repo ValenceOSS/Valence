@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeSince } from "./describeSince";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
 
 const NOW = Date.parse("2026-08-12T12:00:00.000Z");
 const ago = (ms: number) => new Date(NOW - ms).toISOString();

@@ -5,7 +5,7 @@ import {
   AudioCodecSchema,
   SubtitleFormatSchema,
   VideoRangeSchema,
-} from "./MediaItem";
+} from "@ValenceContracts/schemas/MediaItem";
 
 const DirectPlayProfileSchema = z.object({
   container: ContainerSchema,

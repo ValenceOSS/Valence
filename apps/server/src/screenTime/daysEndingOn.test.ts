@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { daysEndingOn } from "./daysEndingOn";
+import { daysEndingOn } from "@ValenceServer/screenTime/daysEndingOn";
 
 describe("daysEndingOn", () => {
   it("lists a week up to a day, oldest first, across the turn of a month and a year", () => {

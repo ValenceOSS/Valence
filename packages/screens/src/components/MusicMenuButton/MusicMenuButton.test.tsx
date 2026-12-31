@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { ArrowDownWideNarrow as SortIcon } from "@keyline-icons/react";
-import { MusicMenuButton } from "./MusicMenuButton";
+import { MusicMenuButton } from "@ValenceScreens/components/MusicMenuButton/MusicMenuButton";
 
 const ORDERS = [
   { id: "recent", label: "Recently added" },

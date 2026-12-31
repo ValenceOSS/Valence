@@ -8,7 +8,7 @@ import { watchedOffline } from "@ValenceClient/offline/watchedOffline";
 import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { KeptTile } from "@ValenceScreens/components/OfflineShelf/components/KeptTile/KeptTile";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
-import type { OfflineShelfProps } from "./OfflineShelf.types";
+import type { OfflineShelfProps } from "@ValenceScreens/components/OfflineShelf/OfflineShelf.types";
 import { t } from "@ValenceI18n/t";
 
 const MEANINGFUL = 0.01;

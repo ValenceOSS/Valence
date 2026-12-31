@@ -1,6 +1,6 @@
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { assignRef } from "./assignRef";
+import { assignRef } from "@ValenceLabs/core/functions/assignRef";
 
 describe("assignRef", () => {
   it("fills an object ref", () => {

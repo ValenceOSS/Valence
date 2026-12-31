@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeRungCost } from "./describeRungCost";
+import { describeRungCost } from "@ValenceClient/playback/describeRungCost";
 
 const AZKABAN_SECONDS = 142 * 60;
 

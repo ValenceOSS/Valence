@@ -7,7 +7,7 @@ import { gatherSeries } from "@ValenceClient/books/gatherSeries";
 import { placeInSeries } from "@ValenceClient/books/placeInSeries";
 import { useAudiobookCoverShape } from "@ValenceClient/books/useAudiobookCoverShape";
 import { useCardOrigin } from "@ValenceScreens/linking/useCardOrigin";
-import type { BookRowProps } from "./BookRow.types";
+import type { BookRowProps } from "@ValenceScreens/components/BookRow/BookRow.types";
 import { t } from "@ValenceI18n/t";
 
 const SQUARE_LANES =

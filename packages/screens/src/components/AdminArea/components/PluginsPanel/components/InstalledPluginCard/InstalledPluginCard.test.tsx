@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { aPlugin } from "@ValenceClient/testing/aPlugin";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { InstalledPluginCard } from "./InstalledPluginCard";
+import { InstalledPluginCard } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstalledPluginCard/InstalledPluginCard";
 
 const handlers = () => ({
   onToggle: vi.fn(),

@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { SeasonSourceDialog } from "./SeasonSourceDialog";
+import { SeasonSourceDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/SeasonSourceDialog/SeasonSourceDialog";
 import type { SeasonSource } from "@ValenceContracts/schemas/SeasonSource";
 
 const { search, seasonsOf, choose } = vi.hoisted(() => ({

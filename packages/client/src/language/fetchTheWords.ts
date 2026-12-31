@@ -3,9 +3,9 @@ import type { Language } from "@ValenceI18n/LANGUAGES";
 import { switchLanguage } from "@ValenceI18n/switchLanguage";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
 import { readFromServerOrAbsent } from "@ValenceClient/query/readFromServerOrAbsent";
-import { KEPT_WORDS_KEY } from "./KEPT_WORDS_KEY";
-import { readKeptWords } from "./readKeptWords";
-import { tellOfNewWords } from "./tellOfNewWords";
+import { KEPT_WORDS_KEY } from "@ValenceClient/language/KEPT_WORDS_KEY";
+import { readKeptWords } from "@ValenceClient/language/readKeptWords";
+import { tellOfNewWords } from "@ValenceClient/language/tellOfNewWords";
 
 const KEPT_FOR_MILLISECONDS = 24 * 60 * 60 * 1000;
 

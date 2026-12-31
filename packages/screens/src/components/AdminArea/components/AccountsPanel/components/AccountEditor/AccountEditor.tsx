@@ -6,15 +6,18 @@ import { HouseholdProfiles } from "@ValenceScreens/components/HouseholdProfiles/
 import { DeviceList } from "@ValenceScreens/components/DeviceList/DeviceList";
 import { AccountStreamLimits } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountStreamLimits/AccountStreamLimits";
 import { t } from "@ValenceI18n/t";
-import { accountEditorGroups } from "./accountEditorGroups";
-import { accountEditorPageDetail } from "./accountEditorPageDetail";
-import { AccountEditorHead } from "./components/AccountEditorHead/AccountEditorHead";
-import { KeptAccountFaceEditor } from "./components/KeptAccountFaceEditor/KeptAccountFaceEditor";
-import { AccountLibrariesPage } from "./components/AccountLibrariesPage/AccountLibrariesPage";
-import { AccountProfilePage } from "./components/AccountProfilePage/AccountProfilePage";
-import { AccountRolesPage } from "./components/AccountRolesPage/AccountRolesPage";
-import { AccountSecurityPage } from "./components/AccountSecurityPage/AccountSecurityPage";
-import type { AccountEditorPage, AccountEditorProps } from "./AccountEditor.types";
+import { accountEditorGroups } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/accountEditorGroups";
+import { accountEditorPageDetail } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/accountEditorPageDetail";
+import { AccountEditorHead } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountEditorHead/AccountEditorHead";
+import { KeptAccountFaceEditor } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/KeptAccountFaceEditor/KeptAccountFaceEditor";
+import { AccountLibrariesPage } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountLibrariesPage/AccountLibrariesPage";
+import { AccountProfilePage } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountProfilePage/AccountProfilePage";
+import { AccountRolesPage } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountRolesPage/AccountRolesPage";
+import { AccountSecurityPage } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountSecurityPage/AccountSecurityPage";
+import type {
+  AccountEditorPage,
+  AccountEditorProps,
+} from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/AccountEditor.types";
 
 const PAGES: readonly AccountEditorPage[] = [
   "profile",

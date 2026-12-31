@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, series } from "#dialect/Schema";
-import { copyHoldsEveryWord } from "./copyHoldsEveryWord";
+import { copyHoldsEveryWord } from "@ValenceServer/library/copyHoldsEveryWord";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

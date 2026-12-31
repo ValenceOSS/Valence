@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeWhen } from "./describeWhen";
+import { describeWhen } from "@ValenceClient/history/describeWhen";
 
 const NOW = new Date("2026-08-14T12:00:00.000Z");
 

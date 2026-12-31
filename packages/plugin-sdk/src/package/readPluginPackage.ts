@@ -1,7 +1,7 @@
 import { gunzipSync } from "node:zlib";
-import type { PluginPackage } from "./PluginPackageSchema";
-import { PACKAGE_LIMITS } from "./PACKAGE_LIMITS";
-import { PluginPackageSchema } from "./PluginPackageSchema";
+import type { PluginPackage } from "@ValenceSDK/package/PluginPackageSchema";
+import { PACKAGE_LIMITS } from "@ValenceSDK/package/PACKAGE_LIMITS";
+import { PluginPackageSchema } from "@ValenceSDK/package/PluginPackageSchema";
 
 /**
  * Opens a `.vplugin` file, refusing one too large to be a plugin before or after it is unpacked,

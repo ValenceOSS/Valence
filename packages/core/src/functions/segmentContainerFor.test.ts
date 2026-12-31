@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
-import { segmentContainerFor } from "./segmentContainerFor";
+import { segmentContainerFor } from "@ValenceCore/functions/segmentContainerFor";
 
 const profile = (transcodingProfiles: DeviceProfile["transcodingProfiles"]): DeviceProfile => ({
   schemaVersion: 1,

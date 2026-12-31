@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { rankForYou } from "./rankForYou";
-import type { RankForYouOptions } from "./rankForYou";
-import { vectorsOfTitles } from "./vectorsOfTitles";
+import { rankForYou } from "@ValenceServer/taste/rankForYou";
+import type { RankForYouOptions } from "@ValenceServer/taste/rankForYou";
+import { vectorsOfTitles } from "@ValenceServer/taste/vectorsOfTitles";
 
 /**
  * A title's traits from its genres and keywords alone.

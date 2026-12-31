@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CROSSFADE_MILLISECONDS, revealTheme } from "./revealTheme";
+import { CROSSFADE_MILLISECONDS, revealTheme } from "@ValenceScreens/theme/revealTheme";
 
 /**
  * Says whether the machine has been asked for less movement.

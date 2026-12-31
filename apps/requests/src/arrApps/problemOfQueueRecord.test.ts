@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ArrQueuePageSchema } from "@ValenceRequests/arrApps/schemas/ArrQueuePageSchema";
-import { problemOfQueueRecord } from "./problemOfQueueRecord";
+import { problemOfQueueRecord } from "@ValenceRequests/arrApps/problemOfQueueRecord";
 
 /**
  * One queue record read as an app would answer, with what the test is about laid over it.

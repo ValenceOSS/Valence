@@ -8,14 +8,14 @@ import type { Library } from "@ValenceContracts/schemas/Library";
 import type { RequestsOverview } from "@ValenceContracts/schemas/Requests";
 import type { JobRunPage } from "@ValenceContracts/schemas/JobRun";
 import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
-import { valenceCpuShare } from "./valenceCpuShare";
-import { libraryDisks } from "./libraryDisks";
-import { memoryEnvelope } from "./memoryEnvelope";
+import { valenceCpuShare } from "@ValenceScreens/components/AdminArea/valenceCpuShare";
+import { libraryDisks } from "@ValenceScreens/components/AdminArea/libraryDisks";
+import { memoryEnvelope } from "@ValenceScreens/components/AdminArea/memoryEnvelope";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import { PLAYBACK_STOPPED_IN_THE_LOG } from "@ValenceContracts/constants/PLAYBACK_STOPPED_IN_THE_LOG";
 import type { AdminAlert } from "@ValenceContracts/schemas/AdminAlert";
-import { ALERT_TONES } from "./ALERT_TONES";
-import { ALERT_THRESHOLDS } from "./ALERT_THRESHOLDS";
+import { ALERT_TONES } from "@ValenceScreens/components/AdminArea/ALERT_TONES";
+import { ALERT_THRESHOLDS } from "@ValenceScreens/components/AdminArea/ALERT_THRESHOLDS";
 
 type ConcernTone = "broken" | "attention" | "setup";
 

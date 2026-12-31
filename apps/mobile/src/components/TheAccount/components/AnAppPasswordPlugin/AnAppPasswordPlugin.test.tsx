@@ -7,7 +7,7 @@ import { fetchAppPasswords } from "@ValenceClient/plugins/fetchAppPasswords";
 import { makeAppPassword } from "@ValenceClient/plugins/makeAppPassword";
 import { removeAppPassword } from "@ValenceClient/plugins/removeAppPassword";
 import { setStringAsync } from "expo-clipboard";
-import { AnAppPasswordPlugin } from "./AnAppPasswordPlugin";
+import { AnAppPasswordPlugin } from "@ValenceMobile/components/TheAccount/components/AnAppPasswordPlugin/AnAppPasswordPlugin";
 
 jest.mock("@ValenceClient/plugins/fetchAppPasswords", () => ({ fetchAppPasswords: jest.fn() }));
 

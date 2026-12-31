@@ -13,7 +13,7 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { reachInWords } from "@ValenceClient/profiles/reachInWords";
 import type { LibraryReach } from "@ValenceContracts/schemas/LibraryAccess";
 import { AGE_CHOICES } from "@ValenceClient/profiles/AGE_CHOICES";
-import type { LibraryReachListProps } from "./LibraryReachList.types";
+import type { LibraryReachListProps } from "@ValenceScreens/components/LibraryReachList/LibraryReachList.types";
 import { t } from "@ValenceI18n/t";
 
 const NOTHING_CHANGING: ReadonlySet<string> = new Set();

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { applyMatrix } from "./applyMatrix";
-import { composeMatrices } from "./composeMatrices";
+import { applyMatrix } from "@ValenceCore/functions/applyMatrix";
+import { composeMatrices } from "@ValenceCore/functions/composeMatrices";
 
 describe("composeMatrices", () => {
   it("does the inner matrix first and the outer second", () => {

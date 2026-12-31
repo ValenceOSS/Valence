@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { MoreHorizontal } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
-import type { DataTableColumn } from "./DataTable.types";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 
 /**
  * A last column holding each row's own menu of actions, named after the row it acts on.

@@ -1,5 +1,5 @@
 import { readStackPart } from "@ValenceServer/library/naming/readStackPart";
-import { pathParts } from "./pathParts";
+import { pathParts } from "@ValenceServer/library/placement/pathParts";
 
 type Stack = { name: string; parts: string[] };
 

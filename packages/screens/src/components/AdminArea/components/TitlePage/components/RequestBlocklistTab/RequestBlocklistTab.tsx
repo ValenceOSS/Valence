@@ -8,7 +8,7 @@ import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { liftRequestBlock } from "@ValenceClient/requests/fetchMediaRequests";
-import type { RequestBlocklistTabProps } from "./RequestBlocklistTab.types";
+import type { RequestBlocklistTabProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestBlocklistTab/RequestBlocklistTab.types";
 
 const WHEN = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",

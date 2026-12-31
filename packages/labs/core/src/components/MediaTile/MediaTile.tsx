@@ -4,8 +4,8 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Link } from "@ValenceLabs/core/components/Link/Link";
 import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { MEDIA_TILE_SHAPES } from "./MEDIA_TILE_SHAPES";
-import type { MediaTileProps } from "./MediaTile.types";
+import { MEDIA_TILE_SHAPES } from "@ValenceLabs/core/components/MediaTile/MEDIA_TILE_SHAPES";
+import type { MediaTileProps } from "@ValenceLabs/core/components/MediaTile/MediaTile.types";
 
 /**
  * One title as a tile: its picture, upright as a poster, flat as a still or square, with its name

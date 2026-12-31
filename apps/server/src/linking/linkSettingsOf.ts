@@ -1,5 +1,5 @@
 import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
-import type { LinkSettings } from "./LinkSettings";
+import type { LinkSettings } from "@ValenceServer/linking/LinkSettings";
 
 /**
  * This server's own linking settings — its key, name, colour and address — read from and written

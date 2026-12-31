@@ -32,7 +32,7 @@ import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { AudiobookPlayerState } from "@ValenceClient/books/createAudiobookPlayer";
 import type { ListeningPanel } from "@ValenceClient/books/listeningChoices";
-import type { ListeningProps } from "./Listening.types";
+import type { ListeningProps } from "@ValenceTv/screens/Listening/Listening.types";
 import { t } from "@ValenceI18n/t";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";

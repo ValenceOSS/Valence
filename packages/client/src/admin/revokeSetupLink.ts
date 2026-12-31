@@ -1,6 +1,6 @@
 import { t } from "@ValenceI18n/t";
-import { readRefusal } from "./readRefusal";
-import type { Refusal } from "./readRefusal";
+import { readRefusal } from "@ValenceClient/admin/readRefusal";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
 
 /**
  * Stops an account's setup link working.

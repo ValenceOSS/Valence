@@ -16,7 +16,10 @@ import { MusicBackdrop } from "@ValenceScreens/components/MusicBackdrop/MusicBac
 import { isPlayingFrom } from "@ValenceScreens/music/isPlayingFrom";
 import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { MusicFeatured, MusicFeatureProps } from "./MusicFeature.types";
+import type {
+  MusicFeatured,
+  MusicFeatureProps,
+} from "@ValenceScreens/components/MusicPage/components/MusicHome/components/MusicFeature/MusicFeature.types";
 import { t } from "@ValenceI18n/t";
 
 const STAYS_MS = 8000;

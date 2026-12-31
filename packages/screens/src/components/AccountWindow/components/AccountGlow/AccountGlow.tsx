@@ -1,5 +1,5 @@
 import { useIsDarkPage } from "@ValenceScreens/library/useIsDarkPage";
-import type { AccountGlowProps } from "./AccountGlow.types";
+import type { AccountGlowProps } from "@ValenceScreens/components/AccountWindow/components/AccountGlow/AccountGlow.types";
 
 /**
  * The light behind the top of an account's list, as the phone lights its account pages: the

@@ -5,7 +5,7 @@ import { createArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
 import { ArrQueuePageSchema } from "@ValenceRequests/arrApps/schemas/ArrQueuePageSchema";
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceRequests/testing/aRequestItem";
-import { createLidarrHandOff } from "./createLidarrHandOff";
+import { createLidarrHandOff } from "@ValenceRequests/arrApps/handOff/createLidarrHandOff";
 
 const HAND_OFF = {
   appId: "3f0e8a52-7b1c-4d2e-9f3a-5b6c7d8e9f01",

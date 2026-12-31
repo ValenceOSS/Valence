@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chapterAt } from "./chapterAt";
+import { chapterAt } from "@ValenceClient/playback/chapterAt";
 
 const OPENING = { title: "Opening", startSeconds: 0, endSeconds: 90 };
 const MIDDLE = { title: null, startSeconds: 90, endSeconds: 600 };

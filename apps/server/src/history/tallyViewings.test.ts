@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tallyViewings } from "./tallyViewings";
+import { tallyViewings } from "@ValenceServer/history/tallyViewings";
 
 const aViewing = (
   profileId: string,

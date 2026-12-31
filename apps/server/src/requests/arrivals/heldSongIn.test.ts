@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { heldSongIn } from "./heldSongIn";
+import { heldSongIn } from "@ValenceServer/requests/arrivals/heldSongIn";
 
 const ALBUM = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
 

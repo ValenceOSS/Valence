@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeSeasons } from "./describeSeasons";
+import { describeSeasons } from "@ValenceServer/webhooks/describeSeasons";
 
 describe("describeSeasons", () => {
   it("names one season", () => {

@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { useToneMappingCheck } from "./useToneMappingCheck";
+import { useToneMappingCheck } from "@ValenceScreens/playback/useToneMappingCheck";
 
 const asked = vi.hoisted(() => ({ readEngineSupport: vi.fn() }));
 

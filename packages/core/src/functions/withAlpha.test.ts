@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withAlpha } from "./withAlpha";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
 
 describe("withAlpha", () => {
   it("sees through a colour written in six hex digits", () => {

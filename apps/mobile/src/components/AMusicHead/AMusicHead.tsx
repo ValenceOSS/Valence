@@ -4,7 +4,7 @@ import { StyleSheet, View } from "react-native";
 import { APlayButton } from "@ValenceMobile/components/APlayButton/APlayButton";
 import { ARising } from "@ValenceMobile/components/ARising/ARising";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import type { AMusicHeadProps } from "./AMusicHead.types";
+import type { AMusicHeadProps } from "@ValenceMobile/components/AMusicHead/AMusicHead.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

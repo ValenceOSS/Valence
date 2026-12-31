@@ -6,7 +6,7 @@ import { rememberServerAddress } from "@ValenceClient/session/serverAddress";
 import { rememberServerName } from "@ValenceClient/session/rememberServerName";
 import { recentServerNames } from "@ValenceClient/session/recentServerNames";
 import type { ServerBrand } from "@ValenceClient/session/ServerBrand";
-import { useServerBrands } from "./useServerBrands";
+import { useServerBrands } from "@ValenceClient/session/useServerBrands";
 
 const BRANDS: Record<string, ServerBrand | null> = {
   "http://localhost:8431": { name: "Home Cinema", logo: "http://localhost:8431/api/brand/logo" },

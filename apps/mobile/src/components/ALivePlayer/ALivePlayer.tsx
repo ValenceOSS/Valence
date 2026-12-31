@@ -39,7 +39,7 @@ import { Slider } from "@ValenceMobile/components/Slider/Slider";
 import { TheCatchUp } from "@ValenceMobile/components/ALivePlayer/components/TheCatchUp/TheCatchUp";
 import type { LiveLeaving, LiveRecording } from "@ValenceContracts/schemas/LiveTv";
 import type { VideoSource, VideoView as VideoViewRef } from "expo-video";
-import type { ALivePlayerProps } from "./ALivePlayer.types";
+import type { ALivePlayerProps } from "@ValenceMobile/components/ALivePlayer/ALivePlayer.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

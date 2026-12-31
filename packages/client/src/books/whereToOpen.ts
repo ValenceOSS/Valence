@@ -1,5 +1,5 @@
 import type { BookChapter, ReadingProgress } from "@ValenceContracts/schemas/Book";
-import type { BookOpening } from "./whereToOpen.types";
+import type { BookOpening } from "@ValenceClient/books/whereToOpen.types";
 
 /**
  * Where a book opens: in the chapter somebody last read and at the page, or the fraction of the way

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { theRefusedOrigins } from "./theRefusedOrigins";
+import { theRefusedOrigins } from "@ValenceClient/playback/theRefusedOrigins";
 
 describe("theRefusedOrigins", () => {
   afterEach(() => {

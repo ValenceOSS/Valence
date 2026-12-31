@@ -5,7 +5,7 @@ import { AddTriggerDialog } from "@ValenceScreens/components/AdminArea/component
 import { describeTrigger } from "@ValenceClient/admin/describeTrigger";
 import { describeTriggerInZone } from "@ValenceClient/admin/describeTriggerInZone";
 import type { ScheduleTrigger } from "@ValenceClient/admin/fetchAdmin";
-import type { JobSchedulePageProps } from "./JobSchedulePage.types";
+import type { JobSchedulePageProps } from "@ValenceScreens/components/AdminArea/components/JobSchedulePage/JobSchedulePage.types";
 import { t } from "@ValenceI18n/t";
 
 /**

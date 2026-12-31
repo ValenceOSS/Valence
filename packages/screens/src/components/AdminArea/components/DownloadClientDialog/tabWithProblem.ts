@@ -1,6 +1,6 @@
-import { downloadClientFormSchema } from "./downloadClientFormSchema";
-import type { DownloadClientForm } from "./readDownloadClientForm";
-import type { DownloadClientTab } from "./DOWNLOAD_CLIENT_TABS";
+import { downloadClientFormSchema } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/downloadClientFormSchema";
+import type { DownloadClientForm } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/readDownloadClientForm";
+import type { DownloadClientTab } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/DOWNLOAD_CLIENT_TABS";
 
 /**
  * The tab holding the first thing wrong with the form, so trying a client that cannot be tried

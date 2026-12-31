@@ -12,7 +12,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { ARoundAction } from "@ValenceMobile/components/ARoundAction/ARoundAction";
 import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
 import type { AudioQuality } from "@ValenceContracts/schemas/Music";
-import type { ADownloadToListenProps } from "./ADownloadToListen.types";
+import type { ADownloadToListenProps } from "@ValenceMobile/components/ADownloadToListen/ADownloadToListen.types";
 import { t } from "@ValenceI18n/t";
 
 /**

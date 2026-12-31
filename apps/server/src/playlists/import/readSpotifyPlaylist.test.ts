@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { readSpotifyPlaylist } from "./readSpotifyPlaylist";
+import { readSpotifyPlaylist } from "@ValenceServer/playlists/import/readSpotifyPlaylist";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const ID = "37i9dQZF1DXcBWIGoYBM5M";

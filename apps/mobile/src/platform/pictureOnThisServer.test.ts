@@ -1,6 +1,6 @@
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { pictureOnThisServer } from "./pictureOnThisServer";
+import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
 
 beforeEach(() => {
   installPlatform(aFakePlatform({ serverAddress: () => "http://192.168.1.36:8420" }));

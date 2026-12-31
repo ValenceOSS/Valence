@@ -2,8 +2,8 @@ import { mkdir, mkdtemp, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { aLibraryAt } from "./aLibraryAt";
-import { staysInsideLibrary } from "./staysInsideLibrary";
+import { aLibraryAt } from "@ValenceServer/files/aLibraryAt";
+import { staysInsideLibrary } from "@ValenceServer/files/staysInsideLibrary";
 
 let root = "";
 let elsewhere = "";

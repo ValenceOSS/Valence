@@ -6,7 +6,7 @@ import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
 import { setListeningParty } from "@ValenceClient/party/listeningParty";
-import { ListeningPartyPanel } from "./ListeningPartyPanel";
+import { ListeningPartyPanel } from "@ValenceScreens/components/MusicPage/components/ListeningPartyPanel/ListeningPartyPanel";
 import type { WatchParty } from "@ValenceContracts/schemas/WatchParty";
 
 const TRACK = aTrack(1);

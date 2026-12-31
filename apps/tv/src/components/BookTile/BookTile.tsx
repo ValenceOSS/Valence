@@ -7,7 +7,7 @@ import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { BookTileProps } from "./BookTile.types";
+import type { BookTileProps } from "@ValenceTv/components/BookTile/BookTile.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const WIDTH = 220;

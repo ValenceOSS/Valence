@@ -3,8 +3,8 @@ import { eq, inArray } from "drizzle-orm";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem, series, user } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createTitleEditStore } from "./createTitleEditStore";
-import { createTitleMetadataService } from "./createTitleMetadataService";
+import { createTitleEditStore } from "@ValenceServer/metadata/createTitleEditStore";
+import { createTitleMetadataService } from "@ValenceServer/metadata/createTitleMetadataService";
 
 const STARTING_DATABASE_MS = 60_000;
 

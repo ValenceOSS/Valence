@@ -1,6 +1,6 @@
 import { Badge } from "@ValenceUI/Badge";
 import { cn } from "@ValenceUI/cn";
-import type { ToneMarkProps, ToneMarkSize } from "./ToneMark.types";
+import type { ToneMarkProps, ToneMarkSize } from "@ValenceUI/ToneMark.types";
 
 const SIZE_CLASSES: Record<ToneMarkSize, string> = {
   sm: "size-[1.125rem]",

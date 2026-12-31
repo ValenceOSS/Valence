@@ -1,5 +1,5 @@
 import type { Permission } from "@ValenceSDK/manifest/PermissionSchema";
-import { listInWords } from "./listInWords";
+import { listInWords } from "@ValenceLanding/content/plugins/listInWords";
 
 const MEGABYTE = 1_000_000;
 

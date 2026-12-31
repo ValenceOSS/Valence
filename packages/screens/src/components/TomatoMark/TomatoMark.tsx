@@ -2,7 +2,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import fresh from "@ValenceRatings/rotten-tomatoes-fresh.png";
 import rotten from "@ValenceRatings/rotten-tomatoes-rotten.png";
 import { isFreshTomato } from "@ValenceCore/functions/isFreshTomato";
-import type { TomatoMarkProps } from "./TomatoMark.types";
+import type { TomatoMarkProps } from "@ValenceScreens/components/TomatoMark/TomatoMark.types";
 import { t } from "@ValenceI18n/t";
 
 /**

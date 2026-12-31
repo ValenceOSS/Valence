@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { readDeezerPreviewLink } from "./readDeezerPreviewLink";
+import { readDeezerPreviewLink } from "@ValenceServer/music/web/deezer/readDeezerPreviewLink";
 
 describe("readDeezerPreviewLink", () => {
   it("reads a fresh link to the track’s preview", async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aShowcaseSession } from "./aShowcaseSession";
+import { aShowcaseSession } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/DevicesVignette/aShowcaseSession";
 
 const SHOWN = {
   id: "maya-tv",

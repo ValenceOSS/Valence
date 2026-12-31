@@ -1,7 +1,7 @@
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { t } from "@ValenceI18n/t";
-import type { PosterMatchListProps } from "./PosterMatchList.types";
+import type { PosterMatchListProps } from "@ValenceScreens/components/AdminArea/components/PosterMatchList/PosterMatchList.types";
 
 const GOOD_FIT = 85;
 

@@ -9,7 +9,7 @@ import type { PlaybackHardware } from "@ValenceContracts/schemas/PlaybackHardwar
 import type { MusicCommand } from "@ValenceContracts/schemas/MusicRemote";
 import type { VideoCommand } from "@ValenceContracts/schemas/VideoRemote";
 import type { BookCommand } from "@ValenceContracts/schemas/BookRemote";
-import { settleBuffer } from "./settleBuffer";
+import { settleBuffer } from "@ValenceServer/presence/settleBuffer";
 
 type PresencePlayback = {
   mediaId: string;

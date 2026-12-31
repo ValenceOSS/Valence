@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createTroubleWatch } from "./createTroubleWatch";
+import { createTroubleWatch } from "@ValenceServer/sources/createTroubleWatch";
 
 describe("createTroubleWatch", () => {
   it("hears of trouble reported however deep in the read it was", async () => {

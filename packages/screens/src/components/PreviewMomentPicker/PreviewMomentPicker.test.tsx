@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { PreviewMomentPicker } from "./PreviewMomentPicker";
+import { PreviewMomentPicker } from "@ValenceScreens/components/PreviewMomentPicker/PreviewMomentPicker";
 import type * as FetchTrickplay from "@ValenceClient/playback/fetchTrickplay";
 import type { Trickplay } from "@ValenceClient/playback/fetchTrickplay";
 

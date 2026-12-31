@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { library, mediaItem } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { shuffledBy } from "./shuffledBy";
+import { shuffledBy } from "@ValenceServer/smart/shuffledBy";
 
 const STARTING_POSTGRES_MS = 60_000;
 

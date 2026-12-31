@@ -12,7 +12,7 @@ import { fetchMyPermissions } from "@ValenceClient/session/fetchMyPermissions";
 import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
 import { sendVideoCommand } from "@ValenceClient/video/videoDevices";
 import { useVideoDevices } from "@ValenceClient/video/useVideoDevices";
-import { ATitle } from "./ATitle";
+import { ATitle } from "@ValenceMobile/components/ATitle/ATitle";
 import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
 import { MediaDetailSchema, MediaSummarySchema } from "@ValenceContracts/schemas/Library";

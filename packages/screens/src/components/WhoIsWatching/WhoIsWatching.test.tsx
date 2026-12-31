@@ -7,7 +7,7 @@ import { checkThePassword } from "@ValenceClient/profiles/checkThePassword";
 import { chooseProfile } from "@ValenceClient/profiles/chooseProfile";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
-import { WhoIsWatching } from "./WhoIsWatching";
+import { WhoIsWatching } from "@ValenceScreens/components/WhoIsWatching/WhoIsWatching";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 vi.mock("@ValenceClient/profiles/chooseProfile", () => ({ chooseProfile: vi.fn() }));

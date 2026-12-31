@@ -11,7 +11,7 @@ import { createMemoryWatchProgressService } from "@ValenceServer/progress/create
 import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
 import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
 import { HiddenListSchema } from "@ValenceContracts/schemas/Hidden";
-import { createMemoryHiddenService } from "./createMemoryHiddenService";
+import { createMemoryHiddenService } from "@ValenceServer/hiding/createMemoryHiddenService";
 import type { Library, MediaDetail } from "@ValenceContracts/schemas/Library";
 
 const BASE = "http://localhost:8420";

@@ -1,6 +1,6 @@
 import { t } from "@ValenceI18n/t";
-import { formatEmailDate } from "./formatEmailDate";
-import type { EmailContent } from "./EmailContent";
+import { formatEmailDate } from "@ValenceServer/email/formatEmailDate";
+import type { EmailContent } from "@ValenceServer/email/EmailContent";
 
 type LinkEmailKind = "setupLink" | "passwordReset";
 

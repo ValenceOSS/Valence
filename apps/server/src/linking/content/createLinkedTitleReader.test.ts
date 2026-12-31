@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createLinkedTitleReader } from "./createLinkedTitleReader";
+import { createLinkedTitleReader } from "@ValenceServer/linking/content/createLinkedTitleReader";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

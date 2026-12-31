@@ -1,4 +1,4 @@
-import type { DayParts } from "./ReleaseTimeline.types";
+import type { DayParts } from "@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline.types";
 
 /**
  * Days written the reader's way, in the parts a timeline's ruler shows, each format made once and

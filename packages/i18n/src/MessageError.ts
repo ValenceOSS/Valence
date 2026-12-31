@@ -1,4 +1,4 @@
-import type { Message } from "./MessageSchema";
+import type { Message } from "@ValenceI18n/MessageSchema";
 
 class MessageError extends Error {
   public readonly translatable: Message;

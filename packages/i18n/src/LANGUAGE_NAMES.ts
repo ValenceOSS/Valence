@@ -1,4 +1,4 @@
-import type { Language } from "./LANGUAGES";
+import type { Language } from "@ValenceI18n/LANGUAGES";
 
 const LANGUAGE_NAMES: Readonly<Record<Language, string>> = {
   en: "English",

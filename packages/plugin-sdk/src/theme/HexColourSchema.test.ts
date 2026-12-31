@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HexColourSchema } from "./HexColourSchema";
+import { HexColourSchema } from "@ValenceSDK/theme/HexColourSchema";
 
 describe("HexColourSchema", () => {
   it.each(["#000000", "#a1b2c3"])("accepts %s", (colour) => {

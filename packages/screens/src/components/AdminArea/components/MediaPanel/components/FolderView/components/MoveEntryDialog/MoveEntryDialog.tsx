@@ -4,7 +4,7 @@ import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { FolderBrowser } from "@ValenceScreens/components/AdminArea/components/FolderBrowser/FolderBrowser";
-import type { MoveEntryDialogProps } from "./MoveEntryDialog.types";
+import type { MoveEntryDialogProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/MoveEntryDialog/MoveEntryDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

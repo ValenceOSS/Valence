@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { showJellyfinId } from "./showJellyfinId";
-import { aJellyfinServer } from "./testing/aJellyfinServer";
+import { showJellyfinId } from "@ValenceServer/jellyfin/showJellyfinId";
+import { aJellyfinServer } from "@ValenceServer/jellyfin/testing/aJellyfinServer";
 
 const PlaybackSchema = z.object({
   PlaySessionId: z.string(),

@@ -6,7 +6,7 @@ import { MessageSchema } from "@ValenceI18n/MessageSchema";
 import { EmailKindSchema, EmailSendStateSchema } from "@ValenceContracts/schemas/EmailSend";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { EmailSend } from "@ValenceContracts/schemas/EmailSend";
-import type { EmailSendStore } from "./EmailSendStore";
+import type { EmailSendStore } from "@ValenceServer/email/EmailSendStore";
 
 /**
  * Every email Valence has tried to send, held in the database by its idempotency key, so a retried

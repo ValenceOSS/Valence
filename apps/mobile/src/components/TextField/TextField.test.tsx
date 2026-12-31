@@ -1,7 +1,7 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import { DeviceEventEmitter } from "react-native";
 import { FIELD_FOCUSED } from "@ValenceMobile/components/Screen/FIELD_FOCUSED";
-import { TextField } from "./TextField";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
 
 describe("TextField", () => {
   it("hides a secret", async () => {

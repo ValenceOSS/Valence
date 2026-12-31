@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageCeilingOf } from "./ageCeilingOf";
+import { ageCeilingOf } from "@ValenceServer/imports/ageCeilingOf";
 
 describe("ageCeilingOf", () => {
   it("is the oldest age among the ratings allowed", () => {

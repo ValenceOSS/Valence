@@ -1,7 +1,7 @@
 import { readFromServer } from "@ValenceClient/query/readFromServer";
 import { BackupListSchema, BackupSchema } from "@ValenceContracts/schemas/Backup";
 import type { Backup, BackupList } from "@ValenceContracts/schemas/Backup";
-import { sendToServer } from "./sendToServer";
+import { sendToServer } from "@ValenceClient/admin/sendToServer";
 
 /**
  * Reads the copies of the database in the server's backup folder, newest first.

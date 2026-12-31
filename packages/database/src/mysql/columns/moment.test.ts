@@ -1,6 +1,6 @@
 import { getTableConfig, mysqlTable } from "drizzle-orm/mysql-core";
 import { describe, expect, it } from "vitest";
-import { moment } from "./moment";
+import { moment } from "@ValenceDatabase/mysql/columns/moment";
 
 describe("moment", () => {
   it("keeps a moment to the millisecond, as a date, with no 2038 limit", () => {

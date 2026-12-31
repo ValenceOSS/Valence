@@ -27,7 +27,7 @@ import type {
   CredentialRecord,
   InstalledRecord,
   PluginStore,
-} from "./PluginStore";
+} from "@ValenceServer/plugins/store/PluginStore";
 
 const SettingsSchema = z.record(z.string(), z.union([z.string(), z.boolean(), z.number()]));
 

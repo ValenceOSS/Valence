@@ -1,6 +1,6 @@
 import { readRefusal } from "@ValenceClient/admin/readRefusal";
 import { t } from "@ValenceI18n/t";
-import { profilesAddress } from "./profilesAddress";
+import { profilesAddress } from "@ValenceClient/profiles/profilesAddress";
 
 /**
  * Asks the server for a change to an account's profiles, at the account's own address or, for an

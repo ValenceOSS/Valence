@@ -5,12 +5,12 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { ASKING_FOR } from "./ASKING_FOR";
-import { hasChosenThisLaunch } from "./hasChosenThisLaunch";
-import { launchStore } from "./launchStore";
-import { noteChosenThisLaunch } from "./noteChosenThisLaunch";
-import { profileLetGo } from "./profileLetGo";
-import { switchToProfile } from "./switchToProfile";
+import { ASKING_FOR } from "@ValenceClient/profiles/ASKING_FOR";
+import { hasChosenThisLaunch } from "@ValenceClient/profiles/hasChosenThisLaunch";
+import { launchStore } from "@ValenceClient/profiles/launchStore";
+import { noteChosenThisLaunch } from "@ValenceClient/profiles/noteChosenThisLaunch";
+import { profileLetGo } from "@ValenceClient/profiles/profileLetGo";
+import { switchToProfile } from "@ValenceClient/profiles/switchToProfile";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;

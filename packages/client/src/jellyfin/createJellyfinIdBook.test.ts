@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { createJellyfinIdBook } from "./createJellyfinIdBook";
-import { aFakeStore } from "./testing/aFakeStore";
+import { createJellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import { aFakeStore } from "@ValenceClient/jellyfin/testing/aFakeStore";
 
 describe("createJellyfinIdBook", () => {
   it("turns Jellyfin’s digits into a UUID Valence accepts, and back", () => {

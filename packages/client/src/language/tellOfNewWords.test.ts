@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { NEW_WORDS } from "./NEW_WORDS";
-import { tellOfNewWords } from "./tellOfNewWords";
+import { NEW_WORDS } from "@ValenceClient/language/NEW_WORDS";
+import { tellOfNewWords } from "@ValenceClient/language/tellOfNewWords";
 
 describe("tellOfNewWords", () => {
   it("counts the change and tells everything listening", () => {

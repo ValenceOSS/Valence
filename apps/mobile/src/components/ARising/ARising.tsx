@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Animated } from "react-native";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
-import type { ARisingProps } from "./ARising.types";
+import type { ARisingProps } from "@ValenceMobile/components/ARising/ARising.types";
 
 const RISES_BY = 18;
 

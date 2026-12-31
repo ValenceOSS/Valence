@@ -48,7 +48,7 @@ import type {
   MusicCatalogueHit,
   ReleaseType,
 } from "@ValenceContracts/schemas/MediaRequest";
-import type { AskForMediaDialogProps } from "./AskForMediaDialog.types";
+import type { AskForMediaDialogProps } from "@ValenceScreens/components/AdminArea/components/AskForMediaDialog/AskForMediaDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const INDEXERS = "indexers";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkRoleChange } from "./checkRoleChange";
+import { checkRoleChange } from "@ValenceServer/auth/checkRoleChange";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
 
 const holding = (...permissions: Permission[]) => new Set<Permission>(permissions);

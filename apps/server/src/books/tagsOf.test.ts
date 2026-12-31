@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tagsOf } from "./tagsOf";
+import { tagsOf } from "@ValenceServer/books/tagsOf";
 
 describe("tagsOf", () => {
   it("reads each tag in order, opening and closing, with its attributes", () => {

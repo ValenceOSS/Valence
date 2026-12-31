@@ -8,7 +8,10 @@ import { AskableMusicTile } from "@ValenceScreens/components/RequestsPage/compon
 import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
 import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
-import type { MusicDiscoverRow, MusicDiscoverRowsProps } from "./MusicDiscoverRows.types";
+import type {
+  MusicDiscoverRow,
+  MusicDiscoverRowsProps,
+} from "@ValenceScreens/components/MusicDiscoverRows/MusicDiscoverRows.types";
 import { nameTheDay } from "@ValenceClient/calendar/nameTheDay";
 import { t } from "@ValenceI18n/t";
 

@@ -5,13 +5,13 @@ import { countAffected } from "@ValenceDatabase/countAffected";
 import { watchHistory, watchTally, mediaItem, viewerProfile } from "#dialect/Schema";
 import { upsert } from "@ValenceDatabase/upsert";
 import { incoming } from "@ValenceDatabase/incoming";
-import { decideViewing } from "./decideViewing";
-import { createSittingTally } from "./createSittingTally";
+import { decideViewing } from "@ValenceServer/history/decideViewing";
+import { createSittingTally } from "@ValenceServer/history/createSittingTally";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { HistoryService, Viewing } from "./HistoryService";
+import type { HistoryService, Viewing } from "@ValenceServer/history/HistoryService";
 import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
-import { summariseViewings } from "./summariseViewings";
-import { tallyViewings } from "./tallyViewings";
+import { summariseViewings } from "@ValenceServer/history/summariseViewings";
+import { tallyViewings } from "@ValenceServer/history/tallyViewings";
 
 const TALLIES_AT_ONCE = 500;
 

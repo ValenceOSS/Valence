@@ -3,8 +3,8 @@ import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/pglite";
 import { integer, pgTable, text } from "drizzle-orm/pg-core";
 import { beforeAll, describe, expect, it } from "vitest";
-import { uploadPiecesWith } from "./uploadPiecesWith";
-import type { AnyDatabase } from "./AnyDatabase";
+import { uploadPiecesWith } from "@ValenceDatabase/postgres/uploadPiecesWith";
+import type { AnyDatabase } from "@ValenceDatabase/postgres/AnyDatabase";
 
 const PIECES = pgTable("pieces", {
   id: text("id").primaryKey(),

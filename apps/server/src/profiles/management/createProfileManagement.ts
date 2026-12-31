@@ -8,7 +8,7 @@ import type { ProfileControlsChange } from "@ValenceContracts/schemas/ProfileCon
 import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
 import { KIDS_HIGHEST_AGE } from "@ValenceContracts/constants/KIDS_HIGHEST_AGE";
 import { AGE_RATED_LIBRARY_KINDS } from "@ValenceContracts/constants/AGE_RATED_LIBRARY_KINDS";
-import { KIDS_CONTROLS } from "./KIDS_CONTROLS";
+import { KIDS_CONTROLS } from "@ValenceServer/profiles/management/KIDS_CONTROLS";
 import type { ProfileLibrary } from "@ValenceContracts/schemas/ProfileLibraries";
 import type { ChooseProfile } from "@ValenceContracts/schemas/ProfilePin";
 import type {
@@ -31,9 +31,9 @@ import type { ProfileLimits } from "@ValenceServer/profiles/limits/ProfileLimits
 import type { Acting } from "@ValenceServer/profiles/acting/Acting";
 import type { PluginService } from "@ValenceServer/plugins/service/createPluginService";
 import type { ProfilePlugin } from "@ValenceContracts/schemas/ProfilePlugins";
-import { lockAfter } from "./lockAfter";
-import type { ProfileAnswer } from "./ProfileAnswer";
-import type { ProfileManager } from "./ProfileManager";
+import { lockAfter } from "@ValenceServer/profiles/management/lockAfter";
+import type { ProfileAnswer } from "@ValenceServer/profiles/management/ProfileAnswer";
+import type { ProfileManager } from "@ValenceServer/profiles/management/ProfileManager";
 
 type ProfileManagementNeeds = {
   profiles: ProfileService;

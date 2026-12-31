@@ -13,7 +13,7 @@ import { Button } from "@ValenceTv/components/Button/Button";
 import { OnScreenStrip } from "@ValenceTv/screens/Player/components/OnScreenStrip/OnScreenStrip";
 import { Scrubber } from "@ValenceTv/screens/Player/components/Scrubber/Scrubber";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { PlayerControlsProps } from "./PlayerControls.types";
+import type { PlayerControlsProps } from "@ValenceTv/screens/Player/components/PlayerControls/PlayerControls.types";
 import { t } from "@ValenceI18n/t";
 import { Shade } from "@ValenceTv/components/Shade/Shade";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";

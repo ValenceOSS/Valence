@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { sendPlacement } from "./sendPlacement";
+import { sendPlacement } from "@ValenceServer/transcoder/sendPlacement";
 
 const spreading = () =>
   Promise.resolve({

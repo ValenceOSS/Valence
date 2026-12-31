@@ -1,4 +1,4 @@
-import type { EpisodeExpression } from "./EpisodeExpression.types";
+import type { EpisodeExpression } from "@ValenceServer/library/naming/EpisodeExpression.types";
 
 const PLAIN = {
   isNamed: false,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createCoalescer } from "./createCoalescer";
-import type { Coalesced, Schedule } from "./createCoalescer";
+import { createCoalescer } from "@ValenceServer/realtime/createCoalescer";
+import type { Coalesced, Schedule } from "@ValenceServer/realtime/createCoalescer";
 
 const createClock = () => {
   const due: { run: () => void; cancelled: boolean }[] = [];

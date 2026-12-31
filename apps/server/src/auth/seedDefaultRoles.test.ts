@@ -8,10 +8,10 @@ import { CHAPTER_SETTINGS_DEFAULTS } from "@ValenceContracts/schemas/ChapterSett
 import { PRE_ROLL_DEFAULTS } from "@ValenceContracts/schemas/PreRollSettings";
 import { describe, expect, it } from "vitest";
 import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
-import { createMemoryPermissionService } from "./createMemoryPermissionService";
-import { seedDefaultRoles } from "./seedDefaultRoles";
+import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
+import { seedDefaultRoles } from "@ValenceServer/auth/seedDefaultRoles";
 import { EVERY_APP_ALLOWED } from "@ValenceContracts/schemas/AllowedApps";
-import type { SeedableAccount } from "./seedDefaultRoles";
+import type { SeedableAccount } from "@ValenceServer/auth/seedDefaultRoles";
 
 const emptySettings = () =>
   createMemorySettingsStore({

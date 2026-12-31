@@ -10,8 +10,8 @@ import { SlidingMark } from "@ValenceUI/SlidingMark";
 import { cn } from "@ValenceUI/cn";
 import { stillTransition, spring } from "@ValenceUI/animations/reveal";
 import { t } from "@ValenceI18n/t";
-import { SidebarCount } from "./components/SidebarCount/SidebarCount";
-import type { SidebarGroupProps } from "./SidebarGroup.types";
+import { SidebarCount } from "@ValenceUI/SidebarCount";
+import type { SidebarGroupProps } from "@ValenceUI/SidebarGroup.types";
 
 const TRACK = [
   "relative ms-[1.0625rem] ps-2.5",

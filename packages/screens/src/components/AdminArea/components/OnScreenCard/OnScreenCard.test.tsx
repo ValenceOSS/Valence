@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { OnScreenCard } from "./OnScreenCard";
+import { OnScreenCard } from "@ValenceScreens/components/AdminArea/components/OnScreenCard/OnScreenCard";
 
 const settings = vi.hoisted(() => ({ findsFaces: false, findsSongs: true }));
 

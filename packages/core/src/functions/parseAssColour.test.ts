@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseAssAlpha, parseAssColour } from "./parseAssColour";
+import { parseAssAlpha, parseAssColour } from "@ValenceCore/functions/parseAssColour";
 
 describe("reading a colour the way Advanced SubStation writes one", () => {
   it("reads the channels backwards, because the format stores them that way", () => {

@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { RequestFailed } from "@ValenceClient/query/RequestFailed";
-import { FolderBrowser } from "./FolderBrowser";
+import { FolderBrowser } from "@ValenceScreens/components/AdminArea/components/FolderBrowser/FolderBrowser";
 import type { FolderListing } from "@ValenceContracts/schemas/Folder";
 
 const fetchFoldersMock = vi.hoisted(() => vi.fn());

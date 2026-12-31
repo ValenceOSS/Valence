@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isTheAlbum } from "./isTheAlbum";
+import { isTheAlbum } from "@ValenceRequests/mediaRequests/isTheAlbum";
 
 const REQUEST = {
   title: "Revolution 909",

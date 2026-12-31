@@ -18,7 +18,7 @@ import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { CollectionOrderSchema } from "@ValenceContracts/schemas/Collection";
 import type { CollectionOrder } from "@ValenceContracts/schemas/Collection";
-import type { ACollectionProps } from "./ACollection.types";
+import type { ACollectionProps } from "@ValenceMobile/components/ACollection/ACollection.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";

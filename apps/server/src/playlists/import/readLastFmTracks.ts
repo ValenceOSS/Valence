@@ -1,8 +1,8 @@
 import { z } from "zod";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
-import type { ImportedList } from "./ImportedSong";
-import { secondsOf } from "./secondsOf";
-import { seconds } from "./seconds";
+import type { ImportedList } from "@ValenceServer/playlists/import/ImportedSong";
+import { secondsOf } from "@ValenceServer/playlists/import/secondsOf";
+import { seconds } from "@ValenceServer/playlists/import/seconds";
 
 const MOST_LOVED = 1000;
 

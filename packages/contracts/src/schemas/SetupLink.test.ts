@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { SetupLinkLifetimeSchema, SetupRedemptionSchema, UsernameSchema } from "./SetupLink";
+import {
+  SetupLinkLifetimeSchema,
+  SetupRedemptionSchema,
+  UsernameSchema,
+} from "@ValenceContracts/schemas/SetupLink";
 
 describe("SetupLink", () => {
   it("offers a link for one, seven or thirty days and nothing else", () => {

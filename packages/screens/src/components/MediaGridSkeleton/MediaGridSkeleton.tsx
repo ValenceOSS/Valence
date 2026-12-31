@@ -1,7 +1,7 @@
 import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { leastCardWidth } from "@ValenceScreens/library/leastCardWidth";
-import type { MediaGridSkeletonProps } from "./MediaGridSkeleton.types";
+import type { MediaGridSkeletonProps } from "@ValenceScreens/components/MediaGridSkeleton/MediaGridSkeleton.types";
 
 const CARDS = Array.from({ length: 24 }, (_, index) => index);
 

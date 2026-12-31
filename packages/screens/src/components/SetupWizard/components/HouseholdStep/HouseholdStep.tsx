@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight as ArrowRightIcon } from "@keyline-icons/react/fill";
-import { Button } from "@ValenceUI/Button";
-import { Icon } from "@ValenceUI/Icon";
-import { Spinner } from "@ValenceUI/Spinner";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { createProfile } from "@ValenceClient/profiles/fetchProfiles";
 import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { sessionQueries } from "@ValenceClient/query/sessionQueries";
@@ -13,7 +13,7 @@ import { PasskeyOffer } from "@ValenceScreens/components/PasskeyOffer/PasskeyOff
 import { ProfileRoster } from "@ValenceScreens/components/ProfileRoster/ProfileRoster";
 import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
 import type { ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
-import type { HouseholdStepProps } from "./HouseholdStep.types";
+import type { HouseholdStepProps } from "@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep.types";
 
 /**
  * The people who watch on this account, each with a profile of their own, and a passkey for
@@ -54,23 +54,18 @@ const HouseholdStep = ({ onBack, onContinue }: HouseholdStepProps) => {
     <SetupStepFrame
       title={t("screens.setupWizard.householdStep.whoWatchesHereHeading")}
       lead={t("screens.setupWizard.householdStep.eachPersonGetsAProfile")}
-      back={
-        <Button variant="ghost" onClick={onBack}>
-          {t("common.back")}
-        </Button>
-      }
+      onBack={onBack}
       actions={
-        <Button variant="confirm" size="lg" disabled={people.isPending} onClick={onContinue}>
+        <Button variant="primary" morph={false} disabled={people.isPending} onClick={onContinue}>
           {t("common.continue")}
-          <Icon of={ArrowRightIcon} size={16} />
         </Button>
       }
     >
       {people.isPending ? (
-        <Spinner size="sm" label={t("screens.profileGate.readingWhoIsHere")} />
+        <Spinner label={t("screens.profileGate.readingWhoIsHere")} />
       ) : (
         <>
-          <section className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3">
             <ProfileRoster
               profiles={people.data?.profiles ?? []}
               menuFor={(profile) => (
@@ -84,24 +79,16 @@ const HouseholdStep = ({ onBack, onContinue }: HouseholdStepProps) => {
               onAdd={add}
             />
 
-            {problem === null ? null : (
-              <p role="alert" className="text-sm text-danger">
-                {problem}
-              </p>
-            )}
-          </section>
+            {problem === null ? null : <Alert tone="error" title={problem} />}
+          </div>
 
-          <section className="flex flex-col gap-3">
-            <h2 className="text-sm font-semibold text-text">
-              {t("screens.householdOnboarding.passkey")}
-            </h2>
-
-            <p className="text-sm leading-relaxed text-text-muted">
+          <Section title={t("screens.householdOnboarding.passkey")}>
+            <p className="text-sm text-muted">
               {t("screens.householdOnboarding.aPasskeyIsOptional")}
             </p>
 
-            <PasskeyOffer className="max-w-sm" />
-          </section>
+            <PasskeyOffer />
+          </Section>
         </>
       )}
     </SetupStepFrame>

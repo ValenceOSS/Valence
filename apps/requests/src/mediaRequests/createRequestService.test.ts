@@ -4,9 +4,9 @@ import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRec
 import { aProfile } from "@ValenceRequests/testing/aProfile";
 import { anAnimeShow } from "@ValenceRequests/testing/anAnimeShow";
 import { aScratchDatabase } from "#dialect/aScratchDatabase";
-import { createDatabaseMediaRequestStore } from "./createDatabaseMediaRequestStore";
-import { createDatabaseRequestItemStore } from "./createDatabaseRequestItemStore";
-import { createRequestService } from "./createRequestService";
+import { createDatabaseMediaRequestStore } from "@ValenceRequests/mediaRequests/createDatabaseMediaRequestStore";
+import { createDatabaseRequestItemStore } from "@ValenceRequests/mediaRequests/createDatabaseRequestItemStore";
+import { createRequestService } from "@ValenceRequests/mediaRequests/createRequestService";
 import type { MediaRequestDraft } from "@ValenceContracts/schemas/MediaRequest";
 import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";

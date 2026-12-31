@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DeviceProfileSchema } from "@ValenceContracts/schemas/DeviceProfile";
-import { fallbackEncodeKbpsFor } from "./fallbackEncodeKbpsFor";
+import { fallbackEncodeKbpsFor } from "@ValenceCore/functions/fallbackEncodeKbpsFor";
 
 const browser = DeviceProfileSchema.parse({
   schemaVersion: 1,

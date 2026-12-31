@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aKeptSession } from "./aKeptSession";
+import { aKeptSession } from "@ValenceClient/downloads/aKeptSession";
 
 const MEDIA_ID = "9c858901-8a57-4791-81fe-4c455b099bc9";
 

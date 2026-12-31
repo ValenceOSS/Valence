@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ArrReleaseSchema } from "@ValenceRequests/arrApps/schemas/ArrReleaseSchema";
-import { releaseFromArr } from "./releaseFromArr";
+import { releaseFromArr } from "@ValenceRequests/arrApps/releaseFromArr";
 
 const APP = "3f0e8a52-7b1c-4d2e-9f3a-5b6c7d8e9f01";
 

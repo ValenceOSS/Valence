@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { customFormatOf } from "./customFormatOf";
+import { customFormatOf } from "@ValenceRequests/arrImport/customFormatOf";
 
 /**
  * A custom format's specification, matching on the value given.

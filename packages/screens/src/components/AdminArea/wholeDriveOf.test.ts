@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { wholeDriveOf } from "./wholeDriveOf";
+import { wholeDriveOf } from "@ValenceScreens/components/AdminArea/wholeDriveOf";
 
 const disk = (mountPoint: string, device: string, totalBytes: number, availableBytes: number) => ({
   mountPoint,

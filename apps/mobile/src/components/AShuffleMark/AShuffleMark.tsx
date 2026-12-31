@@ -3,7 +3,7 @@ import { Sparkle as SparkleFilled } from "@keyline-icons/react-native/fill";
 import { StyleSheet, View } from "react-native";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AShuffleMarkProps } from "./AShuffleMark.types";
+import type { AShuffleMarkProps } from "@ValenceMobile/components/AShuffleMark/AShuffleMark.types";
 
 const ROOM = 18;
 

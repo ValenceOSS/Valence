@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { releaseDateOf } from "./releaseDateOf";
+import { releaseDateOf } from "@ValenceRequests/mediaRequests/releaseDateOf";
 
 const DATES = { theatrical: "2021-10-22", digital: "2021-12-03", physical: "2022-01-11" };
 

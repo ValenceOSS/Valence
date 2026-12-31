@@ -1,4 +1,4 @@
-import type { WebhookAttempt, WebhookTarget } from "./deliverWebhook";
+import type { WebhookAttempt, WebhookTarget } from "@ValenceServer/webhooks/deliverWebhook";
 import type { WebhookOccurrence } from "@ValenceServer/events/EventBus";
 import type {
   CustomWebhook,

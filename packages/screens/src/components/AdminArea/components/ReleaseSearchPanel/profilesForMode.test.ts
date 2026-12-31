@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aQualityProfile } from "@ValenceScreens/testing/aQualityProfile";
-import { profilesForMode } from "./profilesForMode";
+import { profilesForMode } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/profilesForMode";
 
 const HD = aQualityProfile({ id: "hd", name: "HD", kind: "video" });
 

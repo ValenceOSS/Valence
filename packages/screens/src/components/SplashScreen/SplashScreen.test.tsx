@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { SplashScreen } from "./SplashScreen";
-import { splashIntro } from "./splashIntro";
+import { SplashScreen } from "@ValenceScreens/components/SplashScreen/SplashScreen";
+import { splashIntro } from "@ValenceScreens/components/SplashScreen/splashIntro";
 import type * as MotionReact from "motion/react";
 
 const motion = vi.hoisted(() => ({ isReduced: false }));

@@ -8,7 +8,7 @@ import {
   listenedOffline,
   rememberListenedOffline,
   sendListenedOffline,
-} from "./listenedOffline";
+} from "@ValenceClient/offline/listenedOffline";
 
 const RED_RISING = "6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0b0b";
 

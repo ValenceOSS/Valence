@@ -1,6 +1,6 @@
 import { Animated, ScrollView, StyleSheet, Text } from "react-native";
 import { useMarquee } from "@ValenceNative/motion/useMarquee";
-import type { MarqueeProps } from "./Marquee.types";
+import type { MarqueeProps } from "@ValenceTv/screens/NowPlaying/components/Marquee/Marquee.types";
 
 const POINTS_A_SECOND = 60;
 

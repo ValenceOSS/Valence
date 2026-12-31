@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sourceOfKeptMusic } from "./sourceOfKeptMusic";
+import { sourceOfKeptMusic } from "@ValenceClient/downloads/sourceOfKeptMusic";
 
 describe("sourceOfKeptMusic", () => {
   it("says an album is playing from that album", () => {

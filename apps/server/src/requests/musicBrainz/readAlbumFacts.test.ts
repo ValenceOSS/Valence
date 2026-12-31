@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { readAlbumFacts } from "./readAlbumFacts";
-import { describeAlbumForRequest } from "./describeAlbumForRequest";
+import { readAlbumFacts } from "@ValenceServer/requests/musicBrainz/readAlbumFacts";
+import { describeAlbumForRequest } from "@ValenceServer/requests/musicBrainz/describeAlbumForRequest";
 
 const GROUP = {
   id: "00000000-0000-4000-8000-000000000001",

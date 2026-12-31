@@ -1,8 +1,8 @@
 import { toMessage } from "@ValenceI18n/toMessage";
 import { describe, expect, it } from "vitest";
-import { standTitles } from "./standTitles";
+import { standTitles } from "@ValenceServer/requests/catalogue/standTitles";
 import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
-import type { CatalogueLookup } from "./CatalogueLookup";
+import type { CatalogueLookup } from "@ValenceServer/requests/catalogue/CatalogueLookup";
 
 /**
  * A library holding what it is given, and nothing else.

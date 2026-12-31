@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchWordsOf } from "./searchWordsOf";
+import { searchWordsOf } from "@ValenceRequests/annas/searchWordsOf";
 
 describe("searchWordsOf", () => {
   it("puts words alike, whatever case, punctuation or width they were written in", () => {

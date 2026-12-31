@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Alert } from "./Alert";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
 
 describe("Alert", () => {
   it("announces an error at once", () => {

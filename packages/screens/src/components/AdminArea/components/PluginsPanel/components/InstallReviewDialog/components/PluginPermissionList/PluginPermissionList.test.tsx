@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PluginPermissionList } from "./PluginPermissionList";
+import { PluginPermissionList } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/PluginPermissionList/PluginPermissionList";
 
 describe("PluginPermissionList", () => {
   it("says each permission in plain words", () => {

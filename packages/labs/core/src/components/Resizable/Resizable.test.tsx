@@ -2,8 +2,8 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { reduceMotion } from "@ValenceLabs/core/testing/reduceMotion";
-import type { ResizableProps } from "./Resizable.types";
-import { Resizable } from "./Resizable";
+import type { ResizableProps } from "@ValenceLabs/core/components/Resizable/Resizable.types";
+import { Resizable } from "@ValenceLabs/core/components/Resizable/Resizable";
 
 const panel = (props: Partial<ResizableProps> = {}) => (
   <Resizable label="Resize" defaultWidth={300} minWidth={200} maxWidth={400} {...props}>

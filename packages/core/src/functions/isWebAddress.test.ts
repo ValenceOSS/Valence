@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isWebAddress } from "./isWebAddress";
+import { isWebAddress } from "@ValenceCore/functions/isWebAddress";
 
 describe("isWebAddress", () => {
   it("takes an address on the web, secure or not", () => {

@@ -4,7 +4,7 @@ import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { APoster } from "@ValenceMobile/components/APoster/APoster";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
-import type { AMediaBlockProps } from "./AMediaBlock.types";
+import type { AMediaBlockProps } from "@ValenceMobile/components/APluginSurface/components/AMediaBlock/AMediaBlock.types";
 
 /**
  * A title from the library that a plugin points to, drawn as the app draws any title — from the

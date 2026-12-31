@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { finishSetupFlow } from "./finishSetupFlow";
+import { finishSetupFlow } from "@ValenceClient/setup/finishSetupFlow";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

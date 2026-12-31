@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toCuePlacement } from "./toCuePlacement";
+import { toCuePlacement } from "@ValenceScreens/playback/toCuePlacement";
 
 describe("where on the picture a placed line goes", () => {
   it("puts a line at the point the script named", () => {

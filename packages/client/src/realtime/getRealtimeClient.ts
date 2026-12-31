@@ -1,8 +1,8 @@
-import { createRealtimeClient } from "./createRealtimeClient";
+import { createRealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
-import { realtimeBackoffMs } from "./realtimeBackoffMs";
+import { realtimeBackoffMs } from "@ValenceClient/realtime/realtimeBackoffMs";
 import { isOnJellyfin } from "@ValenceClient/jellyfin/isOnJellyfin";
-import type { RealtimeClient } from "./createRealtimeClient";
+import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
 
 let client: RealtimeClient | null = null;
 

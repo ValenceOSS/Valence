@@ -4,7 +4,7 @@ import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { DeviceList } from "./DeviceList";
+import { DeviceList } from "@ValenceScreens/components/DeviceList/DeviceList";
 import type { Device } from "@ValenceClient/account/fetchDevices";
 import type { Refusal } from "@ValenceClient/admin/readRefusal";
 

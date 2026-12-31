@@ -1,4 +1,4 @@
-import type { FrontPlayer } from "./frontPlayer";
+import type { FrontPlayer } from "@ValenceScreens/listening/frontPlayer";
 
 /**
  * Whether the foot of the page belongs to the audiobook rather than the music: there has to be a

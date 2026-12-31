@@ -1,12 +1,14 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
 import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
-import { APageColumn } from "./components/APageColumn/APageColumn";
-import { APageScrubber } from "./APageScrubber";
+import { APageColumn } from "@ValenceMobile/components/APageScrubber/components/APageColumn/APageColumn";
+import { APageScrubber } from "@ValenceMobile/components/APageScrubber/APageScrubber";
 
 jest.mock("@ValenceMobile/platform/drawsNatively", () => ({ drawsNatively: jest.fn(() => true) }));
 
-jest.mock("./components/APageColumn/APageColumn", () => ({ APageColumn: jest.fn(() => null) }));
+jest.mock("@ValenceMobile/components/APageScrubber/components/APageColumn/APageColumn", () => ({
+  APageColumn: jest.fn(() => null),
+}));
 
 const PICTURES = ["http://one.local:8420/small/1", "http://one.local:8420/small/2"];
 

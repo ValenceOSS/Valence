@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react-native";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { NOW_PLAYING } from "@ValenceMobile/components/ATrackList/NOW_PLAYING";
-import { ATrackListRow } from "./ATrackListRow";
+import { ATrackListRow } from "@ValenceMobile/components/ATrackList/components/ATrackListRow/ATrackListRow";
 
 /**
  * Draws one row under whatever is said to be playing.

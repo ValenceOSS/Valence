@@ -1,6 +1,6 @@
 import { act, render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { RailCardPreview } from "./RailCardPreview";
+import { RailCardPreview } from "@ValenceScreens/components/RailCard/components/RailCardPreview/RailCardPreview";
 
 const heard = vi.hoisted(() => {
   const said: { playing: (playing: boolean) => void } = { playing: () => undefined };

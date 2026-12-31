@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchWordRules } from "./fetchWordRules";
+import { fetchWordRules } from "@ValenceClient/admin/fetchWordRules";
 
 const RULE = { field: "genres" as const, find: "Sci-Fi", replace: "Science Fiction" };
 

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createSongFinder } from "./createSongFinder";
+import { createSongFinder } from "@ValenceServer/onScreen/createSongFinder";
 
 const TITLE = {
   path: "/shows/one.mkv",

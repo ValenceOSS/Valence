@@ -1,6 +1,6 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { LogoProps } from "./Logo.types";
-import "./logo.css";
+import type { LogoProps } from "@ValenceLabs/core/components/Logo/Logo.types";
+import "@ValenceLabs/core/components/Logo/logo.css";
 
 const MARK = "/valence-logo.svg";
 

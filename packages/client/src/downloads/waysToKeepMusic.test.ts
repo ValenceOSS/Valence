@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { AUDIO_QUALITY_DETAILS, AUDIO_QUALITY_LABELS } from "@ValenceContracts/schemas/Music";
-import { waysToKeepMusic } from "./waysToKeepMusic";
+import { waysToKeepMusic } from "@ValenceClient/downloads/waysToKeepMusic";
 
 describe("waysToKeepMusic", () => {
   it("offers every quality, best first, each with roughly the room it takes", () => {

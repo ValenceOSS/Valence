@@ -2,7 +2,7 @@ import { render } from "@testing-library/react-native";
 import { StyleSheet, Text } from "react-native";
 import { z } from "zod";
 import { makeMutable } from "react-native-reanimated";
-import { ARowSlot } from "./ARowSlot";
+import { ARowSlot } from "@ValenceMobile/components/AWhoIsWatching/components/AFaceRow/components/ARowSlot/ARowSlot";
 
 const PlacedSchema = z.object({
   opacity: z.number(),

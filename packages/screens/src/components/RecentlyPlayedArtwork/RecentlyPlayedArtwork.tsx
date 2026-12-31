@@ -5,7 +5,7 @@ import { MixArtwork } from "@ValenceScreens/components/MixArtwork/MixArtwork";
 import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
 import { PlaylistArt } from "@ValenceScreens/components/PlaylistArt/PlaylistArt";
 import { recentlyPlayedEntryOf } from "@ValenceScreens/music/recentlyPlayedEntryOf";
-import type { RecentlyPlayedArtworkProps } from "./RecentlyPlayedArtwork.types";
+import type { RecentlyPlayedArtworkProps } from "@ValenceScreens/components/RecentlyPlayedArtwork/RecentlyPlayedArtwork.types";
 
 /**
  * The picture of a place music was played from lately: an album's cover, an artist's photo in a

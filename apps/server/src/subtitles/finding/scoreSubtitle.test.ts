@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { scoreSubtitle } from "./scoreSubtitle";
-import type { SubtitleVideo } from "./SubtitleVideo";
+import { scoreSubtitle } from "@ValenceServer/subtitles/finding/scoreSubtitle";
+import type { SubtitleVideo } from "@ValenceServer/subtitles/finding/SubtitleVideo";
 
 const FILM: SubtitleVideo = {
   kind: "movie",

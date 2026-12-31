@@ -8,7 +8,7 @@ import { fetchPluginContributions } from "@ValenceClient/plugins/fetchPluginCont
 import { choosePluginTheme, chosenPluginTheme } from "@ValenceClient/plugins/pluginThemeChoice";
 import { keepPluginTheme } from "@ValenceClient/plugins/keepPluginTheme";
 import { keptPluginTheme } from "@ValenceClient/plugins/keptPluginTheme";
-import { usePluginThemeInStep } from "./usePluginThemeInStep";
+import { usePluginThemeInStep } from "@ValenceMobile/plugins/usePluginThemeInStep";
 
 jest.mock("@ValenceClient/plugins/fetchPluginContributions", () => ({
   fetchPluginContributions: jest.fn(),

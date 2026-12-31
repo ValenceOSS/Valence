@@ -1,5 +1,5 @@
 import { ProxyAgent, fetch as fetchThrough } from "undici";
-import { FINAL_ADDRESS } from "./FINAL_ADDRESS";
+import { FINAL_ADDRESS } from "@ValenceServer/live/FINAL_ADDRESS";
 
 /**
  * How live TV reaches the outside world: straight out, or through a proxy where one is set, such as

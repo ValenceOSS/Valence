@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { FolderView } from "./FolderView";
+import { FolderView } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/FolderView";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { LibraryEntry, LibraryFolder } from "@ValenceContracts/schemas/LibraryFiles";
 

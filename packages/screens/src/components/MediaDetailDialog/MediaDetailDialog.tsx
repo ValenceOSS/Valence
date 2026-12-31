@@ -88,7 +88,7 @@ import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
 import { usePreferredCopy } from "@ValenceClient/linking/usePreferredCopy";
 import { whichCopyToPlay } from "@ValenceClient/linking/whichCopyToPlay";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import type { MediaDetailDialogProps } from "./MediaDetailDialog.types";
+import type { MediaDetailDialogProps } from "@ValenceScreens/components/MediaDetailDialog/MediaDetailDialog.types";
 import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
 import { toListMessage } from "@ValenceI18n/toListMessage";

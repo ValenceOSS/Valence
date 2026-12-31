@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bytesPerHour } from "./bytesPerHour";
+import { bytesPerHour } from "@ValenceCore/functions/bytesPerHour";
 
 describe("bytesPerHour", () => {
   it("turns a bitrate into what an hour of it costs", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bytesOf } from "./bytesOf";
+import { bytesOf } from "@ValenceRequests/solver/bytesOf";
 
 describe("bytesOf", () => {
   it("reads the bytes after the comma", () => {

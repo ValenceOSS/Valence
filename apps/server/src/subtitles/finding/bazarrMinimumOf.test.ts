@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bazarrMinimumOf } from "./bazarrMinimumOf";
+import { bazarrMinimumOf } from "@ValenceServer/subtitles/finding/bazarrMinimumOf";
 
 describe("bazarrMinimumOf", () => {
   it("gives a score below a close match Bazarr’s default for its kind", () => {

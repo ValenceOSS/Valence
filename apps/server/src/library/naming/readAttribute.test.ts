@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readAttribute } from "./readAttribute";
+import { readAttribute } from "@ValenceServer/library/naming/readAttribute";
 
 const CASES: [string, "tmdbid" | "tvdbid" | "imdbid", string | null][] = [
   ["Superman: Red Son [imdbid=tt10985510]", "imdbid", "tt10985510"],

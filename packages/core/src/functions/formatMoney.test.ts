@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatMoney } from "./formatMoney";
+import { formatMoney } from "@ValenceCore/functions/formatMoney";
 
 describe("formatMoney", () => {
   it("shortens millions and billions", () => {

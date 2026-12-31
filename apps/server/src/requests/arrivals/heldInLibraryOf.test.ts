@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { heldInLibraryOf } from "./heldInLibraryOf";
+import { heldInLibraryOf } from "@ValenceServer/requests/arrivals/heldInLibraryOf";
 import type { SeriesFile } from "@ValenceServer/requests/catalogue/SeriesFile";
 
 /**

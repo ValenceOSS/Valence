@@ -18,7 +18,7 @@ import { UseAPasskey } from "@ValenceMobile/components/UseAPasskey/UseAPasskey";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheServer } from "@ValenceMobile/hooks/useTheServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheWayInProps } from "./TheWayIn.types";
+import type { TheWayInProps } from "@ValenceMobile/components/TheWayIn/TheWayIn.types";
 import { ABadge } from "@ValenceMobile/components/ABadge/ABadge";
 import { useIsDemoServer } from "@ValenceClient/about/useIsDemoServer";
 import { t } from "@ValenceI18n/t";

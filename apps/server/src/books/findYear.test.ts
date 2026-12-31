@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findYear } from "./findYear";
+import { findYear } from "@ValenceServer/books/findYear";
 
 describe("findYear", () => {
   it("prefers a bracketed year to a bare one", () => {

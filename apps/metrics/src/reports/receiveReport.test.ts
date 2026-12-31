@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aReport } from "@ValenceMetrics/testing/aReport";
-import { recordReport } from "./recordReport";
-import { BODY_LIMIT, receiveReport } from "./receiveReport";
+import { recordReport } from "@ValenceMetrics/reports/recordReport";
+import { BODY_LIMIT, receiveReport } from "@ValenceMetrics/reports/receiveReport";
 
 vi.mock("@ValenceMetrics/db/openDatabase", () => ({ openDatabase: vi.fn(() => ({})) }));
 
-vi.mock("./recordReport", () => ({ recordReport: vi.fn() }));
+vi.mock("@ValenceMetrics/reports/recordReport", () => ({ recordReport: vi.fn() }));
 
 const posting = (body: string) =>
   new Request("http://metrics.test/api/v1/reports", { method: "POST", body });

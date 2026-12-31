@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useFadingStops } from "./useFadingStops";
-import type { Stop } from "./useFadingStops";
+import { useFadingStops } from "@ValenceUI/useFadingStops";
+import type { Stop } from "@ValenceUI/useFadingStops";
 
 const RED: Stop = [1, 0, 0, 1];
 

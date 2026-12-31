@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PERMISSIONS } from "@ValenceContracts/schemas/Permission";
-import { groupPermissions } from "./groupPermissions";
+import { groupPermissions } from "@ValenceClient/admin/groupPermissions";
 
 describe("groupPermissions", () => {
   it("answers nothing for an empty catalogue", () => {

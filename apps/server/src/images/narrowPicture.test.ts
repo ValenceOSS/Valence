@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { narrowPicture } from "./narrowPicture";
+import { narrowPicture } from "@ValenceServer/images/narrowPicture";
 
 /**
  * A plain picture of a given width, as PNG.

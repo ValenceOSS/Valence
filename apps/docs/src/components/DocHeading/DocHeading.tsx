@@ -1,6 +1,6 @@
 import { createElement } from "react";
 import { cn } from "@ValenceUI/cn";
-import type { DocHeadingProps } from "./DocHeading.types";
+import type { DocHeadingProps } from "@ValenceDocs/components/DocHeading/DocHeading.types";
 
 const LEVEL_CLASSES = {
   2: "mt-14 border-b border-border/50 pb-3 text-2xl font-semibold leading-tight tracking-[-0.02em]",

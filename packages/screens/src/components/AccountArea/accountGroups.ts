@@ -39,7 +39,7 @@ import { glyphFor } from "@ValenceSDK/surface/glyphFor";
 import { PLUGIN_PAGE_ICONS } from "@ValenceScreens/components/AccountArea/PLUGIN_PAGE_ICONS";
 import { PLUGIN_PAGE_ACTIVE_ICONS } from "@ValenceScreens/components/AccountArea/PLUGIN_PAGE_ACTIVE_ICONS";
 import { t } from "@ValenceI18n/t";
-import type { PluginAccountPage } from "./AccountArea.types";
+import type { PluginAccountPage } from "@ValenceScreens/components/AccountArea/AccountArea.types";
 
 const SETTINGS_PAGES: ReadonlySet<string> = new Set([
   "profile",

@@ -4,7 +4,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
-import { APluginSurface } from "./APluginSurface";
+import { APluginSurface } from "@ValenceMobile/components/APluginSurface/APluginSurface";
 
 jest.mock("@ValenceClient/library/fetchLibrary", () => ({
   ...jest.requireActual<object>("@ValenceClient/library/fetchLibrary"),

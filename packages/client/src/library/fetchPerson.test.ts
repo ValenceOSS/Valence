@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchPerson, fetchPersonCredits } from "./fetchPerson";
+import { fetchPerson, fetchPersonCredits } from "@ValenceClient/library/fetchPerson";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type FetchLike = (

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gatherParameters } from "./gatherParameters";
+import { gatherParameters } from "@ValenceServer/plugins/routes/gatherParameters";
 
 describe("gatherParameters", () => {
   it("keeps every value of a name in the order it came", () => {

@@ -8,7 +8,7 @@ import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemote
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AServerChoiceProps } from "./AServerChoice.types";
+import type { AServerChoiceProps } from "@ValenceMobile/components/WhereIsYourValence/components/AServerChoice/AServerChoice.types";
 import { t } from "@ValenceI18n/t";
 import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 

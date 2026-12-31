@@ -29,7 +29,7 @@ import { AThemeChoice } from "@ValenceMobile/components/AThemeChoice/AThemeChoic
 import { ALanguageChoice } from "@ValenceMobile/components/ALanguageChoice/ALanguageChoice";
 import { APluginPage } from "@ValenceMobile/components/APluginPage/APluginPage";
 import { pluginPageOf } from "@ValenceMobile/plugins/pluginPageOf";
-import type { AnAccountPanelProps } from "./AnAccountPanel.types";
+import type { AnAccountPanelProps } from "@ValenceMobile/components/TheAccount/components/AnAccountPanel/AnAccountPanel.types";
 import { t } from "@ValenceI18n/t";
 
 /**

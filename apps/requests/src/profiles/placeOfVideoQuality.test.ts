@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeOfVideoQuality } from "./placeOfVideoQuality";
+import { placeOfVideoQuality } from "@ValenceRequests/profiles/placeOfVideoQuality";
 
 const QUALITIES = ["bluray-1080p", "webdl-1080p", "webdl-720p"] as const;
 

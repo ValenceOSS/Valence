@@ -1,4 +1,4 @@
-import { glowOf } from "./glowOf";
+import { glowOf } from "@ValenceNative/pictures/glowOf";
 
 describe("glowOf", () => {
   it("draws nothing from a colour it cannot read", () => {

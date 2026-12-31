@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
-import { compressedAudioFor } from "./compressedAudioFor";
+import { compressedAudioFor } from "@ValenceCore/functions/compressedAudioFor";
 
 const track = (channels: number): AudioStream => ({
   index: 1,

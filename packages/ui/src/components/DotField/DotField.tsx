@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { DotFieldProps } from "./DotField.types";
+import type { DotFieldProps } from "@ValenceUI/DotField.types";
 
 const FADES = {
   top: "[mask-image:linear-gradient(to_bottom,black_0%,black_25%,transparent_100%)]",

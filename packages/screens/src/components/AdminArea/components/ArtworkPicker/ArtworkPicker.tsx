@@ -5,7 +5,7 @@ import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { ArtworkChooser } from "@ValenceScreens/components/AdminArea/components/ArtworkChooser/ArtworkChooser";
-import type { ArtworkPickerProps } from "./ArtworkPicker.types";
+import type { ArtworkPickerProps } from "@ValenceScreens/components/AdminArea/components/ArtworkPicker/ArtworkPicker.types";
 import { t } from "@ValenceI18n/t";
 
 /**

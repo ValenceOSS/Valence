@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aShownRequest } from "@ValenceServer/testing/aShownRequest";
 import { aShownRequestItem } from "@ValenceServer/testing/aShownRequestItem";
-import { matchRematches } from "./matchRematches";
+import { matchRematches } from "@ValenceServer/requests/arrivals/matchRematches";
 
 const LOOKUP = {
   films: (ids: readonly string[]) =>

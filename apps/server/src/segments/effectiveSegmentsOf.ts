@@ -1,7 +1,7 @@
 import { SEGMENT_KINDS } from "@ValenceContracts/schemas/MediaSegment";
 import { SEGMENT_ORIGINS } from "@ValenceContracts/schemas/SegmentMarker";
 import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
-import type { HeldSegment } from "./HeldSegment";
+import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
 
 /**
  * Picks, for each kind of stretch, the one a player skips: a marker set by hand over one imported,

@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useFullscreen } from "./useFullscreen";
+import { useFullscreen } from "@ValenceScreens/reading/useFullscreen";
 
 const holder: { fullscreenElement: Element | null } = { fullscreenElement: null };
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { saveFanartKey } from "./saveFanartKey";
+import { saveFanartKey } from "@ValenceClient/admin/saveFanartKey";
 
 afterEach(() => {
   vi.unstubAllGlobals();

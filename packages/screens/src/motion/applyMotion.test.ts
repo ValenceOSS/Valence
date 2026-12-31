@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyMotion } from "./applyMotion";
+import { applyMotion } from "@ValenceScreens/motion/applyMotion";
 
 describe("applyMotion", () => {
   it("marks the document with a choice to be still", () => {

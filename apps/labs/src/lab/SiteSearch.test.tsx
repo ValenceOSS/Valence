@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SiteSearch } from "./SiteSearch";
+import { SiteSearch } from "@ValenceLabsSite/lab/SiteSearch";
 
 describe("SiteSearch", () => {
   it("opens the palette from Command K and switches the theme", async () => {

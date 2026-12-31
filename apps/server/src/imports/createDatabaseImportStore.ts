@@ -15,14 +15,14 @@ import {
   ImportCursorSchema,
   ImportRunOptionsSchema,
   ImportSourceDetailsSchema,
-} from "./ImportRecords";
+} from "@ValenceServer/imports/ImportRecords";
 import type {
   ImportRunChange,
   ImportRunOptions,
   ImportSourceDetails,
   StoredImportRun,
   StoredImportSource,
-} from "./ImportRecords";
+} from "@ValenceServer/imports/ImportRecords";
 
 type SourceRow = typeof importSource.$inferSelect;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderScaleFor } from "./renderScaleFor";
+import { renderScaleFor } from "@ValenceServer/books/renderScaleFor";
 
 describe("renderScaleFor", () => {
   it("draws an ordinary page at the scale wanted", () => {

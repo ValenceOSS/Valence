@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { WebhooksPicture } from "./WebhooksPicture";
+import { WebhooksPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/WebhooksVignette/components/WebhooksPicture/WebhooksPicture";
 
 describe("WebhooksPicture", () => {
   it("opens the failing webhook on the app’s own page, with its history", () => {

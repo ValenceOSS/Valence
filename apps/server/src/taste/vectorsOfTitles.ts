@@ -1,6 +1,6 @@
-import type { TasteVector } from "./TasteVector";
-import type { TitleTraits } from "./TitleTraits";
-import { unitOf } from "./unitOf";
+import type { TasteVector } from "@ValenceServer/taste/TasteVector";
+import type { TitleTraits } from "@ValenceServer/taste/TitleTraits";
+import { unitOf } from "@ValenceServer/taste/unitOf";
 
 const CAST_COUNTED = 6;
 

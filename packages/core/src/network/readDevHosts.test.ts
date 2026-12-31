@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readDevHosts } from "./readDevHosts";
+import { readDevHosts } from "@ValenceCore/network/readDevHosts";
 
 describe("reading the hosts a developer points at local services", () => {
   it("reads nothing from nothing", () => {

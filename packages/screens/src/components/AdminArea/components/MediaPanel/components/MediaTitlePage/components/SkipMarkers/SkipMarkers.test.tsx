@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import type { SegmentMarker } from "@ValenceContracts/schemas/SegmentMarker";
-import { SkipMarkers } from "./SkipMarkers";
+import { SkipMarkers } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/SkipMarkers/SkipMarkers";
 
 const MARKERS: SegmentMarker[] = [
   {

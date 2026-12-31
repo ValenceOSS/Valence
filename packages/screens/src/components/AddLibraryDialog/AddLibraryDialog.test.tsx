@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AddLibraryDialog } from "./AddLibraryDialog";
+import { AddLibraryDialog } from "@ValenceScreens/components/AddLibraryDialog/AddLibraryDialog";
 import type { Library } from "@ValenceContracts/schemas/Library";
 
 const createLibraryMock = vi.hoisted(() => vi.fn());

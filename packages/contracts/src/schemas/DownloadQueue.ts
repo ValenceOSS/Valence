@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
-import { ProblemCodeFieldSchema } from "./ProblemCode";
-import { DownloadClientKindSchema } from "./DownloadClient";
-import { ReleaseProtocolSchema } from "./Indexer";
-import { LibraryKindSchema } from "./Library";
-import { MediaRequestKindSchema } from "./MediaRequest";
+import { ProblemCodeFieldSchema } from "@ValenceContracts/schemas/ProblemCode";
+import { DownloadClientKindSchema } from "@ValenceContracts/schemas/DownloadClient";
+import { ReleaseProtocolSchema } from "@ValenceContracts/schemas/Indexer";
+import { LibraryKindSchema } from "@ValenceContracts/schemas/Library";
+import { MediaRequestKindSchema } from "@ValenceContracts/schemas/MediaRequest";
 
 const QUEUED_DOWNLOAD_STATES = [
   "queued",

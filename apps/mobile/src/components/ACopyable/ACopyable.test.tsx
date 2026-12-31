@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import { setStringAsync } from "expo-clipboard";
-import { ACopyable } from "./ACopyable";
+import { ACopyable } from "@ValenceMobile/components/ACopyable/ACopyable";
 
 describe("ACopyable", () => {
   it("copies what it holds to the clipboard when pressed, and says so", async () => {

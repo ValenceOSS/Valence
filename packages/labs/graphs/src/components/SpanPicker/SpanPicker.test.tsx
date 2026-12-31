@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SpanPicker } from "./SpanPicker";
+import { SpanPicker } from "@ValenceLabs/graphs/components/SpanPicker/SpanPicker";
 
 const values = Array.from({ length: 21 }, (_, i) => i % 5);
 

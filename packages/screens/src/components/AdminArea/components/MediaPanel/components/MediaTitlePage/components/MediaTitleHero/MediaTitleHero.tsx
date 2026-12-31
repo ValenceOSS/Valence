@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { MediaPoster } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaPoster/MediaPoster";
-import type { MediaTitleHeroProps } from "./MediaTitleHero.types";
+import type { MediaTitleHeroProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/MediaTitleHero/MediaTitleHero.types";
 
 /**
  * A title's page in Media, or one season or episode of it. Its backdrop runs across the top of the

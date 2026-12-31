@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PlaybackModeShare } from "./PlaybackModeShare";
+import { PlaybackModeShare } from "@ValenceScreens/components/AdminArea/components/PlaybackModeShare/PlaybackModeShare";
 
 describe("PlaybackModeShare", () => {
   it("says when nothing was played", () => {

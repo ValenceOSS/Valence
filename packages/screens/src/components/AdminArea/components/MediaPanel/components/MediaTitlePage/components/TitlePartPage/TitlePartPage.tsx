@@ -16,7 +16,7 @@ import { MediaTitleHero } from "@ValenceScreens/components/AdminArea/components/
 import { TitleDetails } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/TitleDetails";
 import { TitleHistory } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleHistory/TitleHistory";
 import type { TitleTab } from "@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types";
-import type { TitlePartPageProps } from "./TitlePartPage.types";
+import type { TitlePartPageProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePartPage/TitlePartPage.types";
 import { t } from "@ValenceI18n/t";
 
 const PART_TABS: readonly TitleTab[] = ["details", "people", "artwork", "files", "history"];

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Share } from "@ValenceContracts/schemas/Share";
-import { posterOfShare } from "./posterOfShare";
+import { posterOfShare } from "@ValenceClient/sharing/posterOfShare";
 
 const A_SHARE: Share = {
   id: "00000000-0000-4000-8000-00000000005a",

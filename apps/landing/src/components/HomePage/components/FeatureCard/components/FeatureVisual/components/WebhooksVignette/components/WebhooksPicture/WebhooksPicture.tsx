@@ -3,7 +3,7 @@ import type { WebhookDelivery, WebhookSubscription } from "@ValenceContracts/sch
 import { WebhooksPanel } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/WebhooksPanel";
 import { ShowcaseScope } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope";
 import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
-import type { WebhooksPictureProps } from "./WebhooksPicture.types";
+import type { WebhooksPictureProps } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/WebhooksVignette/components/WebhooksPicture/WebhooksPicture.types";
 
 const DISCORD = "00000000-0000-4000-8000-00000000d15c";
 

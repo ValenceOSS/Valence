@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { titleOfUnreadableFile } from "./titleOfUnreadableFile";
+import { titleOfUnreadableFile } from "@ValenceScreens/components/AdminArea/components/MediaPanel/titleOfUnreadableFile";
 
 const FILE = {
   path: "/films/Broken (2026)/Broken (2026).mkv",

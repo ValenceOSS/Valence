@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { applyArrImport } from "./applyArrImport";
+import { applyArrImport } from "@ValenceClient/requests/applyArrImport";
 
 const APPLIED = {
   clients: { added: 1, kept: 0 },

@@ -1,7 +1,7 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { GIVE_UP_DEFAULTS } from "@ValenceContracts/schemas/GiveUpRules";
 import { describe, expect, it, vi } from "vitest";
-import { createRequestsClient } from "./createRequestsClient";
+import { createRequestsClient } from "@ValenceServer/requests/createRequestsClient";
 import { SOLVER_NOT_USED } from "@ValenceContracts/schemas/Requests";
 import type { DownloadStreamFrame } from "@ValenceContracts/schemas/DownloadQueue";
 import type { Release } from "@ValenceContracts/schemas/Indexer";

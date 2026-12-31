@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { MOST_RATE_CHANGE, SNAP_BEYOND_MS, correctDrift, deadBandFor } from "./correctDrift";
+import {
+  MOST_RATE_CHANGE,
+  SNAP_BEYOND_MS,
+  correctDrift,
+  deadBandFor,
+} from "@ValenceCore/functions/correctDrift";
 
 const steady = { jitterMs: 0, isSeeking: false, isStalled: false };
 

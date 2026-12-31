@@ -3,7 +3,10 @@ import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
 import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
 import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
 import { t } from "@ValenceI18n/t";
-import type { EngineGraphsProps, EngineReading } from "./EngineGraphs.types";
+import type {
+  EngineGraphsProps,
+  EngineReading,
+} from "@ValenceScreens/components/AdminArea/components/EngineGraphs/EngineGraphs.types";
 
 const ENGINES = [
   { key: "render", label: t("screens.adminArea.engineGraphs.threeD") },

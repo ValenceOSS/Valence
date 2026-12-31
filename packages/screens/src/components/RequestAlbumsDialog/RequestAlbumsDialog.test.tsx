@@ -2,7 +2,7 @@ import { act, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { RequestAlbumsDialog } from "./RequestAlbumsDialog";
+import { RequestAlbumsDialog } from "@ValenceScreens/components/RequestAlbumsDialog/RequestAlbumsDialog";
 import type { MissingAlbum } from "@ValenceContracts/schemas/MissingAlbums";
 
 const maySongs = vi.hoisted(() => ({ is: false }));

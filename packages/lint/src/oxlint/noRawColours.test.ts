@@ -1,5 +1,5 @@
-import { aRuleTester } from "./aRuleTester";
-import { noRawColours } from "./noRawColours";
+import { aRuleTester } from "@ValenceLint/oxlint/aRuleTester";
+import { noRawColours } from "@ValenceLint/oxlint/noRawColours";
 
 const ruleTester = aRuleTester();
 

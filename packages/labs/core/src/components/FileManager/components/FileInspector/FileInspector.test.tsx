@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { FILE_MANAGER_LABELS } from "@ValenceLabs/core/components/FileManager/FILE_MANAGER_LABELS";
-import { FileInspector } from "./FileInspector";
+import { FileInspector } from "@ValenceLabs/core/components/FileManager/components/FileInspector/FileInspector";
 
 const heat = { id: "h", name: "Heat.mkv", kind: "video" as const, size: "4 GB" };
 const films = { id: "/films", name: "Films", kind: "folder" as const, changed: "2 Dec 2026" };

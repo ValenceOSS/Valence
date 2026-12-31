@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
 import { aProfile } from "@ValenceRequests/testing/aProfile";
 import { aRelease } from "@ValenceRequests/testing/aRelease";
-import { judgeRelease } from "./judgeRelease";
+import { judgeRelease } from "@ValenceRequests/profiles/judgeRelease";
 import type { Release } from "@ValenceContracts/schemas/Indexer";
 import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 

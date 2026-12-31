@@ -1,7 +1,7 @@
 import { createMemoryPictureStore } from "@ValenceServer/pictures/createMemoryPictureStore";
-import { SPLASHSCREEN_LIMITS } from "./SplashscreenStore";
-import { splashscreenAddress } from "./splashscreenAddress";
-import type { SplashscreenStore } from "./SplashscreenStore";
+import { SPLASHSCREEN_LIMITS } from "@ValenceServer/splashscreen/SplashscreenStore";
+import { splashscreenAddress } from "@ValenceServer/splashscreen/splashscreenAddress";
+import type { SplashscreenStore } from "@ValenceServer/splashscreen/SplashscreenStore";
 
 /**
  * The picture behind the way in, held in memory, so the routes can be exercised without a disk.

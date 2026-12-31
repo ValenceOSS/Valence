@@ -1,7 +1,7 @@
-import { castFromTheCatalogue } from "./castFromTheCatalogue";
-import { localIdOf } from "./localIdOf";
-import { linkedAddressOf } from "./linkedAddressOf";
-import type { CataloguePage } from "./CataloguePageSchema";
+import { castFromTheCatalogue } from "@ValenceServer/linking/catalogue/castFromTheCatalogue";
+import { localIdOf } from "@ValenceServer/linking/catalogue/localIdOf";
+import { linkedAddressOf } from "@ValenceServer/linking/catalogue/linkedAddressOf";
+import type { CataloguePage } from "@ValenceServer/linking/catalogue/CataloguePageSchema";
 
 /**
  * One page of a linked server's catalogue, as rows of this server's own: every id made this

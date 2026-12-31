@@ -10,7 +10,7 @@ import { markWatched } from "@ValenceClient/playback/markWatched";
 import { chooseFromTheMenu } from "@ValenceMobile/testing/chooseFromTheMenu";
 import { theMenuChoices } from "@ValenceMobile/testing/theMenuChoices";
 import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
-import { AShow } from "./AShow";
+import { AShow } from "@ValenceMobile/components/AShow/AShow";
 import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
 import { useLikeThis } from "@ValenceClient/library/useLikeThis";

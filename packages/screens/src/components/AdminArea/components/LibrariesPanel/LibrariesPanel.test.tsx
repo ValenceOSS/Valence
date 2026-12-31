@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render as renderAlone, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { LibrariesPanel } from "./LibrariesPanel";
+import { LibrariesPanel } from "@ValenceScreens/components/AdminArea/components/LibrariesPanel/LibrariesPanel";
 import type { ReactElement } from "react";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { ScanEntry } from "@ValenceScreens/components/AdminArea/scanCoordinator";

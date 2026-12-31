@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { releaseGroupCoverUrl } from "./releaseGroupCoverUrl";
+import { releaseGroupCoverUrl } from "@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl";
 
 describe("releaseGroupCoverUrl", () => {
   it("points at this server’s kept cover for the release group", () => {

@@ -4,7 +4,7 @@ import type { MusicTrack } from "@ValenceContracts/schemas/Music";
 import type { OnScreen } from "@ValenceContracts/schemas/OnScreen";
 import type { ImportedSong } from "@ValenceServer/playlists/import/ImportedSong";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import type { OnScreenStore } from "./createOnScreenStore";
+import type { OnScreenStore } from "@ValenceServer/onScreen/createOnScreenStore";
 
 type OnScreenServiceOptions = {
   store: Pick<OnScreenStore, "read">;

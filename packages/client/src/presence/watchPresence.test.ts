@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { watchPresence } from "./watchPresence";
-import { onPresenceEvent } from "./presenceEvents";
+import { watchPresence } from "@ValenceClient/presence/watchPresence";
+import { onPresenceEvent } from "@ValenceClient/presence/presenceEvents";
 import type { RealtimeClient, Identity } from "@ValenceClient/realtime/createRealtimeClient";
 import type { RealtimeEvent, RealtimeTopic } from "@ValenceContracts/schemas/Realtime";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";

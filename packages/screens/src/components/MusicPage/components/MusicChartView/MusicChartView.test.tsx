@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { fetchMusicChart } from "@ValenceClient/requests/fetchMusicChart";
-import { MusicChartView } from "./MusicChartView";
+import { MusicChartView } from "@ValenceScreens/components/MusicPage/components/MusicChartView/MusicChartView";
 
 vi.mock("@ValenceClient/requests/fetchMusicChart", () => ({ fetchMusicChart: vi.fn() }));
 

@@ -3,7 +3,7 @@ import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemote
 import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { APersonHeadProps } from "./APersonHead.types";
+import type { APersonHeadProps } from "@ValenceMobile/components/APerson/components/APersonHead/APersonHead.types";
 
 const TALL = 1.3;
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
 import { library, series } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { createDatabaseAnimeIds } from "./createDatabaseAnimeIds";
+import { createDatabaseAnimeIds } from "@ValenceServer/requests/anime/createDatabaseAnimeIds";
 
 const STARTING_POSTGRES_MS = 60_000;
 

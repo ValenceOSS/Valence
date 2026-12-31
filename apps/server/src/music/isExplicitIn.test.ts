@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isExplicitIn } from "./isExplicitIn";
+import { isExplicitIn } from "@ValenceServer/music/isExplicitIn";
 
 describe("isExplicitIn", () => {
   it("reads the iTunes advisory an MP3 carries", () => {

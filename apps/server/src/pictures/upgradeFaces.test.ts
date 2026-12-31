@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it, vi } from "vitest";
-import { upgradeFaces } from "./upgradeFaces";
+import { upgradeFaces } from "@ValenceServer/pictures/upgradeFaces";
 
 const aPhoto = () =>
   sharp({ create: { width: 1500, height: 1500, channels: 3, background: "#3a8ee8" } })

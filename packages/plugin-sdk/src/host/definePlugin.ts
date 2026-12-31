@@ -1,4 +1,4 @@
-import type { PluginDefinition } from "./PluginDefinition";
+import type { PluginDefinition } from "@ValenceSDK/host/PluginDefinition";
 
 const SLOT = "valencePlugin";
 

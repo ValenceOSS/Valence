@@ -1,7 +1,7 @@
 import { Badge } from "@ValenceUI/Badge";
 import { DataTable } from "@ValenceUI/DataTable";
 import type { DataTableColumn } from "@ValenceUI/DataTable.types";
-import type { UiPropsTableProps } from "./UiPropsTable.types";
+import type { UiPropsTableProps } from "@ValenceLanding/components/UiLibraryPage/components/UiPropsTable/UiPropsTable.types";
 
 type DocumentedProp = UiPropsTableProps["doc"]["props"][number];
 

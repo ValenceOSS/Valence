@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeCalendarState } from "./describeCalendarState";
+import { describeCalendarState } from "@ValenceClient/calendar/describeCalendarState";
 
 describe("describeCalendarState", () => {
   it("draws each state the way the rest of the app does", () => {

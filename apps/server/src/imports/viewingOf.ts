@@ -1,9 +1,9 @@
 import { addToGroup } from "@ValenceCore/functions/addToGroup";
 import type { RatingSubject } from "@ValenceServer/ratings/RatingService";
-import { spreadPlays } from "./spreadPlays";
-import { starsOf } from "./starsOf";
-import type { SourceCatalogue } from "./readSourceCatalogue";
-import type { SourcePlay, SourceUserState } from "./SourceReader";
+import { spreadPlays } from "@ValenceServer/imports/spreadPlays";
+import { starsOf } from "@ValenceServer/imports/starsOf";
+import type { SourceCatalogue } from "@ValenceServer/imports/readSourceCatalogue";
+import type { SourcePlay, SourceUserState } from "@ValenceServer/imports/SourceReader";
 
 const MOST_PLAYS_AN_ITEM = 1000;
 

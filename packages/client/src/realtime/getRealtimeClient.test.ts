@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Handlers, RealtimeClient } from "./createRealtimeClient";
+import type { Handlers, RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
 
 let listening: Handlers | null = null;
 
@@ -28,7 +28,7 @@ const startAfresh = async (): Promise<() => RealtimeClient> => {
     },
   });
 
-  return (await import("./getRealtimeClient")).getRealtimeClient;
+  return (await import("@ValenceClient/realtime/getRealtimeClient")).getRealtimeClient;
 };
 
 beforeEach(() => {

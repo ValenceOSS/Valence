@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { readPicture } from "./readPicture";
+import { readPicture } from "@ValenceServer/pictures/readPicture";
 
 describe("readPicture", () => {
   it("reads the cleaned copy, never the upload it was made from", async () => {

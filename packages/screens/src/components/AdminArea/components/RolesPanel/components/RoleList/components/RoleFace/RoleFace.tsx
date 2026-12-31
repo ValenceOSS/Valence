@@ -1,7 +1,7 @@
 import { Button } from "@ValenceUI/Button";
 import { cn } from "@ValenceUI/cn";
 import { RoleTile } from "@ValenceScreens/components/RoleTile/RoleTile";
-import type { RoleFaceProps } from "./RoleFace.types";
+import type { RoleFaceProps } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleList/components/RoleFace/RoleFace.types";
 import { t } from "@ValenceI18n/t";
 
 /**

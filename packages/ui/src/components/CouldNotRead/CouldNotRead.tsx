@@ -5,7 +5,7 @@ import {
   RefreshCw as RefreshCwIcon,
   TriangleAlert as TriangleAlertIcon,
 } from "@keyline-icons/react";
-import type { CouldNotReadProps } from "./CouldNotRead.types";
+import type { CouldNotReadProps } from "@ValenceUI/CouldNotRead.types";
 import { t } from "@ValenceI18n/t";
 
 /**

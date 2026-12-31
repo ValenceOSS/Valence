@@ -1,5 +1,5 @@
 import { isAndroidAsAComputer } from "@ValenceCore/functions/isAndroidAsAComputer";
-import type { Platform } from "./Platform";
+import type { Platform } from "@ValenceLanding/content/downloads/Platform";
 
 type NavigatorLike = {
   userAgent: string;

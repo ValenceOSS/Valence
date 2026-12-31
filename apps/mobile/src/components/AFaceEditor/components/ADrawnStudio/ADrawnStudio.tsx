@@ -13,7 +13,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
-import type { ADrawnStudioProps } from "./ADrawnStudio.types";
+import type { ADrawnStudioProps } from "@ValenceMobile/components/AFaceEditor/components/ADrawnStudio/ADrawnStudio.types";
 import { t } from "@ValenceI18n/t";
 
 const SPIN_MS = 500;

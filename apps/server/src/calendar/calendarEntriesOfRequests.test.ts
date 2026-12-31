@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarEntriesOfRequests } from "./calendarEntriesOfRequests";
+import { calendarEntriesOfRequests } from "@ValenceServer/calendar/calendarEntriesOfRequests";
 import type { MediaRequest, RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 const anItem = (change: Partial<RequestItem>): RequestItem => ({

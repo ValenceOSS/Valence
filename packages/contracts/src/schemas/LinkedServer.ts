@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ProfileColourSchema } from "./ViewerProfile";
+import { ProfileColourSchema } from "@ValenceContracts/schemas/ViewerProfile";
 
 const LINK_PROTOCOL = "valence-link/1";
 

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { AskableDialog } from "./AskableDialog";
+import { AskableDialog } from "@ValenceScreens/components/AskableDialog/AskableDialog";
 import type { CatalogueTitleDetail } from "@ValenceContracts/schemas/CatalogueTitle";
 import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 import type * as Askable from "@ValenceClient/requests/fetchAskable";

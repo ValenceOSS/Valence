@@ -3,10 +3,10 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { streamQueries } from "@ValenceClient/query/streamQueries";
 import { t } from "@ValenceI18n/t";
 import type { StreamOffer } from "@ValenceContracts/schemas/StreamOffer";
-import { fetchStreamOffers } from "./fetchStreamOffers";
-import { pickStreamOffer } from "./pickStreamOffer";
-import type { Screen } from "./pickStreamOffer";
-import { playStream } from "./playStream";
+import { fetchStreamOffers } from "@ValenceClient/streams/fetchStreamOffers";
+import { pickStreamOffer } from "@ValenceClient/streams/pickStreamOffer";
+import type { Screen } from "@ValenceClient/streams/pickStreamOffer";
+import { playStream } from "@ValenceClient/streams/playStream";
 
 /**
  * Playing a film straight from a source, the way the film's page offers it: Play looks for its

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { leadArtist } from "./leadArtist";
+import { leadArtist } from "@ValenceServer/playlists/import/leadArtist";
 
 describe("leadArtist", () => {
   it("keeps the first of several artists credited", () => {

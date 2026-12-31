@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { printsInOrder } from "./printsInOrder";
-import type { SegmentCandidate } from "./SegmentProvider";
+import { printsInOrder } from "@ValenceServer/segments/printsInOrder";
+import type { SegmentCandidate } from "@ValenceServer/segments/SegmentProvider";
 
 const episode = (mediaId: string): SegmentCandidate => ({
   mediaId,

@@ -1,5 +1,5 @@
 import { fireEvent, render, userEvent } from "@testing-library/react-native";
-import { SegmentedRow } from "./SegmentedRow";
+import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
 
 const TWO = [
   { id: "films", label: "Films" },

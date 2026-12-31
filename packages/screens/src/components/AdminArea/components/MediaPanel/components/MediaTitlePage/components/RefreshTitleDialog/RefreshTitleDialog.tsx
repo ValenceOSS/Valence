@@ -13,10 +13,10 @@ import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFo
 import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { labelOfField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField";
-import { fieldsToRefresh } from "./fieldsToRefresh";
+import { fieldsToRefresh } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/RefreshTitleDialog/fieldsToRefresh";
 import type { RefreshMode } from "@ValenceClient/admin/refreshTitle";
 import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
-import type { RefreshTitleDialogProps } from "./RefreshTitleDialog.types";
+import type { RefreshTitleDialogProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/RefreshTitleDialog/RefreshTitleDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

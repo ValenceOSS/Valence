@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { shelfOfRequest } from "./shelfOfRequest";
+import { shelfOfRequest } from "@ValenceClient/requests/shelfOfRequest";
 
 const TODAY = "2026-09-20";
 

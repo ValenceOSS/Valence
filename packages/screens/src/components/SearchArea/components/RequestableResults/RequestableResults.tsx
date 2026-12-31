@@ -2,7 +2,7 @@ import { useDiscoverSearch } from "@ValenceClient/requests/useDiscoverSearch";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { SearchSkeletons } from "@ValenceScreens/components/SearchArea/components/SearchSkeletons/SearchSkeletons";
 import { DiscoverResults } from "@ValenceScreens/components/RequestsPage/components/DiscoverResults/DiscoverResults";
-import type { RequestableResultsProps } from "./RequestableResults.types";
+import type { RequestableResultsProps } from "@ValenceScreens/components/SearchArea/components/RequestableResults/RequestableResults.types";
 import { t } from "@ValenceI18n/t";
 
 const EVERY_KIND = ["films", "shows", "artists", "books"] as const;

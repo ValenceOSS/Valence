@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { changeOfTouches } from "./changeOfTouches";
+import { changeOfTouches } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/changeOfTouches";
 import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
-import type { BulkTouch } from "./BulkTouch.types";
+import type { BulkTouch } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/BulkTouch.types";
 
 describe("changeOfTouches", () => {
   it("sends each field as it was touched, and nothing of the fields left alone", () => {

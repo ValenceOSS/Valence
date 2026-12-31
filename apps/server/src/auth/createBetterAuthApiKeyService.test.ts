@@ -3,8 +3,8 @@ import {
   createBetterAuthApiKeyService,
   readPermissions,
   NAMESPACE,
-} from "./createBetterAuthApiKeyService";
-import { createMemoryAuth } from "./createMemoryAuth";
+} from "@ValenceServer/auth/createBetterAuthApiKeyService";
+import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
 
 /**
  * A signed-in account, and the headers that prove it.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { brandLogoAddress } from "./brandLogoAddress";
+import { brandLogoAddress } from "@ValenceServer/brand/brandLogoAddress";
 
 describe("brandLogoAddress", () => {
   it("names the file the logo is, so a new logo is a new address", () => {

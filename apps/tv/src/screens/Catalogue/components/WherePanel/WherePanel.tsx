@@ -1,6 +1,6 @@
 import { ChoicePanel } from "@ValenceTv/components/ChoicePanel/ChoicePanel";
 import { useMenuToClose } from "@ValenceTv/navigation/useMenuToClose";
-import type { WherePanelProps } from "./WherePanel.types";
+import type { WherePanelProps } from "@ValenceTv/screens/Catalogue/components/WherePanel/WherePanel.types";
 import { t } from "@ValenceI18n/t";
 
 /**

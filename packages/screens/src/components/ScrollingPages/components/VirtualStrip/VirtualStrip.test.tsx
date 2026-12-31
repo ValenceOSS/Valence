@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { VirtualStrip } from "./VirtualStrip";
+import { VirtualStrip } from "@ValenceScreens/components/ScrollingPages/components/VirtualStrip/VirtualStrip";
 
 beforeEach(() => {
   Object.defineProperty(HTMLElement.prototype, "offsetHeight", { configurable: true, value: 600 });

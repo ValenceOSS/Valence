@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SurfaceBlockSchema } from "./SurfaceBlockSchema";
+import { SurfaceBlockSchema } from "@ValenceSDK/surface/SurfaceBlockSchema";
 
 describe("SurfaceBlockSchema", () => {
   it("refuses a block type Valence does not draw", () => {

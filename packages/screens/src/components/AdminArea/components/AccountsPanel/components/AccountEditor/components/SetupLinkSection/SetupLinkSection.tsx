@@ -21,7 +21,7 @@ import type { Account } from "@ValenceContracts/schemas/Account";
 import { t } from "@ValenceI18n/t";
 import { LifetimeChoice } from "@ValenceScreens/components/LifetimeChoice/LifetimeChoice";
 import { SetupLinkHandover } from "@ValenceScreens/components/SetupLinkHandover/SetupLinkHandover";
-import type { SetupLinkSectionProps } from "./SetupLinkSection.types";
+import type { SetupLinkSectionProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/SetupLinkSection/SetupLinkSection.types";
 
 /**
  * Says where an account stands with its setup link, in words.

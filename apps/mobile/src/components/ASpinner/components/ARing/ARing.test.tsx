@@ -1,7 +1,7 @@
 import { Animated } from "react-native";
 import { act, render } from "@testing-library/react-native";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
-import { ARing } from "./ARing";
+import { ARing } from "@ValenceMobile/components/ASpinner/components/ARing/ARing";
 
 jest.mock("@ValenceNative/motion/usePrefersStillness", () => ({
   usePrefersStillness: jest.fn(() => false),

@@ -1,4 +1,4 @@
-import type { LiquidPen, LiquidState } from "./LiquidFill.types";
+import type { LiquidPen, LiquidState } from "@ValenceUI/LiquidFill.types";
 
 /**
  * Traces a surface across the canvas and down round its foot, curving through the midpoints

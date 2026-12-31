@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { tintOf } from "./tintOf";
+import { tintOf } from "@ValenceUI/MoodBackground.tintOf";
 
 afterEach(() => {
   vi.unstubAllGlobals();

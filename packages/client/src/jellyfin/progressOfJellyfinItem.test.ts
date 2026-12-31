@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { createJellyfinIdBook } from "./createJellyfinIdBook";
-import { progressOfJellyfinItem } from "./progressOfJellyfinItem";
-import { aFakeStore } from "./testing/aFakeStore";
-import { aJellyfinFilm } from "./testing/aJellyfinFilm";
+import { createJellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import { progressOfJellyfinItem } from "@ValenceClient/jellyfin/progressOfJellyfinItem";
+import { aFakeStore } from "@ValenceClient/jellyfin/testing/aFakeStore";
+import { aJellyfinFilm } from "@ValenceClient/jellyfin/testing/aJellyfinFilm";
 
 describe("progressOfJellyfinItem", () => {
   it("reads how far somebody got", () => {

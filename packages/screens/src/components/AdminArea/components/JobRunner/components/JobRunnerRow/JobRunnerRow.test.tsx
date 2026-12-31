@@ -2,9 +2,9 @@ import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { JobRunnerRow } from "./JobRunnerRow";
+import { JobRunnerRow } from "@ValenceScreens/components/AdminArea/components/JobRunner/components/JobRunnerRow/JobRunnerRow";
 import type { JobDefinition } from "@ValenceClient/admin/fetchAdmin";
-import type { JobRunnerRowProps } from "./JobRunnerRow.types";
+import type { JobRunnerRowProps } from "@ValenceScreens/components/AdminArea/components/JobRunner/components/JobRunnerRow/JobRunnerRow.types";
 
 const SCAN: JobDefinition = {
   kind: "library.scan",

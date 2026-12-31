@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { webNameKey } from "@ValenceServer/music/web/webNameKey";
 import { splitArtists } from "@ValenceServer/music/splitArtists";
-import type { MusicWeb } from "./createMusicWeb";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const ArtistsSchema = z.object({
   results: z

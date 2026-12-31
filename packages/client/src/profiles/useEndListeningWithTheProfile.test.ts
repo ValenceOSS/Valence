@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useEndListeningWithTheProfile } from "./useEndListeningWithTheProfile";
+import { useEndListeningWithTheProfile } from "@ValenceClient/profiles/useEndListeningWithTheProfile";
 
 const leave = vi.hoisted(() => vi.fn<() => void>());
 const close = vi.hoisted(() => vi.fn<(keepsThePlace?: boolean) => void>());

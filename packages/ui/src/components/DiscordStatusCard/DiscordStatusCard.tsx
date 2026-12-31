@@ -4,7 +4,7 @@ import { AnimatedHeight } from "@ValenceUI/AnimatedHeight";
 import { easeOut } from "@ValenceUI/animations/reveal";
 import { cn } from "@ValenceUI/cn";
 import { DISCORD_PICTURES } from "@ValenceUI/tokens/DISCORD_PICTURES";
-import type { DiscordStatusCardProps } from "./DiscordStatusCard.types";
+import type { DiscordStatusCardProps } from "@ValenceUI/DiscordStatusCard.types";
 
 const SHIFT = 24;
 

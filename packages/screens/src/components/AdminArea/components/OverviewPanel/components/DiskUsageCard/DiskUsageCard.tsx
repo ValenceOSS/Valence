@@ -14,10 +14,13 @@ import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGrou
 import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
 import { valenceOwnBytes } from "@ValenceScreens/components/AdminArea/valenceOwnBytes";
 import { t } from "@ValenceI18n/t";
-import { diskShares } from "./diskShares";
+import { diskShares } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/DiskUsageCard/diskShares";
 
-import type { DiskShare } from "./diskShares";
-import type { DiskUsageCardProps, UsedShare } from "./DiskUsageCard.types";
+import type { DiskShare } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/DiskUsageCard/diskShares";
+import type {
+  DiskUsageCardProps,
+  UsedShare,
+} from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/DiskUsageCard/DiskUsageCard.types";
 
 const COLOURS = {
   movies: LIBRARY_KIND_NAMES.movies.colour,

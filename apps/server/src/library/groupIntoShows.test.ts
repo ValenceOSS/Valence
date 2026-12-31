@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupIntoShows, buildShowDetail } from "./groupIntoShows";
+import { groupIntoShows, buildShowDetail } from "@ValenceServer/library/groupIntoShows";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const episode = (overrides: Partial<MediaSummary> = {}): MediaSummary => ({

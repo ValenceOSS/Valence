@@ -1,14 +1,14 @@
 import { nameKey } from "@ValenceServer/music/nameKey";
-import { findAlbumCover } from "./findAlbumCover";
-import { findAppleAlbumCoverUrl } from "./findAppleAlbumCoverUrl";
-import { findAppleArtistPictureUrl } from "./findAppleArtistPictureUrl";
-import { findDeezerArtistPictureUrl } from "./findDeezerArtistPictureUrl";
-import { findFanartArtistBannerUrl } from "./findFanartArtistBannerUrl";
-import { findArtistLooks } from "./findArtistLooks";
-import { findLyrics } from "./findLyrics";
+import { findAlbumCover } from "@ValenceServer/music/web/findAlbumCover";
+import { findAppleAlbumCoverUrl } from "@ValenceServer/music/web/findAppleAlbumCoverUrl";
+import { findAppleArtistPictureUrl } from "@ValenceServer/music/web/findAppleArtistPictureUrl";
+import { findDeezerArtistPictureUrl } from "@ValenceServer/music/web/findDeezerArtistPictureUrl";
+import { findFanartArtistBannerUrl } from "@ValenceServer/music/web/findFanartArtistBannerUrl";
+import { findArtistLooks } from "@ValenceServer/music/web/findArtistLooks";
+import { findLyrics } from "@ValenceServer/music/web/findLyrics";
 import type { MusicArtwork } from "@ValenceServer/music/scanMusicLibrary";
-import type { MusicWeb } from "./createMusicWeb";
-import type { EnrichingStore } from "./EnrichingStore";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { EnrichingStore } from "@ValenceServer/music/web/EnrichingStore";
 
 type EnrichOptions = {
   libraryId: string;

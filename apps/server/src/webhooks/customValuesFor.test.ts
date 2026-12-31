@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { customValuesFor } from "./customValuesFor";
+import { customValuesFor } from "@ValenceServer/webhooks/customValuesFor";
 import { WEBHOOK_PAYLOAD_VERSION } from "@ValenceContracts/schemas/Webhook";
 import type { WebhookPayload } from "@ValenceContracts/schemas/Webhook";
 

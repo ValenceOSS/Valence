@@ -1,7 +1,7 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { CROPS } from "./CROPS";
-import { handedOutCopyOf } from "./handedOutCopyOf";
+import { CROPS } from "@ValenceServer/pictures/CROPS";
+import { handedOutCopyOf } from "@ValenceServer/pictures/handedOutCopyOf";
 
 const aWidePicture = () =>
   sharp({ create: { width: 1600, height: 900, channels: 3, background: "#3a8ee8" } })

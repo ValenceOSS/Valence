@@ -3,7 +3,7 @@ import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
 import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
-import type { SizeFieldProps } from "./SizeField.types";
+import type { SizeFieldProps } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/components/SizeField/SizeField.types";
 import { t } from "@ValenceI18n/t";
 
 type Unit = "gb" | "mb";

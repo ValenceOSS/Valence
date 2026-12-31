@@ -2,7 +2,7 @@ import { eq, or } from "drizzle-orm";
 import type { PasswordResetAsk } from "@ValenceContracts/schemas/PasswordResetRequest";
 import { user, viewerProfile } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { ResetAccount } from "./createPasswordResetRequests";
+import type { ResetAccount } from "@ValenceServer/passwordReset/createPasswordResetRequests";
 
 /**
  * Finds the account somebody means when they ask for a password reset: by its username or its

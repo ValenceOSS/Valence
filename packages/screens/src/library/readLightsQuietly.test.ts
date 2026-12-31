@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readLightsQuietly } from "./readLightsQuietly";
+import { readLightsQuietly } from "@ValenceScreens/library/readLightsQuietly";
 
 afterEach(() => {
   vi.unstubAllGlobals();

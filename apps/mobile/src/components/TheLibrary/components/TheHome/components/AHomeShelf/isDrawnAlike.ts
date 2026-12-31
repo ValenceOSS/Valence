@@ -1,4 +1,4 @@
-import type { AHomeShelfProps } from "./AHomeShelf.types";
+import type { AHomeShelfProps } from "@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf.types";
 
 /**
  * Whether a home shelf would be drawn just as it was: the same row, or the same programmes coming

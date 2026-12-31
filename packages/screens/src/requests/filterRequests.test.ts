@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { filterRequests } from "./filterRequests";
+import { filterRequests } from "@ValenceScreens/requests/filterRequests";
 
 const DUNE = aMediaRequest({ title: "Dune", kind: "film", state: "awaitingApproval" });
 const SEVERANCE = aMediaRequest({ title: "Severance", kind: "series", state: "refused" });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { curlAwayOf } from "./curlAwayOf";
+import { curlAwayOf } from "@ValenceCore/functions/curlAwayOf";
 
 describe("curlAwayOf", () => {
   it("mirrors a corner across a left spine", () => {

@@ -1,8 +1,8 @@
 import { EventEmitter } from "node:events";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DiscordLookSchema } from "@ValenceContracts/schemas/DiscordPresence";
-import { aDiscordFrame, FRAME, readDiscordFrames } from "./aDiscordFrame";
-import { tellDiscord } from "./tellDiscord";
+import { aDiscordFrame, FRAME, readDiscordFrames } from "@ValenceDesktop/main/aDiscordFrame";
+import { tellDiscord } from "@ValenceDesktop/main/tellDiscord";
 
 class AFakeSocket extends EventEmitter {
   written: Buffer[] = [];
@@ -43,7 +43,9 @@ vi.mock("node:net", () => {
   return { createConnection, default: { createConnection } };
 });
 
-vi.mock("./whereDiscordListens", () => ({ whereDiscordListens: () => ["/tmp/discord-ipc-0"] }));
+vi.mock("@ValenceDesktop/main/whereDiscordListens", () => ({
+  whereDiscordListens: () => ["/tmp/discord-ipc-0"],
+}));
 
 const LOOK = DiscordLookSchema.parse({});
 

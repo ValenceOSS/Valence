@@ -30,8 +30,8 @@ import { forgetBookCorrection } from "@ValenceClient/admin/fetchCorrections";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { ChoiceRow } from "@ValenceScreens/components/ChoiceRow/ChoiceRow";
 import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
-import { RecordingCompare } from "./components/RecordingCompare/RecordingCompare";
-import { RecordingList } from "./components/RecordingList/RecordingList";
+import { RecordingCompare } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/RecordingCompare/RecordingCompare";
+import { RecordingList } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/RecordingList/RecordingList";
 import type { IconGlyph } from "@ValenceLabs/core/components/Icon/Icon.types";
 import type {
   AudiobookField,
@@ -40,7 +40,7 @@ import type {
   AudiobookMatchPreview,
   AudiobookSource,
 } from "@ValenceContracts/schemas/AudiobookMatch";
-import type { AudiobookMatchDialogProps } from "./AudiobookMatchDialog.types";
+import type { AudiobookMatchDialogProps } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/AudiobookMatchDialog.types";
 import { t } from "@ValenceI18n/t";
 
 type Where = AudiobookSource | "all";

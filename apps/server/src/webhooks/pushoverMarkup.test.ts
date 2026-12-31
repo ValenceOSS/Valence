@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pushoverMarkup } from "./pushoverMarkup";
+import { pushoverMarkup } from "@ValenceServer/webhooks/pushoverMarkup";
 
 describe("pushoverMarkup", () => {
   it("writes code as plain text, since Pushover has no code", () => {

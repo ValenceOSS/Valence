@@ -5,7 +5,7 @@ import type {
   Refusal,
   WebhookChange,
 } from "@ValenceClient/admin/fetchWebhooks";
-import type { WebhookFilterChoice } from "./WebhookFilterChoice.types";
+import type { WebhookFilterChoice } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/WebhookFilterChoice.types";
 
 type WebhooksPanelProps = {
   webhooks: WebhookSubscription[];

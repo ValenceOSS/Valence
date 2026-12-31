@@ -1,4 +1,4 @@
-import { pathParts } from "./pathParts";
+import { pathParts } from "@ValenceServer/library/placement/pathParts";
 
 const RESOLUTION = /[0-9]{2}[0-9]+[ip]/iu;
 

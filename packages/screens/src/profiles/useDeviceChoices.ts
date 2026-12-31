@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
-import type { DeviceChoices } from "./DeviceChoices";
-import { keepDeviceChoices } from "./keepDeviceChoices";
-import { readDeviceChoices } from "./readDeviceChoices";
+import type { DeviceChoices } from "@ValenceScreens/profiles/DeviceChoices";
+import { keepDeviceChoices } from "@ValenceScreens/profiles/keepDeviceChoices";
+import { readDeviceChoices } from "@ValenceScreens/profiles/readDeviceChoices";
 
 /**
  * What this device chooses for itself, and a way to change it that takes hold at once.

@@ -24,7 +24,7 @@ import { putOnWatchNext } from "@ValenceTv/platform/putOnWatchNext";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { UNDER_THE_BAR } from "@ValenceTv/theme/UNDER_THE_BAR";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import type { HomeProps } from "./Home.types";
+import type { HomeProps } from "@ValenceTv/screens/Home/Home.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

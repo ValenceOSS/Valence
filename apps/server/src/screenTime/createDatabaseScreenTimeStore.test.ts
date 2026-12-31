@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { user, viewerProfile } from "#dialect/Schema";
 import type { ScreenTimeRules } from "@ValenceContracts/schemas/ScreenTime";
-import { createDatabaseScreenTimeStore } from "./createDatabaseScreenTimeStore";
+import { createDatabaseScreenTimeStore } from "@ValenceServer/screenTime/createDatabaseScreenTimeStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 

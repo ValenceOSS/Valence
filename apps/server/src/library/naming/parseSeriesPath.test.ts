@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSeriesPath } from "./parseSeriesPath";
+import { parseSeriesPath } from "@ValenceServer/library/naming/parseSeriesPath";
 
 const NAMES: [string, string][] = [
   ["The.Show.S01", "The.Show"],

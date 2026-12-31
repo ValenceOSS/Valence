@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createMemoryAuth } from "./createMemoryAuth";
-import { signUpForTest, TEST_ORIGIN } from "./signUpForTest";
+import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
+import { signUpForTest, TEST_ORIGIN } from "@ValenceServer/auth/signUpForTest";
 
 const PASSWORD = "a-long-enough-password";
 

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { MediaRequestAskSchema, RequestCatalogueSchema } from "./MediaRequest";
+import {
+  MediaRequestAskSchema,
+  RequestCatalogueSchema,
+} from "@ValenceContracts/schemas/MediaRequest";
 
 describe("MediaRequestAskSchema", () => {
   it("asks for every season, and whatever comes later, unless told otherwise", () => {

@@ -1,5 +1,5 @@
 /* oxlint-disable valence/no-hard-coded-strings -- the source's own item types, fields, modes and element names, sent and matched rather than shown */
-import { MOST_SOURCE_ITEMS } from "./MOST_SOURCE_ITEMS";
+import { MOST_SOURCE_ITEMS } from "@ValenceServer/imports/MOST_SOURCE_ITEMS";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 import {
   PlexAccountsSchema,
@@ -7,15 +7,15 @@ import {
   PlexMetadataPageSchema,
   PlexRootSchema,
   PlexSectionsSchema,
-} from "./PlexSchemas";
-import type { PlexMetadata } from "./PlexSchemas";
-import { dateOf } from "./dateOf";
-import { plexCeilingOf } from "./plexCeilingOf";
-import { plexIdsOf } from "./plexIdsOf";
-import { readPlexPeople } from "./readPlexPeople";
-import type { PlexPerson } from "./readPlexPeople";
-import { resolvePlexHomeToken } from "./resolvePlexHomeToken";
-import type { SourceCaller } from "./createSourceCaller";
+} from "@ValenceServer/imports/PlexSchemas";
+import type { PlexMetadata } from "@ValenceServer/imports/PlexSchemas";
+import { dateOf } from "@ValenceServer/imports/dateOf";
+import { plexCeilingOf } from "@ValenceServer/imports/plexCeilingOf";
+import { plexIdsOf } from "@ValenceServer/imports/plexIdsOf";
+import { readPlexPeople } from "@ValenceServer/imports/readPlexPeople";
+import type { PlexPerson } from "@ValenceServer/imports/readPlexPeople";
+import { resolvePlexHomeToken } from "@ValenceServer/imports/resolvePlexHomeToken";
+import type { SourceCaller } from "@ValenceServer/imports/createSourceCaller";
 import type {
   SourceCollection,
   SourceIdentity,
@@ -29,7 +29,7 @@ import type {
   SourceReader,
   SourceUser,
   SourceUserState,
-} from "./SourceReader";
+} from "@ValenceServer/imports/SourceReader";
 
 type PlexReaderOptions = {
   server: SourceCaller;

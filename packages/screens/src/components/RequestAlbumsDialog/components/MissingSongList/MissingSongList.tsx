@@ -1,6 +1,6 @@
 import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
 import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
-import type { MissingSongListProps } from "./MissingSongList.types";
+import type { MissingSongListProps } from "@ValenceScreens/components/RequestAlbumsDialog/components/MissingSongList/MissingSongList.types";
 import { t } from "@ValenceI18n/t";
 
 /**

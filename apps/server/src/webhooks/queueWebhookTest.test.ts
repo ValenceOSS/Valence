@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { WebhookPayloadSchema } from "@ValenceContracts/schemas/Webhook";
-import { createMemoryWebhookStore } from "./createMemoryWebhookStore";
-import { queueWebhookTest } from "./queueWebhookTest";
-import type { WebhookStore } from "./WebhookStore";
+import { createMemoryWebhookStore } from "@ValenceServer/webhooks/createMemoryWebhookStore";
+import { queueWebhookTest } from "@ValenceServer/webhooks/queueWebhookTest";
+import type { WebhookStore } from "@ValenceServer/webhooks/WebhookStore";
 import type { Mock } from "vitest";
 
 type Enqueue = (subscriptionId: string, payload: string) => Promise<void>;

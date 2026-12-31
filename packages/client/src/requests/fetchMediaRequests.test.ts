@@ -20,7 +20,7 @@ import {
   retryMediaRequest,
   fulfilMediaRequest,
   searchMissing,
-} from "./fetchMediaRequests";
+} from "@ValenceClient/requests/fetchMediaRequests";
 
 const REQUEST = {
   id: "6ba7b810-9dad-11d1-80b4-00c04fd430c8",

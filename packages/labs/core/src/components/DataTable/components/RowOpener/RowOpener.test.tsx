@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { RowOpener } from "./RowOpener";
+import { RowOpener } from "@ValenceLabs/core/components/DataTable/components/RowOpener/RowOpener";
 
 describe("RowOpener", () => {
   it("opens a row without choosing it", async () => {

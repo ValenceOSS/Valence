@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
-import { colourName } from "./colourName";
+import { colourName } from "@ValenceClient/profiles/colourName";
 
 describe("colourName", () => {
   it("names each ready colour, each differently", () => {

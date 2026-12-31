@@ -1,7 +1,7 @@
 import { cn } from "@ValenceUI/cn";
 import { NAVIGATION } from "@ValenceDocs/content/NAVIGATION";
 import { DocsNav } from "@ValenceDocs/components/DocsNav/DocsNav";
-import type { DocsPageFrameProps } from "./DocsPageFrame.types";
+import type { DocsPageFrameProps } from "@ValenceDocs/components/DocsPageFrame/DocsPageFrame.types";
 
 /**
  * What a page of the documentation sits on: one centred grid below the bar with the page edges the home page uses, and on a wide screen the list of every page in a column of its own beside it, its top level with the page's and staying in view as the page scrolls.

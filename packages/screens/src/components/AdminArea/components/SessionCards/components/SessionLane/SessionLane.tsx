@@ -8,7 +8,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { TruncatedText } from "@ValenceLabs/core/components/TruncatedText/TruncatedText";
 import { usePagedScroller } from "@ValenceScreens/layout/usePagedScroller";
 import { RowFoldButton } from "@ValenceScreens/components/AdminArea/components/RowFoldButton/RowFoldButton";
-import type { SessionLaneProps } from "./SessionLane.types";
+import type { SessionLaneProps } from "@ValenceScreens/components/AdminArea/components/SessionCards/components/SessionLane/SessionLane.types";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { t } from "@ValenceI18n/t";
 

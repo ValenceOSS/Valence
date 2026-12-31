@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { partsOfCredit } from "./partsOfCredit";
+import { partsOfCredit } from "@ValenceCore/functions/partsOfCredit";
 
 describe("partsOfCredit", () => {
   it("splits a credit at each way of joining two artists", () => {

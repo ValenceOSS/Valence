@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { AskingProfileSchema, CalendarDateSchema, MediaRequestKindSchema } from "./MediaRequest";
+import {
+  AskingProfileSchema,
+  CalendarDateSchema,
+  MediaRequestKindSchema,
+} from "@ValenceContracts/schemas/MediaRequest";
 
 const CALENDAR_RELEASES = ["airs", "cinema", "digital", "physical"] as const;
 

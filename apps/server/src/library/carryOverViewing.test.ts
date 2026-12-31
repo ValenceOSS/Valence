@@ -10,7 +10,7 @@ import {
   user,
   viewerProfile,
 } from "#dialect/Schema";
-import { carryOverViewing } from "./carryOverViewing";
+import { carryOverViewing } from "@ValenceServer/library/carryOverViewing";
 
 const STARTING_POSTGRES_MS = 60_000;
 

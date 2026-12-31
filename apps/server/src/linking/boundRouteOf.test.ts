@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boundRouteOf } from "./boundRouteOf";
+import { boundRouteOf } from "@ValenceServer/linking/boundRouteOf";
 
 describe("boundRouteOf", () => {
   it("keeps the path and leaves what follows a question mark", () => {

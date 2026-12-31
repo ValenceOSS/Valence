@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { LibraryKind } from "./Library";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 const LIBRARY_PARTS = [
   "descriptions",

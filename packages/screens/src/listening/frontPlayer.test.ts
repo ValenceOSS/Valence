@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { setFrontPlayer, useFrontPlayer } from "./frontPlayer";
+import { setFrontPlayer, useFrontPlayer } from "@ValenceScreens/listening/frontPlayer";
 
 describe("frontPlayer", () => {
   it("says which player came to the front last, to everybody watching", () => {

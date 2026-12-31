@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { releaseTypeOf } from "./releaseTypeOf";
+import { releaseTypeOf } from "@ValenceServer/requests/musicBrainz/releaseTypeOf";
 
 describe("releaseTypeOf", () => {
   it("reads albums, EPs and singles by their primary type", () => {

@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
-import { chooseFor } from "./chooseFor";
-import { whenChosen } from "./whenChosen";
-import { ACCENT } from "./ACCENT";
-import { TEXT_SIZE } from "./TEXT_SIZE";
+import { chooseFor } from "@ValenceClient/shell/choices/chooseFor";
+import { whenChosen } from "@ValenceClient/shell/choices/whenChosen";
+import { ACCENT } from "@ValenceClient/shell/choices/ACCENT";
+import { TEXT_SIZE } from "@ValenceClient/shell/choices/TEXT_SIZE";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

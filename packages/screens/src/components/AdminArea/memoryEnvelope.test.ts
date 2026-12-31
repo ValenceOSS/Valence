@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Monitor } from "@ValenceClient/admin/fetchAdmin";
-import { memoryEnvelope } from "./memoryEnvelope";
+import { memoryEnvelope } from "@ValenceScreens/components/AdminArea/memoryEnvelope";
 
 const resources = (overrides: Partial<Monitor["resources"]> = {}): Monitor["resources"] => ({
   atMs: 0,

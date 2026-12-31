@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { DeviceRequest } from "@ValenceClient/session/auth";
-import { isKodiAsking } from "./isKodiAsking";
+import { isKodiAsking } from "@ValenceClient/session/isKodiAsking";
 
 /**
  * A device asking to be signed in, as one app or another.

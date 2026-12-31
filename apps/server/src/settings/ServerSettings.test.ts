@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ServerSettingsSchema } from "./ServerSettings";
+import { ServerSettingsSchema } from "@ValenceServer/settings/ServerSettings";
 
 const STORED = { trustedOrigins: [], cookieSecure: false, setupCompletedAt: null };
 

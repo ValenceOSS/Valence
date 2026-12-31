@@ -14,7 +14,7 @@ import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
 import { readGridSize, saveGridSize } from "@ValenceScreens/library/gridSizePreference";
 import { MUSIC_CHART_GENRES } from "@ValenceScreens/music/MUSIC_CHART_GENRES";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
-import type { MusicChartViewProps } from "./MusicChartView.types";
+import type { MusicChartViewProps } from "@ValenceScreens/components/MusicPage/components/MusicChartView/MusicChartView.types";
 import { t } from "@ValenceI18n/t";
 
 /**

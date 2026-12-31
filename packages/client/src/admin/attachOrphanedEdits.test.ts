@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { attachOrphanedEdits } from "./attachOrphanedEdits";
+import { attachOrphanedEdits } from "@ValenceClient/admin/attachOrphanedEdits";
 
 afterEach(() => {
   vi.unstubAllGlobals();

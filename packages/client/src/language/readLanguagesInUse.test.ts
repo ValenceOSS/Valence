@@ -5,8 +5,8 @@ import {
   installPlatform,
   platformInUse,
 } from "@ValenceClient/platform/installPlatform";
-import { LANGUAGES_IN_USE_KEY } from "./LANGUAGES_IN_USE_KEY";
-import { readLanguagesInUse } from "./readLanguagesInUse";
+import { LANGUAGES_IN_USE_KEY } from "@ValenceClient/language/LANGUAGES_IN_USE_KEY";
+import { readLanguagesInUse } from "@ValenceClient/language/readLanguagesInUse";
 
 beforeEach(() => {
   installPlatform(aStillPlatform());

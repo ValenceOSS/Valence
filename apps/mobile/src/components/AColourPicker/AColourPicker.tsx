@@ -9,7 +9,7 @@ import { SHEET_HOLD } from "@ValenceMobile/components/ASheet/SHEET_HOLD";
 import { TextField } from "@ValenceMobile/components/TextField/TextField";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { HUES } from "@ValenceMobile/pictures/HUES";
-import type { AColourPickerProps } from "./AColourPicker.types";
+import type { AColourPickerProps } from "@ValenceMobile/components/AColourPicker/AColourPicker.types";
 import { t } from "@ValenceI18n/t";
 
 const HEX = /^#[0-9a-f]{6}$/iu;

@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { insideTheBook, packagePathIn, readEpubPackage } from "./readEpubPackage";
+import {
+  insideTheBook,
+  packagePathIn,
+  readEpubPackage,
+} from "@ValenceServer/books/readEpubPackage";
 
 const A_PACKAGE = `<?xml version="1.0"?>
 <package version="3.0">

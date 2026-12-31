@@ -2,12 +2,12 @@ import { z } from "zod";
 import type { DevBuildCheck } from "@ValenceContracts/schemas/DevBuildCheck";
 import type { UpdateCheck } from "@ValenceContracts/schemas/UpdateCheck";
 import { toMessage } from "@ValenceI18n/toMessage";
-import { compareReleases } from "./compareReleases";
-import { checkDevBuild } from "./checkDevBuild";
-import { devCommitOf } from "./devCommitOf";
-import { fetchDevImage as askTheRegistry } from "./fetchDevImage";
-import { rateLimitedUntil } from "./rateLimitedUntil";
-import type { UpdateChecker } from "./UpdateChecker";
+import { compareReleases } from "@ValenceServer/updates/compareReleases";
+import { checkDevBuild } from "@ValenceServer/updates/checkDevBuild";
+import { devCommitOf } from "@ValenceServer/updates/devCommitOf";
+import { fetchDevImage as askTheRegistry } from "@ValenceServer/updates/fetchDevImage";
+import { rateLimitedUntil } from "@ValenceServer/updates/rateLimitedUntil";
+import type { UpdateChecker } from "@ValenceServer/updates/UpdateChecker";
 
 const GITHUB = "https://api.github.com/repos/ValenceOSS/Valence";
 

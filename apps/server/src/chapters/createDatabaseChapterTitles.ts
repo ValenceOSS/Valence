@@ -7,18 +7,21 @@ import { book, bookChapter, mediaItem } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { ChapterSettings } from "@ValenceContracts/schemas/ChapterSettings";
 import type { ChapterTitles, SaveChapterTitles } from "@ValenceContracts/schemas/ChapterTitles";
-import { areChaptersNamed } from "./areChaptersNamed";
-import { chaptersAcross } from "./chaptersAcross";
-import { chooseBookChapters } from "./chooseBookChapters";
-import { chooseVideoChapters } from "./chooseVideoChapters";
-import { editsWith } from "./editsWith";
-import { KeptEditsSchema } from "./KeptEditsSchema";
-import { KeptFoundSchema } from "./KeptFoundSchema";
-import type { ChapterEdits } from "./KeptEditsSchema";
-import { secondsOfFiles } from "./secondsOfFiles";
-import { stillFits } from "./stillFits";
-import type { ChapterFindingStore, VideoToSplit } from "./ChapterFindingStore";
-import type { ChapterTitlesService } from "./ChapterTitlesService";
+import { areChaptersNamed } from "@ValenceServer/chapters/areChaptersNamed";
+import { chaptersAcross } from "@ValenceServer/chapters/chaptersAcross";
+import { chooseBookChapters } from "@ValenceServer/chapters/chooseBookChapters";
+import { chooseVideoChapters } from "@ValenceServer/chapters/chooseVideoChapters";
+import { editsWith } from "@ValenceServer/chapters/editsWith";
+import { KeptEditsSchema } from "@ValenceServer/chapters/KeptEditsSchema";
+import { KeptFoundSchema } from "@ValenceServer/chapters/KeptFoundSchema";
+import type { ChapterEdits } from "@ValenceServer/chapters/KeptEditsSchema";
+import { secondsOfFiles } from "@ValenceServer/chapters/secondsOfFiles";
+import { stillFits } from "@ValenceServer/chapters/stillFits";
+import type {
+  ChapterFindingStore,
+  VideoToSplit,
+} from "@ValenceServer/chapters/ChapterFindingStore";
+import type { ChapterTitlesService } from "@ValenceServer/chapters/ChapterTitlesService";
 
 const MarksSchema = z.array(ChapterMarkSchema).catch([]);
 

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ConversionReasons } from "./ConversionReasons";
+import { ConversionReasons } from "@ValenceScreens/components/AdminArea/components/ConversionReasons/ConversionReasons";
 
 describe("ConversionReasons", () => {
   it("names why plays were converted", () => {

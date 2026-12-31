@@ -12,7 +12,7 @@ import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { useAdminAttention } from "@ValenceScreens/admin/useAdminAttention";
 import { t } from "@ValenceI18n/t";
-import type { WaitingOnYouProps } from "./WaitingOnYou.types";
+import type { WaitingOnYouProps } from "@ValenceScreens/components/AdminPage/components/WaitingOnYou/WaitingOnYou.types";
 
 type Waiting = {
   id: string;

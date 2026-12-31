@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { labelForQueue } from "./labelForQueue";
+import { labelForQueue } from "@ValenceServer/jobs/labelForQueue";
 
 describe("labelForQueue", () => {
   it("names a job the way an operator would say it", () => {

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { VirtualStack } from "./VirtualStack";
+import { VirtualStack } from "@ValenceLabs/core/components/VirtualStack/VirtualStack";
 
 describe("VirtualStack", () => {
   it("draws the first blocks before anything has been measured", () => {

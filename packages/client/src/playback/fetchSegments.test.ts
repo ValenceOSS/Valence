@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchSegments, skippableAt, describeSkip } from "./fetchSegments";
+import { fetchSegments, skippableAt, describeSkip } from "@ValenceClient/playback/fetchSegments";
 import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 

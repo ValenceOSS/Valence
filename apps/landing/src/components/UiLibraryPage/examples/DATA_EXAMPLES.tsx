@@ -16,7 +16,7 @@ import { TrendChart } from "@ValenceUI/TrendChart";
 import { DataTableDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/DataTableDemo";
 import { VirtualGridDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/VirtualGridDemo";
 import { VirtualStripDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/VirtualStripDemo";
-import type { UiExample } from "./UiExample.types";
+import type { UiExample } from "@ValenceLanding/components/UiLibraryPage/examples/UiExample.types";
 
 const HOUR_MS = 3_600_000;
 

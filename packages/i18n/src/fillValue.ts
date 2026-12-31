@@ -1,4 +1,4 @@
-import { STOP_MARK } from "./STOP_MARK";
+import { STOP_MARK } from "@ValenceI18n/STOP_MARK";
 
 const ENDS_A_SENTENCE = /[.!?…]$/u;
 

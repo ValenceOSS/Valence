@@ -1,6 +1,6 @@
 import { requireOptionalNativeModule } from "expo";
 import { z } from "zod";
-import type { Scan } from "./scanACode.types";
+import type { Scan } from "@ValenceMobile/platform/scanACode.types";
 
 type CodeScanner = {
   scan: () => Promise<object>;

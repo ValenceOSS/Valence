@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { readKeyframesAhead } from "./readKeyframesAhead";
+import { readKeyframesAhead } from "@ValenceServer/library/readKeyframesAhead";
 import type { KeyframesAhead } from "@ValenceServer/transcoder/TranscoderClient";
 
 const FILMS = [

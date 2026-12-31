@@ -3,7 +3,7 @@ import { Alert } from "react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { deletePasskey, listPasskeys, renamePasskey } from "@ValenceClient/session/auth";
 import { t } from "@ValenceI18n/t";
-import { ThePasskeys } from "./ThePasskeys";
+import { ThePasskeys } from "@ValenceMobile/components/TheAccount/components/ThePasskeys/ThePasskeys";
 
 jest.mock("@ValenceClient/session/auth", () => ({
   ...jest.requireActual<object>("@ValenceClient/session/auth"),

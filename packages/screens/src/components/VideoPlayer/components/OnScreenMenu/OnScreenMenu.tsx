@@ -9,7 +9,7 @@ import { PLAYER_MENU_OFFSET } from "@ValenceScreens/components/VideoPlayer/PLAYE
 import { OnScreenPerson } from "@ValenceScreens/components/VideoPlayer/components/OnScreenPerson/OnScreenPerson";
 import { OnScreenSong } from "@ValenceScreens/components/VideoPlayer/components/OnScreenSong/OnScreenSong";
 import type { Moment } from "@ValenceClient/playback/onScreenAt";
-import type { OnScreenMenuProps } from "./OnScreenMenu.types";
+import type { OnScreenMenuProps } from "@ValenceScreens/components/VideoPlayer/components/OnScreenMenu/OnScreenMenu.types";
 import { t } from "@ValenceI18n/t";
 
 /**

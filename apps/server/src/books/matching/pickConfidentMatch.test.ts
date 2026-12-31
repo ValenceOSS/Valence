@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickConfidentMatch } from "./pickConfidentMatch";
+import { pickConfidentMatch } from "@ValenceServer/books/matching/pickConfidentMatch";
 import type { AudiobookMatch } from "@ValenceContracts/schemas/AudiobookMatch";
 
 const MATCH: AudiobookMatch = {

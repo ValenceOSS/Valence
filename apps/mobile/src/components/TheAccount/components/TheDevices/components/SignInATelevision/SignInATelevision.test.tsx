@@ -5,7 +5,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { answerDeviceRequest, readDeviceRequest } from "@ValenceClient/session/auth";
 import { scanACode } from "@ValenceMobile/platform/scanACode";
-import { SignInATelevision } from "./SignInATelevision";
+import { SignInATelevision } from "@ValenceMobile/components/TheAccount/components/TheDevices/components/SignInATelevision/SignInATelevision";
 
 jest.mock("@ValenceMobile/platform/scanACode", () => ({ scanACode: jest.fn() }));
 

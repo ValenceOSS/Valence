@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createMangaTitles } from "./createMangaTitles";
+import { createMangaTitles } from "@ValenceServer/requests/anilist/createMangaTitles";
 
 const FLOWER = {
   data: {

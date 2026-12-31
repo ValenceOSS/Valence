@@ -3,7 +3,7 @@ import { Button } from "@ValenceTv/components/Button/Button";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { PromptProps } from "./Prompt.types";
+import type { PromptProps } from "@ValenceTv/components/Prompt/Prompt.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const WIDTH = 880;

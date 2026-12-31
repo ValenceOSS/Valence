@@ -1,6 +1,6 @@
 import { AccessibilityInfo } from "react-native";
 import { render, waitFor } from "@testing-library/react-native";
-import { TheNextEpisode } from "./TheNextEpisode";
+import { TheNextEpisode } from "@ValenceMobile/components/Watching/components/TheNextEpisode/TheNextEpisode";
 
 const OFFER = { secondsLeft: 21.4, counted: 0.4 };
 

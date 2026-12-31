@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { howLongItRuns } from "./howLongItRuns";
+import { howLongItRuns } from "@ValenceClient/library/howLongItRuns";
 
 describe("howLongItRuns", () => {
   it("says hours and minutes for a film", () => {

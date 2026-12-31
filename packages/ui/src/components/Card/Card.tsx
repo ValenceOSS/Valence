@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { CardPadding, CardProps, CardRadius, CardTone } from "./Card.types";
+import type { CardPadding, CardProps, CardRadius, CardTone } from "@ValenceUI/Card.types";
 
 const TONE_CLASSES: Record<CardTone, string> = {
   raised: "valence-surface",

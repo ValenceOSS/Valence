@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planNativeBuild } from "./planNativeBuild";
+import { planNativeBuild } from "@ValenceDesktop/build/planNativeBuild";
 
 describe("planNativeBuild", () => {
   it("builds the DLL for x64 Windows, named for its processor", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readGenres } from "./readGenres";
+import { readGenres } from "@ValenceServer/library/readGenres";
 
 describe("reading the genres off a stored row", () => {
   it("reads a list of names", () => {

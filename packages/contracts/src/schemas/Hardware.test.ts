@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HardwareSchema } from "./Hardware";
+import { HardwareSchema } from "@ValenceContracts/schemas/Hardware";
 
 const reading = {
   surroundings: "container",

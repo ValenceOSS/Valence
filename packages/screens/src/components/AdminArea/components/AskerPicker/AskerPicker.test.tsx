@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { AskerPicker } from "./AskerPicker";
+import { AskerPicker } from "@ValenceScreens/components/AdminArea/components/AskerPicker/AskerPicker";
 
 const ASKERS = [
   { id: "trusted", name: "Trusted", detail: "Three people" },

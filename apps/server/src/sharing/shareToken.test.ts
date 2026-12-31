@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hashShareToken, makeShareToken } from "./shareToken";
+import { hashShareToken, makeShareToken } from "@ValenceServer/sharing/shareToken";
 
 describe("makeShareToken", () => {
   it("makes a token long enough that guessing one is not a strategy", () => {

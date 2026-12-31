@@ -7,13 +7,13 @@ import type { MediaRow } from "@ValenceServer/library/scanLibrary";
 import type { PluginSource } from "@ValenceServer/plugins/service/createContributionCalls";
 import type { MediaProbe, RemoteFile } from "@ValenceServer/transcoder/TranscoderClient";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import type { StreamedFilms } from "./createDatabaseStreamedFilms";
-import type { Link, StreamedLinks } from "./createStreamedLinks";
-import type { StreamOffersService } from "./createStreamOffers";
-import { refusalOf } from "./refusalOf";
-import { remoteKeyOf } from "./remoteKeyOf";
-import { StreamRefusal } from "./StreamRefusal";
-import { streamedPathOf } from "./streamedPathOf";
+import type { StreamedFilms } from "@ValenceServer/streamSources/createDatabaseStreamedFilms";
+import type { Link, StreamedLinks } from "@ValenceServer/streamSources/createStreamedLinks";
+import type { StreamOffersService } from "@ValenceServer/streamSources/createStreamOffers";
+import { refusalOf } from "@ValenceServer/streamSources/refusalOf";
+import { remoteKeyOf } from "@ValenceServer/streamSources/remoteKeyOf";
+import { StreamRefusal } from "@ValenceServer/streamSources/StreamRefusal";
+import { streamedPathOf } from "@ValenceServer/streamSources/streamedPathOf";
 
 type CreateStreamServiceOptions = {
   offers: Pick<StreamOffersService, "offersFor" | "held">;

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { aStoredZip } from "@ValenceCore/testing/aStoredZip";
-import { unpackBookZips } from "./unpackBookZips";
+import { unpackBookZips } from "@ValenceRequests/mediaRequests/unpackBookZips";
 
 /**
  * A download folder holding the given zips, listed as the download's files.

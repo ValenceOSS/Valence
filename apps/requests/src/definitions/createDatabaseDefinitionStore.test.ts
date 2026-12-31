@@ -1,8 +1,8 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
 import { aScratchDatabase } from "#dialect/aScratchDatabase";
-import { createDatabaseDefinitionStore } from "./createDatabaseDefinitionStore";
-import type { DefinitionRecord } from "./DefinitionRecord";
+import { createDatabaseDefinitionStore } from "@ValenceRequests/definitions/createDatabaseDefinitionStore";
+import type { DefinitionRecord } from "@ValenceRequests/definitions/DefinitionRecord";
 
 const RECORD: DefinitionRecord = {
   id: "alpha",

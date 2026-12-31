@@ -1,7 +1,7 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Link } from "@ValenceLabs/core/components/Link/Link";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { RailCardPressProps } from "./RailCardPress.types";
+import type { RailCardPressProps } from "@ValenceScreens/components/RailCard/components/RailCardPress/RailCardPress.types";
 
 /**
  * What a resting card is pressed through: a link where it has an address, so it can be opened in a

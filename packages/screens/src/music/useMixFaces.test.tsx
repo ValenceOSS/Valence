@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { useMixFaces } from "./useMixFaces";
+import { useMixFaces } from "@ValenceScreens/music/useMixFaces";
 import type { MusicMixSummary } from "@ValenceContracts/schemas/MusicMix";
 
 /**

@@ -7,8 +7,8 @@ import { forgetPlatform, installPlatform } from "@ValenceClient/platform/install
 import { chooseFor } from "@ValenceClient/shell/choices/chooseFor";
 import { ACCENT } from "@ValenceClient/shell/choices/ACCENT";
 import { TEXT_SIZE } from "@ValenceClient/shell/choices/TEXT_SIZE";
-import { applyLook } from "./applyLook";
-import { useAppliedLook } from "./useAppliedLook";
+import { applyLook } from "@ValenceScreens/look/applyLook";
+import { useAppliedLook } from "@ValenceScreens/look/useAppliedLook";
 
 const fetchProfileList = vi.hoisted(() => vi.fn());
 

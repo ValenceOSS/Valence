@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeDrift } from "./describeDrift";
+import { describeDrift } from "@ValenceClient/party/describeDrift";
 import { aPartyMember } from "@ValenceClient/testing/aPartyMember";
 
 describe("describeDrift", () => {

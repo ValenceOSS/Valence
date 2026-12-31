@@ -1,7 +1,7 @@
 import { changeOnServer } from "@ValenceClient/query/changeOnServer";
 import { ChapterTitlesSchema } from "@ValenceContracts/schemas/ChapterTitles";
 import type { ChapterTitles, SaveChapterTitles } from "@ValenceContracts/schemas/ChapterTitles";
-import type { ChaptersOf } from "./ChaptersOf.types";
+import type { ChaptersOf } from "@ValenceClient/admin/ChaptersOf.types";
 import { t } from "@ValenceI18n/t";
 
 /**

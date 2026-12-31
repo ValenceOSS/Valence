@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
-import type { CoverFlightState, CoverRect } from "./coverFlight.types";
+import type { CoverFlightState, CoverRect } from "@ValenceScreens/music/coverFlight.types";
 
 const origins = new Map<string, HTMLElement>();
 

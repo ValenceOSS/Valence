@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { logRangeStart } from "./logRanges";
+import { logRangeStart } from "@ValenceClient/admin/logRanges";
 
 describe("logRangeStart", () => {
   it("starts a range that far before now", () => {
