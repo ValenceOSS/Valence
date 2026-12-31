@@ -1,134 +1,109 @@
-import { readAssTimestamp } from "@ValenceCore/functions/readAssTimestamp";
+import { stringify } from "ass-compiler";
+import type { ParsedASS } from "ass-compiler";
+import { readAssScript } from "@ValenceCore/functions/readAssScript";
 import type { TimedPart } from "@ValenceServer/subtitles/joinWebVtt";
 
-const A_SECTION = /^\[(?<name>.+)\]\s*$/;
+type AssEvent = ParsedASS["events"]["dialogue"][number];
 
-const AN_EVENT = /^(?:Dialogue|Comment):/;
+const A_SECTION = /^\s*\[(?<name>.+)\]\s*$/;
 
-/**
- * Writes a position as Advanced SubStation writes one, in hundredths of a second.
- *
- * @param seconds - The position.
- * @returns The timestamp, such as `1:02:03.45`.
- */
-const writeAssTimestamp = (seconds: number): string => {
-  const whole = Math.max(Math.round(seconds * 100), 0);
-  const pad = (value: number): string => value.toString().padStart(2, "0");
+const LEGACY_STYLES = "[V4 Styles]";
 
-  return `${Math.floor(whole / 360_000).toString()}:${pad(Math.floor(whole / 6000) % 60)}:${pad(
-    Math.floor(whole / 100) % 60,
-  )}.${pad(whole % 100)}`;
-};
+const STYLES = "[V4+ Styles]";
 
 /**
- * One script's lines with every event in its events section moved on by some seconds, read by the
- * columns its own `Format:` line names.
+ * Whether ass-compiler keeps a section of a script: its header, its styles and its events.
  *
- * @param script - The script.
- * @param offsetSeconds - How far to move each event.
- * @returns Its lines, each event moved, with the span of its events section.
+ * @param name - The section's name, lowered.
+ * @returns Whether it does.
  */
-const shiftScript = (
-  script: string,
-  offsetSeconds: number,
-): { lines: string[]; events: string[]; endOfEvents: number } => {
-  const lines = script.replaceAll("\r\n", "\n").split("\n");
-  const events: string[] = [];
-  let section = "";
-  let columns: string[] = [];
-  let endOfEvents = lines.length;
+const keepsSection = (name: string): boolean =>
+  name === "script info" || name === "events" || /^v4\+? styles$/.test(name);
 
-  const shifted = lines.map((line, at) => {
-    const heading = A_SECTION.exec(line.trim());
+/**
+ * The sections of a script ass-compiler does not keep, such as the fonts and pictures a script
+ * carries inside it, as the script wrote them.
+ *
+ * @param source - The script.
+ * @returns Those sections' lines, headings included.
+ */
+const otherSectionsOf = (source: string): string[] => {
+  let isKept = true;
+
+  return source.split(/\r\n|\r|\n/).filter((line) => {
+    const heading = A_SECTION.exec(line);
 
     if (heading !== null) {
-      if (section === "events") {
-        endOfEvents = at;
-      }
-
-      section = (heading.groups?.["name"] ?? "").toLowerCase();
-
-      return line;
+      isKept = keepsSection((heading.groups?.["name"] ?? "").toLowerCase());
     }
 
-    if (section !== "events") {
-      return line;
-    }
-
-    if (line.startsWith("Format:")) {
-      columns = line
-        .slice(line.indexOf(":") + 1)
-        .split(",")
-        .map((column) => column.trim().toLowerCase());
-
-      return line;
-    }
-
-    const isEvent = AN_EVENT.test(line);
-    const start = columns.indexOf("start");
-    const end = columns.indexOf("end");
-
-    if (!isEvent || start === -1 || end === -1) {
-      return line;
-    }
-
-    if (offsetSeconds === 0) {
-      events.push(line);
-
-      return line;
-    }
-
-    const colon = line.indexOf(":") + 1;
-    const fields = line.slice(colon).split(",");
-
-    for (const column of [start, end]) {
-      const field = fields[column] ?? "";
-      const read = readAssTimestamp(field);
-
-      if (read !== null) {
-        fields[column] =
-          `${field.slice(0, field.length - field.trimStart().length)}${writeAssTimestamp(read + offsetSeconds)}`;
-      }
-    }
-
-    const moved = `${line.slice(0, colon)}${fields.join(",")}`;
-
-    events.push(moved);
-
-    return moved;
+    return !isKept;
   });
-
-  return { lines: shifted, events, endOfEvents };
 };
 
 /**
- * Joins the Advanced SubStation scripts of a film's parts into one script for the whole film: the
- * first part's script, its styles and header kept, with every later part's events moved on by how
- * long the parts before it play and added to the end of its events.
+ * One part's events moved on by some seconds, each keeping its text exactly as it was written, and
+ * an event whose timing or text cannot be read left out.
+ *
+ * @param events - The events.
+ * @param offsetSeconds - How far to move each one.
+ * @returns The events, moved.
+ */
+const shiftEvents = (events: readonly AssEvent[], offsetSeconds: number): AssEvent[] =>
+  events.flatMap((event) => {
+    const { Start: start, End: end } = event;
+
+    return !Number.isFinite(start) || !Number.isFinite(end) || !("Text" in event)
+      ? []
+      : [
+          {
+            ...event,
+            Start: start + offsetSeconds,
+            End: end + offsetSeconds,
+            Text: { ...event.Text, parsed: [{ tags: [], text: event.Text.raw, drawing: [] }] },
+          },
+        ];
+  });
+
+/**
+ * Joins the Advanced SubStation scripts of a film's parts into one script for the whole film, read
+ * and written by ass-compiler: the first part's script, its styles and header kept, with every later
+ * part's events moved on by how long the parts before it play and added to its events. The sections
+ * ass-compiler does not keep are carried over from the first part as it wrote them, and a script
+ * that numbers its alignments the older way keeps the heading that says so.
  *
  * @param parts - Each part's script, in order, with where that part starts in the film.
  * @returns The one script.
  */
 const joinAdvancedSubStation = (parts: readonly TimedPart[]): string => {
-  const [first, ...later] = parts.map(({ content, offsetSeconds }) =>
-    shiftScript(content, offsetSeconds),
-  );
+  const [first] = parts;
 
   if (first === undefined) {
     return "";
   }
 
-  const added = later.flatMap((one) => one.events);
-  const before = first.lines.slice(0, first.endOfEvents);
-  const after = first.lines.slice(first.endOfEvents);
-  const trailing = before.length - before.findLastIndex((line) => line.trim() !== "") - 1;
+  const read = parts.map(({ content, offsetSeconds }) => {
+    const { tree } = readAssScript(content);
 
-  return [
-    ...before.slice(0, before.length - trailing),
-    ...added,
-    ...before.slice(before.length - trailing),
-    ...after,
-  ].join("\n");
+    return {
+      dialogue: shiftEvents(tree.events.dialogue, offsetSeconds),
+      comment: shiftEvents(tree.events.comment, offsetSeconds),
+    };
+  });
+
+  const { tree, isLegacy } = readAssScript(first.content);
+  const written = stringify({
+    ...tree,
+    events: {
+      ...tree.events,
+      dialogue: read.flatMap((one) => one.dialogue),
+      comment: read.flatMap((one) => one.comment),
+    },
+  });
+  const script = isLegacy ? written.replace(STYLES, LEGACY_STYLES) : written;
+  const others = otherSectionsOf(first.content);
+
+  return others.length === 0 ? script : [script, ...others].join("\n");
 };
 
 export { joinAdvancedSubStation };
