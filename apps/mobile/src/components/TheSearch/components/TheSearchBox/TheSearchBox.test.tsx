@@ -13,4 +13,17 @@ describe("TheSearchBox", () => {
     });
     expect(onSettle).not.toHaveBeenCalledWith("d");
   });
+
+  it("takes up words picked from elsewhere and searches for them", async () => {
+    const onSettle = jest.fn();
+    const drawn = await render(<TheSearchBox placeholder="Films" onSettle={onSettle} />);
+
+    await drawn.rerender(
+      <TheSearchBox placeholder="Films" onSettle={onSettle} chosen={{ words: "heat" }} />,
+    );
+
+    await waitFor(() => {
+      expect(onSettle).toHaveBeenLastCalledWith("heat");
+    });
+  });
 });

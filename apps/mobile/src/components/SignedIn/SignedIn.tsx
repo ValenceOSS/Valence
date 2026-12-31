@@ -856,8 +856,14 @@ const SignedIn = ({ litBy, onOut, onElsewhere }: SignedInProps) => {
   );
 
   const searchPage = useCallback(
-    (header: ReactNode, searchingFor: string, onScrolled: (isScrolled: boolean) => void) => (
+    (
+      header: ReactNode,
+      searchingFor: string,
+      onScrolled: (isScrolled: boolean) => void,
+      onChooseSearch: (words: string) => void,
+    ) => (
       <TheSearch
+        onChooseSearch={onChooseSearch}
         header={header}
         searchingFor={searchingFor}
         onScrolled={onScrolled}

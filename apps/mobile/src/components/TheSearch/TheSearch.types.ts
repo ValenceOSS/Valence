@@ -11,6 +11,7 @@ type TheSearchProps = {
   onPlaylist: (playlistId: string) => void;
   onBook: (bookId: string) => void;
   searchingFor?: string;
+  onChooseSearch?: (words: string) => void;
   header?: ReactNode;
   onScrolled?: (isScrolled: boolean) => void;
   onSeeAll?: (browsing: CatalogueBrowse | CatalogueSearch, title: string) => void;

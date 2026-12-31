@@ -13,22 +13,29 @@ import type { SystemSearchProps } from "@ValenceTv/components/SystemSearch/Syste
  * @param placeholder - What the search box says while empty.
  * @param onChangeText - Told what has been typed, each time it changes.
  * @param onResultsLayout - Told how much room the results have.
+ * @param chosen - Words picked from elsewhere, which the box starts again holding.
+ * @param onSubmit - Told the keyboard's done button was pressed.
  * @param children - The results.
  */
 const TypedSearch = ({
   placeholder,
   onChangeText,
   onResultsLayout,
+  chosen = null,
+  onSubmit,
   children,
 }: Omit<SystemSearchProps, "upTo">) => (
   <View style={styles.page}>
     <View style={styles.box}>
       <TextField
+        key={chosen?.at ?? 0}
         label={placeholder}
-        value=""
+        value={chosen?.words ?? ""}
         placeholder={placeholder}
         onChange={onChangeText}
-        onSubmit={() => undefined}
+        onSubmit={() => {
+          onSubmit?.();
+        }}
       />
     </View>
 

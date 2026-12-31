@@ -13,6 +13,8 @@ import { screenTimeQueries } from "@ValenceClient/query/screenTimeQueries";
 import { ScreenTimeStandingSchema } from "@ValenceContracts/schemas/ScreenTime";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { recentSearchQueries } from "@ValenceClient/query/recentSearchQueries";
+import { sendRecentSearches } from "@ValenceClient/recentSearches/sendRecentSearches";
 import { ProfileNewsSchema } from "@ValenceClient/query/ProfileNewsSchema";
 import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
 import { PresenceEventSchema } from "@ValenceClient/presence/PresenceEventSchema";
@@ -86,7 +88,15 @@ const useFreshFromTheSocket = (client: SaysWhatChanged | null = getRealtimeClien
       }),
 
       client.subscribe("profile", (event) => {
-        if (ProfileNewsSchema.safeParse(event.payload).success) {
+        const news = ProfileNewsSchema.safeParse(event.payload).data?.event;
+
+        if (news === "recentSearches") {
+          void cache.invalidateQueries({ queryKey: recentSearchQueries.key });
+
+          return;
+        }
+
+        if (news === "favourites") {
           void cache.invalidateQueries({ queryKey: [...viewingQueries.key, "favourites"] });
           void cache.invalidateQueries({ queryKey: [...viewingQueries.key, "keptBooks"] });
           void cache.invalidateQueries({ queryKey: musicQueries.liked().queryKey });
@@ -149,6 +159,12 @@ const useFreshFromTheSocket = (client: SaysWhatChanged | null = getRealtimeClien
       }),
 
       client.onResumed(() => {
+        const watching = cache.getQueryData(profileQueries.watching().queryKey)?.id;
+
+        if (watching !== undefined) {
+          void sendRecentSearches(watching);
+        }
+
         void cache.invalidateQueries(undefined, { cancelRefetch: false });
       }),
     ];

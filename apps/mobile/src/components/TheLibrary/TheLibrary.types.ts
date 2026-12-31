@@ -23,6 +23,7 @@ type TheLibraryProps = {
     header: ReactNode,
     searchingFor: string,
     onScrolled: (isScrolled: boolean) => void,
+    onChooseSearch: (words: string) => void,
   ) => ReactNode;
   calendarPage?: (header: ReactNode, onScrolled: (isScrolled: boolean) => void) => ReactNode;
   corner?: ReactNode;

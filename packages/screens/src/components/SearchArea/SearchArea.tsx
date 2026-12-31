@@ -31,6 +31,8 @@ import { AlbumShelf } from "@ValenceScreens/components/AlbumShelf/AlbumShelf";
 import { ArtistShelf } from "@ValenceScreens/components/ArtistShelf/ArtistShelf";
 import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
 import { RequestableResults } from "@ValenceScreens/components/SearchArea/components/RequestableResults/RequestableResults";
+import { RecentSearches } from "@ValenceScreens/components/SearchArea/components/RecentSearches/RecentSearches";
+import { useRecentSearches } from "@ValenceClient/recentSearches/useRecentSearches";
 import { useDiscoverSearch } from "@ValenceClient/requests/useDiscoverSearch";
 import type { DiscoverKind } from "@ValenceScreens/components/RequestsPage/components/DiscoverResults/DiscoverResults.types";
 import { ResultsSection } from "@ValenceScreens/components/SearchArea/components/ResultsSection/ResultsSection";
@@ -130,6 +132,11 @@ const SearchArea = ({
   const [liveSearch, setLiveSearch] = useState(search);
   const prefersReducedMotion = useReducedMotionConfig();
   const results = useRef<HTMLElement>(null);
+  const recent = useRecentSearches();
+
+  const opened = () => {
+    recent.remember(liveSearch);
+  };
 
   useEffect(() => {
     setLiveSearch(search);
@@ -317,11 +324,24 @@ const SearchArea = ({
     <MediaGrid
       items={some}
       size={size}
-      onPlay={onPlay}
-      onInspect={onInspect}
+      onPlay={(media, startSeconds) => {
+        opened();
+        onPlay(media, startSeconds);
+      }}
+      onInspect={(media) => {
+        opened();
+        onInspect(media);
+      }}
       isSeries={isAProgramme}
       shape="poster"
-      {...(onOpenShow === undefined ? {} : { onOpenShow })}
+      {...(onOpenShow === undefined
+        ? {}
+        : {
+            onOpenShow: (media: MediaSummary) => {
+              opened();
+              onOpenShow(media);
+            },
+          })}
       {...(watchedFractionFor === undefined ? {} : { watchedFractionFor })}
       {...(resumeFor === undefined ? {} : { resumeFor })}
       {...(isKept === undefined ? {} : { isKept })}
@@ -338,20 +358,37 @@ const SearchArea = ({
           "relative z-10 flex shrink-0 flex-col gap-4 border-b border-line bg-raised py-6 shadow-(--shadow-raise)",
         )}
       >
-        <div className="font-display">
-          <Input
-            aria-label={t("screens.searchArea.searchTheLibrary")}
-            look="bare"
-            size="xl"
-            type="search"
-            autoFocus
-            value={liveSearch}
-            placeholder={t("screens.searchArea.everythingYouOwn")}
-            onValueChange={(next: string) => {
-              setLiveSearch(next);
-            }}
-          />
-        </div>
+        <RecentSearches
+          searches={recent.searches}
+          isFieldEmpty={liveSearch.trim() === ""}
+          onChoose={(words) => {
+            setLiveSearch(words);
+            onSearchChange(words);
+            recent.remember(words);
+          }}
+          onForget={recent.forget}
+          onClear={recent.clear}
+        >
+          <div className="font-display">
+            <Input
+              aria-label={t("screens.searchArea.searchTheLibrary")}
+              look="bare"
+              size="xl"
+              type="search"
+              autoFocus
+              value={liveSearch}
+              placeholder={t("screens.searchArea.everythingYouOwn")}
+              onValueChange={(next: string) => {
+                setLiveSearch(next);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  opened();
+                }
+              }}
+            />
+          </div>
+        </RecentSearches>
 
         <div className="flex flex-wrap items-center gap-3">
           <FilterSplit
@@ -487,7 +524,14 @@ const SearchArea = ({
 
                     {isShowing("books") && onOpenBook !== undefined ? (
                       <Rise step={2}>
-                        <BookRow title={t("common.books")} books={books} onOpen={onOpenBook} />
+                        <BookRow
+                          title={t("common.books")}
+                          books={books}
+                          onOpen={(book) => {
+                            opened();
+                            onOpenBook(book);
+                          }}
+                        />
                       </Rise>
                     ) : null}
 
@@ -496,7 +540,10 @@ const SearchArea = ({
                         <BookRow
                           title={t("screens.adminArea.cataloguePanel.audiobooks")}
                           books={audiobooks}
-                          onOpen={onOpenBook}
+                          onOpen={(book) => {
+                            opened();
+                            onOpenBook(book);
+                          }}
                           isHeard
                         />
                       </Rise>
@@ -504,7 +551,10 @@ const SearchArea = ({
 
                     {isShowing("music") ? (
                       <Rise step={4}>
-                        <div className="flex flex-col gap-8 [--music-lane:0px]">
+                        <div
+                          className="flex flex-col gap-8 [--music-lane:0px]"
+                          onClickCapture={opened}
+                        >
                           <ArtistShelf heading={t("common.artists")} artists={music.artists} />
                           <AlbumShelf heading={t("common.albums")} albums={music.albums} />
                         </div>
@@ -523,6 +573,7 @@ const SearchArea = ({
                           }))}
                           onOpenPerson={(member) => {
                             if (member.personId !== null && member.personId !== undefined) {
+                              opened();
                               onOpenPerson?.(member.personId);
                             }
                           }}
@@ -536,7 +587,10 @@ const SearchArea = ({
                   <Rise step={EVERY_KIND.length}>
                     <RequestableResults
                       query={catalogueSearch}
-                      onAsk={onAsk}
+                      onAsk={(asking) => {
+                        opened();
+                        onAsk(asking);
+                      }}
                       {...(wanted === undefined ? {} : { kinds: wanted })}
                       {...(onSeeAllRequestable === undefined
                         ? {}
